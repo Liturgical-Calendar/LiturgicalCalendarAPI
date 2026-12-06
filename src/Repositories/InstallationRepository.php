@@ -252,10 +252,16 @@ class InstallationRepository
      */
     public function transactional(callable $fn): mixed
     {
-        if ($this->db->inTransaction()) {
-            return $fn();
-        }
+        return $this->db->inTransaction() ? $fn() : $this->inNewTransaction($fn);
+    }
 
+    /**
+     * @template T
+     * @param callable(): T $fn
+     * @return T
+     */
+    private function inNewTransaction(callable $fn): mixed
+    {
         $this->db->beginTransaction();
         try {
             $result = $fn();
