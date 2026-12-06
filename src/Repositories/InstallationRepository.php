@@ -339,12 +339,19 @@ class InstallationRepository
 
     private function upsertOrigin(string $installationId, SiteOrigin $origin): void
     {
+        // ON CONFLICT … DO UPDATE locks the conflicting row even when its WHERE is false, so an origin seen within the
+        // last minute is filtered out before the INSERT is attempted: no row lock, no WAL write.
         $stmt = $this->db->prepare(
-            "INSERT INTO installation_origins (installation_id, origin) VALUES (:id, :origin)
+            "INSERT INTO installation_origins (installation_id, origin)
+             SELECT CAST(:id AS uuid), CAST(:origin AS varchar)
+             WHERE NOT EXISTS (
+                 SELECT 1 FROM installation_origins
+                 WHERE origin = :recent_origin AND last_seen_at >= now() - interval '1 minute'
+             )
              ON CONFLICT (origin) DO UPDATE SET last_seen_at = now()
              WHERE installation_origins.last_seen_at < now() - interval '1 minute'"
         );
-        $stmt->execute(['id' => $installationId, 'origin' => $origin->origin]);
+        $stmt->execute(['id' => $installationId, 'origin' => $origin->origin, 'recent_origin' => $origin->origin]);
     }
 
     /**

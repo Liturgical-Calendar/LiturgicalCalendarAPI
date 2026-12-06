@@ -82,6 +82,33 @@ final class InstallationRepositoryTest extends RepositoryTestCase
         self::assertSame($pinned, $this->lastSeen($r['id']));
     }
 
+    public function testSecondTouchWithinTheMinuteWritesNothing(): void
+    {
+        $o = $this->origin('https://a.example.org');
+        $r = $this->repo->findOrRegister($o, $this->keyId, 10);
+        self::assertNotNull($r);
+
+        $before = $this->originRowVersion($o->origin);
+        $this->repo->touch($r['id'], $o, $this->keyId);
+        $this->repo->touch($r['id'], $o, $this->keyId);
+        $after = $this->originRowVersion($o->origin);
+
+        // Neither a new row version (xmin) nor a row lock (xmax) may have been taken within the minute.
+        self::assertSame($before, $after);
+        self::assertSame('0', $after['xmax']);
+    }
+
+    /** @return array{xmin: string, xmax: string} */
+    private function originRowVersion(string $origin): array
+    {
+        $stmt = self::$pdo->prepare('SELECT xmin::text AS xmin, xmax::text AS xmax FROM installation_origins WHERE origin = :o');
+        $stmt->execute(['o' => $origin]);
+        /** @var array{xmin: string, xmax: string} $row */
+        $row = $stmt->fetch(\PDO::FETCH_ASSOC);
+
+        return $row;
+    }
+
     private function lastSeen(string $id): string
     {
         return (string) self::$pdo->query("SELECT last_seen_at FROM installations WHERE id = '$id'")->fetchColumn();
