@@ -71,6 +71,38 @@ final class ApiKeyRepositoryTest extends RepositoryTestCase
         self::assertSame(750, $row['rate_limit_per_hour']);
     }
 
+    public function testLastUsedIsThrottled(): void
+    {
+        // A non-UTC session timezone proves the throttle compares like with like.
+        self::$pdo->exec("SET TIME ZONE 'Pacific/Auckland'");
+
+        try {
+            $generated = $this->repo->generate($this->appId);
+            $this->repo->validate($generated['key']);
+            $first = $this->lastUsedAt();
+            self::assertNotNull($first);
+
+            // Second validate within the minute must not rewrite the timestamp.
+            $this->repo->validate($generated['key']);
+            self::assertSame($first, $this->lastUsedAt());
+
+            // Once the stored value is older than a minute it is refreshed.
+            self::$pdo->exec("UPDATE api_keys SET last_used_at = LOCALTIMESTAMP - interval '2 minutes'");
+            $stale = $this->lastUsedAt();
+            $this->repo->validate($generated['key']);
+            self::assertNotSame($stale, $this->lastUsedAt());
+        } finally {
+            self::$pdo->exec('RESET TIME ZONE');
+        }
+    }
+
+    private function lastUsedAt(): ?string
+    {
+        $value = self::$pdo->query('SELECT last_used_at FROM api_keys LIMIT 1')->fetchColumn();
+
+        return is_string($value) ? $value : null;
+    }
+
     public function testValidateRejectsUnknownKey(): void
     {
         self::assertNull($this->repo->validate('litcal_test_does_not_exist'));
