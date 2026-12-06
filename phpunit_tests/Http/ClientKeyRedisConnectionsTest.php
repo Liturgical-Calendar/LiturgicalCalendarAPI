@@ -32,15 +32,33 @@ final class ClientKeyRedisConnectionsTest extends TestCase
 
     private string $storagePath;
 
+    /** @var array{0: string|null, 1: string|false} RATE_LIMIT_STORAGE_PATH before the test: [$_ENV value, getenv() value]. */
+    private array $storageEnvBackup = [null, false];
+
     protected function setUp(): void
     {
         BlockedHostCache::resetLoggedState();
         RedisClientKeyCounters::resetLoggedState();
         $this->storagePath = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'litcal_test_rl_' . bin2hex(random_bytes(6));
+
+        // fromEnv() reads its storage from the environment: point it at this test's directory so it never consumes a
+        // shared bucket that outlives the test.
+        $env                             = $_ENV['RATE_LIMIT_STORAGE_PATH'] ?? null;
+        $this->storageEnvBackup          = [is_string($env) ? $env : null, getenv('RATE_LIMIT_STORAGE_PATH')];
+        $_ENV['RATE_LIMIT_STORAGE_PATH'] = $this->storagePath;
+        putenv('RATE_LIMIT_STORAGE_PATH=' . $this->storagePath);
     }
 
     protected function tearDown(): void
     {
+        [$env, $getenv] = $this->storageEnvBackup;
+        if ($env === null) {
+            unset($_ENV['RATE_LIMIT_STORAGE_PATH']);
+        } else {
+            $_ENV['RATE_LIMIT_STORAGE_PATH'] = $env;
+        }
+        putenv($getenv === false ? 'RATE_LIMIT_STORAGE_PATH' : 'RATE_LIMIT_STORAGE_PATH=' . $getenv);
+
         if (!is_dir($this->storagePath)) {
             return;
         }
@@ -154,5 +172,8 @@ final class ClientKeyRedisConnectionsTest extends TestCase
         });
 
         $this->assertSame(1, $this->connects);
+        // The buckets went to this test's temporary storage, not the shared default that outlives the test.
+        $this->assertDirectoryExists($this->storagePath);
+        $this->assertNotSame([], glob($this->storagePath . DIRECTORY_SEPARATOR . '*') ?: []);
     }
 }

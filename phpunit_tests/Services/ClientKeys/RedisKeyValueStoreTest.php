@@ -46,7 +46,10 @@ final class RedisKeyValueStoreTest extends TestCase
         $this->assertSame([], $this->store->hGetAll($h));
         $this->assertSame(3, $this->store->hIncrBy($h, 'f', 3));
         $this->store->hMSet($h, ['g' => 'x']);
-        $this->assertSame(['f' => '3', 'g' => 'x'], $this->store->hGetAll($h));
+        // HGETALL does not promise field order: compare the fields sorted by name.
+        $all = $this->store->hGetAll($h);
+        ksort($all);
+        $this->assertSame(['f' => '3', 'g' => 'x'], $all);
     }
 
     public function testExistsDelRenameKeys(): void

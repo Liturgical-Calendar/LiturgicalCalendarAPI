@@ -40,11 +40,20 @@ final class ClientUsageFlusherTest extends RepositoryTestCase
         return $this->installationId . ':' . $this->keyId;
     }
 
-    private function storedCount(): int
+    /**
+     * The persisted count for the fixture day, read directly: `usageForInstallation()` only looks back 30 days from
+     * the database clock, so a fixed fixture day would drop out of it as time passes.
+     */
+    private function storedCount(string $day = self::DAY): int
     {
-        $usage = $this->repo->usageForInstallation($this->installationId);
+        $stmt = self::$pdo->prepare(
+            'SELECT request_count FROM installation_usage_daily
+             WHERE installation_id = :installation_id AND client_key_id = :client_key_id AND day = CAST(:day AS date)'
+        );
+        $stmt->execute(['installation_id' => $this->installationId, 'client_key_id' => $this->keyId, 'day' => $day]);
+        $count = $stmt->fetchColumn();
 
-        return $usage === [] ? 0 : $usage[0]['request_count'];
+        return is_numeric($count) ? (int) $count : 0;
     }
 
     public function testFlushMovesCountsToPostgres(): void

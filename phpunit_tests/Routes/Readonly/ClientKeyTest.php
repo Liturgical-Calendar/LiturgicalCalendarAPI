@@ -7,6 +7,7 @@ namespace LiturgicalCalendar\Tests\Routes\Readonly;
 use LiturgicalCalendar\Api\Repositories\ClientKeyRepository;
 use LiturgicalCalendar\Api\Repositories\InstallationRepository;
 use LiturgicalCalendar\Api\Services\ClientKeys\BlockedHostCache;
+use LiturgicalCalendar\Api\Services\ClientKeys\RedisKeyValueStore;
 use LiturgicalCalendar\Api\Services\ClientKeys\SiteOrigin;
 use LiturgicalCalendar\Tests\ApiTestCase;
 
@@ -23,7 +24,7 @@ final class ClientKeyTest extends ApiTestCase
 
     protected function tearDown(): void
     {
-        if (self::isDatabaseConfigured()) {
+        if (self::isDatabaseConfigured() && ( $this->hosts !== [] || $this->keyIds !== [] )) {
             $db = \LiturgicalCalendar\Api\Database\Connection::getInstance();
             foreach ($this->hosts as $host) {
                 $db->prepare('DELETE FROM installations WHERE host = ?')->execute([$host]);
@@ -32,6 +33,8 @@ final class ClientKeyTest extends ApiTestCase
                 $db->prepare('DELETE FROM installations WHERE first_client_key_id = ? OR last_client_key_id = ?')->execute([$id, $id]);
                 $db->prepare('DELETE FROM client_keys WHERE id = ?')->execute([$id]);
             }
+            // A blocked host deleted above must not stay in the server's Redis copy of the block list.
+            $this->invalidateBlockedHosts(new InstallationRepository($db));
         }
         $this->keyIds = [];
         $this->hosts  = [];
@@ -39,10 +42,22 @@ final class ClientKeyTest extends ApiTestCase
     }
 
     /**
+     * Invalidate the block list through the same Redis the API server uses. Without ext-redis or a configured Redis
+     * the store is null, and then the server has no Redis copy either.
+     */
+    private function invalidateBlockedHosts(InstallationRepository $repo): void
+    {
+        new BlockedHostCache($repo, RedisKeyValueStore::fromEnv())->invalidate();
+    }
+
+    /**
      * @return array{key: string, id: string}
      */
     private function mintKey(): array
     {
+        if (!self::isDatabaseConfigured()) {
+            $this->markTestSkipped('Database not configured — client keys are stored in the database');
+        }
         $result         = new ClientKeyRepository()->generate('route-test', '1.0.0', 'test', null, 'phpunit');
         $id             = $result['record']['id'];
         $this->keyIds[] = is_string($id) ? $id : '';
@@ -95,7 +110,8 @@ final class ClientKeyTest extends ApiTestCase
         self::assertNotNull($inst);
         $this->hosts[] = $host;
         $repo->block($inst['id'], 'phpunit', 'abuse-for-route-test');
-        new BlockedHostCache($repo, null)->invalidate();
+        // The live server caches the block list in Redis when it has one: drop that copy so the block is seen.
+        $this->invalidateBlockedHosts($repo);
 
         $response = self::$http->get('/calendar/roman/2026', [
             'headers'     => ['Origin' => $origin],
