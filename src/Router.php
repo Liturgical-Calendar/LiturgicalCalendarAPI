@@ -31,6 +31,8 @@ use LiturgicalCalendar\Api\Handlers\Auth\AccessRequestHandler;
 use LiturgicalCalendar\Api\Handlers\Auth\EmailVerificationHandler;
 use LiturgicalCalendar\Api\Handlers\Admin\AccessRequestAdminHandler;
 use LiturgicalCalendar\Api\Handlers\Admin\ApplicationAdminHandler;
+use LiturgicalCalendar\Api\Handlers\Admin\ClientKeyAdminHandler;
+use LiturgicalCalendar\Api\Handlers\Admin\InstallationAdminHandler;
 use LiturgicalCalendar\Api\Handlers\Admin\ChangeRequestAdminHandler;
 use LiturgicalCalendar\Api\Handlers\Admin\NotificationsHandler as AdminNotificationsHandler;
 use LiturgicalCalendar\Api\Handlers\Admin\LocalesAdminHandler;
@@ -699,6 +701,21 @@ class Router
                         // POST /admin/applications/{uuid}/revoke - Revoke an approved application
                         $applicationAdminHandler = new ApplicationAdminHandler();
                         $this->handler           = $applicationAdminHandler;
+                    } elseif ($adminRoute === 'client-keys') {
+                        // Public client keys (#1090)
+                        // GET  /admin/client-keys                  - List keys
+                        // POST /admin/client-keys                  - Mint a key (plaintext returned once)
+                        // POST /admin/client-keys/{id}/revoke      - Revoke a key
+                        // GET  /admin/client-keys/{id}/usage       - Daily counts summed over its websites
+                        $this->handler = new ClientKeyAdminHandler();
+                    } elseif ($adminRoute === 'installations') {
+                        // Websites recorded by client keys (#1090)
+                        // GET  /admin/installations                - List websites
+                        // POST /admin/installations/{id}/block     - Block a website
+                        // POST /admin/installations/{id}/unblock   - Unblock it
+                        // POST /admin/installations/bulk-block     - Block a key's websites first seen in a time range
+                        // GET  /admin/installations/{id}/usage     - Daily counts, per key
+                        $this->handler = new InstallationAdminHandler();
                     } elseif ($adminRoute === 'locales') {
                         // Supported-locale curation (#904, #926)
                         // GET  /admin/locales                  - Candidate locales, official flag, readiness
