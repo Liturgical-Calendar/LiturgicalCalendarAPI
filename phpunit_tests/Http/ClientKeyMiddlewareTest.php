@@ -170,8 +170,58 @@ final class ClientKeyMiddlewareTest extends TestCase
     public function testStaleCacheBlockedInstallationGets403(): void
     {
         $this->installRow = ['id' => 'inst-1', 'is_blocked' => true, 'created' => false];
-        $this->expectException(ForbiddenException::class);
-        $this->middleware()->process($this->request(), $this->capture());
+        $installs         = $this->createStub(InstallationRepository::class);
+        $installs->method('findOrRegister')->willReturn($this->installRow);
+        $installs->method('blockReason')->willReturn('spam');
+        try {
+            $this->middleware('development', $installs)->process($this->request(), $this->capture());
+            $this->fail('Expected ForbiddenException');
+        } catch (ForbiddenException $e) {
+            $this->assertStringContainsString('example.org', $e->getMessage());
+            $this->assertStringContainsString('spam', $e->getMessage());
+        }
+        $this->assertSame([], $this->counters->calls);
+    }
+
+    public function testDatabaseFailureFailsOpen(): void
+    {
+        $keys = $this->createStub(ClientKeyRepository::class);
+        $keys->method('findActive')->willThrowException(new \PDOException('down'));
+        $installs = $this->createStub(InstallationRepository::class);
+        $blocked  = $this->createStub(BlockedHostCache::class);
+        $blocked->method('reasonFor')->willThrowException(new \PDOException('down'));
+        $mw = new ClientKeyMiddleware($keys, $installs, $blocked, $this->counters, 'development');
+        foreach ([true, false] as $withKey) {
+            $h = $this->capture();
+            $mw->process($this->request('GET', 'https://example.org', $withKey), $h);
+            $this->assertNotNull($h->captured);
+            $this->assertNull($h->captured->getAttribute('client_key'));
+            $this->assertNull($h->captured->getAttribute('installation'));
+        }
+        $this->assertSame([], $this->counters->calls);
+    }
+
+    public function testInstallationLookupFailureFailsOpen(): void
+    {
+        $installs = $this->createStub(InstallationRepository::class);
+        $installs->method('findOrRegister')->willThrowException(new \PDOException('down'));
+        $h = $this->capture();
+        $this->middleware('development', $installs)->process($this->request(), $h);
+        $this->assertNotNull($h->captured);
+        $this->assertNull($h->captured->getAttribute('client_key'));
+        $this->assertNull($h->captured->getAttribute('installation'));
+    }
+
+    public function testTouchFailureKeepsAttributes(): void
+    {
+        $installs = $this->createStub(InstallationRepository::class);
+        $installs->method('findOrRegister')->willReturn($this->installRow);
+        $installs->method('touch')->willThrowException(new \PDOException('down'));
+        $h = $this->capture();
+        $this->middleware('development', $installs)->process($this->request(), $h);
+        $this->assertNotNull($h->captured?->getAttribute('client_key'));
+        $this->assertNotNull($h->captured->getAttribute('installation'));
+        $this->assertSame([['inst-1', 'key-1']], $this->counters->calls);
     }
 
     public function testPreflightFromBlockedWebsitePasses(): void

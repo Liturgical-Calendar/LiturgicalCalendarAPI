@@ -30,6 +30,8 @@ class ClientKeyMiddleware implements MiddlewareInterface
 {
     private const KEY_PREFIX_LENGTH = 20;
 
+    private static bool $dbFailureLogged = false;
+
     public function __construct(
         private readonly ClientKeyRepository $keys,
         private readonly InstallationRepository $installations,
@@ -69,7 +71,12 @@ class ClientKeyMiddleware implements MiddlewareInterface
 
         // 1. Blocked websites are refused with or without a key (preflights are never blocked).
         if ($originInfo !== null && $originInfo->isPublic && $method !== 'OPTIONS') {
-            $reason = $this->blocked->reasonFor($originInfo->website);
+            try {
+                $reason = $this->blocked->reasonFor($originInfo->website);
+            } catch (\PDOException $e) {
+                $this->logDbFailure($e, null);
+                $reason = null;
+            }
             if ($reason !== null) {
                 throw new ForbiddenException(
                     "This website ({$originInfo->website}) is blocked from the Liturgical Calendar API: {$reason}"
@@ -90,7 +97,12 @@ class ClientKeyMiddleware implements MiddlewareInterface
         }
 
         // 3. Look the key up.
-        $keyRow = $this->keys->findActive($plainKey);
+        try {
+            $keyRow = $this->keys->findActive($plainKey);
+        } catch (\PDOException $e) {
+            $this->logDbFailure($e, $plainKey);
+            return $handler->handle($request);
+        }
         if ($keyRow === null || ( $keyRow['environment'] === 'test' && $this->appEnv === 'production' )) {
             $this->logger?->info('Unknown, revoked or disallowed client key provided', [
                 'key_prefix' => substr($plainKey, 0, self::KEY_PREFIX_LENGTH),
@@ -116,11 +128,16 @@ class ClientKeyMiddleware implements MiddlewareInterface
         }
 
         // 5. Public origin: find or register the installation.
-        $installation = $this->installations->findOrRegister(
-            $originInfo,
-            $keyRow['id'],
-            $keyRow['registration_cap_per_hour'] ?? $this->registrationCap
-        );
+        try {
+            $installation = $this->installations->findOrRegister(
+                $originInfo,
+                $keyRow['id'],
+                $keyRow['registration_cap_per_hour'] ?? $this->registrationCap
+            );
+        } catch (\PDOException $e) {
+            $this->logDbFailure($e, $plainKey);
+            return $handler->handle($request);
+        }
         if ($installation === null) {
             $this->logger?->warning('Client key registration cap reached; serving request anonymously', [
                 'key_prefix' => substr($plainKey, 0, self::KEY_PREFIX_LENGTH),
@@ -131,12 +148,23 @@ class ClientKeyMiddleware implements MiddlewareInterface
 
         // The cache may be stale: the database row is authoritative.
         if ($installation['is_blocked']) {
+            try {
+                $reason = $this->installations->blockReason($originInfo->website);
+                $this->blocked->invalidate();
+            } catch (\PDOException $e) {
+                $this->logDbFailure($e, $plainKey);
+                $reason = null;
+            }
             throw new ForbiddenException(
-                "This website ({$originInfo->website}) is blocked from the Liturgical Calendar API"
+                "This website ({$originInfo->website}) is blocked from the Liturgical Calendar API: " . ( $reason ?? 'blocked' )
             );
         }
 
-        $this->installations->touch($installation['id'], $originInfo, $keyRow['id']);
+        try {
+            $this->installations->touch($installation['id'], $originInfo, $keyRow['id']);
+        } catch (\PDOException $e) {
+            $this->logDbFailure($e, $plainKey);
+        }
 
         $request  = $request
             ->withAttribute('client_key', $clientKey)
@@ -151,5 +179,18 @@ class ClientKeyMiddleware implements MiddlewareInterface
         $this->counters->addUsage($installation['id'], $keyRow['id'], new \DateTimeImmutable('now', new \DateTimeZone('UTC')));
 
         return $response;
+    }
+
+    /** Database failures fail open: log once per process (key prefix only) and serve the request anonymously. */
+    private function logDbFailure(\PDOException $e, ?string $plainKey): void
+    {
+        if (self::$dbFailureLogged) {
+            return;
+        }
+        self::$dbFailureLogged = true;
+        $this->logger?->warning('Client key database lookup failed; failing open', [
+            'key_prefix' => $plainKey !== null ? substr($plainKey, 0, self::KEY_PREFIX_LENGTH) : null,
+            'error'      => $e->getMessage(),
+        ]);
     }
 }
