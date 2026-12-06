@@ -43,16 +43,31 @@ final class JobsHealthBuildTest extends RepositoryTestCase
     public function testAnUnreadableScheduleIsUnavailableNotAnError(): void
     {
         Connection::close();
-        $result = $this->withoutEnv(['DB_HOST'], static function (): array {
+        // withoutEnv() restores both DB_HOST and DB_PORT afterwards, whatever they were.
+        $result = $this->withoutEnv(['DB_HOST', 'DB_PORT'], static function (): array {
             $_ENV['DB_HOST'] = '127.0.0.1';
             $_ENV['DB_PORT'] = '1';
-            try {
-                return JobsHealth::build();
-            } finally {
-                unset($_ENV['DB_PORT']);
-            }
+            return JobsHealth::build();
         });
 
         self::assertSame('unavailable', $result['status']);
+    }
+
+    /**
+     * The unreadable-schedule test points DB_PORT at a closed port. It must put the
+     * original value back, or every later test in the process connects to 5432.
+     */
+    public function testTheUnreadableScheduleTestRestoresDbPort(): void
+    {
+        // A sentinel value, then the original put back, so this test leaks nothing either.
+        $this->withoutEnv(['DB_PORT'], function (): void {
+            $_ENV['DB_PORT'] = '65000';
+            putenv('DB_PORT=65000');
+
+            $this->testAnUnreadableScheduleIsUnavailableNotAnError();
+
+            self::assertSame('65000', $_ENV['DB_PORT'] ?? null);
+            self::assertSame('65000', getenv('DB_PORT'));
+        });
     }
 }
