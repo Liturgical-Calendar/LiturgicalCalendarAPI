@@ -278,4 +278,198 @@ final class InstallationRepositoryTest extends RepositoryTestCase
         self::assertNotNull($again);
         self::assertFalse($again['created']);
     }
+
+    private function mintKey(string $component, string $version = '1'): string
+    {
+        return (string) ( new ClientKeyRepository(self::$pdo) )->generate($component, $version, 'test', null, 'cli')['record']['id'];
+    }
+
+    /** Registers a website on a key and returns its id. */
+    private function website(string $origin, string $keyId): string
+    {
+        $r = $this->repo->findOrRegister($this->origin($origin), $keyId, 100);
+        self::assertNotNull($r);
+        return $r['id'];
+    }
+
+    private function emptyTables(): void
+    {
+        self::$pdo->exec('TRUNCATE installation_client_keys, installation_usage_daily, installation_origins, installations, client_keys CASCADE');
+    }
+
+    public function testSummaryOfAnEmptyDatabaseIsAllZeros(): void
+    {
+        $this->emptyTables();
+        $s = $this->repo->summary(30);
+        self::assertSame(30, $s['days']);
+        self::assertSame(gmdate('Y-m-d', strtotime('-30 days')), $s['since']);
+        self::assertSame(['websites' => 0, 'blocked_websites' => 0, 'new_websites' => 0, 'active_websites' => 0, 'requests' => 0], $s['totals']);
+        self::assertSame([], $s['components']);
+    }
+
+    public function testAWebsiteCountsUnderEveryComponentItUsed(): void
+    {
+        $this->emptyTables();
+        $react1 = $this->mintKey('react');
+        $react2 = $this->mintKey('react');
+        $jq     = $this->mintKey('jquery');
+        $this->mintKey('idle');
+        $today = gmdate('Y-m-d');
+
+        // a: first seen with react, then with jQuery: counted under both from its first and last keys, without any usage rows
+        $a = $this->website('https://a.example.org', $react1);
+        self::$pdo->exec("UPDATE installations SET last_seen_at = now() - interval '1 hour'");
+        $this->repo->touch($a, $this->origin('https://a.example.org'), $jq);
+        // b: first seen with react1, used through react2: two react keys, still one react website
+        $b = $this->website('https://b.example.org', $react1);
+        $this->repo->addUsage($today, $b, $react2, 4);
+        // c: jQuery only, blocked
+        $c = $this->website('https://c.example.org', $jq);
+        $this->repo->addUsage($today, $c, $jq, 5);
+        $this->repo->block($c, 'admin', 'test');
+
+        $s = $this->repo->summary(30);
+        self::assertSame(3, $s['totals']['websites']);
+        self::assertSame(1, $s['totals']['blocked_websites']);
+        $by = array_column($s['components'], null, 'component');
+        self::assertSame(2, $by['react']['websites']);
+        self::assertSame(2, $by['jquery']['websites']);
+        self::assertSame(0, $by['idle']['websites']);
+        self::assertSame(['jquery', 'react', 'idle'], array_column($s['components'], 'component')); // websites desc, then name asc
+        self::assertSame(4, $by['react']['requests']);
+        self::assertSame(5, $by['jquery']['requests']);
+        self::assertSame(9, $s['totals']['requests']);
+    }
+
+    public function testWindowSeparatesNewActiveAndOldWebsites(): void
+    {
+        $this->emptyTables();
+        $key = $this->mintKey('react');
+        $old = $this->website('https://old.example.org', $key);
+        self::$pdo->exec("UPDATE installations SET first_seen_at = now() - interval '100 days', last_seen_at = now() - interval '100 days'");
+        $this->repo->addUsage((string) self::$pdo->query('SELECT (CURRENT_DATE - 50)::text')->fetchColumn(), $old, $key, 3);
+        $this->website('https://new.example.org', $key);
+
+        $s = $this->repo->summary(30);
+        self::assertSame(2, $s['totals']['websites']);
+        self::assertSame(1, $s['totals']['new_websites']);
+        self::assertSame(1, $s['totals']['active_websites']);
+        self::assertSame(0, $s['totals']['requests']);
+        $react = $s['components'][0];
+        self::assertSame([2, 1, 1, 0], [$react['websites'], $react['new_websites'], $react['active_websites'], $react['requests']]);
+        self::assertSame(3, $this->repo->summary(60)['totals']['requests']);
+        self::assertSame(2, $this->repo->summary(60)['components'][0]['active_websites']);
+    }
+
+    public function testRevokedKeysStillCountTheirWebsites(): void
+    {
+        $this->emptyTables();
+        $key = $this->mintKey('c');
+        $this->website('https://a.example.org', $key);
+        ( new ClientKeyRepository(self::$pdo) )->revoke($key, 'admin', 'test');
+
+        $row = array_column($this->repo->summary(30)['components'], null, 'component')['c'];
+        self::assertSame(0, $row['active_keys']);
+        self::assertSame(1, $row['websites']);
+        self::assertSame(['1'], $row['versions']);
+    }
+
+    public function testAKeyUsedBetweenTheFirstAndTheLatestStillCountsWithoutDailyCounts(): void
+    {
+        $this->emptyTables();
+        $react = $this->mintKey('react');
+        $jq    = $this->mintKey('jquery');
+        $vue   = $this->mintKey('vue');
+        $site  = $this->website('https://a.example.org', $react);
+        foreach ([$jq, $vue] as $key) {
+            self::$pdo->exec("UPDATE installations SET last_seen_at = now() - interval '1 hour'");
+            $this->repo->touch($site, $this->origin('https://a.example.org'), $key);
+        }
+
+        // No daily counts at all, as without Redis: jQuery is neither the first key nor the latest.
+        $by = array_column($this->repo->summary(30)['components'], null, 'component');
+        self::assertSame([1, 1, 1], [$by['react']['websites'], $by['jquery']['websites'], $by['vue']['websites']]);
+    }
+
+    public function testAKeySeenOnlyInTheDailyCountsCounts(): void
+    {
+        $this->emptyTables();
+        $react = $this->mintKey('react');
+        $jq    = $this->mintKey('jquery');
+        $site  = $this->website('https://a.example.org', $react);
+        $this->repo->addUsage(gmdate('Y-m-d'), $site, $jq, 2);
+
+        $by = array_column($this->repo->summary(30)['components'], null, 'component');
+        self::assertSame(1, $by['jquery']['websites']);
+        self::assertSame(1, $by['jquery']['active_websites']);
+    }
+
+    /**
+     * Daily counts are kept by UTC date, so the window must start on a UTC date too, whatever the session time zone.
+     * At any instant one of UTC+14 and UTC-12 is on another calendar date than UTC, so one of them catches a local bound.
+     */
+    public function testTheWindowStartsOnTheUtcDate(): void
+    {
+        try {
+            foreach (['Etc/GMT-14', 'Etc/GMT+12'] as $zone) {
+                self::$pdo->exec("SET timezone TO '{$zone}'");
+                self::assertSame(gmdate('Y-m-d', strtotime('-7 days')), $this->repo->summary(7)['since'], $zone);
+            }
+        } finally {
+            self::$pdo->exec("SET timezone TO 'Europe/Vatican'");
+        }
+    }
+
+    public function testTheUsageRoutesUseTheUtcWindowToo(): void
+    {
+        $site   = $this->website('https://a.example.org', $this->keyId);
+        $oldest = gmdate('Y-m-d', strtotime('-7 days'));
+        $before = gmdate('Y-m-d', strtotime('-8 days'));
+        $this->repo->addUsage($oldest, $site, $this->keyId, 1);
+        $this->repo->addUsage($before, $site, $this->keyId, 1);
+        try {
+            foreach (['Etc/GMT-14', 'Etc/GMT+12'] as $zone) {
+                self::$pdo->exec("SET timezone TO '{$zone}'");
+                self::assertSame([$oldest], array_column($this->repo->usageForClientKey($this->keyId, 7), 'day'), $zone);
+                self::assertSame([$oldest], array_column($this->repo->usageForInstallation($site, 7), 'day'), $zone);
+            }
+        } finally {
+            self::$pdo->exec("SET timezone TO 'Europe/Vatican'");
+        }
+    }
+
+    public function testNewWebsitesAreCountedFromUtcMidnight(): void
+    {
+        $this->emptyTables();
+        $key    = $this->mintKey('react');
+        $inside = $this->website('https://in.example.org', $key);
+        $out    = $this->website('https://out.example.org', $key);
+        $since  = gmdate('Y-m-d', strtotime('-7 days'));
+        $set    = self::$pdo->prepare('UPDATE installations SET first_seen_at = CAST(:at AS timestamptz) WHERE id = :id');
+        $set->execute(['at' => $since . ' 00:30:00+00', 'id' => $inside]);
+        $set->execute(['at' => gmdate('Y-m-d', strtotime('-8 days')) . ' 23:30:00+00', 'id' => $out]);
+        try {
+            foreach (['Etc/GMT-14', 'Etc/GMT+12', 'Europe/Vatican'] as $zone) {
+                self::$pdo->exec("SET timezone TO '{$zone}'");
+                $s = $this->repo->summary(7);
+                self::assertSame(1, $s['totals']['new_websites'], $zone);
+                self::assertSame(1, $s['components'][0]['new_websites'], $zone);
+            }
+        } finally {
+            self::$pdo->exec("SET timezone TO 'Europe/Vatican'");
+        }
+    }
+
+    public function testSummaryMatchesTheOpenApiSchema(): void
+    {
+        $this->website('https://a.example.org', $this->keyId);
+        $summary = $this->repo->summary(30);
+        self::assertNotSame([], $summary['components']);
+
+        /** @var \stdClass $openapi */
+        $openapi = json_decode((string) file_get_contents(dirname(__DIR__, 2) . '/jsondata/schemas/openapi.json'), false, 512, JSON_THROW_ON_ERROR);
+        $schema  = \Swaggest\JsonSchema\Schema::import($openapi->components->schemas->InstallationsSummaryResponse);
+        $schema->in(json_decode(json_encode($summary, JSON_THROW_ON_ERROR), false, 512, JSON_THROW_ON_ERROR));
+        self::addToAssertionCount(1);
+    }
 }

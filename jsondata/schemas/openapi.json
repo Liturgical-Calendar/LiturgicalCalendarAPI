@@ -5629,7 +5629,7 @@
           ],
           "summary": "Daily request counts of a client key",
           "operationId": "adminClientKeyUsage",
-          "description": "Daily request counts of a client key, summed over its websites. Counts are collected only when Redis is available. Requires admin role. Every mutation is recorded in the audit log.",
+          "description": "Daily request counts of a client key, summed over its websites. Counts are collected only when Redis is available. Days are UTC dates, and the window starts `days` days before today's UTC date. Requires admin role. Every mutation is recorded in the audit log.",
           "parameters": [
             {
               "name": "id",
@@ -5983,7 +5983,7 @@
           ],
           "summary": "Daily request counts of a website",
           "operationId": "adminWebsiteUsage",
-          "description": "Daily request counts of a website, per client key. Counts are collected only when Redis is available. Requires admin role. Every mutation is recorded in the audit log.",
+          "description": "Daily request counts of a website, per client key. Counts are collected only when Redis is available. Days are UTC dates, and the window starts `days` days before today's UTC date. Requires admin role. Every mutation is recorded in the audit log.",
           "parameters": [
             {
               "name": "id",
@@ -6027,6 +6027,59 @@
             },
             "404": {
               "$ref": "#/components/responses/NotFound404"
+            },
+            "422": {
+              "$ref": "#/components/responses/UnprocessableEntity422"
+            }
+          }
+        }
+      },
+      "/admin/installations/summary": {
+        "get": {
+          "tags": [
+            "Admin - Client Keys"
+          ],
+          "security": [
+            {
+              "BearerAuth": []
+            },
+            {
+              "CookieAuth": []
+            }
+          ],
+          "summary": "Totals of websites, and counts per component",
+          "operationId": "adminWebsitesSummary",
+          "description": "Totals of the websites recorded by client keys, and counts per component, for a window of recent days. A website counts under every component it was seen with, whether or not Redis is available. So a website using several components counts under each, and the component rows can add up to more than `totals.websites`. Request counts are collected only when Redis is available, and without them only a website's latest key makes its component active. The window starts at `since`, which is today's UTC date minus `days`, at 00:00 UTC. Requires admin role. Any method other than `GET` answers `405 Method Not Allowed`.",
+          "parameters": [
+            {
+              "name": "days",
+              "in": "query",
+              "required": false,
+              "description": "Length of the window in days, 1 to 365 (default 30)",
+              "schema": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 365,
+                "default": 30
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK: totals and counts per component",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/InstallationsSummaryResponse"
+                  }
+                }
+              }
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized401"
+            },
+            "403": {
+              "$ref": "#/components/responses/Forbidden403"
             },
             "422": {
               "$ref": "#/components/responses/UnprocessableEntity422"
@@ -18834,6 +18887,121 @@
         "required": [
           "client_key_id",
           "usage"
+        ]
+      },
+      "InstallationsSummaryResponse": {
+        "type": "object",
+        "description": "Totals of websites recorded by client keys, and counts per component (GET /admin/installations/summary).",
+        "properties": {
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 365,
+            "description": "Length of the window in days"
+          },
+          "since": {
+            "type": "string",
+            "format": "date",
+            "description": "First day of the window, a UTC date"
+          },
+          "totals": {
+            "type": "object",
+            "properties": {
+              "websites": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "All websites"
+              },
+              "blocked_websites": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Blocked websites"
+              },
+              "new_websites": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Websites first seen in the window"
+              },
+              "active_websites": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Websites seen in the window"
+              },
+              "requests": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Requests in the window (needs Redis)"
+              }
+            },
+            "required": [
+              "websites",
+              "blocked_websites",
+              "new_websites",
+              "active_websites",
+              "requests"
+            ],
+            "additionalProperties": false
+          },
+          "components": {
+            "type": "array",
+            "description": "One row per component that has keys, most websites first, then by name",
+            "items": {
+              "type": "object",
+              "properties": {
+                "component": {
+                  "type": "string"
+                },
+                "active_keys": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Keys neither deactivated nor revoked"
+                },
+                "versions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Component versions the keys were minted for"
+                },
+                "websites": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Websites seen with this component"
+                },
+                "active_websites": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Of those, seen with this component in the window"
+                },
+                "new_websites": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Of those, first seen in the window"
+                },
+                "requests": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Requests with this component's keys in the window (needs Redis)"
+                }
+              },
+              "required": [
+                "component",
+                "active_keys",
+                "versions",
+                "websites",
+                "active_websites",
+                "new_websites",
+                "requests"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "days",
+          "since",
+          "totals",
+          "components"
         ]
       }
     },
