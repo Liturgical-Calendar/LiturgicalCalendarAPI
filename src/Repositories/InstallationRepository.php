@@ -248,11 +248,19 @@ class InstallationRepository
         }
     }
 
-    public function addUsage(string $day, string $installationId, string $clientKeyId, int $count): void
+    /**
+     * Add `$count` to the day's usage row, creating it when needed. A vanished installation or client key (both
+     * can be deleted, which cascades to usage) is skipped rather than an error.
+     *
+     * @return bool False when the installation or the client key no longer exists and nothing was written.
+     */
+    public function addUsage(string $day, string $installationId, string $clientKeyId, int $count): bool
     {
         $stmt = $this->db->prepare(
             'INSERT INTO installation_usage_daily (installation_id, client_key_id, day, request_count)
-             VALUES (:installation_id, :client_key_id, :day, :count)
+             SELECT CAST(:installation_id AS uuid), CAST(:client_key_id AS uuid), CAST(:day AS date), :count
+             WHERE EXISTS (SELECT 1 FROM installations WHERE id = CAST(:installation_id AS uuid))
+               AND EXISTS (SELECT 1 FROM client_keys WHERE id = CAST(:client_key_id AS uuid))
              ON CONFLICT (installation_id, client_key_id, day)
              DO UPDATE SET request_count = installation_usage_daily.request_count + EXCLUDED.request_count'
         );
@@ -261,6 +269,8 @@ class InstallationRepository
         $stmt->bindValue('day', $day);
         $stmt->bindValue('count', $count, PDO::PARAM_INT);
         $stmt->execute();
+
+        return $stmt->rowCount() > 0;
     }
 
     /**

@@ -63,13 +63,13 @@ final class ClientUsageFlusherTest extends RepositoryTestCase
         $failing = new class (self::$pdo) extends InstallationRepository {
             public bool $failOnce = true;
 
-            public function addUsage(string $day, string $installationId, string $clientKeyId, int $count): void
+            public function addUsage(string $day, string $installationId, string $clientKeyId, int $count): bool
             {
                 if ($this->failOnce) {
                     $this->failOnce = false;
                     throw new \RuntimeException('db down');
                 }
-                parent::addUsage($day, $installationId, $clientKeyId, $count);
+                return parent::addUsage($day, $installationId, $clientKeyId, $count);
             }
         };
         $flusher = new ClientUsageFlusher($this->store, $failing);
@@ -99,11 +99,11 @@ final class ClientUsageFlusherTest extends RepositoryTestCase
                 parent::__construct($pdo);
             }
 
-            public function addUsage(string $day, string $installationId, string $clientKeyId, int $count): void
+            public function addUsage(string $day, string $installationId, string $clientKeyId, int $count): bool
             {
                 // A request arrives mid-flush: it lands in a fresh day key.
                 $this->store->hIncrBy('litcal:client-usage:' . $day, $this->field, 2);
-                parent::addUsage($day, $installationId, $clientKeyId, $count);
+                return parent::addUsage($day, $installationId, $clientKeyId, $count);
             }
         };
 
@@ -118,5 +118,50 @@ final class ClientUsageFlusherTest extends RepositoryTestCase
     public function testNothingToFlush(): void
     {
         self::assertSame(0, ( new ClientUsageFlusher($this->store, $this->repo) )->flush());
+    }
+
+    public function testBadAndOrphanFieldsAreSkippedAndTheRestFlushed(): void
+    {
+        $origin = SiteOrigin::fromHeader('https://gone.example.org');
+        self::assertNotNull($origin);
+        $gone = $this->repo->findOrRegister($origin, $this->keyId, 100);
+        self::assertNotNull($gone);
+        self::$pdo->exec("DELETE FROM installations WHERE id = '" . $gone['id'] . "'");
+
+        $key = 'litcal:client-usage:' . self::DAY;
+        $this->store->hIncrBy($key, 'not-a-uuid:' . $this->keyId, 1);
+        $this->store->hIncrBy($key, $gone['id'] . ':' . $this->keyId, 4);
+        $this->store->hIncrBy($key, $this->field(), 6);
+
+        $flusher = new ClientUsageFlusher($this->store, $this->repo);
+        self::assertSame(1, $flusher->flush());
+        self::assertSame(2, $flusher->skipped());
+        self::assertSame(6, $this->storedCount());
+        self::assertSame([], $this->store->keys('litcal:client-usage:*'));
+    }
+
+    public function testAFailingKeyDoesNotStopALaterDay(): void
+    {
+        $this->store->hIncrBy('litcal:client-usage:2026-12-04', $this->field(), 2);
+        $this->store->hIncrBy('litcal:client-usage:2026-12-05', $this->field(), 9);
+        $failing = new class (self::$pdo) extends InstallationRepository {
+            public function addUsage(string $day, string $installationId, string $clientKeyId, int $count): bool
+            {
+                if ($day === '2026-12-04') {
+                    throw new \RuntimeException('db down');
+                }
+
+                return parent::addUsage($day, $installationId, $clientKeyId, $count);
+            }
+        };
+
+        try {
+            ( new ClientUsageFlusher($this->store, $failing) )->flush();
+            self::fail('The first failure should be rethrown.');
+        } catch (\RuntimeException) {
+            // expected
+        }
+        self::assertSame(9, $this->storedCount());
+        self::assertCount(1, $this->store->keys('litcal:client-usage:flushing:*'));
     }
 }

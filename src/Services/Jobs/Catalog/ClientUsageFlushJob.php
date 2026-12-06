@@ -25,6 +25,7 @@ final class ClientUsageFlushJob implements Job
 
             return;
         }
-        $context->say(sprintf('client-usage-flush rows=%d', $this->flusher->flush()));
+        $rows = $this->flusher->flush();
+        $context->say(sprintf('client-usage-flush rows=%d skipped=%d', $rows, $this->flusher->skipped()));
     }
 }
