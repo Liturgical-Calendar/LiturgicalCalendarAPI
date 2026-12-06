@@ -175,10 +175,11 @@ class ApiKeyRateLimitMiddleware implements MiddlewareInterface
         $trustProxy      = getenv('TRUST_PROXY_HEADERS') ?: ( $_ENV['TRUST_PROXY_HEADERS'] ?? 'false' );
         $trustProxy      = filter_var($trustProxy, FILTER_VALIDATE_BOOLEAN);
 
-        $perIpEnv   = getenv('CLIENT_KEY_PER_IP_LIMIT') ?: ( $_ENV['CLIENT_KEY_PER_IP_LIMIT'] ?? '' );
-        $perIp      = is_numeric($perIpEnv) ? (int) $perIpEnv : 300;
+        $perIpEnv = getenv('CLIENT_KEY_PER_IP_LIMIT') ?: ( $_ENV['CLIENT_KEY_PER_IP_LIMIT'] ?? '' );
+        // Like CLIENT_KEY_REGISTRATION_CAP: anything below 1 would refuse every keyed request, so it means the default.
+        $perIp      = is_numeric($perIpEnv) && (int) $perIpEnv >= 1 ? (int) $perIpEnv : 300;
         $perSiteEnv = getenv('CLIENT_KEY_PER_SITE_LIMIT') ?: ( $_ENV['CLIENT_KEY_PER_SITE_LIMIT'] ?? '' );
-        $perSite    = is_numeric($perSiteEnv) ? (int) $perSiteEnv : 20000;
+        $perSite    = is_numeric($perSiteEnv) && (int) $perSiteEnv >= 1 ? (int) $perSiteEnv : 20000;
 
         return new self(
             $defaultLimit,

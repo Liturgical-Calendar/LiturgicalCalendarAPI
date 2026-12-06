@@ -7,6 +7,8 @@ namespace LiturgicalCalendar\Tests\Http;
 use LiturgicalCalendar\Api\Http\Exception\TooManyRequestsException;
 use LiturgicalCalendar\Api\Http\Middleware\ApiKeyRateLimitMiddleware;
 use LiturgicalCalendar\Api\Services\ClientKeys\ClientKeyCounters;
+use LiturgicalCalendar\Tests\Support\InMemoryKeyValueStore;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Nyholm\Psr7\Response;
 use Nyholm\Psr7\ServerRequest;
 use PHPUnit\Framework\TestCase;
@@ -374,5 +376,44 @@ final class ApiKeyRateLimitMiddlewareTest extends TestCase
         $request    = ( new ServerRequest('GET', '/calendar', [], null, '1.1', ['REMOTE_ADDR' => '203.0.113.11']) );
         $this->assertSame(200, $middleware->process($request, $this->okHandler)->getStatusCode());
         $this->assertSame(0, $counters->calls);
+    }
+
+    /** @return array<string, array{string}> */
+    public static function invalidLimits(): array
+    {
+        return ['zero' => ['0'], 'negative' => ['-5'], 'not a number' => ['lots']];
+    }
+
+    #[DataProvider('invalidLimits')]
+    public function testOutOfRangeClientKeyLimitsFallBackToTheDefaults(string $value): void
+    {
+        $names  = ['CLIENT_KEY_PER_IP_LIMIT', 'CLIENT_KEY_PER_SITE_LIMIT', 'RATE_LIMIT_STORAGE_PATH'];
+        $backup = [];
+        foreach ($names as $name) {
+            $backup[$name] = [$_ENV[$name] ?? null, getenv($name)];
+        }
+        try {
+            foreach (['CLIENT_KEY_PER_IP_LIMIT', 'CLIENT_KEY_PER_SITE_LIMIT'] as $name) {
+                $_ENV[$name] = $value;
+                putenv($name . '=' . $value);
+            }
+            $_ENV['RATE_LIMIT_STORAGE_PATH'] = $this->storagePath;
+            putenv('RATE_LIMIT_STORAGE_PATH=' . $this->storagePath);
+
+            $response = ApiKeyRateLimitMiddleware::fromEnv(new InMemoryKeyValueStore())
+                ->process($this->clientRequest('203.0.113.20'), $this->okHandler);
+
+            $this->assertSame(200, $response->getStatusCode());
+            $this->assertSame('300', $response->getHeaderLine('X-RateLimit-Limit'));
+        } finally {
+            foreach ($backup as $name => [$env, $process]) {
+                if ($env === null) {
+                    unset($_ENV[$name]);
+                } else {
+                    $_ENV[$name] = $env;
+                }
+                putenv($process === false ? $name : $name . '=' . $process);
+            }
+        }
     }
 }
