@@ -62,4 +62,17 @@ final class RedisKeyValueStoreTest extends TestCase
         $this->store->del($b);
         $this->assertFalse($this->store->exists($b));
     }
+
+    public function testExpireOnMissingKeyIsANoOp(): void
+    {
+        $k = $this->prefix . 'missing';
+        $this->store->expire($k, 60);
+        $this->assertFalse($this->store->exists($k));
+    }
+
+    public function testRenameOfMissingSourceReturnsFalse(): void
+    {
+        $this->assertFalse($this->store->rename($this->prefix . 'nope', $this->prefix . 'dest'));
+        $this->assertFalse($this->store->exists($this->prefix . 'dest'));
+    }
 }

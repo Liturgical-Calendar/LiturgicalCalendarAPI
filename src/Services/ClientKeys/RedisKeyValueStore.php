@@ -32,7 +32,7 @@ final class RedisKeyValueStore implements KeyValueStore
 
     public function expire(string $key, int $seconds): void
     {
-        $this->run(fn (): mixed => $this->redis->expire($key, $seconds), 'EXPIRE');
+        $this->run(fn (): mixed => $this->redis->expire($key, $seconds), 'EXPIRE', true);
     }
 
     public function hIncrBy(string $key, string $field, int $by): int
@@ -76,14 +76,21 @@ final class RedisKeyValueStore implements KeyValueStore
     public function rename(string $from, string $to): bool
     {
         try {
-            return $this->redis->rename($from, $to) !== false;
-        } catch (\RedisException $e) {
-            // RENAME on a missing source is an error reply: tell it apart from a dead connection.
-            if (stripos($e->getMessage(), 'no such key') !== false) {
-                return false;
+            $this->redis->clearLastError();
+            if ($this->redis->rename($from, $to) !== false) {
+                return true;
             }
+            $error = $this->redis->getLastError();
+        } catch (\RedisException $e) {
             throw new KeyValueStoreException('RENAME failed: ' . $e->getMessage(), 0, $e);
         }
+
+        // phpredis returns false for an error reply; only "no such key" means the source was missing.
+        if (is_string($error) && stripos($error, 'no such key') !== false) {
+            return false;
+        }
+
+        throw new KeyValueStoreException('RENAME failed: ' . ( $error ?? 'unknown error' ));
     }
 
     public function keys(string $pattern): array
@@ -92,11 +99,15 @@ final class RedisKeyValueStore implements KeyValueStore
         $iterator = null;
         try {
             do {
+                $this->redis->clearLastError();
                 $batch = $this->redis->scan($iterator, $pattern, 100);
                 if (is_array($batch)) {
                     foreach ($batch as $key) {
                         $found[] = (string) $key;
                     }
+                } elseif (( $error = $this->redis->getLastError() ) !== null) {
+                    // false with no error is just the final, empty batch.
+                    throw new KeyValueStoreException('SCAN failed: ' . $error);
                 }
             } while ($iterator !== 0 && $iterator !== null);
         } catch (\RedisException $e) {
@@ -107,18 +118,25 @@ final class RedisKeyValueStore implements KeyValueStore
     }
 
     /**
+     * phpredis returns false for an error reply (setting getLastError()) and throws only on connection or protocol
+     * failures. A false therefore means failure, unless `$falseIsResult` and no error is recorded.
+     *
      * @param callable(): mixed $call
      * @throws KeyValueStoreException
      */
-    private function run(callable $call, string $command): mixed
+    private function run(callable $call, string $command, bool $falseIsResult = false): mixed
     {
         try {
+            $this->redis->clearLastError();
             $result = $call();
+            if ($result === false) {
+                $error = $this->redis->getLastError();
+                if ($error !== null || !$falseIsResult) {
+                    throw new KeyValueStoreException($command . ' failed: ' . ( $error ?? 'returned false' ));
+                }
+            }
         } catch (\RedisException $e) {
             throw new KeyValueStoreException($command . ' failed: ' . $e->getMessage(), 0, $e);
-        }
-        if ($result === false) {
-            throw new KeyValueStoreException($command . ' returned false');
         }
 
         return $result;

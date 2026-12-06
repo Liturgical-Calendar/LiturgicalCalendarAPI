@@ -45,6 +45,7 @@ final class InMemoryKeyValueStore implements KeyValueStore
     public function expire(string $key, int $seconds): void
     {
         $this->guard();
+        // No-op for a missing key, like Redis.
         if ($this->exists($key)) {
             $this->ttls[$key] = $seconds;
         }

@@ -1,0 +1,36 @@
+<?php
+
+declare(strict_types=1);
+
+namespace LiturgicalCalendar\Tests\Services\ClientKeys;
+
+use LiturgicalCalendar\Api\Services\ClientKeys\KeyValueStoreException;
+use LiturgicalCalendar\Tests\Support\InMemoryKeyValueStore;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\TestCase;
+
+#[CoversClass(InMemoryKeyValueStore::class)]
+final class InMemoryKeyValueStoreTest extends TestCase
+{
+    public function testExpireOnMissingKeyIsANoOp(): void
+    {
+        $store = new InMemoryKeyValueStore();
+        $store->expire('missing', 60);
+
+        $this->assertFalse($store->exists('missing'));
+        $this->assertNull($store->ttl('missing'));
+    }
+
+    public function testRenameOfMissingSourceReturnsFalse(): void
+    {
+        $this->assertFalse(( new InMemoryKeyValueStore() )->rename('a', 'b'));
+    }
+
+    public function testFailAllThrows(): void
+    {
+        $store = new InMemoryKeyValueStore();
+        $store->failAll(true);
+        $this->expectException(KeyValueStoreException::class);
+        $store->expire('a', 1);
+    }
+}

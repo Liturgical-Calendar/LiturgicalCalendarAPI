@@ -13,7 +13,11 @@ interface KeyValueStore
     /** @throws KeyValueStoreException */
     public function incr(string $key): int;
 
-    /** @throws KeyValueStoreException */
+    /**
+     * A no-op when the key does not exist.
+     *
+     * @throws KeyValueStoreException
+     */
     public function expire(string $key, int $seconds): void;
 
     /** @throws KeyValueStoreException */
