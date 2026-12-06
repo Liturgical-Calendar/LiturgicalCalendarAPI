@@ -18672,7 +18672,7 @@
             "type": "array",
             "description": "Exact origins the website was seen under",
             "items": {
-              "type": "object"
+              "type": "string"
             }
           }
         },

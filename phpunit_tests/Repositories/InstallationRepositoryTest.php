@@ -200,4 +200,22 @@ final class InstallationRepositoryTest extends RepositoryTestCase
         self::assertCount(1, $this->repo->list([], 1, 1));
         self::assertCount(0, $this->repo->list(['first_seen_since' => '2999-01-01T00:00:00+00:00']));
     }
+
+    /**
+     * The admin list returns `origins` as plain strings, so the OpenAPI `Website` schema must say so: an object-item
+     * schema would reject every real response and generate wrong client types.
+     */
+    public function testListedOriginsMatchTheOpenApiWebsiteSchema(): void
+    {
+        $r = $this->repo->findOrRegister($this->origin('https://a.example.org'), $this->keyId, 10);
+        self::assertNotNull($r);
+
+        $rows = $this->repo->list([]);
+        self::assertSame(['https://a.example.org'], $rows[0]['origins']);
+
+        /** @var array{components: array{schemas: array{Website: array{properties: array{origins: array{items: array{type: string}}}}}}} $openapi */
+        $openapi = json_decode((string) file_get_contents(dirname(__DIR__, 2) . '/jsondata/schemas/openapi.json'), true, 512, JSON_THROW_ON_ERROR);
+        $type    = $openapi['components']['schemas']['Website']['properties']['origins']['items']['type'];
+        self::assertSame('string', $type);
+    }
 }
