@@ -132,7 +132,8 @@ holds across its origins and across component releases.
 
 **Blocking.** A blocked website is refused with `403` and a JSON problem body naming the reason, for every request
 whose `Origin` has that website's host, with or without a client key: otherwise the site could just drop the key.
-This is the only new error a caller can get. The check runs on every request with a public `Origin`, so the blocked-host set is
+For a request without a key this is the only new error; a keyed request can also get `429` from the client-key limits
+(below). The check runs on every request with a public `Origin`, so the blocked-host set is
 cached (Redis set, or APCu; builder's call), not queried per request. *(My calls:)* the block applies on the routes the
 key check runs on; `OPTIONS` preflights are never blocked, so the browser makes the real request and the page's code can
 read the `403` body (which carries the usual CORS headers); with no database configured there are no installations and

@@ -28,7 +28,9 @@ PHPUnit 12, PHPStan level 10, phpcs.
   and port ignored.
 - The key counts on `GET`, `HEAD`, `POST` (every `POST` on the key-checked routes is a read); `PUT`, `PATCH`, `DELETE`
   ignore it. Key-checked routes are all but `auth`, `admin`, `applications`, `_ops`, `health`.
-- The only new error for any caller is `403` for a blocked website. `OPTIONS` is never blocked and never counted.
+- A request without a key gets one new error only: `403` for a blocked website. A keyed request can also get `429`
+  when its website exceeds `CLIENT_KEY_PER_SITE_LIMIT` or its visitor exceeds `CLIENT_KEY_PER_IP_LIMIT`.
+  `OPTIONS` is never blocked and never counted.
 - Without Redis: no per-site ceiling, no usage counts (each logged once per process); everything else works.
 - Last-seen updates are throttled to once a minute: `… WHERE last_seen_at < now() - interval '1 minute'`.
 - Repositories are not `final` (middleware tests stub them). Every new class passes `composer analyse` and
