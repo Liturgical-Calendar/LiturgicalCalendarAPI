@@ -22,6 +22,7 @@ final class JobCatalogTest extends TestCase
             'outbox-consumer'         => [JobKind::STREAM, null, null, false],
             'publish-consumer'        => [JobKind::STREAM, null, null, false],
             'outbox-backstop'         => [JobKind::INTERVAL, 300, 240, false],
+            'client-usage-flush'      => [JobKind::INTERVAL, 300, 240, false],
             'publish-backstop'        => [JobKind::INTERVAL, 60, 900, false],
             'merge-poll'              => [JobKind::INTERVAL, 60, 300, false],
             'wider-region-membership' => [JobKind::INTERVAL, 86400, 900, true],
@@ -49,7 +50,7 @@ final class JobCatalogTest extends TestCase
             foreach (['DB_HOST', 'OPENFGA_API_URL', 'REDIS_HOST', 'REDIS_SOCKET', 'GITHUB_APP_ID'] as $key) {
                 unset($_ENV[$key]);
             }
-            self::assertCount(8, JobCatalog::default()->all());
+            self::assertCount(9, JobCatalog::default()->all());
         } finally {
             $_ENV = $env;
         }
