@@ -373,4 +373,17 @@ final class InstallationRepositoryTest extends RepositoryTestCase
         self::assertSame(1, $row['websites']);
         self::assertSame(['1'], $row['versions']);
     }
+
+    public function testSummaryMatchesTheOpenApiSchema(): void
+    {
+        $this->website('https://a.example.org', $this->keyId);
+        $summary = $this->repo->summary(30);
+        self::assertNotSame([], $summary['components']);
+
+        /** @var \stdClass $openapi */
+        $openapi = json_decode((string) file_get_contents(dirname(__DIR__, 2) . '/jsondata/schemas/openapi.json'), false, 512, JSON_THROW_ON_ERROR);
+        $schema  = \Swaggest\JsonSchema\Schema::import($openapi->components->schemas->InstallationsSummaryResponse);
+        $schema->in(json_decode(json_encode($summary, JSON_THROW_ON_ERROR), false, 512, JSON_THROW_ON_ERROR));
+        self::addToAssertionCount(1);
+    }
 }

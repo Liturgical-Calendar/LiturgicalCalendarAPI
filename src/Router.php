@@ -712,6 +712,7 @@ class Router
                     } elseif ($adminRoute === 'installations') {
                         // Websites recorded by client keys (#1090)
                         // GET  /admin/installations                - List websites
+                        // GET  /admin/installations/summary        - Totals and per-component counts
                         // POST /admin/installations/{id}/block     - Block a website
                         // POST /admin/installations/{id}/unblock   - Unblock it
                         // POST /admin/installations/bulk-block     - Block a key's websites first seen in a time range
