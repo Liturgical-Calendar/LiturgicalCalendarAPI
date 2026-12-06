@@ -1,0 +1,217 @@
+<?php
+
+declare(strict_types=1);
+
+namespace LiturgicalCalendar\Tests\Http;
+
+use LiturgicalCalendar\Api\Http\Exception\ForbiddenException;
+use LiturgicalCalendar\Api\Http\Exception\TooManyRequestsException;
+use LiturgicalCalendar\Api\Http\Middleware\ClientKeyMiddleware;
+use LiturgicalCalendar\Api\Repositories\ClientKeyRepository;
+use LiturgicalCalendar\Api\Repositories\InstallationRepository;
+use LiturgicalCalendar\Api\Services\ClientKeys\BlockedHostCache;
+use LiturgicalCalendar\Api\Services\ClientKeys\ClientKeyCounters;
+use Nyholm\Psr7\Response;
+use Nyholm\Psr7\ServerRequest;
+use PHPUnit\Framework\TestCase;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
+use Psr\Http\Server\RequestHandlerInterface;
+
+final class ClientKeyMiddlewareTest extends TestCase
+{
+    private const KEY = 'litclient_live_0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
+
+    /** @var array<string, mixed>|null */
+    private ?array $keyRow;
+    /** @var array{id: string, is_blocked: bool, created: bool}|null */
+    private ?array $installRow;
+    private ?string $blockReason = null;
+    private object $counters;
+
+    protected function setUp(): void
+    {
+        $this->keyRow      = ['id' => 'key-1', 'environment' => 'live', 'component' => 'web', 'component_version' => '1.0', 'registration_cap_per_hour' => null];
+        $this->installRow  = ['id' => 'inst-1', 'is_blocked' => false, 'created' => true];
+        $this->blockReason = null;
+        $this->counters    = new class implements ClientKeyCounters {
+            /** @var list<array{string, string}> */
+            public array $calls = [];
+
+            public function incrementSite(string $installationId, \DateTimeImmutable $now): ?int
+            {
+                return null;
+            }
+
+            public function addUsage(string $installationId, string $clientKeyId, \DateTimeImmutable $now): void
+            {
+                $this->calls[] = [$installationId, $clientKeyId];
+            }
+        };
+    }
+
+    private function middleware(string $env = 'development', ?InstallationRepository $installs = null): ClientKeyMiddleware
+    {
+        $keys = $this->createStub(ClientKeyRepository::class);
+        $keys->method('findActive')->willReturn($this->keyRow);
+        $installs ??= $this->createStub(InstallationRepository::class);
+        $installs->method('findOrRegister')->willReturn($this->installRow);
+        $blocked = $this->createStub(BlockedHostCache::class);
+        $blocked->method('reasonFor')->willReturnCallback(fn(string $w): ?string => $this->blockReason);
+
+        return new ClientKeyMiddleware($keys, $installs, $blocked, $this->counters, $env, 200);
+    }
+
+    private function capture(): RequestHandlerInterface
+    {
+        return new class implements RequestHandlerInterface {
+            public ?ServerRequestInterface $captured = null;
+
+            public function handle(ServerRequestInterface $request): ResponseInterface
+            {
+                $this->captured = $request;
+
+                return new Response(200);
+            }
+        };
+    }
+
+    private function request(string $method = 'GET', ?string $origin = 'https://www.example.org', bool $key = true): ServerRequestInterface
+    {
+        $r = new ServerRequest($method, 'http://localhost/calendar');
+        if ($key) {
+            $r = $r->withQueryParams(['client_key' => self::KEY]);
+        }
+        return $origin !== null ? $r->withHeader('Origin', $origin) : $r;
+    }
+
+    public function testNoClientKeyPassesThrough(): void
+    {
+        $h = $this->capture();
+        $this->middleware()->process($this->request('GET', 'https://example.org', false), $h);
+        $this->assertNull($h->captured?->getAttribute('client_key'));
+        $this->assertSame([], $this->counters->calls);
+    }
+
+    public function testValidKeyFromPublicOriginAttachesInstallation(): void
+    {
+        $h        = $this->capture();
+        $installs = $this->createMock(InstallationRepository::class);
+        $installs->method('findOrRegister')->willReturn($this->installRow);
+        $installs->expects($this->once())->method('touch');
+        $this->middleware('development', $installs)->process($this->request(), $h);
+        $this->assertSame(['id' => 'key-1', 'component' => 'web', 'component_version' => '1.0'], $h->captured?->getAttribute('client_key'));
+        $this->assertSame(['id' => 'inst-1', 'host' => 'example.org', 'origin' => 'https://www.example.org'], $h->captured?->getAttribute('installation'));
+        $this->assertSame([['inst-1', 'key-1']], $this->counters->calls);
+    }
+
+    public function testUnknownKeyContinuesAnonymously(): void
+    {
+        $this->keyRow = null;
+        $h            = $this->capture();
+        $this->middleware()->process($this->request(), $h);
+        $this->assertNotNull($h->captured);
+        $this->assertNull($h->captured->getAttribute('client_key'));
+    }
+
+    public function testTestKeyIgnoredInProduction(): void
+    {
+        $this->keyRow['environment'] = 'test';
+        $h                           = $this->capture();
+        $this->middleware('production')->process($this->request(), $h);
+        $this->assertNull($h->captured?->getAttribute('client_key'));
+    }
+
+    public function testLocalhostGetsClientKeyButNoInstallation(): void
+    {
+        $h = $this->capture();
+        $this->middleware()->process($this->request('GET', 'http://localhost:3000'), $h);
+        $this->assertNotNull($h->captured?->getAttribute('client_key'));
+        $this->assertNull($h->captured->getAttribute('installation'));
+        $this->assertSame([], $this->counters->calls);
+    }
+
+    public function testMissingOrNullOriginContinuesAnonymously(): void
+    {
+        foreach ([null, 'null'] as $origin) {
+            $h = $this->capture();
+            $this->middleware()->process($this->request('GET', $origin), $h);
+            $this->assertNotNull($h->captured);
+            $this->assertNull($h->captured->getAttribute('client_key'));
+            $this->assertNull($h->captured->getAttribute('installation'));
+        }
+    }
+
+    public function testRegistrationCapContinuesAnonymously(): void
+    {
+        $this->installRow = null;
+        $h                = $this->capture();
+        $this->middleware()->process($this->request(), $h);
+        $this->assertNotNull($h->captured);
+        $this->assertNull($h->captured->getAttribute('installation'));
+        $this->assertNull($h->captured->getAttribute('client_key'));
+        $this->assertSame([], $this->counters->calls);
+    }
+
+    public function testBlockedWebsiteGets403WithOrWithoutKey(): void
+    {
+        $this->blockReason = 'abuse';
+        foreach ([true, false] as $withKey) {
+            try {
+                $this->middleware()->process($this->request('GET', 'https://example.org', $withKey), $this->capture());
+                $this->fail('Expected ForbiddenException');
+            } catch (ForbiddenException $e) {
+                $this->assertStringContainsString('example.org', $e->getMessage());
+                $this->assertStringContainsString('abuse', $e->getMessage());
+            }
+        }
+    }
+
+    public function testStaleCacheBlockedInstallationGets403(): void
+    {
+        $this->installRow = ['id' => 'inst-1', 'is_blocked' => true, 'created' => false];
+        $this->expectException(ForbiddenException::class);
+        $this->middleware()->process($this->request(), $this->capture());
+    }
+
+    public function testPreflightFromBlockedWebsitePasses(): void
+    {
+        $this->blockReason = 'abuse';
+        $h                 = $this->capture();
+        $this->middleware()->process($this->request('OPTIONS'), $h);
+        $this->assertNotNull($h->captured);
+        $this->assertSame([], $this->counters->calls);
+    }
+
+    public function testSecretKeyWinsOverClientKey(): void
+    {
+        $h = $this->capture();
+        $this->middleware()->process($this->request()->withAttribute('api_key', ['id' => 1]), $h);
+        $this->assertNull($h->captured?->getAttribute('client_key'));
+        $this->assertSame([], $this->counters->calls);
+    }
+
+    public function testPutIgnoresClientKey(): void
+    {
+        $h = $this->capture();
+        $this->middleware()->process($this->request('PUT'), $h);
+        $this->assertNull($h->captured?->getAttribute('client_key'));
+        $this->assertSame([], $this->counters->calls);
+    }
+
+    public function testUsageCountedOnlyAfterHandlerReturns(): void
+    {
+        $throwing = new class implements RequestHandlerInterface {
+            public function handle(ServerRequestInterface $request): ResponseInterface
+            {
+                throw new TooManyRequestsException();
+            }
+        };
+        try {
+            $this->middleware()->process($this->request(), $throwing);
+            $this->fail('Expected TooManyRequestsException');
+        } catch (TooManyRequestsException) {
+            $this->assertSame([], $this->counters->calls);
+        }
+    }
+}
