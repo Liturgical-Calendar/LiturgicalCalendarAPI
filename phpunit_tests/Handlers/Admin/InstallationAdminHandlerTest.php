@@ -68,6 +68,40 @@ final class InstallationAdminHandlerTest extends AbstractHandlerTestCase
         self::assertSame('a.test', $this->decodeJsonBody($response)['installations'][0]['host']);
     }
 
+    public function testListAcceptsJavaScriptIsoStrings(): void
+    {
+        $this->installations->expects(self::once())->method('list')
+            ->with([
+                'first_seen_since' => '2026-12-01T00:00:00.000000+00:00',
+                'first_seen_until' => '2026-12-02T10:20:30.123000+00:00',
+            ], 100, 0)
+            ->willReturn([]);
+        $this->handler()->handle($this->withOidcUser($this->requestFor(
+            'GET',
+            '/admin/installations?first_seen_since=2026-12-01T00:00:00.000Z&first_seen_until=' . rawurlencode('2026-12-02T10:20:30.123Z')
+        )));
+    }
+
+    public function testBulkBlockAcceptsFractionalSecondsButNotRolledOverDates(): void
+    {
+        $this->keys->method('getById')->willReturn(['id' => self::KEY]);
+        $this->installations->expects(self::once())->method('bulkBlock')->willReturn(0);
+        $this->handler()->handle($this->post('/admin/installations/bulk-block', [
+            'client_key_id' => self::KEY,
+            'from'          => '2026-12-01T00:00:00.000Z',
+            'until'         => '2026-12-02T00:00:00.5+01:00',
+            'reason'        => 'burst',
+        ]));
+
+        $this->expectException(UnprocessableContentException::class);
+        $this->handler()->handle($this->post('/admin/installations/bulk-block', [
+            'client_key_id' => self::KEY,
+            'from'          => '2026-02-30T00:00:00.000Z',
+            'until'         => '2026-03-05T00:00:00.000Z',
+            'reason'        => 'burst',
+        ]));
+    }
+
     public function testListRejectsBadDatesAndLimit(): void
     {
         try {

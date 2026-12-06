@@ -167,7 +167,7 @@ final class InstallationAdminHandler extends AbstractHandler
         }
         foreach (['first_seen_since', 'first_seen_until'] as $field) {
             if (isset($q[$field]) && $q[$field] !== '') {
-                $filters[$field] = $this->parseRfc3339($q[$field], $field)->format(\DATE_ATOM);
+                $filters[$field] = $this->parseRfc3339($q[$field], $field)->format('Y-m-d\\TH:i:s.uP');
             }
         }
 

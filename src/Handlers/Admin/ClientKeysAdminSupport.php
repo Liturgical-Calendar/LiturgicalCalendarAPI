@@ -95,15 +95,23 @@ trait ClientKeysAdminSupport
         return $reason;
     }
 
+    /**
+     * An RFC 3339 date-time with an offset or `Z`, with or without fractional seconds (JavaScript's `toISOString()` sends
+     * `2026-12-01T00:00:00.000Z`). Dates that would roll over (`2026-02-30`) are refused.
+     */
     private function parseRfc3339(mixed $value, string $field): \DateTimeImmutable
     {
-        $date = is_string($value) ? \DateTimeImmutable::createFromFormat(\DATE_ATOM, $value) : false;
-        $err  = \DateTimeImmutable::getLastErrors();
-        if ($date === false || ( $err !== false && ( $err['warning_count'] > 0 || $err['error_count'] > 0 ) )) {
-            throw new UnprocessableContentException(sprintf('"%s" must be an RFC 3339 date-time, e.g. 2026-12-01T00:00:00+00:00', $field));
+        if (is_string($value)) {
+            foreach ([\DATE_ATOM, 'Y-m-d\\TH:i:s.uP'] as $format) {
+                $date = \DateTimeImmutable::createFromFormat($format, $value);
+                $err  = \DateTimeImmutable::getLastErrors();
+                if ($date !== false && ( $err === false || ( $err['warning_count'] === 0 && $err['error_count'] === 0 ) )) {
+                    return $date;
+                }
+            }
         }
 
-        return $date;
+        throw new UnprocessableContentException(sprintf('"%s" must be an RFC 3339 date-time, e.g. 2026-12-01T00:00:00+00:00', $field));
     }
 
     private function parseDays(ServerRequestInterface $request): int
