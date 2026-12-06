@@ -13,6 +13,8 @@ use PDO;
  */
 class InstallationRepository
 {
+    use TransactionalTrait;
+
     private const COLUMNS = 'id, host, first_client_key_id, last_client_key_id, first_seen_at, last_seen_at,
         is_blocked, blocked_at, blocked_by, blocked_reason';
 
@@ -239,41 +241,6 @@ class InstallationRepository
         $row['origins']    = $this->originsOf($id);
 
         return $row;
-    }
-
-    /**
-     * Run `$fn` inside one transaction on this repository's connection: committed when it returns, rolled back
-     * (and the exception rethrown) when it throws. When the connection is already in a transaction, `$fn` joins it
-     * and the caller keeps ownership of the commit.
-     *
-     * @template T
-     * @param callable(): T $fn
-     * @return T
-     */
-    public function transactional(callable $fn): mixed
-    {
-        return $this->db->inTransaction() ? $fn() : $this->inNewTransaction($fn);
-    }
-
-    /**
-     * @template T
-     * @param callable(): T $fn
-     * @return T
-     */
-    private function inNewTransaction(callable $fn): mixed
-    {
-        $this->db->beginTransaction();
-        try {
-            $result = $fn();
-            $this->db->commit();
-
-            return $result;
-        } catch (\Throwable $e) {
-            if ($this->db->inTransaction()) {
-                $this->db->rollBack();
-            }
-            throw $e;
-        }
     }
 
     /**

@@ -37,6 +37,8 @@ final class InstallationAdminHandlerTest extends AbstractHandlerTestCase
         $this->keys          = $this->createMock(ClientKeyRepository::class);
         $this->cache         = $this->createMock(BlockedHostCache::class);
         $this->audit         = $this->createMock(AuditLogRepository::class);
+        // Mutations run inside the repository's transaction: the double runs the callback and passes on its result.
+        $this->installations->method('transactional')->willReturnCallback(static fn (callable $fn): mixed => $fn());
     }
 
     private function handler(): InstallationAdminHandler

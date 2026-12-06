@@ -26,6 +26,9 @@ use Psr\Http\Message\ServerRequestInterface;
  * - POST /admin/client-keys                  (mint; plaintext returned once)
  * - POST /admin/client-keys/{id}/revoke
  * - GET  /admin/client-keys/{id}/usage?days=
+ *
+ * Each mutation commits together with its audit_log row. The repositories must therefore share one connection, as
+ * they do by default (`Connection::getInstance()`).
  */
 final class ClientKeyAdminHandler extends AbstractHandler
 {
@@ -141,13 +144,19 @@ final class ClientKeyAdminHandler extends AbstractHandler
             throw new UnprocessableContentException('"notes" must be a string');
         }
 
-        $minted = $this->keys()->generate($component, $version, $env, $notes, $adminId);
-        $id     = is_string($minted['record']['id'] ?? null) ? $minted['record']['id'] : null;
-        $this->audit()->log($adminId, 'client_key.mint', 'client_key', $id, [
-            'component'         => $component,
-            'component_version' => $version,
-            'environment'       => $env,
-        ]);
+        // The key and its audit row commit together: a failed audit must not leave a stored key whose plaintext was
+        // never delivered.
+        $minted = $this->keys()->transactional(function () use ($component, $version, $env, $notes, $adminId): array {
+            $minted = $this->keys()->generate($component, $version, $env, $notes, $adminId);
+            $id     = is_string($minted['record']['id'] ?? null) ? $minted['record']['id'] : null;
+            $this->audit()->log($adminId, 'client_key.mint', 'client_key', $id, [
+                'component'         => $component,
+                'component_version' => $version,
+                'environment'       => $env,
+            ]);
+
+            return $minted;
+        });
 
         return $this->encodeResponseBody($response, ['key' => $minted['key'], 'record' => $minted['record']], StatusCode::CREATED);
     }
@@ -158,10 +167,12 @@ final class ClientKeyAdminHandler extends AbstractHandler
         $reason = $this->requireReason($this->bodyOf($request));
         $this->requireKey($id);
 
-        if (!$this->keys()->revoke($id, $adminId, $reason)) {
-            throw new ConflictException('Client key is already revoked');
-        }
-        $this->audit()->log($adminId, 'client_key.revoke', 'client_key', $id, ['reason' => $reason]);
+        $this->keys()->transactional(function () use ($id, $adminId, $reason): void {
+            if (!$this->keys()->revoke($id, $adminId, $reason)) {
+                throw new ConflictException('Client key is already revoked');
+            }
+            $this->audit()->log($adminId, 'client_key.revoke', 'client_key', $id, ['reason' => $reason]);
+        });
 
         return $this->encodeResponseBody($response, ['revoked' => true, 'id' => $id]);
     }

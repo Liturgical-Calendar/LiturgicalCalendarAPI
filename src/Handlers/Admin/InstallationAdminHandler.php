@@ -29,6 +29,9 @@ use Psr\Http\Message\ServerRequestInterface;
  * - POST /admin/installations/{id}/unblock
  * - POST /admin/installations/bulk-block
  * - GET  /admin/installations/{id}/usage?days=
+ *
+ * Each mutation commits together with its audit_log row (the repositories share one connection, as they do by
+ * default); the block-list cache is invalidated only after that commit.
  */
 final class InstallationAdminHandler extends AbstractHandler
 {
@@ -199,11 +202,13 @@ final class InstallationAdminHandler extends AbstractHandler
         $reason = $this->requireReason($this->bodyOf($request));
         $id     = $this->requireInstallation($id);
 
-        if (!$this->installations()->block($id, $adminId, $reason)) {
-            throw new ConflictException('Website is already blocked');
-        }
+        $this->installations()->transactional(function () use ($id, $adminId, $reason): void {
+            if (!$this->installations()->block($id, $adminId, $reason)) {
+                throw new ConflictException('Website is already blocked');
+            }
+            $this->audit()->log($adminId, 'installation.block', 'installation', $id, ['reason' => $reason]);
+        });
         $this->cache()->invalidate();
-        $this->audit()->log($adminId, 'installation.block', 'installation', $id, ['reason' => $reason]);
 
         return $this->encodeResponseBody($response, ['blocked' => true, 'id' => $id]);
     }
@@ -212,11 +217,13 @@ final class InstallationAdminHandler extends AbstractHandler
     {
         $id = $this->requireInstallation($rawId);
 
-        if (!$this->installations()->unblock($id, $adminId)) {
-            throw new ConflictException('Website is not blocked');
-        }
+        $this->installations()->transactional(function () use ($id, $adminId): void {
+            if (!$this->installations()->unblock($id, $adminId)) {
+                throw new ConflictException('Website is not blocked');
+            }
+            $this->audit()->log($adminId, 'installation.unblock', 'installation', $id);
+        });
         $this->cache()->invalidate();
-        $this->audit()->log($adminId, 'installation.unblock', 'installation', $id);
 
         return $this->encodeResponseBody($response, ['blocked' => false, 'id' => $id]);
     }
@@ -239,14 +246,18 @@ final class InstallationAdminHandler extends AbstractHandler
             throw new NotFoundException('Client key not found');
         }
 
-        $count = $this->installations()->bulkBlock($keyId, $from, $until, $adminId, $reason);
+        $count = $this->installations()->transactional(function () use ($keyId, $from, $until, $adminId, $reason): int {
+            $count = $this->installations()->bulkBlock($keyId, $from, $until, $adminId, $reason);
+            $this->audit()->log($adminId, 'installation.bulk_block', 'client_key', $keyId, [
+                'from'   => $from->format('Y-m-d\\TH:i:s.uP'),
+                'until'  => $until->format('Y-m-d\\TH:i:s.uP'),
+                'reason' => $reason,
+                'count'  => $count,
+            ]);
+
+            return $count;
+        });
         $this->cache()->invalidate();
-        $this->audit()->log($adminId, 'installation.bulk_block', 'client_key', $keyId, [
-            'from'   => $from->format('Y-m-d\\TH:i:s.uP'),
-            'until'  => $until->format('Y-m-d\\TH:i:s.uP'),
-            'reason' => $reason,
-            'count'  => $count,
-        ]);
 
         return $this->encodeResponseBody($response, ['blocked' => $count, 'client_key_id' => $keyId]);
     }

@@ -12,6 +12,8 @@ use PDO;
  */
 class ClientKeyRepository
 {
+    use TransactionalTrait;
+
     public const PATTERN = '/^litclient_(live|test)_[0-9a-f]{64}$/';
 
     private const COLUMNS = 'id, key_prefix, environment, component, component_version, notes, is_active,

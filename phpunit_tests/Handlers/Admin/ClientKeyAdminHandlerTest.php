@@ -33,6 +33,8 @@ final class ClientKeyAdminHandlerTest extends AbstractHandlerTestCase
         $this->keys          = $this->createMock(ClientKeyRepository::class);
         $this->installations = $this->createMock(InstallationRepository::class);
         $this->audit         = $this->createMock(AuditLogRepository::class);
+        // Mutations run inside the repository's transaction: the double runs the callback and passes on its result.
+        $this->keys->method('transactional')->willReturnCallback(static fn (callable $fn): mixed => $fn());
     }
 
     private function handler(): ClientKeyAdminHandler
