@@ -1,0 +1,122 @@
+<?php
+
+declare(strict_types=1);
+
+namespace LiturgicalCalendar\Tests\Services\ClientKeys;
+
+use LiturgicalCalendar\Api\Repositories\ClientKeyRepository;
+use LiturgicalCalendar\Api\Repositories\InstallationRepository;
+use LiturgicalCalendar\Api\Services\ClientKeys\ClientUsageFlusher;
+use LiturgicalCalendar\Api\Services\ClientKeys\SiteOrigin;
+use LiturgicalCalendar\Tests\Repositories\RepositoryTestCase;
+use LiturgicalCalendar\Tests\Support\InMemoryKeyValueStore;
+use PHPUnit\Framework\Attributes\CoversClass;
+
+#[CoversClass(ClientUsageFlusher::class)]
+final class ClientUsageFlusherTest extends RepositoryTestCase
+{
+    private const DAY = '2026-12-05';
+
+    private InMemoryKeyValueStore $store;
+    private InstallationRepository $repo;
+    private string $keyId;
+    private string $installationId;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->store = new InMemoryKeyValueStore();
+        $this->repo  = new InstallationRepository(self::$pdo);
+        $this->keyId = (string) ( new ClientKeyRepository(self::$pdo) )->generate('c', '1', 'test', null, 'cli')['record']['id'];
+        $origin      = SiteOrigin::fromHeader('https://a.example.org');
+        self::assertNotNull($origin);
+        $registered = $this->repo->findOrRegister($origin, $this->keyId, 100);
+        self::assertNotNull($registered);
+        $this->installationId = $registered['id'];
+    }
+
+    private function field(): string
+    {
+        return $this->installationId . ':' . $this->keyId;
+    }
+
+    private function storedCount(): int
+    {
+        $usage = $this->repo->usageForInstallation($this->installationId);
+
+        return $usage === [] ? 0 : $usage[0]['request_count'];
+    }
+
+    public function testFlushMovesCountsToPostgres(): void
+    {
+        $this->store->hIncrBy('litcal:client-usage:' . self::DAY, $this->field(), 7);
+
+        self::assertSame(1, ( new ClientUsageFlusher($this->store, $this->repo) )->flush());
+
+        self::assertSame(7, $this->storedCount());
+        self::assertSame([], $this->store->keys('litcal:client-usage:*'));
+    }
+
+    public function testFailedFlushIsRetried(): void
+    {
+        $this->store->hIncrBy('litcal:client-usage:' . self::DAY, $this->field(), 5);
+        $failing = new class (self::$pdo) extends InstallationRepository {
+            public bool $failOnce = true;
+
+            public function addUsage(string $day, string $installationId, string $clientKeyId, int $count): void
+            {
+                if ($this->failOnce) {
+                    $this->failOnce = false;
+                    throw new \RuntimeException('db down');
+                }
+                parent::addUsage($day, $installationId, $clientKeyId, $count);
+            }
+        };
+        $flusher = new ClientUsageFlusher($this->store, $failing);
+
+        try {
+            $flusher->flush();
+            self::fail('The DB error should propagate.');
+        } catch (\RuntimeException) {
+            // expected
+        }
+        self::assertSame(0, $this->storedCount());
+        self::assertCount(1, $this->store->keys('litcal:client-usage:flushing:*'));
+
+        self::assertSame(1, $flusher->flush());
+        self::assertSame(5, $this->storedCount());
+        self::assertSame([], $this->store->keys('litcal:client-usage:*'));
+    }
+
+    public function testCountsAddedDuringFlushAreKept(): void
+    {
+        $this->store->hIncrBy('litcal:client-usage:' . self::DAY, $this->field(), 3);
+        $store  = $this->store;
+        $field  = $this->field();
+        $during = new class (self::$pdo, $store, $field) extends InstallationRepository {
+            public function __construct(\PDO $pdo, private InMemoryKeyValueStore $store, private string $field)
+            {
+                parent::__construct($pdo);
+            }
+
+            public function addUsage(string $day, string $installationId, string $clientKeyId, int $count): void
+            {
+                // A request arrives mid-flush: it lands in a fresh day key.
+                $this->store->hIncrBy('litcal:client-usage:' . $day, $this->field, 2);
+                parent::addUsage($day, $installationId, $clientKeyId, $count);
+            }
+        };
+
+        ( new ClientUsageFlusher($this->store, $during) )->flush();
+        self::assertSame(3, $this->storedCount());
+        self::assertSame([$this->field() => '2'], $this->store->hGetAll('litcal:client-usage:' . self::DAY));
+
+        ( new ClientUsageFlusher($this->store, $this->repo) )->flush();
+        self::assertSame(5, $this->storedCount());
+    }
+
+    public function testNothingToFlush(): void
+    {
+        self::assertSame(0, ( new ClientUsageFlusher($this->store, $this->repo) )->flush());
+    }
+}

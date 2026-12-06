@@ -228,6 +228,26 @@ class InstallationRepository
         return $row;
     }
 
+    /**
+     * Run `$fn` inside one transaction on this repository's connection: committed when it returns, rolled back
+     * (and the exception rethrown) when it throws.
+     *
+     * @param callable(): void $fn
+     */
+    public function transactional(callable $fn): void
+    {
+        $this->db->beginTransaction();
+        try {
+            $fn();
+            $this->db->commit();
+        } catch (\Throwable $e) {
+            if ($this->db->inTransaction()) {
+                $this->db->rollBack();
+            }
+            throw $e;
+        }
+    }
+
     public function addUsage(string $day, string $installationId, string $clientKeyId, int $count): void
     {
         $stmt = $this->db->prepare(
