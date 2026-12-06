@@ -43,17 +43,10 @@ final class RedisKeyValueStore implements KeyValueStore
         }
 
         return new LazyKeyValueStore(static function () use ($logger): ?KeyValueStore {
-            $redis = RedisConnection::bestEffort($logger, self::REQUEST_CONNECT_TIMEOUT);
-            if ($redis === null) {
-                return null;
-            }
-            try {
-                $redis->setOption(\Redis::OPT_READ_TIMEOUT, self::REQUEST_READ_TIMEOUT);
-            } catch (\RedisException) {
-                return null;
-            }
+            // The read timeout is set before AUTH, so a Redis that never answers AUTH cannot stall the request.
+            $redis = RedisConnection::bestEffort($logger, self::REQUEST_CONNECT_TIMEOUT, self::REQUEST_READ_TIMEOUT);
 
-            return new self($redis);
+            return $redis === null ? null : new self($redis);
         });
     }
 
