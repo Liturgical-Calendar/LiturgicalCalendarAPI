@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace LiturgicalCalendar\Api\Http\Middleware;
 
 use LiturgicalCalendar\Api\Http\Exception\TooManyRequestsException;
+use LiturgicalCalendar\Api\Services\ClientKeys\ClientKeyCounters;
+use LiturgicalCalendar\Api\Services\ClientKeys\RedisClientKeyCounters;
 use LiturgicalCalendar\Api\Services\RateLimiter;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Message\ResponseInterface;
@@ -26,6 +28,11 @@ class ApiKeyRateLimitMiddleware implements MiddlewareInterface
     private RateLimiter $rateLimiter;
     private int $defaultLimit;
     private bool $trustProxyHeaders;
+    private int $clientKeyPerIpLimit;
+    private int $perSiteLimit;
+    private ?ClientKeyCounters $counters;
+    /** @var \Closure(): \DateTimeImmutable */
+    private \Closure $clock;
 
     private const WINDOW_SECONDS = 3600; // 1 hour
 
@@ -35,11 +42,26 @@ class ApiKeyRateLimitMiddleware implements MiddlewareInterface
      * @param int $defaultLimit Default requests per hour for unauthenticated requests
      * @param string|null $storagePath Path to store rate limit data (default: system temp dir)
      * @param bool $trustProxyHeaders Whether to trust X-Forwarded-For/X-Real-IP headers for client IP
+     * @param int $clientKeyPerIpLimit Requests per hour per IP for requests carrying a valid client key
+     * @param int $perSiteLimit Requests per hour per website (installation) with a valid client key
+     * @param ClientKeyCounters|null $counters Per-website counters; null disables the per-website ceiling
+     * @param (\Closure(): \DateTimeImmutable)|null $clock Time source (default: now, UTC)
      */
-    public function __construct(int $defaultLimit = 10, ?string $storagePath = null, bool $trustProxyHeaders = false)
-    {
-        $this->defaultLimit      = $defaultLimit;
-        $this->trustProxyHeaders = $trustProxyHeaders;
+    public function __construct(
+        int $defaultLimit = 10,
+        ?string $storagePath = null,
+        bool $trustProxyHeaders = false,
+        int $clientKeyPerIpLimit = 300,
+        int $perSiteLimit = 20000,
+        ?ClientKeyCounters $counters = null,
+        ?\Closure $clock = null
+    ) {
+        $this->clientKeyPerIpLimit = $clientKeyPerIpLimit;
+        $this->perSiteLimit        = $perSiteLimit;
+        $this->counters            = $counters;
+        $this->clock               = $clock ?? static fn(): \DateTimeImmutable => new \DateTimeImmutable('now', new \DateTimeZone('UTC'));
+        $this->defaultLimit        = $defaultLimit;
+        $this->trustProxyHeaders   = $trustProxyHeaders;
         // maxAttempts is set high because we compare against per-key limits ourselves.
         // The RateLimiter only handles window-based counting and file storage.
         $this->rateLimiter = new RateLimiter(PHP_INT_MAX, self::WINDOW_SECONDS, $storagePath);
@@ -55,13 +77,20 @@ class ApiKeyRateLimitMiddleware implements MiddlewareInterface
      */
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
-        $apiKeyData = $request->getAttribute('api_key');
+        // Preflights are free: never blocked, never counted.
+        if ($request->getMethod() === 'OPTIONS') {
+            return $handler->handle($request);
+        }
+
+        $apiKeyData   = $request->getAttribute('api_key');
+        $clientKey    = $request->getAttribute('client_key');
+        $useClientKey = false;
         if (is_array($apiKeyData) && isset($apiKeyData['id']) && is_string($apiKeyData['id'])) {
             $identifier = 'apikey_' . $apiKeyData['id'];
             $rateLimit  = $apiKeyData['rate_limit_per_hour'] ?? $this->defaultLimit;
             $limit      = is_int($rateLimit) ? $rateLimit : ( is_numeric($rateLimit) ? intval($rateLimit) : $this->defaultLimit );
         } else {
-            // Unauthenticated: rate limit by IP address
+            // Unauthenticated (or client-key): rate limit by IP address
             $clientIp = $this->getClientIp($request);
 
             // Exempt loopback self-calls. The API issues internal HTTP requests
@@ -76,8 +105,14 @@ class ApiKeyRateLimitMiddleware implements MiddlewareInterface
                 return $handler->handle($request);
             }
 
-            $identifier = 'ip_' . $clientIp;
-            $limit      = $this->defaultLimit;
+            if (is_array($clientKey)) {
+                $useClientKey = true;
+                $identifier   = 'clientip_' . $clientIp;
+                $limit        = $this->clientKeyPerIpLimit;
+            } else {
+                $identifier = 'ip_' . $clientIp;
+                $limit      = $this->defaultLimit;
+            }
         }
 
         // Atomically record the request (capped) and get the count.
@@ -91,6 +126,28 @@ class ApiKeyRateLimitMiddleware implements MiddlewareInterface
                 "Rate limit exceeded. Maximum {$limit} requests per hour.",
                 $retryAfter
             );
+        }
+
+        // Per-website ceiling, after the visitor's own bucket so refused visitors are not counted.
+        $installation = $request->getAttribute('installation');
+        $counters     = $this->counters;
+        if (
+            $useClientKey
+            && $counters !== null
+            && is_array($installation)
+            && isset($installation['id'])
+            && is_string($installation['id'])
+        ) {
+            $now       = ( $this->clock )();
+            $siteCount = $counters->incrementSite($installation['id'], $now);
+            if ($siteCount !== null && $siteCount > $this->perSiteLimit) {
+                $utcNow   = $now->setTimezone(new \DateTimeZone('UTC'));
+                $nextHour = $utcNow->setTime((int) $utcNow->format('G') + 1, 0, 0);
+                throw new TooManyRequestsException(
+                    "This website has exceeded {$this->perSiteLimit} requests per hour.",
+                    max(1, $nextHour->getTimestamp() - $utcNow->getTimestamp())
+                );
+            }
         }
 
         // Add rate limit headers to response
@@ -115,7 +172,12 @@ class ApiKeyRateLimitMiddleware implements MiddlewareInterface
         $trustProxy      = getenv('TRUST_PROXY_HEADERS') ?: ( $_ENV['TRUST_PROXY_HEADERS'] ?? 'false' );
         $trustProxy      = filter_var($trustProxy, FILTER_VALIDATE_BOOLEAN);
 
-        return new self($defaultLimit, $storagePath, $trustProxy);
+        $perIpEnv   = getenv('CLIENT_KEY_PER_IP_LIMIT') ?: ( $_ENV['CLIENT_KEY_PER_IP_LIMIT'] ?? '' );
+        $perIp      = is_numeric($perIpEnv) ? (int) $perIpEnv : 300;
+        $perSiteEnv = getenv('CLIENT_KEY_PER_SITE_LIMIT') ?: ( $_ENV['CLIENT_KEY_PER_SITE_LIMIT'] ?? '' );
+        $perSite    = is_numeric($perSiteEnv) ? (int) $perSiteEnv : 20000;
+
+        return new self($defaultLimit, $storagePath, $trustProxy, $perIp, $perSite, RedisClientKeyCounters::fromEnvOrNull());
     }
 
     /**

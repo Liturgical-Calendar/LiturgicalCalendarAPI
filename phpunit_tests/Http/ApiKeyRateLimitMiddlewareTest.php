@@ -6,6 +6,7 @@ namespace LiturgicalCalendar\Tests\Http;
 
 use LiturgicalCalendar\Api\Http\Exception\TooManyRequestsException;
 use LiturgicalCalendar\Api\Http\Middleware\ApiKeyRateLimitMiddleware;
+use LiturgicalCalendar\Api\Services\ClientKeys\ClientKeyCounters;
 use Nyholm\Psr7\Response;
 use Nyholm\Psr7\ServerRequest;
 use PHPUnit\Framework\TestCase;
@@ -263,5 +264,115 @@ final class ApiKeyRateLimitMiddlewareTest extends TestCase
         $b = $middleware->process($this->makeRequest('198.51.100.51', '203.0.113.99'), $this->okHandler);
         $this->assertSame((string) ( $limit - 1 ), $a->getHeaderLine('X-RateLimit-Remaining'));
         $this->assertSame((string) ( $limit - 1 ), $b->getHeaderLine('X-RateLimit-Remaining'));
+    }
+
+    private function clientRequest(string $ip, bool $withInstallation = true, string $method = 'GET'): ServerRequestInterface
+    {
+        $request = ( new ServerRequest($method, '/calendar', [], null, '1.1', ['REMOTE_ADDR' => $ip]) )
+            ->withAttribute('client_key', ['id' => 'key-1', 'component' => 'web', 'component_version' => '1.0']);
+        if ($withInstallation) {
+            $request = $request->withAttribute('installation', ['id' => 'inst-1', 'host' => 'example.org', 'origin' => 'https://example.org']);
+        }
+        return $request;
+    }
+
+    private function fakeCounters(?int $value): object
+    {
+        return new class ($value) implements ClientKeyCounters {
+            public int $calls                   = 0;
+            public ?\DateTimeImmutable $lastNow = null;
+
+            public function __construct(private ?int $value)
+            {
+            }
+
+            public function incrementSite(string $installationId, \DateTimeImmutable $now): ?int
+            {
+                ++$this->calls;
+                $this->lastNow = $now;
+                return $this->value === null ? null : $this->value + $this->calls - 1;
+            }
+
+            public function addUsage(string $installationId, string $clientKeyId, \DateTimeImmutable $now): void
+            {
+            }
+        };
+    }
+
+    public function testOptionsIsNotCounted(): void
+    {
+        $middleware = new ApiKeyRateLimitMiddleware(1, $this->storagePath, false);
+        for ($i = 0; $i < 5; $i++) {
+            $response = $middleware->process(new ServerRequest('OPTIONS', '/calendar', [], null, '1.1', ['REMOTE_ADDR' => '203.0.113.5']), $this->okHandler);
+            $this->assertSame(200, $response->getStatusCode());
+            $this->assertFalse($response->hasHeader('X-RateLimit-Limit'));
+        }
+        // The anonymous budget is untouched.
+        $response = $middleware->process(new ServerRequest('GET', '/calendar', [], null, '1.1', ['REMOTE_ADDR' => '203.0.113.5']), $this->okHandler);
+        $this->assertSame('0', $response->getHeaderLine('X-RateLimit-Remaining'));
+    }
+
+    public function testClientKeyRequestsUseTheirOwnIpBucket(): void
+    {
+        $middleware = new ApiKeyRateLimitMiddleware(1, $this->storagePath, false, 3);
+        for ($i = 0; $i < 3; $i++) {
+            $response = $middleware->process($this->clientRequest('203.0.113.6', false), $this->okHandler);
+            $this->assertSame(200, $response->getStatusCode());
+            $this->assertSame('3', $response->getHeaderLine('X-RateLimit-Limit'));
+        }
+        // Anonymous bucket for the same IP is separate.
+        $anon = $middleware->process(new ServerRequest('GET', '/calendar', [], null, '1.1', ['REMOTE_ADDR' => '203.0.113.6']), $this->okHandler);
+        $this->assertSame('1', $anon->getHeaderLine('X-RateLimit-Limit'));
+
+        $this->expectException(TooManyRequestsException::class);
+        $middleware->process($this->clientRequest('203.0.113.6', false), $this->okHandler);
+    }
+
+    public function testSiteCeilingReturns429(): void
+    {
+        $counters   = $this->fakeCounters(5);
+        $now        = new \DateTimeImmutable('2026-12-06T10:15:30+00:00');
+        $middleware = new ApiKeyRateLimitMiddleware(10, $this->storagePath, false, 300, 5, $counters, static fn(): \DateTimeImmutable => $now);
+
+        // First call returns 5 (at the ceiling: allowed), second returns 6.
+        $this->assertSame(200, $middleware->process($this->clientRequest('203.0.113.7'), $this->okHandler)->getStatusCode());
+        try {
+            $middleware->process($this->clientRequest('203.0.113.8'), $this->okHandler);
+            $this->fail('Expected TooManyRequestsException');
+        } catch (TooManyRequestsException $e) {
+            $this->assertSame('This website has exceeded 5 requests per hour.', $e->getMessage());
+            $this->assertSame(2670, $e->getRetryAfter());
+        }
+        $this->assertEquals($now, $counters->lastNow);
+    }
+
+    public function testVisitorOverLimitDoesNotIncrementSiteCounter(): void
+    {
+        $counters   = $this->fakeCounters(1);
+        $middleware = new ApiKeyRateLimitMiddleware(10, $this->storagePath, false, 1, 100, $counters);
+        $middleware->process($this->clientRequest('203.0.113.9'), $this->okHandler);
+        try {
+            $middleware->process($this->clientRequest('203.0.113.9'), $this->okHandler);
+            $this->fail('Expected TooManyRequestsException');
+        } catch (TooManyRequestsException $e) {
+            $this->assertSame(1, $counters->calls);
+        }
+    }
+
+    public function testSiteCeilingSkippedWhenCountersUnavailable(): void
+    {
+        $middleware = new ApiKeyRateLimitMiddleware(10, $this->storagePath, false, 300, 1, $this->fakeCounters(null));
+        for ($i = 0; $i < 3; $i++) {
+            $this->assertSame(200, $middleware->process($this->clientRequest('203.0.113.10'), $this->okHandler)->getStatusCode());
+        }
+    }
+
+    public function testKeylessRequestFromBusyWebsiteIsNotSiteLimited(): void
+    {
+        $counters   = $this->fakeCounters(1000);
+        $middleware = new ApiKeyRateLimitMiddleware(10, $this->storagePath, false, 300, 1, $counters);
+        $request    = ( new ServerRequest('GET', '/calendar', [], null, '1.1', ['REMOTE_ADDR' => '203.0.113.11']) );
+        $this->assertSame(200, $middleware->process($request, $this->okHandler)->getStatusCode());
+        $this->assertSame(0, $counters->calls);
     }
 }
