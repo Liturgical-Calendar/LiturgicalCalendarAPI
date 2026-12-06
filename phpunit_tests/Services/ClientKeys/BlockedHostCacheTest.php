@@ -81,4 +81,59 @@ final class BlockedHostCacheTest extends TestCase
         $cache->invalidate();
         $this->assertCount(1, $logger->records());
     }
+
+    public function testLookupReadsOnlyTheWebsiteField(): void
+    {
+        $repo = $this->createStub(InstallationRepository::class);
+        $repo->method('blockedHosts')->willReturn(['bad.example' => 'abuse', 'worse.example' => 'spam']);
+        $store = new InMemoryKeyValueStore();
+        $cache = new BlockedHostCache($repo, $store);
+
+        $this->assertSame('abuse', $cache->reasonFor('bad.example'));
+        $this->assertNull($cache->reasonFor('good.example'));
+        $this->assertSame('spam', $cache->reasonFor('worse.example'));
+        $this->assertNull($cache->reasonFor('__loaded'));
+        $this->assertSame(0, $store->calls['hGetAll'] ?? 0);
+    }
+
+    public function testRebuildReplacesTheWholeHash(): void
+    {
+        $repo = $this->createMock(InstallationRepository::class);
+        $repo->expects($this->once())->method('blockedHosts')->willReturn([]);
+        $store = new InMemoryKeyValueStore();
+        // A half-written hash with no `__loaded` marker must not survive the rebuild.
+        $store->hMSet(BlockedHostCache::KEY, ['old.example' => 'stale']);
+        $cache = new BlockedHostCache($repo, $store);
+
+        $this->assertNull($cache->reasonFor('old.example'));
+        $this->assertNull($cache->reasonFor('old.example'));
+        $this->assertSame(300, $store->ttl(BlockedHostCache::KEY));
+        $this->assertSame([BlockedHostCache::KEY], array_values(array_filter(
+            $store->keys(BlockedHostCache::KEY . '*'),
+            static fn (string $k): bool => $k !== BlockedHostCache::GENERATION_KEY
+        )));
+    }
+
+    public function testAnInvalidationDuringTheRebuildDiscardsIt(): void
+    {
+        $store = new InMemoryKeyValueStore();
+        $repo  = $this->createMock(InstallationRepository::class);
+        $cache = new BlockedHostCache($repo, $store);
+        // The admin unblocks bad.example while this request is reading the (still stale) block list.
+        $calls = 0;
+        $repo->expects($this->exactly(2))->method('blockedHosts')->willReturnCallback(
+            static function () use ($cache, &$calls): array {
+                if (++$calls > 1) {
+                    return [];
+                }
+                $cache->invalidate();
+
+                return ['bad.example' => 'abuse'];
+            }
+        );
+
+        $cache->reasonFor('bad.example');
+        $this->assertFalse($store->exists(BlockedHostCache::KEY));
+        $this->assertNull($cache->reasonFor('bad.example'));
+    }
 }
