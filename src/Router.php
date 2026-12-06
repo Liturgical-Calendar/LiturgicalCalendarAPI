@@ -58,6 +58,7 @@ use LiturgicalCalendar\Api\Http\Middleware\LoggingMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\OidcAuthMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\ApiKeyMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\ApiKeyRateLimitMiddleware;
+use LiturgicalCalendar\Api\Http\Middleware\ClientKeyMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\OidcAvailabilityMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\OpenFgaAuthorizationMiddleware;
 use LiturgicalCalendar\Api\Database\Connection;
@@ -229,6 +230,22 @@ class Router
         $url = self::$apiPath . '/' . implode('/', array_merge([$route, $rite->value], $pathParts));
 
         return '' === $query ? $url : $url . '?' . $query;
+    }
+
+    /**
+     * Removes the `client_key` pair from a raw query string, so a canonical link never repeats the caller's public key.
+     */
+    public static function withoutClientKey(string $query): string
+    {
+        if ($query === '') {
+            return '';
+        }
+        $pairs = array_filter(
+            explode('&', $query),
+            static fn (string $pair): bool => $pair !== 'client_key' && !str_starts_with($pair, 'client_key=')
+        );
+
+        return implode('&', $pairs);
     }
 
     /**
@@ -908,6 +925,7 @@ class Router
                     new \LiturgicalCalendar\Api\Repositories\ApiKeyRepository(),
                     new \LiturgicalCalendar\Api\Repositories\AuditLogRepository()
                 ));
+                $pipeline->pipe(ClientKeyMiddleware::fromEnv());
                 $pipeline->pipe(ApiKeyRateLimitMiddleware::fromEnv());
             } else {
                 // Without a database, API key validation is unavailable.
@@ -979,7 +997,7 @@ class Router
             $riteSegmentExplicit,
             $rite,
             $canonicalPathParts,
-            $this->request->getUri()->getQuery()
+            self::withoutClientKey($this->request->getUri()->getQuery())
         );
         // 304 is included alongside 2xx: a resolved conditional request stands in for the 200 it
         // would otherwise have been and describes the same resource, so a client driving its own
@@ -996,7 +1014,7 @@ class Router
         // nor echo an `ETag` back as `If-None-Match` when driving its own conditional requests.
         // `ETag` and `Link` are only advertised on the responses that actually carry them.
         $exposedHeaders = ['X-Request-Id'];
-        foreach (['ETag', 'Link'] as $conditionalHeader) {
+        foreach (['ETag', 'Link', 'X-RateLimit-Limit', 'X-RateLimit-Remaining', 'X-RateLimit-Reset'] as $conditionalHeader) {
             if ($this->response->hasHeader($conditionalHeader)) {
                 $exposedHeaders[] = $conditionalHeader;
             }
