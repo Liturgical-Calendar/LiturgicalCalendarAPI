@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Api\Http\Middleware;
 
+use LiturgicalCalendar\Api\Http\Logs\LoggerFactory;
 use LiturgicalCalendar\Api\Repositories\ApiKeyRepository;
 use LiturgicalCalendar\Api\Repositories\AuditLogRepository;
 use Psr\Http\Message\ServerRequestInterface;
@@ -48,6 +49,21 @@ class ApiKeyMiddleware implements MiddlewareInterface
         $this->apiKeyRepo = $apiKeyRepo;
         $this->auditRepo  = $auditRepo;
         $this->logger     = $logger;
+    }
+
+    /**
+     * The middleware as the request pipeline builds it, with the `api_keys` log channel,
+     * so a failing usage audit is reported (once per process) rather than swallowed.
+     */
+    public static function fromEnv(
+        ?ApiKeyRepository $apiKeyRepo = null,
+        ?AuditLogRepository $auditRepo = null
+    ): self {
+        return new self(
+            $apiKeyRepo ?? new ApiKeyRepository(),
+            $auditRepo ?? new AuditLogRepository(),
+            LoggerFactory::create('api_keys', null, 30, false, true, false)
+        );
     }
 
     /**

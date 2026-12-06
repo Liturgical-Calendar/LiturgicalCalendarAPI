@@ -261,4 +261,19 @@ final class ApiKeyMiddlewareTest extends TestCase
         self::assertCount(1, $logger->errors);
         ApiKeyMiddleware::resetLoggedState();
     }
+
+    /**
+     * The pipeline builds the middleware through fromEnv(), which must give it a logger:
+     * otherwise a failing usage audit is swallowed without the one log line that reports it.
+     */
+    public function testFromEnvSuppliesALogger(): void
+    {
+        $middleware = ApiKeyMiddleware::fromEnv(
+            $this->createStub(ApiKeyRepository::class),
+            $this->createStub(AuditLogRepository::class)
+        );
+
+        $logger = ( new \ReflectionProperty(ApiKeyMiddleware::class, 'logger') )->getValue($middleware);
+        self::assertInstanceOf(\Psr\Log\LoggerInterface::class, $logger);
+    }
 }

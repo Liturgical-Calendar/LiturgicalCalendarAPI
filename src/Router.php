@@ -943,10 +943,7 @@ class Router
         $skipAuthRoutes = ['auth', 'admin', 'applications', '_ops', 'health'];
         if (!in_array($route, $skipAuthRoutes, true)) {
             if (Connection::isConfigured()) {
-                $pipeline->pipe(new ApiKeyMiddleware(
-                    new \LiturgicalCalendar\Api\Repositories\ApiKeyRepository(),
-                    new \LiturgicalCalendar\Api\Repositories\AuditLogRepository()
-                ));
+                $pipeline->pipe(ApiKeyMiddleware::fromEnv());
                 // One store for the request, connecting on its first command: a request with no public Origin and no
                 // client key never reaches Redis, and a failed connect is not retried within the request.
                 $clientKeyStore = RedisKeyValueStore::lazyFromEnv();
