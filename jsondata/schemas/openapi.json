@@ -5629,7 +5629,7 @@
           ],
           "summary": "Daily request counts of a client key",
           "operationId": "adminClientKeyUsage",
-          "description": "Daily request counts of a client key, summed over its websites. Counts are collected only when Redis is available. Requires admin role. Every mutation is recorded in the audit log.",
+          "description": "Daily request counts of a client key, summed over its websites. Counts are collected only when Redis is available. Days are UTC dates, and the window starts `days` days before today's UTC date. Requires admin role. Every mutation is recorded in the audit log.",
           "parameters": [
             {
               "name": "id",
@@ -5983,7 +5983,7 @@
           ],
           "summary": "Daily request counts of a website",
           "operationId": "adminWebsiteUsage",
-          "description": "Daily request counts of a website, per client key. Counts are collected only when Redis is available. Requires admin role. Every mutation is recorded in the audit log.",
+          "description": "Daily request counts of a website, per client key. Counts are collected only when Redis is available. Days are UTC dates, and the window starts `days` days before today's UTC date. Requires admin role. Every mutation is recorded in the audit log.",
           "parameters": [
             {
               "name": "id",
@@ -6049,7 +6049,7 @@
           ],
           "summary": "Totals of websites, and counts per component",
           "operationId": "adminWebsitesSummary",
-          "description": "Totals of the websites recorded by client keys, and counts per component, for a window of recent days. A website counts under every component it was seen with: the component of its first key, of its latest key, and of any key in its daily request counts. So a website using several components counts under each, and the component rows can add up to more than `totals.websites`. Request counts are collected only when Redis is available. The window starts at `since`, which is today minus `days`. Requires admin role.",
+          "description": "Totals of the websites recorded by client keys, and counts per component, for a window of recent days. A website counts under every component it was seen with, whether or not Redis is available. So a website using several components counts under each, and the component rows can add up to more than `totals.websites`. Request counts are collected only when Redis is available, and without them only a website's latest key makes its component active. The window starts at `since`, which is today's UTC date minus `days`, at 00:00 UTC. Requires admin role. Any method other than `GET` answers `405 Method Not Allowed`.",
           "parameters": [
             {
               "name": "days",
@@ -18902,7 +18902,7 @@
           "since": {
             "type": "string",
             "format": "date",
-            "description": "First day of the window"
+            "description": "First day of the window, a UTC date"
           },
           "totals": {
             "type": "object",

@@ -18,6 +18,13 @@ class InstallationRepository
     private const COLUMNS = 'id, host, first_client_key_id, last_client_key_id, first_seen_at, last_seen_at,
         is_blocked, blocked_at, blocked_by, blocked_reason';
 
+    /**
+     * The first day of a window of `:days` days, as a UTC date: daily counts are kept by UTC date (see
+     * RedisClientKeyCounters), while the session time zone is Europe/Vatican, so `CURRENT_DATE` would move the bound
+     * by a day for part of every day.
+     */
+    private const WINDOW_START = "(now() AT TIME ZONE 'UTC')::date - CAST(:days AS INTEGER)";
+
     private PDO $db;
 
     public function __construct(?PDO $db = null)
@@ -61,6 +68,9 @@ class InstallationRepository
             $stmt->execute();
             /** @var array{id: string, is_blocked: bool|string}|false $inserted */
             $inserted = $stmt->fetch();
+            if ($inserted !== false) {
+                $this->recordKey($inserted['id'], $clientKeyId);
+            }
 
             return $inserted;
         });
@@ -78,13 +88,19 @@ class InstallationRepository
     }
 
     /**
-     * Record that the installation was seen now, at most once a minute.
+     * Record that the installation was seen now, and with which key, at most once a minute.
      */
     public function touch(string $installationId, SiteOrigin $origin, string $clientKeyId): void
     {
         $stmt = $this->db->prepare(
-            "UPDATE installations SET last_seen_at = now(), last_client_key_id = :key_id
-             WHERE id = :id AND last_seen_at < now() - interval '1 minute'"
+            "WITH touched AS (
+                 UPDATE installations SET last_seen_at = now(), last_client_key_id = CAST(:key_id AS uuid)
+                 WHERE id = CAST(:id AS uuid) AND last_seen_at < now() - interval '1 minute'
+                 RETURNING id
+             )
+             INSERT INTO installation_client_keys (installation_id, client_key_id)
+             SELECT id, CAST(:key_id AS uuid) FROM touched
+             ON CONFLICT DO NOTHING"
         );
         $stmt->execute(['id' => $installationId, 'key_id' => $clientKeyId]);
 
@@ -264,8 +280,23 @@ class InstallationRepository
         $stmt->bindValue('day', $day);
         $stmt->bindValue('count', $count, PDO::PARAM_INT);
         $stmt->execute();
+        if ($stmt->rowCount() === 0) {
+            return false;
+        }
+        $this->recordKey($installationId, $clientKeyId);
 
-        return $stmt->rowCount() > 0;
+        return true;
+    }
+
+    /** Remember that the installation was seen with the key; the statistics count a website under every key it used. */
+    private function recordKey(string $installationId, string $clientKeyId): void
+    {
+        $stmt = $this->db->prepare(
+            'INSERT INTO installation_client_keys (installation_id, client_key_id)
+             VALUES (CAST(:installation_id AS uuid), CAST(:client_key_id AS uuid))
+             ON CONFLICT DO NOTHING'
+        );
+        $stmt->execute(['installation_id' => $installationId, 'client_key_id' => $clientKeyId]);
     }
 
     /**
@@ -276,7 +307,7 @@ class InstallationRepository
         $stmt = $this->db->prepare(
             'SELECT day::text AS day, client_key_id, request_count
              FROM installation_usage_daily
-             WHERE installation_id = :id AND day >= CURRENT_DATE - CAST(:days AS INTEGER)
+             WHERE installation_id = :id AND day >= ' . self::WINDOW_START . '
              ORDER BY day DESC, client_key_id'
         );
         $stmt->bindValue('id', $id);
@@ -302,7 +333,7 @@ class InstallationRepository
         $stmt = $this->db->prepare(
             'SELECT day::text AS day, SUM(request_count) AS request_count
              FROM installation_usage_daily
-             WHERE client_key_id = :id AND day >= CURRENT_DATE - CAST(:days AS INTEGER)
+             WHERE client_key_id = :id AND day >= ' . self::WINDOW_START . '
              GROUP BY day
              ORDER BY day DESC'
         );
@@ -322,12 +353,13 @@ class InstallationRepository
     /**
      * Totals, and counts per component, for the admin statistics page.
      *
-     * A website counts under every component it was seen with: the component of its first key, of its latest key, and of any key in
-     * its daily request counts. So one website can count under several components, and the component rows can add up to more than
-     * the total. The first and latest keys are always recorded; the daily counts only when Redis is available, so `requests` is 0
-     * without it while the website counts stay right.
+     * A website counts under every component it was seen with, as recorded in `installation_client_keys`: so one website can
+     * count under several components, and the component rows can add up to more than the total. That table is written on
+     * registration and on every touch, with or without Redis; the daily request counts need Redis, so without it
+     * `requests` is 0 and only the latest key's component counts as active, while the website counts stay right.
      *
-     * The window starts at `CURRENT_DATE - days`, the same bound as the daily usage routes.
+     * The window starts `days` days before today's UTC date, the same bound as the daily usage routes, and at UTC midnight
+     * for the timestamps compared against it.
      *
      * @return array{
      *     days: int,
@@ -341,12 +373,13 @@ class InstallationRepository
         $days = max(1, min(365, $days));
 
         $totals = $this->db->prepare(
-            'WITH win AS (SELECT CURRENT_DATE - CAST(:days AS INTEGER) AS since)
+            'WITH day0 AS (SELECT ' . self::WINDOW_START . ' AS since),
+             win AS (SELECT since, since::timestamp AT TIME ZONE \'UTC\' AS since_at FROM day0)
              SELECT win.since::text AS since,
                     (SELECT COUNT(*) FROM installations) AS websites,
                     (SELECT COUNT(*) FROM installations WHERE is_blocked) AS blocked_websites,
-                    (SELECT COUNT(*) FROM installations WHERE first_seen_at >= win.since) AS new_websites,
-                    (SELECT COUNT(*) FROM installations WHERE last_seen_at >= win.since) AS active_websites,
+                    (SELECT COUNT(*) FROM installations WHERE first_seen_at >= win.since_at) AS new_websites,
+                    (SELECT COUNT(*) FROM installations WHERE last_seen_at >= win.since_at) AS active_websites,
                     (SELECT COALESCE(SUM(request_count), 0) FROM installation_usage_daily WHERE day >= win.since) AS requests
              FROM win'
         );
@@ -356,13 +389,11 @@ class InstallationRepository
         $t = $totals->fetch();
 
         $components = $this->db->prepare(
-            'WITH win AS (SELECT CURRENT_DATE - CAST(:days AS INTEGER) AS since),
+            'WITH day0 AS (SELECT ' . self::WINDOW_START . ' AS since),
+             win AS (SELECT since, since::timestamp AT TIME ZONE \'UTC\' AS since_at FROM day0),
              seen AS (
-                 SELECT i.id AS installation_id, k.component
-                 FROM installations i JOIN client_keys k ON k.id IN (i.first_client_key_id, i.last_client_key_id)
-                 UNION
-                 SELECT u.installation_id, k.component
-                 FROM installation_usage_daily u JOIN client_keys k ON k.id = u.client_key_id
+                 SELECT DISTINCT ik.installation_id, k.component
+                 FROM installation_client_keys ik JOIN client_keys k ON k.id = ik.client_key_id
              ),
              active AS (
                  SELECT u.installation_id, k.component
@@ -371,7 +402,7 @@ class InstallationRepository
                  UNION
                  SELECT i.id, k.component
                  FROM installations i JOIN client_keys k ON k.id = i.last_client_key_id, win
-                 WHERE i.last_seen_at >= win.since
+                 WHERE i.last_seen_at >= win.since_at
              )
              SELECT k.component,
                     COUNT(DISTINCT k.id) FILTER (WHERE k.is_active AND k.revoked_at IS NULL) AS active_keys,
@@ -379,7 +410,7 @@ class InstallationRepository
                     (SELECT COUNT(*) FROM seen s WHERE s.component = k.component) AS websites,
                     (SELECT COUNT(*) FROM active a WHERE a.component = k.component) AS active_websites,
                     (SELECT COUNT(*) FROM seen s JOIN installations i ON i.id = s.installation_id, win
-                      WHERE s.component = k.component AND i.first_seen_at >= win.since) AS new_websites,
+                      WHERE s.component = k.component AND i.first_seen_at >= win.since_at) AS new_websites,
                     (SELECT COALESCE(SUM(u.request_count), 0)
                        FROM installation_usage_daily u JOIN client_keys k2 ON k2.id = u.client_key_id, win
                       WHERE k2.component = k.component AND u.day >= win.since) AS requests
