@@ -52,6 +52,9 @@ class ErrorHandlingMiddleware implements MiddlewareInterface
      * @param bool $debug Whether to enable debug level logging.
      * @param string[] $allowedOrigins List of allowed origins for CORS (default: ['*']).
      * @param callable(string): bool|null $originValidator Optional callable to validate origins dynamically.
+     * @param bool $publicReadRoute Whether the route is a public read route, whose successful responses answer any origin
+     *                              with `*`. Its error responses then do the same for an unlisted origin (no credentials),
+     *                              so a page can read a 403 (blocked website) or 429 instead of seeing an opaque failure.
      *
      * @throws \RuntimeException If unable to open php://stderr for writing.
      */
@@ -59,7 +62,8 @@ class ErrorHandlingMiddleware implements MiddlewareInterface
         ResponseFactoryInterface $responseFactory,
         bool $debug = false,
         array $allowedOrigins = ['*'],
-        ?callable $originValidator = null
+        ?callable $originValidator = null,
+        private readonly bool $publicReadRoute = false
     ) {
         $this->responseFactory = $responseFactory;
         $this->debug           = $debug;
@@ -202,6 +206,10 @@ class ErrorHandlingMiddleware implements MiddlewareInterface
                     return $response
                         ->withHeader('Access-Control-Allow-Origin', $origin)
                         ->withHeader('Access-Control-Allow-Credentials', 'true');
+                }
+                if ($this->publicReadRoute) {
+                    // Same as a successful public read: any origin may read it, never with credentials.
+                    return $response->withHeader('Access-Control-Allow-Origin', '*');
                 }
                 // Origin not allowed - don't add CORS headers (browser will block the request)
                 // This prevents unauthorized origins from receiving credentialed responses
