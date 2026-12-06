@@ -97,11 +97,12 @@ trait ClientKeysAdminSupport
 
     /**
      * An RFC 3339 date-time with an offset or `Z`, with or without fractional seconds (JavaScript's `toISOString()` sends
-     * `2026-12-01T00:00:00.000Z`). Dates that would roll over (`2026-02-30`) are refused.
+     * `2026-12-01T00:00:00.000Z`). Dates that would roll over (`2026-02-30`) are refused, and so is a NUL byte, which
+     * would make `createFromFormat()` throw a ValueError.
      */
     private function parseRfc3339(mixed $value, string $field): \DateTimeImmutable
     {
-        if (is_string($value)) {
+        if (is_string($value) && !str_contains($value, "\0")) {
             foreach ([\DATE_ATOM, 'Y-m-d\\TH:i:s.uP'] as $format) {
                 $date = \DateTimeImmutable::createFromFormat($format, $value);
                 $err  = \DateTimeImmutable::getLastErrors();

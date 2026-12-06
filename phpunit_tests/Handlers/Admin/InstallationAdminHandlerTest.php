@@ -210,4 +210,41 @@ final class InstallationAdminHandlerTest extends AbstractHandlerTestCase
         $response = $this->handler()->handle($this->withOidcUser($this->requestFor('GET', '/admin/installations/' . self::ID . '/usage')));
         self::assertSame(9, $this->decodeJsonBody($response)['usage'][0]['request_count']);
     }
+
+    public function testNulBytesInDatesAre422(): void
+    {
+        $this->installations->expects(self::never())->method('list');
+        $this->installations->expects(self::never())->method('bulkBlock');
+        $this->keys->method('getById')->willReturn(['id' => self::KEY]);
+        try {
+            $this->handler()->handle($this->withOidcUser($this->requestFor('GET', '/admin/installations?first_seen_since=%00')));
+            self::fail('expected 422 for a NUL byte in a query date');
+        } catch (UnprocessableContentException) {
+            self::addToAssertionCount(1);
+        }
+        $this->expectException(UnprocessableContentException::class);
+        $this->handler()->handle($this->post('/admin/installations/bulk-block', [
+            'client_key_id' => self::KEY,
+            'from'          => "2026-12-01T00:00:00+00:00\0",
+            'until'         => '2026-12-02T00:00:00+00:00',
+            'reason'        => 'burst',
+        ]));
+    }
+
+    public function testBulkBlockAuditKeepsFractionalSeconds(): void
+    {
+        $this->keys->method('getById')->willReturn(['id' => self::KEY]);
+        $this->installations->method('bulkBlock')->willReturn(1);
+        $this->audit->expects(self::once())->method('log')
+            ->with('admin-user-1', 'installation.bulk_block', 'client_key', self::KEY, self::callback(
+                static fn (array $d): bool => $d['from'] === '2026-12-01T00:00:00.200000+00:00'
+                    && $d['until'] === '2026-12-01T00:00:00.700000+00:00'
+            ));
+        $this->handler()->handle($this->post('/admin/installations/bulk-block', [
+            'client_key_id' => self::KEY,
+            'from'          => '2026-12-01T00:00:00.200Z',
+            'until'         => '2026-12-01T00:00:00.700Z',
+            'reason'        => 'burst',
+        ]));
+    }
 }

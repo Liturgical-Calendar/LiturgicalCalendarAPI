@@ -146,8 +146,9 @@ class InstallationRepository
             'by'     => $by,
             'reason' => $reason,
             'key_id' => $clientKeyId,
-            'from'   => $from->format(\DateTimeInterface::ATOM),
-            'until'  => $until->format(\DateTimeInterface::ATOM),
+            // Microseconds kept: the admin route accepts fractional seconds, and ATOM would truncate both bounds.
+            'from'   => $from->format('Y-m-d\\TH:i:s.uP'),
+            'until'  => $until->format('Y-m-d\\TH:i:s.uP'),
         ]);
 
         return $stmt->rowCount();

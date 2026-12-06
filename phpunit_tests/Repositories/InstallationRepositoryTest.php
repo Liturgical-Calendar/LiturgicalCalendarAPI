@@ -218,4 +218,25 @@ final class InstallationRepositoryTest extends RepositoryTestCase
         $type    = $openapi['components']['schemas']['Website']['properties']['origins']['items']['type'];
         self::assertSame('string', $type);
     }
+
+    public function testBulkBlockKeepsFractionalSecondsInBothBounds(): void
+    {
+        $ids = [];
+        foreach (['before' => '12:00:00.1', 'inside' => '12:00:00.5', 'after' => '12:00:00.8'] as $h => $time) {
+            $r = $this->repo->findOrRegister($this->origin("https://$h.example.org"), $this->keyId, 10);
+            self::assertNotNull($r);
+            self::$pdo->exec("UPDATE installations SET first_seen_at = '2026-01-02 {$time}+00' WHERE id = '{$r['id']}'");
+            $ids[$h] = $r['id'];
+        }
+
+        $count = $this->repo->bulkBlock(
+            $this->keyId,
+            new \DateTimeImmutable('2026-01-02T12:00:00.200+00:00'),
+            new \DateTimeImmutable('2026-01-02T12:00:00.700+00:00'),
+            'admin',
+            'burst'
+        );
+        self::assertSame(1, $count);
+        self::assertSame(['inside.example.org' => 'burst'], $this->repo->blockedHosts());
+    }
 }

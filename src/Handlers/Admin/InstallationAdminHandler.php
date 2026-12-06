@@ -242,8 +242,8 @@ final class InstallationAdminHandler extends AbstractHandler
         $count = $this->installations()->bulkBlock($keyId, $from, $until, $adminId, $reason);
         $this->cache()->invalidate();
         $this->audit()->log($adminId, 'installation.bulk_block', 'client_key', $keyId, [
-            'from'   => $from->format(\DATE_ATOM),
-            'until'  => $until->format(\DATE_ATOM),
+            'from'   => $from->format('Y-m-d\\TH:i:s.uP'),
+            'until'  => $until->format('Y-m-d\\TH:i:s.uP'),
             'reason' => $reason,
             'count'  => $count,
         ]);
