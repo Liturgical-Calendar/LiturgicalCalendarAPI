@@ -19862,7 +19862,7 @@
         }
       },
       "ClientKeyBlocked403": {
-        "description": "403 Forbidden: website blocked. An administrator blocked the website named by the request's `Origin` header. This applies to every request from that website on the public read routes, with or without a `client_key`; `OPTIONS` preflights are never blocked, so the browser sends the real request and page code can read this body (the response carries `Access-Control-Allow-Origin: *`, without credentials). This is the only error the client keys add for any caller.",
+        "description": "403 Forbidden: website blocked. An administrator blocked the website named by the request's `Origin` header. This applies to every request from that website on the public read routes, with or without a `client_key`; `OPTIONS` preflights are never blocked, so the browser sends the real request and page code can read this body: an origin listed in `CORS_ALLOWED_ORIGINS` is reflected in `Access-Control-Allow-Origin`, with credentials, and any other origin gets `*`, without credentials. Apart from the 429 of the per-visitor and per-website client-key limits, which only requests with a valid `client_key` can meet, this is the only error the client keys add for any caller.",
         "content": {
           "application/problem+json": {
             "schema": {

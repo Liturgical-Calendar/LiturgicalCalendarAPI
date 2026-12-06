@@ -336,7 +336,8 @@ The browser itself adds the `Origin` header, which page scripts cannot change; t
 
 **Which requests count.** The key is read on `GET`, `HEAD` and `POST` (every `POST` on these routes is a read) on every route except `auth`, `admin`, `applications`,
 `_ops` and `health`. `PUT`, `PATCH` and `DELETE` ignore it. A missing, unknown or revoked key, a request without an `Origin` header, and a `test` key
-when `APP_ENV=production` are all served anonymously, exactly as before: a client key never causes an error.
+when `APP_ENV=production` are all served anonymously, exactly as before: none of these causes an error. A valid key can meet only the per-visitor
+and per-website limits below (`429`), and any request from a blocked website gets `403`.
 
 **Websites are recorded by host.** For a request with a valid key and a public `Origin`, the API records the website: the `Origin` host, lowercased, converted
 to punycode, with a trailing dot and one leading `www.` removed. Scheme and port are ignored, so `https://parish.org`, `http://parish.org` and `https://www.parish.org`
@@ -358,8 +359,9 @@ per-visitor bucket and, like `Retry-After`, are listed in `Access-Control-Expose
 A request without a key never meets the per-website ceiling; a site that drops the key falls back to the anonymous per-IP limit.
 
 **Blocking.** An administrator can block a website, or bulk-block the websites a key registered in a time window (the response to a registration burst), and can
-revoke a key. A blocked website gets `403` on every request from its `Origin` on the key-checked routes, with or without a key. This is the only new error a
-caller can get. `OPTIONS` preflights are never blocked, and the `403` body carries `Access-Control-Allow-Origin: *`, so the page can read the reason.
+revoke a key. A blocked website gets `403` on every request from its `Origin` on the key-checked routes, with or without a key. Apart from the `429` of the
+client-key limits, which only requests with a valid key can meet, this is the only new error a caller can get. `OPTIONS` preflights are never blocked, and the `403`
+is readable by the page: an origin listed in `CORS_ALLOWED_ORIGINS` has it reflected in `Access-Control-Allow-Origin`, with credentials; any other origin gets `*`.
 The admin routes are documented in the OpenAPI schema under the "Admin - Client Keys" tag:
 
 * `GET /admin/client-keys`, `POST /admin/client-keys`, `POST /admin/client-keys/{id}/revoke`, `GET /admin/client-keys/{id}/usage`
