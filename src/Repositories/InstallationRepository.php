@@ -320,6 +320,106 @@ class InstallationRepository
     }
 
     /**
+     * Totals, and counts per component, for the admin statistics page.
+     *
+     * A website counts under every component it was seen with: the component of its first key, of its latest key, and of any key in
+     * its daily request counts. So one website can count under several components, and the component rows can add up to more than
+     * the total. The first and latest keys are always recorded; the daily counts only when Redis is available, so `requests` is 0
+     * without it while the website counts stay right.
+     *
+     * The window starts at `CURRENT_DATE - days`, the same bound as the daily usage routes.
+     *
+     * @return array{
+     *     days: int,
+     *     since: string,
+     *     totals: array{websites: int, blocked_websites: int, new_websites: int, active_websites: int, requests: int},
+     *     components: list<array{component: string, active_keys: int, versions: list<string>, websites: int, active_websites: int, new_websites: int, requests: int}>
+     * }
+     */
+    public function summary(int $days = 30): array
+    {
+        $days = max(1, min(365, $days));
+
+        $totals = $this->db->prepare(
+            'WITH win AS (SELECT CURRENT_DATE - CAST(:days AS INTEGER) AS since)
+             SELECT win.since::text AS since,
+                    (SELECT COUNT(*) FROM installations) AS websites,
+                    (SELECT COUNT(*) FROM installations WHERE is_blocked) AS blocked_websites,
+                    (SELECT COUNT(*) FROM installations WHERE first_seen_at >= win.since) AS new_websites,
+                    (SELECT COUNT(*) FROM installations WHERE last_seen_at >= win.since) AS active_websites,
+                    (SELECT COALESCE(SUM(request_count), 0) FROM installation_usage_daily WHERE day >= win.since) AS requests
+             FROM win'
+        );
+        $totals->bindValue('days', $days, PDO::PARAM_INT);
+        $totals->execute();
+        /** @var array{since: string, websites: int|string, blocked_websites: int|string, new_websites: int|string, active_websites: int|string, requests: int|string} $t */
+        $t = $totals->fetch();
+
+        $components = $this->db->prepare(
+            'WITH win AS (SELECT CURRENT_DATE - CAST(:days AS INTEGER) AS since),
+             seen AS (
+                 SELECT i.id AS installation_id, k.component
+                 FROM installations i JOIN client_keys k ON k.id IN (i.first_client_key_id, i.last_client_key_id)
+                 UNION
+                 SELECT u.installation_id, k.component
+                 FROM installation_usage_daily u JOIN client_keys k ON k.id = u.client_key_id
+             ),
+             active AS (
+                 SELECT u.installation_id, k.component
+                 FROM installation_usage_daily u JOIN client_keys k ON k.id = u.client_key_id, win
+                 WHERE u.day >= win.since
+                 UNION
+                 SELECT i.id, k.component
+                 FROM installations i JOIN client_keys k ON k.id = i.last_client_key_id, win
+                 WHERE i.last_seen_at >= win.since
+             )
+             SELECT k.component,
+                    COUNT(DISTINCT k.id) FILTER (WHERE k.is_active AND k.revoked_at IS NULL) AS active_keys,
+                    ARRAY_TO_JSON(ARRAY_AGG(DISTINCT k.component_version ORDER BY k.component_version)) AS versions,
+                    (SELECT COUNT(*) FROM seen s WHERE s.component = k.component) AS websites,
+                    (SELECT COUNT(*) FROM active a WHERE a.component = k.component) AS active_websites,
+                    (SELECT COUNT(*) FROM seen s JOIN installations i ON i.id = s.installation_id, win
+                      WHERE s.component = k.component AND i.first_seen_at >= win.since) AS new_websites,
+                    (SELECT COALESCE(SUM(u.request_count), 0)
+                       FROM installation_usage_daily u JOIN client_keys k2 ON k2.id = u.client_key_id, win
+                      WHERE k2.component = k.component AND u.day >= win.since) AS requests
+             FROM client_keys k
+             GROUP BY k.component
+             ORDER BY websites DESC, k.component ASC'
+        );
+        $components->bindValue('days', $days, PDO::PARAM_INT);
+        $components->execute();
+
+        $rows = [];
+        /** @var array{component: string, active_keys: int|string, versions: string, websites: int|string, active_websites: int|string, new_websites: int|string, requests: int|string} $row */
+        foreach ($components->fetchAll() as $row) {
+            $versions = json_decode($row['versions'], true);
+            $rows[]   = [
+                'component'       => $row['component'],
+                'active_keys'     => (int) $row['active_keys'],
+                'versions'        => is_array($versions) ? array_values(array_map(strval(...), array_filter($versions, is_string(...)))) : [],
+                'websites'        => (int) $row['websites'],
+                'active_websites' => (int) $row['active_websites'],
+                'new_websites'    => (int) $row['new_websites'],
+                'requests'        => (int) $row['requests'],
+            ];
+        }
+
+        return [
+            'days'       => $days,
+            'since'      => $t['since'],
+            'totals'     => [
+                'websites'         => (int) $t['websites'],
+                'blocked_websites' => (int) $t['blocked_websites'],
+                'new_websites'     => (int) $t['new_websites'],
+                'active_websites'  => (int) $t['active_websites'],
+                'requests'         => (int) $t['requests'],
+            ],
+            'components' => $rows,
+        ];
+    }
+
+    /**
      * @return array{id: string, is_blocked: bool}|null
      */
     private function selectByHost(string $host): ?array
