@@ -27,6 +27,11 @@ class InstallationRepository
      * Return the installation for the origin's website, registering it when new and under the hourly cap.
      * The cap applies to new hosts only; an existing host is always returned.
      *
+     * Registrations for one key are serialised by a transaction-scoped advisory lock on the key, taken before the
+     * count: otherwise two requests for two different new hosts could both count the same snapshot and both insert
+     * (`ON CONFLICT (host)` cannot catch that, the hosts differ). The INSERT is a later statement than the lock, so
+     * under READ COMMITTED its snapshot includes the registration the lock waited for.
+     *
      * @return array{id: string, is_blocked: bool, created: bool}|null null when a new host exceeds the cap
      */
     public function findOrRegister(SiteOrigin $origin, string $clientKeyId, int $capPerHour): ?array
@@ -36,20 +41,27 @@ class InstallationRepository
             return $existing + ['created' => false];
         }
 
-        $stmt = $this->db->prepare(
-            "INSERT INTO installations (host, first_client_key_id, last_client_key_id)
-             SELECT :host, :key_id, :key_id
-             WHERE (SELECT COUNT(*) FROM installations
-                    WHERE first_client_key_id = :key_id AND first_seen_at > now() - interval '1 hour') < :cap
-             ON CONFLICT (host) DO NOTHING
-             RETURNING id, is_blocked"
-        );
-        $stmt->bindValue('host', $origin->website);
-        $stmt->bindValue('key_id', $clientKeyId);
-        $stmt->bindValue('cap', $capPerHour, PDO::PARAM_INT);
-        $stmt->execute();
-        /** @var array{id: string, is_blocked: bool|string}|false $row */
-        $row = $stmt->fetch();
+        $row = $this->transactional(function () use ($origin, $clientKeyId, $capPerHour): array|false {
+            $lock = $this->db->prepare('SELECT pg_advisory_xact_lock(hashtextextended(:key_id, 0))');
+            $lock->execute(['key_id' => $clientKeyId]);
+
+            $stmt = $this->db->prepare(
+                "INSERT INTO installations (host, first_client_key_id, last_client_key_id)
+                 SELECT :host, :key_id, :key_id
+                 WHERE (SELECT COUNT(*) FROM installations
+                        WHERE first_client_key_id = :key_id AND first_seen_at > now() - interval '1 hour') < :cap
+                 ON CONFLICT (host) DO NOTHING
+                 RETURNING id, is_blocked"
+            );
+            $stmt->bindValue('host', $origin->website);
+            $stmt->bindValue('key_id', $clientKeyId);
+            $stmt->bindValue('cap', $capPerHour, PDO::PARAM_INT);
+            $stmt->execute();
+            /** @var array{id: string, is_blocked: bool|string}|false $inserted */
+            $inserted = $stmt->fetch();
+
+            return $inserted;
+        });
 
         if ($row === false) {
             // Either a concurrent request registered the host first, or the cap refused it.
@@ -231,16 +243,25 @@ class InstallationRepository
 
     /**
      * Run `$fn` inside one transaction on this repository's connection: committed when it returns, rolled back
-     * (and the exception rethrown) when it throws.
+     * (and the exception rethrown) when it throws. When the connection is already in a transaction, `$fn` joins it
+     * and the caller keeps ownership of the commit.
      *
-     * @param callable(): void $fn
+     * @template T
+     * @param callable(): T $fn
+     * @return T
      */
-    public function transactional(callable $fn): void
+    public function transactional(callable $fn): mixed
     {
+        if ($this->db->inTransaction()) {
+            return $fn();
+        }
+
         $this->db->beginTransaction();
         try {
-            $fn();
+            $result = $fn();
             $this->db->commit();
+
+            return $result;
         } catch (\Throwable $e) {
             if ($this->db->inTransaction()) {
                 $this->db->rollBack();

@@ -239,4 +239,43 @@ final class InstallationRepositoryTest extends RepositoryTestCase
         self::assertSame(1, $count);
         self::assertSame(['inside.example.org' => 'burst'], $this->repo->blockedHosts());
     }
+
+    /**
+     * Two registrations of different new hosts for one key cannot both pass a cap of 1: the second waits for the
+     * first's transaction (here held open on another connection) instead of counting a snapshot without it.
+     */
+    public function testConcurrentRegistrationsCannotBothPassTheCap(): void
+    {
+        $other = self::openSecondConnection();
+        $other->beginTransaction();
+        try {
+            $first = new InstallationRepository($other)->findOrRegister($this->origin('https://first.example.org'), $this->keyId, 1);
+            self::assertNotNull($first);
+            self::assertTrue($first['created']);
+
+            self::$pdo->exec("SET lock_timeout = '300ms'");
+            try {
+                $this->repo->findOrRegister($this->origin('https://second.example.org'), $this->keyId, 1);
+                self::fail('The second registration must wait for the first transaction, not insert beside it.');
+            } catch (\PDOException $e) {
+                self::assertSame('55P03', $e->getCode(), $e->getMessage());
+            } finally {
+                self::$pdo->exec('RESET lock_timeout');
+            }
+
+            $other->commit();
+        } finally {
+            if ($other->inTransaction()) {
+                $other->rollBack();
+            }
+        }
+
+        self::assertNull($this->repo->findOrRegister($this->origin('https://second.example.org'), $this->keyId, 1));
+        self::assertSame(1, (int) self::$pdo->query('SELECT COUNT(*) FROM installations')->fetchColumn());
+
+        // An existing host is still returned when the cap is full.
+        $again = $this->repo->findOrRegister($this->origin('https://first.example.org'), $this->keyId, 1);
+        self::assertNotNull($again);
+        self::assertFalse($again['created']);
+    }
 }
