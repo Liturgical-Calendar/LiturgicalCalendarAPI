@@ -6,10 +6,14 @@ namespace LiturgicalCalendar\Tests\Services\ClientKeys;
 
 use LiturgicalCalendar\Api\Services\ClientKeys\KeyValueStoreException;
 use LiturgicalCalendar\Tests\Support\InMemoryKeyValueStore;
-use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\TestCase;
 
-#[CoversClass(InMemoryKeyValueStore::class)]
+/**
+ * The in-memory test double other ClientKeys tests rely on. It lives in phpunit_tests/Support, outside the
+ * coverage source (src/), so naming it in CoversClass makes coverage runs warn and fail.
+ */
+#[CoversNothing]
 final class InMemoryKeyValueStoreTest extends TestCase
 {
     public function testExpireOnMissingKeyIsANoOp(): void
