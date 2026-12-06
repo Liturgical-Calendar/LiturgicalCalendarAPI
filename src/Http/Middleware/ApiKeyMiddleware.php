@@ -99,8 +99,8 @@ class ApiKeyMiddleware implements MiddlewareInterface
         if (
             $this->auditRepo !== null
             && isset($keyInfo['id'], $keyInfo['application_id'], $keyInfo['app_uuid'], $keyInfo['app_name'], $keyInfo['zitadel_user_id'], $keyInfo['scope'], $keyInfo['rate_limit_per_hour'])
-            && is_int($keyInfo['id'])
-            && is_int($keyInfo['application_id'])
+            && is_string($keyInfo['id'])
+            && is_string($keyInfo['application_id'])
             && is_string($keyInfo['app_uuid'])
             && is_string($keyInfo['app_name'])
             && is_string($keyInfo['zitadel_user_id'])
@@ -163,7 +163,7 @@ class ApiKeyMiddleware implements MiddlewareInterface
      * Log API key usage for analytics.
      *
      * @param ServerRequestInterface $request The request
-     * @param array{id: int, application_id: int, app_uuid: string, app_name: string, zitadel_user_id: string, scope: string, rate_limit_per_hour: int} $keyInfo API key info
+     * @param array{id: string, application_id: string, app_uuid: string, app_name: string, zitadel_user_id: string, scope: string, rate_limit_per_hour: int} $keyInfo API key info
      */
     private function logUsage(ServerRequestInterface $request, array $keyInfo): void
     {

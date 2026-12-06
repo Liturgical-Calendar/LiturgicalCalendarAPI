@@ -6,6 +6,7 @@ namespace LiturgicalCalendar\Tests\Http;
 
 use LiturgicalCalendar\Api\Http\Middleware\ApiKeyMiddleware;
 use LiturgicalCalendar\Api\Repositories\ApiKeyRepository;
+use LiturgicalCalendar\Api\Repositories\AuditLogRepository;
 use Nyholm\Psr7\Response;
 use Nyholm\Psr7\ServerRequest;
 use PHPUnit\Framework\TestCase;
@@ -73,6 +74,30 @@ final class ApiKeyMiddlewareTest extends TestCase
             'rate_limit_per_hour' => 1000000,
             'app_is_system'       => true,
         ], $overrides);
+    }
+
+    public function testUsageIsAuditedForUuidIds(): void
+    {
+        $audit = $this->createMock(AuditLogRepository::class);
+        $audit->expects(self::once())
+            ->method('log')
+            ->with(
+                'owner-1',
+                'api_request',
+                'api_key',
+                '0b7f1c52-1111-4222-8333-444455556666'
+            )
+            ->willReturn('log-id');
+
+        $repo = $this->createStub(ApiKeyRepository::class);
+        $repo->method('validate')->willReturn($this->validKeyRow([
+            'id'             => '0b7f1c52-1111-4222-8333-444455556666',
+            'application_id' => '1a2b3c4d-1111-4222-8333-444455556666',
+        ]));
+
+        $middleware = new ApiKeyMiddleware($repo, $audit);
+        $request    = ( new ServerRequest('GET', '/calendar') )->withHeader('X-Api-Key', 'litcal_test_x');
+        $middleware->process($request, $this->captureHandler());
     }
 
     public function testSystemKeySurfacesIsSystemTrue(): void

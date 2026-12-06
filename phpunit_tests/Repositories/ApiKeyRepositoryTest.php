@@ -59,6 +59,18 @@ final class ApiKeyRepositoryTest extends RepositoryTestCase
         self::assertNotNull($secondPass['last_used_at']);
     }
 
+    public function testValidateReturnsUuidStringIdsAndIntRateLimit(): void
+    {
+        $generated = $this->repo->generate($this->appId, 'typed', 'read', 750);
+        $row       = $this->repo->validate($generated['key']);
+
+        self::assertNotNull($row);
+        self::assertIsString($row['id']);
+        self::assertIsString($row['application_id']);
+        self::assertIsInt($row['rate_limit_per_hour']);
+        self::assertSame(750, $row['rate_limit_per_hour']);
+    }
+
     public function testValidateRejectsUnknownKey(): void
     {
         self::assertNull($this->repo->validate('litcal_test_does_not_exist'));
