@@ -13,16 +13,48 @@ use Psr\Log\LoggerInterface;
  */
 final class RedisKeyValueStore implements KeyValueStore
 {
+    /** Connect timeout on the request path, in seconds: Redis only accelerates it. */
+    public const REQUEST_CONNECT_TIMEOUT = 1.0;
+
+    /** Read timeout on the request path, in seconds (phpredis' default is unlimited). */
+    public const REQUEST_READ_TIMEOUT = 1.0;
+
     public function __construct(private readonly \Redis $redis)
     {
     }
 
-    /** Null when ext-redis is missing, Redis is not configured, or it cannot be reached. */
+    /** Null when ext-redis is missing, Redis is not configured, or it cannot be reached. Connects now. */
     public static function fromEnv(?LoggerInterface $logger = null): ?self
     {
         $redis = RedisConnection::bestEffort($logger);
 
         return $redis === null ? null : new self($redis);
+    }
+
+    /**
+     * A store for one request that connects on its first command, with short connect and read timeouts, and never
+     * tries again in that request once the connection has failed. Null, without any I/O, when ext-redis is missing or
+     * Redis is not configured.
+     */
+    public static function lazyFromEnv(?LoggerInterface $logger = null): ?LazyKeyValueStore
+    {
+        if (!extension_loaded('redis') || !RedisConnection::fromEnv()->isConfigured()) {
+            return null;
+        }
+
+        return new LazyKeyValueStore(static function () use ($logger): ?KeyValueStore {
+            $redis = RedisConnection::bestEffort($logger, self::REQUEST_CONNECT_TIMEOUT);
+            if ($redis === null) {
+                return null;
+            }
+            try {
+                $redis->setOption(\Redis::OPT_READ_TIMEOUT, self::REQUEST_READ_TIMEOUT);
+            } catch (\RedisException) {
+                return null;
+            }
+
+            return new self($redis);
+        });
     }
 
     public function incr(string $key): int
@@ -55,6 +87,32 @@ final class RedisKeyValueStore implements KeyValueStore
         return $out;
     }
 
+    public function hMGet(string $key, array $fields): array
+    {
+        if ($fields === []) {
+            return [];
+        }
+        $values = $this->run(fn (): mixed => $this->redis->hMGet($key, $fields), 'HMGET');
+        if (!is_array($values)) {
+            throw new KeyValueStoreException('HMGET returned a non-array');
+        }
+
+        $out = [];
+        foreach ($fields as $field) {
+            // phpredis returns false for a missing field.
+            $value       = $values[$field] ?? false;
+            $out[$field] = is_scalar($value) && $value !== false ? (string) $value : null;
+        }
+
+        return $out;
+    }
+
+    public function setNx(string $key, string $value, int $seconds): bool
+    {
+        // False with no error recorded means NX refused: the key already exists.
+        return $this->run(fn (): mixed => $this->redis->set($key, $value, ['nx', 'ex' => $seconds]), 'SET', true) !== false;
+    }
+
     public function hMSet(string $key, array $values): void
     {
         $this->run(fn (): mixed => $this->redis->hMSet($key, $values), 'HMSET');
@@ -82,7 +140,7 @@ final class RedisKeyValueStore implements KeyValueStore
             }
             $error = $this->redis->getLastError();
         } catch (\RedisException $e) {
-            throw new KeyValueStoreException('RENAME failed: ' . $e->getMessage(), 0, $e);
+            throw KeyValueStoreException::connectionFailure('RENAME failed: ' . $e->getMessage(), $e);
         }
 
         // phpredis returns false for an error reply; only "no such key" means the source was missing.
@@ -111,7 +169,7 @@ final class RedisKeyValueStore implements KeyValueStore
                 }
             } while ($iterator !== 0 && $iterator !== null);
         } catch (\RedisException $e) {
-            throw new KeyValueStoreException('SCAN failed: ' . $e->getMessage(), 0, $e);
+            throw KeyValueStoreException::connectionFailure('SCAN failed: ' . $e->getMessage(), $e);
         }
 
         return array_values(array_unique($found));
@@ -119,7 +177,8 @@ final class RedisKeyValueStore implements KeyValueStore
 
     /**
      * phpredis returns false for an error reply (setting getLastError()) and throws only on connection or protocol
-     * failures. A false therefore means failure, unless `$falseIsResult` and no error is recorded.
+     * failures (reported as {@see KeyValueStoreException::connectionFailure()}). A false therefore means failure, unless
+     * `$falseIsResult` and no error is recorded.
      *
      * @param callable(): mixed $call
      * @throws KeyValueStoreException
@@ -136,7 +195,7 @@ final class RedisKeyValueStore implements KeyValueStore
                 }
             }
         } catch (\RedisException $e) {
-            throw new KeyValueStoreException($command . ' failed: ' . $e->getMessage(), 0, $e);
+            throw KeyValueStoreException::connectionFailure($command . ' failed: ' . $e->getMessage(), $e);
         }
 
         return $result;

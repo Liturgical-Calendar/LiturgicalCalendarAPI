@@ -33,4 +33,16 @@ final class InMemoryKeyValueStoreTest extends TestCase
         $this->expectException(KeyValueStoreException::class);
         $store->expire('a', 1);
     }
+
+    public function testHMGetAndSetNx(): void
+    {
+        $store = new InMemoryKeyValueStore();
+        $store->hMSet('h', ['f' => '1', 'g' => '2']);
+        $this->assertSame(['f' => '1', 'x' => null], $store->hMGet('h', ['f', 'x']));
+        $this->assertTrue($store->setNx('m', '1', 60));
+        $this->assertFalse($store->setNx('m', '1', 60));
+        $this->assertSame(60, $store->ttl('m'));
+        $this->assertTrue($store->rename('m', 'n'));
+        $this->assertSame(['n'], $store->keys('n'));
+    }
 }

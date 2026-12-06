@@ -23,13 +23,6 @@ final class RedisClientKeyCounters implements ClientKeyCounters
     {
     }
 
-    public static function fromEnvOrNull(?LoggerInterface $logger = null): ClientKeyCounters
-    {
-        $store = RedisKeyValueStore::fromEnv($logger);
-
-        return $store === null ? new NullClientKeyCounters() : new self($store, $logger);
-    }
-
     public function incrementSite(string $installationId, \DateTimeImmutable $now): ?int
     {
         $key = self::SITE_PREFIX . $installationId . ':' . $this->utc($now)->format('YmdH');

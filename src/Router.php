@@ -64,6 +64,7 @@ use LiturgicalCalendar\Api\Http\Middleware\ClientKeyMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\OidcAvailabilityMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\OpenFgaAuthorizationMiddleware;
 use LiturgicalCalendar\Api\Database\Connection;
+use LiturgicalCalendar\Api\Services\ClientKeys\RedisKeyValueStore;
 use LiturgicalCalendar\Api\Services\OpenFgaClient;
 use LiturgicalCalendar\Api\Services\TestScopeResolver;
 use LiturgicalCalendar\Api\Http\Server\MiddlewarePipeline;
@@ -946,8 +947,11 @@ class Router
                     new \LiturgicalCalendar\Api\Repositories\ApiKeyRepository(),
                     new \LiturgicalCalendar\Api\Repositories\AuditLogRepository()
                 ));
-                $pipeline->pipe(ClientKeyMiddleware::fromEnv());
-                $pipeline->pipe(ApiKeyRateLimitMiddleware::fromEnv());
+                // One store for the request, connecting on its first command: a request with no public Origin and no
+                // client key never reaches Redis, and a failed connect is not retried within the request.
+                $clientKeyStore = RedisKeyValueStore::lazyFromEnv();
+                $pipeline->pipe(ClientKeyMiddleware::fromEnv($clientKeyStore));
+                $pipeline->pipe(ApiKeyRateLimitMiddleware::fromEnv($clientKeyStore));
             } else {
                 // Without a database, API key validation is unavailable.
                 // Apply IP-only rate limiting for unauthenticated requests.

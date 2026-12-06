@@ -75,4 +75,20 @@ final class RedisKeyValueStoreTest extends TestCase
         $this->assertFalse($this->store->rename($this->prefix . 'nope', $this->prefix . 'dest'));
         $this->assertFalse($this->store->exists($this->prefix . 'dest'));
     }
+
+    public function testHMGetReturnsOnlyTheNamedFields(): void
+    {
+        $h = $this->prefix . 'h';
+        $this->assertSame(['f' => null], $this->store->hMGet($h, ['f']));
+        $this->store->hMSet($h, ['f' => '1', 'g' => '2']);
+        $this->assertSame(['f' => '1', 'x' => null], $this->store->hMGet($h, ['f', 'x']));
+    }
+
+    public function testSetNxSetsOnlyOnce(): void
+    {
+        $k = $this->prefix . 'm';
+        $this->assertTrue($this->store->setNx($k, '1', 60));
+        $this->assertFalse($this->store->setNx($k, '1', 60));
+        $this->assertTrue($this->store->exists($k));
+    }
 }

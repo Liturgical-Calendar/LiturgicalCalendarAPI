@@ -30,10 +30,27 @@ interface KeyValueStore
     public function hGetAll(string $key): array;
 
     /**
+     * Only the named fields of a hash.
+     *
+     * @param list<string> $fields
+     * @return array<string, ?string> Every requested field, null when it (or the key) is missing.
+     * @throws KeyValueStoreException
+     */
+    public function hMGet(string $key, array $fields): array;
+
+    /**
      * @param array<string, string> $values
      * @throws KeyValueStoreException
      */
     public function hMSet(string $key, array $values): void;
+
+    /**
+     * `SET key value NX EX seconds`.
+     *
+     * @return bool True when the key was set, false when it already existed.
+     * @throws KeyValueStoreException
+     */
+    public function setNx(string $key, string $value, int $seconds): bool;
 
     /** @throws KeyValueStoreException */
     public function exists(string $key): bool;

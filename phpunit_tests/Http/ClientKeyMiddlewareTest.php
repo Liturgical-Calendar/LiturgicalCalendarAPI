@@ -11,6 +11,8 @@ use LiturgicalCalendar\Api\Repositories\ClientKeyRepository;
 use LiturgicalCalendar\Api\Repositories\InstallationRepository;
 use LiturgicalCalendar\Api\Services\ClientKeys\BlockedHostCache;
 use LiturgicalCalendar\Api\Services\ClientKeys\ClientKeyCounters;
+use LiturgicalCalendar\Api\Services\ClientKeys\KeyValueStore;
+use LiturgicalCalendar\Tests\Support\InMemoryKeyValueStore;
 use Nyholm\Psr7\Response;
 use Nyholm\Psr7\ServerRequest;
 use PHPUnit\Framework\TestCase;
@@ -50,8 +52,11 @@ final class ClientKeyMiddlewareTest extends TestCase
         };
     }
 
-    private function middleware(string $env = 'development', ?InstallationRepository $installs = null): ClientKeyMiddleware
-    {
+    private function middleware(
+        string $env = 'development',
+        ?InstallationRepository $installs = null,
+        ?KeyValueStore $store = null
+    ): ClientKeyMiddleware {
         $keys = $this->createStub(ClientKeyRepository::class);
         $keys->method('findActive')->willReturn($this->keyRow);
         $installs ??= $this->createStub(InstallationRepository::class);
@@ -59,7 +64,7 @@ final class ClientKeyMiddlewareTest extends TestCase
         $blocked = $this->createStub(BlockedHostCache::class);
         $blocked->method('reasonFor')->willReturnCallback(fn(string $w): ?string => $this->blockReason);
 
-        return new ClientKeyMiddleware($keys, $installs, $blocked, $this->counters, $env, 200);
+        return new ClientKeyMiddleware($keys, $installs, $blocked, $this->counters, $env, 200, null, $store);
     }
 
     private function capture(): RequestHandlerInterface
@@ -263,5 +268,41 @@ final class ClientKeyMiddlewareTest extends TestCase
         } catch (TooManyRequestsException) {
             $this->assertSame([], $this->counters->calls);
         }
+    }
+
+    public function testTouchSkippedWhileTheMinuteMarkerExists(): void
+    {
+        $installs = $this->createMock(InstallationRepository::class);
+        $installs->method('findOrRegister')->willReturn($this->installRow);
+        $installs->expects($this->once())->method('touch');
+        $middleware = $this->middleware('development', $installs, new InMemoryKeyValueStore());
+
+        $middleware->process($this->request(), $this->capture());
+        $middleware->process($this->request(), $this->capture());
+        $this->assertSame([['inst-1', 'key-1'], ['inst-1', 'key-1']], $this->counters->calls);
+    }
+
+    public function testTouchMarkerIsPerOrigin(): void
+    {
+        $installs = $this->createMock(InstallationRepository::class);
+        $installs->method('findOrRegister')->willReturn($this->installRow);
+        $installs->expects($this->exactly(2))->method('touch');
+        $middleware = $this->middleware('development', $installs, new InMemoryKeyValueStore());
+
+        $middleware->process($this->request('GET', 'https://www.example.org'), $this->capture());
+        $middleware->process($this->request('GET', 'https://example.org'), $this->capture());
+    }
+
+    public function testTouchStillRunsWhenTheStoreFails(): void
+    {
+        $store = new InMemoryKeyValueStore();
+        $store->failAll(true);
+        $installs = $this->createMock(InstallationRepository::class);
+        $installs->method('findOrRegister')->willReturn($this->installRow);
+        $installs->expects($this->exactly(2))->method('touch');
+        $middleware = $this->middleware('development', $installs, $store);
+
+        $middleware->process($this->request(), $this->capture());
+        $middleware->process($this->request(), $this->capture());
     }
 }

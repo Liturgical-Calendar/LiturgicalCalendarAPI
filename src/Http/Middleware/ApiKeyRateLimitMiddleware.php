@@ -6,6 +6,7 @@ namespace LiturgicalCalendar\Api\Http\Middleware;
 
 use LiturgicalCalendar\Api\Http\Exception\TooManyRequestsException;
 use LiturgicalCalendar\Api\Services\ClientKeys\ClientKeyCounters;
+use LiturgicalCalendar\Api\Services\ClientKeys\KeyValueStore;
 use LiturgicalCalendar\Api\Services\ClientKeys\RedisClientKeyCounters;
 use LiturgicalCalendar\Api\Services\RateLimiter;
 use Psr\Http\Message\ServerRequestInterface;
@@ -161,9 +162,11 @@ class ApiKeyRateLimitMiddleware implements MiddlewareInterface
     /**
      * Create middleware from environment variables.
      *
+     * @param KeyValueStore|null $store The request's store, shared with {@see ClientKeyMiddleware}; null disables the
+     *                                  per-website ceiling.
      * @return self
      */
-    public static function fromEnv(): self
+    public static function fromEnv(?KeyValueStore $store = null): self
     {
         $defaultLimitEnv = getenv('UNAUTHENTICATED_RATE_LIMIT') ?: ( $_ENV['UNAUTHENTICATED_RATE_LIMIT'] ?? '' );
         $defaultLimit    = is_numeric($defaultLimitEnv) ? (int) $defaultLimitEnv : 10;
@@ -177,7 +180,14 @@ class ApiKeyRateLimitMiddleware implements MiddlewareInterface
         $perSiteEnv = getenv('CLIENT_KEY_PER_SITE_LIMIT') ?: ( $_ENV['CLIENT_KEY_PER_SITE_LIMIT'] ?? '' );
         $perSite    = is_numeric($perSiteEnv) ? (int) $perSiteEnv : 20000;
 
-        return new self($defaultLimit, $storagePath, $trustProxy, $perIp, $perSite, RedisClientKeyCounters::fromEnvOrNull());
+        return new self(
+            $defaultLimit,
+            $storagePath,
+            $trustProxy,
+            $perIp,
+            $perSite,
+            $store === null ? null : new RedisClientKeyCounters($store)
+        );
     }
 
     /**
