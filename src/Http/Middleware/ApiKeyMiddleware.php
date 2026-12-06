@@ -30,6 +30,9 @@ class ApiKeyMiddleware implements MiddlewareInterface
     private ?AuditLogRepository $auditRepo;
     private ?LoggerInterface $logger;
 
+    /** Whether a failed usage audit has been logged in this process. */
+    private static bool $auditFailureLogged = false;
+
     /**
      * Create API key middleware.
      *
@@ -174,24 +177,37 @@ class ApiKeyMiddleware implements MiddlewareInterface
         $ipAddress = $this->getClientIp($request);
         $userAgent = $request->getHeaderLine('User-Agent');
 
-        $this->auditRepo->log(
-            $keyInfo['zitadel_user_id'],
-            'api_request',
-            'api_key',
-            (string) $keyInfo['id'],
-            [
-                'method'   => $request->getMethod(),
-                'path'     => $request->getUri()->getPath(),
-                'app_name' => $keyInfo['app_name'],
-            ],
-            $ipAddress,
-            $userAgent !== '' ? $userAgent : null,
-            true
-        );
+        // Usage auditing is analytics: it must never stop the request. A failed INSERT is logged once per process.
+        try {
+            $this->auditRepo->log(
+                $keyInfo['zitadel_user_id'],
+                'api_request',
+                'api_key',
+                (string) $keyInfo['id'],
+                [
+                    'method'   => $request->getMethod(),
+                    'path'     => $request->getUri()->getPath(),
+                    'app_name' => $keyInfo['app_name'],
+                ],
+                $ipAddress,
+                $userAgent !== '' ? $userAgent : null,
+                true
+            );
+        } catch (\Throwable $e) {
+            if (!self::$auditFailureLogged) {
+                self::$auditFailureLogged = true;
+                $this->logger?->error('API key usage audit failed; requests are served without it', [
+                    'exception' => $e->getMessage(),
+                ]);
+            }
+        }
     }
 
     /**
      * Get client IP address from request.
+     *
+     * A value that is not an IP address (a forwarding header saying `unknown`, say) yields null: it is recorded in the
+     * INET column `audit_log.ip_address`, which would refuse it.
      *
      * @param ServerRequestInterface $request The request
      * @return string|null Client IP or null
@@ -203,18 +219,31 @@ class ApiKeyMiddleware implements MiddlewareInterface
         if (!empty($forwardedFor)) {
             // Take first IP in comma-separated list
             $ips = array_map('trim', explode(',', $forwardedFor));
-            return $ips[0] ?? null;
+            return self::validIp($ips[0]);
         }
 
         $realIp = $request->getHeaderLine('X-Real-IP');
         if (!empty($realIp)) {
-            return $realIp;
+            return self::validIp(trim($realIp));
         }
 
         // Fall back to server params
         $serverParams = $request->getServerParams();
         $remoteAddr   = $serverParams['REMOTE_ADDR'] ?? null;
-        return is_string($remoteAddr) ? $remoteAddr : null;
+        return is_string($remoteAddr) ? self::validIp($remoteAddr) : null;
+    }
+
+    private static function validIp(string $candidate): ?string
+    {
+        return filter_var($candidate, FILTER_VALIDATE_IP) === false ? null : $candidate;
+    }
+
+    /**
+     * Forget that a usage-audit failure was logged (tests only).
+     */
+    public static function resetLoggedState(): void
+    {
+        self::$auditFailureLogged = false;
     }
 
     /**

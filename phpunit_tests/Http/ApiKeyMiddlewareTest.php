@@ -10,6 +10,7 @@ use LiturgicalCalendar\Api\Repositories\AuditLogRepository;
 use Nyholm\Psr7\Response;
 use Nyholm\Psr7\ServerRequest;
 use PHPUnit\Framework\TestCase;
+use Psr\Log\AbstractLogger;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
@@ -189,5 +190,75 @@ final class ApiKeyMiddlewareTest extends TestCase
         $this->assertIsArray($attr);
         $this->assertFalse($attr['is_system']);
         $this->assertFalse(ApiKeyMiddleware::isSystem($request));
+    }
+
+    /** A forwarding header that is not an IP address (`unknown`) is recorded as no address: audit_log.ip_address is INET. */
+    public function testANonIpForwardedForIsAuditedWithoutAnAddress(): void
+    {
+        $audit = $this->createMock(AuditLogRepository::class);
+        $audit->expects(self::once())
+            ->method('log')
+            ->with('owner-1', 'api_request', 'api_key', 'key-uuid', self::anything(), null)
+            ->willReturn('log-id');
+
+        $repo = $this->createStub(ApiKeyRepository::class);
+        $repo->method('validate')->willReturn($this->validKeyRow());
+
+        $request = ( new ServerRequest('GET', '/calendar') )
+            ->withHeader('X-Api-Key', 'litcal_test_x')
+            ->withHeader('X-Forwarded-For', 'unknown');
+        new ApiKeyMiddleware($repo, $audit)->process($request, $this->captureHandler());
+    }
+
+    public function testAValidForwardedAddressIsStillAudited(): void
+    {
+        $audit = $this->createMock(AuditLogRepository::class);
+        $audit->expects(self::once())
+            ->method('log')
+            ->with('owner-1', 'api_request', 'api_key', 'key-uuid', self::anything(), '2001:db8::1')
+            ->willReturn('log-id');
+
+        $repo = $this->createStub(ApiKeyRepository::class);
+        $repo->method('validate')->willReturn($this->validKeyRow());
+
+        $request = ( new ServerRequest('GET', '/calendar') )
+            ->withHeader('X-Api-Key', 'litcal_test_x')
+            ->withHeader('X-Real-IP', '2001:db8::1');
+        new ApiKeyMiddleware($repo, $audit)->process($request, $this->captureHandler());
+    }
+
+    /** Usage auditing never stops a request: a failing INSERT is logged (once per process) and the handler still runs. */
+    public function testAFailingUsageAuditStillServesTheRequest(): void
+    {
+        ApiKeyMiddleware::resetLoggedState();
+        $audit = $this->createStub(AuditLogRepository::class);
+        $audit->method('log')->willThrowException(new \PDOException('invalid input syntax for type inet: "unknown"'));
+
+        $repo = $this->createStub(ApiKeyRepository::class);
+        $repo->method('validate')->willReturn($this->validKeyRow());
+
+        $logger = new class extends AbstractLogger {
+            /** @var list<string> */
+            public array $errors = [];
+
+            public function log($level, \Stringable|string $message, array $context = []): void
+            {
+                if ($level === 'error') {
+                    $this->errors[] = (string) $message;
+                }
+            }
+        };
+
+        $middleware = new ApiKeyMiddleware($repo, $audit, $logger);
+        $request    = ( new ServerRequest('GET', '/calendar') )->withHeader('X-Api-Key', 'litcal_test_x');
+        foreach ([1, 2] as $_) {
+            $handler  = $this->captureHandler();
+            $response = $middleware->process($request, $handler);
+            self::assertSame(200, $response->getStatusCode());
+            self::assertNotNull($handler->captured);
+            self::assertNotNull($handler->captured->getAttribute('api_key'));
+        }
+        self::assertCount(1, $logger->errors);
+        ApiKeyMiddleware::resetLoggedState();
     }
 }
