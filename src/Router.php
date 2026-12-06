@@ -907,7 +907,11 @@ class Router
         }
 
         $pipeline = new MiddlewarePipeline($this->handler);
-        $pipeline->pipe(new ErrorHandlingMiddleware($this->psr17Factory, self::$debug, $allowedOrigins)); // outermost middleware
+        // Public read routes answer any origin with `*` on success, so their errors (a blocked website's 403, a 429) must
+        // too, or the page cannot read them. Private routes and the origin-restricted write methods keep the strict list.
+        $publicReadRoute = !in_array($route, ['auth', 'admin', 'applications', '_ops', 'health'], true)
+            && !self::restrictsOriginsForWrite($this->request->getMethod(), $this->request->getHeaderLine('Access-Control-Request-Method'));
+        $pipeline->pipe(new ErrorHandlingMiddleware($this->psr17Factory, self::$debug, $allowedOrigins, null, $publicReadRoute)); // outermost middleware
         $pipeline->pipe(new LoggingMiddleware(self::$debug));
 
         // Parse JSON request bodies into getParsedBody() for all routes
@@ -1014,7 +1018,7 @@ class Router
         // nor echo an `ETag` back as `If-None-Match` when driving its own conditional requests.
         // `ETag` and `Link` are only advertised on the responses that actually carry them.
         $exposedHeaders = ['X-Request-Id'];
-        foreach (['ETag', 'Link', 'X-RateLimit-Limit', 'X-RateLimit-Remaining', 'X-RateLimit-Reset'] as $conditionalHeader) {
+        foreach (['ETag', 'Link', 'Retry-After', 'X-RateLimit-Limit', 'X-RateLimit-Remaining', 'X-RateLimit-Reset'] as $conditionalHeader) {
             if ($this->response->hasHeader($conditionalHeader)) {
                 $exposedHeaders[] = $conditionalHeader;
             }

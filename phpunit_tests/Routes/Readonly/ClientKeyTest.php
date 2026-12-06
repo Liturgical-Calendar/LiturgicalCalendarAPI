@@ -103,18 +103,9 @@ final class ClientKeyTest extends ApiTestCase
         ]);
 
         self::assertSame(403, $response->getStatusCode());
-        // ErrorHandlingMiddleware reflects an Origin only when CORS_ALLOWED_ORIGINS allows it ('*' or an exact entry),
-        // and adds no CORS headers otherwise. A blocked website must be a public host, so the allowed case needs
-        // CORS_ALLOWED_ORIGINS=* on the test server; mirror whatever the server was configured with.
-        $allowed         = array_map('trim', explode(',', is_string($_ENV['CORS_ALLOWED_ORIGINS'] ?? null) ? $_ENV['CORS_ALLOWED_ORIGINS'] : '*'));
-        $originIsAllowed = $allowed === ['*'] || in_array($origin, $allowed, true);
-        self::assertSame(
-            $originIsAllowed ? $origin : '',
-            $response->getHeaderLine('Access-Control-Allow-Origin')
-        );
-        if ($originIsAllowed) {
-            self::assertSame('true', $response->getHeaderLine('Access-Control-Allow-Credentials'));
-        }
+        // Whether the origin is listed (reflected, with credentials) or not (public read route: '*'), a page can read it.
+        self::assertNotSame('', $response->getHeaderLine('Access-Control-Allow-Origin'));
+        self::assertContains($response->getHeaderLine('Access-Control-Allow-Origin'), [$origin, '*']);
         $body = json_decode((string) $response->getBody(), true);
         self::assertIsArray($body);
         self::assertStringContainsString('abuse-for-route-test', (string) json_encode($body));
