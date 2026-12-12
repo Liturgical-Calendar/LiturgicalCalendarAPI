@@ -4475,9 +4475,9 @@
             "color_lcl": [
                 "ruber"
             ],
-            "grade": 3,
-            "grade_lcl": "Memoria obligatoria",
-            "grade_abbr": "M",
+            "grade": 1,
+            "grade_lcl": "commemoratio",
+            "grade_abbr": "m*",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -4535,9 +4535,9 @@
             "color_lcl": [
                 "albus"
             ],
-            "grade": 2,
-            "grade_lcl": "memoria ad libitum",
-            "grade_abbr": "m",
+            "grade": 1,
+            "grade_lcl": "commemoratio",
+            "grade_abbr": "m*",
             "grade_display": null,
             "common": [
                 "Holy Men and Women:For Religious",
@@ -10545,9 +10545,9 @@
             "color_lcl": [
                 "albus"
             ],
-            "grade": 3,
-            "grade_lcl": "Memoria obligatoria",
-            "grade_abbr": "M",
+            "grade": 4,
+            "grade_lcl": "FESTUM",
+            "grade_abbr": "F",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -13578,10 +13578,10 @@
             "event_key": "StAndrewKimTaegon",
             "name": "Sanctorum Andreæ Kim Tægon, presbyteri, et Pauli Chong Hasang et sociorum, martyrum",
             "color": [
-                "white"
+                "red"
             ],
             "color_lcl": [
-                "albus"
+                "ruber"
             ],
             "grade": 3,
             "grade_lcl": "Memoria obligatoria",
@@ -17496,6 +17496,12 @@
                 "date": "2025-10-28T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "StMaryMagdalene",
+                "date": "2025-07-22T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "feasts_keys": [
@@ -17512,7 +17518,8 @@
             "NativityVirginMary",
             "StsArchangels",
             "StLukeEvangelist",
-            "StSimonStJudeAp"
+            "StSimonStJudeAp",
+            "StMaryMagdalene"
         ],
         "memorials": [
             {
@@ -17680,12 +17687,6 @@
             {
                 "event_key": "StBonaventure",
                 "date": "2025-07-15T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StMaryMagdalene",
-                "date": "2025-07-22T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -17941,7 +17942,6 @@
             "StAloysiusGonzaga",
             "StBenedict",
             "StBonaventure",
-            "StMaryMagdalene",
             "StsJoachimAnne",
             "StMartha",
             "StIgnatiusLoyola",
@@ -18566,8 +18566,10 @@
         "The Memoria obligatoria 'Sanctorum Andreæ Dung-Lac, presbyteri, et sociorum, martyrum', added in the Editio Typica Tertia 2002 of the Roman Missal since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>) and usually celebrated on 24 November, is suppressed by the SOLLEMNITAS 'Domini Nostri Iesu Christi Universorum Regis' in the year 2024.",
         "The Memoria obligatoria 'S. Pii de Pietrelcina, presbyteri' has been added on 23 September since the year 2008 (Editio Typica Tertia Emendata 2008), applicable to the year 2024.",
         "The Memoria obligatoria 'Beatæ Mariæ Virginis, Ecclesiæ Matris' has been added on Monday after Pentecost since the year 2018 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2018/03/03/0168/00350.html#lat\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2024.",
+        "The Memoria obligatoria 'Sanctæ Mariæ Magdalenæ' has been raised to the rank of FESTUM since the year 2016, applicable to the year 2024 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/articolo-roche-maddalena_la.pdf\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
         "The memoria ad libitum 'Sancti Raimundi de Penyafort, presbyteri', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 7 Ianuarius, is suppressed by the Die Domini 'In Festo Baptismatis Domini' in the year 2024.",
         "The memoria ad libitum 'Beatæ Mariæ Virginis de Lourdes', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 11 Februarius, is suppressed by the Die Domini 'Dominica VI «Per Annum»' in the year 2024.",
+        "The memoria ad libitum 'Sanctorum Septem Fundatorum Ordinis Servorum B. M. V.' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2024, rank reduced to Commemoration.",
         "The memoria ad libitum 'Sancti Petri Damiani, episcopi et Ecclesiæ doctoris' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2024, rank reduced to Commemoration.",
         "The memoria ad libitum 'Sancti Casimiri' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2024, rank reduced to Commemoration.",
         "The memoria ad libitum 'Sancti Ioannis a Deo, religiosi' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2024, rank reduced to Commemoration.",
@@ -18621,6 +18623,7 @@
         "The memoria ad libitum 'Sancti Pauli VI, Papæ' has been added on 29 Maius since the year 2019 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20190125_decreto-celebrazione-paolovi_la.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2024.",
         "The memoria ad libitum 'Sanctæ Faustinæ Kowalska' has been added on 5 October since the year 2020 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20200518_decreto-celebrazione-santafaustina_la.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2024.",
         "The memoria ad libitum 'Sancti Gregorii Narecensis, abbatis et Ecclesiæ doctoris' has been added on 27 Februarius since the year 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_la.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2024.",
+        "The memoria ad libitum 'Sancti Gregorii Narecensis, abbatis et Ecclesiæ doctoris' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2024, rank reduced to Commemoration.",
         "The memoria ad libitum 'Sancti Ioannis De Avila, presbyteri et Ecclesiæ doctoris' has been added on 10 Maius since the year 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_la.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2024.",
         "The memoria ad libitum 'Sanctæ Hildegardis Bingensis, virginis et Ecclesiæ doctoris' has been added on 17 September since the year 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_la.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2024.",
         "'<i>Sanctæ Teresiæ a Iesu Infante, virginis</i>' has been declared a Doctor of the Church since the year 1998, applicable to the year 2024 (<a href=\"https://www.vatican.va/content/john-paul-ii/la/apost_letters/1997/documents/hf_jp-ii_apl_19101997_divini-amoris.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
@@ -18638,6 +18641,7 @@
         "The FESTUM 'Sanctorum Innocentium, martyrum', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 28 December, is suppressed by the Die Domini 'S. Familiæ Iesu, Mariæ et Joseph' in the year 2025.",
         "The Memoria obligatoria 'Sanctorum Timothei et Titi, episcoporum', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 26 Ianuarius, is suppressed by the Die Domini 'Dominica III «Per Annum»' in the year 2025.",
         "The Memoria obligatoria 'Sancti Polycarpi, episcopi et martyris', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 23 Februarius, is suppressed by the Die Domini 'Dominica VII «Per Annum»' in the year 2025.",
+        "The Memoria obligatoria 'Sanctarum Perpetuæ et Felicitatis, martyrum' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",
         "The Memoria obligatoria 'S. Ioannis Baptistæ de la Salle, presbyteri' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",
         "The Memoria obligatoria 'Sancti Stanislai, episcopi et martyris' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",
         "The Memoria obligatoria 'Sancti Iustini, martyris', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 1 Iunius, is suppressed by the <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica VII Paschæ' in the year 2025.",
@@ -18651,6 +18655,8 @@
         "The Memoria obligatoria 'Sanctorum Andreæ Dung-Lac, presbyteri, et sociorum, martyrum' has been added on 24 November since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
         "The Memoria obligatoria 'S. Pii de Pietrelcina, presbyteri' has been added on 23 September since the year 2008 (Editio Typica Tertia Emendata 2008), applicable to the year 2025.",
         "The Memoria obligatoria 'Beatæ Mariæ Virginis, Ecclesiæ Matris' has been added on Monday after Pentecost since the year 2018 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2018/03/03/0168/00350.html#lat\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2025.",
+        "The Memoria obligatoria 'Sanctæ Mariæ Magdalenæ' has been raised to the rank of FESTUM since the year 2016, applicable to the year 2025 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/articolo-roche-maddalena_la.pdf\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
+        "The memoria ad libitum 'Sancti Ioannis a Deo, religiosi' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",
         "The memoria ad libitum 'Sanctæ Franciscæ Romanæ, religiosæ', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 9 Martius, is suppressed by the <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica I in Quadragesima' in the year 2025.",
         "The memoria ad libitum 'Sancti Patricii, episcopi' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",
         "The memoria ad libitum 'Sancti Cyrilli Hierosolymitani, episcopi et Ecclesiæ doctoris' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",

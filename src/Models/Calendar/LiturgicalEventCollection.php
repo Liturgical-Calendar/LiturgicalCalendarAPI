@@ -287,7 +287,7 @@ final class LiturgicalEventCollection
             $this->weekdaysChristmas->addEvent($litEvent);
         } elseif (str_starts_with($key, 'DayAfterEpiphany')) {
             $this->weekdaysEpiphany->addEvent($litEvent);
-        } elseif (str_starts_with($key, 'LentWeekday')) {
+        } elseif (str_starts_with($key, 'LentWeekday') || preg_match('/^(Thursday|Friday|Saturday)AfterAshWednesday$/', $key) === 1) {
             $this->weekdaysLent->addEvent($litEvent);
         } elseif (str_starts_with($key, 'EasterWeekday')) {
             $this->weekdaysEaster->addEvent($litEvent);

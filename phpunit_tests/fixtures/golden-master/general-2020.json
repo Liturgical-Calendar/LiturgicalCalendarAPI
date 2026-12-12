@@ -10861,9 +10861,9 @@
             "color_lcl": [
                 "albus"
             ],
-            "grade": 3,
-            "grade_lcl": "Memoria obligatoria",
-            "grade_abbr": "M",
+            "grade": 4,
+            "grade_lcl": "FESTUM",
+            "grade_abbr": "F",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -17768,6 +17768,12 @@
                 "date": "2020-10-28T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "StMaryMagdalene",
+                "date": "2020-07-22T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "feasts_keys": [
@@ -17785,7 +17791,8 @@
             "NativityVirginMary",
             "StMatthewEvangelist",
             "StsArchangels",
-            "StSimonStJudeAp"
+            "StSimonStJudeAp",
+            "StMaryMagdalene"
         ],
         "memorials": [
             {
@@ -17929,12 +17936,6 @@
             {
                 "event_key": "StBonaventure",
                 "date": "2020-07-15T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StMaryMagdalene",
-                "date": "2020-07-22T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -18150,7 +18151,6 @@
             "StAnthonyPadua",
             "StBenedict",
             "StBonaventure",
-            "StMaryMagdalene",
             "StMartha",
             "StIgnatiusLoyola",
             "StAlphonsusMariaDeLiguori",
@@ -18743,6 +18743,7 @@
         "The FESTUM 'Sanctorum Michælis, Gabrielis et Raphælis, archangelorum', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 29 September, is suppressed by the Die Domini 'Dominica XXVI «Per Annum»' in the year 2019.",
         "The Memoria obligatoria 'Immaculati Cordis Beatæ Mariæ Virginis', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 29 Iunius, is suppressed by the SOLLEMNITAS 'Sanctorum Petri et Pauli, Apostolorum' in the year 2019.",
         "The Memoria obligatoria 'Sanctæ Scholasticæ, virginis', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 10 Februarius, is suppressed by the Die Domini 'Dominica V «Per Annum»' in the year 2019.",
+        "The Memoria obligatoria 'Sanctarum Perpetuæ et Felicitatis, martyrum' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2019, rank reduced to Commemoration.",
         "The Memoria obligatoria 'S. Ioannis Baptistæ de la Salle, presbyteri', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 7 Aprilis, is suppressed by the <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica V in Quadragesima' in the year 2019.",
         "The Memoria obligatoria 'Sancti Stanislai, episcopi et martyris' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2019, rank reduced to Commemoration.",
         "The Memoria obligatoria 'Sancti Philippi Neri, presbyteri', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 26 Maius, is suppressed by the <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica VI in Paschæ' in the year 2019.",
@@ -18761,6 +18762,7 @@
         "The Memoria obligatoria 'Sanctorum Andreæ Dung-Lac, presbyteri, et sociorum, martyrum', added in the Editio Typica Tertia 2002 of the Roman Missal since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>) and usually celebrated on 24 November, is suppressed by the SOLLEMNITAS 'Domini Nostri Iesu Christi Universorum Regis' in the year 2019.",
         "The Memoria obligatoria 'S. Pii de Pietrelcina, presbyteri' has been added on 23 September since the year 2008 (Editio Typica Tertia Emendata 2008), applicable to the year 2019.",
         "The Memoria obligatoria 'Beatæ Mariæ Virginis, Ecclesiæ Matris' has been added on Monday after Pentecost since the year 2018 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2018/03/03/0168/00350.html#lat\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2019.",
+        "The Memoria obligatoria 'Sanctæ Mariæ Magdalenæ' has been raised to the rank of FESTUM since the year 2016, applicable to the year 2019 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/articolo-roche-maddalena_la.pdf\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
         "The memoria ad libitum 'Sancti Hilarii, episcopi et Ecclesiæ doctoris', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 13 Ianuarius, is suppressed by the Die Domini 'In Festo Baptismatis Domini' in the year 2019.",
         "The memoria ad libitum 'Sancti Fabiani, papæ et martyris', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 20 Ianuarius, is suppressed by the Die Domini 'Dominica II «Per Annum»' in the year 2019.",
         "The memoria ad libitum 'Sancti Sebastiani, martyris', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 20 Ianuarius, is suppressed by the Die Domini 'Dominica II «Per Annum»' in the year 2019.",
@@ -18768,6 +18770,8 @@
         "The memoria ad libitum 'Sancti Blasii, episcopi et martyris', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 3 Februarius, is suppressed by the Die Domini 'Dominica IV «Per Annum»' in the year 2019.",
         "The memoria ad libitum 'Sancti Ansgarii, episcopi', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 3 Februarius, is suppressed by the Die Domini 'Dominica IV «Per Annum»' in the year 2019.",
         "The memoria ad libitum 'Sanctorum Septem Fundatorum Ordinis Servorum B. M. V.', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 17 Februarius, is suppressed by the Die Domini 'Dominica VI «Per Annum»' in the year 2019.",
+        "The memoria ad libitum 'Sancti Ioannis a Deo, religiosi' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2019, rank reduced to Commemoration.",
+        "The memoria ad libitum 'Sanctæ Franciscæ Romanæ, religiosæ' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2019, rank reduced to Commemoration.",
         "The memoria ad libitum 'Sancti Patricii, episcopi', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 17 Martius, is suppressed by the <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica II in Quadragesima' in the year 2019.",
         "The memoria ad libitum 'Sancti Cyrilli Hierosolymitani, episcopi et Ecclesiæ doctoris' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2019, rank reduced to Commemoration.",
         "The memoria ad libitum 'Sancti Turibii de Mongrovejo, episcopi' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2019, rank reduced to Commemoration.",
@@ -18847,6 +18851,7 @@
         "The Memoria obligatoria 'S. Pii de Pietrelcina, presbyteri' has been added on 23 September since the year 2008 (Editio Typica Tertia Emendata 2008), applicable to the year 2020.",
         "In the year 2020, the Memoria obligatoria '<i>Sancti Iustini, martyris</i>' has been suppressed by the Memoria obligatoria '<i>Beatæ Mariæ Virginis, Ecclesiæ Matris</i>', added on Monday after Pentecost since the year 2018 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2018/03/03/0168/00350.html#lat\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
         "The Memoria obligatoria 'Beatæ Mariæ Virginis, Ecclesiæ Matris' has been added on Monday after Pentecost since the year 2018 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2018/03/03/0168/00350.html#lat\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2020.",
+        "The Memoria obligatoria 'Sanctæ Mariæ Magdalenæ' has been raised to the rank of FESTUM since the year 2016, applicable to the year 2020 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/articolo-roche-maddalena_la.pdf\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
         "The memoria ad libitum 'Sancti Casimiri' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2020, rank reduced to Commemoration.",
         "The memoria ad libitum 'Sancti Ioannis a Deo, religiosi', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 8 Martius, is suppressed by the <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica II in Quadragesima' in the year 2020.",
         "The memoria ad libitum 'Sanctæ Franciscæ Romanæ, religiosæ' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2020, rank reduced to Commemoration.",
