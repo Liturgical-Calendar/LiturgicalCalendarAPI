@@ -5,8 +5,11 @@ declare(strict_types=1);
 namespace LiturgicalCalendar\Tests\Handlers;
 
 use LiturgicalCalendar\Api\Enum\LitGrade;
+use LiturgicalCalendar\Api\Enum\LitLocale;
 use LiturgicalCalendar\Api\Handlers\CalendarHandler;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
+use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEventCollection;
+use LiturgicalCalendar\Api\Models\Lectionary\ReadingsGeneralRoman;
 
 /**
  * Pins three rank rules of the General Roman Calendar that the engine used to miss:
@@ -21,10 +24,28 @@ use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
  */
 final class CalendarDecreeAndLentRankTest extends AbstractHandlerTestCase
 {
+    /** @var array<string,mixed> */
+    private array $savedServer = [];
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        // Router::isLocalhost() bypasses the engine cache, which hashes source data but not PHP (see CLAUDE.md),
+        // so these assertions always see a freshly computed calendar.
+        $this->savedServer      = $_SERVER;
+        $_SERVER['SERVER_NAME'] = 'localhost';
+    }
+
+    protected function tearDown(): void
+    {
+        $_SERVER = $this->savedServer;
+        parent::tearDown();
+    }
+
     /**
-     * @return array<int,array<string,mixed>>
+     * @return array<string,mixed>
      */
-    private function litcalForYear(int $year): array
+    private function decodedForYear(int $year): array
     {
         $handler = new CalendarHandler([(string) $year]);
         $handler->setAllowedReturnTypes([
@@ -38,7 +59,15 @@ final class CalendarDecreeAndLentRankTest extends AbstractHandlerTestCase
         );
         self::assertSame(200, $response->getStatusCode());
 
-        $decoded = $this->decodeJsonBody($response);
+        return $this->decodeJsonBody($response);
+    }
+
+    /**
+     * @return array<int,array<string,mixed>>
+     */
+    private function litcalForYear(int $year): array
+    {
+        $decoded = $this->decodedForYear($year);
         self::assertArrayHasKey('litcal', $decoded);
         self::assertIsArray($decoded['litcal']);
 
@@ -95,6 +124,17 @@ final class CalendarDecreeAndLentRankTest extends AbstractHandlerTestCase
         self::assertSame(LitGrade::COMMEMORATION->value, $event['grade']);
     }
 
+    public function testMemorialReducedToCommemorationLeavesMemorialsMetadata(): void
+    {
+        $decoded = $this->decodedForYear(2030);
+        self::assertIsArray($decoded['metadata'] ?? null);
+        self::assertIsArray($decoded['metadata']['memorials_keys'] ?? null);
+
+        self::assertNotContains('StsPerpetuaFelicity', $decoded['metadata']['memorials_keys']);
+        // An obligatory memorial outside Lent keeps its membership
+        self::assertContains('StThomasAquinas', $decoded['metadata']['memorials_keys']);
+    }
+
     public function testOptionalMemorialOnSaturdayAfterAshWednesdayIsReducedToCommemoration(): void
     {
         // Ash Wednesday 2026 is 18 February
@@ -114,10 +154,20 @@ final class CalendarDecreeAndLentRankTest extends AbstractHandlerTestCase
 
     public function testDaysAfterAshWednesdayCarryLentenWeekdayReadings(): void
     {
-        $event = $this->eventWithKey($this->litcalForYear(2026), 'ThursdayAfterAshWednesday');
+        // The lectionary is a process-wide static; install an English one so this assertion
+        // does not depend on whichever locale an earlier test left behind.
+        $previous                              = isset(LiturgicalEventCollection::$lectionary) ? LiturgicalEventCollection::$lectionary : null;
+        LiturgicalEventCollection::$lectionary = new ReadingsGeneralRoman('en');
+        try {
+            $event = $this->eventWithKey($this->litcalForYear(2026), 'ThursdayAfterAshWednesday');
 
-        self::assertArrayHasKey('readings', $event);
-        self::assertIsArray($event['readings']);
-        self::assertSame('Deuteronomy 30:15-20', $event['readings']['first_reading'] ?? null);
+            self::assertArrayHasKey('readings', $event);
+            self::assertIsArray($event['readings']);
+            self::assertSame('Deuteronomy 30:15-20', $event['readings']['first_reading'] ?? null);
+        } finally {
+            // A static property cannot be unset; when none was installed before, rebuild one the
+            // way LiturgicalEventCollection's lazy initialisation does (see WiderRegionLayerOrderTest).
+            LiturgicalEventCollection::$lectionary = $previous ?? new ReadingsGeneralRoman(LitLocale::$PRIMARY_LANGUAGE);
+        }
     }
 }

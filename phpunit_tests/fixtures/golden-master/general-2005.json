@@ -17904,30 +17904,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StScholastica",
-                "date": "2005-02-10T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsCyrilMethodius",
-                "date": "2005-02-14T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StPolycarp",
-                "date": "2005-02-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsPerpetuaFelicity",
-                "date": "2005-03-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StJohnBaptistDeLaSalle",
                 "date": "2005-04-07T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18193,10 +18169,6 @@
             "StThomasAquinas",
             "StJohnBosco",
             "StAgatha",
-            "StScholastica",
-            "StsCyrilMethodius",
-            "StPolycarp",
-            "StsPerpetuaFelicity",
             "StJohnBaptistDeLaSalle",
             "StStanislaus",
             "StCatherineSiena",

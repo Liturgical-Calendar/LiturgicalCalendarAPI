@@ -17397,18 +17397,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StsPerpetuaFelicity",
-                "date": "2001-03-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJohnBaptistDeLaSalle",
-                "date": "2001-04-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StAthanasius",
                 "date": "2001-05-02T00:00:00+00:00",
                 "timezone_type": 3,
@@ -17634,8 +17622,6 @@
             "StScholastica",
             "StsCyrilMethodius",
             "StPolycarp",
-            "StsPerpetuaFelicity",
-            "StJohnBaptistDeLaSalle",
             "StAthanasius",
             "StPhilipNeri",
             "StJustinMartyr",

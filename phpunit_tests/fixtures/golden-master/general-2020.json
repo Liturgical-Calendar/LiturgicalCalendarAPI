@@ -17886,12 +17886,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StsPerpetuaFelicity",
-                "date": "2020-03-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StCatherineSiena",
                 "date": "2020-04-29T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18142,7 +18136,6 @@
             "StsPaulMiki",
             "StScholastica",
             "StsCyrilMethodius",
-            "StsPerpetuaFelicity",
             "StCatherineSiena",
             "StAthanasius",
             "StPhilipNeri",

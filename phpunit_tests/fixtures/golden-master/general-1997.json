@@ -16967,18 +16967,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StsCyrilMethodius",
-                "date": "1997-02-14T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsPerpetuaFelicity",
-                "date": "1997-03-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StStanislaus",
                 "date": "1997-04-11T00:00:00+00:00",
                 "timezone_type": 3,
@@ -17264,8 +17252,6 @@
             "StAgatha",
             "StsPaulMiki",
             "StScholastica",
-            "StsCyrilMethodius",
-            "StsPerpetuaFelicity",
             "StStanislaus",
             "StCatherineSiena",
             "StAthanasius",

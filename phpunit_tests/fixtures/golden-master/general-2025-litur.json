@@ -9323,6 +9323,36 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
+            "event_key": "OrdWeekday12Saturday",
+            "name": "Sabbato Hebdomadæ Duodecimæ Temporis per annum",
+            "color": [
+                "green"
+            ],
+            "color_lcl": [
+                "viridis"
+            ],
+            "grade": 0,
+            "grade_lcl": "feria",
+            "grade_abbr": "f",
+            "grade_display": null,
+            "common": [],
+            "common_lcl": "",
+            "type": "mobile",
+            "date": "2025-06-28T00:00:00+00:00",
+            "year": 2025,
+            "month": 6,
+            "month_short": "Iun.",
+            "month_long": "Iunius",
+            "day": 28,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "Sabb.",
+            "day_of_the_week_long": "Sabbato",
+            "liturgical_year": "ANNUM I",
+            "psalter_week": 4,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Tempus per annum"
+        },
+        {
             "event_key": "ImmaculateHeart",
             "name": "Immaculati Cordis Beatæ Mariæ Virginis",
             "color": [
@@ -9347,7 +9377,7 @@
             "day_of_the_week_iso8601": 6,
             "day_of_the_week_short": "Sabb.",
             "day_of_the_week_long": "Sabbato",
-            "psalter_week": 0,
+            "psalter_week": 4,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempus per annum"
         },
@@ -9380,7 +9410,38 @@
             "day_of_the_week_iso8601": 6,
             "day_of_the_week_short": "Sabb.",
             "day_of_the_week_long": "Sabbato",
-            "psalter_week": 0,
+            "psalter_week": 4,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Tempus per annum"
+        },
+        {
+            "event_key": "SatMemBVM7",
+            "name": "Memoria Sanctæ Mariæ in Sabbato",
+            "color": [
+                "white"
+            ],
+            "color_lcl": [
+                "albus"
+            ],
+            "grade": 2,
+            "grade_lcl": "memoria ad libitum",
+            "grade_abbr": "m",
+            "grade_display": null,
+            "common": [
+                "Blessed Virgin Mary"
+            ],
+            "common_lcl": "De Commune Beatæ Mariæ Virginis",
+            "type": "mobile",
+            "date": "2025-06-28T00:00:00+00:00",
+            "year": 2025,
+            "month": 6,
+            "month_short": "Iun.",
+            "month_long": "Iunius",
+            "day": 28,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "Sabb.",
+            "day_of_the_week_long": "Sabbato",
+            "psalter_week": 4,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempus per annum"
         },
@@ -9730,7 +9791,7 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
-            "event_key": "SatMemBVM7",
+            "event_key": "SatMemBVM8",
             "name": "Memoria Sanctæ Mariæ in Sabbato",
             "color": [
                 "white"
@@ -10038,7 +10099,7 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
-            "event_key": "SatMemBVM8",
+            "event_key": "SatMemBVM9",
             "name": "Memoria Sanctæ Mariæ in Sabbato",
             "color": [
                 "white"
@@ -10378,7 +10439,7 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
-            "event_key": "SatMemBVM9",
+            "event_key": "SatMemBVM10",
             "name": "Memoria Sanctæ Mariæ in Sabbato",
             "color": [
                 "white"
@@ -11098,7 +11159,7 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
-            "event_key": "SatMemBVM10",
+            "event_key": "SatMemBVM11",
             "name": "Memoria Sanctæ Mariæ in Sabbato",
             "color": [
                 "white"
@@ -11505,7 +11566,7 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
-            "event_key": "SatMemBVM11",
+            "event_key": "SatMemBVM12",
             "name": "Memoria Sanctæ Mariæ in Sabbato",
             "color": [
                 "white"
@@ -11921,7 +11982,7 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
-            "event_key": "SatMemBVM12",
+            "event_key": "SatMemBVM13",
             "name": "Memoria Sanctæ Mariæ in Sabbato",
             "color": [
                 "white"
@@ -12263,7 +12324,7 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
-            "event_key": "SatMemBVM13",
+            "event_key": "SatMemBVM14",
             "name": "Memoria Sanctæ Mariæ in Sabbato",
             "color": [
                 "white"
@@ -12605,7 +12666,7 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
-            "event_key": "SatMemBVM14",
+            "event_key": "SatMemBVM15",
             "name": "Memoria Sanctæ Mariæ in Sabbato",
             "color": [
                 "white"
@@ -12914,7 +12975,7 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
-            "event_key": "SatMemBVM15",
+            "event_key": "SatMemBVM16",
             "name": "Memoria Sanctæ Mariæ in Sabbato",
             "color": [
                 "white"
@@ -14507,7 +14568,7 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
-            "event_key": "SatMemBVM16",
+            "event_key": "SatMemBVM17",
             "name": "Memoria Sanctæ Mariæ in Sabbato",
             "color": [
                 "white"
@@ -15225,7 +15286,7 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
-            "event_key": "SatMemBVM17",
+            "event_key": "SatMemBVM18",
             "name": "Memoria Sanctæ Mariæ in Sabbato",
             "color": [
                 "white"
@@ -15786,7 +15847,7 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
-            "event_key": "SatMemBVM18",
+            "event_key": "SatMemBVM19",
             "name": "Memoria Sanctæ Mariæ in Sabbato",
             "color": [
                 "white"
@@ -16101,7 +16162,7 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
-            "event_key": "SatMemBVM19",
+            "event_key": "SatMemBVM20",
             "name": "Memoria Sanctæ Mariæ in Sabbato",
             "color": [
                 "white"
@@ -16694,7 +16755,7 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
-            "event_key": "SatMemBVM20",
+            "event_key": "SatMemBVM21",
             "name": "Memoria Sanctæ Mariæ in Sabbato",
             "color": [
                 "white"
@@ -17547,12 +17608,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "ImmaculateHeart",
-                "date": "2025-06-28T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StsBasilGreg",
                 "date": "2025-01-02T00:00:00+00:00",
                 "timezone_type": 3,
@@ -17609,24 +17664,6 @@
             {
                 "event_key": "StsCyrilMethodius",
                 "date": "2025-02-14T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsPerpetuaFelicity",
-                "date": "2025-03-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJohnBaptistDeLaSalle",
-                "date": "2025-04-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StStanislaus",
-                "date": "2025-04-11T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -17918,7 +17955,6 @@
             "StAmbrose",
             "StLucySyracuse",
             "StJohnCross",
-            "ImmaculateHeart",
             "StsBasilGreg",
             "StAnthonyEgypt",
             "StAgnes",
@@ -17929,9 +17965,6 @@
             "StsPaulMiki",
             "StScholastica",
             "StsCyrilMethodius",
-            "StsPerpetuaFelicity",
-            "StJohnBaptistDeLaSalle",
-            "StStanislaus",
             "StCatherineSiena",
             "StAthanasius",
             "StPhilipNeri",
@@ -18372,12 +18405,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StIrenaeus",
-                "date": "2025-06-28T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StMariaGoretti",
                 "date": "2025-07-06T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18522,7 +18549,6 @@
             "StPaulinusNola",
             "StsJohnFisherThomasMore",
             "StCyrilAlexandria",
-            "StIrenaeus",
             "StMariaGoretti",
             "StHenry",
             "StWenceslaus",
@@ -18677,7 +18703,6 @@
         "The memoria ad libitum 'Sancti Paulini Nolani, episcopi', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 22 Iunius, is suppressed by the Die Domini 'Dominica XII «Per Annum»' in the year 2025.",
         "The memoria ad libitum 'Sanctorum Ioannis Fisher, episcopi, et Thomæ More, martyrum', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 22 Iunius, is suppressed by the Die Domini 'Dominica XII «Per Annum»' in the year 2025.",
         "The memoria ad libitum 'Sancti Cyrilli Alexandrini, episcopi et Ecclesiæ doctoris', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 27 Iunius, is suppressed by the SOLLEMNITAS 'Sacratissimi Cordis Iesu' in the year 2025.",
-        "The memoria ad libitum 'Sancti Irenæi, episcopi et martyris', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 28 Iunius, is suppressed by the memoria ad libitum 'Immaculati Cordis Beatæ Mariæ Virginis' in the year 2025.",
         "The memoria ad libitum 'Sanctæ Mariæ Goretti, virginis et martyris', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 6 Iulius, is suppressed by the Die Domini 'Dominica XIV «Per Annum»' in the year 2025.",
         "The memoria ad libitum 'Sancti Henrici', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 13 Iulius, is suppressed by the Die Domini 'Dominica XV «Per Annum»' in the year 2025.",
         "The memoria ad libitum 'Sancti Venceslai, martyris', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 28 September, is suppressed by the Die Domini 'Dominica XXVI «Per Annum»' in the year 2025.",

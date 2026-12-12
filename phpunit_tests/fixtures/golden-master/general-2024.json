@@ -17984,18 +17984,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StPolycarp",
-                "date": "2024-02-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsPerpetuaFelicity",
-                "date": "2024-03-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StStanislaus",
                 "date": "2024-04-11T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18267,8 +18255,6 @@
             "StAgatha",
             "StsPaulMiki",
             "StScholastica",
-            "StPolycarp",
-            "StsPerpetuaFelicity",
             "StStanislaus",
             "StCatherineSiena",
             "StAthanasius",
