@@ -5281,14 +5281,27 @@ final class CalendarHandler extends AbstractHandler
             return;
         }
         self::$lectionarySources ??= LectionarySources::fromFile(JsonData::LECTIONARY_SOURCES_FILE->path());
+        $events                    = [];
         foreach ($this->Cal->getLiturgicalEventsCollection() as $event) {
+            $events[$event->event_key] = $event;
+        }
+        foreach ($events as $event) {
+            // A vigil that takes its celebration's readings (a Sunday's Saturday evening Mass) links
+            // the celebration's page; one with readings of its own does not. createVigilMassFor()
+            // gives such a vigil its celebration's very readings object, so identity tells them
+            // apart, not content: two sets of readings still empty in a locale compare equal.
+            $celebration                = $event->is_vigil_mass === true && $event->is_vigil_for !== null ? ( $events[$event->is_vigil_for] ?? null ) : null;
+            $sharesReadingsOf           = $celebration !== null && isset($celebration->readings, $event->readings) && $celebration->readings === $event->readings
+                ? $celebration->event_key
+                : null;
             $event->readings_source_url = self::$lectionarySources->urlFor(
                 $nation,
                 $this->CalendarParams->Rite,
                 $event->event_key,
                 $event->date,
                 $event->is_vigil_mass === true,
-                $event->grade === LitGrade::COMMEMORATION
+                $event->grade === LitGrade::COMMEMORATION,
+                $sharesReadingsOf
             );
         }
     }

@@ -76,6 +76,32 @@ final class CalendarReadingsSourceUrlTest extends AbstractHandlerTestCase
         );
     }
 
+    /**
+     * A Saturday evening Mass takes the Sunday's readings, so it links the Sunday's page; a vigil
+     * with readings of its own links the USCCB solemnity page, which lists the vigil Mass.
+     */
+    public function testUsVigilsLinkTheirCelebrationsPage(): void
+    {
+        $events = self::byKey($this->body(['nation', 'US', '2026'], '/calendar/nation/US/2026'));
+        self::assertSame('https://bible.usccb.org/bible/readings/080926.cfm', $events['OrdSunday19_vigil']->readings_source_url ?? null);
+        self::assertSame($events['OrdSunday19']->readings_source_url ?? null, $events['OrdSunday19_vigil']->readings_source_url ?? null);
+        self::assertSame('https://bible.usccb.org/bible/readings/081526.cfm', $events['Assumption_vigil']->readings_source_url ?? null);
+    }
+
+    /**
+     * The CEI publishes a vigil with readings of its own on the evening's page only in some years,
+     * so such a vigil links nothing; a Saturday evening Mass links the Sunday's page.
+     */
+    public function testItalianVigilsWithOwnReadingsHaveNoLink(): void
+    {
+        $events = self::byKey($this->body(['nation', 'IT', '2026'], '/calendar/nation/IT/2026'));
+        self::assertFalse(property_exists($events['Assumption_vigil'], 'readings_source_url'));
+        self::assertSame(
+            'https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20260809',
+            $events['OrdSunday19_vigil']->readings_source_url ?? null
+        );
+    }
+
     public function testUsDioceseInheritsUsccb(): void
     {
         $events = self::byKey($this->body(['diocese', 'boston_us', '2025'], '/calendar/diocese/boston_us/2025'));
