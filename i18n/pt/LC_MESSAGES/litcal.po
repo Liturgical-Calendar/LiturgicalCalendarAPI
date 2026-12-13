@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 02:00+0000\n"
+"POT-Creation-Date: 2026-12-13 13:00+0000\n"
 "PO-Revision-Date: 2026-09-22 14:26+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Portuguese <https://translate.johnromanodorazio.com/projects/"
@@ -849,7 +849,7 @@ msgstr "o sábado anterior ao Domingo de Ramos"
 #: src/Handlers/CalendarHandler.php:2661 src/Handlers/CalendarHandler.php:2955
 #: src/Handlers/CalendarHandler.php:3430 src/Handlers/CalendarHandler.php:3446
 #: src/Handlers/CalendarHandler.php:3464 src/Handlers/CalendarHandler.php:3503
-#: src/Models/Calendar/LiturgicalEventCollection.php:1734
+#: src/Models/Calendar/LiturgicalEventCollection.php:1746
 #: src/Models/Decrees/DecreeEventMetadata.php:75
 #: src/Models/RegionalData/NationalData/LitCalItemMakePatronMetadata.php:54
 msgid ""
@@ -1622,7 +1622,7 @@ msgstr "ANO"
 msgid "Vigil Mass"
 msgstr "Missa da Vigília"
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1728
+#: src/Models/Calendar/LiturgicalEventCollection.php:1740
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1633,7 +1633,7 @@ msgstr ""
 "%5$d. Conforme %6$s, o primeiro tem precedência, portanto a Missa da Vigília "
 "é confirmada assim como as I Vésperas."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1743
+#: src/Models/Calendar/LiturgicalEventCollection.php:1755
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1646,7 +1646,7 @@ msgstr ""
 "Missa de vigília, enquanto a última solenidade não terá nem Vésperas II nem "
 "uma Missa vespertina."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1753
+#: src/Models/Calendar/LiturgicalEventCollection.php:1765
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1659,7 +1659,7 @@ msgstr ""
 "e uma Missa vespertina, enquanto a primeira solenidade não terá Missa de "
 "vigília nem Vésperas I."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1838
+#: src/Models/Calendar/LiturgicalEventCollection.php:1850
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
