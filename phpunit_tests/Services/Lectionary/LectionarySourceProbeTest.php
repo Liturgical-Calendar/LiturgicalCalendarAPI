@@ -154,4 +154,38 @@ final class LectionarySourceProbeTest extends TestCase
         self::assertNull($result->lastDate);
         self::assertNull($result->firstDate);
     }
+
+    /**
+     * first_date is missing and no day is published within --max-days after it: an exhausted
+     * search is not an unchanged boundary, so the probe stops and keeps the dates.
+     */
+    public function testStopsWhenNoDayIsPublishedNearFirstDate(): void
+    {
+        $probe  = new LectionarySourceProbe($this->site(self::USCCB, '2013-04-01', '2027-12-01', self::notFound()), 0);
+        $result = $probe->probe('usccb', self::USCCB, 10);
+        self::assertNotNull($result->stoppedAt);
+        self::assertStringContainsString('2013-01-01', $result->stoppedAt);
+        self::assertNull($result->lastDate);
+        self::assertNull($result->firstDate);
+    }
+
+    /**
+     * A probed first_date after the probed last_date is never returned as a proposal.
+     */
+    public function testStopsWhenTheProbedRangeIsInverted(): void
+    {
+        $source = ['first_date' => '2013-01-01', 'last_date' => '2013-01-31'] + self::USCCB;
+        $fetch  = static function (string $url): array {
+            // last_date (2013-01-31) is withdrawn and the walk back finds 2012-12-15; first_date
+            // (2013-01-01) is missing and the walk forward finds 2013-02-10, after that new last_date.
+            return str_ends_with($url, '/121512.cfm') || str_ends_with($url, '/021013.cfm')
+                ? ['status' => 200, 'body' => '']
+                : ['status' => 404, 'body' => ''];
+        };
+        $result = ( new LectionarySourceProbe($fetch, 0) )->probe('usccb', $source);
+        self::assertNotNull($result->stoppedAt);
+        self::assertStringContainsString('inverted', $result->stoppedAt);
+        self::assertNull($result->lastDate);
+        self::assertNull($result->firstDate);
+    }
 }

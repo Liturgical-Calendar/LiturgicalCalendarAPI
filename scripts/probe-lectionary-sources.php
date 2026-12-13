@@ -15,8 +15,9 @@
  *   php scripts/probe-lectionary-sources.php --apply          write the changed dates
  *   options: --max-days N (default 62), --pause-ms N (default 3000)
  *
- * Exit codes: 0 done (changed or not); 1 bad input, or proposed dates that would leave the file
- * inconsistent; 2 a source stopped the probe (a refusal, or no day published near last_date).
+ * Exit codes: 0 done (changed or not); 1 bad input, proposed dates that would leave the file
+ * inconsistent, or a failed write; 2 a source stopped the probe (a refusal, no day published near
+ * a missing last_date or first_date, or an inverted range).
  */
 
 declare(strict_types=1);
@@ -103,7 +104,11 @@ if ($changed && $problems !== []) {
 }
 
 if ($changed && $apply) {
-    file_put_contents($path, JsonFormatter::encode($sources) . PHP_EOL);
+    $encoded = JsonFormatter::encode($sources) . PHP_EOL;
+    if (file_put_contents($path, $encoded) !== strlen($encoded)) {
+        fwrite(STDERR, "Could not write {$path}\n");
+        exit(1);
+    }
     echo "Wrote {$path}\n";
 } elseif ($changed) {
     echo "Dry run: pass --apply to write {$path}\n";

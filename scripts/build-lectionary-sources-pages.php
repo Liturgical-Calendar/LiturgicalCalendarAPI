@@ -130,5 +130,9 @@ if (!$apply) {
 }
 
 ksort($sidecar);
-file_put_contents($sidecarPath, JsonFormatter::encode($sidecar) . PHP_EOL);
+$encoded = JsonFormatter::encode($sidecar) . PHP_EOL;
+if (file_put_contents($sidecarPath, $encoded) !== strlen($encoded)) {
+    fwrite(STDERR, "Could not write {$sidecarPath}\n");
+    exit(1);
+}
 echo "Wrote {$sidecarPath}\n";

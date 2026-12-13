@@ -18,7 +18,9 @@ use LiturgicalCalendar\Api\Models\Lectionary\LectionarySources;
  *   `last_date` itself is missing, the site has withdrawn pages: search back for the last day it
  *   still publishes, and stop (keeping the dates) if none is found within `$maxDays`.
  * - **Backward:** `first_date` and the day before it. The first date moves only if the site has
- *   dropped `first_date` (searching forward) or added the day before it (searching back).
+ *   dropped `first_date` (searching forward) or added the day before it (searching back). If
+ *   `first_date` is missing and no day is found within `$maxDays` after it, the probe stops
+ *   (keeping the dates), as it does when the combined range would end before it starts.
  */
 final class LectionarySourceProbe
 {
@@ -54,11 +56,21 @@ final class LectionarySourceProbe
             $first    = new \DateTimeImmutable($source['first_date']);
             $newFirst = null;
             if (false === $this->exists($sourceKey, $source['day_page'], $first)) {
-                $found    = $this->walk($sourceKey, $source['day_page'], $first, 1, $maxDays, false);
-                $newFirst = $found->format('Y-m-d') === $source['first_date'] ? null : $found->format('Y-m-d');
+                $found = $this->walk($sourceKey, $source['day_page'], $first, 1, $maxDays, false);
+                if ($found == $first) {
+                    // The search ran out without finding a day: that is not an unchanged boundary,
+                    // since first_date itself is missing, so report the probe as incomplete.
+                    throw new ProbeRefused("no day published within {$maxDays} days after first_date {$source['first_date']}");
+                }
+                $newFirst = $found->format('Y-m-d');
             } elseif ($this->exists($sourceKey, $source['day_page'], $first->modify('-1 day'))) {
                 $edge     = $this->walk($sourceKey, $source['day_page'], $first->modify('-1 day'), -1, $maxDays, true);
                 $newFirst = $edge->format('Y-m-d');
+            }
+            $combinedFirst = $newFirst ?? $source['first_date'];
+            $combinedLast  = $newLast ?? $source['last_date'];
+            if ($combinedFirst > $combinedLast) {
+                throw new ProbeRefused("the probed range is inverted (first_date {$combinedFirst} after last_date {$combinedLast})");
             }
         } catch (ProbeRefused $refused) {
             return new ProbeResult(null, null, $refused->getMessage(), $this->log);
