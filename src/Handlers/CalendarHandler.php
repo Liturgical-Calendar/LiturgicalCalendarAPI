@@ -957,19 +957,27 @@ final class CalendarHandler extends AbstractHandler
      */
     private static function removeDirectoryTree(string $dir): void
     {
-        $iterator = new \RecursiveIteratorIterator(
-            new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS),
-            \RecursiveIteratorIterator::CHILD_FIRST
-        );
-        foreach ($iterator as $fileInfo) {
-            if (false === ( $fileInfo instanceof \SplFileInfo )) {
-                continue;
+        // The iterator throws, rather than warns, on a folder it cannot open: an unreadable one,
+        // or one another worker removed first. The sweep runs on the response path (a calendar
+        // or `/easter` request that created a version directory), so it gives up on that tree
+        // instead; the engine-cache-prune job will meet whatever is left.
+        try {
+            $iterator = new \RecursiveIteratorIterator(
+                new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS),
+                \RecursiveIteratorIterator::CHILD_FIRST
+            );
+            foreach ($iterator as $fileInfo) {
+                if (false === ( $fileInfo instanceof \SplFileInfo )) {
+                    continue;
+                }
+                if ($fileInfo->isDir()) {
+                    @rmdir($fileInfo->getPathname());
+                } else {
+                    @unlink($fileInfo->getPathname());
+                }
             }
-            if ($fileInfo->isDir()) {
-                @rmdir($fileInfo->getPathname());
-            } else {
-                @unlink($fileInfo->getPathname());
-            }
+        } catch (\UnexpectedValueException) {
+            return;
         }
         @rmdir($dir);
     }

@@ -135,6 +135,27 @@ final class CalendarHandlerCacheVersionTest extends TestCase
         self::assertFileExists(Router::$apiFilePath . 'composer.lock');
     }
 
+    /**
+     * The sweep of stale versions runs on the response path, so a stale tree it cannot read must
+     * not throw: the request that created the new version directory still gets its answer.
+     */
+    public function testCreatingAVersionDirectorySurvivesAnUnreadableStaleTree(): void
+    {
+        if (function_exists('posix_geteuid') && posix_geteuid() === 0) {
+            self::markTestSkipped('root reads a mode-000 folder anyway');
+        }
+        $locked = $this->root . 'engineCache/v0_0-stale/locked';
+        mkdir($locked, 0777, true);
+        file_put_contents($locked . '/a.json', 'x');
+        chmod($locked, 0000);
+        try {
+            self::assertTrue(CalendarHandler::createEngineCacheVersionDirectory($this->root . 'engineCache/v9_9-current'));
+            self::assertDirectoryExists($this->root . 'engineCache/v9_9-current');
+        } finally {
+            chmod($locked, 0777);
+        }
+    }
+
     public function testChangesWhenTranslationChanges(): void
     {
         $before = $this->version();
