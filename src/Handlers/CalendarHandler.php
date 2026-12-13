@@ -2695,9 +2695,9 @@ final class CalendarHandler extends AbstractHandler
      * If a fixed date optional memorial falls between 17 Dec. to 24 Dec., the Octave of Christmas or weekdays of the Lenten season,
      * it is reduced in rank to a Commemoration ( only the collect can be used )
      *
-     * @param PropriumDeSanctisEvent $propriumDeSanctisEvent the row of data comprising the event_key and grade of the memorial
+     * @param PropriumDeSanctisEvent|DecreeItemCreateNewFixed $propriumDeSanctisEvent the row of data comprising the event_key and grade of the memorial
      */
-    private function reduceMemorialsInAdventLentToCommemoration(PropriumDeSanctisEvent $propriumDeSanctisEvent): void
+    private function reduceMemorialsInAdventLentToCommemoration(PropriumDeSanctisEvent|DecreeItemCreateNewFixed $propriumDeSanctisEvent): void
     {
         //If a fixed date optional memorial falls between 17 Dec. to 24 Dec., the Octave of Christmas or weekdays of the Lenten season,
         //it is reduced in rank to a Commemoration ( only the collect can be used )
@@ -3057,6 +3057,7 @@ final class CalendarHandler extends AbstractHandler
                     $decreeItem->metadata->getUrl(),
                     $this->CalendarParams->Year
                 );
+                $this->reduceMemorialsInAdventLentToCommemoration($liturgicalEvent);
             } else {
                 $this->handleCoincidenceDecree($decreeItem);
             }
@@ -3217,9 +3218,10 @@ final class CalendarHandler extends AbstractHandler
      *
      * @param LitGrade $grade The grade of the liturgical event (e.g. 'memorial', 'feast', etc.)
      *                               Defaults to LitGrade::MEMORIAL if not provided.
+     * @param bool $applyDecree2009 Whether to also apply the 2009 optional memorial decree.
      * @return void
      */
-    private function applyDecrees(LitGrade $grade = LitGrade::MEMORIAL): void
+    private function applyDecrees(LitGrade $grade = LitGrade::MEMORIAL, bool $applyDecree2009 = true): void
     {
         if (count($this->decreeItems) === 0) {
             throw new ServiceUnavailableException('We seem to be missing data for Decrees of the Dicastery for Divine Worship and the Discipline of the Sacraments: no data found!');
@@ -3244,7 +3246,7 @@ final class CalendarHandler extends AbstractHandler
             }
         }
 
-        if ($this->CalendarParams->Year === 2009) {
+        if ($applyDecree2009 && $this->CalendarParams->Year === 2009) {
             //Conversion of St. Paul falls on a Sunday in the year 2009
             //Faculty to celebrate as optional memorial
             $this->applyOptionalMemorialDecree2009();
@@ -4670,6 +4672,8 @@ final class CalendarHandler extends AbstractHandler
         // :MEMORIALS_FROM_DECREES
         $this->loadMemorialsFromDecreesData();
         $this->applyDecrees(LitGrade::MEMORIAL);
+        // Decrees that raise an existing memorial to a feast (e.g. StMaryMagdalene, 2016)
+        $this->applyDecrees(LitGrade::FEAST, false);
 
         //11. Proper obligatory memorials, and that is:
         //a ) obligatory memorial of the seconday Patron of a place, of a diocese, of a region or religious province

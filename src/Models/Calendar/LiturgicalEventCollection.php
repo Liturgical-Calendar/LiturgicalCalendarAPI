@@ -287,7 +287,7 @@ final class LiturgicalEventCollection
             $this->weekdaysChristmas->addEvent($litEvent);
         } elseif (str_starts_with($key, 'DayAfterEpiphany')) {
             $this->weekdaysEpiphany->addEvent($litEvent);
-        } elseif (str_starts_with($key, 'LentWeekday')) {
+        } elseif (str_starts_with($key, 'LentWeekday') || preg_match('/^(Thursday|Friday|Saturday)AfterAshWednesday$/', $key) === 1) {
             $this->weekdaysLent->addEvent($litEvent);
         } elseif (str_starts_with($key, 'EasterWeekday')) {
             $this->weekdaysEaster->addEvent($litEvent);
@@ -772,7 +772,7 @@ final class LiturgicalEventCollection
      * solemnities collection and removed from feasts or memorials if necessary. If the new grade is
      * FEAST, it is moved to the feasts collection from solemnities or memorials. If the new grade is
      * MEMORIAL, it is added to the memorials collection and removed from solemnities or feasts if
-     * needed.
+     * needed. If the new grade is below MEMORIAL, it is removed from the memorials collection.
      *
      * @param string $key The key associated with the liturgical event.
      * @param LitGrade $newGradeValue The new grade of the liturgical event.
@@ -809,6 +809,8 @@ final class LiturgicalEventCollection
             } elseif ($oldGradeValue->value > LitGrade::MEMORIAL->value) {
                 $this->feasts->removeEvent($key);
             }
+        } elseif ($this->memorials->hasKey($key)) {
+            $this->memorials->removeEvent($key);
         }
     }
 

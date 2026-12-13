@@ -3457,9 +3457,9 @@
             "color_lcl": [
                 "albus"
             ],
-            "grade": 3,
-            "grade_lcl": "Memoria obligatoria",
-            "grade_abbr": "M",
+            "grade": 1,
+            "grade_lcl": "commemoratio",
+            "grade_abbr": "m*",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -16967,18 +16967,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StsCyrilMethodius",
-                "date": "1997-02-14T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsPerpetuaFelicity",
-                "date": "1997-03-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StStanislaus",
                 "date": "1997-04-11T00:00:00+00:00",
                 "timezone_type": 3,
@@ -17264,8 +17252,6 @@
             "StAgatha",
             "StsPaulMiki",
             "StScholastica",
-            "StsCyrilMethodius",
-            "StsPerpetuaFelicity",
             "StStanislaus",
             "StCatherineSiena",
             "StAthanasius",
@@ -17801,6 +17787,7 @@
         "The FESTUM 'Sanctorum Michælis, Gabrielis et Raphælis, archangelorum', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 29 September, is suppressed by the Die Domini 'Dominica XXVI «Per Annum»' in the year 1996.",
         "The Memoria obligatoria 'Sanctæ Agnetis, virginis et martyris', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 21 Ianuarius, is suppressed by the Die Domini 'Dominica III «Per Annum»' in the year 1996.",
         "The Memoria obligatoria 'Sancti Thomæ de Aquino, presbyteri et Ecclesiæ doctoris', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 28 Ianuarius, is suppressed by the Die Domini 'Dominica IV «Per Annum»' in the year 1996.",
+        "The Memoria obligatoria 'Sancti Polycarpi, episcopi et martyris' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 1996, rank reduced to Commemoration.",
         "The Memoria obligatoria 'Sanctarum Perpetuæ et Felicitatis, martyrum' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 1996, rank reduced to Commemoration.",
         "The Memoria obligatoria 'S. Ioannis Baptistæ de la Salle, presbyteri', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 7 Aprilis, is suppressed by the <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica Paschæ in Resurrectione Domini' in the year 1996.",
         "The Memoria obligatoria 'Sancti Stanislai, episcopi et martyris', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 11 Aprilis, is suppressed by the <i>celebratio altioris ordinis quam sollemnitatis</i> 'Feria V infra Octavam Paschæ' in the year 1996.",
@@ -17857,6 +17844,7 @@
         "The FESTUM 'Sancti Andreæ, apostoli', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 30 November, is suppressed by the <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica Prima Adventus' in the year 1997.",
         "The FESTUM 'Sanctorum Innocentium, martyrum', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 28 December, is suppressed by the Die Domini 'S. Familiæ Iesu, Mariæ et Joseph' in the year 1997.",
         "The Memoria obligatoria 'Sanctorum Timothei et Titi, episcoporum', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 26 Ianuarius, is suppressed by the Die Domini 'Dominica III «Per Annum»' in the year 1997.",
+        "The Memoria obligatoria 'Sancti Cyrilli, monachi, et Methodii, episcopi' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 1997, rank reduced to Commemoration.",
         "The Memoria obligatoria 'Sancti Polycarpi, episcopi et martyris', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 23 Februarius, is suppressed by the <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica II in Quadragesima' in the year 1997.",
         "The Memoria obligatoria 'Sanctarum Perpetuæ et Felicitatis, martyrum' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 1997, rank reduced to Commemoration.",
         "The Memoria obligatoria 'S. Ioannis Baptistæ de la Salle, presbyteri', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 7 Aprilis, is suppressed by the SOLLEMNITAS 'In Annuntiatione Domini' in the year 1997.",
