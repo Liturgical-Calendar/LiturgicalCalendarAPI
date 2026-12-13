@@ -1,0 +1,281 @@
+<?php
+
+declare(strict_types=1);
+
+namespace LiturgicalCalendar\Tests\Repositories;
+
+use LiturgicalCalendar\Api\Repositories\ClientKeyRepository;
+use LiturgicalCalendar\Api\Repositories\InstallationRepository;
+use LiturgicalCalendar\Api\Services\ClientKeys\SiteOrigin;
+use PHPUnit\Framework\Attributes\CoversClass;
+
+#[CoversClass(InstallationRepository::class)]
+final class InstallationRepositoryTest extends RepositoryTestCase
+{
+    private InstallationRepository $repo;
+    private string $keyId;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->repo  = new InstallationRepository(self::$pdo);
+        $keys        = new ClientKeyRepository(self::$pdo);
+        $this->keyId = (string) $keys->generate('c', '1', 'test', null, 'cli')['record']['id'];
+    }
+
+    private function origin(string $header): SiteOrigin
+    {
+        $o = SiteOrigin::fromHeader($header);
+        self::assertNotNull($o);
+        return $o;
+    }
+
+    public function testRegistrationCapRefusesNewHostsOnly(): void
+    {
+        $a = $this->repo->findOrRegister($this->origin('https://a.example.org'), $this->keyId, 2);
+        $b = $this->repo->findOrRegister($this->origin('https://b.example.org'), $this->keyId, 2);
+        self::assertNotNull($a);
+        self::assertNotNull($b);
+        self::assertTrue($a['created']);
+        self::assertFalse($a['is_blocked']);
+
+        self::assertNull($this->repo->findOrRegister($this->origin('https://c.example.org'), $this->keyId, 2));
+
+        $again = $this->repo->findOrRegister($this->origin('https://a.example.org'), $this->keyId, 2);
+        self::assertNotNull($again);
+        self::assertFalse($again['created']);
+        self::assertSame($a['id'], $again['id']);
+    }
+
+    public function testTwoOriginsOfOneWebsiteShareTheRow(): void
+    {
+        $a = $this->repo->findOrRegister($this->origin('https://example.org'), $this->keyId, 10);
+        $b = $this->repo->findOrRegister($this->origin('https://www.example.org:8443'), $this->keyId, 10);
+        self::assertNotNull($a);
+        self::assertNotNull($b);
+        self::assertSame($a['id'], $b['id']);
+        self::assertFalse($b['created']);
+
+        $this->repo->touch($b['id'], $this->origin('https://www.example.org:8443'), $this->keyId);
+
+        $row = $this->repo->getById($a['id']);
+        self::assertNotNull($row);
+        self::assertSame('example.org', $row['host']);
+        self::assertEqualsCanonicalizing(['https://example.org', 'https://www.example.org:8443'], $row['origins']);
+    }
+
+    public function testTouchIsThrottled(): void
+    {
+        $o = $this->origin('https://a.example.org');
+        $r = $this->repo->findOrRegister($o, $this->keyId, 10);
+        self::assertNotNull($r);
+        self::$pdo->exec("UPDATE installations SET last_seen_at = now() - interval '1 hour'");
+
+        $this->repo->touch($r['id'], $o, $this->keyId);
+        $afterFirst = $this->lastSeen($r['id']);
+        self::assertTrue((bool) self::$pdo->query("SELECT '$afterFirst'::timestamptz > now() - interval '1 minute'")->fetchColumn());
+
+        // A second touch right away must not move last_seen_at: pin it slightly in the past, still inside the window.
+        self::$pdo->exec("UPDATE installations SET last_seen_at = now() - interval '10 seconds'");
+        $pinned = $this->lastSeen($r['id']);
+        $this->repo->touch($r['id'], $o, $this->keyId);
+        self::assertSame($pinned, $this->lastSeen($r['id']));
+    }
+
+    public function testSecondTouchWithinTheMinuteWritesNothing(): void
+    {
+        $o = $this->origin('https://a.example.org');
+        $r = $this->repo->findOrRegister($o, $this->keyId, 10);
+        self::assertNotNull($r);
+
+        $before = $this->originRowVersion($o->origin);
+        $this->repo->touch($r['id'], $o, $this->keyId);
+        $this->repo->touch($r['id'], $o, $this->keyId);
+        $after = $this->originRowVersion($o->origin);
+
+        // Neither a new row version (xmin) nor a row lock (xmax) may have been taken within the minute.
+        self::assertSame($before, $after);
+        self::assertSame('0', $after['xmax']);
+    }
+
+    /** @return array{xmin: string, xmax: string} */
+    private function originRowVersion(string $origin): array
+    {
+        $stmt = self::$pdo->prepare('SELECT xmin::text AS xmin, xmax::text AS xmax FROM installation_origins WHERE origin = :o');
+        $stmt->execute(['o' => $origin]);
+        /** @var array{xmin: string, xmax: string} $row */
+        $row = $stmt->fetch(\PDO::FETCH_ASSOC);
+
+        return $row;
+    }
+
+    private function lastSeen(string $id): string
+    {
+        return (string) self::$pdo->query("SELECT last_seen_at FROM installations WHERE id = '$id'")->fetchColumn();
+    }
+
+    public function testBlockAndBlockReason(): void
+    {
+        $r = $this->repo->findOrRegister($this->origin('https://a.example.org'), $this->keyId, 10);
+        self::assertNotNull($r);
+        self::assertNull($this->repo->blockReason('a.example.org'));
+
+        self::assertTrue($this->repo->block($r['id'], 'admin', ''));
+        self::assertSame('blocked', $this->repo->blockReason('a.example.org'));
+        self::assertSame(['a.example.org' => 'blocked'], $this->repo->blockedHosts());
+
+        self::assertTrue($this->repo->unblock($r['id'], 'admin'));
+        self::assertNull($this->repo->blockReason('a.example.org'));
+        self::assertFalse($this->repo->unblock($r['id'], 'admin'));
+        self::assertSame([], $this->repo->blockedHosts());
+    }
+
+    public function testBulkBlockOnlyHitsTheWindow(): void
+    {
+        $ids = [];
+        foreach (['a', 'b', 'c'] as $h) {
+            $r = $this->repo->findOrRegister($this->origin("https://$h.example.org"), $this->keyId, 10);
+            self::assertNotNull($r);
+            $ids[$h] = $r['id'];
+        }
+        self::$pdo->exec("UPDATE installations SET first_seen_at = '2026-01-01 12:00:00+00' WHERE id = '{$ids['a']}'");
+        self::$pdo->exec("UPDATE installations SET first_seen_at = '2026-01-02 12:00:00+00' WHERE id = '{$ids['b']}'");
+        self::$pdo->exec("UPDATE installations SET first_seen_at = '2026-01-03 12:00:00+00' WHERE id = '{$ids['c']}'");
+
+        $count = $this->repo->bulkBlock(
+            $this->keyId,
+            new \DateTimeImmutable('2026-01-02T00:00:00+00:00'),
+            new \DateTimeImmutable('2026-01-03T12:00:00+00:00'),
+            'admin',
+            'abuse'
+        );
+        self::assertSame(1, $count);
+        self::assertSame(['b.example.org' => 'abuse'], $this->repo->blockedHosts());
+
+        // already-blocked rows are not counted again
+        self::assertSame(0, $this->repo->bulkBlock(
+            $this->keyId,
+            new \DateTimeImmutable('2026-01-02T00:00:00+00:00'),
+            new \DateTimeImmutable('2026-01-03T12:00:00+00:00'),
+            'admin',
+            'abuse'
+        ));
+    }
+
+    public function testAddUsageAccumulates(): void
+    {
+        $r = $this->repo->findOrRegister($this->origin('https://a.example.org'), $this->keyId, 10);
+        self::assertNotNull($r);
+        $day = gmdate('Y-m-d');
+
+        $this->repo->addUsage($day, $r['id'], $this->keyId, 5);
+        $this->repo->addUsage($day, $r['id'], $this->keyId, 7);
+
+        $usage = $this->repo->usageForInstallation($r['id']);
+        self::assertCount(1, $usage);
+        self::assertSame(12, $usage[0]['request_count']);
+        self::assertSame($day, $usage[0]['day']);
+        self::assertSame($this->keyId, $usage[0]['client_key_id']);
+
+        $byKey = $this->repo->usageForClientKey($this->keyId);
+        self::assertCount(1, $byKey);
+        self::assertSame(12, $byKey[0]['request_count']);
+    }
+
+    public function testListFilters(): void
+    {
+        $a = $this->repo->findOrRegister($this->origin('https://a.example.org'), $this->keyId, 10);
+        $b = $this->repo->findOrRegister($this->origin('https://b.example.org'), $this->keyId, 10);
+        self::assertNotNull($a);
+        self::assertNotNull($b);
+        $this->repo->block($b['id'], 'admin', 'x');
+
+        self::assertCount(2, $this->repo->list([]));
+        $blocked = $this->repo->list(['blocked' => true]);
+        self::assertCount(1, $blocked);
+        self::assertSame('b.example.org', $blocked[0]['host']);
+        self::assertSame(['https://b.example.org'], $blocked[0]['origins']);
+        self::assertCount(2, $this->repo->list(['client_key_id' => $this->keyId, 'component' => 'c']));
+        self::assertCount(0, $this->repo->list(['component' => 'other']));
+        self::assertCount(1, $this->repo->list([], 1, 1));
+        self::assertCount(0, $this->repo->list(['first_seen_since' => '2999-01-01T00:00:00+00:00']));
+    }
+
+    /**
+     * The admin list returns `origins` as plain strings, so the OpenAPI `Website` schema must say so: an object-item
+     * schema would reject every real response and generate wrong client types.
+     */
+    public function testListedOriginsMatchTheOpenApiWebsiteSchema(): void
+    {
+        $r = $this->repo->findOrRegister($this->origin('https://a.example.org'), $this->keyId, 10);
+        self::assertNotNull($r);
+
+        $rows = $this->repo->list([]);
+        self::assertSame(['https://a.example.org'], $rows[0]['origins']);
+
+        /** @var array{components: array{schemas: array{Website: array{properties: array{origins: array{items: array{type: string}}}}}}} $openapi */
+        $openapi = json_decode((string) file_get_contents(dirname(__DIR__, 2) . '/jsondata/schemas/openapi.json'), true, 512, JSON_THROW_ON_ERROR);
+        $type    = $openapi['components']['schemas']['Website']['properties']['origins']['items']['type'];
+        self::assertSame('string', $type);
+    }
+
+    public function testBulkBlockKeepsFractionalSecondsInBothBounds(): void
+    {
+        $ids = [];
+        foreach (['before' => '12:00:00.1', 'inside' => '12:00:00.5', 'after' => '12:00:00.8'] as $h => $time) {
+            $r = $this->repo->findOrRegister($this->origin("https://$h.example.org"), $this->keyId, 10);
+            self::assertNotNull($r);
+            self::$pdo->exec("UPDATE installations SET first_seen_at = '2026-01-02 {$time}+00' WHERE id = '{$r['id']}'");
+            $ids[$h] = $r['id'];
+        }
+
+        $count = $this->repo->bulkBlock(
+            $this->keyId,
+            new \DateTimeImmutable('2026-01-02T12:00:00.200+00:00'),
+            new \DateTimeImmutable('2026-01-02T12:00:00.700+00:00'),
+            'admin',
+            'burst'
+        );
+        self::assertSame(1, $count);
+        self::assertSame(['inside.example.org' => 'burst'], $this->repo->blockedHosts());
+    }
+
+    /**
+     * Two registrations of different new hosts for one key cannot both pass a cap of 1: the second waits for the
+     * first's transaction (here held open on another connection) instead of counting a snapshot without it.
+     */
+    public function testConcurrentRegistrationsCannotBothPassTheCap(): void
+    {
+        $other = self::openSecondConnection();
+        $other->beginTransaction();
+        try {
+            $first = new InstallationRepository($other)->findOrRegister($this->origin('https://first.example.org'), $this->keyId, 1);
+            self::assertNotNull($first);
+            self::assertTrue($first['created']);
+
+            self::$pdo->exec("SET lock_timeout = '300ms'");
+            try {
+                $this->repo->findOrRegister($this->origin('https://second.example.org'), $this->keyId, 1);
+                self::fail('The second registration must wait for the first transaction, not insert beside it.');
+            } catch (\PDOException $e) {
+                self::assertSame('55P03', $e->getCode(), $e->getMessage());
+            } finally {
+                self::$pdo->exec('RESET lock_timeout');
+            }
+
+            $other->commit();
+        } finally {
+            if ($other->inTransaction()) {
+                $other->rollBack();
+            }
+        }
+
+        self::assertNull($this->repo->findOrRegister($this->origin('https://second.example.org'), $this->keyId, 1));
+        self::assertSame(1, (int) self::$pdo->query('SELECT COUNT(*) FROM installations')->fetchColumn());
+
+        // An existing host is still returned when the cap is full.
+        $again = $this->repo->findOrRegister($this->origin('https://first.example.org'), $this->keyId, 1);
+        self::assertNotNull($again);
+        self::assertFalse($again['created']);
+    }
+}
