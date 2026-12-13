@@ -103,6 +103,14 @@ if ($changed && $problems !== []) {
     exit(1);
 }
 
+// json_decode(..., true) turned every `pages` object into an array, and an empty one would
+// encode as `[]`, which the schema rejects: restore them as objects before encoding.
+foreach ($sources as $key => $source) {
+    if (is_array($source) && isset($source['pages']) && is_array($source['pages'])) {
+        $source['pages'] = (object) $source['pages'];
+        $sources[$key]   = $source;
+    }
+}
 $encoded   = JsonFormatter::encode($sources) . PHP_EOL;
 $violation = $changed ? LectionarySources::schemaViolation($encoded) : null;
 if ($violation !== null) {

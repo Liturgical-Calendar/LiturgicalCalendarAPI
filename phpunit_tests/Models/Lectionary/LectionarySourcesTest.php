@@ -258,10 +258,22 @@ final class LectionarySourcesTest extends TestCase
      */
     public function testSchemaViolationCatchesAMalformedPagesValue(): void
     {
-        // Run alone, nothing has set the project root that the schema path resolves against.
-        if (false === ( new \ReflectionProperty(Router::class, 'apiFilePath') )->isInitialized()) {
-            Router::$apiFilePath = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR;
+        // Pin the project root the schema and the sidecar resolve against: run alone nothing has
+        // set it, and another test may have left it pointing elsewhere. Restored afterwards.
+        $rootProperty        = new \ReflectionProperty(Router::class, 'apiFilePath');
+        $savedRoot           = $rootProperty->isInitialized() ? Router::$apiFilePath : null;
+        Router::$apiFilePath = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR;
+        try {
+            $this->assertSchemaViolationCatchesAMalformedPagesValue();
+        } finally {
+            if ($savedRoot !== null) {
+                Router::$apiFilePath = $savedRoot;
+            }
         }
+    }
+
+    private function assertSchemaViolationCatchesAMalformedPagesValue(): void
+    {
         $data                            = self::data();
         $data['cei']['pages']['StBlase'] = 42;
         $violation                       = LectionarySources::schemaViolation((string) json_encode($data));
