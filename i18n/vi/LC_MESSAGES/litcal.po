@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 15:56+0000\n"
+"POT-Creation-Date: 2026-12-13 19:40+0000\n"
 "PO-Revision-Date: 2026-09-22 14:26+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Vietnamese <https://translate.johnromanodorazio.com/projects/"
@@ -1576,11 +1576,11 @@ msgstr ""
 "Lễ %1$s '%2$s', thuộc lịch của %3$s và thường được cử hành vào ngày %4$s, bị "
 "hủy bỏ bởi %5$s %6$s vào năm %7$d."
 
-#: src/Handlers/CalendarHandler.php:5383
+#: src/Handlers/CalendarHandler.php:5399
 msgid "Error converting Liturgical Calendar to XML."
 msgstr "Lỗi chuyển đổi Lịch Phụng vụ sang XML."
 
-#: src/Handlers/CalendarHandler.php:5415
+#: src/Handlers/CalendarHandler.php:5431
 msgid "Error serializing Liturgical Calendar."
 msgstr "Lỗi tuần tự hóa Lịch Phụng vụ."
 

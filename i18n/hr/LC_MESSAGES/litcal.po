@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 15:56+0000\n"
+"POT-Creation-Date: 2026-12-13 19:40+0000\n"
 "PO-Revision-Date: 2026-09-22 15:37+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Croatian <https://translate.johnromanodorazio.com/projects/"
@@ -1581,11 +1581,11 @@ msgstr ""
 "%1$s '%2$s', vlastitom kalendaru %3$s i obično slavljen %4$s, potisnut je od "
 "%5$s %6$s u godini %7$d."
 
-#: src/Handlers/CalendarHandler.php:5383
+#: src/Handlers/CalendarHandler.php:5399
 msgid "Error converting Liturgical Calendar to XML."
 msgstr "Greška pri pretvaranju liturgijskog kalendara u XML."
 
-#: src/Handlers/CalendarHandler.php:5415
+#: src/Handlers/CalendarHandler.php:5431
 msgid "Error serializing Liturgical Calendar."
 msgstr "Pogreška pri serijalizaciji liturgijskog kalendara."
 
