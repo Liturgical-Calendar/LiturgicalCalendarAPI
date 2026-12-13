@@ -142,6 +142,44 @@ final class EasterHandlerTest extends AbstractHandlerTestCase
         self::assertFileExists(EasterHandler::cacheDir() . 'la.json');
     }
 
+    /**
+     * When `/easter` is the first request after the digest changes, it creates the new version
+     * directory, and must sweep the stale versions as a calendar request would: a later calendar
+     * request finds the directory there and does not sweep.
+     */
+    public function testCreatingTheVersionDirectorySweepsStaleVersions(): void
+    {
+        $versionDir = dirname($this->cacheDir);
+        $stale      = dirname($versionDir) . '/v0_0-stale';
+        $this->removeTree($versionDir);
+        if (!is_dir($stale)) {
+            mkdir($stale, 0777, true);
+        }
+        file_put_contents($stale . '/a.json', 'x');
+
+        ( new EasterHandler() )->handle($this->requestFor('GET', '/easter', ['Accept-Language' => 'la']));
+
+        self::assertDirectoryDoesNotExist($stale);
+        self::assertFileExists($this->cacheDir . '/la.json');
+    }
+
+    private function removeTree(string $dir): void
+    {
+        if (!is_dir($dir)) {
+            return;
+        }
+        $items = new \RecursiveIteratorIterator(
+            new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS),
+            \RecursiveIteratorIterator::CHILD_FIRST
+        );
+        foreach ($items as $item) {
+            if ($item instanceof \SplFileInfo) {
+                $item->isDir() ? rmdir($item->getPathname()) : unlink($item->getPathname());
+            }
+        }
+        rmdir($dir);
+    }
+
     public function testConditionalGetWithMatchingEtagReturns304(): void
     {
         // First (cold) call to learn the ETag. Important: the handler only

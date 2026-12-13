@@ -264,7 +264,12 @@ final class EasterHandler extends AbstractHandler
         // write still fail (quota, a race with another worker), and the two outcomes deserve the same
         // treatment. The failure is reported to the log so a deployment that meant its cache to work
         // can still find out that it does not.
-        $cacheDirReady = is_dir($cacheDir) || @mkdir($cacheDir, 0774, true) || is_dir($cacheDir);
+        // The version directory is created through CalendarHandler, so that whichever handler
+        // creates it first also sweeps the stale versions beside it.
+        $cacheDirReady = is_dir($cacheDir) || (
+            CalendarHandler::createEngineCacheVersionDirectory(dirname($cacheDir))
+            && ( @mkdir($cacheDir, 0774, true) || is_dir($cacheDir) )
+        );
         if (false === $cacheDirReady || false === @file_put_contents($cacheFile, $contents)) {
             // `error_log()`, matching {@see \LiturgicalCalendar\Api\ApcuCache}'s treatment of a cache
             // backend that will not co-operate: the request is served, the operator finds out.

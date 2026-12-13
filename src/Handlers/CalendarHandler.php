@@ -915,6 +915,26 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
+     * Create a versioned engine cache directory for a handler other than this one (`/easter`
+     * caches in its `easter/` folder), with the sweep {@see self::ensureCachePathExists()} runs:
+     * whichever request creates the directory removes the stale sibling versions. A handler that
+     * made the directory with its own `mkdir()` would leave the siblings behind, since a later
+     * calendar request finds the directory there and skips the sweep. Best-effort: returns
+     * whether the directory exists afterwards, and never throws.
+     */
+    public static function createEngineCacheVersionDirectory(string $versionDir): bool
+    {
+        if (is_dir($versionDir)) {
+            return true;
+        }
+        $created = @mkdir($versionDir, 0755, true);
+        if ($created) {
+            self::pruneStaleEngineCacheVersions($versionDir);
+        }
+        return $created || is_dir($versionDir);
+    }
+
+    /**
      * Remove sibling versioned engine-cache dirs (vN-*) other than $currentVersionDir.
      * Best-effort: concurrent workers may race, so filesystem errors are ignored.
      */
