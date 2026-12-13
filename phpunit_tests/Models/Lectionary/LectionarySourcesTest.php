@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Tests\Models\Lectionary;
 
+use LiturgicalCalendar\Api\Enum\JsonData;
 use LiturgicalCalendar\Api\Enum\Rite;
 use LiturgicalCalendar\Api\Models\Lectionary\LectionarySources;
+use LiturgicalCalendar\Api\Router;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -248,5 +250,25 @@ final class LectionarySourcesTest extends TestCase
             @unlink($path);
             @rmdir($folder);
         }
+    }
+
+    /**
+     * The scripts validate what they are about to write: a `pages` value that is neither a page
+     * nor a map of cycles is refused, and the real sidecar passes.
+     */
+    public function testSchemaViolationCatchesAMalformedPagesValue(): void
+    {
+        // Run alone, nothing has set the project root that the schema path resolves against.
+        if (false === ( new \ReflectionProperty(Router::class, 'apiFilePath') )->isInitialized()) {
+            Router::$apiFilePath = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR;
+        }
+        $data                            = self::data();
+        $data['cei']['pages']['StBlase'] = 42;
+        $violation                       = LectionarySources::schemaViolation((string) json_encode($data));
+        self::assertNotNull($violation);
+        self::assertStringContainsString('StBlase', $violation);
+
+        $real = (string) file_get_contents(JsonData::LECTIONARY_SOURCES_FILE->path());
+        self::assertNull(LectionarySources::schemaViolation($real));
     }
 }

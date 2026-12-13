@@ -128,13 +128,19 @@ if ($problems !== []) {
     exit(1);
 }
 
+ksort($sidecar);
+$encoded   = JsonFormatter::encode($sidecar) . PHP_EOL;
+$violation = LectionarySources::schemaViolation($encoded);
+if ($violation !== null) {
+    fwrite(STDERR, "The result does not validate against LectionarySources.json; nothing written:\n  {$violation}\n");
+    exit(1);
+}
+
 if (!$apply) {
     echo "Dry run: pass --apply to write {$sidecarPath}\n";
     exit(0);
 }
 
-ksort($sidecar);
-$encoded = JsonFormatter::encode($sidecar) . PHP_EOL;
 if (false === LectionarySources::writeAtomically($sidecarPath, $encoded)) {
     fwrite(STDERR, "Could not write {$sidecarPath}; it is unchanged\n");
     exit(1);

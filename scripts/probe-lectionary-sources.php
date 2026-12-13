@@ -103,8 +103,14 @@ if ($changed && $problems !== []) {
     exit(1);
 }
 
+$encoded   = JsonFormatter::encode($sources) . PHP_EOL;
+$violation = $changed ? LectionarySources::schemaViolation($encoded) : null;
+if ($violation !== null) {
+    fwrite(STDERR, "The proposed dates do not validate against LectionarySources.json; nothing written:\n  {$violation}\n");
+    exit(1);
+}
+
 if ($changed && $apply) {
-    $encoded = JsonFormatter::encode($sources) . PHP_EOL;
     if (false === LectionarySources::writeAtomically($path, $encoded)) {
         fwrite(STDERR, "Could not write {$path}; it is unchanged\n");
         exit(1);

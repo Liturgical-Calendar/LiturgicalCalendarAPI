@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Api\Models\Lectionary;
 
+use LiturgicalCalendar\Api\Enum\LitSchema;
 use LiturgicalCalendar\Api\Enum\Rite;
+use Swaggest\JsonSchema\Exception as SchemaException;
+use Swaggest\JsonSchema\InvalidValue;
+use Swaggest\JsonSchema\Schema;
 
 /**
  * The bishops' conference sites that publish the readings of the day (#1074), read from
@@ -202,5 +206,26 @@ final class LectionarySources
             return false;
         }
         return true;
+    }
+
+    /**
+     * Validates an encoded sidecar against `LectionarySources.json`, as the scripts that rewrite
+     * it must before writing: {@see self::problems()} checks only what the schema cannot (date
+     * order, a nation in two sources), so a malformed `pages` value would otherwise be written.
+     *
+     * The encoded text is what is checked, decoded to objects, so that an empty map written as
+     * `[]` rather than `{}` is caught too.
+     *
+     * @return string|null the violation, or null when the document is valid
+     */
+    public static function schemaViolation(string $encoded): ?string
+    {
+        try {
+            $document = json_decode($encoded, false, 512, JSON_THROW_ON_ERROR);
+            Schema::import(LitSchema::LECTIONARY_SOURCES->path())->in($document);
+        } catch (\JsonException | InvalidValue | SchemaException $e) {
+            return $e->getMessage();
+        }
+        return null;
     }
 }
