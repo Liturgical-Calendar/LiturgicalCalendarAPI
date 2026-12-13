@@ -95,7 +95,11 @@ foreach ($map as $sectionKey => $leftovers) {
             $conflicts[] = "{$source}/{$eventKey}: a cycle value from {$section} next to a plain value";
             continue;
         }
-        $merged         = is_array($current) ? $current : [];
+        $merged = is_array($current) ? $current : [];
+        if (isset($merged[$cycle]) && $merged[$cycle] !== $value) {
+            $conflicts[] = "{$source}/{$eventKey} cycle {$cycle}: " . json_encode($merged[$cycle]) . ' vs ' . json_encode($value) . " (from {$section})";
+            continue;
+        }
         $merged[$cycle] = $value;
         ksort($merged);
         $pages[$source][$eventKey] = $merged;
