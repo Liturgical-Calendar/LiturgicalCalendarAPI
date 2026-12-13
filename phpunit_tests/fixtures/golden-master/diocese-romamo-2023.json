@@ -154,6 +154,7 @@
             "day_of_the_week_iso8601": 3,
             "day_of_the_week_short": "mer",
             "day_of_the_week_long": "mercoledì",
+            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20221130",
             "psalter_week": 0,
             "liturgical_season": "ADVENT",
             "liturgical_season_lcl": "Avvento"
@@ -8657,7 +8658,6 @@
             "day_of_the_week_iso8601": 6,
             "day_of_the_week_short": "sab",
             "day_of_the_week_long": "sabato",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230528",
             "liturgical_year": "ANNO A",
             "is_vigil_mass": true,
             "is_vigil_for": "Pentecost",

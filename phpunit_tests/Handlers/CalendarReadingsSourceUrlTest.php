@@ -102,6 +102,27 @@ final class CalendarReadingsSourceUrlTest extends AbstractHandlerTestCase
         );
     }
 
+    /**
+     * A liturgical year holds St Andrew at both ends (30 November 2022 and 2023) under one key:
+     * each occurrence links its own day.
+     */
+    public function testEveryOccurrenceOfARepeatedKeyIsLinked(): void
+    {
+        $body = $this->body(['nation', 'US', '2023'], '/calendar/nation/US/2023');
+        self::assertIsArray($body->litcal);
+        $links = [];
+        foreach ($body->litcal as $event) {
+            self::assertInstanceOf(\stdClass::class, $event);
+            if ($event->event_key === 'StAndrewAp') {
+                $links[] = $event->readings_source_url ?? null;
+            }
+        }
+        self::assertSame(
+            ['https://bible.usccb.org/bible/readings/113022.cfm', 'https://bible.usccb.org/bible/readings/113023.cfm'],
+            $links
+        );
+    }
+
     public function testUsDioceseInheritsUsccb(): void
     {
         $events = self::byKey($this->body(['diocese', 'boston_us', '2025'], '/calendar/diocese/boston_us/2025'));
