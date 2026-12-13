@@ -77,7 +77,8 @@ final class CalendarDoctorDecreesTest extends AbstractHandlerTestCase
             'Catherine, la, 1971' => ['StCatherineSiena', 'la', 1971, 'Sanctæ Catharinæ Senensis, virginis et Ecclesiæ doctoris'],
             'Teresa, en, 1970'    => ['StTeresaJesus', 'en', 1970, 'Saint Teresa of Jesus, Virgin'],
             'Teresa, en, 1971'    => ['StTeresaJesus', 'en', 1971, 'Saint Teresa of Jesus, Virgin and Doctor of the Church'],
-            'Teresa, it, 2026'    => ['StTeresaJesus', 'it', 2026, 'Santa Teresa d\'Avila, vergine e dottore della Chiesa'],
+            'Teresa, la, 1971'    => ['StTeresaJesus', 'la', 1971, 'Sanctæ Teresiæ a Iesu, virginis et Ecclesiæ doctoris'],
+            'Teresa, it, 2026'    => ['StTeresaJesus', 'it', 2026, 'Santa Teresa di Gesù, vergine e dottore della Chiesa'],
         ];
     }
 
