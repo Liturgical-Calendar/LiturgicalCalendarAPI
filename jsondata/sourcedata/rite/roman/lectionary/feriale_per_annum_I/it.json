@@ -414,7 +414,7 @@
         "gospel": "Matteo 7, 15-20"
     },
     "OrdWeekday12Thursday": {
-        "first_reading": "Genesi 16, 1-12|Genesi 16, 6-12.15-16",
+        "first_reading": "Genesi 16, 1-12.15-16|Genesi 16, 6-12.15-16",
         "responsorial_psalm": "Salmo 105 (106)",
         "gospel_acclamation": "Giovanni 14, 23",
         "gospel": "Matteo 7, 21-29"
@@ -486,7 +486,7 @@
         "gospel": "Matteo 10, 1-7"
     },
     "OrdWeekday14Thursday": {
-        "first_reading": "Genesi 44, 18-21.44, 23b-29; 45, 1-5",
+        "first_reading": "Genesi 44, 18-21.23b-29; 45, 1-5",
         "responsorial_psalm": "Salmo 104 (105)",
         "gospel_acclamation": "Marco 1, 15",
         "gospel": "Matteo 10, 7-15"
@@ -620,8 +620,8 @@
     "OrdWeekday18Tuesday": {
         "first_reading": "Numeri 12, 1-13",
         "responsorial_psalm": "Salmo 50 (51)",
-        "gospel_acclamation": "Giovanni 1, 49b",
-        "gospel": "Matteo 14, 22-36"
+        "gospel_acclamation": "",
+        "gospel": ""
     },
     "OrdWeekday18Wednesday": {
         "first_reading": "",

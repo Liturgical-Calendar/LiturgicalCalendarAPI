@@ -62,9 +62,9 @@
         }
     },
     "ExaltationCross": {
-        "first_reading": "Numeri 21, 4b-9|Filippesi 2, 6-11",
+        "first_reading": "Numeri 21, 4b-9",
         "responsorial_psalm": "Salmo 77 (78)",
-        "second_reading": "",
+        "second_reading": "Filippesi 2, 6-11",
         "gospel_acclamation": "",
         "gospel": "Giovanni 3, 13-17"
     },
@@ -99,9 +99,9 @@
         }
     },
     "DedicationLateran": {
-        "first_reading": "Ezechiele 47, 1-2.8-9.12|1 Corinzi 3, 9c-11.16-17",
+        "first_reading": "Ezechiele 47, 1-2.8-9.12",
         "responsorial_psalm": "Salmo 45 (46)",
-        "second_reading": "",
+        "second_reading": "1 Corinzi 3, 9c-11.16-17",
         "gospel_acclamation": "2 Cronache 7, 16",
         "gospel": "Giovanni 2, 13-22"
     },

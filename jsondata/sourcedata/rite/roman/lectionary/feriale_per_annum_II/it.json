@@ -614,14 +614,14 @@
     "OrdWeekday18Monday": {
         "first_reading": "Geremia 28, 1-17",
         "responsorial_psalm": "Salmo 118 (119)",
-        "gospel_acclamation": "Giovanni 1, 49b",
-        "gospel": "Matteo 14, 22-36"
+        "gospel_acclamation": "",
+        "gospel": ""
     },
     "OrdWeekday18Tuesday": {
         "first_reading": "Geremia 30, 1-2.12-15.18-22",
         "responsorial_psalm": "Salmo 101 (102)",
-        "gospel_acclamation": "Giovanni 1, 49b",
-        "gospel": "Matteo 14, 22-36"
+        "gospel_acclamation": "",
+        "gospel": ""
     },
     "OrdWeekday18Wednesday": {
         "first_reading": "Geremia 31, 1-7",
@@ -1212,7 +1212,7 @@
         "gospel": "Luca 21, 20-28"
     },
     "OrdWeekday34Friday": {
-        "first_reading": "Apocalisse 20, 1-4.11; 21, 2",
+        "first_reading": "Apocalisse 20, 1-4.11 - 21, 2",
         "responsorial_psalm": "Salmo 83 (84)",
         "gospel_acclamation": "Luca 21, 28",
         "gospel": "Luca 21, 29-33"

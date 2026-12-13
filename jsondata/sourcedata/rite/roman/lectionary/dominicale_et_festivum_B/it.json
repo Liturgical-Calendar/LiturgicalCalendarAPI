@@ -214,7 +214,7 @@
     "OrdSunday19": {
         "first_reading": "1 Re 19, 4-8",
         "responsorial_psalm": "Salmo 33 (34)",
-        "second_reading": "Efesini 4, 30-Ef5, 2",
+        "second_reading": "Efesini 4, 30 - 5, 2",
         "gospel_acclamation": "Giovanni 6, 51",
         "gospel": "Giovanni 6, 41-51"
     },
@@ -251,7 +251,7 @@
         "responsorial_psalm": "Salmo 114 (116)",
         "second_reading": "Giacomo 2, 14-18",
         "gospel_acclamation": "Galati 6, 14",
-        "gospel": "Marco 8, 27-33"
+        "gospel": "Marco 8, 27-35"
     },
     "OrdSunday25": {
         "first_reading": "Sapienza 2, 12.17-20",
@@ -417,7 +417,7 @@
         }
     },
     "Easter2": {
-        "first_reading": "Atti 4, 32-37",
+        "first_reading": "Atti 4, 32-35",
         "responsorial_psalm": "Salmo 117 (118)",
         "second_reading": "1 Giovanni 5, 1-6",
         "gospel_acclamation": "Giovanni 20, 29",
