@@ -1656,9 +1656,15 @@ final class LiturgicalEventCollection
         // vigil's own readings are looked up in the lectionary; falling back to the event's readings
         // served the day Mass at the vigil (e.g. Psalm 139 instead of 71 on the eve of the Nativity
         // of John the Baptist).
+        // A diocesan event's readings may have been found under its key without the diocese prefix
+        // (see setYearCyclesAndVigils()), so the vigil lookup tries that key as well; the identity
+        // check in getVigilReadingsFor() still pairs a vigil only with its own day Mass.
         $readings = ( $eventForWhichIsVigilMass->readings instanceof ReadingsFestiveWithVigil || $eventForWhichIsVigilMass->readings instanceof ReadingsChristmas )
                                         ? $eventForWhichIsVigilMass->readings->vigil
                                         : ( self::$lectionary->getVigilReadingsFor($key, $eventForWhichIsVigilMass->readings)
+                                            ?? ( preg_match('/^[a-z]{6}_[a-z]{2}_/', $key)
+                                                ? self::$lectionary->getVigilReadingsFor(substr($key, 10), $eventForWhichIsVigilMass->readings)
+                                                : null )
                                             ?? $eventForWhichIsVigilMass->readings );
         $litEvent->setReadings($readings);
         $this->liturgicalEvents->addEvent($litEvent);

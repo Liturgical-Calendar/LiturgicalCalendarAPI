@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LiturgicalCalendar\Tests\Handlers;
 
 use LiturgicalCalendar\Api\Enum\JsonData;
+use LiturgicalCalendar\Api\Enum\LitLocale;
 use LiturgicalCalendar\Api\Handlers\CalendarHandler;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
 use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEventCollection;
@@ -37,6 +38,17 @@ final class VigilMassReadingsTest extends AbstractHandlerTestCase
     {
         parent::setUpBeforeClass();
         LiturgicalEventCollection::$lectionary = new ReadingsGeneralRoman('en');
+    }
+
+    /**
+     * PHP cannot return the lectionary static to its uninitialised state, so rebuild it in the
+     * primary language, as WiderRegionLayerOrderTest does, so that later tests in the process do
+     * not inherit the English readings pinned above.
+     */
+    public static function tearDownAfterClass(): void
+    {
+        parent::tearDownAfterClass();
+        LiturgicalEventCollection::$lectionary = new ReadingsGeneralRoman(LitLocale::$PRIMARY_LANGUAGE);
     }
 
     /**
@@ -97,10 +109,24 @@ final class VigilMassReadingsTest extends AbstractHandlerTestCase
     private function calendar2026(): array
     {
         if ([] === self::$events) {
-            $handler = new CalendarHandler(['2026']);
-            $handler->setAllowedReturnTypes([ReturnTypeParam::JSON]);
-            $response = $handler->handle($this->requestFor('GET', '/calendar/2026?locale=en', ['Accept' => 'application/json']));
+            // Router::isLocalhost() bypasses the engine cache, which hashes source data but not PHP:
+            // a cached response would let a code-only regression pass, or a pre-fix one fail.
+            $hadServerName          = array_key_exists('SERVER_NAME', $_SERVER);
+            $savedServerName        = $_SERVER['SERVER_NAME'] ?? null;
+            $_SERVER['SERVER_NAME'] = 'localhost';
+            try {
+                $handler = new CalendarHandler(['2026']);
+                $handler->setAllowedReturnTypes([ReturnTypeParam::JSON]);
+                $response = $handler->handle($this->requestFor('GET', '/calendar/2026?locale=en', ['Accept' => 'application/json']));
+            } finally {
+                if ($hadServerName) {
+                    $_SERVER['SERVER_NAME'] = $savedServerName;
+                } else {
+                    unset($_SERVER['SERVER_NAME']);
+                }
+            }
             self::assertSame(200, $response->getStatusCode());
+            self::assertSame('Calculation', $response->getHeaderLine('X-LitCal-Generated'), 'the calendar must be calculated, not served from a cache');
 
             $body = $this->decodeJsonBody($response);
             self::assertIsArray($body['litcal'] ?? null);
