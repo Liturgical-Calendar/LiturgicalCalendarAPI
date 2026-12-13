@@ -628,8 +628,9 @@ What the key still does not cover, so keep these in mind when comparing calendar
 - **A `vendor/` that differs from `composer.lock`** (a symlinked or hand-edited vendor).
 - **The cache path is relative to the process working directory**, so running from a different cwd silently changes which cache is consulted.
 
-`public/index.php` and environment variables are deliberately left out: neither may change calendar output. The Easter cache (`engineCache/easter/`)
-is separate: only `EasterHandler` (`/easter`) reads it, and has no digest of its own; the calendar computes Easter with `Utilities::calcGregEaster()`.
+`public/index.php` and environment variables are deliberately left out: neither may change calendar output. `/easter` caches in the `easter/` folder of
+the same versioned directory (`EasterHandler::cacheDir()`), so it is keyed and pruned with the calendars; the calendar itself does not read that cache,
+it computes Easter with `Utilities::calcGregEaster()`.
 
 When bisecting or diffing calendar output across commits, clearing `engineCache/` between runs is still the safe habit, and stamp the provenance of each
 dump.

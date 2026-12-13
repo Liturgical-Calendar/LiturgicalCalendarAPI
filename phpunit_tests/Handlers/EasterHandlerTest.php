@@ -4,17 +4,20 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Tests\Handlers;
 
+use LiturgicalCalendar\Api\Handlers\CalendarHandler;
 use LiturgicalCalendar\Api\Handlers\EasterHandler;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 #[CoversClass(EasterHandler::class)]
 final class EasterHandlerTest extends AbstractHandlerTestCase
 {
-    private const CACHE_DIR = 'engineCache/easter';
+    /** The handler's cache folder, without its trailing slash. */
+    private string $cacheDir;
 
     protected function setUp(): void
     {
         parent::setUp();
+        $this->cacheDir = rtrim(EasterHandler::cacheDir(), '/');
 
         // testAnUnwritableCacheDoesNotCostTheClientItsResponse simulates an unwritable cache by
         // putting a regular FILE where this directory belongs, and removes it in a `finally`. A run
@@ -23,14 +26,14 @@ final class EasterHandlerTest extends AbstractHandlerTestCase
         // somebody notices and deletes it by hand. Nothing tracked is at risk (`engineCache/**` is
         // gitignored), so the fix is to make the next run self-healing rather than to fence the
         // write off (#945).
-        if (is_file(self::CACHE_DIR)) {
-            unlink(self::CACHE_DIR);
+        if (is_file($this->cacheDir)) {
+            unlink($this->cacheDir);
         }
 
         // Each test starts from a cold cache — the handler's ETag and 304
         // branches only run on cache misses.
-        if (is_dir(self::CACHE_DIR)) {
-            foreach ((array) glob(self::CACHE_DIR . '/*') as $file) {
+        if (is_dir($this->cacheDir)) {
+            foreach ((array) glob($this->cacheDir . '/*') as $file) {
                 if (is_string($file) && is_file($file)) {
                     unlink($file);
                 }
@@ -55,7 +58,7 @@ final class EasterHandlerTest extends AbstractHandlerTestCase
      */
     public function testAnUnwritableCacheDoesNotCostTheClientItsResponse(): void
     {
-        $cacheDir = self::CACHE_DIR;
+        $cacheDir = $this->cacheDir;
         if (is_dir($cacheDir)) {
             foreach ((array) glob($cacheDir . '/*') as $file) {
                 if (is_string($file) && is_file($file)) {
@@ -65,6 +68,9 @@ final class EasterHandlerTest extends AbstractHandlerTestCase
             rmdir($cacheDir);
         }
         // A regular file where the directory should be: mkdir() fails, and so does every write into it.
+        if (!is_dir(dirname($cacheDir))) {
+            mkdir(dirname($cacheDir), 0777, true);
+        }
         file_put_contents($cacheDir, 'not a directory');
 
         try {
@@ -122,6 +128,20 @@ final class EasterHandlerTest extends AbstractHandlerTestCase
         );
     }
 
+    /**
+     * `/easter` caches inside the calendar engine cache's versioned directory, so a change to the
+     * code that computes the dates, which that digest covers, starts a fresh cache.
+     */
+    public function testCachesInsideTheVersionedEngineCacheDirectory(): void
+    {
+        self::assertSame(
+            'engineCache/' . CalendarHandler::engineCacheVersionDirectory() . '/easter/',
+            EasterHandler::cacheDir()
+        );
+        ( new EasterHandler() )->handle($this->requestFor('GET', '/easter', ['Accept-Language' => 'la']));
+        self::assertFileExists(EasterHandler::cacheDir() . 'la.json');
+    }
+
     public function testConditionalGetWithMatchingEtagReturns304(): void
     {
         // First (cold) call to learn the ETag. Important: the handler only
@@ -133,7 +153,7 @@ final class EasterHandlerTest extends AbstractHandlerTestCase
         $etag  = trim($first->getHeaderLine('ETag'), ' "');
         self::assertNotEmpty($etag);
 
-        unlink(self::CACHE_DIR . '/la.json');
+        unlink($this->cacheDir . '/la.json');
 
         $second = ( new EasterHandler() )->handle(
             $this->requestFor('GET', '/easter', [

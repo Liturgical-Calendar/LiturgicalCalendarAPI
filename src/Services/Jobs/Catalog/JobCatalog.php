@@ -218,10 +218,12 @@ final class JobCatalog
     private static function engineCachePrune(): Job
     {
         $maxAgeDays = EngineCache::maxAgeDaysFromEnv();
-        $keep       = ['easter'];
+        $keep       = [];
         if ($maxAgeDays > 0) {
-            // Only worth the digest of the source data when the job will actually walk the cache.
-            $keep[] = CalendarHandler::engineCacheVersionDirectory();
+            // Only worth the digest when the job will actually walk the cache. `/easter` caches
+            // inside this directory, so keeping it keeps that one too.
+            $current = CalendarHandler::engineCacheVersionDirectory();
+            $keep    = [$current, $current . '/easter'];
         }
 
         return new EngineCachePruneJob(new EngineCachePruner(
