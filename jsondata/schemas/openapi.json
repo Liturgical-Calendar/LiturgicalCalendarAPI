@@ -117,6 +117,10 @@
       "description": "Inspection and retry management for the OpenFGA reconciliation outbox. Global admins only."
     },
     {
+      "name": "Admin - Client Keys",
+      "description": "Admin operations for public client keys (minting and revoking keys used by browser components) and the websites recorded from them (listing, blocking, bulk-blocking, usage counts)."
+    },
+    {
       "name": "Applications",
       "description": "Developer application management (create, update, delete applications and API keys)"
     },
@@ -158,6 +162,9 @@
           },
           {
             "$ref": "#/components/parameters/EternalHighPriestParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -174,6 +181,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
@@ -203,6 +213,9 @@
           },
           {
             "$ref": "#/components/parameters/AcceptHeader"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "requestBody": {
@@ -256,6 +269,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
@@ -302,6 +318,9 @@
           },
           {
             "$ref": "#/components/parameters/EternalHighPriestParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -313,6 +332,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
@@ -341,6 +363,9 @@
           },
           {
             "$ref": "#/components/parameters/AcceptHeader"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "requestBody": {
@@ -389,6 +414,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
@@ -437,6 +465,9 @@
           },
           {
             "$ref": "#/components/parameters/EternalHighPriestParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -453,6 +484,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
@@ -493,6 +527,9 @@
               "minimum": 1970,
               "maximum": 9999
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "requestBody": {
@@ -546,6 +583,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
@@ -595,6 +635,9 @@
           },
           {
             "$ref": "#/components/parameters/EternalHighPriestParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -606,6 +649,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
@@ -645,6 +691,9 @@
               "minimum": 1970,
               "maximum": 9999
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "requestBody": {
@@ -694,6 +743,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
+          },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
           },
@@ -729,6 +781,9 @@
           },
           {
             "$ref": "#/components/parameters/YearTypeParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -745,6 +800,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
@@ -791,6 +849,9 @@
               ],
               "summary": "uppercase two letter ISO 3166 code of a nation for which the liturgical calendar has been defined"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "requestBody": {
@@ -839,6 +900,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
+          },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
           },
@@ -875,6 +939,9 @@
           },
           {
             "$ref": "#/components/parameters/YearTypeParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -886,6 +953,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
@@ -931,6 +1001,9 @@
               ],
               "summary": "uppercase two letter ISO 3166 code of a nation for which the liturgical calendar has been defined"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "requestBody": {
@@ -974,6 +1047,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
+          },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
           },
@@ -1012,6 +1088,9 @@
           },
           {
             "$ref": "#/components/parameters/YearTypeParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -1028,6 +1107,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
@@ -1084,6 +1166,9 @@
               "minimum": 1970,
               "maximum": 9999
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "requestBody": {
@@ -1132,6 +1217,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
+          },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
           },
@@ -1171,6 +1259,9 @@
           },
           {
             "$ref": "#/components/parameters/YearTypeParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -1182,6 +1273,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
@@ -1237,6 +1331,9 @@
               "minimum": 1970,
               "maximum": 9999
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "requestBody": {
@@ -1280,6 +1377,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
+          },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
           },
@@ -1315,6 +1415,9 @@
           },
           {
             "$ref": "#/components/parameters/YearTypeParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -1331,6 +1434,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
@@ -1368,6 +1474,9 @@
             "schema": {
               "$ref": "./CommonDef.json#/definitions/DiocesanCalendarId"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "requestBody": {
@@ -1416,6 +1525,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
+          },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
           },
@@ -1452,6 +1564,9 @@
           },
           {
             "$ref": "#/components/parameters/YearTypeParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -1463,6 +1578,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
@@ -1499,6 +1617,9 @@
             "schema": {
               "$ref": "./CommonDef.json#/definitions/DiocesanCalendarId"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "requestBody": {
@@ -1541,6 +1662,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
@@ -1580,6 +1704,9 @@
           },
           {
             "$ref": "#/components/parameters/YearTypeParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -1596,6 +1723,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
@@ -1644,6 +1774,9 @@
               "minimum": 1970,
               "maximum": 9999
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "requestBody": {
@@ -1692,6 +1825,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
+          },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
           },
@@ -1731,6 +1867,9 @@
           },
           {
             "$ref": "#/components/parameters/YearTypeParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -1742,6 +1881,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
@@ -1789,6 +1931,9 @@
               "minimum": 1970,
               "maximum": 9999
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "requestBody": {
@@ -1831,6 +1976,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
@@ -1879,6 +2027,9 @@
           },
           {
             "$ref": "#/components/parameters/EternalHighPriestParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -1890,6 +2041,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
@@ -1918,6 +2072,9 @@
           },
           {
             "$ref": "#/components/parameters/AcceptHeader"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "requestBody": {
@@ -1960,6 +2117,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
@@ -2011,6 +2171,9 @@
           },
           {
             "$ref": "#/components/parameters/EternalHighPriestParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -2022,6 +2185,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
@@ -2053,6 +2219,9 @@
           },
           {
             "$ref": "#/components/parameters/AmbrosianYearPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "requestBody": {
@@ -2095,6 +2264,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
@@ -2134,6 +2306,9 @@
           },
           {
             "$ref": "#/components/parameters/YearTypeParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -2145,6 +2320,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
@@ -2181,6 +2359,9 @@
             "schema": {
               "$ref": "./CommonDef.json#/definitions/DiocesanCalendarId"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "requestBody": {
@@ -2223,6 +2404,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
@@ -2265,6 +2449,9 @@
           },
           {
             "$ref": "#/components/parameters/YearTypeParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -2276,6 +2463,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
@@ -2315,6 +2505,9 @@
           },
           {
             "$ref": "#/components/parameters/AmbrosianYearPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "requestBody": {
@@ -2357,6 +2550,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "406": {
             "$ref": "#/components/responses/NotAcceptable406"
@@ -5268,6 +5464,576 @@
         }
       }
     },
+      "/admin/client-keys": {
+        "get": {
+          "tags": [
+            "Admin - Client Keys"
+          ],
+          "security": [
+            {
+              "BearerAuth": []
+            },
+            {
+              "CookieAuth": []
+            }
+          ],
+          "summary": "List public client keys",
+          "operationId": "adminListClientKeys",
+          "description": "List public client keys with component, version, status and the number of websites each registered. Requires admin role. Every mutation is recorded in the audit log.",
+          "responses": {
+            "200": {
+              "description": "OK: list of client keys",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientKeysListResponse"
+                  }
+                }
+              }
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized401"
+            },
+            "403": {
+              "$ref": "#/components/responses/Forbidden403"
+            }
+          }
+        },
+        "post": {
+          "tags": [
+            "Admin - Client Keys"
+          ],
+          "security": [
+            {
+              "BearerAuth": []
+            },
+            {
+              "CookieAuth": []
+            }
+          ],
+          "summary": "Mint a public client key",
+          "operationId": "adminMintClientKey",
+          "description": "Mint a public client key for a component release. The plaintext key is returned once and never stored; the same can be done from the command line with `scripts/mint-client-key.php`. Requires admin role. Every mutation is recorded in the audit log.",
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientKeyMintRequestBody"
+                }
+              }
+            }
+          },
+          "responses": {
+            "201": {
+              "description": "Created: the plaintext key (shown once) and its record",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientKeyMintResponse"
+                  }
+                }
+              }
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized401"
+            },
+            "403": {
+              "$ref": "#/components/responses/Forbidden403"
+            },
+            "422": {
+              "$ref": "#/components/responses/UnprocessableEntity422"
+            }
+          }
+        }
+      },
+      "/admin/client-keys/{id}/revoke": {
+        "post": {
+          "tags": [
+            "Admin - Client Keys"
+          ],
+          "security": [
+            {
+              "BearerAuth": []
+            },
+            {
+              "CookieAuth": []
+            }
+          ],
+          "summary": "Revoke a public client key",
+          "operationId": "adminRevokeClientKey",
+          "description": "Revoke a client key. Requests still carrying it are served anonymously. A reason is required. Requires admin role. Every mutation is recorded in the audit log.",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "description": "Client key UUID",
+              "schema": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientKeysReasonRequestBody"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "OK: key revoked",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientKeyRevokeResponse"
+                  }
+                }
+              }
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized401"
+            },
+            "403": {
+              "$ref": "#/components/responses/Forbidden403"
+            },
+            "404": {
+              "$ref": "#/components/responses/NotFound404"
+            },
+            "409": {
+              "$ref": "#/components/responses/Conflict409"
+            },
+            "422": {
+              "$ref": "#/components/responses/UnprocessableEntity422"
+            }
+          }
+        }
+      },
+      "/admin/client-keys/{id}/usage": {
+        "get": {
+          "tags": [
+            "Admin - Client Keys"
+          ],
+          "security": [
+            {
+              "BearerAuth": []
+            },
+            {
+              "CookieAuth": []
+            }
+          ],
+          "summary": "Daily request counts of a client key",
+          "operationId": "adminClientKeyUsage",
+          "description": "Daily request counts of a client key, summed over its websites. Counts are collected only when Redis is available. Requires admin role. Every mutation is recorded in the audit log.",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "description": "Client key UUID",
+              "schema": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            {
+              "name": "days",
+              "in": "query",
+              "required": false,
+              "description": "Number of days of usage to return, 1 to 365 (default 30)",
+              "schema": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 365,
+                "default": 30
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK: daily counts",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientKeyUsageResponse"
+                  }
+                }
+              }
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized401"
+            },
+            "403": {
+              "$ref": "#/components/responses/Forbidden403"
+            },
+            "404": {
+              "$ref": "#/components/responses/NotFound404"
+            },
+            "422": {
+              "$ref": "#/components/responses/UnprocessableEntity422"
+            }
+          }
+        }
+      },
+      "/admin/installations": {
+        "get": {
+          "tags": [
+            "Admin - Client Keys"
+          ],
+          "security": [
+            {
+              "BearerAuth": []
+            },
+            {
+              "CookieAuth": []
+            }
+          ],
+          "summary": "List websites recorded by client keys",
+          "operationId": "adminListWebsites",
+          "description": "List websites (installations) recorded from the `Origin` of requests carrying a client key, newest first. Requires admin role. Every mutation is recorded in the audit log.",
+          "parameters": [
+            {
+              "name": "client_key_id",
+              "in": "query",
+              "required": false,
+              "description": "Only websites first registered by this client key",
+              "schema": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            {
+              "name": "component",
+              "in": "query",
+              "required": false,
+              "description": "Only websites first registered by a key of this component",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "blocked",
+              "in": "query",
+              "required": false,
+              "description": "Only blocked (true) or unblocked (false) websites",
+              "schema": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "first_seen_since",
+              "in": "query",
+              "required": false,
+              "description": "Only websites first seen at or after this RFC 3339 date-time",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            {
+              "name": "first_seen_until",
+              "in": "query",
+              "required": false,
+              "description": "Only websites first seen before this RFC 3339 date-time",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            {
+              "in": "query",
+              "name": "limit",
+              "required": false,
+              "description": "Maximum number of websites to return, 1 to 500 (default 100)",
+              "schema": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 500,
+                "default": 100
+              }
+            },
+            {
+              "in": "query",
+              "name": "offset",
+              "required": false,
+              "description": "Number of websites to skip (default 0)",
+              "schema": {
+                "type": "integer",
+                "minimum": 0,
+                "default": 0
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK: list of websites",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/WebsitesListResponse"
+                  }
+                }
+              }
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized401"
+            },
+            "403": {
+              "$ref": "#/components/responses/Forbidden403"
+            },
+            "422": {
+              "$ref": "#/components/responses/UnprocessableEntity422"
+            }
+          }
+        }
+      },
+      "/admin/installations/{id}/block": {
+        "post": {
+          "tags": [
+            "Admin - Client Keys"
+          ],
+          "security": [
+            {
+              "BearerAuth": []
+            },
+            {
+              "CookieAuth": []
+            }
+          ],
+          "summary": "Block a website",
+          "operationId": "adminBlockWebsite",
+          "description": "Block a website: every request from it on the public read routes is refused with 403, with or without a client key. A reason is required. Requires admin role. Every mutation is recorded in the audit log.",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "description": "Website (installation) UUID",
+              "schema": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientKeysReasonRequestBody"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "OK: website blocked",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/WebsiteBlockResponse"
+                  }
+                }
+              }
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized401"
+            },
+            "403": {
+              "$ref": "#/components/responses/Forbidden403"
+            },
+            "404": {
+              "$ref": "#/components/responses/NotFound404"
+            },
+            "409": {
+              "$ref": "#/components/responses/Conflict409"
+            },
+            "422": {
+              "$ref": "#/components/responses/UnprocessableEntity422"
+            }
+          }
+        }
+      },
+      "/admin/installations/{id}/unblock": {
+        "post": {
+          "tags": [
+            "Admin - Client Keys"
+          ],
+          "security": [
+            {
+              "BearerAuth": []
+            },
+            {
+              "CookieAuth": []
+            }
+          ],
+          "summary": "Unblock a website",
+          "operationId": "adminUnblockWebsite",
+          "description": "Lift the block on a website. Requires admin role. Every mutation is recorded in the audit log.",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "description": "Website (installation) UUID",
+              "schema": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK: website unblocked",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/WebsiteBlockResponse"
+                  }
+                }
+              }
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized401"
+            },
+            "403": {
+              "$ref": "#/components/responses/Forbidden403"
+            },
+            "404": {
+              "$ref": "#/components/responses/NotFound404"
+            },
+            "409": {
+              "$ref": "#/components/responses/Conflict409"
+            },
+            "422": {
+              "$ref": "#/components/responses/UnprocessableEntity422"
+            }
+          }
+        }
+      },
+      "/admin/installations/bulk-block": {
+        "post": {
+          "tags": [
+            "Admin - Client Keys"
+          ],
+          "security": [
+            {
+              "BearerAuth": []
+            },
+            {
+              "CookieAuth": []
+            }
+          ],
+          "summary": "Bulk-block the websites a client key registered",
+          "operationId": "adminBulkBlockWebsites",
+          "description": "Block every website a key first registered within a time window; the response to a registration burst. Requires admin role. Every mutation is recorded in the audit log.",
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebsitesBulkBlockRequestBody"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "OK: number of websites blocked",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/WebsitesBulkBlockResponse"
+                  }
+                }
+              }
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized401"
+            },
+            "403": {
+              "$ref": "#/components/responses/Forbidden403"
+            },
+            "404": {
+              "$ref": "#/components/responses/NotFound404"
+            },
+            "422": {
+              "$ref": "#/components/responses/UnprocessableEntity422"
+            }
+          }
+        }
+      },
+      "/admin/installations/{id}/usage": {
+        "get": {
+          "tags": [
+            "Admin - Client Keys"
+          ],
+          "security": [
+            {
+              "BearerAuth": []
+            },
+            {
+              "CookieAuth": []
+            }
+          ],
+          "summary": "Daily request counts of a website",
+          "operationId": "adminWebsiteUsage",
+          "description": "Daily request counts of a website, per client key. Counts are collected only when Redis is available. Requires admin role. Every mutation is recorded in the audit log.",
+          "parameters": [
+            {
+              "name": "id",
+              "in": "path",
+              "required": true,
+              "description": "Website (installation) UUID",
+              "schema": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            {
+              "name": "days",
+              "in": "query",
+              "required": false,
+              "description": "Number of days of usage to return, 1 to 365 (default 30)",
+              "schema": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 365,
+                "default": 30
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK: daily counts",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/WebsiteUsageResponse"
+                  }
+                }
+              }
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized401"
+            },
+            "403": {
+              "$ref": "#/components/responses/Forbidden403"
+            },
+            "404": {
+              "$ref": "#/components/responses/NotFound404"
+            },
+            "422": {
+              "$ref": "#/components/responses/UnprocessableEntity422"
+            }
+          }
+        }
+      },
     "/applications": {
       "get": {
         "tags": [
@@ -5817,6 +6583,9 @@
             "schema": {
               "$ref": "./CommonDef.json#/definitions/AcceptLanguage"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -5843,6 +6612,9 @@
           },
           "304": {
             "description": "304 Not Modified"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -5870,6 +6642,9 @@
             "schema": {
               "$ref": "./CommonDef.json#/definitions/AcceptLanguage"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -5897,6 +6672,9 @@
           "304": {
             "description": "304 Not Modified"
           },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
+          },
           "404": {
             "$ref": "#/components/responses/NotFound404"
           },
@@ -5919,6 +6697,9 @@
         "parameters": [
           {
             "$ref": "#/components/parameters/AcceptLanguageHeader"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -5944,6 +6725,9 @@
                 "$ref": "#/components/headers/CanonicalRiteLink"
               }
             }
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -5967,6 +6751,9 @@
         "parameters": [
           {
             "$ref": "#/components/parameters/AcceptLanguageHeader"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -5992,6 +6779,9 @@
                 "$ref": "#/components/headers/CanonicalRiteLink"
               }
             }
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -6017,6 +6807,9 @@
         "parameters": [
           {
             "$ref": "#/components/parameters/AcceptLanguageHeader"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -6032,6 +6825,9 @@
           },
           "304": {
             "description": "304 Not Modified"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -6054,6 +6850,9 @@
         "parameters": [
           {
             "$ref": "#/components/parameters/AcceptLanguageHeader"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -6069,6 +6868,9 @@
           },
           "304": {
             "description": "304 Not Modified"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -6097,6 +6899,9 @@
           },
           {
             "$ref": "#/components/parameters/AmbrosianLocaleParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -6115,6 +6920,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -6137,6 +6945,9 @@
         "parameters": [
           {
             "$ref": "#/components/parameters/AcceptLanguageHeader"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "requestBody": {
@@ -6170,6 +6981,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -6205,6 +7019,9 @@
             "schema": {
               "$ref": "./CommonDef.json#/definitions/DiocesanCalendarId"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -6223,6 +7040,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -6253,6 +7073,9 @@
             "schema": {
               "$ref": "./CommonDef.json#/definitions/DiocesanCalendarId"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "requestBody": {
@@ -6286,6 +7109,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -6327,6 +7153,9 @@
                 "VA"
               ]
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -6352,6 +7181,9 @@
                 "$ref": "#/components/headers/CanonicalRiteLink"
               }
             }
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -6391,6 +7223,9 @@
                 "VA"
               ]
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -6416,6 +7251,9 @@
                 "$ref": "#/components/headers/CanonicalRiteLink"
               }
             }
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -6456,6 +7294,9 @@
                 "VA"
               ]
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -6471,6 +7312,9 @@
           },
           "304": {
             "description": "304 Not Modified"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -6509,6 +7353,9 @@
                 "VA"
               ]
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -6524,6 +7371,9 @@
           },
           "304": {
             "description": "304 Not Modified"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -6557,6 +7407,9 @@
             "schema": {
               "$ref": "./CommonDef.json#/definitions/DiocesanCalendarId"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -6585,6 +7438,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -6616,6 +7472,9 @@
             "schema": {
               "$ref": "./CommonDef.json#/definitions/DiocesanCalendarId"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -6644,6 +7503,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -6676,6 +7538,9 @@
             "schema": {
               "$ref": "./CommonDef.json#/definitions/DiocesanCalendarId"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -6694,6 +7559,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -6724,6 +7592,9 @@
             "schema": {
               "$ref": "./CommonDef.json#/definitions/DiocesanCalendarId"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -6742,6 +7613,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -6778,6 +7652,9 @@
             "schema": {
               "$ref": "./CommonDef.json#/definitions/Nation"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -6798,6 +7675,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -6930,6 +7810,9 @@
             "schema": {
               "$ref": "./CommonDef.json#/definitions/Nation"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "requestBody": {
@@ -6965,6 +7848,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -7145,6 +8031,9 @@
             "schema": {
               "$ref": "./CommonDef.json#/definitions/Nation"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -7160,6 +8049,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -7289,6 +8181,9 @@
             "schema": {
               "$ref": "./CommonDef.json#/definitions/Nation"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "requestBody": {
@@ -7319,6 +8214,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -7498,6 +8396,9 @@
             "schema": {
               "$ref": "./CommonDef.json#/definitions/DiocesanCalendarId"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -7518,6 +8419,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -7645,6 +8549,9 @@
             "schema": {
               "$ref": "./CommonDef.json#/definitions/DiocesanCalendarId"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "requestBody": {
@@ -7680,6 +8587,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -7856,6 +8766,9 @@
             "schema": {
               "$ref": "./CommonDef.json#/definitions/DiocesanCalendarId"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -7871,6 +8784,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -7996,6 +8912,9 @@
             "schema": {
               "$ref": "./CommonDef.json#/definitions/DiocesanCalendarId"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "requestBody": {
@@ -8026,6 +8945,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -8201,6 +9123,9 @@
             "schema": {
               "$ref": "./CommonDef.json#/definitions/WiderRegionId"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -8221,6 +9146,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -8348,6 +9276,9 @@
             "schema": {
               "$ref": "./CommonDef.json#/definitions/WiderRegionId"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "requestBody": {
@@ -8383,6 +9314,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -8556,6 +9490,9 @@
             "schema": {
               "$ref": "./CommonDef.json#/definitions/WiderRegionId"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -8571,6 +9508,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -8695,6 +9635,9 @@
             "schema": {
               "$ref": "./CommonDef.json#/definitions/WiderRegionId"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "requestBody": {
@@ -8725,6 +9668,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -8896,6 +9842,9 @@
             "schema": {
               "$ref": "./CommonDef.json#/definitions/DiocesanCalendarId"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -8911,6 +9860,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -9033,6 +9985,9 @@
             "schema": {
               "$ref": "./CommonDef.json#/definitions/DiocesanCalendarId"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "requestBody": {
@@ -9063,6 +10018,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -9232,6 +10190,9 @@
           },
           {
             "$ref": "#/components/parameters/RegionalDataI18nLocalePathParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -9240,6 +10201,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -9271,6 +10235,9 @@
           },
           {
             "$ref": "#/components/parameters/RegionalDataI18nLocalePathParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -9279,6 +10246,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -9311,6 +10281,9 @@
           },
           {
             "$ref": "#/components/parameters/RegionalDataI18nLocalePathParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -9319,6 +10292,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -9349,6 +10325,9 @@
           },
           {
             "$ref": "#/components/parameters/RegionalDataI18nLocalePathParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -9357,6 +10336,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -9390,6 +10372,9 @@
           },
           {
             "$ref": "#/components/parameters/RegionalDataI18nLocalePathParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -9398,6 +10383,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -9429,6 +10417,9 @@
           },
           {
             "$ref": "#/components/parameters/RegionalDataI18nLocalePathParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -9437,6 +10428,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -9469,6 +10463,9 @@
           },
           {
             "$ref": "#/components/parameters/RegionalDataI18nLocalePathParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -9477,6 +10474,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -9507,6 +10507,9 @@
           },
           {
             "$ref": "#/components/parameters/RegionalDataI18nLocalePathParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -9515,6 +10518,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -9548,6 +10554,9 @@
           },
           {
             "$ref": "#/components/parameters/RegionalDataI18nLocalePathParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -9556,6 +10565,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -9712,6 +10724,9 @@
           },
           {
             "$ref": "#/components/parameters/RegionalDataI18nLocalePathParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -9720,6 +10735,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -9752,6 +10770,9 @@
           },
           {
             "$ref": "#/components/parameters/RegionalDataI18nLocalePathParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -9760,6 +10781,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -9914,6 +10938,9 @@
           },
           {
             "$ref": "#/components/parameters/RegionalDataI18nLocalePathParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -9922,6 +10949,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -9954,6 +10984,9 @@
           },
           {
             "$ref": "#/components/parameters/RegionalDataI18nLocalePathParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -9962,6 +10995,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -9992,6 +11028,9 @@
           },
           {
             "$ref": "#/components/parameters/RegionalDataI18nLocalePathParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -10000,6 +11039,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -10039,6 +11081,9 @@
               ]
             },
             "required": false
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -10076,6 +11121,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           }
         }
       }
@@ -10092,6 +11140,11 @@
         "operationId": "missalsGET",
         "description": "Deprecated in favour of the explicit-rite form `/missals/roman`, which is canonical. This bare spelling means `roman`; it is retained for backwards compatibility and returns an identical response, advertising the canonical URL through an RFC 6596 `Link: <...>; rel=\"canonical\"` response header.",
         "deprecated": true,
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ClientKey"
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK: an index of defined Roman Missals",
@@ -10117,6 +11170,9 @@
               }
             }
           },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
+          },
           "404": {
             "$ref": "#/components/responses/NotFound404"
           },
@@ -10137,6 +11193,11 @@
         "summary": "Retrieve the index of defined Roman Missals",
         "operationId": "romanMissalsGET",
         "description": "This is the canonical form of this route: the rite is stated explicitly, symmetric with the `/missals/ambrosian` variant. The equivalent bare path (`/missals`) is retained for backwards compatibility, means `roman`, and returns an identical response, advertising this URL through an RFC 6596 `Link: <...>; rel=\"canonical\"` response header.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ClientKey"
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK: an index of defined Roman Missals",
@@ -10156,6 +11217,9 @@
                 }
               }
             }
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -10177,6 +11241,11 @@
         "summary": "Retrieve the index of defined Ambrosian Missals",
         "operationId": "ambrosianMissalsGET",
         "description": "This is the canonical form of this route for the Ambrosian rite, symmetric with the `/missals/roman` variant. There is no bare-path equivalent specific to the Ambrosian rite: the bare `/missals` path means `roman`.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ClientKey"
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK: an index of defined Ambrosian Missals",
@@ -10196,6 +11265,9 @@
                 }
               }
             }
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -10225,6 +11297,9 @@
               "$ref": "./CommonDef.json#/definitions/MissalID"
             },
             "required": true
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -10242,6 +11317,9 @@
                 }
               }
             }
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -10271,6 +11349,9 @@
               "$ref": "./CommonDef.json#/definitions/MissalID"
             },
             "required": true
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -10283,6 +11364,9 @@
                 }
               }
             }
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -10312,6 +11396,9 @@
               "$ref": "./CommonDef.json#/definitions/MissalID"
             },
             "required": true
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -10324,6 +11411,9 @@
                 }
               }
             }
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -10355,6 +11445,9 @@
               "$ref": "./CommonDef.json#/definitions/MissalID"
             },
             "required": true
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -10372,6 +11465,9 @@
                 }
               }
             }
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -10401,6 +11497,9 @@
               "$ref": "./CommonDef.json#/definitions/MissalID"
             },
             "required": true
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -10413,6 +11512,9 @@
                 }
               }
             }
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -10442,6 +11544,9 @@
               "$ref": "./CommonDef.json#/definitions/MissalID"
             },
             "required": true
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -10454,6 +11559,9 @@
                 }
               }
             }
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -11539,6 +12647,11 @@
         ],
         "summary": "Retrieve the index of defined Decrees of the Dicastery for Divine Worship and the Discipline of the Sacraments",
         "operationId": "decreesGET",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ClientKey"
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK: an index of defined Decrees",
@@ -11549,6 +12662,9 @@
                 }
               }
             }
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -11575,6 +12691,9 @@
               "pattern": "^[A-Z][A-Za-z]+_(Upgrade|Create|NameChange|Doctor)$"
             },
             "required": true
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -11587,6 +12706,9 @@
                 }
               }
             }
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -11821,6 +12943,11 @@
         "summary": "Retrieve the index of sanctorale lectionary entries (bare spelling; the canonical form names the rite)",
         "operationId": "lectionarySanctoraleGET",
         "description": "An index of every `event_key` for which some lectionary source carries an entry, naming for each the sources that carry it. The sanctorale readings live in two tiers — the rite-wide corpus (`rite/{rite}/lectionary/sanctorum/{locale}.json`) and one folder per national Roman Missal — and an `event_key` may be carried by both, so `sources` names the tier and source of every entry rather than merging them into one answer. A rite with no lectionary data at all (the Ambrosian rite has none) answers `200` with `lectionary_available: false`, an empty `sources`, and a message saying so — which is a different state from a lectionary that exists and curates nothing for a given event. This route is locale-agnostic: it aggregates every locale a source declares, so `Accept-Language` is not negotiated.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ClientKey"
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK: the index of sanctorale lectionary entries for the requested rite",
@@ -11836,6 +12963,9 @@
                 "$ref": "#/components/headers/CanonicalRiteLink"
               }
             }
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -11858,6 +12988,11 @@
         "summary": "Retrieve the index of Roman rite sanctorale lectionary entries",
         "operationId": "lectionaryRomanSanctoraleGET",
         "description": "An index of every `event_key` for which some lectionary source carries an entry, naming for each the sources that carry it. The sanctorale readings live in two tiers — the rite-wide corpus (`rite/{rite}/lectionary/sanctorum/{locale}.json`) and one folder per national Roman Missal — and an `event_key` may be carried by both, so `sources` names the tier and source of every entry rather than merging them into one answer. A rite with no lectionary data at all (the Ambrosian rite has none) answers `200` with `lectionary_available: false`, an empty `sources`, and a message saying so — which is a different state from a lectionary that exists and curates nothing for a given event. This route is locale-agnostic: it aggregates every locale a source declares, so `Accept-Language` is not negotiated.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ClientKey"
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK: the index of sanctorale lectionary entries for the requested rite",
@@ -11868,6 +13003,9 @@
                 }
               }
             }
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -11889,6 +13027,11 @@
         "summary": "Retrieve the index of Ambrosian rite sanctorale lectionary entries",
         "operationId": "lectionaryAmbrosianSanctoraleGET",
         "description": "An index of every `event_key` for which some lectionary source carries an entry, naming for each the sources that carry it. The sanctorale readings live in two tiers — the rite-wide corpus (`rite/{rite}/lectionary/sanctorum/{locale}.json`) and one folder per national Roman Missal — and an `event_key` may be carried by both, so `sources` names the tier and source of every entry rather than merging them into one answer. A rite with no lectionary data at all (the Ambrosian rite has none) answers `200` with `lectionary_available: false`, an empty `sources`, and a message saying so — which is a different state from a lectionary that exists and curates nothing for a given event. This route is locale-agnostic: it aggregates every locale a source declares, so `Accept-Language` is not negotiated.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ClientKey"
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK: the index of sanctorale lectionary entries for the requested rite",
@@ -11899,6 +13042,9 @@
                 }
               }
             }
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -11929,6 +13075,9 @@
             },
             "required": true,
             "description": "The `event_key` whose readings are being requested"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -11946,6 +13095,9 @@
                 "$ref": "#/components/headers/CanonicalRiteLink"
               }
             }
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -11977,6 +13129,9 @@
             },
             "required": true,
             "description": "The `event_key` whose readings are being requested"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -11989,6 +13144,9 @@
                 }
               }
             }
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -12019,6 +13177,9 @@
             },
             "required": true,
             "description": "The `event_key` whose readings are being requested"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -12031,6 +13192,9 @@
                 }
               }
             }
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -12052,6 +13216,11 @@
         "summary": "Retrieve all the unit tests defined in the API `tests` folder as an index useful for frontend processing",
         "description": "The corpus-wide index, across every rite (`roman` and `ambrosian`). Each test object carries a server-computed, read-only `scope` (`object_type`/`object_id`) resolved from its `applies_to`. To retrieve only the tests defined for a single rite, use `GET /tests/{rite}`.",
         "operationId": "retrieveTestIndexGET",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ClientKey"
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK: An index of currently defined Unit Tests useful for guaranteeing the health of the API",
@@ -12217,6 +13386,9 @@
               }
             }
           },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
+          },
           "404": {
             "$ref": "#/components/responses/NotFound404"
           }
@@ -12237,6 +13409,9 @@
         "parameters": [
           {
             "$ref": "#/components/parameters/TestsRitePathParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -12283,6 +13458,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           }
         }
       }
@@ -12310,6 +13488,9 @@
               "type": "string",
               "pattern": "^(?:[a-z]+_[a-z]+_)?[A-Z][a-zA-Z0-9]+(?:_\\d+)?(?:_vigil)?Test$"
             }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -12366,6 +13547,9 @@
                 }
               }
             }
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -12656,6 +13840,11 @@
         ],
         "summary": "Retrieve an index of the JSON schema resources that define API request and response shapes and source data files",
         "operationId": "schemasIndexGET",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ClientKey"
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK: an index of the JSON schema resources served by the API",
@@ -12666,6 +13855,9 @@
                 }
               }
             }
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -12684,6 +13876,11 @@
         "summary": "Retrieve the source data this API can be asked to validate",
         "description": "Clients iterate this list and send back an item's opaque id, so no filesystem path crosses the wire. Advertising is not verification: an item appearing here does not assert that the underlying data is present, only that it is checkable. Filtering by rite and region is done by the client. Each item's `steps` values are the same vocabulary the Health WebSocket protocol's response frames carry in their own `step` field (issue #819, closed); a client should read that field on each frame rather than count them, and stop watching a check on the frame whose `step` is `complete` rather than on reaching `steps.length` -- see the property description on `steps` in LitCalValidationsPath.json. Every arm now emits one frame per published step, so `steps.length` is a reliable count to render one card per step against (issues #821 and #822); it is still not what to wait on, because `complete` stays correct for an arm a later change makes shorter. Pair the stopping rule with a timeout: every request that starts work terminates, with a known hole while issue #823 is open -- a throw inside a promise fulfilment handler skips the terminal frame, and a queued request dropped when a run is superseded is discarded without one. The `complete` frame is sent only in reply to a request that carried a `requestId`, since a new frame (unlike a new field) would make a frame-counting v1 client miscount; a client that stops on `complete` must send a `requestId` on every request.",
         "operationId": "validationsGET",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ClientKey"
+          }
+        ],
         "responses": {
           "200": {
             "description": "the source data this API can validate",
@@ -12727,6 +13924,9 @@
               }
             }
           },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
+          },
           "406": {
             "description": "the requested Accept header is not supported by this endpoint"
           }
@@ -12755,6 +13955,9 @@
               "$ref": "./CommonDef.json#/definitions/Locale"
             },
             "description": "Optional locale override. If provided, overrides Accept-Language header."
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -12778,6 +13981,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -12805,6 +14011,9 @@
               "$ref": "./CommonDef.json#/definitions/Locale"
             },
             "description": "Optional locale override. If provided, overrides Accept-Language header."
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
           }
         ],
         "responses": {
@@ -12828,6 +14037,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
@@ -17222,6 +18434,407 @@
           "url"
         ],
         "additionalProperties": false
+      },
+      "ClientKey": {
+        "type": "object",
+        "description": "A public client key record. The plaintext key and its hash are never returned after minting.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "key_prefix": {
+            "type": "string",
+            "description": "First 20 characters of the key"
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "live",
+              "test"
+            ]
+          },
+          "component": {
+            "type": "string"
+          },
+          "component_version": {
+            "type": "string"
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "registration_cap_per_hour": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "New websites this key may register an hour; null uses CLIENT_KEY_REGISTRATION_CAP"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "created_by": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "revoked_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "revoked_by": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "revoked_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "website_count": {
+            "type": "integer",
+            "description": "Websites first registered by this key (list responses only)"
+          }
+        },
+        "required": [
+          "id",
+          "key_prefix",
+          "environment",
+          "component",
+          "component_version",
+          "is_active"
+        ]
+      },
+      "ClientKeysListResponse": {
+        "type": "object",
+        "properties": {
+          "client_keys": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClientKey"
+            }
+          }
+        },
+        "required": [
+          "client_keys"
+        ]
+      },
+      "ClientKeyMintRequestBody": {
+        "type": "object",
+        "properties": {
+          "component": {
+            "type": "string",
+            "maxLength": 100,
+            "example": "liturgy-components-js"
+          },
+          "component_version": {
+            "type": "string",
+            "maxLength": 50,
+            "example": "1.2.0"
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "live",
+              "test"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "component",
+          "component_version",
+          "environment"
+        ],
+        "additionalProperties": false
+      },
+      "ClientKeyMintResponse": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "The plaintext key, shown once and never stored"
+          },
+          "record": {
+            "$ref": "#/components/schemas/ClientKey"
+          }
+        },
+        "required": [
+          "key",
+          "record"
+        ]
+      },
+      "ClientKeysReasonRequestBody": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "ClientKeyRevokeResponse": {
+        "type": "object",
+        "properties": {
+          "revoked": {
+            "type": "boolean",
+            "const": true
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "revoked",
+          "id"
+        ]
+      },
+      "Website": {
+        "type": "object",
+        "description": "A website (installation) recorded from the Origin of requests carrying a client key; identified by its host name, lowercased, in punycode, without a leading www.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "host": {
+            "type": "string",
+            "example": "parish.example"
+          },
+          "first_client_key_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "last_client_key_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "first_seen_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "last_seen_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "is_blocked": {
+            "type": "boolean"
+          },
+          "blocked_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "blocked_by": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "blocked_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "component": {
+            "type": "string",
+            "description": "Component of the key that first registered the website"
+          },
+          "component_version": {
+            "type": "string"
+          },
+          "origins": {
+            "type": "array",
+            "description": "Exact origins the website was seen under",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "host",
+          "is_blocked"
+        ]
+      },
+      "WebsitesListResponse": {
+        "type": "object",
+        "properties": {
+          "installations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Website"
+            }
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "installations",
+          "limit",
+          "offset"
+        ]
+      },
+      "WebsiteBlockResponse": {
+        "type": "object",
+        "properties": {
+          "blocked": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "blocked",
+          "id"
+        ]
+      },
+      "WebsitesBulkBlockRequestBody": {
+        "type": "object",
+        "properties": {
+          "client_key_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "from": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "until": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "client_key_id",
+          "from",
+          "until",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "description": "Blocks the websites the key first registered from `from` (inclusive) until `until` (exclusive); `from` must be before `until`."
+      },
+      "WebsitesBulkBlockResponse": {
+        "type": "object",
+        "properties": {
+          "blocked": {
+            "type": "integer",
+            "description": "Number of websites blocked"
+          },
+          "client_key_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "blocked",
+          "client_key_id"
+        ]
+      },
+      "WebsiteUsageResponse": {
+        "type": "object",
+        "properties": {
+          "installation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "usage": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "day": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "client_key_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "request_count": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "day",
+                "client_key_id",
+                "request_count"
+              ]
+            }
+          }
+        },
+        "required": [
+          "installation_id",
+          "usage"
+        ]
+      },
+      "ClientKeyUsageResponse": {
+        "type": "object",
+        "properties": {
+          "client_key_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "usage": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "day": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "request_count": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "day",
+                "request_count"
+              ]
+            }
+          }
+        },
+        "required": [
+          "client_key_id",
+          "usage"
+        ]
       }
     },
     "parameters": {
@@ -17440,6 +19053,17 @@
         "schema": {
           "$ref": "./CommonDef.json#/definitions/Locale"
         }
+      },
+      "ClientKey": {
+        "in": "query",
+        "name": "client_key",
+        "required": false,
+        "description": "Public client key (`litclient_live_` or `litclient_test_` followed by 64 lowercase hex characters) built into a browser component. It identifies the component and version, not a person, and is safe to expose in page source and URLs. The website is identified by the `Origin` header that the browser sets itself; requests without `Origin`, or with a missing, unknown or revoked key, are served anonymously. Counted on `GET`, `HEAD` and `POST`. A valid key from a browser gives the visitor a higher per-IP allowance (`CLIENT_KEY_PER_IP_LIMIT`, default 300 an hour) than anonymous requests, and the website a per-website ceiling (`CLIENT_KEY_PER_SITE_LIMIT`, default 20000 an hour, enforced only when Redis is available). Ignored when a secret API key is sent. `test` keys are ignored when the API runs with `APP_ENV=production`.",
+        "schema": {
+          "type": "string",
+          "pattern": "^litclient_(live|test)_[0-9a-f]{64}$"
+        },
+        "example": "litclient_live_0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
       }
     },
     "examples": {
@@ -18233,6 +19857,22 @@
           "application/xml": {
             "schema": {
               "$ref": "#/components/schemas/LitCalXML"
+            }
+          }
+        }
+      },
+      "ClientKeyBlocked403": {
+        "description": "403 Forbidden: website blocked. An administrator blocked the website named by the request's `Origin` header. This applies to every request from that website on the public read routes, with or without a `client_key`; `OPTIONS` preflights are never blocked, so the browser sends the real request and page code can read this body: an origin listed in `CORS_ALLOWED_ORIGINS` is reflected in `Access-Control-Allow-Origin`, with credentials, and any other origin gets `*`, without credentials. Apart from the 429 of the per-visitor and per-website client-key limits, which only requests with a valid `client_key` can meet, this is the only error the client keys add for any caller.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "./Problem.json"
+            },
+            "example": {
+              "type": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403",
+              "title": "Forbidden",
+              "status": 403,
+              "detail": "This website (parish.example) is blocked from the Liturgical Calendar API: abusive traffic"
             }
           }
         }

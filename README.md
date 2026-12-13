@@ -318,6 +318,69 @@ CORS_ALLOWED_ORIGINS=https://mydomain.com,https://admin.mydomain.com
 
 For detailed implementation information, see [docs/enhancements/AUTHENTICATION_ROADMAP.md](docs/enhancements/AUTHENTICATION_ROADMAP.md).
 
+## Client keys for browser components
+
+Browser components (the React, jQuery and `liturgy-components-js` widgets, the Frontend) run in visitors' browsers and cannot hold a secret API key.
+Each released component instead carries a **public client key**, which identifies the component and its version rather than a person.
+It is safe to expose in page source, URLs and logs.
+
+**What to send.** Add the key to read requests as the `client_key` query parameter:
+
+```text
+GET /calendar/nation/IT/2027?client_key=litclient_live_<64 lowercase hex characters>
+```
+
+Do not send it in a header: a custom header makes the browser preflight every distinct URL, while a query parameter keeps the request "simple".
+The browser itself adds the `Origin` header, which page scripts cannot change; the API uses it to tell which website made the request.
+`api_key` and `X-Api-Key` keep their meaning for secret keys, and a secret key always wins over a client key.
+
+**Which requests count.** The key is read on `GET`, `HEAD` and `POST` (every `POST` on these routes is a read) on every route except `auth`, `admin`, `applications`,
+`_ops` and `health`. `PUT`, `PATCH` and `DELETE` ignore it. A missing, unknown or revoked key, a request without an `Origin` header, and a `test` key
+when `APP_ENV=production` are all served anonymously, exactly as before: none of these causes an error. A valid key can meet only the per-visitor
+and per-website limits below (`429`), and any request from a blocked website gets `403`.
+
+**Websites are recorded by host.** For a request with a valid key and a public `Origin`, the API records the website: the `Origin` host, lowercased, converted
+to punycode, with a trailing dot and one leading `www.` removed. Scheme and port are ignored, so `https://parish.org`, `http://parish.org` and `https://www.parish.org`
+are one website, while `parish.diocese.org` and `diocese.org` are two. Non-public origins (`localhost`, single-label names, private or reserved addresses) are served
+with the client key allowance but never recorded. Each key may register at most `CLIENT_KEY_REGISTRATION_CAP` new websites an hour (default 200);
+beyond that the request is served anonymously and a warning is logged. First and last seen times are kept, updated at most once a minute.
+
+**Limits.** All limits are per hour, and the defaults can be changed in `.env`:
+
+| Limit                                   | Applies to                                                       | Default                                   |
+|-----------------------------------------|------------------------------------------------------------------|-------------------------------------------|
+| `UNAUTHENTICATED_RATE_LIMIT`            | each IP address, without a key                                   | 10                                        |
+| `CLIENT_KEY_PER_IP_LIMIT`               | each IP address, with a valid client key (a separate bucket)     | 300                                       |
+| `CLIENT_KEY_PER_SITE_LIMIT`             | each website, requests with a valid key only                     | 20000 (needs Redis)                       |
+| `CLIENT_KEY_REGISTRATION_CAP`           | new websites one key may register                                | 200                                       |
+
+Over a limit the API answers `429` with a `Retry-After` header. The `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset` headers describe the
+per-visitor bucket and, like `Retry-After`, are listed in `Access-Control-Expose-Headers` so that browser code can read them. `OPTIONS` preflights are never counted.
+A request without a key never meets the per-website ceiling; a site that drops the key falls back to the anonymous per-IP limit.
+
+**Blocking.** An administrator can block a website, or bulk-block the websites a key registered in a time window (the response to a registration burst), and can
+revoke a key. A blocked website gets `403` on every request from its `Origin` on the key-checked routes, with or without a key. Apart from the `429` of the
+client-key limits, which only requests with a valid key can meet, this is the only new error a caller can get. `OPTIONS` preflights are never blocked, and the `403`
+is readable by the page: an origin listed in `CORS_ALLOWED_ORIGINS` has it reflected in `Access-Control-Allow-Origin`, with credentials; any other origin gets `*`.
+The admin routes are documented in the OpenAPI schema under the "Admin - Client Keys" tag:
+
+* `GET /admin/client-keys`, `POST /admin/client-keys`, `POST /admin/client-keys/{id}/revoke`, `GET /admin/client-keys/{id}/usage`
+* `GET /admin/installations`, `POST /admin/installations/{id}/block`, `POST /admin/installations/{id}/unblock`, `POST /admin/installations/bulk-block`,
+  `GET /admin/installations/{id}/usage`
+
+**Minting a key.** Use the script (or `POST /admin/client-keys`); the plaintext key is shown once and stored only as a SHA-256 hash:
+
+```bash
+php scripts/mint-client-key.php --component=liturgy-components-js --version=1.2.0 [--test] [--notes="text"]
+```
+
+Keys have the form `litclient_live_` or `litclient_test_` followed by 64 lowercase hex characters. `test` keys are ignored when `APP_ENV=production`,
+so a key leaked from a test build cannot register production websites.
+
+**Redis is optional.** Recording websites, blocking and the per-visitor limit need only the database (and the file-based rate limiter). With Redis available
+through `ext-redis` (phpredis 5 or later), the API also enforces the per-website ceiling and collects daily usage counts, which are flushed to the database every five
+minutes. Without Redis there is no per-website ceiling and no usage counts (each is logged once per process); everything else works.
+
 # Translations
 
 <a href="https://translate.johnromanodorazio.com/engage/liturgical-calendar/">

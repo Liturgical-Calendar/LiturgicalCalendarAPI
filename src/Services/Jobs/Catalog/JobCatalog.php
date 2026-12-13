@@ -7,8 +7,11 @@ namespace LiturgicalCalendar\Api\Services\Jobs\Catalog;
 use LiturgicalCalendar\Api\Database\Connection;
 use LiturgicalCalendar\Api\Enum\JsonData;
 use LiturgicalCalendar\Api\Handlers\CalendarHandler;
+use LiturgicalCalendar\Api\Repositories\InstallationRepository;
 use LiturgicalCalendar\Api\Repositories\OutboxRepository;
 use LiturgicalCalendar\Api\Router;
+use LiturgicalCalendar\Api\Services\ClientKeys\ClientUsageFlusher;
+use LiturgicalCalendar\Api\Services\ClientKeys\RedisKeyValueStore;
 use LiturgicalCalendar\Api\Services\EngineCache\EngineCache;
 use LiturgicalCalendar\Api\Services\EngineCache\EngineCachePruner;
 use LiturgicalCalendar\Api\Services\Jobs\Job;
@@ -55,6 +58,7 @@ final class JobCatalog
             new JobDefinition('outbox-consumer', JobKind::STREAM, OutboxConsumerJob::class, self::outboxConsumer(...)),
             new JobDefinition('publish-consumer', JobKind::STREAM, PublishConsumerJob::class, self::publishConsumer(...)),
             new JobDefinition('outbox-backstop', JobKind::INTERVAL, OutboxBackstopJob::class, self::outboxBackstop(...), 300, 240),
+            new JobDefinition('client-usage-flush', JobKind::INTERVAL, ClientUsageFlushJob::class, self::clientUsageFlush(...), 300, 240),
             new JobDefinition('publish-backstop', JobKind::INTERVAL, PublishBackstopJob::class, self::publishBackstop(...), 60, 900),
             new JobDefinition('merge-poll', JobKind::INTERVAL, MergePollJob::class, self::mergePoll(...), 60, 300),
             new JobDefinition('wider-region-membership', JobKind::INTERVAL, WiderRegionMembershipJob::class, self::widerRegionMembership(...), 86400, 900),
@@ -146,6 +150,13 @@ final class JobCatalog
         );
 
         return new OutboxBackstopJob(static fn (): int => $runner->runOnce(limit: 200));
+    }
+
+    private static function clientUsageFlush(): Job
+    {
+        $store = RedisKeyValueStore::fromEnv();
+
+        return new ClientUsageFlushJob($store === null ? null : new ClientUsageFlusher($store, new InstallationRepository(Connection::getInstance())));
     }
 
     private static function publishBackstop(): Job

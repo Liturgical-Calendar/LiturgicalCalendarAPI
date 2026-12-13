@@ -31,6 +31,8 @@ use LiturgicalCalendar\Api\Handlers\Auth\AccessRequestHandler;
 use LiturgicalCalendar\Api\Handlers\Auth\EmailVerificationHandler;
 use LiturgicalCalendar\Api\Handlers\Admin\AccessRequestAdminHandler;
 use LiturgicalCalendar\Api\Handlers\Admin\ApplicationAdminHandler;
+use LiturgicalCalendar\Api\Handlers\Admin\ClientKeyAdminHandler;
+use LiturgicalCalendar\Api\Handlers\Admin\InstallationAdminHandler;
 use LiturgicalCalendar\Api\Handlers\Admin\ChangeRequestAdminHandler;
 use LiturgicalCalendar\Api\Handlers\Admin\NotificationsHandler as AdminNotificationsHandler;
 use LiturgicalCalendar\Api\Handlers\Admin\LocalesAdminHandler;
@@ -58,9 +60,11 @@ use LiturgicalCalendar\Api\Http\Middleware\LoggingMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\OidcAuthMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\ApiKeyMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\ApiKeyRateLimitMiddleware;
+use LiturgicalCalendar\Api\Http\Middleware\ClientKeyMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\OidcAvailabilityMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\OpenFgaAuthorizationMiddleware;
 use LiturgicalCalendar\Api\Database\Connection;
+use LiturgicalCalendar\Api\Services\ClientKeys\RedisKeyValueStore;
 use LiturgicalCalendar\Api\Services\OpenFgaClient;
 use LiturgicalCalendar\Api\Services\TestScopeResolver;
 use LiturgicalCalendar\Api\Http\Server\MiddlewarePipeline;
@@ -229,6 +233,22 @@ class Router
         $url = self::$apiPath . '/' . implode('/', array_merge([$route, $rite->value], $pathParts));
 
         return '' === $query ? $url : $url . '?' . $query;
+    }
+
+    /**
+     * Removes the `client_key` pair from a raw query string, so a canonical link never repeats the caller's public key.
+     */
+    public static function withoutClientKey(string $query): string
+    {
+        if ($query === '') {
+            return '';
+        }
+        $pairs = array_filter(
+            explode('&', $query),
+            static fn (string $pair): bool => $pair !== 'client_key' && !str_starts_with($pair, 'client_key=')
+        );
+
+        return implode('&', $pairs);
     }
 
     /**
@@ -682,6 +702,21 @@ class Router
                         // POST /admin/applications/{uuid}/revoke - Revoke an approved application
                         $applicationAdminHandler = new ApplicationAdminHandler();
                         $this->handler           = $applicationAdminHandler;
+                    } elseif ($adminRoute === 'client-keys') {
+                        // Public client keys (#1090)
+                        // GET  /admin/client-keys                  - List keys
+                        // POST /admin/client-keys                  - Mint a key (plaintext returned once)
+                        // POST /admin/client-keys/{id}/revoke      - Revoke a key
+                        // GET  /admin/client-keys/{id}/usage       - Daily counts summed over its websites
+                        $this->handler = new ClientKeyAdminHandler();
+                    } elseif ($adminRoute === 'installations') {
+                        // Websites recorded by client keys (#1090)
+                        // GET  /admin/installations                - List websites
+                        // POST /admin/installations/{id}/block     - Block a website
+                        // POST /admin/installations/{id}/unblock   - Unblock it
+                        // POST /admin/installations/bulk-block     - Block a key's websites first seen in a time range
+                        // GET  /admin/installations/{id}/usage     - Daily counts, per key
+                        $this->handler = new InstallationAdminHandler();
                     } elseif ($adminRoute === 'locales') {
                         // Supported-locale curation (#904, #926)
                         // GET  /admin/locales                  - Candidate locales, official flag, readiness
@@ -890,7 +925,11 @@ class Router
         }
 
         $pipeline = new MiddlewarePipeline($this->handler);
-        $pipeline->pipe(new ErrorHandlingMiddleware($this->psr17Factory, self::$debug, $allowedOrigins)); // outermost middleware
+        // Public read routes answer any origin with `*` on success, so their errors (a blocked website's 403, a 429) must
+        // too, or the page cannot read them. Private routes and the origin-restricted write methods keep the strict list.
+        $publicReadRoute = !in_array($route, ['auth', 'admin', 'applications', '_ops', 'health'], true)
+            && !self::restrictsOriginsForWrite($this->request->getMethod(), $this->request->getHeaderLine('Access-Control-Request-Method'));
+        $pipeline->pipe(new ErrorHandlingMiddleware($this->psr17Factory, self::$debug, $allowedOrigins, null, $publicReadRoute)); // outermost middleware
         $pipeline->pipe(new LoggingMiddleware(self::$debug));
 
         // Parse JSON request bodies into getParsedBody() for all routes
@@ -904,11 +943,12 @@ class Router
         $skipAuthRoutes = ['auth', 'admin', 'applications', '_ops', 'health'];
         if (!in_array($route, $skipAuthRoutes, true)) {
             if (Connection::isConfigured()) {
-                $pipeline->pipe(new ApiKeyMiddleware(
-                    new \LiturgicalCalendar\Api\Repositories\ApiKeyRepository(),
-                    new \LiturgicalCalendar\Api\Repositories\AuditLogRepository()
-                ));
-                $pipeline->pipe(ApiKeyRateLimitMiddleware::fromEnv());
+                $pipeline->pipe(ApiKeyMiddleware::fromEnv());
+                // One store for the request, connecting on its first command: a request with no public Origin and no
+                // client key never reaches Redis, and a failed connect is not retried within the request.
+                $clientKeyStore = RedisKeyValueStore::lazyFromEnv();
+                $pipeline->pipe(ClientKeyMiddleware::fromEnv($clientKeyStore));
+                $pipeline->pipe(ApiKeyRateLimitMiddleware::fromEnv($clientKeyStore));
             } else {
                 // Without a database, API key validation is unavailable.
                 // Apply IP-only rate limiting for unauthenticated requests.
@@ -979,7 +1019,7 @@ class Router
             $riteSegmentExplicit,
             $rite,
             $canonicalPathParts,
-            $this->request->getUri()->getQuery()
+            self::withoutClientKey($this->request->getUri()->getQuery())
         );
         // 304 is included alongside 2xx: a resolved conditional request stands in for the 200 it
         // would otherwise have been and describes the same resource, so a client driving its own
@@ -996,7 +1036,7 @@ class Router
         // nor echo an `ETag` back as `If-None-Match` when driving its own conditional requests.
         // `ETag` and `Link` are only advertised on the responses that actually carry them.
         $exposedHeaders = ['X-Request-Id'];
-        foreach (['ETag', 'Link'] as $conditionalHeader) {
+        foreach (['ETag', 'Link', 'Retry-After', 'X-RateLimit-Limit', 'X-RateLimit-Remaining', 'X-RateLimit-Reset'] as $conditionalHeader) {
             if ($this->response->hasHeader($conditionalHeader)) {
                 $exposedHeaders[] = $conditionalHeader;
             }

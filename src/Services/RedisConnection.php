@@ -154,11 +154,16 @@ final class RedisConnection
      * all treat a null `\Redis` as "no acceleration available", which is the honest answer in
      * both cases.
      *
-     * @param LoggerInterface|null $logger  Destination for the plain-TCP password warning;
-     *                                      `error_log()` when null.
-     * @param float|null           $timeout Connect timeout override, in seconds.
+     * `$readTimeout` is for request paths: it is applied right after the connect and BEFORE `AUTH`, so a Redis that
+     * accepts the connection but never answers `AUTH` cannot hold the caller beyond it. Null (every other caller)
+     * leaves phpredis' read timeout untouched, so a blocking consumer read is unaffected.
+     *
+     * @param LoggerInterface|null $logger      Destination for the plain-TCP password warning;
+     *                                          `error_log()` when null.
+     * @param float|null           $timeout     Connect timeout override, in seconds.
+     * @param float|null           $readTimeout Read timeout, in seconds, bounding `AUTH` and every later command.
      */
-    public static function bestEffort(?LoggerInterface $logger = null, ?float $timeout = null): ?\Redis
+    public static function bestEffort(?LoggerInterface $logger = null, ?float $timeout = null, ?float $readTimeout = null): ?\Redis
     {
         $config = self::fromEnv();
 
@@ -169,6 +174,9 @@ final class RedisConnection
         try {
             $redis = new \Redis();
             if (false === $config->connect($redis, $timeout)) {
+                return null;
+            }
+            if (null !== $readTimeout && false === $redis->setOption(\Redis::OPT_READ_TIMEOUT, $readTimeout)) {
                 return null;
             }
             if (false === $config->authenticate($redis, $logger)) {

@@ -1,0 +1,72 @@
+<?php
+
+declare(strict_types=1);
+
+namespace LiturgicalCalendar\Tests\Repositories;
+
+use LiturgicalCalendar\Api\Repositories\ClientKeyRepository;
+use PHPUnit\Framework\Attributes\CoversClass;
+
+#[CoversClass(ClientKeyRepository::class)]
+final class ClientKeyRepositoryTest extends RepositoryTestCase
+{
+    private ClientKeyRepository $repo;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->repo = new ClientKeyRepository(self::$pdo);
+    }
+
+    public function testGeneratedKeyIsWellFormedAndFound(): void
+    {
+        $result = $this->repo->generate('liturgy-components-js', '1.2.3', 'live', 'notes', 'cli');
+
+        self::assertTrue(ClientKeyRepository::isWellFormed($result['key']));
+        self::assertMatchesRegularExpression('/^litclient_live_[0-9a-f]{64}$/', $result['key']);
+        self::assertSame(substr($result['key'], 0, 20), $result['record']['key_prefix']);
+        self::assertArrayNotHasKey('key_hash', $result['record']);
+
+        $found = $this->repo->findActive($result['key']);
+        self::assertNotNull($found);
+        self::assertSame('live', $found['environment']);
+        self::assertSame('liturgy-components-js', $found['component']);
+        self::assertSame('1.2.3', $found['component_version']);
+        self::assertNull($found['registration_cap_per_hour']);
+        self::assertSame($result['record']['id'], $found['id']);
+    }
+
+    public function testRevokedKeyIsNotFound(): void
+    {
+        $result = $this->repo->generate('c', '1', 'test', null, 'cli');
+        $id     = (string) $result['record']['id'];
+
+        self::assertTrue($this->repo->revoke($id, 'admin', 'leaked'));
+        self::assertNull($this->repo->findActive($result['key']));
+        self::assertFalse($this->repo->revoke($id, 'admin', 'again'));
+
+        $row = $this->repo->getById($id);
+        self::assertNotNull($row);
+        self::assertFalse($row['is_active']);
+        self::assertSame('leaked', $row['revoked_reason']);
+    }
+
+    public function testMalformedKeyIsNotLookedUp(): void
+    {
+        self::assertFalse(ClientKeyRepository::isWellFormed('litclient_live_abc'));
+        self::assertFalse(ClientKeyRepository::isWellFormed('litcal_live_' . str_repeat('a', 64)));
+        self::assertNull($this->repo->findActive('nonsense'));
+        self::assertNull($this->repo->findActive('litclient_live_' . str_repeat('a', 64)));
+    }
+
+    public function testListHasNoHashesAndCountsWebsites(): void
+    {
+        $result = $this->repo->generate('c', '1', 'test', null, 'cli');
+        $list   = $this->repo->list();
+
+        self::assertCount(1, $list);
+        self::assertArrayNotHasKey('key_hash', $list[0]);
+        self::assertSame(0, $list[0]['website_count']);
+        self::assertSame($result['record']['id'], $list[0]['id']);
+    }
+}

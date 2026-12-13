@@ -139,14 +139,18 @@ class ApiKeyRepository
     }
 
     /**
-     * Update the last_used_at timestamp for a key.
+     * Update the last_used_at timestamp for a key, at most once a minute.
+     *
+     * last_used_at is TIMESTAMP WITHOUT TIME ZONE written from CURRENT_TIMESTAMP in the session
+     * time zone, so the throttle compares against LOCALTIMESTAMP (same zone, same type).
      *
      * @param string $keyId Key UUID
      */
     private function updateLastUsed(string $keyId): void
     {
         $stmt = $this->db->prepare(
-            'UPDATE api_keys SET last_used_at = CURRENT_TIMESTAMP WHERE id = :id'
+            "UPDATE api_keys SET last_used_at = CURRENT_TIMESTAMP
+             WHERE id = :id AND (last_used_at IS NULL OR last_used_at < LOCALTIMESTAMP - interval '1 minute')"
         );
         $stmt->execute(['id' => $keyId]);
     }
