@@ -264,7 +264,7 @@
     },
     {
         "decree_id": "StFaustinaKowalska_Create",
-        "decree_date": "2020-01-18",
+        "decree_date": "2020-05-18",
         "decree_protocol": "Prot. N. 229/20",
         "description": "The Supreme Pontiff Francis, accepting the petitions and wishes of Pastors, religious women and men, as well as associations of the faithful and having considered the influence exercised by the spirituality of Saint Faustina in different parts of the world, has decreed that the name of Saint Maria Faustina (Helena) Kowalska, virgin, be inscribed in the General Roman Calendar and that her optional memorial be celebrated by all on 5 October.",
         "liturgical_event": {
@@ -413,6 +413,58 @@
                 "it": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_it.html",
                 "la": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_la.html",
                 "pt": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_po.html"
+            }
+        }
+    },
+    {
+        "decree_id": "StTeresaJesus_Doctor",
+        "decree_date": "1970-09-27",
+        "decree_protocol": "",
+        "description": "With the Apostolic Letter Multiformis Sapientia Dei, Pope Paul VI declared Saint Teresa of Jesus (of Ávila), virgin, a Doctor of the Universal Church.",
+        "liturgical_event": {
+            "event_key": "StTeresaJesus",
+            "common": [ "Proper" ],
+            "calendar": "GENERAL ROMAN"
+        },
+        "metadata": {
+            "action": "makeDoctor",
+            "since_year": 1971,
+            "url": "https://www.vatican.va/content/paul-vi/%s/apost_letters/documents/hf_p-vi_apl_19700927_multiformis-sapientia.html",
+            "url_lang_map": {
+                "en": "en",
+                "es": "es",
+                "it": "it",
+                "la": "la"
+            },
+            "urls_langs": {
+                "en": "https://www.vatican.va/content/paul-vi/en/apost_letters/documents/hf_p-vi_apl_19700927_multiformis-sapientia.html",
+                "es": "https://www.vatican.va/content/paul-vi/es/apost_letters/documents/hf_p-vi_apl_19700927_multiformis-sapientia.html",
+                "it": "https://www.vatican.va/content/paul-vi/it/apost_letters/documents/hf_p-vi_apl_19700927_multiformis-sapientia.html",
+                "la": "https://www.vatican.va/content/paul-vi/la/apost_letters/documents/hf_p-vi_apl_19700927_multiformis-sapientia.html"
+            }
+        }
+    },
+    {
+        "decree_id": "StCatherineSiena_Doctor",
+        "decree_date": "1970-10-04",
+        "decree_protocol": "",
+        "description": "With the Apostolic Letter Mirabilis in Ecclesia Deus, Pope Paul VI declared Saint Catherine of Siena, virgin, a Doctor of the Universal Church.",
+        "liturgical_event": {
+            "event_key": "StCatherineSiena",
+            "common": [ "Proper" ],
+            "calendar": "GENERAL ROMAN"
+        },
+        "metadata": {
+            "action": "makeDoctor",
+            "since_year": 1971,
+            "url": "https://www.vatican.va/content/paul-vi/%s/apost_letters/documents/hf_p-vi_apl_19701004_mirabilis-in-ecclesia.html",
+            "url_lang_map": {
+                "it": "it",
+                "la": "la"
+            },
+            "urls_langs": {
+                "it": "https://www.vatican.va/content/paul-vi/it/apost_letters/documents/hf_p-vi_apl_19701004_mirabilis-in-ecclesia.html",
+                "la": "https://www.vatican.va/content/paul-vi/la/apost_letters/documents/hf_p-vi_apl_19701004_mirabilis-in-ecclesia.html"
             }
         }
     },
