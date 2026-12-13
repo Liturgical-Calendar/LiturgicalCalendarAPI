@@ -18,10 +18,10 @@
         "gospel": "John 1:1-18"
     },
     "ChristmasWeekdayJan2": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "1 John 2:22-28",
+        "responsorial_psalm": "Psalm 98",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "John 1:19-28"
     },
     "ChristmasWeekdayJan3": {
         "first_reading": "1 John 2:29-3:6",
@@ -30,16 +30,16 @@
         "gospel": "John 1:29-34"
     },
     "ChristmasWeekdayJan4": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "1 John 3:7-10",
+        "responsorial_psalm": "Psalm 98",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "John 1:35-42"
     },
     "ChristmasWeekdayJan5": {
-        "first_reading": "1 John 3:22-24; 4:1-6",
-        "responsorial_psalm": "Psalm 2:7bc-8, 10-12a",
-        "gospel_acclamation": "Matthew 4:23",
-        "gospel": "Matthew 4:12-17, 23-25"
+        "first_reading": "1 John 3:11-21",
+        "responsorial_psalm": "Psalm 100",
+        "gospel_acclamation": "",
+        "gospel": "John 1:43-51"
     },
     "ChristmasWeekdayJan6": {
         "first_reading": "1 John 5:5-13",
