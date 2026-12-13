@@ -616,17 +616,22 @@ disabling the cache until somebody notices.
 > If you use `--group` for anything, confirm with `--list-tests` that it actually selected something. Migrating those existing docblocks to attributes is
 > open work — that migration means changing the *spelling* of groups already applied, not adding the group to further tests.
 
-**Engine cache (`engineCache/`) — a trap when comparing revisions:**
+**Engine cache (`engineCache/`) — what its key covers, and what it does not:**
 
-`CalendarHandler` caches assembled calendars under `engineCache/v<API_VERSION>-<dataDigest>/`. Two properties make this dangerous during verification:
+`CalendarHandler` caches assembled calendars under `engineCache/v<API_VERSION>-<digest>/`. The digest (`CalendarHandler::engineCacheInputs()`) hashes the
+**content** of `jsondata/sourcedata/**/*.json`, `i18n/**/*.mo`, `src/**/*.php` and `composer.lock`, so a code-only change, committed or not, starts a fresh
+directory. Until December 2026 it covered only the data: a code fix kept serving the calendars the old code had cached, and two revisions with identical data
+served each other's output. Several agents reached confidently wrong conclusions that way, the last when regenerating golden masters (#1101).
 
-- `computeEngineCacheDataVersion()` hashes **only** `jsondata/sourcedata` and `i18n/*.mo` — **never the PHP source**. A code-only change (e.g. a precedence
-  fix with no data change) does not invalidate the cache, so a deploy can keep serving stale calendars, and two revisions with identical data will serve
-  each other's cached output.
-- The cache path is relative to the **process working directory**, so running from a different cwd silently changes which cache is consulted.
+What the key still does not cover, so keep these in mind when comparing calendar output:
 
-When bisecting or diffing calendar output across commits, clear `engineCache/` between runs (or use a fresh cwd per invocation) and stamp the provenance
-of each dump. Two separate agents have already reached confidently wrong conclusions by skipping this.
+- **Anything outside those inputs** that changes output: `public/index.php`, environment variables, or a `vendor/` that differs from `composer.lock`
+  (a symlinked or hand-edited vendor).
+- **The cache path is relative to the process working directory**, so running from a different cwd silently changes which cache is consulted.
+- **The Easter cache** (`engineCache/easter/`) has no digest at all.
+
+When bisecting or diffing calendar output across commits, clearing `engineCache/` between runs is still the safe habit, and stamp the provenance of each
+dump.
 
 In production the web process's cwd is `public/`, so the live cache is `public/engineCache/`. The job runner's `engine-cache-prune` job deletes files
 there older than `ENGINE_CACHE_MAX_AGE_DAYS` (default 30, `0` disables) once a day; it resolves the path with `EngineCache::directory()` because the job
