@@ -169,4 +169,38 @@ final class LectionarySources
         $year = self::liturgicalYearOf($date);
         return $value[$year % 2 === 1 ? 'I' : 'II'] ?? $value[self::SUNDAY_CYCLES[$year % 3]] ?? null;
     }
+
+    /**
+     * Replaces `$path` with `$contents` atomically, for the scripts that rewrite the sidecar.
+     *
+     * The contents go to a temporary file in the same folder, which is renamed over `$path` only
+     * once it is complete: a failed or short write leaves the original untouched rather than
+     * truncated, so the next run can still read it.
+     *
+     * @return bool false when nothing was replaced
+     */
+    public static function writeAtomically(string $path, string $contents): bool
+    {
+        $folder = dirname($path);
+        $tmp    = @tempnam($folder, basename($path) . '.');
+        if ($tmp === false) {
+            return false;
+        }
+        // tempnam() falls back to the system temp folder when $folder is not writable, and a rename
+        // from there is no longer atomic (or possible): refuse instead.
+        if (realpath(dirname($tmp)) !== realpath($folder)) {
+            @unlink($tmp);
+            return false;
+        }
+        $mode = file_exists($path) ? ( fileperms($path) & 0777 ) : 0644;
+        if (
+            file_put_contents($tmp, $contents) !== strlen($contents)
+            || false === chmod($tmp, $mode)
+            || false === rename($tmp, $path)
+        ) {
+            @unlink($tmp);
+            return false;
+        }
+        return true;
+    }
 }

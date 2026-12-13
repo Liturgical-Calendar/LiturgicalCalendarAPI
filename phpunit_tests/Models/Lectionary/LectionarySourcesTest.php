@@ -207,4 +207,46 @@ final class LectionarySourcesTest extends TestCase
         $this->expectException(\RuntimeException::class);
         LectionarySources::fromFile('/nonexistent/lectionary_sources.json');
     }
+
+    public function testWriteAtomicallyReplacesTheFileAndKeepsItsMode(): void
+    {
+        $folder = sys_get_temp_dir() . '/litcal-sources-' . bin2hex(random_bytes(4));
+        mkdir($folder);
+        $path = $folder . '/lectionary_sources.json';
+        try {
+            file_put_contents($path, '{"old":true}');
+            chmod($path, 0644);
+            self::assertTrue(LectionarySources::writeAtomically($path, '{"new":true}'));
+            self::assertSame('{"new":true}', file_get_contents($path));
+            clearstatcache();
+            self::assertSame(0644, fileperms($path) & 0777);
+            self::assertSame(['lectionary_sources.json'], array_values(array_diff((array) scandir($folder), ['.', '..'])), 'no temporary file is left behind');
+        } finally {
+            @unlink($path);
+            @rmdir($folder);
+        }
+    }
+
+    /**
+     * A write that cannot complete leaves the original intact, rather than truncated.
+     */
+    public function testWriteAtomicallyKeepsTheOriginalWhenTheFolderIsNotWritable(): void
+    {
+        if (function_exists('posix_geteuid') && posix_geteuid() === 0) {
+            self::markTestSkipped('root ignores folder permissions');
+        }
+        $folder = sys_get_temp_dir() . '/litcal-sources-' . bin2hex(random_bytes(4));
+        mkdir($folder);
+        $path = $folder . '/lectionary_sources.json';
+        file_put_contents($path, '{"old":true}');
+        chmod($folder, 0555);
+        try {
+            self::assertFalse(LectionarySources::writeAtomically($path, '{"new":true}'));
+            self::assertSame('{"old":true}', file_get_contents($path));
+        } finally {
+            chmod($folder, 0755);
+            @unlink($path);
+            @rmdir($folder);
+        }
+    }
 }

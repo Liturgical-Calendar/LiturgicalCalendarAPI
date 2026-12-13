@@ -131,8 +131,8 @@ if (!$apply) {
 
 ksort($sidecar);
 $encoded = JsonFormatter::encode($sidecar) . PHP_EOL;
-if (file_put_contents($sidecarPath, $encoded) !== strlen($encoded)) {
-    fwrite(STDERR, "Could not write {$sidecarPath}\n");
+if (false === LectionarySources::writeAtomically($sidecarPath, $encoded)) {
+    fwrite(STDERR, "Could not write {$sidecarPath}; it is unchanged\n");
     exit(1);
 }
 echo "Wrote {$sidecarPath}\n";

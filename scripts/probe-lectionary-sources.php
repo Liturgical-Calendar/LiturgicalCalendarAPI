@@ -105,8 +105,8 @@ if ($changed && $problems !== []) {
 
 if ($changed && $apply) {
     $encoded = JsonFormatter::encode($sources) . PHP_EOL;
-    if (file_put_contents($path, $encoded) !== strlen($encoded)) {
-        fwrite(STDERR, "Could not write {$path}\n");
+    if (false === LectionarySources::writeAtomically($path, $encoded)) {
+        fwrite(STDERR, "Could not write {$path}; it is unchanged\n");
         exit(1);
     }
     echo "Wrote {$path}\n";
