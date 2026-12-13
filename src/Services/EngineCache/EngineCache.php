@@ -11,7 +11,7 @@ use LiturgicalCalendar\Api\Services\SourceData\SourceDataPublisherFactory;
  * Where the engine cache lives, and how long its entries are kept.
  *
  * The request handlers address the cache by a path relative to the web process's working directory
- * (`engineCache/v<API_VERSION>-<dataDigest>/` in CalendarHandler, `engineCache/easter/` in EasterHandler). Every
+ * (`engineCache/v<API_VERSION>-<digest>/` in CalendarHandler, and its `easter/` folder in EasterHandler). Every
  * web entry point serves `public/` — php-fpm runs `public/index.php` from that directory, and the built-in server
  * and the Docker image both use `-t public` — so on disk the cache is `<project root>/public/engineCache`. The job
  * runner's working directory is the project root instead, so it must resolve the path explicitly with

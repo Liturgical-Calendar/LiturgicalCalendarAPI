@@ -19,9 +19,6 @@ use Nyholm\Psr7\Stream;
 
 final class EasterHandler extends AbstractHandler
 {
-    /** Relative to the web process's working directory, as every engine cache path is; see EngineCache. */
-    public const CACHE_DIR = EngineCache::DIRECTORY . '/easter/';
-
     public EasterParams $params;
     private static \IntlDateFormatter $dayOfTheWeekDayMonthYear;
     private static \IntlDateFormatter $dayMonthYear;
@@ -231,7 +228,8 @@ final class EasterHandler extends AbstractHandler
 
         $this->validateRequestMethod($request);
 
-        $cacheFile = self::CACHE_DIR . $this->params->baseLocale . '.' . $fileExtension;
+        $cacheDir  = self::cacheDir();
+        $cacheFile = $cacheDir . $this->params->baseLocale . '.' . $fileExtension;
         // An entry pruned between the check and the read comes back null: a cache miss, so it is recomputed below.
         $bodyContents = file_exists($cacheFile) ? EngineCache::readIfPresent($cacheFile) : null;
         if (null !== $bodyContents) {
@@ -266,7 +264,12 @@ final class EasterHandler extends AbstractHandler
         // write still fail (quota, a race with another worker), and the two outcomes deserve the same
         // treatment. The failure is reported to the log so a deployment that meant its cache to work
         // can still find out that it does not.
-        $cacheDirReady = is_dir(self::CACHE_DIR) || @mkdir(self::CACHE_DIR, 0774, true) || is_dir(self::CACHE_DIR);
+        // The version directory is created through CalendarHandler, so that whichever handler
+        // creates it first also sweeps the stale versions beside it.
+        $cacheDirReady = is_dir($cacheDir) || (
+            CalendarHandler::createEngineCacheVersionDirectory(dirname($cacheDir))
+            && ( @mkdir($cacheDir, 0774, true) || is_dir($cacheDir) )
+        );
         if (false === $cacheDirReady || false === @file_put_contents($cacheFile, $contents)) {
             // `error_log()`, matching {@see \LiturgicalCalendar\Api\ApcuCache}'s treatment of a cache
             // backend that will not co-operate: the request is served, the operator finds out.
@@ -282,5 +285,16 @@ final class EasterHandler extends AbstractHandler
         }
 
         return $response;
+    }
+
+    /**
+     * The folder `/easter` caches its serialised responses in: `easter/` inside the calendar
+     * engine cache's versioned directory, so it is keyed on the same digest (the code that
+     * computes the dates included) and is pruned with it. Relative to the web process's working
+     * directory, as every engine cache path is; see EngineCache.
+     */
+    public static function cacheDir(): string
+    {
+        return EngineCache::DIRECTORY . '/' . CalendarHandler::engineCacheVersionDirectory() . '/easter/';
     }
 }

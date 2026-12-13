@@ -174,7 +174,7 @@ final class CalendarHandler extends AbstractHandler
     /** Per-process memo of the lectionary sources sidecar. {@see self::setReadingsSourceUrls()} */
     private static ?LectionarySources $lectionarySources = null;
 
-    /** Per-process memo of the source-data cache version. {@see self::computeEngineCacheDataVersion()} */
+    /** Memo of the engine cache digest (source data, translations, code). {@see self::engineCacheDataVersion()} */
     private static ?string $engineCacheDataVersion = null;
     private ?string $DioceseName                   = null;
     private ?DiocesanData $DiocesanData            = null;
@@ -829,48 +829,65 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
-     * Short content fingerprint of the data that determines calendar output:
-     * the source JSON (jsondata/sourcedata) and the compiled gettext catalogs
-     * (i18n .mo files, which supply the translated event names baked into the
-     * cached response body). It is appended to the engine cache path so the
-     * cache is preserved across deploys that leave this data untouched and is
-     * automatically invalidated when a deploy changes it. Computed once per
-     * worker — the data does not change within a process lifetime.
+     * Short content fingerprint of everything that determines calendar output, appended to the
+     * engine cache path: the source JSON (jsondata/sourcedata), the compiled gettext catalogs
+     * (i18n .mo files, whose translated names are baked into the cached body), the PHP source
+     * that computes the calendar (src), and composer.lock for the libraries it runs on. A deploy
+     * that changes none of them keeps the cache; one that changes any of them, a code-only fix
+     * included, starts a fresh directory. Until the code was part of it, a precedence or
+     * serialization fix kept serving the calendars the old code had cached.
+     *
+     * Memoised in a static, so it is computed once per request under PHP-FPM or `php -S`
+     * (about 10 ms for the whole set) and once per process in long-running workers.
      */
     private static function engineCacheDataVersion(): string
     {
         if (null === self::$engineCacheDataVersion) {
             $root                         = Router::$apiFilePath;
-            self::$engineCacheDataVersion = self::computeEngineCacheDataVersion(
-                [
-                    $root . 'jsondata/sourcedata' => 'json',
-                    $root . 'i18n'                => 'mo',
-                ],
-                $root
-            );
+            self::$engineCacheDataVersion = self::computeEngineCacheDataVersion(self::engineCacheInputs($root), $root);
         }
         return self::$engineCacheDataVersion;
     }
 
     /**
+     * What the engine cache digest covers, as {@see self::computeEngineCacheDataVersion()} takes it:
+     * a directory or a single file under $root, mapped to the extension of the files to hash.
+     *
+     * @return array<string,string>
+     */
+    public static function engineCacheInputs(string $root): array
+    {
+        return [
+            $root . 'jsondata/sourcedata' => 'json',
+            $root . 'i18n'                => 'mo',
+            $root . 'src'                 => 'php',
+            $root . 'composer.lock'       => 'lock',
+        ];
+    }
+
+    /**
      * Pure, deterministic 12-hex digest of every file with the given extension
-     * under each directory, keyed by its path relative to $root (so the digest
-     * is stable across deploy locations such as api/dev vs api/v5).
+     * under each directory (or of the file itself, when a path names a file),
+     * keyed by its path relative to $root (so the digest is stable across deploy
+     * locations such as api/dev vs api/v5).
      *
      * Exposed for testing; production callers use {@see self::engineCacheDataVersion()}.
      *
-     * @param array<string,string> $dirsByExtension absolute directory => file extension to include
+     * @param array<string,string> $dirsByExtension absolute directory or file => file extension to include
      */
     public static function computeEngineCacheDataVersion(array $dirsByExtension, string $root): string
     {
         $entries = [];
         foreach ($dirsByExtension as $dir => $extension) {
-            if (false === is_dir($dir)) {
+            if (is_file($dir)) {
+                $iterator = [new \SplFileInfo($dir)];
+            } elseif (is_dir($dir)) {
+                $iterator = new \RecursiveIteratorIterator(
+                    new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS)
+                );
+            } else {
                 continue;
             }
-            $iterator = new \RecursiveIteratorIterator(
-                new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS)
-            );
             foreach ($iterator as $fileInfo) {
                 if (false === ( $fileInfo instanceof \SplFileInfo ) || false === $fileInfo->isFile()) {
                     continue;
@@ -898,6 +915,26 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
+     * Create a versioned engine cache directory for a handler other than this one (`/easter`
+     * caches in its `easter/` folder), with the sweep {@see self::ensureCachePathExists()} runs:
+     * whichever request creates the directory removes the stale sibling versions. A handler that
+     * made the directory with its own `mkdir()` would leave the siblings behind, since a later
+     * calendar request finds the directory there and skips the sweep. Best-effort: returns
+     * whether the directory exists afterwards, and never throws.
+     */
+    public static function createEngineCacheVersionDirectory(string $versionDir): bool
+    {
+        if (is_dir($versionDir)) {
+            return true;
+        }
+        $created = @mkdir($versionDir, 0755, true);
+        if ($created) {
+            self::pruneStaleEngineCacheVersions($versionDir);
+        }
+        return $created || is_dir($versionDir);
+    }
+
+    /**
      * Remove sibling versioned engine-cache dirs (vN-*) other than $currentVersionDir.
      * Best-effort: concurrent workers may race, so filesystem errors are ignored.
      */
@@ -920,19 +957,27 @@ final class CalendarHandler extends AbstractHandler
      */
     private static function removeDirectoryTree(string $dir): void
     {
-        $iterator = new \RecursiveIteratorIterator(
-            new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS),
-            \RecursiveIteratorIterator::CHILD_FIRST
-        );
-        foreach ($iterator as $fileInfo) {
-            if (false === ( $fileInfo instanceof \SplFileInfo )) {
-                continue;
+        // The iterator throws, rather than warns, on a folder it cannot open: an unreadable one,
+        // or one another worker removed first. The sweep runs on the response path (a calendar
+        // or `/easter` request that created a version directory), so it gives up on that tree
+        // instead; the engine-cache-prune job will meet whatever is left.
+        try {
+            $iterator = new \RecursiveIteratorIterator(
+                new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS),
+                \RecursiveIteratorIterator::CHILD_FIRST
+            );
+            foreach ($iterator as $fileInfo) {
+                if (false === ( $fileInfo instanceof \SplFileInfo )) {
+                    continue;
+                }
+                if ($fileInfo->isDir()) {
+                    @rmdir($fileInfo->getPathname());
+                } else {
+                    @unlink($fileInfo->getPathname());
+                }
             }
-            if ($fileInfo->isDir()) {
-                @rmdir($fileInfo->getPathname());
-            } else {
-                @unlink($fileInfo->getPathname());
-            }
+        } catch (\UnexpectedValueException) {
+            return;
         }
         @rmdir($dir);
     }
