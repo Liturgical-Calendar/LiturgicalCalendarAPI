@@ -110,6 +110,29 @@ final class LectionarySourcesTest extends TestCase
         $this->assertNull(self::sources()->urlFor('US', Rite::ROMAN, 'Christmas_vigil', self::d('2026-12-24'), true));
     }
 
+    /**
+     * A vigil that takes its celebration's readings links what the celebration links, in the
+     * celebration's cycle: the Saturday evening Mass before the 13th Sunday of year A links the
+     * Sunday's page and its section.
+     */
+    public function testVigilSharingItsCelebrationsReadingsLinksTheCelebration(): void
+    {
+        $s = self::sources();
+        $this->assertSame(
+            self::CEI_DAY . '20230702#847',
+            $s->urlFor('IT', Rite::ROMAN, 'OrdSunday13_vigil', self::d('2023-07-01'), true, false, 'OrdSunday13')
+        );
+        $this->assertSame(
+            self::USCCB_DAY . '081626.cfm',
+            $s->urlFor('US', Rite::ROMAN, 'OrdSunday20_vigil', self::d('2026-08-15'), true, false, 'OrdSunday20')
+        );
+        // An entry of the vigil's own wins over its celebration's.
+        $this->assertSame(
+            self::USCCB_DAY . '081526-Vigil.cfm',
+            $s->urlFor('US', Rite::ROMAN, 'Assumption_vigil', self::d('2026-08-14'), true, false, 'Assumption')
+        );
+    }
+
     public function testVigilPageUsesNextDay(): void
     {
         $this->assertSame(

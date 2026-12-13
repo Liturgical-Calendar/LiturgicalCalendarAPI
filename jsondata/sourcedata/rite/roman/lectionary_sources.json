@@ -605,17 +605,21 @@
         "last_date": "2027-12-01",
         "calendars": [ "US" ],
         "pages": {
+            "Assumption_vigil": "{day}.cfm",
             "BeheadingJohnBaptist": "0829-memorial-passion-john-baptist.cfm",
+            "Christmas_vigil": "{day}.cfm",
             "DedicationStMaryMajor": "0805-memorial-dedication-basilica-mary-major.cfm",
             "DedicationStsPeterPaul": "1118-memorial-dedication-basilica-sts-peter-paul.cfm",
             "GuardianAngels": "1002-memorial-guardian-angels.cfm",
             "HolyNameMary": "0912-memorial-most-holy-name-mary.cfm",
             "ImmaculateHeart": "memorial-immaculate-heart-blessed-virgin-mary",
             "MarieDurocher": "1006-memorial-marie-rose-durocher.cfm",
+            "NativityJohnBaptist_vigil": "{day}.cfm",
             "OurLadyOfFatima": "0513-memorial-our-lady-fatima.cfm",
             "OurLadyOfMountCarmel": "0716-memorial-our-lady-mount-carmel.cfm",
             "OurLadyOfSorrows": "0915-memorial-our-lady-sorrows.cfm",
             "OurLadyOfTheRosary": "1007-memorial-our-lady-rosary.cfm",
+            "Pentecost_vigil": "{day}.cfm",
             "PresentationMary": "1121-memorial-presentation-virgin-mary.cfm",
             "QueenshipMary": "0822-memorial-queenship-mary.cfm",
             "StAdalbert": "0423-memorial-adalbert.cfm",
@@ -690,6 +694,7 @@
             "StsJeanBrebeuf": "1019-memorial-john-de-brebeuf-isaac-jogues.cfm",
             "StsLawrenceRuiz": "0928-memorial-lawrence-ruiz.cfm",
             "StsNereusAchilleus": "0512-memorial-nereus-achilleus.cfm",
+            "StsPeterPaulAp_vigil": "{day}.cfm",
             "StsPontianHippolytus": "0813-memorial-pontian-hippolytus.cfm"
         }
     }
