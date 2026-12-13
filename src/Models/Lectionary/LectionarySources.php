@@ -19,7 +19,9 @@ use Swaggest\JsonSchema\Schema;
  * - the page its `pages` entry names, when there is one for the event (and, for a value keyed
  *   by cycle, for the event's weekday or Sunday cycle);
  * - otherwise the source's day page for its date, except for a vigil Mass: a vigil is dated the
- *   evening before, so that day's page would show the previous day's readings.
+ *   evening before, so that day's page would show the previous day's readings. A vigil that takes
+ *   its celebration's readings (a Sunday's Saturday evening Mass) links what its celebration
+ *   links; one with readings of its own and no `pages` entry links nothing.
  * - for a vigil Mass, the range, the cycle and the page's date are those of its celebration's day.
  * - a commemoration always links the day page: it is celebrated with the weekday's readings.
  *
@@ -71,9 +73,22 @@ final class LectionarySources
      *
      * A commemoration (a memorial impeded by a privileged weekday, such as St John of God in Lent)
      * is celebrated with the weekday's readings, so it links the day page, never its own page.
+     *
+     * A vigil Mass links its own entry in `pages` when it has one (the USCCB solemnities, whose
+     * celebration-day page lists the vigil Mass). Otherwise a vigil that takes its celebration's
+     * readings, such as the Saturday evening Mass of a Sunday, links what its celebration links,
+     * named by $sharesReadingsOf; and a vigil with readings of its own and no entry links nothing,
+     * since the day page of the evening it is celebrated shows another day's readings.
      */
-    public function urlFor(string $nation, Rite $rite, string $eventKey, \DateTimeInterface $date, bool $isVigilMass, bool $isCommemoration = false): ?string
-    {
+    public function urlFor(
+        string $nation,
+        Rite $rite,
+        string $eventKey,
+        \DateTimeInterface $date,
+        bool $isVigilMass,
+        bool $isCommemoration = false,
+        ?string $sharesReadingsOf = null
+    ): ?string {
         if ($rite !== Rite::ROMAN) {
             return null;
         }
@@ -90,8 +105,11 @@ final class LectionarySources
         }
 
         $page = $isCommemoration ? null : $this->pageFor($source['pages'][$eventKey] ?? null, $day);
+        if ($page === null && $isVigilMass) {
+            return $sharesReadingsOf === null ? null : $this->urlFor($nation, $rite, $sharesReadingsOf, $day, false);
+        }
         if ($page === null) {
-            return $isVigilMass ? null : self::fillDate($source['day_page'], $date);
+            return self::fillDate($source['day_page'], $date);
         }
         $page = str_replace('{day}', $day->format('mdy'), $page);
         return self::fillDate(str_replace('{page}', $page, $source['linked_page']), $day);
