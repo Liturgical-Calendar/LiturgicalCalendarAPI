@@ -231,3 +231,42 @@ reason it recognises foreign prefixes: a zero for a locale that should have hund
 or for a corpus that is known to hold two-psalm citations — is the signal that the matcher, or the
 file, is wrong. `runSelfTest()` pins each of these rules and fails the whole run, distinctly from a
 data violation, if any of them is relaxed.
+
+## Italian: checked against the printed CEI lectionaries
+
+Most `it` citations were first taken from the CEI website. Every `it` file has since been checked against the printed CEI
+lectionaries, so each citation now rests on two sources:
+
+| section                        | printed book                                                     |
+|--------------------------------|------------------------------------------------------------------|
+| `dominicale_et_festivum_A/B/C` | *Lezionario domenicale e festivo*, Anno A, B, C                  |
+| `feriale_per_annum_I/II`       | *Lezionario feriale, Tempo ordinario*, anno dispari / anno pari  |
+| `feriale_tempus_*`             | *Lezionario feriale, Tempi forti*                                |
+| `sanctorum`                    | *Lezionario per le celebrazioni dei santi*, which for a memorial |
+|                                | with no proper readings names its choice from the Commons        |
+
+That pass filled the fields the website had left empty, corrected the citations the books contradict, and wrote each
+`Cf.` as the book prints it. `LectionaryItalianCitationFormTest` pins the printed form of every `it` citation.
+
+Some fields stay empty on purpose:
+
+- **Readings that depend on the Sunday cycle** (Monday and Tuesday of week 18, Monday of Easter week 4, Monday of Advent
+  week 1, the Transfiguration gospel). A flat field cannot choose by cycle.
+- **Psalms of Hebrew 114–116** (`Sal 113A (114)`, `Sal 113B (115)`, `Sal 114 (115)`). The numbering convention has no
+  spelling for them yet.
+- **Memorials whose book entry names only a Common**, with no readings (for example St Juan Diego).
+- **Acclamations the book prints without a citation.**
+
+Where the book is not followed, and why:
+
+| where                                    | printed                              | recorded                    | why                                                   |
+|------------------------------------------|--------------------------------------|-----------------------------|-------------------------------------------------------|
+| Baptism of the Lord (A), acclamation     | `Mc 9, 6`                            | `Cf. Marco 9, 7`            | 9, 7 everywhere else; 9, 7 in the CEI Bible           |
+| Monday of Advent week 3, acclamation     | `Sal 85, 8`                          | `Salmo 84 (85), 8`          | the book's number is Hebrew; Vulgate is 84            |
+| acclamations from a psalm                | `Sal 117, 24` (no gloss)             | `Salmo 117 (118), 24`       | the gloss the `it` convention requires                |
+| XV Sunday (C), psalm                     | `Dal Salmo 18`                       | `Salmo 18 (19)`             | as above                                              |
+| psalms 42–43                             | `Dai Salmi 41-42 (42-43)`            | `Salmo 41 (42);42 (43)`     | the two-psalm form the lint reads                     |
+| Easter Vigil (C), second reading         | `Gen 22, 1-8`                        | `Genesi 22, 1-18`           | a misprint; Years A and B print 1-18                  |
+| Easter Vigil (B), third reading          | `Es 14, 15 - 5, 1`                   | `Esodo 14, 15 - 15, 1`      | a misprint                                            |
+| Easter Day (C), alternative 2nd reading  | `1 Cor 5, 6-8`                       | `1 Corinzi 5, 6b-8`         | Years A and B print 6b-8                              |
+| Pentecost vigil, psalm                   | a psalm after each reading           | `Salmo 103 (104)`           | one field; the book allows it after every reading     |
