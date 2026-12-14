@@ -201,9 +201,6 @@
                 },
                 {
                     "$ref": "#/definitions/ReadingsCommons"
-                },
-                {
-                    "$ref": "#/definitions/ReadingsSeasonal"
                 }
             ]
         },
@@ -510,7 +507,7 @@
         },
         "SourceReadings": {
             "title": "Lectionary Readings (source data)",
-            "description": "The readings for one liturgical event as stored in source data: everything Readings admits, plus the two vigil-bearing shapes only source data uses. Readings itself describes OUTPUT and must not be widened to admit these — doing so would let LitCal.json validate a shape the API cannot emit.",
+            "description": "The readings for one liturgical event as stored in source data: everything Readings admits, plus the shapes only source data uses: the two vigil-bearing shapes, and the seasonal shape, which the engine resolves to one of its two sets before output. Readings itself describes OUTPUT and must not be widened to admit these — doing so would let LitCal.json validate a shape the API cannot emit.",
             "oneOf": [
                 {
                     "$ref": "#/definitions/Readings"
@@ -520,6 +517,9 @@
                 },
                 {
                     "$ref": "#/definitions/ReadingsChristmasWithVigil"
+                },
+                {
+                    "$ref": "#/definitions/ReadingsSeasonal"
                 }
             ]
         },
