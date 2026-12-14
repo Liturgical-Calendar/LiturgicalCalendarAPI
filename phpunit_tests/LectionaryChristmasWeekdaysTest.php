@@ -32,6 +32,13 @@ final class LectionaryChristmasWeekdaysTest extends TestCase
 {
     private const string FOLDER = 'jsondata/sourcedata/rite/roman/lectionary/feriale_tempus_nativitatis';
 
+    /**
+     * How each locale names 1 John, after the `1`/`I`. Only these are stripped: a reading from any other book,
+     * `1 Peter 3:7-10` say, must not pass as `1 John 3:7-10` because its chapter and verse happen to fit.
+     * `Ioannem` is how `la` and `nl` write it today; `Ioannis` is the form #1119 uses in the sanctorale.
+     */
+    private const string FIRST_JOHN = '/^(?:I|1)\.?\s+(?:John|Giovanni|Jean|Ioannem|Ioannis|Iv|Johannes)\s+/u';
+
     /** @var array<string, list<string>> each series of keys, in calendar order */
     private const array SERIES = [
         'before Epiphany'            => [
@@ -84,7 +91,8 @@ final class LectionaryChristmasWeekdaysTest extends TestCase
 
     /**
      * Start and end of a 1 John citation in any locale's style: `1 John 2:29-3:6`, `1 Giovanni 3, 22–4, 6`,
-     * `1 Iv 3,7-10`. Verse letters are dropped. Null for an empty value or one this cannot read.
+     * `1 Iv 3,7-10`. Verse letters are dropped. Null for an empty value or one this cannot read, which
+     * includes a citation of any book other than 1 John.
      *
      * @return array{start: array{int, int}, end: array{int, int}}|null
      */
@@ -94,7 +102,7 @@ final class LectionaryChristmasWeekdaysTest extends TestCase
         if ('' === $citation) {
             return null;
         }
-        $rest = preg_replace('/^(?:I|1)\.?\s+\S+\s+/u', '', $citation);
+        $rest = preg_replace(self::FIRST_JOHN, '', $citation);
         if (null === $rest || $rest === $citation) {
             return null;
         }
@@ -163,7 +171,7 @@ final class LectionaryChristmasWeekdaysTest extends TestCase
             foreach ($keys as $key) {
                 $span = self::span($readings[$key] ?? '');
                 if (null === $span && '' !== trim($readings[$key] ?? '')) {
-                    $breaks[] = "{$key} ({$series}): cannot read \"{$readings[$key]}\" as a 1 John citation";
+                    $breaks[] = "{$key} ({$series}): cannot read \"{$readings[$key]}\" as a citation of 1 John";
                 }
                 if (null !== $span && null !== $previous) {
                     // The verse after the previous day's last, or the first verse of the next chapter.
