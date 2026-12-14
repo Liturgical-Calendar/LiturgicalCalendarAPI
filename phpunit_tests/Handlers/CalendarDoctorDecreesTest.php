@@ -94,15 +94,17 @@ final class CalendarDoctorDecreesTest extends AbstractHandlerTestCase
      * English: an Italian calendar must not say "has been declared a Doctor of the Church".
      *
      * Irenaeus's 28 June falls on a Sunday in 2026, which suppresses his memorial and its message, so he is checked in 2027.
+     * The Italian check is "della Chiesa", which the English fallback lacks and both "Dottore della Chiesa" and a
+     * feminine translation's "Dottoressa della Chiesa" share.
      *
      * @return array<string,array{string,int,string,string}>
      */
     public static function doctorMessages(): array
     {
         return [
-            'Catherine, it' => ['it', 2026, 'Santa Caterina da Siena', 'Dottore della Chiesa'],
+            'Catherine, it' => ['it', 2026, 'Santa Caterina da Siena', 'della Chiesa'],
             'Catherine, en' => ['en', 2026, 'Saint Catherine of Siena', 'has been declared a Doctor of the Church'],
-            'Irenaeus, it'  => ['it', 2027, 'Sant\'Ireneo', 'Dottore della Chiesa'],
+            'Irenaeus, it'  => ['it', 2027, 'Sant\'Ireneo', 'della Chiesa'],
         ];
     }
 
