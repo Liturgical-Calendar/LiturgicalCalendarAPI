@@ -182,11 +182,14 @@ them among its skips.
   `nl` `;43 (42):3,4`, in all three `dominicale_et_festivum_*` sections. **A continuation reference
   follows exactly the same rule as the leading one** — that is now the corpus convention, and the
   lint enforces it (see below).
-- **`fr`'s year C row for that feast is a verbatim duplicate of its own year B row** — first
-  reading, psalm, second reading and gospel are all year B's. Pre-existing and a reading-level
-  defect, not a numbering one, so it is **left alone**; its psalm was renumbered from year B's
-  Hebrew (`Psaume 109 (110)`) rather than from `hr`'s year C value, which would have left the row
-  internally contradictory.
+- **`fr`'s year C row for that feast was a verbatim duplicate of its own year B row** — first
+  reading, psalm, second reading and gospel were all year B's. A reading-level defect, left alone
+  here; its psalm was renumbered from year B's Hebrew (`Psaume 109 (110)`) rather than from `hr`'s
+  year C value, which would have left the row internally contradictory. #978 replaced the whole row
+  with year C's, psalm included (`Psaume 22 (23):2-3,5,6`), from the Congregation's lectionary for
+  the feast (*Notitiae* 551-552, 2012, pp. 354-362). The same issue found the Easter Vigil gospel
+  was Luke 24:1-12 in every year in `fr`, `it`, `la` and `nl`; `phpunit_tests/LectionaryYearCycleTest.php`
+  now catches a row that repeats one year's reading where the references vary it.
 - **`en`'s `ChristmasWeekdayJan5` row held a different day's readings** than every other locale
   (`1 John 3:22—4:6` with `Matthew 4:12-17, 23-25`, against `hr`'s `1 Iv 3,11-21` / `Ps 100` /
   `Iv 1,43-51`). A reading-level defect, left alone here and corrected in #979 from the *Ordo
