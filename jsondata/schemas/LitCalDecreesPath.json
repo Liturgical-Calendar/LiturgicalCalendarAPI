@@ -397,6 +397,9 @@
                 "common": {
                     "$ref": "./CommonDef.json#/definitions/LitCommon"
                 },
+                "gender": {
+                    "$ref": "./CommonDef.json#/definitions/GrammaticalGender"
+                },
                 "readings": {
                     "$ref": "./CommonDef.json#/definitions/Readings"
                 }
@@ -405,7 +408,8 @@
                 "event_key",
                 "name",
                 "calendar",
-                "common"
+                "common",
+                "gender"
             ],
             "title": "LiturgicalEventResponseMakeDoctor"
         },

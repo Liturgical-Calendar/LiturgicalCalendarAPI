@@ -87,4 +87,37 @@ final class CalendarDoctorDecreesTest extends AbstractHandlerTestCase
     {
         self::assertSame($expected, $this->nameOf($year, $language, $eventKey));
     }
+
+    /**
+     * The Doctor message about a woman is translated under the `(SING_FEMM)` context (#1109). Until a language
+     * translates that entry, the message falls back to the language's existing (masculine) translation, never to
+     * English: an Italian calendar must not say "has been declared a Doctor of the Church".
+     *
+     * Irenaeus's 28 June falls on a Sunday in 2026, which suppresses his memorial and its message, so he is checked in 2027.
+     *
+     * @return array<string,array{string,int,string,string}>
+     */
+    public static function doctorMessages(): array
+    {
+        return [
+            'Catherine, it' => ['it', 2026, 'Santa Caterina da Siena', 'Dottore della Chiesa'],
+            'Catherine, en' => ['en', 2026, 'Saint Catherine of Siena', 'has been declared a Doctor of the Church'],
+            'Irenaeus, it'  => ['it', 2027, 'Sant\'Ireneo', 'Dottore della Chiesa'],
+        ];
+    }
+
+    #[DataProvider('doctorMessages')]
+    public function testTheDoctorMessageIsInTheRequestedLanguage(string $language, int $year, string $saint, string $expected): void
+    {
+        $decoded = $this->decodedFor($year, $language);
+        self::assertIsArray($decoded['messages'] ?? null);
+        $found = array_values(array_filter(
+            $decoded['messages'],
+            static fn (mixed $m): bool => is_string($m) && str_contains($m, $saint) && str_contains($m, (string) $year)
+                && ( str_contains($m, 'Doctor') || str_contains($m, 'Dottore') )
+        ));
+        self::assertCount(1, $found, "Expected one Doctor message about {$saint} in the {$language} {$year} calendar.");
+        self::assertIsString($found[0]);
+        self::assertStringContainsString($expected, $found[0]);
+    }
 }

@@ -424,7 +424,8 @@
         "liturgical_event": {
             "event_key": "StTeresaJesus",
             "common": [ "Proper" ],
-            "calendar": "GENERAL ROMAN"
+            "calendar": "GENERAL ROMAN",
+            "gender": "feminine"
         },
         "metadata": {
             "action": "makeDoctor",
@@ -452,7 +453,8 @@
         "liturgical_event": {
             "event_key": "StCatherineSiena",
             "common": [ "Proper" ],
-            "calendar": "GENERAL ROMAN"
+            "calendar": "GENERAL ROMAN",
+            "gender": "feminine"
         },
         "metadata": {
             "action": "makeDoctor",
@@ -476,7 +478,8 @@
         "liturgical_event": {
             "event_key": "StThereseChildJesus",
             "common": [ "Proper" ],
-            "calendar": "GENERAL ROMAN"
+            "calendar": "GENERAL ROMAN",
+            "gender": "feminine"
         },
         "metadata": {
             "action": "makeDoctor",
@@ -510,7 +513,8 @@
         "liturgical_event": {
             "event_key": "StIrenaeus",
             "common": [ "Proper" ],
-            "calendar": "GENERAL ROMAN"
+            "calendar": "GENERAL ROMAN",
+            "gender": "masculine"
         },
         "metadata": {
             "action": "makeDoctor",
