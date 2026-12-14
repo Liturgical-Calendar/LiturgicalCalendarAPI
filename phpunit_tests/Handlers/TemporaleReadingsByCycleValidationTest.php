@@ -18,10 +18,15 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(TemporaleHandler::class)]
 final class TemporaleReadingsByCycleValidationTest extends TestCase
 {
-    private static function validate(\stdClass $readings): void
+    private static function validate(\stdClass $readings, ReadingsType $type = ReadingsType::FERIAL, bool $cycleAllowed = true): void
     {
         $method = new \ReflectionMethod(TemporaleHandler::class, 'validateReadingsShape');
-        $method->invoke(null, ReadingsType::FERIAL, $readings, "event 'OrdWeekday18Monday' readings.en.annum_I");
+        $method->invoke(null, $type, $readings, "event 'OrdWeekday18Monday' readings.en.annum_I", $cycleAllowed);
+    }
+
+    private static function wrap(\stdClass $a, \stdClass $b, \stdClass $c): \stdClass
+    {
+        return (object) ['year_a' => $a, 'year_b' => $b, 'year_c' => $c];
     }
 
     private static function ferial(string $gospel): \stdClass
@@ -55,5 +60,31 @@ final class TemporaleReadingsByCycleValidationTest extends TestCase
     {
         $this->expectException(ValidationException::class);
         self::validate((object) ['year_a' => self::ferial('Matthew 14:22-36'), 'year_b' => self::ferial('Matthew 14:13-21')]);
+    }
+
+    public function testAWrapperInsideAYearIsRefused(): void
+    {
+        $nested = self::wrap(self::ferial('Matthew 14:22-36'), self::ferial('Matthew 14:13-21'), self::ferial('Matthew 14:13-21'));
+
+        $this->expectException(ValidationException::class);
+        $this->expectExceptionMessage('readings.en.annum_I.year_a');
+        self::validate(self::wrap($nested, self::ferial('Matthew 14:13-21'), self::ferial('Matthew 14:13-21')));
+    }
+
+    public function testAWrapperIsRefusedWhereTheSectionIsAlreadyDividedByCycle(): void
+    {
+        $this->expectException(ValidationException::class);
+        $this->expectExceptionMessage('already divided by Sunday cycle');
+        self::validate(self::wrap(self::ferial('Matthew 14:22-36'), self::ferial('Matthew 14:13-21'), self::ferial('Matthew 14:13-21')), ReadingsType::FERIAL, false);
+    }
+
+    public function testAWrapperIsRefusedAroundReadingsOtherThanFerialOrFestive(): void
+    {
+        $day       = (object) ['first_reading' => 'Isaiah 52:7-10', 'responsorial_psalm' => 'Psalm 98:1, 2-3a, 3b-4, 5-6', 'second_reading' => 'Hebrews 1:1-6', 'gospel_acclamation' => '', 'gospel' => 'John 1:1-18'];
+        $christmas = (object) ['vigil' => $day, 'night' => $day, 'dawn' => $day, 'day' => $day];
+
+        $this->expectException(ValidationException::class);
+        $this->expectExceptionMessage('only around ferial or festive readings');
+        self::validate(self::wrap($christmas, $christmas, $christmas), ReadingsType::CHRISTMAS);
     }
 }

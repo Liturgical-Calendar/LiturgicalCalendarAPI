@@ -141,4 +141,14 @@ final class ReadingsByCycleTest extends TestCase
         $this->expectException(\Swaggest\JsonSchema\Exception::class);
         self::schema('SourceReadings')->in(self::toObject($entry));
     }
+
+    /**
+     * The model takes three years of one shape, so the schema must too: a festive, ferial, festive set would validate
+     * and then stop the locale's lectionary from loading.
+     */
+    public function testYearsOfDifferentShapesAreRejected(): void
+    {
+        $this->expectException(\Swaggest\JsonSchema\Exception::class);
+        self::schema('SourceReadings')->in(self::toObject(['year_a' => self::festive('a'), 'year_b' => self::ferial('b'), 'year_c' => self::festive('c')]));
+    }
 }
