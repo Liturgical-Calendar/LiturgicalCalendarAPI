@@ -106,7 +106,12 @@ final class LectionaryChristmasWeekdaysTest extends TestCase
         if (null === $rest || $rest === $citation) {
             return null;
         }
-        // Only a verse letter, right after its number, is dropped; any other letter is a book name and refuses the part.
+        // Once 1 John's name is gone, the only letters left may be verse letters, each right after its verse number
+        // (`68c`). Any other letter belongs to a book name, `Luke` or `1 peter`, and refuses the citation. This is
+        // checked before the spaces go, or `1 peter 1:1-5` would close up into chapter 11.
+        if (1 === preg_match('/(?<!\d)\p{L}/u', $rest)) {
+            return null;
+        }
         $rest = preg_replace('/(\d)[a-z]+/', '$1', str_replace([':', ' ', '–', '—'], [',', '', '-', '-'], $rest)) ?? '';
         // `3:22-24; 4:1-6`: the reading starts where the first part starts and ends where the last part ends.
         // Every part must read as chapter and verse, so `1 John 3:11-15; 1 Peter 1:1-5; 3:16-21` is refused.
@@ -239,7 +244,7 @@ final class LectionaryChristmasWeekdaysTest extends TestCase
         $this->assertSame(['start' => [3, 22], 'end' => [4, 6]], self::span('1 Giovanni 3, 22 - 4, 6'));
         $this->assertSame(['start' => [2, 29], 'end' => [3, 6]], self::span('1 Iv 2,29-3,6'));
         $this->assertSame(['start' => [5, 5], 'end' => [5, 13]], self::span('I Ioannem 5, 5-13'));
-        foreach (['1 Peter 3:7-10', '1 John 3:11-15; 1 Peter 1:1-5; 3:16-21', '1 John 3:11-15; Luke 1:1-5', '1 John 3:11-15; luke 1:1-5; 3:16-21', ''] as $other) {
+        foreach (['1 Peter 3:7-10', '1 John 3:11-15; 1 Peter 1:1-5; 3:16-21', '1 John 3:11-15; Luke 1:1-5', '1 John 3:11-15; luke 1:1-5; 3:16-21', '1 John 3:11-15; 1 peter 1:1-5; 3:16-21', ''] as $other) {
             $this->assertNull(self::span($other), "should be refused: {$other}");
         }
     }
