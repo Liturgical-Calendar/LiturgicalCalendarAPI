@@ -9,13 +9,18 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
- * The Easter Vigil's sixth and seventh readings are the same in every year and every locale.
+ * The Easter Vigil's sixth and seventh readings, in each locale's file, are the ones the Ordo gives.
  *
- * The Ordo Lectionum Missae (1981, n. 41) gives them as `Bar 3, 9-15. 32 - 4, 4` and `Ez 36, 16-17a. 18-28`.
- * Every locale had the sixth as `3:9-15,32;4:4`, which reads as verse 32 and then verse 4:4 alone, dropping
- * 4:1-3; and the seventh as `16-17,18-28`, which reads verse 17 whole. `la` and `nl` also spelt the book
- * `Ezekielis` in Year B. Each was well-formed for the schema, and the locales agreed with one another, so no
- * check caught them.
+ * The Ordo Lectionum Missae (1981, n. 41) gives them as `Bar 3, 9-15. 32 - 4, 4` and `Ez 36, 16-17a. 18-28`,
+ * in every year. Every locale had the sixth as `3:9-15,32;4:4`, which reads as verse 32 and then verse 4:4
+ * alone, dropping 4:1-3; and the seventh as `16-17,18-28`, which reads verse 17 whole. `la` and `nl` also
+ * spelt the book `Ezekielis` in Year B. Each was well-formed for the schema, so no check caught them.
+ *
+ * Verse numbers are not the same across Bible editions in general: Sirach and Esther are cited by Nova
+ * Vulgata numbers in `it`, and the psalms differ by locale. For these two passages the Ordo, the CEI
+ * lectionary and the USCCB's readings agree, so the test asks for the Ordo's numbers in each file. A locale
+ * whose lectionary follows an edition that numbers them differently belongs in its own expectation here,
+ * recorded with that edition, rather than loosening the check for every locale.
  *
  * Citation styles differ by locale (`3:9-15,32-4:4`, `3, 9-15.32 - 4, 4`, `3,9-15.32–4,4`), so the test
  * compares the chapter and verse numbers in order, which every style shares, and refuses a `;`, which here
