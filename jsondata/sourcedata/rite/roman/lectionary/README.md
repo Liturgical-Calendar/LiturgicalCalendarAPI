@@ -73,16 +73,24 @@ omitted in the aligned range (1–8, 148–150), as for every other glossed loca
 
 Deterministic except in two zones, which depend on the verse range:
 
-| Hebrew               | Vulgate   |
-|----------------------|-----------|
-| 1–8                  | same      |
-| 9–10                 | 9         |
-| 11–113               | −1        |
-| 114–115              | 113       |
-| 116:1-9 / 116:10-19  | 114 / 115 |
-| 117–146              | −1        |
-| 147:1-11 / 147:12-20 | 146 / 147 |
-| 148–150              | same      |
+| Hebrew               | Vulgate     |
+|----------------------|-------------|
+| 1–8                  | same        |
+| 9–10                 | 9           |
+| 11–113               | −1          |
+| 114 / 115            | 113A / 113B |
+| 116:1-9 / 116:10-19  | 114 / 115   |
+| 117–146              | −1          |
+| 147:1-11 / 147:12-20 | 146 / 147   |
+| 148–150              | same        |
+
+Vulgate 113 joins Hebrew 114 and 115. The lectionaries that number by the Vulgate name its two halves
+with a letter, each with the Hebrew psalm's own verse numbers: the *Ordo Lectionum Missae* prints
+`Ps 113 A, 1-2. 3-4. 5-6` and `Ps 113 B, 3-4. 5-6. 7ab-8. 9-10`, CEI `Sal 113A (114)` and
+`Sal 113B (115)`. The corpus writes the letter on the Vulgate number, wherever it stands:
+`Salmo 113B (115)` in `it`, `fr` and `la`, `Psalm 115 (113B)` in `nl` and `es`. `en` and `hr`, bare
+Hebrew, write `114` and `115`. The lint refuses a bare `113` for either, a letter that does not match
+the Hebrew number, and a letter on any other number.
 
 `Ps 116` and `Ps 147` are the two exceptions: whether a citation of either maps to the first or the
 second Vulgate value depends on which verses are cited, not on the psalm number alone. A whole-psalm
@@ -107,6 +115,10 @@ Hebrew Ps 23 ("The LORD is my shepherd") from each version:
 | `BLPD`    | es   | Hebrew            | the leading number: `Salmo 23 (22)` → `Sal23`                                  |
 | `DRB`     | en   | Vulgate           | the Vulgate number; its verse numbering is not the lectionary's, so avoid it   |
 | `VGCL`    | la   | Vulgate           | the Vulgate number; its verse numbering is not the lectionary's, so avoid it   |
+
+BibleGet does not read a half letter: in `Sal113B(115),3-4` the `B` is taken for the start of a book
+name and the query fails. Send the Hebrew number alone with the same verses (`Sal115,3-4`), since the
+halves keep Hebrew 114's and 115's verse numbers.
 
 BibleGet serves no `fr`, `nl` or `hr` Bible. In the aligned range (Ps 1–8, 148–150) there is one number
 and it is sent as is.
