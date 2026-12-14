@@ -50,7 +50,7 @@
     "EasterWeekday2Tuesday": {
         "first_reading": "Atti 4, 32-37",
         "responsorial_psalm": "Salmo 92 (93)",
-        "gospel_acclamation": "",
+        "gospel_acclamation": "Cf. Giovanni 3, 15",
         "gospel": "Giovanni 3, 7-15"
     },
     "EasterWeekday2Wednesday": {
@@ -150,10 +150,10 @@
         "gospel": "Giovanni 14, 7-14"
     },
     "EasterWeekday5Monday": {
-        "first_reading": "",
+        "first_reading": "Atti 14, 5-18",
         "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "gospel_acclamation": "Giovanni 14, 26",
+        "gospel": "Giovanni 14, 21-26"
     },
     "EasterWeekday5Tuesday": {
         "first_reading": "Atti 14, 19-28",

@@ -11,7 +11,7 @@
             "first_reading": "Geremia 1, 4-10",
             "responsorial_psalm": "Salmo 70 (71)",
             "second_reading": "1 Pietro 1, 8-12",
-            "gospel_acclamation": "Giovanni 1, 7; Luca 1, 17",
+            "gospel_acclamation": "Cf. Giovanni 1, 7; Luca 1, 17",
             "gospel": "Luca 1, 5-17"
         },
         "day": {
@@ -56,7 +56,7 @@
         "day": {
             "first_reading": "Apocalisse 11, 19a; 12, 1-6a.10ab",
             "responsorial_psalm": "Salmo 44 (45), 10.11.12.16",
-            "second_reading": "1 Corinzi 15, 20-27",
+            "second_reading": "1 Corinzi 15, 20-27a",
             "gospel_acclamation": "",
             "gospel": "Luca 1, 39-56"
         }
@@ -77,25 +77,25 @@
     },
     "AllSouls": {
         "schema_one": {
-            "first_reading": "",
-            "responsorial_psalm": "",
-            "second_reading": "",
-            "gospel_acclamation": "",
-            "gospel": ""
+            "first_reading": "Giobbe 19, 1.23-27a",
+            "responsorial_psalm": "Salmo 26 (27)",
+            "second_reading": "Romani 5, 5-11",
+            "gospel_acclamation": "Giovanni 6, 40",
+            "gospel": "Giovanni 6, 37-40"
         },
         "schema_two": {
-            "first_reading": "",
-            "responsorial_psalm": "",
-            "second_reading": "",
-            "gospel_acclamation": "",
-            "gospel": ""
+            "first_reading": "Isaia 25, 6a.7-9",
+            "responsorial_psalm": "Salmo 24 (25)",
+            "second_reading": "Romani 8, 14-23",
+            "gospel_acclamation": "Matteo 25, 34",
+            "gospel": "Matteo 25, 31-46"
         },
         "schema_three": {
-            "first_reading": "",
-            "responsorial_psalm": "",
-            "second_reading": "",
-            "gospel_acclamation": "",
-            "gospel": ""
+            "first_reading": "Sapienza 3, 1-9",
+            "responsorial_psalm": "Salmo 41 (42);42 (43)",
+            "second_reading": "Apocalisse 21, 1-5a.6b-7",
+            "gospel_acclamation": "Matteo 11, 25",
+            "gospel": "Matteo 5, 1-12a"
         }
     },
     "DedicationLateran": {
@@ -139,7 +139,7 @@
     "StAnthonyEgypt": {
         "first_reading": "Efesini 6, 10-13.18",
         "responsorial_psalm": "Salmo 15 (16)",
-        "gospel_acclamation": "Giovanni 8, 31b-32",
+        "gospel_acclamation": "Cf. Giovanni 8, 31b-32",
         "gospel": "Matteo 19, 16-26"
     },
     "StFabianPope": {
@@ -169,19 +169,19 @@
     "StFrancisDeSales": {
         "first_reading": "Efesini 3, 8-12",
         "responsorial_psalm": "Salmo 36 (37)",
-        "gospel_acclamation": "Giovanni 13, 34",
+        "gospel_acclamation": "Cf. Giovanni 13, 34",
         "gospel": "Giovanni 15, 9-17"
     },
     "ConversionStPaul": {
-        "first_reading": "Atti 22 3-16|Atti 9, 1-22",
+        "first_reading": "Atti 22, 3-16|Atti 9, 1-22",
         "responsorial_psalm": "Salmo 116 (117)",
-        "gospel_acclamation": "Giovanni 15, 16",
+        "gospel_acclamation": "Cf. Giovanni 15, 16",
         "gospel": "Marco 16, 15-18"
     },
     "StsTimothyTitus": {
         "first_reading": "2 Timoteo 1, 1-8|Tito 1, 1-5",
         "responsorial_psalm": "Salmo 95 (96)",
-        "gospel_acclamation": "Luca 4, 18",
+        "gospel_acclamation": "Cf. Luca 4, 18",
         "gospel": "Luca 10, 1-9"
     },
     "StAngelaMerici": {
@@ -217,7 +217,7 @@
     "StAgatha": {
         "first_reading": "1 Corinzi 1, 26-31",
         "responsorial_psalm": "Salmo 30 (31)",
-        "gospel_acclamation": "1 Pietro 4, 14",
+        "gospel_acclamation": "Cf. 1 Pietro 4, 14",
         "gospel": "Luca 9, 23-26"
     },
     "StsPaulMiki": {
@@ -229,7 +229,7 @@
     "StJeromeEmiliani": {
         "first_reading": "Tobia 12, 6-13",
         "responsorial_psalm": "Salmo 33 (34)",
-        "gospel_acclamation": "Matteo 5,3",
+        "gospel_acclamation": "Matteo 5, 3",
         "gospel": "Marco 10, 17-30"
     },
     "StScholastica": {
@@ -241,7 +241,7 @@
     "OurLadyOfLourdes": {
         "first_reading": "Isaia 66, 10-14c",
         "responsorial_psalm": "Giuditta 13, 18-19",
-        "gospel_acclamation": "Luca 1, 45",
+        "gospel_acclamation": "Cf. Luca 1, 45",
         "gospel": "Giovanni 2, 1-11"
     },
     "StsCyrilMethodius": {
@@ -314,7 +314,7 @@
         "first_reading": "2 Samuele 7, 4-5a.12-14a.16",
         "responsorial_psalm": "Salmo 88 (89)",
         "second_reading": "Romani 4, 13.16-18.22",
-        "gospel_acclamation": "Salmo 83 (84),5",
+        "gospel_acclamation": "Salmo 83 (84), 5",
         "gospel": "Matteo 1, 16.18-21.24a|Luca 2, 41-51a"
     },
     "StTuribius": {
@@ -349,7 +349,7 @@
         "gospel": "Luca 12, 35-40"
     },
     "StJohnBaptistDeLaSalle": {
-        "first_reading": "1 Timoteo 1, 13-14; 2, 1-3",
+        "first_reading": "2 Timoteo 1, 13-14; 2, 1-3",
         "responsorial_psalm": "Salmo 1",
         "gospel_acclamation": "Matteo 23, 11.12b",
         "gospel": "Matteo 18, 1-5"
@@ -397,9 +397,9 @@
         "gospel": "Marco 1, 14-20"
     },
     "StCatherineSiena": {
-        "first_reading": "1 Giovanni 1, 5 – 2, 2",
+        "first_reading": "1 Giovanni 1, 5 - 2, 2",
         "responsorial_psalm": "Salmo 102 (103)",
-        "gospel_acclamation": "Matteo 11, 25",
+        "gospel_acclamation": "Cf. Matteo 11, 25",
         "gospel": "Matteo 11, 25-30"
     },
     "StPiusV": {
@@ -409,7 +409,7 @@
         "gospel": "Giovanni 21, 15-17"
     },
     "StJosephWorker": {
-        "first_reading": "Genesi 1, 26 – 2, 3|Colossesi 3, 14-15.17.23-24",
+        "first_reading": "Genesi 1, 26 - 2, 3|Colossesi 3, 14-15.17.23-24",
         "responsorial_psalm": "Salmo 89 (90)",
         "gospel_acclamation": "Salmo 67 (68), 20",
         "gospel": "Matteo 13, 54-58"
@@ -441,7 +441,7 @@
     "StMatthiasAp": {
         "first_reading": "Atti 1, 15-17.20-26",
         "responsorial_psalm": "Salmo 112 (113)",
-        "gospel_acclamation": "Giovanni 15, 16",
+        "gospel_acclamation": "Cf. Giovanni 15, 16",
         "gospel": "Giovanni 15, 9-17"
     },
     "StJohnIPope": {
@@ -453,7 +453,7 @@
     "StBernardineSiena": {
         "first_reading": "Atti 4, 8-12",
         "responsorial_psalm": "Salmo 39 (40)",
-        "gospel_acclamation": "Giovanni 8, 12",
+        "gospel_acclamation": "Cf. Giovanni 8, 12",
         "gospel": "Luca 9, 57-62"
     },
     "StBedeVenerable": {
@@ -489,7 +489,7 @@
     "Visitation": {
         "first_reading": "Sofonia 3, 14-18|Romani 12, 9-16b",
         "responsorial_psalm": "Isaia 12, 2-6",
-        "gospel_acclamation": "Luca 1, 45",
+        "gospel_acclamation": "Cf. Luca 1, 45",
         "gospel": "Luca 1, 39-56"
     },
     "StJustinMartyr": {
@@ -549,13 +549,13 @@
     "StAloysiusGonzaga": {
         "first_reading": "1 Giovanni 5, 1-5",
         "responsorial_psalm": "Salmo 15 (16)",
-        "gospel_acclamation": "Giovanni 13, 34",
+        "gospel_acclamation": "Cf. Giovanni 13, 34",
         "gospel": "Matteo 22, 34-40"
     },
     "StPaulinusNola": {
         "first_reading": "2 Corinzi 8, 9-15",
         "responsorial_psalm": "Salmo 39 (40)",
-        "gospel_acclamation": "Matteo 5,3",
+        "gospel_acclamation": "Matteo 5, 3",
         "gospel": "Luca 12, 32-34"
     },
     "StsJohnFisherThomasMore": {
@@ -595,16 +595,16 @@
         "gospel": "Matteo 25, 31-46"
     },
     "StAnthonyZaccaria": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "2 Timoteo 1, 13-14; 2, 1-3",
+        "responsorial_psalm": "Salmo 1",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Marco 10, 13-16"
     },
     "StMariaGoretti": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "1 Corinzi 6, 13c-15a.17-20",
+        "responsorial_psalm": "Salmo 30 (31)",
+        "gospel_acclamation": "Giacomo 1, 12",
+        "gospel": "Giovanni 12, 24-26"
     },
     "StBenedict": {
         "first_reading": "Proverbi 2, 1-9",
@@ -613,34 +613,34 @@
         "gospel": "Matteo 19, 27-29"
     },
     "StHenry": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Michea 6, 6-8",
+        "responsorial_psalm": "Salmo 1",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 7, 21-27"
     },
     "StCamillusDeLellis": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "1 Giovanni 3, 14-18",
+        "responsorial_psalm": "Salmo 111 (112)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Giovanni 15, 9-17"
     },
     "StBonaventure": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Efesini 3, 14-19",
+        "responsorial_psalm": "Salmo 118 (119)",
+        "gospel_acclamation": "Matteo 23, 9b.10b",
+        "gospel": "Matteo 23, 8-12"
     },
     "OurLadyOfMountCarmel": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Zaccaria 2, 14-17",
+        "responsorial_psalm": "Luca 1, 46-55",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 12, 46-50"
     },
     "StLawrenceBrindisi": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "2 Corinzi 4, 1-2.5-7",
+        "responsorial_psalm": "Salmo 39 (40)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Marco 4, 1-10.13-20"
     },
     "StMaryMagdalene": {
         "first_reading": "Cantico 3, 1-4a|2 Corinzi 5, 14-17",
@@ -661,70 +661,70 @@
         "gospel": "Matteo 20, 20-28"
     },
     "StsJoachimAnne": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Siracide 44, 1.10-15",
+        "responsorial_psalm": "Salmo 131 (132)",
+        "gospel_acclamation": "Cf. Luca 2, 25c",
+        "gospel": "Matteo 13, 16-17"
     },
     "StMartha": {
         "first_reading": "1 Giovanni 4, 7-16",
         "responsorial_psalm": "Salmo 33 (34)",
-        "gospel_acclamation": "Giovanni 8, 12",
+        "gospel_acclamation": "Cf. Giovanni 8, 12",
         "gospel": "Giovanni 11, 19-27|Luca 10, 38-42"
     },
     "StPeterChrysologus": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Efesini 3, 8-12",
+        "responsorial_psalm": "Salmo 118 (119)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Luca 6, 43-45"
     },
     "StIgnatiusLoyola": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "1 Corinzi 10, 31 - 11, 1",
+        "responsorial_psalm": "Salmo 33 (34)",
+        "gospel_acclamation": "Matteo 5, 3",
+        "gospel": "Luca 14, 25-33"
     },
     "StAlphonsusMariaDeLiguori": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Romani 8, 1-4",
+        "responsorial_psalm": "Salmo 118 (119)",
+        "gospel_acclamation": "Matteo 5, 16",
+        "gospel": "Matteo 5, 13-19"
     },
     "StEusebius": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "1 Giovanni 5, 1-5",
+        "responsorial_psalm": "Salmo 88 (89)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 5, 1-12a"
     },
     "StJeanVianney": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Ezechiele 3, 16-21",
+        "responsorial_psalm": "Salmo 116 (117)",
+        "gospel_acclamation": "Luca 4, 18cd",
+        "gospel": "Matteo 9, 35 - 10, 1"
     },
     "DedicationStMaryMajor": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Apocalisse 21, 1-5a",
+        "responsorial_psalm": "Giuditta 13, 18-19",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Luca 11, 27-28"
     },
     "StSixtusIIPope": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Sapienza 3, 1-9",
+        "responsorial_psalm": "Salmo 125 (126)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 10, 28-33"
     },
     "StCajetan": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Siracide 2, 7-13",
+        "responsorial_psalm": "Salmo 111 (112)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Luca 12, 32-34"
     },
     "StDominic": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "1 Corinzi 2, 1-10a",
+        "responsorial_psalm": "Salmo 95 (96)",
+        "gospel_acclamation": "Cf. Giovanni 8, 12",
+        "gospel": "Luca 9, 57-62"
     },
     "StLawrenceDeacon": {
         "first_reading": "2 Corinzi 9, 6-10",
@@ -733,46 +733,46 @@
         "gospel": "Giovanni 12, 24-26"
     },
     "StClare": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "Matteo 5, 10",
-        "gospel": ""
+        "first_reading": "Filippesi 3, 8-14",
+        "responsorial_psalm": "Salmo 15 (16)",
+        "gospel_acclamation": "Matteo 5, 3",
+        "gospel": "Matteo 19, 27-29"
     },
     "StJaneFrancesDeChantal": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Proverbi 31, 10-13.19-20.30-31",
+        "responsorial_psalm": "Salmo 130 (131)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Marco 3, 31-35"
     },
     "StsPontianHippolytus": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "1 Pietro 4, 12-19",
+        "responsorial_psalm": "Salmo 123 (124)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Giovanni 15, 18-21"
     },
     "StStephenHungary": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Deuteronomio 6, 3-9",
+        "responsorial_psalm": "Salmo 111 (112)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 25, 14-30"
     },
     "StJohnEudes": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Efesini 3, 14-19",
+        "responsorial_psalm": "Salmo 130 (131)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 11, 25-30"
     },
     "StBernardClairvaux": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Siracide 15, 1-6",
+        "responsorial_psalm": "Salmo 118 (119)",
+        "gospel_acclamation": "Giovanni 15, 9b.5b",
+        "gospel": "Giovanni 17, 20-26"
     },
     "StPiusX": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "1 Tessalonicesi 2, 2b-8",
+        "responsorial_psalm": "Salmo 88 (89)",
+        "gospel_acclamation": "Giovanni 10, 14",
+        "gospel": "Giovanni 21, 15-17"
     },
     "QueenshipMary": {
         "first_reading": "Isaia 9, 1-6",
@@ -781,10 +781,10 @@
         "gospel": "Luca 1, 26-38"
     },
     "StRoseLima": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "2 Corinzi 10, 17 - 11, 2",
+        "responsorial_psalm": "Salmo 148",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 13, 44-46"
     },
     "StBartholomewAp": {
         "first_reading": "Apocalisse 21, 9b-14",
@@ -793,28 +793,28 @@
         "gospel": "Giovanni 1, 45-51"
     },
     "StLouis": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Isaia 58, 6-11",
+        "responsorial_psalm": "Salmo 111 (112)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 22, 34-40"
     },
     "StJosephCalasanz": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "1 Corinzi 12, 31 - 13, 13",
+        "responsorial_psalm": "Salmo 33 (34)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 18, 1-5"
     },
     "StMonica": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Siracide 26, 1-4.16-21",
+        "responsorial_psalm": "Salmo 130 (131)",
+        "gospel_acclamation": "Cf. Giovanni 8, 12",
+        "gospel": "Luca 7, 11-17"
     },
     "StAugustineHippo": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "1 Giovanni 4, 7-16",
+        "responsorial_psalm": "Salmo 118 (119)",
+        "gospel_acclamation": "Matteo 23, 9b.10b",
+        "gospel": "Matteo 23, 8-12"
     },
     "BeheadingJohnBaptist": {
         "first_reading": "Geremia 1, 17-19",
@@ -823,10 +823,10 @@
         "gospel": "Marco 6, 17-29"
     },
     "StGregoryGreat": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "2 Corinzi 4, 1-2.5-7",
+        "responsorial_psalm": "Salmo 95 (96)",
+        "gospel_acclamation": "Giovanni 15, 15b",
+        "gospel": "Luca 22, 24-30"
     },
     "NativityVirginMary": {
         "first_reading": "Michea 5, 1-4a|Romani 8, 28-30",
@@ -835,10 +835,10 @@
         "gospel": "Matteo 1, 1-16.18-23|Matteo 1, 18-23"
     },
     "StJohnChrysostom": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Efesini 4, 1-7.11-13",
+        "responsorial_psalm": "Salmo 39 (40)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Marco 4, 1-10.13-20|Marco 4, 1-9"
     },
     "OurLadyOfSorrows": {
         "first_reading": "Ebrei 5, 7-9",
@@ -847,22 +847,22 @@
         "gospel": "Giovanni 19, 25-27|Luca 2, 33-35"
     },
     "StsCorneliusCyprian": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "2 Corinzi 4, 7-15",
+        "responsorial_psalm": "Salmo 125 (126)",
+        "gospel_acclamation": "2 Corinzi 1, 3b-4a",
+        "gospel": "Giovanni 17, 11b-19"
     },
     "StRobertBellarmine": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Sapienza 7, 7-10.15-16",
+        "responsorial_psalm": "Salmo 18 (19)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 7, 21-29"
     },
     "StJanuarius": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Ebrei 10, 32-36",
+        "responsorial_psalm": "Salmo 125 (126)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Giovanni 12, 24-26"
     },
     "StMatthewEvangelist": {
         "first_reading": "Efesini 4, 1-7.11-13",
@@ -871,22 +871,22 @@
         "gospel": "Matteo 9, 9-13"
     },
     "StsCosmasDamian": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Sapienza 3, 1-9",
+        "responsorial_psalm": "Salmo 125 (126)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 10, 28-33"
     },
     "StVincentDePaul": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "1 Corinzi 1, 26-31",
+        "responsorial_psalm": "Salmo 111 (112)",
+        "gospel_acclamation": "Giovanni 10, 14",
+        "gospel": "Matteo 9, 35-38"
     },
     "StWenceslaus": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "1 Pietro 3, 14-17",
+        "responsorial_psalm": "Salmo 125 (126)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 10, 34-39"
     },
     "StsArchangels": {
         "first_reading": "Daniele 7, 9-10.13-14|Apocalisse 12, 7-12a",
@@ -895,21 +895,21 @@
         "gospel": "Giovanni 1, 47-51"
     },
     "StJerome": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "2 Timoteo 3, 14-17",
+        "responsorial_psalm": "Salmo 118 (119)",
+        "gospel_acclamation": "Cf. Atti 16, 14b",
+        "gospel": "Matteo 13, 47-52"
     },
     "StThereseChildJesus": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Isaia 66, 10-14c",
+        "responsorial_psalm": "Salmo 130 (131)",
+        "gospel_acclamation": "Matteo 11, 25",
+        "gospel": "Matteo 18, 1-5"
     },
     "GuardianAngels": {
         "first_reading": "Esodo 23, 20-23a",
         "responsorial_psalm": "Salmo 90 (91)",
-        "gospel_acclamation": "",
+        "gospel_acclamation": "Salmo 102 (103), 21",
         "gospel": "Matteo 18, 1-5.10"
     },
     "StFrancisAssisi": {
@@ -919,10 +919,10 @@
         "gospel": "Matteo 11, 25-30"
     },
     "StBruno": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Filippesi 3, 8-14",
+        "responsorial_psalm": "Salmo 1",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Luca 9, 57-62"
     },
     "OurLadyOfTheRosary": {
         "first_reading": "Atti 1, 12-14",
@@ -931,46 +931,46 @@
         "gospel": "Luca 1, 26-38"
     },
     "StDenis": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "2 Corinzi 6, 4-10",
+        "responsorial_psalm": "Salmo 125 (126)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 5, 13-16"
     },
     "StJohnLeonardi": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "2 Corinzi 4, 1-2.5-7",
+        "responsorial_psalm": "Salmo 95 (96)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Luca 5, 1-11"
     },
     "StCallistusIPope": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "1 Pietro 5, 1-4",
+        "responsorial_psalm": "Salmo 39 (40)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Luca 22, 24-30"
     },
     "StTeresaJesus": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Romani 8, 22-27",
+        "responsorial_psalm": "Salmo 18 (19)",
+        "gospel_acclamation": "Giovanni 15, 9b.5b",
+        "gospel": "Giovanni 15, 1-8"
     },
     "StHedwig": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Siracide 26, 1-4.16-21",
+        "responsorial_psalm": "Salmo 127 (128)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Marco 3, 31-35"
     },
     "StMargaretAlacoque": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Efesini 3, 14-19",
+        "responsorial_psalm": "Salmo 22 (23)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 11, 25-30"
     },
     "StIgnatiusAntioch": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Filippesi 3, 17 - 4, 1",
+        "responsorial_psalm": "Salmo 33 (34)",
+        "gospel_acclamation": "Giacomo 1, 12",
+        "gospel": "Giovanni 12, 24-26"
     },
     "StLukeEvangelist": {
         "first_reading": "2 Timoteo 4, 10-17b",
@@ -979,28 +979,28 @@
         "gospel": "Luca 10, 1-9"
     },
     "StsJeanBrebeuf": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "2 Corinzi 4, 7-15",
+        "responsorial_psalm": "Salmo 125 (126)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 28, 16-20"
     },
     "StPaulCross": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "1 Corinzi 1, 18-25",
+        "responsorial_psalm": "Salmo 116 (117)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 16, 24-27"
     },
     "StJohnCapistrano": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "2 Corinzi 5, 14-20",
+        "responsorial_psalm": "Salmo 15 (16)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Luca 9, 57-62"
     },
     "StAnthonyMaryClaret": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Isaia 52, 7-10",
+        "responsorial_psalm": "Salmo 95 (96)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Marco 1, 14-20"
     },
     "StSimonStJudeAp": {
         "first_reading": "Efesini 2, 19-22",
@@ -1009,64 +1009,64 @@
         "gospel": "Luca 6, 12-19"
     },
     "StMartinPorres": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Filippesi 4, 4-9",
+        "responsorial_psalm": "Salmo 130 (131)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 22, 34-40"
     },
     "StCharlesBorromeo": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Romani 12, 3-13",
+        "responsorial_psalm": "Salmo 88 (89)",
+        "gospel_acclamation": "Giovanni 10, 14",
+        "gospel": "Giovanni 10, 11-16"
     },
     "StLeoGreat": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Siracide 39, 8-14",
+        "responsorial_psalm": "Salmo 36 (37)",
+        "gospel_acclamation": "Marco 1, 17",
+        "gospel": "Matteo 16, 13-19"
     },
     "StMartinTours": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Isaia 61, 1-3a",
+        "responsorial_psalm": "Salmo 88 (89)",
+        "gospel_acclamation": "Cf. Giovanni 13, 34",
+        "gospel": "Matteo 25, 31-40"
     },
     "StJosaphat": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Efesini 4, 1-7.11-13",
+        "responsorial_psalm": "Salmo 1",
+        "gospel_acclamation": "Giovanni 15, 9b.5b",
+        "gospel": "Giovanni 17, 20-26"
     },
     "StAlbertGreat": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Siracide 15, 1-6",
+        "responsorial_psalm": "Salmo 118 (119)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 13, 47-52"
     },
     "StMargaretScotland": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Isaia 58, 6-11",
+        "responsorial_psalm": "Salmo 111 (112)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Giovanni 15, 9-17"
     },
     "StGertrudeGreat": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Efesini 3, 14-19",
+        "responsorial_psalm": "Salmo 22 (23)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Giovanni 15, 1-8"
     },
     "StElizabethHungary": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "1 Giovanni 3, 14-18",
+        "responsorial_psalm": "Salmo 33 (34)",
+        "gospel_acclamation": "Giovanni 13, 34",
+        "gospel": "Luca 6, 27-38"
     },
     "DedicationStsPeterPaul": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Atti 28, 11-16.30-31",
+        "responsorial_psalm": "Salmo 97 (98)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 14, 22-33"
     },
     "PresentationMary": {
         "first_reading": "Zaccaria 2, 14-17",
@@ -1075,22 +1075,22 @@
         "gospel": "Matteo 12, 46-50"
     },
     "StCecilia": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Osea 2, 16b.17b.21-22",
+        "responsorial_psalm": "Salmo 44 (45)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 25, 1-13"
     },
     "StClementIPope": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "1 Pietro 5, 1-4",
+        "responsorial_psalm": "Salmo 88 (89)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 16, 13-19"
     },
     "StColumban": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Isaia 52, 7-10",
+        "responsorial_psalm": "Salmo 95 (96)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Luca 9, 57-62"
     },
     "StAndrewAp": {
         "first_reading": "Romani 10, 9-18",
@@ -1099,58 +1099,58 @@
         "gospel": "Matteo 4, 18-22"
     },
     "StFrancisXavier": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "1 Corinzi 9, 16-19.22-23",
+        "responsorial_psalm": "Salmo 116 (117)",
+        "gospel_acclamation": "Matteo 28, 19a.20b",
+        "gospel": "Marco 16, 15-20"
     },
     "StJohnDamascene": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "2 Timoteo 1, 13-14; 2, 1-3",
+        "responsorial_psalm": "Salmo 18 (19)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 25, 14-30"
     },
     "StNicholas": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Isaia 6, 1-8",
+        "responsorial_psalm": "Salmo 39 (40)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Luca 10, 1-9"
     },
     "StAmbrose": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Efesini 3, 8-12",
+        "responsorial_psalm": "Salmo 88 (89)",
+        "gospel_acclamation": "Giovanni 10, 14",
+        "gospel": "Giovanni 10, 11-16"
     },
     "StDamasusIPope": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Atti 20, 17-18a.28-32.36",
+        "responsorial_psalm": "Salmo 109 (110)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Giovanni 15, 9-17"
     },
     "StLucySyracuse": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "2 Corinzi 10, 17 - 11, 2",
+        "responsorial_psalm": "Salmo 30 (31)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 25, 1-13"
     },
     "StJohnCross": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "1 Corinzi 2, 1-10a",
+        "responsorial_psalm": "Salmo 36 (37)",
+        "gospel_acclamation": "Matteo 5, 3",
+        "gospel": "Luca 14, 25-33"
     },
     "StPeterCanisius": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "2 Timoteo 4, 1-5",
+        "responsorial_psalm": "Salmo 39 (40)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 5, 13-19"
     },
     "StJohnKanty": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Giacomo 2, 14-17",
+        "responsorial_psalm": "Salmo 111 (112)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Luca 6, 27-38"
     },
     "StStephenProtomartyr": {
         "first_reading": "Atti 6, 8-10.12; 7, 54-60",
@@ -1171,82 +1171,82 @@
         "gospel": "Matteo 2, 13-18"
     },
     "StThomasBecket": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "2 Timoteo 2, 8-13; 3, 10-12",
+        "responsorial_psalm": "Salmo 33 (34)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 16, 24-27"
     },
     "StSylvesterIPope": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Ezechiele 34, 11-16",
+        "responsorial_psalm": "Salmo 22 (23)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 16, 13-19"
     },
     "NameJesus": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Filippesi 2, 1-11",
+        "responsorial_psalm": "Salmo 8",
+        "gospel_acclamation": "Matteo 1, 20b.21a",
+        "gospel": "Luca 2, 21-24"
     },
     "StJosephineBakhita": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "1 Corinzi 7, 25-35",
+        "responsorial_psalm": "Salmo 44 (45)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 25, 1-13"
     },
     "StAdalbert": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "2 Corinzi 6, 4-10",
+        "responsorial_psalm": "Salmo 30 (31)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Giovanni 10, 11-16"
     },
     "StLouisGrignionMontfort": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "1 Corinzi 1, 18-25",
+        "responsorial_psalm": "Salmo 39 (40)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 28, 16-20"
     },
     "OurLadyOfFatima": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Isaia 61, 9-11",
+        "responsorial_psalm": "Salmo 44 (45)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Luca 11, 27-28"
     },
     "StChristopherMagallanes": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Apocalisse 7, 9-17",
+        "responsorial_psalm": "Salmo 33 (34)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Giovanni 12, 24-26"
     },
     "StRitaCascia": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Filippesi 4, 4-9",
+        "responsorial_psalm": "Salmo 1",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Luca 6, 27-38"
     },
     "StAugustineZhaoRong": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "1 Giovanni 5, 1-5",
+        "responsorial_psalm": "Salmo 125 (126)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Giovanni 12, 24-26"
     },
     "StApollinaris": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Ezechiele 34, 11-16",
+        "responsorial_psalm": "Salmo 22 (23)",
+        "gospel_acclamation": "Giovanni 10, 14a.15b",
+        "gospel": "Giovanni 10, 11-18"
     },
     "StSharbelMakhluf": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Siracide 3, 19-26",
+        "responsorial_psalm": "Salmo 14 (15)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 19, 27-29"
     },
     "StPeterJulianEymard": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Atti 4, 32-35",
+        "responsorial_psalm": "Salmo 33 (34)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Giovanni 15, 1-8"
     },
     "StEdithStein": {
         "first_reading": "Osea 2, 16b.17b.21-22",
@@ -1255,58 +1255,58 @@
         "gospel": "Matteo 25, 1-13"
     },
     "StMaximilianKolbe": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Sapienza 3, 1-9|1 Giovanni 3, 13-18",
+        "responsorial_psalm": "Salmo 115 (116)",
+        "gospel_acclamation": "Giovanni 12, 25b",
+        "gospel": "Giovanni 15, 12-16"
     },
     "StPeterClaver": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Isaia 58, 6-11",
+        "responsorial_psalm": "Salmo 1",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 25, 31-40"
     },
     "HolyNameMary": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Galati 4, 4-7|Efesini 1, 3-6.11-12",
+        "responsorial_psalm": "Luca 1, 46-54",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Luca 1, 39-47"
     },
     "StAndrewKimTaegon": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Sapienza 3, 1-9",
+        "responsorial_psalm": "Salmo 125 (126)",
+        "gospel_acclamation": "1 Pietro 4, 14",
+        "gospel": "Luca 9, 23-26"
     },
     "StsLawrenceRuiz": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "2 Maccabei 7, 1-2.9-14",
+        "responsorial_psalm": "Salmo 33 (34)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Giovanni 15, 18-21"
     },
     "StAndrewDungLac": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Sapienza 3, 1-9",
+        "responsorial_psalm": "Salmo 125 (126)",
+        "gospel_acclamation": "1 Pietro 4, 14",
+        "gospel": "Matteo 10, 17-22"
     },
     "StCatherineAlexandria": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Apocalisse 21, 5-7",
+        "responsorial_psalm": "Salmo 123 (124)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matteo 10, 28-33"
     },
     "StPioPietrelcina": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Galati 2, 19-20",
+        "responsorial_psalm": "Salmo 127 (128)",
+        "gospel_acclamation": "Luca 21, 36",
+        "gospel": "Matteo 16, 24-27"
     },
     "OurLadyOfGuadalupe": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Isaia 7, 10-14; 8, 10c",
+        "responsorial_psalm": "1 Samuele 2, 1.4-8",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Luca 1, 39-47"
     },
     "JuanDiego": {
         "first_reading": "",
