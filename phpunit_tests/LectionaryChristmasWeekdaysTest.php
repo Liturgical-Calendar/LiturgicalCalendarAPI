@@ -106,20 +106,20 @@ final class LectionaryChristmasWeekdaysTest extends TestCase
         if (null === $rest || $rest === $citation) {
             return null;
         }
-        $rest     = preg_replace('/[a-z]/', '', str_replace([':', ' ', '–', '—'], [',', '', '-', '-'], $rest)) ?? '';
-        $segments = explode(';', $rest);
-        $first    = self::segment($segments[0], null);
-        if (null === $first) {
-            return null;
-        }
+        $rest = preg_replace('/[a-z]/', '', str_replace([':', ' ', '–', '—'], [',', '', '-', '-'], $rest)) ?? '';
         // `3:22-24; 4:1-6`: the reading starts where the first part starts and ends where the last part ends.
-        $last = self::segment($segments[count($segments) - 1], $first['start'][0]);
-        if (null === $last) {
-            return null;
+        // Every part must read as chapter and verse, so `1 John 3:11-15; 1 Peter 1:1-5; 3:16-21` is refused.
+        $start = null;
+        $end   = null;
+        foreach (explode(';', $rest) as $part) {
+            $segment = self::segment($part, null === $end ? null : $end[0]);
+            if (null === $segment) {
+                return null;
+            }
+            $start ??= $segment['start'];
+            $end     = $segment['end'];
         }
-        $start = $first['start'];
-        $end   = $last['end'];
-        return ['start' => $start, 'end' => $end];
+        return null === $start || null === $end ? null : ['start' => $start, 'end' => $end];
     }
 
     /**
@@ -226,5 +226,20 @@ final class LectionaryChristmasWeekdaysTest extends TestCase
 
         $this->assertSame([], $conflicts, "Locales disagree on where the day's reading starts:\n" . implode("\n", $conflicts));
         $this->assertGreaterThan(10, $compared, 'Too few days are filled in two or more locales for this test to mean anything.');
+    }
+
+    /**
+     * The reader the two tests above depend on: it must read every locale's style, and refuse a citation that
+     * reads another book anywhere in it, or both tests would accept that reading.
+     */
+    public function testTheCitationReaderRefusesAnyOtherBook(): void
+    {
+        $this->assertSame(['start' => [3, 22], 'end' => [4, 6]], self::span('1 John 3:22-24; 4:1-6'));
+        $this->assertSame(['start' => [3, 22], 'end' => [4, 6]], self::span('1 Giovanni 3, 22 - 4, 6'));
+        $this->assertSame(['start' => [2, 29], 'end' => [3, 6]], self::span('1 Iv 2,29-3,6'));
+        $this->assertSame(['start' => [5, 5], 'end' => [5, 13]], self::span('I Ioannem 5, 5-13'));
+        foreach (['1 Peter 3:7-10', '1 John 3:11-15; 1 Peter 1:1-5; 3:16-21', '1 John 3:11-15; Luke 1:1-5', ''] as $other) {
+            $this->assertNull(self::span($other), "should be refused: {$other}");
+        }
     }
 }
