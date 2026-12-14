@@ -818,11 +818,6 @@ foreach ($sectionPaths as $sectionPath) {
                                 . ' coincide there is nothing to gloss, so it is cited bare';
                             continue;
                         }
-                        if ($n2 === null && $numbersCoincide($n1, $ref['remainder']) !== true) {
-                            $failures[] = "{$refLabel} — is missing the parenthetical Hebrew gloss la requires where the"
-                                . ' Hebrew and Vulgate numbers differ';
-                            continue;
-                        }
                         $groundTruthKey = implode('/', $leaf['path']) . '#' . $altIndex . '#' . $refIndex;
                         if (!array_key_exists($groundTruthKey, $hebrewGroundTruth)) {
                             $failures[] = "{$refLabel} — cannot verify: no matching " . GROUND_TRUTH_LOCALE
@@ -831,6 +826,20 @@ foreach ($sectionPaths as $sectionPath) {
                             continue;
                         }
                         $hebrew = $hebrewGroundTruth[$groundTruthKey];
+                        // A bare citation is right only where the Hebrew number, taken from en and not
+                        // from the citation's own Vulgate number, coincides with its Vulgate one: a bare
+                        // `Psalmo 9` against en's `Psalm 10` needs `9 (10)`, though Hebrew 9 is Vulgate 9.
+                        // The one bare citation the verses cannot settle is a verse-less Vulgate 147,
+                        // which names Hebrew 147:12-20 and is accepted, as in the other Vulgate locales.
+                        if ($n2 === null) {
+                            $coincide            = $numbersCoincide($hebrew, $ref['remainder']);
+                            $verselessVulgate147 = $coincide === null && $n1 === 147 && $hebrew === 147;
+                            if ($coincide !== true && !$verselessVulgate147) {
+                                $failures[] = "{$refLabel} — is missing the parenthetical Hebrew gloss la requires where the"
+                                    . ' Hebrew and Vulgate numbers differ (' . GROUND_TRUTH_LOCALE . " cites Hebrew {$hebrew})";
+                                continue;
+                            }
+                        }
                         if ($n2 !== null && $n2 !== $hebrew) {
                             $failures[] = "{$refLabel} — glosses Hebrew {$n2}, but " . GROUND_TRUTH_LOCALE
                                 . " cites Hebrew {$hebrew} for the same reading";
