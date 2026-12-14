@@ -297,10 +297,14 @@ final class RegionalDataHandler extends AbstractHandler
                 foreach ($litCalItems as $litCalItem) {
                     /** @var LitCalItemCreateNewFixedObject|LitCalItemCreateNewMobileObject $liturgicalEvent */
                     $liturgicalEvent = $litCalItem->liturgical_event;
-                    /** @var string $eventKey */
-                    $eventKey = $liturgicalEvent->event_key;
-                    if (property_exists($localeData, $eventKey)) {
-                        $liturgicalEvent->name = $localeData->{$eventKey};
+                    // A national makePatron row may take its name from a key of its own (`name_key`), so
+                    // that two rows for one event can carry different names in different years.
+                    /** @var string $nameKey */
+                    $nameKey = property_exists($liturgicalEvent, 'name_key') && is_string($liturgicalEvent->name_key)
+                        ? $liturgicalEvent->name_key
+                        : $liturgicalEvent->event_key;
+                    if (property_exists($localeData, $nameKey)) {
+                        $liturgicalEvent->name = $localeData->{$nameKey};
                     }
                 }
             } else {

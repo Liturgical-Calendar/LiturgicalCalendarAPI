@@ -377,6 +377,10 @@
                         },
                         "name": {
                             "type": "string"
+                        },
+                        "name_key": {
+                            "$ref": "./CommonDef.json#/definitions/EventKey",
+                            "description": "The key, in the calendar's i18n files, of the name this row gives the event, when it is not the event_key. Lets two rows for one event carry different names in different years."
                         }
                     },
                     "required": [

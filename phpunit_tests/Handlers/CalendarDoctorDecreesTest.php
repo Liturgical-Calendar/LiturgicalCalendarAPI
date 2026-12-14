@@ -37,9 +37,10 @@ final class CalendarDoctorDecreesTest extends AbstractHandlerTestCase
     /**
      * @return array<string,mixed>
      */
-    private function decodedFor(int $year, string $language): array
+    private function decodedFor(int $year, string $language, string $nation = ''): array
     {
-        $handler = new CalendarHandler([(string) $year]);
+        $segments = '' === $nation ? [(string) $year] : ['nation', $nation, (string) $year];
+        $handler  = new CalendarHandler($segments);
         $handler->setAllowedReturnTypes([
             ReturnTypeParam::JSON,
             ReturnTypeParam::YAML,
@@ -47,16 +48,16 @@ final class CalendarDoctorDecreesTest extends AbstractHandlerTestCase
             ReturnTypeParam::ICS,
         ]);
         $response = $handler->handle(
-            $this->requestFor('GET', "/calendar/{$year}", ['Accept' => 'application/json', 'Accept-Language' => $language])
+            $this->requestFor('GET', '/calendar/' . implode('/', $segments), ['Accept' => 'application/json', 'Accept-Language' => $language])
         );
         self::assertSame(200, $response->getStatusCode());
 
         return $this->decodeJsonBody($response);
     }
 
-    private function nameOf(int $year, string $language, string $eventKey): string
+    private function nameOf(int $year, string $language, string $eventKey, string $nation = ''): string
     {
-        $decoded = $this->decodedFor($year, $language);
+        $decoded = $this->decodedFor($year, $language, $nation);
         self::assertIsArray($decoded['litcal'] ?? null);
         foreach ($decoded['litcal'] as $event) {
             if (is_array($event) && ( $event['event_key'] ?? null ) === $eventKey) {
@@ -86,6 +87,26 @@ final class CalendarDoctorDecreesTest extends AbstractHandlerTestCase
     public function testTheDoctorTitleStartsTheYearAfterTheDeclaration(string $eventKey, string $language, int $year, string $expected): void
     {
         self::assertSame($expected, $this->nameOf($year, $language, $eventKey));
+    }
+
+    /**
+     * Italy makes Catherine its patron from 1939, with a name of its own that overrides the Missal's. Its row for
+     * 1970 names her without the title (`name_key`), so the national calendar does not grant it a year early.
+     *
+     * @return array<string,array{int,string}>
+     */
+    public static function italianPatronNames(): array
+    {
+        return [
+            '1970' => [1970, "Santa Caterina da Siena, vergine, patrona d'Italia"],
+            '1971' => [1971, "Santa Caterina da Siena, vergine e dottore della Chiesa, patrona d'Italia"],
+        ];
+    }
+
+    #[DataProvider('italianPatronNames')]
+    public function testItalysPatronNameFollowsTheDoctorDecree(int $year, string $expected): void
+    {
+        self::assertSame($expected, $this->nameOf($year, 'it', 'StCatherineSiena', 'IT'));
     }
 
     /**
