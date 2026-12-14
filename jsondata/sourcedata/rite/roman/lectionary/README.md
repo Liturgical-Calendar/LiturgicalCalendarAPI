@@ -4,6 +4,42 @@ This folder holds the rite-level Roman lectionary readings, one file per section
 `dominicale_et_festivum_A`/`_B`/`_C`, `feriale_tempus_*`, `feriale_per_annum_*`), each keyed by
 `event_key` and holding one `{locale}.json` per supported locale (`en`, `hr`, `it`, `fr`, `nl`, `la`).
 
+## Readings that depend on the Sunday cycle
+
+The weekday and sanctorale sections are not divided by Sunday cycle, but a few of their entries still change with it. The Ordo
+Lectionum Missae gives them another reading in the year when the Sunday has just read their own, or gives them one gospel per
+year. Such an entry holds one full set of readings per year under `year_a`, `year_b` and `year_c` (`CommonDef.json`
+`ReadingsByCycle`), each of the shape the entry would otherwise have: ferial in the weekday sections, festive for the
+Transfiguration. All three years carry every field, even those that do not change, and they must have the same shape.
+
+```json
+"AdventWeekday1Monday": {
+    "year_a": { "first_reading": "Isaiah 4:2-6", "responsorial_psalm": "…", "gospel_acclamation": "…", "gospel": "…" },
+    "year_b": { "first_reading": "Isaiah 2:1-5", "responsorial_psalm": "…", "gospel_acclamation": "…", "gospel": "…" },
+    "year_c": { "first_reading": "Isaiah 2:1-5", "responsorial_psalm": "…", "gospel_acclamation": "…", "gospel": "…" }
+}
+```
+
+The calendar resolves the entry to the year of the **liturgical** year the event falls in, which begins on the First Sunday of
+Advent (so Monday of the 1st week of Advent always takes the year that is just beginning), the same way it chooses the Sunday
+lectionary. The weekday Year I/II choice is unaffected: in `feriale_per_annum_I` and `_II` the entry is keyed by cycle within each
+of those files. Output stays flat. The shape is a SOURCE shape only: `SourceReadings` admits it and the output `Readings` does
+not. The `/lectionary` route serves the entry verbatim, and a temporale write accepts it wherever it accepts one set of readings.
+
+| entry                  | section(s)                     | what changes                          | source                                    |
+| ---------------------- | ------------------------------ | ------------------------------------- | ----------------------------------------- |
+| `AdventWeekday1Monday` | `feriale_tempus_adventus`      | first reading: Is 4:2-6 in Year A     | OLM 175; CEI *Tempi forti*                |
+| `LentWeekday5Monday`   | `feriale_tempus_quadragesimae` | gospel: Jn 8:12-20 in Year C          | OLM 251; CEI also changes the acclamation |
+| `EasterWeekday4Monday` | `feriale_tempus_paschatis`     | gospel: Jn 10:11-18 in Year A         | OLM 279; CEI *Tempi forti*                |
+| `OrdWeekday18Monday`   | `feriale_per_annum_I`, `_II`   | gospel: Mt 14:22-36 in Year A         | OLM 407; CEI also changes the acclamation |
+| `OrdWeekday18Tuesday`  | `feriale_per_annum_I`, `_II`   | gospel: Mt 15:1-2, 10-14 in Year A    | OLM 408; CEI also changes the acclamation |
+| `Transfiguration`      | `sanctorum`                    | gospel: Mt 17 (A), Mk 9 (B), Lk 9 (C) | OLM 614; CEI *Santi*                      |
+
+Where the OLM makes the change optional (*vel, ad libitum*), the entry records the reading it names for that year. `en` follows
+the OLM, which keeps one acclamation for all three years; `it` follows the CEI books, which also change the acclamation of
+`LentWeekday5Monday` (Year C: Gv 8, 12), `OrdWeekday18Monday` (Year A: Gv 1, 49b) and `OrdWeekday18Tuesday` (Year A: Cf. At 16,
+14b). These six are every entry the OLM and the printed CEI books mark as changing with the Sunday cycle.
+
 ## Psalm numbering convention (#973)
 
 The Psalter is numbered two incompatible ways — Hebrew/Masoretic and Greek/Vulgate — and a locale's

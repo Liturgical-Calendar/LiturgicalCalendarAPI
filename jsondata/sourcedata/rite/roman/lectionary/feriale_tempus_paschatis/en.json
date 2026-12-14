@@ -108,10 +108,24 @@
         "gospel": "John 6:60-69"
     },
     "EasterWeekday4Monday": {
-        "first_reading": "Acts 11:1-18",
-        "responsorial_psalm": "Psalm 42:2-3; 43:3, 4",
-        "gospel_acclamation": "John 10:14",
-        "gospel": "John 10:11-18"
+        "year_a": {
+            "first_reading": "Acts 11:1-18",
+            "responsorial_psalm": "Psalm 42:2-3; 43:3, 4",
+            "gospel_acclamation": "John 10:14",
+            "gospel": "John 10:11-18"
+        },
+        "year_b": {
+            "first_reading": "Acts 11:1-18",
+            "responsorial_psalm": "Psalm 42:2-3; 43:3, 4",
+            "gospel_acclamation": "John 10:14",
+            "gospel": "John 10:1-10"
+        },
+        "year_c": {
+            "first_reading": "Acts 11:1-18",
+            "responsorial_psalm": "Psalm 42:2-3; 43:3, 4",
+            "gospel_acclamation": "John 10:14",
+            "gospel": "John 10:1-10"
+        }
     },
     "EasterWeekday4Tuesday": {
         "first_reading": "Acts 11:19-26",

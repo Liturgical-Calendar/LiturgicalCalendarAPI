@@ -464,6 +464,49 @@
                 "outside_easter_season"
             ]
         },
+        "ReadingsByCycle": {
+            "type": "object",
+            "title": "Readings by Sunday cycle",
+            "description": "SOURCE-DATA shape for a weekday or sanctorale entry whose readings depend on the year of the Sunday cycle, in a lectionary section not itself divided by cycle: Monday of the 1st week of Advent reads Isaiah 4:2-6 in Year A, when Isaiah 2:1-5 was the Sunday's first reading; the Transfiguration has a gospel of its own in each year. Each year holds the full set of readings the entry would otherwise have, ferial or festive, the same in all three. The calendar resolves it to the year of the liturgical year the event falls in, so output never uses this shape, which is why it is absent from Readings and present in SourceReadings.",
+            "additionalProperties": false,
+            "properties": {
+                "year_a": {
+                    "oneOf": [
+                        {
+                            "$ref": "#/definitions/ReadingsFerial"
+                        },
+                        {
+                            "$ref": "#/definitions/ReadingsFestive"
+                        }
+                    ]
+                },
+                "year_b": {
+                    "oneOf": [
+                        {
+                            "$ref": "#/definitions/ReadingsFerial"
+                        },
+                        {
+                            "$ref": "#/definitions/ReadingsFestive"
+                        }
+                    ]
+                },
+                "year_c": {
+                    "oneOf": [
+                        {
+                            "$ref": "#/definitions/ReadingsFerial"
+                        },
+                        {
+                            "$ref": "#/definitions/ReadingsFestive"
+                        }
+                    ]
+                }
+            },
+            "required": [
+                "year_a",
+                "year_b",
+                "year_c"
+            ]
+        },
         "ReadingsWithVigil": {
             "type": "object",
             "title": "Readings with a Vigil Mass",
@@ -510,7 +553,7 @@
         },
         "SourceReadings": {
             "title": "Lectionary Readings (source data)",
-            "description": "The readings for one liturgical event as stored in source data: everything Readings admits, plus the two vigil-bearing shapes only source data uses. Readings itself describes OUTPUT and must not be widened to admit these — doing so would let LitCal.json validate a shape the API cannot emit.",
+            "description": "The readings for one liturgical event as stored in source data: everything Readings admits, plus the shapes only source data uses: the two vigil-bearing ones, and readings that depend on the year of the Sunday cycle. Readings itself describes OUTPUT and must not be widened to admit these — doing so would let LitCal.json validate a shape the API cannot emit.",
             "oneOf": [
                 {
                     "$ref": "#/definitions/Readings"
@@ -520,6 +563,9 @@
                 },
                 {
                     "$ref": "#/definitions/ReadingsChristmasWithVigil"
+                },
+                {
+                    "$ref": "#/definitions/ReadingsByCycle"
                 }
             ]
         },

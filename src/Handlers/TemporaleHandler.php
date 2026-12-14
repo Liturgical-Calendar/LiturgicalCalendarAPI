@@ -11,6 +11,7 @@ use LiturgicalCalendar\Api\Enum\ReadingsType;
 use LiturgicalCalendar\Api\FerialEventNameGenerator;
 use LiturgicalCalendar\Api\Handlers\Auth\ClientIpTrait;
 use LiturgicalCalendar\Api\JsonFormatter;
+use LiturgicalCalendar\Api\Models\Lectionary\ReadingsMap;
 use LiturgicalCalendar\Api\Http\Enum\AcceptabilityLevel;
 use LiturgicalCalendar\Api\Http\Enum\RequestMethod;
 use LiturgicalCalendar\Api\Http\Enum\StatusCode;
@@ -1293,6 +1294,38 @@ final class TemporaleHandler extends AbstractHandler
     }
 
     /**
+     * Validates one set of readings against the shape its event expects.
+     *
+     * A weekday whose readings depend on the year of the Sunday cycle is stored as `year_a`, `year_b` and `year_c`
+     * (CommonDef.json `ReadingsByCycle`, e.g. `OrdWeekday18Monday`, whose gospel changes in Year A), so that
+     * wrapper is accepted too, with each year held to the expected shape.
+     *
+     * @param ReadingsType $readingsType The shape the event's readings must have.
+     * @param \stdClass $readings The readings to validate.
+     * @param string $where Where the readings sit, for the error message.
+     * @throws ValidationException If the structure is invalid.
+     */
+    private static function validateReadingsShape(ReadingsType $readingsType, \stdClass $readings, string $where): void
+    {
+        $keys = array_keys(get_object_vars($readings));
+        sort($keys);
+        if ($keys === ReadingsMap::READINGS_BY_CYCLE_KEYS) {
+            foreach (ReadingsMap::READINGS_BY_CYCLE_KEYS as $year) {
+                $yearReadings = $readings->{$year};
+                if (!( $yearReadings instanceof \stdClass )) {
+                    throw new ValidationException("{$year} must be an object in {$where}");
+                }
+                self::validateReadingsShape($readingsType, $yearReadings, "{$where}.{$year}");
+            }
+            return;
+        }
+
+        if (!$readingsType->validateStructure($readings)) {
+            throw new ValidationException($readingsType->getValidationError($readings) . " in {$where}");
+        }
+    }
+
+    /**
      * Validate readings structure on an event.
      *
      * Expected structure for year-cycle events (SUNDAYS_SOLEMNITIES):
@@ -1365,12 +1398,7 @@ final class TemporaleHandler extends AbstractHandler
                 foreach (['annum_a', 'annum_b', 'annum_c'] as $annum) {
                     /** @var \stdClass $annumReadings */
                     $annumReadings = $localeReadings->$annum;
-                    if (!$readingsType->validateStructure($annumReadings)) {
-                        throw new ValidationException(
-                            $readingsType->getValidationError($annumReadings)
-                            . " in event '{$eventKey}' readings.{$locale}.{$annum}"
-                        );
-                    }
+                    self::validateReadingsShape($readingsType, $annumReadings, "event '{$eventKey}' readings.{$locale}.{$annum}");
                 }
             } elseif ($category->hasTwoYearCycle()) {
                 // Two-year-cycle events (Ordinary Time weekdays) must have annum_I, annum_II
@@ -1395,21 +1423,11 @@ final class TemporaleHandler extends AbstractHandler
                 foreach (['annum_I', 'annum_II'] as $annum) {
                     /** @var \stdClass $annumReadings */
                     $annumReadings = $localeReadings->$annum;
-                    if (!$readingsType->validateStructure($annumReadings)) {
-                        throw new ValidationException(
-                            $readingsType->getValidationError($annumReadings)
-                            . " in event '{$eventKey}' readings.{$locale}.{$annum}"
-                        );
-                    }
+                    self::validateReadingsShape($readingsType, $annumReadings, "event '{$eventKey}' readings.{$locale}.{$annum}");
                 }
             } else {
                 // Flat-category events have readings directly under locale
-                if (!$readingsType->validateStructure($localeReadings)) {
-                    throw new ValidationException(
-                        $readingsType->getValidationError($localeReadings)
-                        . " in event '{$eventKey}' readings.{$locale}"
-                    );
-                }
+                self::validateReadingsShape($readingsType, $localeReadings, "event '{$eventKey}' readings.{$locale}");
             }
         }
     }
