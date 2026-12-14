@@ -285,3 +285,32 @@ Where the book is not followed, and why:
 | Easter Vigil (B), third reading          | `Es 14, 15 - 5, 1`                   | `Esodo 14, 15 - 15, 1`      | a misprint                                            |
 | Easter Day (C), alternative 2nd reading  | `1 Cor 5, 6-8`                       | `1 Corinzi 5, 6b-8`         | Years A and B print 6b-8                              |
 | Pentecost vigil, psalm                   | a psalm after each reading           | `Salmo 103 (104)`           | one field; the book allows it after every reading     |
+
+## English: filled from the *Ordo lectionum Missae* and the CEI lectionaries
+
+The `en` fields that were empty were filled from `it`, and every filled citation was checked against the
+*Ordo lectionum Missae* (editio typica altera, 1981):
+
+- the book name and chapter come from `it`, written in the form the `en` corpus already uses;
+- every psalm verse list comes from the OLM, since `it` psalm fields carry no verses;
+- where another year's `en` value already existed for the same reading, it was copied.
+
+Where the OLM and the CEI book disagree, the OLM is followed. The one case is St John Mary Vianney's acclamation,
+which the OLM prints as `Lc 4, 18` and the CEI book as `Lc 4, 18cd`.
+
+The same fields stay empty as in `it`, for the same reasons. The cycle-dependent readings, the acclamations printed
+without a citation and the memorials that name only a Common are empty in both locales.
+
+**`en` follows the OLM and the CEI books, not a national English lectionary.** Where an English edition reads or
+numbers a passage differently, the difference belongs in that conference's own lectionary file, which records only
+what differs (#1126). Fields most likely to differ in English Bibles:
+
+- Sirach, whose numbering varies between editions (the USCCB prints `Sir 36:1, 4-5a, 10-17` where the OLM has
+  36, 1-2a.5-6.13-19);
+- Joel 3 and Isaiah 9, which the OLM numbers as the Hebrew Bible does;
+- Hosea 2;
+- the acclamation from Mark 9, which the OLM numbers 9, 6 by the Vulgate and English Bibles number 9:7 (recorded
+  as 9:7, as `it` records it).
+
+`LectionaryEnglishCitationFormTest` pins one form for every `en` citation. The fill normalized the variants the
+corpus held (`1:1,26-31a`, spaced dashes in chapter spans, `Matthew 5,3`) to that form.
