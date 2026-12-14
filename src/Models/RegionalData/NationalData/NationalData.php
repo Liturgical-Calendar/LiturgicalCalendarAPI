@@ -143,11 +143,13 @@ final class NationalData extends AbstractJsonSrcData
                 || $litcalItem->liturgical_event instanceof LitCalItemMakePatron
                 || $litcalItem->liturgical_event instanceof LitCalItemSetPropertyName
             ) {
-                $eventKey = $litcalItem->getEventKey();
-                if (false === array_key_exists($eventKey, $translations)) {
-                    throw new \ValueError('translation for event key ' . $eventKey . ' not found, available translations: ' . implode(',', array_keys($translations)));
+                $nameKey = $litcalItem->liturgical_event instanceof LitCalItemMakePatron
+                    ? $litcalItem->liturgical_event->nameKey()
+                    : $litcalItem->getEventKey();
+                if (false === array_key_exists($nameKey, $translations)) {
+                    throw new \ValueError('translation for event key ' . $nameKey . ' not found, available translations: ' . implode(',', array_keys($translations)));
                 }
-                $litcalItem->setName($translations[$eventKey]);
+                $litcalItem->setName($translations[$nameKey]);
             }
         }
     }
