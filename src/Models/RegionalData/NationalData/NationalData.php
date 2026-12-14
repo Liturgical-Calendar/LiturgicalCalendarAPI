@@ -105,6 +105,10 @@ final class NationalData extends AbstractJsonSrcData
         // Every row that takes its name from the i18n files must find it in each locale: a key missing from one
         // locale would otherwise be stored, and every later calendar in that locale would fail on it.
         foreach (get_object_vars($i18n) as $locale => $translations) {
+            // fromArray() round-trips i18n through JSON, which turns an empty map into an empty list.
+            if ([] === $translations) {
+                $translations = new \stdClass();
+            }
             if (false === $translations instanceof \stdClass) {
                 throw new \ValueError("translations for locale {$locale} must be an object");
             }

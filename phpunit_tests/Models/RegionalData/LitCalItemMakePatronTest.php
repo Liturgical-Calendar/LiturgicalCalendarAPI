@@ -108,6 +108,31 @@ final class LitCalItemMakePatronTest extends TestCase
         NationalData::fromObject($it);
     }
 
+    public function testAnEmptyTranslationMapIsAcceptedWhenNoRowNeedsAName(): void
+    {
+        $it = Utilities::jsonFileToObject(strtr(JsonData::NATIONAL_CALENDAR_FILE->path(), ['{nation}' => 'IT']));
+        /** @var array<string,mixed> $data */
+        $data           = json_decode(json_encode($it, JSON_THROW_ON_ERROR), true, 512, JSON_THROW_ON_ERROR);
+        $data['litcal'] = [];
+        $data['i18n']   = ['it_IT' => []];
+
+        /** @phpstan-ignore argument.type */
+        self::assertInstanceOf(NationalData::class, NationalData::fromArray($data));
+    }
+
+    public function testAnEmptyTranslationMapIsRefusedWhenARowNeedsAName(): void
+    {
+        $it = Utilities::jsonFileToObject(strtr(JsonData::NATIONAL_CALENDAR_FILE->path(), ['{nation}' => 'IT']));
+        /** @var array<string,mixed> $data */
+        $data         = json_decode(json_encode($it, JSON_THROW_ON_ERROR), true, 512, JSON_THROW_ON_ERROR);
+        $data['i18n'] = ['it_IT' => []];
+
+        $this->expectException(\ValueError::class);
+        $this->expectExceptionMessage('not found in locale it_IT');
+        /** @phpstan-ignore argument.type */
+        NationalData::fromArray($data);
+    }
+
     private static function italy(): NationalData
     {
         $it = Utilities::jsonFileToObject(strtr(JsonData::NATIONAL_CALENDAR_FILE->path(), ['{nation}' => 'IT']));
