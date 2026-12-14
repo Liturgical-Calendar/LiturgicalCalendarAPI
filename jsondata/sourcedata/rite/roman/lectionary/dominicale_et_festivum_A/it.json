@@ -58,7 +58,7 @@
         }
     },
     "HolyFamily": {
-        "first_reading": "",
+        "first_reading": "Siracide 3, 3-7.14-17a",
         "responsorial_psalm": "Salmo 127 (128)",
         "second_reading": "Colossesi 3, 12-21",
         "gospel_acclamation": "Colossesi 3, 15a.16a",
@@ -89,7 +89,7 @@
         "first_reading": "Isaia 42, 1-4.6-7",
         "responsorial_psalm": "Salmo 28 (29)",
         "second_reading": "Atti 10, 34-38",
-        "gospel_acclamation": "",
+        "gospel_acclamation": "Cf. Marco 9, 7",
         "gospel": "Matteo 3, 13-17"
     },
     "OrdSunday2": {
@@ -121,7 +121,7 @@
         "gospel": "Matteo 5, 13-16"
     },
     "OrdSunday6": {
-        "first_reading": "",
+        "first_reading": "Siracide 15, 16-21",
         "responsorial_psalm": "Salmo 118 (119)",
         "second_reading": "1 Corinzi 2, 6-10",
         "gospel_acclamation": "Cf. Matteo 11, 25",
@@ -173,7 +173,7 @@
         "first_reading": "2 Re 4, 8-11.14-16a",
         "responsorial_psalm": "Salmo 88 (89)",
         "second_reading": "Romani 6, 3-4.8-11",
-        "gospel_acclamation": "",
+        "gospel_acclamation": "Cf. 1 Pietro 2, 9",
         "gospel": "Matteo 10, 37-42"
     },
     "OrdSunday14": {
@@ -240,14 +240,14 @@
         "gospel": "Matteo 16, 21-27"
     },
     "OrdSunday23": {
-        "first_reading": "",
+        "first_reading": "Ezechiele 33, 1.7-9",
         "responsorial_psalm": "Salmo 94 (95)",
         "second_reading": "Romani 13, 8-10",
         "gospel_acclamation": "Cf. 2 Corinzi 5, 19",
         "gospel": "Matteo 18, 15-20"
     },
     "OrdSunday24": {
-        "first_reading": "",
+        "first_reading": "Siracide 27, 33 - 28, 9",
         "responsorial_psalm": "Salmo 102 (103)",
         "second_reading": "Romani 14, 7-9",
         "gospel_acclamation": "Giovanni 13, 34",
@@ -327,7 +327,7 @@
         "first_reading": "Genesi 12, 1-4a",
         "responsorial_psalm": "Salmo 32 (33)",
         "second_reading": "2 Timoteo 1, 8b-10",
-        "gospel_acclamation": "",
+        "gospel_acclamation": "Cf. Marco 9, 7",
         "gospel": "Matteo 17, 1-9"
     },
     "Lent3": {
