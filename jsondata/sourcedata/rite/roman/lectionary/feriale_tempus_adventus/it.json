@@ -2,7 +2,7 @@
     "AdventWeekday1Monday": {
         "first_reading": "",
         "responsorial_psalm": "Salmo 121 (122)",
-        "gospel_acclamation": "Salmo 79 (80), 4",
+        "gospel_acclamation": "Cf. Salmo 79 (80), 4",
         "gospel": "Matteo 8, 5-11"
     },
     "AdventWeekday1Tuesday": {
@@ -86,7 +86,7 @@
     "AdventWeekday3Wednesday": {
         "first_reading": "Isaia 45, 6b-8.18.21b-25",
         "responsorial_psalm": "Salmo 84 (85)",
-        "gospel_acclamation": "",
+        "gospel_acclamation": "Cf. Isaia 40, 9-10",
         "gospel": "Luca 7, 19-23"
     },
     "AdventWeekday3Thursday": {
