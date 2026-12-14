@@ -32,7 +32,7 @@
     "OrdWeekday1Saturday": {
         "first_reading": "1 Samuele 9, 1-4.17-19.26a; 10, 1a",
         "responsorial_psalm": "Salmo 20 (21)",
-        "gospel_acclamation": "Cf. Luca 4, 18",
+        "gospel_acclamation": "Luca 4, 18",
         "gospel": "Marco 2, 13-17"
     },
     "OrdWeekday2Monday": {
@@ -84,10 +84,10 @@
         "gospel": "Marco 3, 31-35"
     },
     "OrdWeekday3Wednesday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "2 Samuele 7, 4-17",
+        "responsorial_psalm": "Salmo 88 (89)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Marco 4, 1-20"
     },
     "OrdWeekday3Thursday": {
         "first_reading": "2 Samuele 7, 18-19.24-29",
@@ -152,7 +152,7 @@
     "OrdWeekday5Tuesday": {
         "first_reading": "1 Re 8, 22-23.27-30",
         "responsorial_psalm": "Salmo 83 (84)",
-        "gospel_acclamation": "",
+        "gospel_acclamation": "Salmo 118 (119), 36.29b",
         "gospel": "Marco 7, 1-13"
     },
     "OrdWeekday5Wednesday": {
@@ -288,10 +288,10 @@
         "gospel": "Marco 11, 27-33"
     },
     "OrdWeekday9Monday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "2 Pietro 1, 2-7",
+        "responsorial_psalm": "Salmo 90 (91)",
+        "gospel_acclamation": "Cf. Apocalisse 1, 5",
+        "gospel": "Marco 12, 1-12"
     },
     "OrdWeekday9Tuesday": {
         "first_reading": "2 Pietro 3, 11b-15a.17-18",
@@ -300,10 +300,10 @@
         "gospel": "Marco 12, 13-17"
     },
     "OrdWeekday9Wednesday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "2 Timoteo 1, 1-3.6-12",
+        "responsorial_psalm": "Salmo 122 (123)",
+        "gospel_acclamation": "Cf. Giovanni 11, 25a.26",
+        "gospel": "Marco 12, 18-27"
     },
     "OrdWeekday9Thursday": {
         "first_reading": "2 Timoteo 2, 8-15",
@@ -312,10 +312,10 @@
         "gospel": "Marco 12, 28b-34"
     },
     "OrdWeekday9Friday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "2 Timoteo 3, 10-16",
+        "responsorial_psalm": "Salmo 118 (119)",
+        "gospel_acclamation": "Giovanni 14, 23",
+        "gospel": "Marco 12, 35-37"
     },
     "OrdWeekday9Saturday": {
         "first_reading": "2 Timoteo 4, 1-8",
@@ -338,7 +338,7 @@
     "OrdWeekday10Wednesday": {
         "first_reading": "1 Re 18, 20-39",
         "responsorial_psalm": "Salmo 15 (16)",
-        "gospel_acclamation": "",
+        "gospel_acclamation": "Salmo 24 (25), 4b.5a",
         "gospel": "Matteo 5, 17-19"
     },
     "OrdWeekday10Thursday": {
@@ -356,13 +356,13 @@
     "OrdWeekday10Saturday": {
         "first_reading": "1 Re 19, 19-21",
         "responsorial_psalm": "Salmo 15 (16)",
-        "gospel_acclamation": "",
+        "gospel_acclamation": "Salmo 118 (119), 36.29b",
         "gospel": "Matteo 5, 33-37"
     },
     "OrdWeekday11Monday": {
         "first_reading": "1 Re 21, 1b-16",
         "responsorial_psalm": "Salmo 5",
-        "gospel_acclamation": "",
+        "gospel_acclamation": "Salmo 118 (119), 105",
         "gospel": "Matteo 5, 38-42"
     },
     "OrdWeekday11Tuesday": {
@@ -434,13 +434,13 @@
     "OrdWeekday13Monday": {
         "first_reading": "Amos 2, 6-10.13-16",
         "responsorial_psalm": "Salmo 49 (50)",
-        "gospel_acclamation": "",
+        "gospel_acclamation": "Cf. Salmo 94 (95), 8ab",
         "gospel": "Matteo 8, 18-22"
     },
     "OrdWeekday13Tuesday": {
         "first_reading": "Amos 3, 1-8; 4, 11-12",
         "responsorial_psalm": "Salmo 5",
-        "gospel_acclamation": "Salmo 129 (130), 5",
+        "gospel_acclamation": "Cf. Salmo 129 (130), 5",
         "gospel": "Matteo 8, 23-27"
     },
     "OrdWeekday13Wednesday": {
@@ -474,10 +474,10 @@
         "gospel": "Matteo 9, 18-26"
     },
     "OrdWeekday14Tuesday": {
-        "first_reading": "",
+        "first_reading": "Osea 8, 4-7.11-13",
         "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "gospel_acclamation": "Giovanni 10, 14",
+        "gospel": "Matteo 9, 32-38"
     },
     "OrdWeekday14Wednesday": {
         "first_reading": "Osea 10, 1-3.7-8.12",
@@ -486,7 +486,7 @@
         "gospel": "Matteo 10, 1-7"
     },
     "OrdWeekday14Thursday": {
-        "first_reading": "Osea 11, 1-4.8-9",
+        "first_reading": "Osea 11, 1-4.8c-9",
         "responsorial_psalm": "Salmo 79 (80)",
         "gospel_acclamation": "Marco 1, 15",
         "gospel": "Matteo 10, 7-15"
@@ -512,7 +512,7 @@
     "OrdWeekday15Tuesday": {
         "first_reading": "Isaia 7, 1-9",
         "responsorial_psalm": "Salmo 47 (48)",
-        "gospel_acclamation": "",
+        "gospel_acclamation": "Cf. Salmo 94 (95), 8ab",
         "gospel": "Matteo 11, 20-24"
     },
     "OrdWeekday15Wednesday": {
@@ -542,7 +542,7 @@
     "OrdWeekday16Monday": {
         "first_reading": "Michea 6, 1-4.6-8",
         "responsorial_psalm": "Salmo 49 (50)",
-        "gospel_acclamation": "",
+        "gospel_acclamation": "Cf. Salmo 94 (95), 8ab",
         "gospel": "Matteo 12, 38-42"
     },
     "OrdWeekday16Tuesday": {
@@ -630,10 +630,10 @@
         "gospel": "Matteo 15, 21-28"
     },
     "OrdWeekday18Thursday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Geremia 31, 31-34",
+        "responsorial_psalm": "Salmo 50 (51)",
+        "gospel_acclamation": "Matteo 16, 18",
+        "gospel": "Matteo 16, 13-23"
     },
     "OrdWeekday18Friday": {
         "first_reading": "Naum 2, 1.3; 3, 1-3.6-7",
@@ -642,10 +642,10 @@
         "gospel": "Matteo 16, 24-28"
     },
     "OrdWeekday18Saturday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Abacuc 1, 12 - 2, 4",
+        "responsorial_psalm": "Salmo 9 (9)",
+        "gospel_acclamation": "Cf. 2 Timoteo 1, 10",
+        "gospel": "Matteo 17, 14-20"
     },
     "OrdWeekday19Monday": {
         "first_reading": "Ezechiele 1, 2-5.24-28c",
@@ -668,7 +668,7 @@
     "OrdWeekday19Thursday": {
         "first_reading": "Ezechiele 12, 1-12",
         "responsorial_psalm": "Salmo 77 (78)",
-        "gospel_acclamation": "",
+        "gospel_acclamation": "Salmo 118 (119), 135",
         "gospel": "Matteo 18, 21 - 19, 1"
     },
     "OrdWeekday19Friday": {
@@ -704,20 +704,20 @@
     "OrdWeekday20Thursday": {
         "first_reading": "Ezechiele 36, 23-28",
         "responsorial_psalm": "Salmo 50 (51)",
-        "gospel_acclamation": "",
+        "gospel_acclamation": "Cf. Salmo 94 (95), 8ab",
         "gospel": "Matteo 22, 1-14"
     },
     "OrdWeekday20Friday": {
         "first_reading": "Ezechiele 37, 1-14",
         "responsorial_psalm": "Salmo 106 (107)",
-        "gospel_acclamation": "",
+        "gospel_acclamation": "Salmo 24 (25), 4b.5a",
         "gospel": "Matteo 22, 34-40"
     },
     "OrdWeekday20Saturday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Ezechiele 43, 1-7a",
+        "responsorial_psalm": "Salmo 84 (85)",
+        "gospel_acclamation": "Matteo 23, 9b.10b",
+        "gospel": "Matteo 23, 1-12"
     },
     "OrdWeekday21Monday": {
         "first_reading": "2 Tessalonicesi 1, 1-5.11b-12",
@@ -800,7 +800,7 @@
     "OrdWeekday23Tuesday": {
         "first_reading": "1 Corinzi 6, 1-11",
         "responsorial_psalm": "Salmo 149",
-        "gospel_acclamation": "Cf. Giovanni 15, 16",
+        "gospel_acclamation": "Giovanni 15, 16",
         "gospel": "Luca 6, 12-19"
     },
     "OrdWeekday23Wednesday": {
@@ -906,10 +906,10 @@
         "gospel": "Luca 9, 46-50"
     },
     "OrdWeekday26Tuesday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Giobbe 3, 1-3.11-17.20-23",
+        "responsorial_psalm": "Salmo 87 (88)",
+        "gospel_acclamation": "Marco 10, 45",
+        "gospel": "Luca 9, 51-56"
     },
     "OrdWeekday26Wednesday": {
         "first_reading": "Giobbe 9, 1-12.14-16",
@@ -924,10 +924,10 @@
         "gospel": "Luca 10, 1-12"
     },
     "OrdWeekday26Friday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Giobbe 38, 1.12-21; 40, 3-5",
+        "responsorial_psalm": "Salmo 138 (139)",
+        "gospel_acclamation": "Cf. Salmo 94 (95), 8ab",
+        "gospel": "Luca 10, 13-16"
     },
     "OrdWeekday26Saturday": {
         "first_reading": "Giobbe 42, 1-3.5-6.12-16",
@@ -974,7 +974,7 @@
     "OrdWeekday28Monday": {
         "first_reading": "Galati 4, 22-24.26-27.31 - 5, 1",
         "responsorial_psalm": "Salmo 112 (113)",
-        "gospel_acclamation": "",
+        "gospel_acclamation": "Cf. Salmo 94 (95), 8ab",
         "gospel": "Luca 11, 29-32"
     },
     "OrdWeekday28Tuesday": {
@@ -998,7 +998,7 @@
     "OrdWeekday28Friday": {
         "first_reading": "Efesini 1, 11-14",
         "responsorial_psalm": "Salmo 32 (33)",
-        "gospel_acclamation": "",
+        "gospel_acclamation": "Salmo 32 (33), 22",
         "gospel": "Luca 12, 1-7"
     },
     "OrdWeekday28Saturday": {
@@ -1172,7 +1172,7 @@
     "OrdWeekday33Thursday": {
         "first_reading": "Apocalisse 5, 1-10",
         "responsorial_psalm": "Salmo 149",
-        "gospel_acclamation": "",
+        "gospel_acclamation": "Cf. Salmo 94 (95), 8ab",
         "gospel": "Luca 19, 41-44"
     },
     "OrdWeekday33Friday": {
