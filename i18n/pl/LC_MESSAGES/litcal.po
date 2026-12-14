@@ -7,9 +7,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-14 11:49+0000\n"
-"PO-Revision-Date: 2026-11-14 17:55+0000\n"
+"PO-Revision-Date: 2026-12-14 14:54+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Polish <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/pl/>\n"
@@ -1162,14 +1162,14 @@ msgstr ""
 #.  4. Source of the information
 #.
 #: src/Handlers/CalendarHandler.php:3234
-#, fuzzy, php-format
+#, php-format
 msgctxt "(SING_FEMM)"
 msgid ""
 "'%1$s' has been declared a Doctor of the Church since the year %2$d, "
 "applicable to the year %3$d (%4$s)."
 msgstr ""
-"'%1$s' został ogłoszony Doktorem Kościoła od roku %2$d, obowiązujące w roku "
-"%3$d (%4$s)."
+"'%1$s' został uznany za Doktora Kościoła od roku %2$d, obowiązującego dla "
+"roku %3$d (%4$s)."
 
 #. translators:
 #.  1. Requested calendar year
