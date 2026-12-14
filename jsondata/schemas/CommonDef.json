@@ -7,6 +7,15 @@
             "description": "the `event_key` property of liturgical events in the output of the LitCal API and similar endpoints",
             "pattern": "^([a-z]+_[a-z]+_)?[A-Z][a-zA-Z0-9]+(?:[A-Z][a-zA-Z0-9]+)*(?:_\\d+)?(?:_vigil)?$"
         },
+        "GrammaticalGender": {
+            "type": "string",
+            "title": "Grammatical gender",
+            "description": "The grammatical gender of a saint, so that a message about the saint can agree with it in gendered languages",
+            "enum": [
+                "feminine",
+                "masculine"
+            ]
+        },
         "EventKeyVigilMass": {
             "type": "string",
             "title": "Event Key Vigil Mass",

@@ -126,4 +126,62 @@ final class DoctorDecreeNamesTest extends TestCase
         self::assertGreaterThan(30, $checked, "Expected the Doctors' Missal names in many languages, checked {$checked}.");
         self::assertSame([], $violations, 'These Missal names already say "Doctor"; the title belongs only to the makeDoctor decree\'s name, from its since_year.');
     }
+
+    /**
+     * Each `makeDoctor` decree's `gender` agrees with the saint's Latin name (#1109): "Sanctæ …" is a woman,
+     * "Sancti …" a man. The gender chooses the grammar of the Doctor message in every gendered language, so a wrong
+     * value in the decree, or in the Latin name, fails here naming both, instead of silently misgendering the saint.
+     */
+    public function testEveryDoctorDecreeGenderAgreesWithTheLatinName(): void
+    {
+        $decrees = self::readJson(dirname(__DIR__) . self::ROMAN . '/decrees/decrees.json');
+        $latin   = [];
+        $files   = glob(dirname(__DIR__) . self::ROMAN . '/missals/*/i18n/la.json');
+        self::assertIsArray($files);
+        sort($files);
+        foreach ($files as $file) {
+            foreach (self::readJson($file) as $key => $name) {
+                if (is_string($name) && $name !== '') {
+                    $latin[$key] ??= [$name, substr($file, strlen(dirname(__DIR__)) + 1)];
+                }
+            }
+        }
+
+        $checked    = 0;
+        $violations = [];
+        foreach ($decrees as $decree) {
+            self::assertIsArray($decree);
+            $metadata = $decree['metadata'] ?? null;
+            $event    = $decree['liturgical_event'] ?? null;
+            if (false === is_array($metadata) || ( $metadata['action'] ?? null ) !== 'makeDoctor' || false === is_array($event)) {
+                continue;
+            }
+            $key    = $event['event_key'] ?? null;
+            $gender = $event['gender'] ?? null;
+            self::assertIsString($key);
+            if (false === array_key_exists($key, $latin)) {
+                $violations[] = "{$key}: no Latin name in any missal's la.json";
+                continue;
+            }
+            [$name, $file] = $latin[$key];
+            $expected      = match (true) {
+                str_starts_with($name, 'Sanctæ ') => 'feminine',
+                str_starts_with($name, 'Sancti ') => 'masculine',
+                default                           => null,
+            };
+            $checked++;
+            if (null === $expected || $gender !== $expected) {
+                $violations[] = sprintf(
+                    '%s: decree gender %s, but %s names it "%s"',
+                    $key,
+                    var_export($gender, true),
+                    $file,
+                    $name
+                );
+            }
+        }
+
+        self::assertGreaterThanOrEqual(4, $checked, "Expected the four Doctor decrees, checked {$checked}.");
+        self::assertSame([], $violations, 'A makeDoctor decree\'s gender must agree with its Latin name: "Sanctæ" is feminine, "Sancti" masculine.');
+    }
 }

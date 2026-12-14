@@ -21,6 +21,7 @@ use LiturgicalCalendar\Api\Enum\LitLocale;
 use LiturgicalCalendar\Api\Enum\Rite;
 use LiturgicalCalendar\Api\Enum\RomanMissal;
 use LiturgicalCalendar\Api\Enum\YearType;
+use LiturgicalCalendar\Api\Enum\GrammaticalGender;
 use LiturgicalCalendar\Api\Enum\JsonData;
 use LiturgicalCalendar\Api\Http\Enum\AcceptabilityLevel;
 use LiturgicalCalendar\Api\Http\Enum\AcceptHeader;
@@ -3200,6 +3201,42 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
+     * The message that a saint has been declared a Doctor of the Church, agreeing with the saint's gender (#1109).
+     *
+     * The masculine message keeps the context-free msgid it always had, so its existing translations stay valid; the
+     * feminine one is the same English text under the `(SING_FEMM)` context. Until a language translates the feminine
+     * entry, pgettext() returns the English msgid, so the masculine translation is used instead rather than English.
+     *
+     * @param GrammaticalGender $gender The saint's grammatical gender
+     * @return string The translated message, with placeholders for the name, the year of the declaration,
+     *                the requested year and the source
+     */
+    private function doctorDeclaredMessage(GrammaticalGender $gender): string
+    {
+        /**translators:
+         * 1. Name of the liturgical event (a man)
+         * 2. Year in which was declared Doctor
+         * 3. Requested calendar year
+         * 4. Source of the information
+         */
+        $masculine = _('\'%1$s\' has been declared a Doctor of the Church since the year %2$d, applicable to the year %3$d (%4$s).');
+        if (GrammaticalGender::MASCULINE === $gender) {
+            return $masculine;
+        }
+
+        $msgid = '\'%1$s\' has been declared a Doctor of the Church since the year %2$d, applicable to the year %3$d (%4$s).';
+        /**translators:
+         * 1. Name of the liturgical event (a woman)
+         * 2. Year in which was declared Doctor
+         * 3. Requested calendar year
+         * 4. Source of the information
+         */
+        $feminine = pgettext('(SING_FEMM)', '\'%1$s\' has been declared a Doctor of the Church since the year %2$d, applicable to the year %3$d (%4$s).');
+
+        return $feminine === $msgid ? $masculine : $feminine;
+    }
+
+    /**
      * This function takes the list of Decrees of the Dicastery for Divine Worship and the Discipline of the Sacraments
      * which have elevated a liturgical event to the rank of Doctor of the Church and
      * updates the calendar accordingly.
@@ -3230,13 +3267,7 @@ final class CalendarHandler extends AbstractHandler
             if ($this->CalendarParams->Year >= $doctorDecreeMetadata->since_year) {
                 $existingLitEvent = $this->Cal->getLiturgicalEvent($doctorDecreeLiturgicalEvent->event_key);
                 if ($existingLitEvent !== null) {
-                    /**translators:
-                     * 1. Name of the liturgical event
-                     * 2. Year in which was declared Doctor
-                     * 3. Requested calendar year
-                     * 4. Source of the information
-                     */
-                    $message          = _('\'%1$s\' has been declared a Doctor of the Church since the year %2$d, applicable to the year %3$d (%4$s).');
+                    $message          = $this->doctorDeclaredMessage($doctorDecreeLiturgicalEvent->gender);
                     $this->Messages[] = sprintf(
                         $message,
                         '<i>' . $existingLitEvent->name . '</i>',

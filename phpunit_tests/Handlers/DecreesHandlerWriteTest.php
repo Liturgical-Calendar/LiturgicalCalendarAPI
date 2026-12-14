@@ -366,6 +366,7 @@ final class DecreesHandlerWriteTest extends AbstractHandlerTestCase
                 'event_key' => 'StTest',
                 'common'    => ['Proper'],
                 'calendar'  => 'GENERAL ROMAN',
+                'gender'    => 'feminine',
             ],
             'metadata'         => [
                 'action'     => 'makeDoctor',
