@@ -1,0 +1,222 @@
+<?php
+
+declare(strict_types=1);
+
+namespace LiturgicalCalendar\Tests;
+
+use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\TestCase;
+
+/**
+ * The Christmas weekdays read the First Letter of John in course, and every locale reads the same passage.
+ *
+ * `feriale_tempus_nativitatis/en.json` once held the readings of the Monday after Epiphany at 5 January
+ * (`1 John 3:22-24; 4:1-6`, `Matthew 4:12-17, 23-25`) while 4 January was empty (#979). The schema accepts
+ * any well-formed string and `LectionaryCorpusTest` compares key sets, so nothing noticed. Two properties of
+ * the Ordo Lectionum Missae (1981, nn. 204-217) would have:
+ *
+ * - **The course is continuous.** From 29 December to 5 January, and again from 7 to 12 January after
+ *   Epiphany, each day's first reading starts at the verse after the previous day's ends. The two series are
+ *   checked separately: 6 and 7 January before Epiphany (1 John 5) sit outside both.
+ * - **The locales agree.** A day's first reading starts at the same chapter and verse in every locale that
+ *   fills it. Verse divisions within 1 John do not differ between the Vulgate and the Hebrew-numbered Bibles.
+ *
+ * An empty entry breaks the chain (the next day is compared with nothing), so a missing day is #712's
+ * business, not this test's; the cross-locale check still covers the day after it. A filled entry this test
+ * cannot read fails it, rather than being skipped: a skipped `3:22-24; 4:1-6` is how a first draft of this
+ * test passed on the data it was written to catch.
+ */
+#[CoversNothing]
+final class LectionaryChristmasWeekdaysTest extends TestCase
+{
+    private const string FOLDER = 'jsondata/sourcedata/rite/roman/lectionary/feriale_tempus_nativitatis';
+
+    /** @var array<string, list<string>> each series of keys, in calendar order */
+    private const array SERIES = [
+        'before Epiphany'            => [
+            'ChristmasWeekdayDec29',
+            'ChristmasWeekdayDec30',
+            'ChristmasWeekdayDec31',
+            'ChristmasWeekdayJan2',
+            'ChristmasWeekdayJan3',
+            'ChristmasWeekdayJan4',
+            'ChristmasWeekdayJan5',
+        ],
+        'after Epiphany, by date'    => [
+            'DayAfterEpiphanyJan7',
+            'DayAfterEpiphanyJan8',
+            'DayAfterEpiphanyJan9',
+            'DayAfterEpiphanyJan10',
+            'DayAfterEpiphanyJan11',
+            'DayAfterEpiphanyJan12',
+        ],
+        'after Epiphany, by weekday' => [
+            'DayAfterEpiphanyMonday',
+            'DayAfterEpiphanyTuesday',
+            'DayAfterEpiphanyWednesday',
+            'DayAfterEpiphanyThursday',
+            'DayAfterEpiphanyFriday',
+            'DayAfterEpiphanySaturday',
+        ],
+    ];
+
+    /** @return array<string, array<string, string>> locale => event_key => first_reading */
+    private static function firstReadings(): array
+    {
+        $dir = dirname(__DIR__) . '/' . self::FOLDER;
+        $out = [];
+        foreach (glob($dir . '/*.json') ?: [] as $file) {
+            $data = json_decode((string) file_get_contents($file), true, 512, JSON_THROW_ON_ERROR);
+            if (!is_array($data)) {
+                continue;
+            }
+            $locale = basename($file, '.json');
+            foreach ($data as $key => $entry) {
+                if (is_array($entry) && isset($entry['first_reading']) && is_string($entry['first_reading'])) {
+                    $out[$locale][(string) $key] = $entry['first_reading'];
+                }
+            }
+        }
+        ksort($out);
+        return $out;
+    }
+
+    /**
+     * Start and end of a 1 John citation in any locale's style: `1 John 2:29-3:6`, `1 Giovanni 3, 22–4, 6`,
+     * `1 Iv 3,7-10`. Verse letters are dropped. Null for an empty value or one this cannot read.
+     *
+     * @return array{start: array{int, int}, end: array{int, int}}|null
+     */
+    private static function span(string $citation): ?array
+    {
+        $citation = trim($citation);
+        if ('' === $citation) {
+            return null;
+        }
+        $rest = preg_replace('/^(?:I|1)\.?\s+\S+\s+/u', '', $citation);
+        if (null === $rest || $rest === $citation) {
+            return null;
+        }
+        $rest     = preg_replace('/[a-z]/', '', str_replace([':', ' ', '–', '—'], [',', '', '-', '-'], $rest)) ?? '';
+        $segments = explode(';', $rest);
+        $first    = self::segment($segments[0], null);
+        if (null === $first) {
+            return null;
+        }
+        // `3:22-24; 4:1-6`: the reading starts where the first part starts and ends where the last part ends.
+        $last = self::segment($segments[count($segments) - 1], $first['start'][0]);
+        if (null === $last) {
+            return null;
+        }
+        $start = $first['start'];
+        $end   = $last['end'];
+        return ['start' => $start, 'end' => $end];
+    }
+
+    /**
+     * One `;`-separated part: `2,29-3,6`, `3,7-10`, `4,1-6`, or a bare `5-8` continuing chapter $chapter.
+     *
+     * @return array{start: array{int, int}, end: array{int, int}}|null
+     */
+    private static function segment(string $part, ?int $chapter): ?array
+    {
+        $bounds = explode('-', $part, 2);
+        if (1 === preg_match('/^(\d+),(\d+)$/', $bounds[0], $s)) {
+            $start = [(int) $s[1], (int) $s[2]];
+        } elseif (null !== $chapter && 1 === preg_match('/^(\d+)$/', $bounds[0], $s)) {
+            $start = [$chapter, (int) $s[1]];
+        } else {
+            return null;
+        }
+        if (!isset($bounds[1])) {
+            return ['start' => $start, 'end' => $start];
+        }
+        if (1 === preg_match('/^(\d+),(\d+)$/', $bounds[1], $e)) {
+            return ['start' => $start, 'end' => [(int) $e[1], (int) $e[2]]];
+        }
+        if (1 === preg_match('/^(\d+)$/', $bounds[1], $e)) {
+            return ['start' => $start, 'end' => [$start[0], (int) $e[1]]];
+        }
+        return null;
+    }
+
+    /** @return array<string, array{string}> */
+    public static function locales(): array
+    {
+        $out = [];
+        foreach (array_keys(self::firstReadings()) as $locale) {
+            $out[$locale] = [$locale];
+        }
+        return $out;
+    }
+
+    #[DataProvider('locales')]
+    public function testEachSeriesReadsFirstJohnInCourse(string $locale): void
+    {
+        $readings = self::firstReadings()[$locale];
+        $breaks   = [];
+        $checked  = 0;
+
+        foreach (self::SERIES as $series => $keys) {
+            $previous = null;
+            foreach ($keys as $key) {
+                $span = self::span($readings[$key] ?? '');
+                if (null === $span && '' !== trim($readings[$key] ?? '')) {
+                    $breaks[] = "{$key} ({$series}): cannot read \"{$readings[$key]}\" as a 1 John citation";
+                }
+                if (null !== $span && null !== $previous) {
+                    // The verse after the previous day's last, or the first verse of the next chapter.
+                    $next = [$previous['span']['end'][0], $previous['span']['end'][1] + 1];
+                    if ($span['start'] !== $next && $span['start'] !== [$previous['span']['end'][0] + 1, 1]) {
+                        $breaks[] = sprintf(
+                            '%s (%s): %s follows %s (%s)',
+                            $key,
+                            $series,
+                            $readings[$key],
+                            $previous['key'],
+                            $readings[$previous['key']]
+                        );
+                    }
+                    ++$checked;
+                }
+                $previous = null === $span ? null : ['key' => $key, 'span' => $span];
+            }
+        }
+
+        $this->assertSame([], $breaks, "{$locale}: the 1 John course breaks at:\n" . implode("\n", $breaks));
+        if (0 === $checked) {
+            $this->markTestSkipped("{$locale} fills no two consecutive days of either series.");
+        }
+    }
+
+    public function testEveryLocaleStartsEachDayAtTheSameVerse(): void
+    {
+        $all       = self::firstReadings();
+        $conflicts = [];
+        $compared  = 0;
+
+        foreach (self::SERIES as $keys) {
+            foreach ($keys as $key) {
+                $starts = [];
+                foreach ($all as $locale => $readings) {
+                    $span = self::span($readings[$key] ?? '');
+                    if (null !== $span) {
+                        $starts[$locale] = implode(':', $span['start']);
+                    }
+                }
+                if (count(array_unique($starts)) > 1) {
+                    $conflicts[] = $key . ': ' . implode(', ', array_map(
+                        static fn (string $l, string $s): string => "{$l} {$s}",
+                        array_keys($starts),
+                        $starts
+                    ));
+                }
+                $compared += count($starts) > 1 ? 1 : 0;
+            }
+        }
+
+        $this->assertSame([], $conflicts, "Locales disagree on where the day's reading starts:\n" . implode("\n", $conflicts));
+        $this->assertGreaterThan(10, $compared, 'Too few days are filled in two or more locales for this test to mean anything.');
+    }
+}
