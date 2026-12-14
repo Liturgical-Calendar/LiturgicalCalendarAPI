@@ -288,4 +288,70 @@ final class LectionaryCorpusTest extends TestCase
             "Lectionary entries repeat one Mass's readings for both the vigil and the day:\n" . implode("\n", $failures)
         );
     }
+
+    /**
+     * The English, Italian and French sanctorale must name the same gospel book for each celebration.
+     *
+     * Verse numbering can legitimately differ between translations, but the book cannot. St Justin Martyr's
+     * English gospel was `Mark 12:1-12`, the Monday of week 9, while every other locale had his proper
+     * Matthew 5:13-19 (#1098). Entries with an empty or unrecognised gospel are skipped; the comparison count
+     * is asserted so the guard cannot go green by comparing nothing.
+     */
+    public function testTheSanctoraleGospelsNameTheSameBookInEveryLocale(): void
+    {
+        $books  = [
+            'Matthew'  => 'Mt',
+            'Mark'     => 'Mk',
+            'Luke'     => 'Lk',
+            'John'     => 'Jn',
+            'Matteo'   => 'Mt',
+            'Marco'    => 'Mk',
+            'Luca'     => 'Lk',
+            'Giovanni' => 'Jn',
+            'Matthieu' => 'Mt',
+            'Marc'     => 'Mk',
+            'Luc'      => 'Lk',
+            'Jean'     => 'Jn',
+        ];
+        $bookOf = static function (mixed $gospel) use ($books): ?string {
+            if (!is_string($gospel) || 1 !== preg_match('/^\s*(\p{L}+)\s/u', $gospel, $m)) {
+                return null;
+            }
+            return $books[$m[1]] ?? null;
+        };
+
+        $folder = dirname(__DIR__) . '/jsondata/sourcedata/rite/roman/lectionary/sanctorum/';
+        /** @var array<string, array<string, mixed>> $byLocale */
+        $byLocale = [];
+        foreach (['en', 'it', 'fr'] as $locale) {
+            $contents = file_get_contents($folder . $locale . '.json');
+            $this->assertIsString($contents);
+            /** @var array<string, mixed> $data */
+            $data              = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+            $byLocale[$locale] = $data;
+        }
+
+        $failures = [];
+        $compared = 0;
+        foreach ($byLocale['en'] as $key => $entry) {
+            $english = is_array($entry) ? $bookOf($entry['gospel'] ?? null) : null;
+            if (null === $english) {
+                continue;
+            }
+            foreach (['it', 'fr'] as $locale) {
+                $other = $byLocale[$locale][$key] ?? null;
+                $book  = is_array($other) ? $bookOf($other['gospel'] ?? null) : null;
+                if (null === $book) {
+                    continue;
+                }
+                $compared++;
+                if ($book !== $english) {
+                    $failures[] = sprintf('%s: en names %s, %s names %s', $key, $english, $locale, $book);
+                }
+            }
+        }
+
+        $this->assertGreaterThan(100, $compared, 'The sanctorale gospels must actually be compared.');
+        $this->assertSame([], $failures, "Sanctorale gospels that disagree on the book:\n" . implode("\n", $failures));
+    }
 }
