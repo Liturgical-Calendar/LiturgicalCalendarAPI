@@ -529,17 +529,6 @@
       </xs:extension>
     </xs:complexContent>
   </xs:complexType>
-  <xs:complexType name="ReadingsSeasonalType" mixed="true">
-    <xs:complexContent>
-      <xs:extension base="cl:ReadingsType">
-        <xs:sequence>
-          <xs:element name="OutsideEasterSeason" type="cl:ReadingsFerialType" minOccurs="1" maxOccurs="1" />
-          <xs:element name="EasterSeason" type="cl:ReadingsFerialType" minOccurs="1" maxOccurs="1" />
-        </xs:sequence>
-        <xs:attribute name="readingsType" type="xs:string" use="required" fixed="seasonal" />
-      </xs:extension>
-    </xs:complexContent>
-  </xs:complexType>
   <xs:complexType name="ReadingsWithEveningMassType" mixed="true"><!-- e.g. Easter Sunday -->
     <xs:complexContent>
       <xs:extension base="cl:ReadingsType">
