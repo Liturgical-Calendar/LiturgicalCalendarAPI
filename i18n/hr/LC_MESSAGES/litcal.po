@@ -8,10 +8,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-14 11:49+0000\n"
-"PO-Revision-Date: 2026-09-22 15:37+0000\n"
-"Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
+"PO-Revision-Date: 2026-12-14 14:54+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Croatian <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/hr/>\n"
 "Language: hr\n"
@@ -1160,13 +1160,13 @@ msgstr ""
 #.  4. Source of the information
 #.
 #: src/Handlers/CalendarHandler.php:3234
-#, fuzzy, php-format
+#, php-format
 msgctxt "(SING_FEMM)"
 msgid ""
 "'%1$s' has been declared a Doctor of the Church since the year %2$d, "
 "applicable to the year %3$d (%4$s)."
 msgstr ""
-"'%1$s' je proglašen naučiteljem Crkve od godine %2$d, što vrijedi za godinu "
+"'%1$s' proglašena je Učiteljicom Crkve od godine %2$d, primjenjivo za godinu "
 "%3$d (%4$s)."
 
 #. translators:
