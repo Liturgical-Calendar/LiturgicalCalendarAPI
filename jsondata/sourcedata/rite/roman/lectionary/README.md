@@ -208,6 +208,21 @@ used as the Hebrew ground truth the converted numbers were derived from, cross-c
 against `en`. That cross-check is what surfaced the three `en` leaves listed above. If `hr` ever
 turns out not to be bare Hebrew, the converted numbers — not just `hr`'s own — would need revisiting.
 
+**`hr` follows the *Ordo lectionum Missae* (1981) and the CEI lectionaries, pending a Croatian source (#1126).** Its
+empty fields were filled from `it`, written in `hr`'s own form (`Mal 3,1-4`, `Usp.` for *cf.*, an en dash for a span
+across chapters). Every `hr` citation was then checked against the OLM at chapter and verse level, and where the OLM and
+the CEI book differ by a verse, `hr` follows the OLM:
+
+- the OLM's own verse numbering (Vulgate) for Sirach and Wisdom, where an English or Croatian Bible may number
+  differently;
+- no acclamation where the OLM prints the text without a citation (the Second Sunday of Lent, all three years).
+
+`hr`'s responsorial psalms stay as the corpus wrote most of them, a bare Hebrew number (`Ps 34`): `it` records no psalm
+verses, and that leaves no verified source for them. Canticles carry verses as `it` records them, or as the OLM
+records them where the two differ. If an authoritative Croatian lectionary is found and differs, the differences belong
+in a Croatian lectionary file that records only what differs, not in this one. `LectionaryCroatianCitationFormTest` pins
+`hr`'s form.
+
 ## The lint
 
 `composer lint:lectionary-psalms` (`scripts/lint-lectionary-psalms.php`) walks every `{locale}.json`
