@@ -92,6 +92,22 @@ final class LitCalItemMakePatronTest extends TestCase
         self::assertContains($translations['StCatherineSiena'], $names);
     }
 
+    public function testTranslationsMustNameEveryRowInEveryLocale(): void
+    {
+        $it       = Utilities::jsonFileToObject(strtr(JsonData::NATIONAL_CALENDAR_FILE->path(), ['{nation}' => 'IT']));
+        $complete = (object) self::italianNames();
+        $it->i18n = (object) ['it_IT' => $complete];
+        self::assertInstanceOf(NationalData::class, NationalData::fromObject(clone $it));
+
+        $missing = clone $complete;
+        unset($missing->StCatherineSiena_1970);
+        $it->i18n = (object) ['it_IT' => $missing];
+
+        $this->expectException(\ValueError::class);
+        $this->expectExceptionMessage('translation for event key StCatherineSiena_1970 not found in locale it_IT');
+        NationalData::fromObject($it);
+    }
+
     private static function italy(): NationalData
     {
         $it = Utilities::jsonFileToObject(strtr(JsonData::NATIONAL_CALENDAR_FILE->path(), ['{nation}' => 'IT']));

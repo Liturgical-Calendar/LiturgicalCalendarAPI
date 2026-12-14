@@ -1265,6 +1265,24 @@ final class RegionalDataHandlerTest extends AbstractHandlerTestCase
         return $calendar;
     }
 
+    /**
+     * A row's name must be in every locale the write sends: Italy's 1970 patron row is named under its own
+     * `name_key`, and storing a payload without that name would break every later Italian calendar.
+     */
+    public function testPatchNationalCalendarRefusesARowWhoseNameKeyHasNoTranslation(): void
+    {
+        $payload = self::shippedNationalCalendarPayload('IT');
+        self::assertIsArray($payload['i18n']['it_IT']);
+        self::assertArrayHasKey('StCatherineSiena_1970', $payload['i18n']['it_IT'], 'Fixture precondition: IT names its 1970 patron row.');
+        unset($payload['i18n']['it_IT']['StCatherineSiena_1970']);
+
+        $this->expectException(UnprocessableContentException::class);
+        $this->expectExceptionMessage('StCatherineSiena_1970');
+
+        ( new RegionalDataHandler(['nation', 'IT']) )
+            ->handle($this->requestFor('PATCH', '/data/nation/IT', ['Accept-Language' => 'it-IT'], $payload));
+    }
+
     /** Croatian is not (yet) official, but HR already declared it: an update must not lose the calendar. */
     public function testPatchNationalCalendarKeepsALocaleItAlreadyDeclares(): void
     {

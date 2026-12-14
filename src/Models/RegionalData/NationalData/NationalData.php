@@ -4,6 +4,7 @@ namespace LiturgicalCalendar\Api\Models\RegionalData\NationalData;
 
 use LiturgicalCalendar\Api\Models\AbstractJsonSrcData;
 use LiturgicalCalendar\Api\Models\Metadata\MetadataNationalCalendarSettings;
+use LiturgicalCalendar\Api\Models\LitCalItem;
 use LiturgicalCalendar\Api\Models\LitCalItemCollection;
 use LiturgicalCalendar\Api\Models\RegionalData\Translations;
 
@@ -100,6 +101,42 @@ final class NationalData extends AbstractJsonSrcData
         if (implode(',', $i18nProps) !== implode(',', $declaredLocales)) {
             throw new \ValueError('keys of i18n parameter must be the same as the values of metadata.locales');
         }
+
+        // Every row that takes its name from the i18n files must find it in each locale: a key missing from one
+        // locale would otherwise be stored, and every later calendar in that locale would fail on it.
+        foreach (get_object_vars($i18n) as $locale => $translations) {
+            if (false === $translations instanceof \stdClass) {
+                throw new \ValueError("translations for locale {$locale} must be an object");
+            }
+            foreach ($this->litcal as $litcalItem) {
+                $nameKey = self::nameKeyOf($litcalItem);
+                if (null !== $nameKey && false === property_exists($translations, $nameKey)) {
+                    throw new \ValueError("translation for event key {$nameKey} not found in locale {$locale}");
+                }
+            }
+        }
+    }
+
+    /**
+     * The key under which a row's name is found in the i18n files, or null for a row that takes no name from them.
+     *
+     * A makePatron row may name its event under a key of its own (`name_key`); other name-bearing rows use the
+     * event_key.
+     */
+    private static function nameKeyOf(LitCalItem $litcalItem): ?string
+    {
+        $event = $litcalItem->liturgical_event;
+        if ($event instanceof LitCalItemMakePatron) {
+            return $event->nameKey();
+        }
+        if (
+            $event instanceof LitCalItemCreateNewFixed
+            || $event instanceof LitCalItemCreateNewMobile
+            || $event instanceof LitCalItemSetPropertyName
+        ) {
+            return $litcalItem->getEventKey();
+        }
+        return null;
     }
 
     /**
@@ -137,20 +174,14 @@ final class NationalData extends AbstractJsonSrcData
     public function setNames(array $translations): void
     {
         foreach ($this->litcal as $litcalItem) {
-            if (
-                $litcalItem->liturgical_event instanceof LitCalItemCreateNewFixed
-                || $litcalItem->liturgical_event instanceof LitCalItemCreateNewMobile
-                || $litcalItem->liturgical_event instanceof LitCalItemMakePatron
-                || $litcalItem->liturgical_event instanceof LitCalItemSetPropertyName
-            ) {
-                $nameKey = $litcalItem->liturgical_event instanceof LitCalItemMakePatron
-                    ? $litcalItem->liturgical_event->nameKey()
-                    : $litcalItem->getEventKey();
-                if (false === array_key_exists($nameKey, $translations)) {
-                    throw new \ValueError('translation for event key ' . $nameKey . ' not found, available translations: ' . implode(',', array_keys($translations)));
-                }
-                $litcalItem->setName($translations[$nameKey]);
+            $nameKey = self::nameKeyOf($litcalItem);
+            if (null === $nameKey) {
+                continue;
             }
+            if (false === array_key_exists($nameKey, $translations)) {
+                throw new \ValueError('translation for event key ' . $nameKey . ' not found, available translations: ' . implode(',', array_keys($translations)));
+            }
+            $litcalItem->setName($translations[$nameKey]);
         }
     }
 
