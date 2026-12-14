@@ -193,6 +193,36 @@ final class RegionalDataHandlerTest extends AbstractHandlerTestCase
     }
 
     /**
+     * A national makePatron row with a `name_key` is named from that key, not from its event_key, so the
+     * editor shows each of Italy's two St Catherine rows its own name: without the Doctor title until 1970,
+     * with it from 1971.
+     */
+    public function testGetNationalCalendarNamesARowByItsNameKey(): void
+    {
+        $response = ( new RegionalDataHandler(['nation', 'IT']) )
+            ->handle($this->requestFor('GET', '/data/nation/IT', ['Accept-Language' => 'it-IT']));
+
+        self::assertSame(200, $response->getStatusCode());
+        $body = $this->decodeJsonBody($response);
+        self::assertIsArray($body['litcal'] ?? null);
+
+        $names = [];
+        foreach ($body['litcal'] as $row) {
+            self::assertIsArray($row);
+            self::assertIsArray($row['liturgical_event'] ?? null);
+            self::assertIsArray($row['metadata'] ?? null);
+            if ('StCatherineSiena' === ( $row['liturgical_event']['event_key'] ?? null )) {
+                $names[$row['metadata']['since_year']] = $row['liturgical_event']['name'] ?? null;
+            }
+        }
+
+        self::assertSame([
+            1939 => "Santa Caterina da Siena, vergine, patrona d'Italia",
+            1971 => "Santa Caterina da Siena, vergine e dottore della Chiesa, patrona d'Italia",
+        ], $names);
+    }
+
+    /**
      * Issue #786: /data reads the rite's own partition of the source tree. Before the
      * rite segment existed, the Ambrosian diocesan calendars were unreachable — the
      * handler could only resolve Roman-only JsonData constants, so this was a 404.
