@@ -4,6 +4,42 @@ This folder holds the rite-level Roman lectionary readings, one file per section
 `dominicale_et_festivum_A`/`_B`/`_C`, `feriale_tempus_*`, `feriale_per_annum_*`), each keyed by
 `event_key` and holding one `{locale}.json` per supported locale (`en`, `hr`, `it`, `fr`, `nl`, `la`).
 
+## Readings that depend on the Sunday cycle
+
+The weekday and sanctorale sections are not divided by Sunday cycle, but a few of their entries still change with it. The Ordo
+Lectionum Missae gives them another reading in the year when the Sunday has just read their own, or gives them one gospel per
+year. Such an entry holds one full set of readings per year under `year_a`, `year_b` and `year_c` (`CommonDef.json`
+`ReadingsByCycle`), each of the shape the entry would otherwise have: ferial in the weekday sections, festive for the
+Transfiguration. All three years carry every field, even those that do not change, and they must have the same shape.
+
+```json
+"AdventWeekday1Monday": {
+    "year_a": { "first_reading": "Isaiah 4:2-6", "responsorial_psalm": "…", "gospel_acclamation": "…", "gospel": "…" },
+    "year_b": { "first_reading": "Isaiah 2:1-5", "responsorial_psalm": "…", "gospel_acclamation": "…", "gospel": "…" },
+    "year_c": { "first_reading": "Isaiah 2:1-5", "responsorial_psalm": "…", "gospel_acclamation": "…", "gospel": "…" }
+}
+```
+
+The calendar resolves the entry to the year of the **liturgical** year the event falls in, which begins on the First Sunday of
+Advent (so Monday of the 1st week of Advent always takes the year that is just beginning), the same way it chooses the Sunday
+lectionary. The weekday Year I/II choice is unaffected: in `feriale_per_annum_I` and `_II` the entry is keyed by cycle within each
+of those files. Output stays flat. The shape is a SOURCE shape only: `SourceReadings` admits it and the output `Readings` does
+not. The `/lectionary` route serves the entry verbatim, and a temporale write accepts it wherever it accepts one set of readings.
+
+| entry                  | section(s)                     | what changes                          | source                                    |
+| ---------------------- | ------------------------------ | ------------------------------------- | ----------------------------------------- |
+| `AdventWeekday1Monday` | `feriale_tempus_adventus`      | first reading: Is 4:2-6 in Year A     | OLM 175; CEI *Tempi forti*                |
+| `LentWeekday5Monday`   | `feriale_tempus_quadragesimae` | gospel: Jn 8:12-20 in Year C          | OLM 251; CEI also changes the acclamation |
+| `EasterWeekday4Monday` | `feriale_tempus_paschatis`     | gospel: Jn 10:11-18 in Year A         | OLM 279; CEI *Tempi forti*                |
+| `OrdWeekday18Monday`   | `feriale_per_annum_I`, `_II`   | gospel: Mt 14:22-36 in Year A         | OLM 407; CEI also changes the acclamation |
+| `OrdWeekday18Tuesday`  | `feriale_per_annum_I`, `_II`   | gospel: Mt 15:1-2, 10-14 in Year A    | OLM 408; CEI also changes the acclamation |
+| `Transfiguration`      | `sanctorum`                    | gospel: Mt 17 (A), Mk 9 (B), Lk 9 (C) | OLM 614; CEI *Santi*                      |
+
+Where the OLM makes the change optional (*vel, ad libitum*), the entry records the reading it names for that year. `en` follows
+the OLM, which keeps one acclamation for all three years; `it` follows the CEI books, which also change the acclamation of
+`LentWeekday5Monday` (Year C: Gv 8, 12), `OrdWeekday18Monday` (Year A: Gv 1, 49b) and `OrdWeekday18Tuesday` (Year A: Cf. At 16,
+14b). These six are every entry the OLM and the printed CEI books mark as changing with the Sunday cycle.
+
 ## Psalm numbering convention (#973)
 
 The Psalter is numbered two incompatible ways — Hebrew/Masoretic and Greek/Vulgate — and a locale's
@@ -41,8 +77,12 @@ same psalm as the books, cannot be misread as the other numbering, and is the fo
 client fetching an `es` citation from a Hebrew-numbered Bible takes the leading number; the verse numbers
 are the same in both.
 
-The parenthetical is **omitted where the two numberings coincide**: Ps 1–8 and Ps 148–150. CEI
-prints a bare `Sal 5` for 7 September 2026, confirming the rule.
+The parenthetical is written **if and only if the two numbers differ**. Where they coincide the psalm is
+cited bare, and a gloss that repeats the number (`147 (147)`, `9 (9)`) is refused. They coincide for
+Ps 1–8, Hebrew 9 (Vulgate 9 is Hebrew 9–10, so the number is the same), Hebrew 147:12-20 (Vulgate 147)
+and Ps 148–150. CEI prints a bare `Sal 5` for 7 September 2026, and a bare `Sal 147`, as the rule
+expects. Hebrew 147 splits by verse, so where the Hebrew number leads (`nl`, `es`) a bare `147` needs
+its verses to say which half it is; a Vulgate `147` is only ever Hebrew 147:12-20.
 
 The Latin finding is the load-bearing one. The 1987 Latin lectionary prints bare Vulgate numbers,
 proven by its incipits:
@@ -73,16 +113,25 @@ omitted in the aligned range (1–8, 148–150), as for every other glossed loca
 
 Deterministic except in two zones, which depend on the verse range:
 
-| Hebrew               | Vulgate   |
-|----------------------|-----------|
-| 1–8                  | same      |
-| 9–10                 | 9         |
-| 11–113               | −1        |
-| 114–115              | 113       |
-| 116:1-9 / 116:10-19  | 114 / 115 |
-| 117–146              | −1        |
-| 147:1-11 / 147:12-20 | 146 / 147 |
-| 148–150              | same      |
+| Hebrew               | Vulgate     |
+|----------------------|-------------|
+| 1–8                  | same        |
+| 9–10                 | 9           |
+| 11–113               | −1          |
+| 114 / 115            | 113A / 113B |
+| 116:1-9 / 116:10-19  | 114 / 115   |
+| 117–146              | −1          |
+| 147:1-11 / 147:12-20 | 146 / 147   |
+| 148–150              | same        |
+
+Vulgate 113 joins Hebrew 114 and 115. The lectionaries that number by the Vulgate name its two halves
+with a letter, each with the Hebrew psalm's own verse numbers: the *Ordo Lectionum Missae* prints
+`Ps 113 A, 1-2. 3-4. 5-6` and `Ps 113 B, 3-4. 5-6. 7ab-8. 9-10`, CEI `Sal 113A (114)` and
+`Sal 113B (115)`. The corpus writes the letter on the Vulgate number, wherever it stands:
+`Salmo 113B (115)` in `it`, `Psaume 113B (115)` in `fr`, `Psalmo 113B (115)` in `la`,
+`Psalm 115 (113B)` in `nl` and `Salmo 115 (113B)` in `es`. `en` and `hr`, bare
+Hebrew, write `114` and `115`. The lint refuses a bare `113` for either, a letter that does not match
+the Hebrew number, and a letter on any other number.
 
 `Ps 116` and `Ps 147` are the two exceptions: whether a citation of either maps to the first or the
 second Vulgate value depends on which verses are cited, not on the psalm number alone. A whole-psalm
@@ -108,6 +157,10 @@ Hebrew Ps 23 ("The LORD is my shepherd") from each version:
 | `DRB`     | en   | Vulgate           | the Vulgate number; its verse numbering is not the lectionary's, so avoid it   |
 | `VGCL`    | la   | Vulgate           | the Vulgate number; its verse numbering is not the lectionary's, so avoid it   |
 
+BibleGet does not read a half letter: in `Sal113B(115),3-4` the `B` is taken for the start of a book
+name and the query fails. Send the Hebrew number alone with the same verses (`Sal115,3-4`), since the
+halves keep Hebrew 114's and 115's verse numbers.
+
 BibleGet serves no `fr`, `nl` or `hr` Bible. In the aligned range (Ps 1–8, 148–150) there is one number
 and it is sent as is.
 
@@ -118,8 +171,10 @@ mapping a citation onto the edition clamps the end of a range to the chapter's l
 (`/metadata/versionindex`, or the error-13 detail) and uses these equivalences:
 
 - `NABRE` Ps 2 has 11 verses: NABRE emends Hebrew vv. 11b–12a and prints Hebrew vv. 11–12 as its v. 11.
-  **`ChristmasWeekdayJan5`** cites `Psalm 2:7bc-8, 10-12a`; from `NABRE`, request `Ps2:7-8,10-11` for
-  the same text. A query naming 2:12 fails outright. This is the only case a citation reaches.
+  The US lectionary's psalm for the Monday after Epiphany is `Psalm 2:7bc-8, 10-12a`; from `NABRE`,
+  request `Ps2:7-8,10-11` for the same text. A query naming 2:12 fails outright. No citation in the
+  corpus reaches 2:12 at present: `en` once carried that psalm at `ChristmasWeekdayJan5` by mistake
+  (#979), and its `DayAfterEpiphany` entries cite the bare `Psalm 2`.
 - `NVBSE` follows vatican.va's Nova Vulgata, which joins some verses to the one before: Hebrew Ps 12:9
   is NVBSE 12:8, 44:27 is 44:26, 60:13 is 60:12 and 60:14 is 60:13, 150:6 is 150:5; Hebrew 94:23 is
   NVBSE 94:23-24; Hebrew 72:20 has no NVBSE equivalent. No citation reaches those verses. Whether the
@@ -138,12 +193,11 @@ printed lectionaries to **Vulgate 147** — the *Lauda, Ierusalem* half of the H
 | `DayAfterEpiphanyFriday` | [AELF, 10 January 2025](https://www.aelf.org/2025-01-10/romain/messe)       | `147 (147B), 12-13, 14-15, 19-20`                 |
 | `DayAfterEpiphanyJan11`  | [CEI, 11 January 2025](https://www.chiesacattolica.it/liturgia-del-giorno/) | `Dal Sal 147` (*Celebra il Signore, Gerusalemme*) |
 
-Because Hebrew 147:12-20 and Vulgate 147 carry the **same** number, `it` records these as CEI prints
-them, a bare `Salmo 147`, just as CEI prints `Sal 2` or `Sal 5` where the two numberings agree.
-`fr`/`nl` keep `Psaume 147 (147)` / `Psalm 147 (147)`: the gloss is redundant but not wrong, and it is
-what the convention rule produces, since the aligned range where the gloss is dropped is 1–8 and
-148–150 and 147 is not in it. The citations still carry no verses, so the lint continues to count
-them among its skips.
+Because Hebrew 147:12-20 and Vulgate 147 carry the **same** number, every locale cites them bare:
+`it` as CEI prints them (`Salmo 147`, without verses, like every Italian psalm), the others with the
+verses the *Ordo Lectionum Missae* gives (nn. 209 and 216: `Ps 147, 12-13. 14-15. 19-20`), so a
+Hebrew-leading `nl` citation says which half of Hebrew 147 it is. They used to be glossed
+`Psaume 147 (147)` / `Psalmo 147 (147)` / `Psalm 147 (147)` with no verses, which the rule now refuses.
 
 ### Findings this conversion turned up, and what was done with each
 
@@ -180,15 +234,19 @@ them among its skips.
   `nl` `;43 (42):3,4`, in all three `dominicale_et_festivum_*` sections. **A continuation reference
   follows exactly the same rule as the leading one** — that is now the corpus convention, and the
   lint enforces it (see below).
-- **`fr`'s year C row for that feast is a verbatim duplicate of its own year B row** — first
-  reading, psalm, second reading and gospel are all year B's. Pre-existing and a reading-level
-  defect, not a numbering one, so it is **left alone**; its psalm was renumbered from year B's
-  Hebrew (`Psaume 109 (110)`) rather than from `hr`'s year C value, which would have left the row
-  internally contradictory.
-- **`en`'s `ChristmasWeekdayJan5` row holds a different day's readings** than every other locale
+- **`fr`'s year C row for that feast was a verbatim duplicate of its own year B row** — first
+  reading, psalm, second reading and gospel were all year B's. A reading-level defect, left alone
+  here; its psalm was renumbered from year B's Hebrew (`Psaume 109 (110)`) rather than from `hr`'s
+  year C value, which would have left the row internally contradictory. #978 replaced the whole row
+  with year C's, psalm included (`Psaume 22 (23):2-3,5,6`), from the Congregation's lectionary for
+  the feast (*Notitiae* 551-552, 2012, pp. 354-362). The same issue found the Easter Vigil gospel
+  was Luke 24:1-12 in every year in `fr`, `it`, `la` and `nl`; `phpunit_tests/LectionaryYearCycleTest.php`
+  now catches a row that repeats one year's reading where the references vary it.
+- **`en`'s `ChristmasWeekdayJan5` row held a different day's readings** than every other locale
   (`1 John 3:22—4:6` with `Matthew 4:12-17, 23-25`, against `hr`'s `1 Iv 3,11-21` / `Ps 100` /
-  `Iv 1,43-51`). Also a reading-level defect and **left alone**; no other locale carries a citation
-  at that leaf, so nothing is derived from it.
+  `Iv 1,43-51`). A reading-level defect, left alone here and corrected in #979 from the *Ordo
+  Lectionum Missae* (nn. 205, 207, 208), which also filled `en`'s empty 2 and 4 January.
+  `phpunit_tests/LectionaryChristmasWeekdaysTest.php` now guards the 1 John course of these days.
 
 ### Croatian (`hr`): open question
 
@@ -204,6 +262,32 @@ Hebrew: `hr` carries a citation at every leaf where `it`, `fr`, `nl` or `la` car
 used as the Hebrew ground truth the converted numbers were derived from, cross-checked leaf by leaf
 against `en`. That cross-check is what surfaced the three `en` leaves listed above. If `hr` ever
 turns out not to be bare Hebrew, the converted numbers — not just `hr`'s own — would need revisiting.
+
+**`hr` follows the *Ordo lectionum Missae* (1981) and the CEI lectionaries, pending a Croatian source (#1126).** Its
+empty fields were filled from `it`, written in `hr`'s own form (`Mal 3,1-4`, `Usp.` for *cf.*, an en dash for a span
+across chapters). Every `hr` citation was then checked against the OLM at chapter and verse level. Wherever the OLM and
+the CEI book cover different verses, half-verses included, `hr` follows the OLM, since a Croatian lectionary translates
+the OLM and not the Italian book:
+
+- the OLM's verse parts (`Mt 20,1-16a`, `Iz 12,2-3.4bcd.5-6`, `Kol 3,15a.16a`, against CEI `1-16`, `2-6`, `15a-16a`);
+- `Usp.` only where the OLM prints *cf.*, which the CEI books print far more often;
+- the OLM's own verse numbering (Vulgate) for Sirach and Wisdom, where an English or Croatian Bible may number
+  differently;
+- no acclamation where the OLM prints the text without a citation (the Second Sunday of Lent, all three years, and the
+  Tuesday of the fifth week of Lent).
+
+A citation that covers the same verses as the OLM but writes them differently (`Dn 3,52-56` for the OLM's
+`52. 53. 54. 55. 56`) is left as written. Saints for whom the OLM prints no proper readings keep the CEI book's
+choice from the Common. Values `hr` held before it was filled are left as they were, `Usp.` included, except where the
+OLM covers other verses: the Easter Vigil's second reading (`Post 22,1-2.9a.10-13.15-18`), and the acclamations of the
+Christmas weekdays that did not match it (29 December is now `Lk 2,32` and 4 January `Heb 1,1-2`; 30 December and
+5 January are empty, because the OLM prints their text without a citation).
+
+`hr`'s responsorial psalms stay as the corpus wrote most of them, a bare Hebrew number (`Ps 34`): `it` records no psalm
+verses, and that leaves no verified source for them. Canticles carry verses as `it` records them, or as the OLM
+records them where the two differ. If an authoritative Croatian lectionary is found and differs, the differences belong
+in a Croatian lectionary file that records only what differs, not in this one. `LectionaryCroatianCitationFormTest` pins
+`hr`'s form.
 
 ## The lint
 
@@ -228,3 +312,67 @@ reason it recognises foreign prefixes: a zero for a locale that should have hund
 or for a corpus that is known to hold two-psalm citations — is the signal that the matcher, or the
 file, is wrong. `runSelfTest()` pins each of these rules and fails the whole run, distinctly from a
 data violation, if any of them is relaxed.
+
+## Italian: checked against the printed CEI lectionaries
+
+Most `it` citations were first taken from the CEI website. Every `it` file has since been checked against the printed CEI
+lectionaries, so each citation now rests on two sources:
+
+| section                        | printed book                                                     |
+|--------------------------------|------------------------------------------------------------------|
+| `dominicale_et_festivum_A/B/C` | *Lezionario domenicale e festivo*, Anno A, B, C                  |
+| `feriale_per_annum_I/II`       | *Lezionario feriale, Tempo ordinario*, anno dispari / anno pari  |
+| `feriale_tempus_*`             | *Lezionario feriale, Tempi forti*                                |
+| `sanctorum`                    | *Lezionario per le celebrazioni dei santi*, which for a memorial |
+|                                | with no proper readings names its choice from the Commons        |
+
+That pass filled the fields the website had left empty, corrected the citations the books contradict, and wrote each
+`Cf.` as the book prints it. `LectionaryItalianCitationFormTest` pins the printed form of every `it` citation.
+
+Some fields stay empty on purpose:
+
+- **Memorials whose book entry names only a Common**, with no readings (for example St Juan Diego).
+- **Acclamations the book prints without a citation.**
+
+Where the book is not followed, and why:
+
+| where                                    | printed                              | recorded                    | why                                                   |
+|------------------------------------------|--------------------------------------|-----------------------------|-------------------------------------------------------|
+| Baptism of the Lord (A), acclamation     | `Mc 9, 6`                            | `Cf. Marco 9, 7`            | 9, 7 everywhere else; 9, 7 in the CEI Bible           |
+| Monday of Advent week 3, acclamation     | `Sal 85, 8`                          | `Salmo 84 (85), 8`          | the book's number is Hebrew; Vulgate is 84            |
+| acclamations from a psalm                | `Sal 117, 24` (no gloss)             | `Salmo 117 (118), 24`       | the gloss the `it` convention requires                |
+| XV Sunday (C), psalm                     | `Dal Salmo 18`                       | `Salmo 18 (19)`             | as above                                              |
+| psalms 42–43                             | `Dai Salmi 41-42 (42-43)`            | `Salmo 41 (42);42 (43)`     | the two-psalm form the lint reads                     |
+| Easter Vigil (C), second reading         | `Gen 22, 1-8`                        | `Genesi 22, 1-18`           | a misprint; Years A and B print 1-18                  |
+| Easter Vigil (B), third reading          | `Es 14, 15 - 5, 1`                   | `Esodo 14, 15 - 15, 1`      | a misprint                                            |
+| Easter Day (C), alternative 2nd reading  | `1 Cor 5, 6-8`                       | `1 Corinzi 5, 6b-8`         | Years A and B print 6b-8                              |
+| Pentecost vigil, psalm                   | a psalm after each reading           | `Salmo 103 (104)`           | one field; the book allows it after every reading     |
+
+## English: filled from the *Ordo lectionum Missae* and the CEI lectionaries
+
+The `en` fields that were empty were filled from `it`, and every filled citation was checked against the
+*Ordo lectionum Missae* (editio typica altera, 1981):
+
+- the book name and chapter come from `it`, written in the form the `en` corpus already uses;
+- every psalm verse list comes from the OLM, since `it` psalm fields carry no verses;
+- where another year's `en` value already existed for the same reading, it was copied.
+
+Where the OLM and the CEI book disagree, the OLM is followed. The one case is St John Mary Vianney's acclamation,
+which the OLM prints as `Lc 4, 18` and the CEI book as `Lc 4, 18cd`.
+
+The same fields stay empty as in `it`, for the same reasons. The cycle-dependent readings, the acclamations printed
+without a citation and the memorials that name only a Common are empty in both locales.
+
+**`en` follows the OLM and the CEI books, not a national English lectionary.** Where an English edition reads or
+numbers a passage differently, the difference belongs in that conference's own lectionary file, which records only
+what differs (#1126). Fields most likely to differ in English Bibles:
+
+- Sirach, whose numbering varies between editions (the USCCB prints `Sir 36:1, 4-5a, 10-17` where the OLM has
+  36, 1-2a.5-6.13-19);
+- Joel 3 and Isaiah 9, which the OLM numbers as the Hebrew Bible does;
+- Hosea 2;
+- the acclamation from Mark 9, which the OLM numbers 9, 6 by the Vulgate and English Bibles number 9:7 (recorded
+  as 9:7, as `it` records it).
+
+`LectionaryEnglishCitationFormTest` pins one form for every `en` citation. The fill normalized the variants the
+corpus held (`1:1,26-31a`, spaced dashes in chapter spans, `Matthew 5,3`) to that form.

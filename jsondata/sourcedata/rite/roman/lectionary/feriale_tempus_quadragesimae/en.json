@@ -169,15 +169,29 @@
         "gospel": "John 7:40-53"
     },
     "LentWeekday5Monday": {
-        "first_reading": "Daniel 13:1-9, 15-17, 19-30, 33-62|Daniel 13:41c-62",
-        "responsorial_psalm": "Psalm 23:1-3a, 3b-4, 5, 6",
-        "gospel_acclamation": "Ezekiel 33:11",
-        "gospel": "John 8:1-11"
+        "year_a": {
+            "first_reading": "Daniel 13:1-9, 15-17, 19-30, 33-62|Daniel 13:41c-62",
+            "responsorial_psalm": "Psalm 23:1-3a, 3b-4, 5, 6",
+            "gospel_acclamation": "Ezekiel 33:11",
+            "gospel": "John 8:1-11"
+        },
+        "year_b": {
+            "first_reading": "Daniel 13:1-9, 15-17, 19-30, 33-62|Daniel 13:41c-62",
+            "responsorial_psalm": "Psalm 23:1-3a, 3b-4, 5, 6",
+            "gospel_acclamation": "Ezekiel 33:11",
+            "gospel": "John 8:1-11"
+        },
+        "year_c": {
+            "first_reading": "Daniel 13:1-9, 15-17, 19-30, 33-62|Daniel 13:41c-62",
+            "responsorial_psalm": "Psalm 23:1-3a, 3b-4, 5, 6",
+            "gospel_acclamation": "Ezekiel 33:11",
+            "gospel": "John 8:12-20"
+        }
     },
     "LentWeekday5Tuesday": {
         "first_reading": "Numbers 21:4-9",
         "responsorial_psalm": "Psalm 102:2-3, 16-18, 19-21",
-        "gospel_acclamation": "",
+        "gospel_acclamation": "John 3:16",
         "gospel": "John 8:21-30"
     },
     "LentWeekday5Wednesday": {

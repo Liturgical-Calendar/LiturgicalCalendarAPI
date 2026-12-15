@@ -1,10 +1,10 @@
 {
     "AshWednesday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Gioele 2, 12-18",
+        "responsorial_psalm": "Salmo 50 (51)",
+        "second_reading": "2 Corinzi 5, 20 - 6, 2",
+        "gospel_acclamation": "Cf. Salmo 94 (95), 8ab",
+        "gospel": "Matteo 6, 1-6.16-18"
     },
     "ThursdayAfterAshWednesday": {
         "first_reading": "Deuteronomio 30, 15-20",
@@ -99,7 +99,7 @@
     "LentWeekday3Monday": {
         "first_reading": "2 Re 5, 1-15a",
         "responsorial_psalm": "Salmo 41 (42);42 (43)",
-        "gospel_acclamation": "Salmo 129 (130), 5.7",
+        "gospel_acclamation": "Cf. Salmo 129 (130), 5.7",
         "gospel": "Luca 4, 24-30"
     },
     "LentWeekday3Tuesday": {
@@ -129,7 +129,7 @@
     "LentWeekday3Saturday": {
         "first_reading": "Osea 6, 1-6",
         "responsorial_psalm": "Salmo 50 (51)",
-        "gospel_acclamation": "Salmo 94 (95), 8ab",
+        "gospel_acclamation": "Cf. Salmo 94 (95), 8ab",
         "gospel": "Luca 18, 9-14"
     },
     "LentWeekday4Monday": {
@@ -169,10 +169,24 @@
         "gospel": "Giovanni 7, 40-53"
     },
     "LentWeekday5Monday": {
-        "first_reading": "Daniele 13, 1-9.15-17.19-30.33-62|Daniele 13, 41c-62",
-        "responsorial_psalm": "Salmo 22 (23)",
-        "gospel_acclamation": "Ezechiele 33, 11",
-        "gospel": "Giovanni 8, 1-11"
+        "year_a": {
+            "first_reading": "Daniele 13, 1-9.15-17.19-30.33-62|Daniele 13, 41c-62",
+            "responsorial_psalm": "Salmo 22 (23)",
+            "gospel_acclamation": "Ezechiele 33, 11",
+            "gospel": "Giovanni 8, 1-11"
+        },
+        "year_b": {
+            "first_reading": "Daniele 13, 1-9.15-17.19-30.33-62|Daniele 13, 41c-62",
+            "responsorial_psalm": "Salmo 22 (23)",
+            "gospel_acclamation": "Ezechiele 33, 11",
+            "gospel": "Giovanni 8, 1-11"
+        },
+        "year_c": {
+            "first_reading": "Daniele 13, 1-9.15-17.19-30.33-62|Daniele 13, 41c-62",
+            "responsorial_psalm": "Salmo 22 (23)",
+            "gospel_acclamation": "Giovanni 8, 12",
+            "gospel": "Giovanni 8, 12-20"
+        }
     },
     "LentWeekday5Tuesday": {
         "first_reading": "Numeri 21, 4-9",
@@ -189,7 +203,7 @@
     "LentWeekday5Thursday": {
         "first_reading": "Genesi 17, 3-9",
         "responsorial_psalm": "Salmo 104 (105)",
-        "gospel_acclamation": "",
+        "gospel_acclamation": "Cf. Salmo 94 (95), 8ab",
         "gospel": "Giovanni 8, 51-59"
     },
     "LentWeekday5Friday": {
@@ -200,7 +214,7 @@
     },
     "LentWeekday5Saturday": {
         "first_reading": "Ezechiele 37, 21-28",
-        "responsorial_psalm": "Geremia 31, 10-13",
+        "responsorial_psalm": "Geremia 31, 10-12b.13",
         "gospel_acclamation": "Cf. Ezechiele 18, 31a",
         "gospel": "Giovanni 11, 45-56"
     },

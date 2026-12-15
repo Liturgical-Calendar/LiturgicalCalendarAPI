@@ -290,27 +290,36 @@ final class LectionaryHandlerTest extends AbstractHandlerTestCase
     {
         $files = self::riteFiles();
 
-        // A key every locale carries, with every field an empty string in at least one of them:
-        // the placeholder convention this corpus uses for "structure in place, readings unwritten".
-        $emptyKey = null;
+        // A key every locale carries, with every field an empty string in at least one of them: the
+        // placeholder convention this corpus uses for "structure in place, readings unwritten". A key
+        // that is also filled in another locale is preferred, since then the handler must tell the
+        // two apart; one placeholder in every locale is accepted when no such key exists.
+        $emptyKey     = null;
+        $emptyLocales = [];
         foreach (array_keys($files[array_key_first($files)]) as $key) {
-            $inAll = array_all($files, static fn (array $m): bool => array_key_exists($key, $m));
+            $inAll = array_all($files, static fn (array $m): bool => array_key_exists($key, $m) && is_array($m[$key]));
             if (false === $inAll) {
                 continue;
             }
-            $allEmpty = array_all(
+            $empty = array_keys(array_filter(
                 $files,
-                static fn (array $m): bool => array_all(
+                static fn (array $m): bool => is_array($m[$key]) && array_all(
                     $m[$key],
                     static fn (mixed $v): bool => is_string($v) && $v === ''
                 )
-            );
-            if ($allEmpty) {
-                $emptyKey = $key;
+            ));
+            if ([] === $empty) {
+                continue;
+            }
+            if (null === $emptyKey || ( count($empty) < count($files) && count($emptyLocales) === count($files) )) {
+                $emptyKey     = $key;
+                $emptyLocales = $empty;
+            }
+            if (count($empty) < count($files)) {
                 break;
             }
         }
-        self::assertNotNull($emptyKey, 'no all-empty placeholder entry found in the rite-level corpus');
+        self::assertNotNull($emptyKey, 'no placeholder entry, every field empty, found in the rite-level corpus');
 
         $body = $this->get(['sanctorale', $emptyKey]);
         $rite = null;
@@ -322,11 +331,12 @@ final class LectionaryHandlerTest extends AbstractHandlerTestCase
         }
         self::assertNotNull($rite);
 
-        // Present in every locale — and flagged empty in every locale, rather than dropped.
+        // Present in every locale, and flagged empty in exactly the locales whose fields are all
+        // empty, rather than dropped.
         self::assertSame(array_keys($files), $rite['locales_with_entry']);
         self::assertSame([], $rite['locales_without_entry']);
-        self::assertSame(array_keys($files), $rite['locales_with_empty_entry']);
-        foreach (array_keys($files) as $locale) {
+        self::assertSame($emptyLocales, $rite['locales_with_empty_entry']);
+        foreach ($emptyLocales as $locale) {
             self::assertArrayHasKey($locale, $rite['entries']);
             foreach ($rite['entries'][$locale] as $value) {
                 self::assertSame('', $value);
@@ -408,6 +418,8 @@ final class LectionaryHandlerTest extends AbstractHandlerTestCase
         $cases = [
             'roman index'     => [['sanctorale'], Rite::ROMAN],
             'roman event'     => [['sanctorale', $someKey], Rite::ROMAN],
+            // An entry whose gospel depends on the Sunday cycle is served verbatim, as year_a / year_b / year_c.
+            'roman by cycle'  => [['sanctorale', 'Transfiguration'], Rite::ROMAN],
             'ambrosian index' => [['sanctorale'], Rite::AMBROSIAN],
             'ambrosian event' => [['sanctorale', $someKey], Rite::AMBROSIAN],
         ];
@@ -421,5 +433,11 @@ final class LectionaryHandlerTest extends AbstractHandlerTestCase
             Schema::import(LitSchema::LECTIONARY_PATH->path())->in($decoded);
             $this->addToAssertionCount(1);
         }
+
+        $transfiguration = $this->get(['sanctorale', 'Transfiguration']);
+        $entries         = $transfiguration['readings'][0]['entries'] ?? null;
+        self::assertIsArray($entries);
+        self::assertSame('Mark 9:2-10', $entries['en']['year_b']['gospel'] ?? null);
+        self::assertNotContains('en', $transfiguration['readings'][0]['locales_with_empty_entry'] ?? null);
     }
 }
