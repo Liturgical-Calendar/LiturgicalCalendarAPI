@@ -118,8 +118,10 @@ mapping a citation onto the edition clamps the end of a range to the chapter's l
 (`/metadata/versionindex`, or the error-13 detail) and uses these equivalences:
 
 - `NABRE` Ps 2 has 11 verses: NABRE emends Hebrew vv. 11b–12a and prints Hebrew vv. 11–12 as its v. 11.
-  **`ChristmasWeekdayJan5`** cites `Psalm 2:7bc-8, 10-12a`; from `NABRE`, request `Ps2:7-8,10-11` for
-  the same text. A query naming 2:12 fails outright. This is the only case a citation reaches.
+  The US lectionary's psalm for the Monday after Epiphany is `Psalm 2:7bc-8, 10-12a`; from `NABRE`,
+  request `Ps2:7-8,10-11` for the same text. A query naming 2:12 fails outright. No citation in the
+  corpus reaches 2:12 at present: `en` once carried that psalm at `ChristmasWeekdayJan5` by mistake
+  (#979), and its `DayAfterEpiphany` entries cite the bare `Psalm 2`.
 - `NVBSE` follows vatican.va's Nova Vulgata, which joins some verses to the one before: Hebrew Ps 12:9
   is NVBSE 12:8, 44:27 is 44:26, 60:13 is 60:12 and 60:14 is 60:13, 150:6 is 150:5; Hebrew 94:23 is
   NVBSE 94:23-24; Hebrew 72:20 has no NVBSE equivalent. No citation reaches those verses. Whether the
@@ -188,10 +190,11 @@ them among its skips.
   the feast (*Notitiae* 551-552, 2012, pp. 354-362). The same issue found the Easter Vigil gospel
   was Luke 24:1-12 in every year in `fr`, `it`, `la` and `nl`; `phpunit_tests/LectionaryYearCycleTest.php`
   now catches a row that repeats one year's reading where the references vary it.
-- **`en`'s `ChristmasWeekdayJan5` row holds a different day's readings** than every other locale
+- **`en`'s `ChristmasWeekdayJan5` row held a different day's readings** than every other locale
   (`1 John 3:22—4:6` with `Matthew 4:12-17, 23-25`, against `hr`'s `1 Iv 3,11-21` / `Ps 100` /
-  `Iv 1,43-51`). Also a reading-level defect and **left alone**; no other locale carries a citation
-  at that leaf, so nothing is derived from it.
+  `Iv 1,43-51`). A reading-level defect, left alone here and corrected in #979 from the *Ordo
+  Lectionum Missae* (nn. 205, 207, 208), which also filled `en`'s empty 2 and 4 January.
+  `phpunit_tests/LectionaryChristmasWeekdaysTest.php` now guards the 1 John course of these days.
 
 ### Croatian (`hr`): open question
 
