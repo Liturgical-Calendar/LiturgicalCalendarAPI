@@ -1,0 +1,298 @@
+{
+    "Presentation": {
+        "gospel_acclamation": "Luca 2, 30.32"
+    },
+    "NativityJohnBaptist": {
+        "day": {
+            "gospel_acclamation": "Luca 1, 76"
+        }
+    },
+    "Assumption": {
+        "day": {
+            "second_reading": "1 Corinzi 15, 20-27a"
+        }
+    },
+    "AllSouls": {
+        "schema_three": {
+            "gospel_acclamation": "Matteo 11, 25"
+        }
+    },
+    "ImmaculateConception": {
+        "gospel_acclamation": "Cf. Luca 1, 28.42"
+    },
+    "ImmaculateHeart": {
+        "responsorial_psalm": "1 Samuele 2, 1.4-8"
+    },
+    "StRayPenyafort": {
+        "gospel_acclamation": "Matteo 24, 42a.44"
+    },
+    "StAnthonyEgypt": {
+        "gospel_acclamation": "Cf. Giovanni 8, 31b-32"
+    },
+    "StSebastian": {
+        "gospel_acclamation": "2 Corinzi 1, 3b-4a"
+    },
+    "StVincentDeacon": {
+        "gospel_acclamation": ""
+    },
+    "StFrancisDeSales": {
+        "gospel_acclamation": "Cf. Giovanni 13, 34"
+    },
+    "StsTimothyTitus": {
+        "gospel_acclamation": "Cf. Luca 4, 18"
+    },
+    "StAngelaMerici": {
+        "first_reading": "1 Pietro 4, 7-11",
+        "gospel_acclamation": "Matteo 23, 11.12b",
+        "gospel": "Marco 9, 33-37"
+    },
+    "StJohnBosco": {
+        "gospel_acclamation": "Matteo 11, 25"
+    },
+    "StAgatha": {
+        "gospel_acclamation": "Cf. 1 Pietro 4, 14"
+    },
+    "OurLadyOfLourdes": {
+        "responsorial_psalm": "Giuditta 13, 18-19"
+    },
+    "StsCyrilMethodius": {
+        "first_reading": "Atti 13, 46-49|Isaia 52, 7-10",
+        "gospel_acclamation": "Luca 4, 18cd"
+    },
+    "StPeterDamian": {
+        "gospel_acclamation": "Giovanni 15, 4a.5b"
+    },
+    "StCasimir": {
+        "gospel_acclamation": "Giovanni 14, 23"
+    },
+    "StJohnGod": {
+        "gospel_acclamation": "Cf. Giovanni 13, 34"
+    },
+    "StFrancesRome": {
+        "gospel_acclamation": "Giovanni 14, 23"
+    },
+    "StPatrick": {
+        "first_reading": "1 Pietro 4, 7-11"
+    },
+    "StCyrilJerusalem": {
+        "gospel_acclamation": "Giovanni 15, 4a.5b"
+    },
+    "Annunciation": {
+        "first_reading": "Isaia 7, 10-14; 8, 10c"
+    },
+    "StFrancisPaola": {
+        "gospel_acclamation": "Cf. Matteo 6, 19a.21"
+    },
+    "StVincentFerrer": {
+        "gospel_acclamation": "Matteo 24, 42a.44"
+    },
+    "StMartinPope": {
+        "gospel_acclamation": "Matteo 5, 10"
+    },
+    "StFidelisSigmaringen": {
+        "gospel_acclamation": "Matteo 11, 28"
+    },
+    "StMarkEvangelist": {
+        "gospel_acclamation": "1 Corinzi 1, 23a.24b"
+    },
+    "StsPhilipJames": {
+        "first_reading": "1 Corinzi 15, 1-8a"
+    },
+    "StsNereusAchilleus": {
+        "gospel_acclamation": ""
+    },
+    "StBernardineSiena": {
+        "gospel_acclamation": "Cf. Giovanni 8, 12"
+    },
+    "StGregoryVII": {
+        "gospel_acclamation": "Giovanni 10, 14"
+    },
+    "StMaryMagdalenePazzi": {
+        "gospel_acclamation": "Cf. Giovanni 8, 31b-32"
+    },
+    "Visitation": {
+        "responsorial_psalm": "Isaia 12, 2-6"
+    },
+    "StsMarcellinusPeter": {
+        "gospel_acclamation": "Giovanni 17, 19"
+    },
+    "StNorbert": {
+        "gospel_acclamation": "Giovanni 15, 9b.5b"
+    },
+    "StAnthonyPadua": {
+        "gospel_acclamation": "Luca 4, 18cd"
+    },
+    "StRomuald": {
+        "first_reading": "Filippesi 3, 8-10",
+        "gospel_acclamation": "Giovanni 15, 9b.5b"
+    },
+    "StAloysiusGonzaga": {
+        "gospel_acclamation": "Cf. Giovanni 13, 34"
+    },
+    "StsJohnFisherThomasMore": {
+        "gospel_acclamation": "Luca 9, 24"
+    },
+    "StElizabethPortugal": {
+        "gospel_acclamation": "Cf. Giovanni 13, 34"
+    },
+    "StAnthonyZaccaria": {
+        "gospel_acclamation": ""
+    },
+    "StHenry": {
+        "gospel_acclamation": ""
+    },
+    "StCamillusDeLellis": {
+        "gospel_acclamation": ""
+    },
+    "OurLadyOfMountCarmel": {
+        "gospel_acclamation": ""
+    },
+    "StMartha": {
+        "gospel_acclamation": "Cf. Giovanni 8, 12"
+    },
+    "StPeterChrysologus": {
+        "gospel_acclamation": ""
+    },
+    "StEusebius": {
+        "gospel_acclamation": ""
+    },
+    "StJeanVianney": {
+        "gospel_acclamation": "Luca 4, 18cd"
+    },
+    "DedicationStMaryMajor": {
+        "responsorial_psalm": "Giuditta 13, 18-19",
+        "gospel_acclamation": ""
+    },
+    "StSixtusIIPope": {
+        "gospel_acclamation": ""
+    },
+    "StCajetan": {
+        "gospel_acclamation": ""
+    },
+    "StDominic": {
+        "gospel_acclamation": "Cf. Giovanni 8, 12"
+    },
+    "StJaneFrancesDeChantal": {
+        "gospel_acclamation": ""
+    },
+    "StStephenHungary": {
+        "gospel_acclamation": ""
+    },
+    "StJohnEudes": {
+        "gospel_acclamation": ""
+    },
+    "QueenshipMary": {
+        "gospel_acclamation": "Cf. Luca 1, 28.42"
+    },
+    "StRoseLima": {
+        "gospel_acclamation": ""
+    },
+    "StLouis": {
+        "gospel_acclamation": ""
+    },
+    "StJosephCalasanz": {
+        "gospel_acclamation": ""
+    },
+    "StMonica": {
+        "gospel_acclamation": "Cf. Giovanni 8, 12"
+    },
+    "StRobertBellarmine": {
+        "gospel_acclamation": ""
+    },
+    "StJanuarius": {
+        "gospel_acclamation": ""
+    },
+    "StsCosmasDamian": {
+        "gospel_acclamation": ""
+    },
+    "StWenceslaus": {
+        "gospel_acclamation": ""
+    },
+    "StThereseChildJesus": {
+        "gospel_acclamation": "Matteo 11, 25"
+    },
+    "GuardianAngels": {
+        "first_reading": "Esodo 23, 20-23a"
+    },
+    "StBruno": {
+        "gospel_acclamation": ""
+    },
+    "OurLadyOfTheRosary": {
+        "gospel_acclamation": "Cf. Luca 1, 28.42"
+    },
+    "StDenis": {
+        "gospel_acclamation": ""
+    },
+    "StJohnLeonardi": {
+        "gospel_acclamation": ""
+    },
+    "StCallistusIPope": {
+        "gospel_acclamation": ""
+    },
+    "StHedwig": {
+        "gospel_acclamation": ""
+    },
+    "StMargaretAlacoque": {
+        "gospel_acclamation": ""
+    },
+    "StsJeanBrebeuf": {
+        "gospel_acclamation": ""
+    },
+    "StPaulCross": {
+        "gospel_acclamation": ""
+    },
+    "StJohnCapistrano": {
+        "gospel_acclamation": ""
+    },
+    "StAnthonyMaryClaret": {
+        "gospel_acclamation": ""
+    },
+    "StMartinPorres": {
+        "gospel_acclamation": ""
+    },
+    "StMartinTours": {
+        "gospel_acclamation": "Cf. Giovanni 13, 34"
+    },
+    "StAlbertGreat": {
+        "gospel_acclamation": ""
+    },
+    "StMargaretScotland": {
+        "gospel_acclamation": ""
+    },
+    "StGertrudeGreat": {
+        "gospel_acclamation": ""
+    },
+    "StClementIPope": {
+        "gospel_acclamation": ""
+    },
+    "StColumban": {
+        "gospel_acclamation": ""
+    },
+    "StAndrewAp": {
+        "gospel_acclamation": "Cf. Matteo 4, 19"
+    },
+    "StJohnDamascene": {
+        "gospel_acclamation": ""
+    },
+    "StNicholas": {
+        "gospel_acclamation": ""
+    },
+    "StDamasusIPope": {
+        "gospel_acclamation": ""
+    },
+    "StPeterCanisius": {
+        "gospel_acclamation": ""
+    },
+    "StJohnKanty": {
+        "gospel_acclamation": ""
+    },
+    "StStephenProtomartyr": {
+        "first_reading": "Atti 6, 8-10.12; 7, 54-60"
+    },
+    "StThomasBecket": {
+        "gospel_acclamation": ""
+    },
+    "StSylvesterIPope": {
+        "gospel_acclamation": ""
+    }
+}

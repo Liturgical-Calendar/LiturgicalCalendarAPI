@@ -133,8 +133,12 @@ final class LectionaryHandlerTest extends AbstractHandlerTestCase
         self::assertSame('sanctorale', $body['section']);
         self::assertIsArray($body['sources']);
 
-        $tiers = array_column($body['sources'], 'tier', 'source_id');
-        self::assertSame('rite', $tiers['roman'] ?? null, 'the rite-level corpus must be reported as its own tier');
+        // The overrides share the rite's source_id, so a source is named by the pair.
+        $pairs = array_map(static fn (array $s): string => $s['tier'] . ':' . $s['source_id'], $body['sources']);
+        self::assertSame(count($pairs), count(array_unique($pairs)), 'each source must be reported once');
+        self::assertContains('rite:roman', $pairs, 'the rite-level corpus must be reported as its own tier');
+        self::assertContains('override:roman', $pairs, 'the rite-level overrides must be reported as their own tier');
+        $tiers = array_column($body['sources'], 'tier');
         self::assertContains('missal', $tiers, 'no per-missal lectionary was reported, but RomanMissal maps at least one');
 
         // Every source declares the locales it has files for, and how many keys it carries.
@@ -148,17 +152,17 @@ final class LectionaryHandlerTest extends AbstractHandlerTestCase
     {
         $index = $this->get(['sanctorale']);
 
-        // Discover an event_key the index says is carried by more than one source, rather than
+        // Discover an event_key the index says is carried by the rite and by a missal, rather than
         // naming one: the national missals' lectionary keys overlap the rite-level corpus, and
         // which key does so is data, not contract.
         $multi = null;
         foreach ($index['litcal_lectionary'] as $item) {
-            if (count($item['sources']) > 1) {
+            if (in_array('missal', array_column($item['sources'], 'tier'), true) && in_array('rite', array_column($item['sources'], 'tier'), true)) {
                 $multi = $item;
                 break;
             }
         }
-        self::assertNotNull($multi, 'no event_key is carried by more than one lectionary source');
+        self::assertNotNull($multi, 'no event_key is carried by both the rite-level corpus and a missal');
 
         $body = $this->get(['sanctorale', $multi['event_key']]);
         self::assertSame($multi['event_key'], $body['event_key']);
