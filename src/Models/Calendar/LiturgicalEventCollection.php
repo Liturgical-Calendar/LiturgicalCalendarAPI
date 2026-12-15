@@ -1432,6 +1432,12 @@ final class LiturgicalEventCollection
                     }
                 }
                 $litEvent->setReadings($readings);
+            } elseif (isset($litEvent->readings) && self::$lectionary->isDecreeCycleReadings($litEvent->event_key, $litEvent->readings)) {
+                // STEP 3b: An event created by a decree took its readings when it was created, picking the year of
+                //          the Sunday cycle by the date it had then. A national calendar may since have moved it
+                //          (moveEvent), possibly into another liturgical year, so pick the year again by its final
+                //          date. Only the decree's own by-cycle sets are re-picked; readings set in their place stay.
+                $litEvent->setReadings(self::$lectionary->getReadingsForDecreedEvent($litEvent->event_key, $this->sundayCycleFor($litEvent->date)));
             }
 
             // STEP 4: If the readings haven't been set from all of the above logic, and the liturgical event

@@ -281,6 +281,28 @@ final class ReadingsGeneralRoman
     }
 
     /**
+     * Whether the given readings are one year of the decrees lectionary's by-cycle entry for the event.
+     *
+     * True only when the event still carries the set the decree gave it for some year of the Sunday cycle,
+     * compared by identity: readings a national or diocesan lectionary set in its place are never matched,
+     * so a caller can re-pick the year without overriding them.
+     *
+     * @param string $offset The event key.
+     * @param object $readings The readings the event currently carries.
+     */
+    public function isDecreeCycleReadings(string $offset, object $readings): bool
+    {
+        if (false === $this->decreeReadings->offsetExists($offset)) {
+            return false;
+        }
+        $entry = $this->decreeReadings[$offset];
+        if (false === $entry instanceof ReadingsByCycle) {
+            return false;
+        }
+        return $readings === $entry->year_a || $readings === $entry->year_b || $readings === $entry->year_c;
+    }
+
+    /**
      * Retrieves the readings for a decreed event.
      *
      * The decrees lectionary is validated by the same `SourceReadings` as every other lectionary file, so an entry
