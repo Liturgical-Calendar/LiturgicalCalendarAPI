@@ -151,7 +151,7 @@ Router::$apiFilePath = dirname(__DIR__) . DIRECTORY_SEPARATOR;
  * corpora of 130, which is the "check that reports an untruth" failure this repository keeps
  * hitting (#822, #833, #834, #835). Recognising it turns silence into a finding.
  */
-const PSALM_CITATION_REGEX = '/^(?:Cf\.?\s*)?(Psalmus|Psalmo|Psaume|Psalm|Salmo|Ps)\s+(\d+)\s*(?:\((\d+)\))?/u';
+const PSALM_CITATION_REGEX = '/^(?:Cf\.?\s*)?(Psalmus|Psalmo|Psaume|Psalm|Salmo|Ps)\s+(\d+)([AB])?\s*(?:\((\d+)([AB])?\))?/u';
 
 /**
  * A CONTINUATION reference: a second psalm named inside the same citation after a `;`, with or
@@ -170,7 +170,7 @@ const PSALM_CITATION_REGEX = '/^(?:Cf\.?\s*)?(Psalmus|Psalmo|Psaume|Psalm|Salmo|
  * Anything after a `;` that this cannot read as a psalm reference is FAILED, not skipped — see
  * `$parseReferences()`.
  */
-const CONTINUATION_REFERENCE_REGEX = '/^\s*(?:(Psalmus|Psalmo|Psaume|Psalm|Salmo|Ps)\s+)?(\d+)\s*(?:\((\d+)\))?(?=$|[,:\s])/u';
+const CONTINUATION_REFERENCE_REGEX = '/^\s*(?:(Psalmus|Psalmo|Psaume|Psalm|Salmo|Ps)\s+)?(\d+)([AB])?\s*(?:\((\d+)([AB])?\))?(?=$|[,:\s])/u';
 
 /** The prefix each locale's own liturgical books require, per the README's convention table. */
 const REQUIRED_PREFIX = [
@@ -195,7 +195,7 @@ const GROUND_TRUTH_LOCALE = 'en';
 /**
  * Match one citation alternative against every psalm prefix the corpus uses.
  *
- * @return array{prefix:string,n1:int,n2:?int,remainder:string}|null null when `$alt` is not a
+ * @return array{prefix:string,n1:int,n2:?int,half1:?string,half2:?string,remainder:string}|null null when `$alt` is not a
  *         psalm citation at all (e.g. a reading from another book).
  */
 $matchPsalmCitation = static function (string $alt): ?array {
@@ -206,7 +206,10 @@ $matchPsalmCitation = static function (string $alt): ?array {
     return [
         'prefix'    => $m[1],
         'n1'        => (int) $m[2],
-        'n2'        => isset($m[3]) && $m[3] !== '' ? (int) $m[3] : null,
+        'n2'        => isset($m[4]) && $m[4] !== '' ? (int) $m[4] : null,
+        // `113A` / `113B`: the half of Vulgate 113 a lectionary names (see the docblock)
+        'half1'     => isset($m[3]) && $m[3] !== '' ? $m[3] : null,
+        'half2'     => isset($m[5]) && $m[5] !== '' ? $m[5] : null,
         // Whatever is left after the matched prefix/number(s) — verse numbers, punctuation, etc.
         // Non-empty exactly when the citation carries verse-level detail rather than naming the
         // whole psalm.
@@ -228,7 +231,7 @@ $matchPsalmCitation = static function (string $alt): ?array {
  * citation reach here, so a `;`-joined pair of gospel references such as
  * `John 1:7; Luke 1:17` — which the corpus does hold — is never examined.)
  *
- * @return array{refs:array<int,array{prefix:?string,n1:int,n2:?int,remainder:string,text:string}>,error:?string}|null
+ * @return array{refs:array<int,array{prefix:?string,n1:int,n2:?int,half1:?string,half2:?string,remainder:string,text:string}>,error:?string}|null
  *         null when `$alt` is not a psalm citation at all.
  */
 $parseReferences = static function (string $alt) use ($matchPsalmCitation): ?array {
@@ -242,6 +245,8 @@ $parseReferences = static function (string $alt) use ($matchPsalmCitation): ?arr
             'prefix'    => $leading['prefix'],
             'n1'        => $leading['n1'],
             'n2'        => $leading['n2'],
+            'half1'     => $leading['half1'],
+            'half2'     => $leading['half2'],
             // Only up to the first `;`: what follows is the next reference, and its numbers must not
             // be read as this one's verses (a verse-less 147 would otherwise resolve its split on them).
             'remainder' => trim(explode(';', $leading['remainder'])[0]),
@@ -264,7 +269,9 @@ $parseReferences = static function (string $alt) use ($matchPsalmCitation): ?arr
         $refs[] = [
             'prefix'    => isset($m[1]) && $m[1] !== '' ? $m[1] : null,
             'n1'        => (int) $m[2],
-            'n2'        => isset($m[3]) && $m[3] !== '' ? (int) $m[3] : null,
+            'n2'        => isset($m[4]) && $m[4] !== '' ? (int) $m[4] : null,
+            'half1'     => isset($m[3]) && $m[3] !== '' ? $m[3] : null,
+            'half2'     => isset($m[5]) && $m[5] !== '' ? $m[5] : null,
             'remainder' => trim(substr($segment, strlen($m[0]))),
             'text'      => trim($segment),
         ];
@@ -542,6 +549,16 @@ $runSelfTest = static function () use ($matchPsalmCitation, $parseReferences, $s
             . ' continuation parsing must fail closed, not skip what it cannot classify';
     }
 
+    // The halves of Vulgate 113 are read as a number and a letter, not mistaken for a gloss or dropped.
+    $half = $matchPsalmCitation('Salmo 113B (115), 3-4');
+    if ($half === null || $half['n1'] !== 113 || $half['half1'] !== 'B' || $half['n2'] !== 115 || $half['half2'] !== null) {
+        $failures[] = "matchPsalmCitation('Salmo 113B (115), 3-4') should read Vulgate 113, half B, glossed Hebrew 115";
+    }
+    $halfNl = $matchPsalmCitation('Psalm 114 (113A):1-2');
+    if ($halfNl === null || $halfNl['n1'] !== 114 || $halfNl['n2'] !== 113 || $halfNl['half2'] !== 'A') {
+        $failures[] = "matchPsalmCitation('Psalm 114 (113A):1-2') should read Hebrew 114 glossed Vulgate 113, half A";
+    }
+
     // Non-psalm readings must not match at all.
     if ($matchPsalmCitation('Isaiah 49:1-6') !== null) {
         $failures[] = "matchPsalmCitation('Isaiah 49:1-6') matched a non-psalm citation";
@@ -768,7 +785,40 @@ foreach ($sectionPaths as $sectionPath) {
                         }
                     }
 
+                    // Vulgate 113 joins Hebrew 114 and 115, and the lectionaries that number by the Vulgate name
+                    // the two halves `113A` (Hebrew 114) and `113B` (Hebrew 115): CEI `Sal 113B (115)`, the
+                    // Ordo `Ps 113 B`. A half letter belongs to no other number.
+                    $half1 = $ref['half1'];
+                    $half2 = $ref['half2'];
+                    foreach ([[$n1, $half1], [$n2, $half2]] as [$number, $half]) {
+                        if ($half !== null && $number !== 113) {
+                            $failures[] = "{$refLabel} — writes {$number}{$half}, but only Vulgate 113 is divided into 113A and 113B";
+                            continue 2;
+                        }
+                    }
+                    $expectedHalf = static fn (int $hebrew): ?string => match ($hebrew) {
+                        114     => 'A',
+                        115     => 'B',
+                        default => null,
+                    };
+                    // A letter must name the half the Hebrew number is. Checked before the Ps 116/147 skip
+                    // below, which would otherwise accept `113A (116)` with no verses unchecked.
+                    $misplacedHalf = static function (?string $vulgateHalf, ?string $hebrewHalf, int $hebrew) use ($expectedHalf): ?string {
+                        if ($hebrewHalf !== null) {
+                            return 'puts the half letter on the Hebrew number; it belongs to the Vulgate 113';
+                        }
+                        if ($vulgateHalf !== null && $vulgateHalf !== $expectedHalf($hebrew)) {
+                            return "writes 113{$vulgateHalf}, which is Hebrew " . ( $vulgateHalf === 'A' ? 114 : 115 )
+                                . ", but the citation is Hebrew {$hebrew}";
+                        }
+                        return null;
+                    };
+
                     if ($locale === 'en' || $locale === 'hr') {
+                        if ($half1 !== null) {
+                            $failures[] = "{$refLabel} — writes 113{$half1}, but {$locale} is bare Hebrew (114 or 115)";
+                            continue;
+                        }
                         if ($n2 !== null) {
                             $failures[] = "{$refLabel} — carries a parenthetical gloss, but {$locale} must be bare Hebrew with no gloss";
                         }
@@ -805,6 +855,11 @@ foreach ($sectionPaths as $sectionPath) {
                                 . " cites Hebrew {$hebrew} for the same reading";
                             continue;
                         }
+                        $halfError = $misplacedHalf($half1, $half2, $hebrew);
+                        if ($halfError !== null) {
+                            $failures[] = "{$refLabel} — {$halfError}";
+                            continue;
+                        }
                         [$expectedVulgate, $skip] = $expectedVulgateFor($hebrew, $ref['remainder']);
                         if ($skip) {
                             ++$skipCount;
@@ -813,6 +868,11 @@ foreach ($sectionPaths as $sectionPath) {
                         if ($expectedVulgate === null || $n1 !== $expectedVulgate) {
                             $failures[] = "{$refLabel} — number {$n1} is not the Vulgate equivalent of Hebrew {$hebrew}"
                                 . ( $expectedVulgate !== null ? " (expected {$expectedVulgate})" : ' (unmappable Hebrew number)' );
+                            continue;
+                        }
+                        if ($n1 === 113 && $half1 === null) {
+                            $failures[] = "{$refLabel} — Vulgate 113 for Hebrew {$hebrew} is written 113" . $expectedHalf($hebrew)
+                                . ', naming the half of the psalm, as the Ordo and CEI print it';
                         }
                         continue;
                     }
@@ -848,6 +908,13 @@ foreach ($sectionPaths as $sectionPath) {
                     $vulgateWritten = $hebrewLeading ? $n2 : $n1;
                     $hebrewWritten  = $hebrewLeading ? $n1 : $n2;
 
+                    $vulgateHalf = $hebrewLeading ? $half2 : $half1;
+                    $hebrewHalf  = $hebrewLeading ? $half1 : $half2;
+                    $halfError   = $misplacedHalf($vulgateHalf, $hebrewHalf, $hebrewWritten);
+                    if ($halfError !== null) {
+                        $failures[] = "{$refLabel} — {$halfError}";
+                        continue;
+                    }
                     [$expectedVulgate, $skip] = $expectedVulgateFor($hebrewWritten, $ref['remainder']);
                     if ($skip) {
                         ++$skipCount;
@@ -856,6 +923,11 @@ foreach ($sectionPaths as $sectionPath) {
                     if ($expectedVulgate === null || $vulgateWritten !== $expectedVulgate) {
                         $failures[] = "{$refLabel} — numbers {$n1} ({$n2}) are not a valid Hebrew/Vulgate pair per the mapping table"
                             . ( $expectedVulgate !== null ? " (Hebrew {$hebrewWritten} maps to Vulgate {$expectedVulgate})" : '' );
+                        continue;
+                    }
+                    if ($vulgateWritten === 113 && $vulgateHalf === null) {
+                        $failures[] = "{$refLabel} — Vulgate 113 for Hebrew {$hebrewWritten} is written 113" . $expectedHalf($hebrewWritten)
+                            . ', naming the half of the psalm, as the Ordo and CEI print it';
                     }
                 }
             }
