@@ -114,10 +114,24 @@
         "gospel": ""
     },
     "EasterWeekday4Monday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "year_a": {
+            "first_reading": "",
+            "responsorial_psalm": "",
+            "gospel_acclamation": "",
+            "gospel": ""
+        },
+        "year_b": {
+            "first_reading": "",
+            "responsorial_psalm": "",
+            "gospel_acclamation": "",
+            "gospel": ""
+        },
+        "year_c": {
+            "first_reading": "",
+            "responsorial_psalm": "",
+            "gospel_acclamation": "",
+            "gospel": ""
+        }
     },
     "EasterWeekday4Tuesday": {
         "first_reading": "",
