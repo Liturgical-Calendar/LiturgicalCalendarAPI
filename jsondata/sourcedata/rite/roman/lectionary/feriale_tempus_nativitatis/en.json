@@ -44,7 +44,7 @@
     "ChristmasWeekdayJan6": {
         "first_reading": "1 John 5:5-13",
         "responsorial_psalm": "Psalm 147:12-13, 14-15, 19-20",
-        "gospel_acclamation": "Mark 9:7",
+        "gospel_acclamation": "Cf. Mark 9:7",
         "gospel": "Mark 1:7-11|Luke 3:23-38"
     },
     "ChristmasWeekdayJan7": {
@@ -56,7 +56,7 @@
     "DayAfterEpiphanyJan7": {
         "first_reading": "1 John 3:22-4:6",
         "responsorial_psalm": "Psalm 2",
-        "gospel_acclamation": "Matthew 4:23",
+        "gospel_acclamation": "Cf. Matthew 4:23",
         "gospel": "Matthew 4:12-17, 23-25"
     },
     "DayAfterEpiphanyJan8": {
@@ -68,7 +68,7 @@
     "DayAfterEpiphanyJan9": {
         "first_reading": "1 John 4:11-18",
         "responsorial_psalm": "Psalm 72",
-        "gospel_acclamation": "1 Timothy 3:16",
+        "gospel_acclamation": "Cf. 1 Timothy 3:16",
         "gospel": "Mark 6:45-52"
     },
     "DayAfterEpiphanyJan10": {
@@ -80,7 +80,7 @@
     "DayAfterEpiphanyJan11": {
         "first_reading": "1 John 5:5-13",
         "responsorial_psalm": "Psalm 147:12-13, 14-15, 19-20",
-        "gospel_acclamation": "Matthew 4:23",
+        "gospel_acclamation": "Cf. Matthew 4:23",
         "gospel": "Luke 5:12-16"
     },
     "DayAfterEpiphanyJan12": {
@@ -92,7 +92,7 @@
     "DayAfterEpiphanyMonday": {
         "first_reading": "1 John 3:22-4:6",
         "responsorial_psalm": "Psalm 2",
-        "gospel_acclamation": "Matthew 4:23",
+        "gospel_acclamation": "Cf. Matthew 4:23",
         "gospel": "Matthew 4:12-17, 23-25"
     },
     "DayAfterEpiphanyTuesday": {
@@ -104,7 +104,7 @@
     "DayAfterEpiphanyWednesday": {
         "first_reading": "1 John 4:11-18",
         "responsorial_psalm": "Psalm 72:1-2, 10, 12-13",
-        "gospel_acclamation": "1 Timothy 3:16",
+        "gospel_acclamation": "Cf. 1 Timothy 3:16",
         "gospel": "Mark 6:45-52"
     },
     "DayAfterEpiphanyThursday": {
@@ -116,7 +116,7 @@
     "DayAfterEpiphanyFriday": {
         "first_reading": "1 John 5:5-13",
         "responsorial_psalm": "Psalm 147:12-13, 14-15, 19-20",
-        "gospel_acclamation": "Matthew 4:23",
+        "gospel_acclamation": "Cf. Matthew 4:23",
         "gospel": "Luke 5:12-16"
     },
     "DayAfterEpiphanySaturday": {
