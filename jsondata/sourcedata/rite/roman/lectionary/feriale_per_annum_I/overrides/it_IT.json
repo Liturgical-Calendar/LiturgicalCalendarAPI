@@ -1,0 +1,112 @@
+{
+    "OrdWeekday2Friday": {
+        "gospel_acclamation": "Cf. 2 Corinzi 5, 19"
+    },
+    "OrdWeekday3Saturday": {
+        "responsorial_psalm": "Luca 1, 68-75"
+    },
+    "OrdWeekday4Tuesday": {
+        "gospel_acclamation": "Cf. Matteo 8, 17"
+    },
+    "OrdWeekday8Friday": {
+        "gospel": "Marco 11, 11-25"
+    },
+    "OrdWeekday9Monday": {
+        "gospel_acclamation": "Cf. Apocalisse 1, 5"
+    },
+    "OrdWeekday9Wednesday": {
+        "gospel_acclamation": "Cf. Giovanni 11, 25a.26"
+    },
+    "OrdWeekday9Thursday": {
+        "first_reading": "Tobia 6, 10-11; 7, 1.9-17; 8, 4-9"
+    },
+    "OrdWeekday9Saturday": {
+        "responsorial_psalm": "Tobia 13"
+    },
+    "OrdWeekday10Saturday": {
+        "gospel_acclamation": "Salmo 118 (119), 36.29b"
+    },
+    "OrdWeekday12Friday": {
+        "gospel_acclamation": "Cf. Matteo 8, 17"
+    },
+    "OrdWeekday12Saturday": {
+        "responsorial_psalm": "Luca 1, 46-55",
+        "gospel_acclamation": "Cf. Matteo 8, 17"
+    },
+    "OrdWeekday13Tuesday": {
+        "gospel_acclamation": "Cf. Salmo 129 (130), 5"
+    },
+    "OrdWeekday13Thursday": {
+        "gospel_acclamation": "Cf. 2 Corinzi 5, 19"
+    },
+    "OrdWeekday14Saturday": {
+        "first_reading": "Genesi 49, 29-33; 50, 15-26a"
+    },
+    "OrdWeekday15Tuesday": {
+        "first_reading": "Esodo 2, 1-15"
+    },
+    "OrdWeekday15Saturday": {
+        "gospel_acclamation": "Cf. 2 Corinzi 5, 19"
+    },
+    "OrdWeekday16Tuesday": {
+        "first_reading": "Esodo 14, 21-31"
+    },
+    "OrdWeekday17Tuesday": {
+        "first_reading": "Esodo 33, 7-11; 34, 5-9.28"
+    },
+    "OrdWeekday18Monday": {
+        "year_a": {
+            "gospel_acclamation": "Giovanni 1, 49b"
+        }
+    },
+    "OrdWeekday18Tuesday": {
+        "year_a": {
+            "gospel_acclamation": "Cf. Atti 16, 14b"
+        }
+    },
+    "OrdWeekday18Wednesday": {
+        "first_reading": "Numeri 13, 1-3a.25 - 14, 1.26-30.34-35"
+    },
+    "OrdWeekday19Wednesday": {
+        "gospel_acclamation": "Cf. 2 Corinzi 5, 19"
+    },
+    "OrdWeekday19Thursday": {
+        "first_reading": "Giosuè 3, 7-10.11.13-17"
+    },
+    "OrdWeekday20Wednesday": {
+        "gospel": "Matteo 20, 1-16"
+    },
+    "OrdWeekday22Monday": {
+        "gospel_acclamation": "Luca 4, 18"
+    },
+    "OrdWeekday22Wednesday": {
+        "gospel_acclamation": "Cf. Luca 4, 18"
+    },
+    "OrdWeekday23Tuesday": {
+        "gospel_acclamation": "Giovanni 15, 16"
+    },
+    "OrdWeekday24Monday": {
+        "gospel_acclamation": "Cf. Giovanni 3, 16"
+    },
+    "OrdWeekday25Wednesday": {
+        "responsorial_psalm": "Tobia 13"
+    },
+    "OrdWeekday26Wednesday": {
+        "gospel_acclamation": "Cf. Filippesi 3, 8-9"
+    },
+    "OrdWeekday27Monday": {
+        "responsorial_psalm": "Giona 2, 3-5.8"
+    },
+    "OrdWeekday28Thursday": {
+        "first_reading": "Romani 3, 21-30a"
+    },
+    "OrdWeekday28Saturday": {
+        "gospel_acclamation": "Cf. Giovanni 15, 26b.27a"
+    },
+    "OrdWeekday29Monday": {
+        "responsorial_psalm": "Luca 1, 68-75"
+    },
+    "OrdWeekday30Thursday": {
+        "gospel_acclamation": "Cf. Luca 19, 38"
+    }
+}

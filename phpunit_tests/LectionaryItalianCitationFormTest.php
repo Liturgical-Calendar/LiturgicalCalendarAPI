@@ -17,6 +17,9 @@ use PHPUnit\Framework\TestCase;
  * `Filemone 1, 9b-10.12-17` (Philemon has one chapter), `Genesi 1, 1-2:2` (English punctuation) and
  * chapter spans written with an en dash. Each is well-formed JSON and a valid string for the schema.
  *
+ * `it.json` holds the OLM's citations and `overrides/it_IT.json` the CEI's where the two differ (#1126); both
+ * are written in this form.
+ *
  * The form is: an optional `Cf. `, a book named as the CEI names it, then `chapter, verses`, with
  * `chapter, verse - chapter, verse` for a span across chapters and `; ` between segments. A book of one
  * chapter takes verses only. A psalm is `Salmo` with its Vulgate number and, outside the aligned range, the
@@ -139,14 +142,17 @@ final class LectionaryItalianCitationFormTest extends TestCase
      */
     private static function italianCitations(): \Generator
     {
-        $files = glob(dirname(__DIR__) . '/jsondata/sourcedata/rite/roman/lectionary/*/it.json');
-        self::assertIsArray($files);
-        foreach ($files as $file) {
+        $folder = dirname(__DIR__) . '/jsondata/sourcedata/rite/roman/lectionary/*';
+        $base   = glob($folder . '/it.json');
+        $cei    = glob($folder . '/overrides/it_IT.json');
+        self::assertIsArray($base);
+        self::assertNotEmpty($cei);
+        foreach ([...$base, ...$cei] as $file) {
             $contents = file_get_contents($file);
             self::assertIsString($contents);
             $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
             self::assertIsArray($data);
-            yield from self::leaves($data, basename(dirname($file)));
+            yield from self::leaves($data, substr($file, strlen(dirname(__DIR__) . '/jsondata/sourcedata/rite/roman/lectionary/')));
         }
     }
 

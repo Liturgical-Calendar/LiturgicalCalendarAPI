@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LiturgicalCalendar\Tests;
 
 use LiturgicalCalendar\Api\Enum\LitSchema;
+use LiturgicalCalendar\Api\Models\Lectionary\LectionaryOverrides;
 use LiturgicalCalendar\Api\Router;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\TestCase;
@@ -19,6 +20,9 @@ use Swaggest\JsonSchema\Schema;
  * It asserts *structure*, deliberately not completeness. 85% of entries carry at least one empty-string
  * reading, and `Lectionary.json` admits them on purpose — filling them in is #712. A green here means
  * the structure is in place, which is exactly what the inventory item's label says.
+ *
+ * The sparse `overrides/{locale}.json` files (#1126) are validated against their own schema, and are left out
+ * of the key comparison: carrying only some keys is what they are for.
  *
  * One cross-file invariant is asserted on top of that: within a single lectionary folder, every locale
  * file must carry the same `event_key` SET. Validating each file in isolation cannot see a key that one
@@ -64,6 +68,11 @@ final class LectionaryCorpusTest extends TestCase
         return $found;
     }
 
+    private static function isOverrides(string $file): bool
+    {
+        return LectionaryOverrides::FOLDER === basename(dirname($file));
+    }
+
     public function testTheCorpusIsFound(): void
     {
         $this->assertGreaterThan(90, count(self::lectionaryFiles()), 'expected around 95 lectionary files');
@@ -71,8 +80,9 @@ final class LectionaryCorpusTest extends TestCase
 
     public function testEveryLectionaryFileValidatesAgainstTheLectionarySchema(): void
     {
-        $schema   = Schema::import(LitSchema::LECTIONARY->path());
-        $failures = [];
+        $schema    = Schema::import(LitSchema::LECTIONARY->path());
+        $overrides = Schema::import(LitSchema::LECTIONARY_OVERRIDES->path());
+        $failures  = [];
 
         foreach (self::lectionaryFiles() as $file) {
             $contents = file_get_contents($file);
@@ -82,7 +92,7 @@ final class LectionaryCorpusTest extends TestCase
             $short = basename(dirname($file)) . '/' . basename($file);
 
             try {
-                $schema->in($data);
+                ( self::isOverrides($file) ? $overrides : $schema )->in($data);
             } catch (\Throwable $e) {
                 $failures[] = $short . ': ' . $e->getMessage();
             }
@@ -107,6 +117,9 @@ final class LectionaryCorpusTest extends TestCase
         $folders = [];
 
         foreach (self::lectionaryFiles() as $file) {
+            if (self::isOverrides($file)) {
+                continue;
+            }
             $contents = file_get_contents($file);
             $this->assertIsString($contents, "could not read {$file}");
 

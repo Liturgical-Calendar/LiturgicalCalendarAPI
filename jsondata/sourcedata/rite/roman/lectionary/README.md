@@ -32,8 +32,10 @@ dominicale_et_festivum_A/overrides/it_IT.json     only the citations that the CE
 - Psalms follow the numbering convention of the language.
 - The decrees lectionary (`decrees/lectionary/overrides/`) works the same way.
 
-`composer lint:lectionary-overrides` fails on a path the language's file does not have, and on a value that repeats it. No section has
-an override file yet. When one is added, record here which printed lectionary it follows.
+`composer lint:lectionary-overrides` fails on a path the language's file does not have, and on a value that repeats it. When
+an override file is added, record here which printed lectionary it follows:
+
+- `it_IT`: the CEI lectionaries; see [the Italian section](#italian-the-olm-in-it-the-cei-lectionaries-in-it_it).
 
 ## Readings that depend on the Sunday cycle
 
@@ -66,8 +68,8 @@ not. The `/lectionary` route serves the entry verbatim, and a temporale write ac
 | `OrdWeekday18Tuesday`  | `feriale_per_annum_I`, `_II`   | gospel: Mt 15:1-2, 10-14 in Year A    | OLM 408; CEI also changes the acclamation |
 | `Transfiguration`      | `sanctorum`                    | gospel: Mt 17 (A), Mk 9 (B), Lk 9 (C) | OLM 614; CEI *Santi*                      |
 
-Where the OLM makes the change optional (*vel, ad libitum*), the entry records the reading it names for that year. `en` follows
-the OLM, which keeps one acclamation for all three years; `it` follows the CEI books, which also change the acclamation of
+Where the OLM makes the change optional (*vel, ad libitum*), the entry records the reading it names for that year. `en` and
+`it` follow the OLM, which keeps one acclamation for all three years; `it_IT` follows the CEI books, which also change those of
 `LentWeekday5Monday` (Year C: Gv 8, 12), `OrdWeekday18Monday` (Year A: Gv 1, 49b) and `OrdWeekday18Tuesday` (Year A: Cf. At 16,
 14b). These six are every entry the OLM and the printed CEI books mark as changing with the Sunday cycle.
 
@@ -295,7 +297,7 @@ against `en`. That cross-check is what surfaced the three `en` leaves listed abo
 turns out not to be bare Hebrew, the converted numbers — not just `hr`'s own — would need revisiting.
 
 **`hr` follows the *Ordo lectionum Missae* (1981) and the CEI lectionaries, pending a Croatian source (#1126).** Its
-empty fields were filled from `it`, written in `hr`'s own form (`Mal 3,1-4`, `Usp.` for *cf.*, an en dash for a span
+empty fields were filled from `it`, which then held the CEI books' citations (now in `it_IT`), written in `hr`'s own form (`Mal 3,1-4`, `Usp.` for *cf.*, an en dash for a span
 across chapters). Every `hr` citation was then checked against the OLM at chapter and verse level. Wherever the OLM and
 the CEI book cover different verses, half-verses included, `hr` follows the OLM, since a Croatian lectionary translates
 the OLM and not the Italian book:
@@ -344,12 +346,13 @@ or for a corpus that is known to hold two-psalm citations — is the signal that
 file, is wrong. `runSelfTest()` pins each of these rules and fails the whole run, distinctly from a
 data violation, if any of them is relaxed.
 
-## Italian: checked against the printed CEI lectionaries
+## Italian: the OLM in `it`, the CEI lectionaries in `it_IT`
 
-Most `it` citations were first taken from the CEI website. Every `it` file has since been checked against the printed CEI
-lectionaries, so each citation now rests on two sources:
+Plain `it` follows the *Ordo lectionum Missae* (editio typica altera, 1981), the book every conference's lectionary
+translates. `overrides/it_IT.json` holds the 274 citations that the printed CEI lectionaries give differently, so Italy, its
+dioceses and the General Roman Calendar requested as `it_IT` read exactly what the CEI books print (#1126).
 
-| section                        | printed book                                                     |
+| section                        | printed CEI book                                                 |
 |--------------------------------|------------------------------------------------------------------|
 | `dominicale_et_festivum_A/B/C` | *Lezionario domenicale e festivo*, Anno A, B, C                  |
 | `feriale_per_annum_I/II`       | *Lezionario feriale, Tempo ordinario*, anno dispari / anno pari  |
@@ -357,15 +360,36 @@ lectionaries, so each citation now rests on two sources:
 | `sanctorum`                    | *Lezionario per le celebrazioni dei santi*, which for a memorial |
 |                                | with no proper readings names its choice from the Commons        |
 
-That pass filled the fields the website had left empty, corrected the citations the books contradict, and wrote each
-`Cf.` as the book prints it. `LectionaryItalianCitationFormTest` pins the printed form of every `it` citation.
+The differences are of these kinds:
 
-Some fields stay empty on purpose:
+- **Verses**: `Sofonia 3, 14-18a` in the OLM, `Sofonia 3, 14-17` in the CEI book. A canticle is cited by its strophes in the
+  OLM (`Isaia 12, 2-3.4bcd.5-6`) and as a whole in the CEI book (`Isaia 12, 2-6`).
+- **`Cf.`**: each file has it where its own book prints it. The CEI books print it more often.
+- **Acclamations of the saints**: the OLM and the CEI book often choose another one. The CEI book prints 44 of them without a
+  citation, which is an empty string in `it_IT`.
+- **Acclamations the OLM prints without a citation** and the CEI book with one, which are empty in `it`.
+
+What `it` does not change although the two books look different:
+
+- **Psalms** are written without verses, so only another psalm is a difference (the 15th Sunday, Year C: Psalm 68 or 18).
+- **Verse numbers of the Vulgate.** `Sapienza 9, 13-18` (23rd Sunday, Year C) and `Marco 9, 7` are the passages the OLM numbers
+  9, 13-19 and 9, 6.
+- **Celebrations the 1981 OLM does not have**, such as the Holy Name of Mary, and memorials it only refers to a Common: `it`
+  keeps the CEI book's choice, as `en` and `hr` do.
+- **Shorter forms** the OLM allows in some memorials' readings are not recorded.
+- **Holy Family, Baptism of the Lord, Ascension and Pentecost in Years B and C.** The OLM gives one set of readings for every
+  year and the Year B and C sets as a free choice. The CEI books for those years print only the year's own set, and both
+  files record that one.
+
+`LectionaryItalianCitationFormTest` pins the written form of every citation in both files, and
+`LectionaryItalianOverridesTest` pins an example of each kind of difference.
+
+Some fields stay empty in both files on purpose:
 
 - **Memorials whose book entry names only a Common**, with no readings (for example St Juan Diego).
-- **Acclamations the book prints without a citation.**
+- **Acclamations that neither book prints with a citation.**
 
-Where the book is not followed, and why:
+Where the CEI book is not followed, and why:
 
 | where                                    | printed                              | recorded                    | why                                                   |
 |------------------------------------------|--------------------------------------|-----------------------------|-------------------------------------------------------|
@@ -381,7 +405,7 @@ Where the book is not followed, and why:
 
 ## English: filled from the *Ordo lectionum Missae* and the CEI lectionaries
 
-The `en` fields that were empty were filled from `it`, and every filled citation was checked against the
+The `en` fields that were empty were filled from `it`, which then held the CEI books' citations, and every filled citation was checked against the
 *Ordo lectionum Missae* (editio typica altera, 1981):
 
 - the book name and chapter come from `it`, written in the form the `en` corpus already uses;
@@ -391,8 +415,8 @@ The `en` fields that were empty were filled from `it`, and every filled citation
 Where the OLM and the CEI book disagree, the OLM is followed. The one case is St John Mary Vianney's acclamation,
 which the OLM prints as `Lc 4, 18` and the CEI book as `Lc 4, 18cd`.
 
-The same fields stay empty as in `it`, for the same reasons. The cycle-dependent readings, the acclamations printed
-without a citation and the memorials that name only a Common are empty in both locales.
+The fields the CEI books leave empty are mostly empty in `en` too: the acclamations printed without a citation and the
+memorials that name only a Common.
 
 **`en` follows the OLM and the CEI books, not a national English lectionary.** Where an English edition reads or
 numbers a passage differently, the difference belongs in that conference's own lectionary file, which records only
