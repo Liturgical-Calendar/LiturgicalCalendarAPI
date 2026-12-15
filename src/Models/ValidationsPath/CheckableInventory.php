@@ -6,6 +6,7 @@ namespace LiturgicalCalendar\Api\Models\ValidationsPath;
 
 use LiturgicalCalendar\Api\Enum\JsonData;
 use LiturgicalCalendar\Api\Enum\LectionaryCategory;
+use LiturgicalCalendar\Api\Models\Lectionary\LectionaryOverrides;
 use LiturgicalCalendar\Api\Enum\LitSchema;
 use LiturgicalCalendar\Api\Enum\MissalCatalog;
 use LiturgicalCalendar\Api\Enum\Rite;
@@ -549,6 +550,11 @@ final class CheckableInventory
             if (null !== $item) {
                 $items[] = $item;
             }
+
+            $overrides = self::lectionaryOverridesItem("lectionary:roman:{$section}:overrides", "Lectionary overrides: {$section}", $path);
+            if (null !== $overrides) {
+                $items[] = $overrides;
+            }
         }
 
         $decrees = self::folderItemIfPresent(
@@ -565,7 +571,35 @@ final class CheckableInventory
             $items[] = $decrees;
         }
 
+        $decreesOverrides = self::lectionaryOverridesItem(
+            'decrees:roman:lectionary:overrides',
+            'Lectionary overrides: memorials from decrees',
+            JsonData::LECTIONARY_DECREES_FOLDER->path()
+        );
+        if (null !== $decreesOverrides) {
+            $items[] = $decreesOverrides;
+        }
+
         return $items;
+    }
+
+    /**
+     * The sparse per-locale files of one lectionary section, or null when it has none (#1126).
+     *
+     * No expected locales, hence no `covers` step: a conference records an override only where its
+     * lectionary differs, so a locale without a file is not a gap.
+     */
+    private static function lectionaryOverridesItem(string $id, string $label, string $sectionPath): ?CheckableItem
+    {
+        return self::folderItemIfPresent(
+            $id,
+            Rite::ROMAN,
+            null,
+            $label,
+            LitSchema::LECTIONARY_OVERRIDES,
+            rtrim($sectionPath, '/') . '/' . LectionaryOverrides::FOLDER,
+            null
+        );
     }
 
     /**

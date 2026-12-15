@@ -10,12 +10,12 @@
         "Tier": {
             "type": "string",
             "title": "Lectionary Tier",
-            "description": "which layer of the corpus a lectionary source belongs to: `rite` for the rite-wide sanctorale lectionary, `missal` for a lectionary that belongs to one Roman Missal edition",
-            "enum": [ "rite", "missal" ]
+            "description": "which layer of the corpus a lectionary source belongs to: `rite` for the rite-wide sanctorale lectionary, `override` for the citations that a bishops' conference's lectionary prints differently from it, `missal` for a lectionary that belongs to one Roman Missal edition",
+            "enum": [ "rite", "override", "missal" ]
         },
         "SourceId": {
             "title": "Lectionary Source ID",
-            "description": "identifies the source within its tier: a rite identifier for the `rite` tier, a Missal ID for the `missal` tier",
+            "description": "identifies the source within its tier: a rite identifier for the `rite` and `override` tiers, a Missal ID for the `missal` tier",
             "oneOf": [
                 { "$ref": "./CommonDef.json#/definitions/Rite" },
                 { "$ref": "./CommonDef.json#/definitions/MissalID" }
@@ -140,7 +140,13 @@
                                 "type": "object",
                                 "description": "the source entries verbatim, keyed by locale — empty strings included, so nothing is flattened away",
                                 "propertyNames": { "$ref": "./CommonDef.json#/definitions/Locale" },
-                                "additionalProperties": { "$ref": "./CommonDef.json#/definitions/SourceReadings" }
+                                "additionalProperties": {
+                                    "description": "a full set of readings, except in the `override` tier, where an entry holds only the fields that differ from the `rite` tier",
+                                    "anyOf": [
+                                        { "$ref": "./CommonDef.json#/definitions/SourceReadings" },
+                                        { "$ref": "./LectionaryOverrides.json#/definitions/OverriddenEntry" }
+                                    ]
+                                }
                             }
                         },
                         "required": [

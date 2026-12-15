@@ -210,6 +210,10 @@ jobs:
       - name: Lectionary psalm numbering convention
         run: composer lint:lectionary-psalms
 
+      # A sparse override the base has no place for is ignored by the calendar, so only this reports it (#1126).
+      - name: Lectionary overrides against the base files
+        run: composer lint:lectionary-overrides
+
   # Declaring a locale officially supported changes behaviour, not just a label:
   # ReadingsMap serves an official locale STRICTLY and throws on a missing readings
   # entry, while degrading quietly for every other locale (#904). So a commit that

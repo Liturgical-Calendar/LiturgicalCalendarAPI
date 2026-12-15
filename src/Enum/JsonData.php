@@ -363,6 +363,12 @@ enum JsonData: string
      */
     case LECTIONARY_DECREES_FILE = JsonDataConstants::LECTIONARY_DECREES_FILE;
 
+    /** The sparse per-locale file laid over one lectionary section. Requires `strtr` on `{section}` and `{locale}`. */
+    case LECTIONARY_OVERRIDES_FILE = JsonDataConstants::LECTIONARY_OVERRIDES_FILE;
+
+    /** The sparse per-locale file laid over the decrees lectionary. Requires `strtr` on `{locale}`. */
+    case LECTIONARY_DECREES_OVERRIDES_FILE = JsonDataConstants::LECTIONARY_DECREES_OVERRIDES_FILE;
+
     /**
      * The folder containing calendar data.
      * Evaluates to 'jsondata/sourcedata/rite/roman/calendars'.

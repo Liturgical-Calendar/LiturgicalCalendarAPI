@@ -195,7 +195,7 @@ final class LiturgicalEventCollection
         $this->reinstatedEvents          = new ReinstatedEventsMap();
         $this->Messages                  = [];
         if (!isset(self::$lectionary)) {
-            self::$lectionary = new ReadingsGeneralRoman(LitLocale::$PRIMARY_LANGUAGE);
+            self::$lectionary = new ReadingsGeneralRoman(LitLocale::$PRIMARY_LANGUAGE, $this->CalendarParams->lectionaryOverridesLocale());
         }
     }
 

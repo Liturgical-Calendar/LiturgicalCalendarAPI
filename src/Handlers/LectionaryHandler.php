@@ -12,6 +12,7 @@ use LiturgicalCalendar\Api\Http\Enum\AcceptHeader;
 use LiturgicalCalendar\Api\Http\Enum\RequestMethod;
 use LiturgicalCalendar\Api\Http\Exception\MethodNotAllowedException;
 use LiturgicalCalendar\Api\Http\Exception\NotFoundException;
+use LiturgicalCalendar\Api\Models\Lectionary\LectionaryOverrides;
 use LiturgicalCalendar\Api\Router;
 use LiturgicalCalendar\Api\Utilities;
 use Psr\Http\Message\ResponseInterface;
@@ -31,12 +32,14 @@ use Psr\Http\Message\ServerRequestInterface;
  * Both accept the optional leading rite segment (`/lectionary/roman/sanctorale`,
  * `/lectionary/ambrosian/sanctorale`), exactly as `/calendar`, `/events` and `/data` do.
  *
- * ## Two tiers, and saying which one answered
+ * ## Three tiers, and saying which one answered
  *
- * The sanctorale readings live in two places, and an `event_key` may be carried by both:
+ * The sanctorale readings live in three places, and an `event_key` may be carried by more than one:
  *
  * 1. the **rite**-level corpus, `jsondata/sourcedata/rite/roman/lectionary/sanctorum/{locale}.json`;
- * 2. a **missal**-level corpus, one folder per national missal, resolved through
+ * 2. the **override** files beside it, `sanctorum/overrides/{locale}.json`, which hold only the fields
+ *    that a bishops' conference's lectionary prints differently (issue #1126);
+ * 3. a **missal**-level corpus, one folder per national missal, resolved through
  *    {@see RomanMissal::getLectionaryFilePath()}.
  *
  * A client editing readings has to know which file it is looking at, so every entry returned
@@ -73,6 +76,9 @@ final class LectionaryHandler extends AbstractHandler
 
     /** Sources whose readings belong to the rite as a whole rather than to one missal. */
     private const string TIER_RITE = 'rite';
+
+    /** The sparse per-locale citations laid over the rite-level corpus ({@see LectionaryOverrides}). */
+    private const string TIER_OVERRIDE = 'override';
 
     /** Sources whose readings belong to a single Roman Missal edition. */
     private const string TIER_MISSAL = 'missal';
@@ -159,7 +165,7 @@ final class LectionaryHandler extends AbstractHandler
 
     /**
      * Every lectionary source that can carry a sanctorale entry for the requested rite,
-     * in resolution order: the rite-level corpus first, then each missal that declares one.
+     * in resolution order: the rite-level corpus first, then its overrides, then each missal that declares one.
      *
      * @return list<array{tier:string,source_id:string,folder:string,locales:list<string>}>
      */
@@ -176,6 +182,17 @@ final class LectionaryHandler extends AbstractHandler
                     'source_id' => $this->rite->value,
                     'folder'    => $riteFolder,
                     'locales'   => $locales
+                ];
+            }
+
+            $overridesFolder  = $riteFolder . DIRECTORY_SEPARATOR . LectionaryOverrides::FOLDER;
+            $overridesLocales = self::localesInFolder($overridesFolder);
+            if ([] !== $overridesLocales) {
+                $sources[] = [
+                    'tier'      => self::TIER_OVERRIDE,
+                    'source_id' => $this->rite->value,
+                    'folder'    => $overridesFolder,
+                    'locales'   => $overridesLocales
                 ];
             }
         }
