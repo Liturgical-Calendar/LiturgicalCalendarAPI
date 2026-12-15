@@ -8,8 +8,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
-"POT-Creation-Date: 2026-12-14 11:49+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 03:20+0000\n"
 "PO-Revision-Date: 2026-12-14 14:54+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Croatian <https://translate.johnromanodorazio.com/projects/"
@@ -848,7 +848,7 @@ msgstr "subota prije Cvjetnice"
 #: src/Handlers/CalendarHandler.php:2711 src/Handlers/CalendarHandler.php:3005
 #: src/Handlers/CalendarHandler.php:3512 src/Handlers/CalendarHandler.php:3528
 #: src/Handlers/CalendarHandler.php:3546 src/Handlers/CalendarHandler.php:3585
-#: src/Models/Calendar/LiturgicalEventCollection.php:1748
+#: src/Models/Calendar/LiturgicalEventCollection.php:1758
 #: src/Models/Decrees/DecreeEventMetadata.php:75
 #: src/Models/RegionalData/NationalData/LitCalItemMakePatronMetadata.php:54
 msgid ""
@@ -1634,7 +1634,7 @@ msgstr "GODINA"
 msgid "Vigil Mass"
 msgstr "Misa bdijenja"
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1742
+#: src/Models/Calendar/LiturgicalEventCollection.php:1752
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1644,7 +1644,7 @@ msgstr ""
 "Bdijenje mise za %1$s '%2$s' podudara se s %3$s '%4$s' u godini %5$d. Prema "
 "%6$s, prvo ima prednost, stoga su bdijenje mise i I. večernje potvrđeni."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1757
+#: src/Models/Calendar/LiturgicalEventCollection.php:1767
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1656,7 +1656,7 @@ msgstr ""
 "prva svetkovina ima prednost, imat će Prve Večernje i vigilnu misu, dok "
 "posljednja svetkovina neće imati ni Druge Večernje ni večernju misu."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1767
+#: src/Models/Calendar/LiturgicalEventCollection.php:1777
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1669,7 +1669,7 @@ msgstr ""
 "večernja misa, dok prva svetkovina neće imati Vigilijsku misu niti Večernje "
 "I."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1852
+#: src/Models/Calendar/LiturgicalEventCollection.php:1862
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "

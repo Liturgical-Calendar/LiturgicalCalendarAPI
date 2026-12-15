@@ -9,8 +9,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
-"POT-Creation-Date: 2026-12-14 11:49+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 03:20+0000\n"
 "PO-Revision-Date: 2026-12-14 14:54+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Dutch <https://translate.johnromanodorazio.com/projects/"
@@ -857,7 +857,7 @@ msgstr "de zaterdag voorafgaand aan Palmzondag"
 #: src/Handlers/CalendarHandler.php:2711 src/Handlers/CalendarHandler.php:3005
 #: src/Handlers/CalendarHandler.php:3512 src/Handlers/CalendarHandler.php:3528
 #: src/Handlers/CalendarHandler.php:3546 src/Handlers/CalendarHandler.php:3585
-#: src/Models/Calendar/LiturgicalEventCollection.php:1748
+#: src/Models/Calendar/LiturgicalEventCollection.php:1758
 #: src/Models/Decrees/DecreeEventMetadata.php:75
 #: src/Models/RegionalData/NationalData/LitCalItemMakePatronMetadata.php:54
 msgid ""
@@ -1654,7 +1654,7 @@ msgstr "JAAR"
 msgid "Vigil Mass"
 msgstr "Vigiliemis"
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1742
+#: src/Models/Calendar/LiturgicalEventCollection.php:1752
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1665,7 +1665,7 @@ msgstr ""
 "%5$d. Overeenkomstig %6$s heeft de eerste voorrang, waardoor de vigiliemis "
 "en het avondgebed op de vooravond zijn vastgesteld."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1757
+#: src/Models/Calendar/LiturgicalEventCollection.php:1767
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1678,7 +1678,7 @@ msgstr ""
 "de vooravond en een vigiliemis, terwijl het tweede hoogfeest geen avondgebed "
 "of een avondmis heeft."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1767
+#: src/Models/Calendar/LiturgicalEventCollection.php:1777
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1691,7 +1691,7 @@ msgstr ""
 "vooravond en een avondmis behoudt, terwijl het eerste hoogfeest geen "
 "vigiliemis of avondgebed heeft."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1852
+#: src/Models/Calendar/LiturgicalEventCollection.php:1862
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
