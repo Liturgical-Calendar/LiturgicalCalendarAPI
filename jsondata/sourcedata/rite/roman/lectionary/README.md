@@ -263,6 +263,32 @@ used as the Hebrew ground truth the converted numbers were derived from, cross-c
 against `en`. That cross-check is what surfaced the three `en` leaves listed above. If `hr` ever
 turns out not to be bare Hebrew, the converted numbers — not just `hr`'s own — would need revisiting.
 
+**`hr` follows the *Ordo lectionum Missae* (1981) and the CEI lectionaries, pending a Croatian source (#1126).** Its
+empty fields were filled from `it`, written in `hr`'s own form (`Mal 3,1-4`, `Usp.` for *cf.*, an en dash for a span
+across chapters). Every `hr` citation was then checked against the OLM at chapter and verse level. Wherever the OLM and
+the CEI book cover different verses, half-verses included, `hr` follows the OLM, since a Croatian lectionary translates
+the OLM and not the Italian book:
+
+- the OLM's verse parts (`Mt 20,1-16a`, `Iz 12,2-3.4bcd.5-6`, `Kol 3,15a.16a`, against CEI `1-16`, `2-6`, `15a-16a`);
+- `Usp.` only where the OLM prints *cf.*, which the CEI books print far more often;
+- the OLM's own verse numbering (Vulgate) for Sirach and Wisdom, where an English or Croatian Bible may number
+  differently;
+- no acclamation where the OLM prints the text without a citation (the Second Sunday of Lent, all three years, and the
+  Tuesday of the fifth week of Lent).
+
+A citation that covers the same verses as the OLM but writes them differently (`Dn 3,52-56` for the OLM's
+`52. 53. 54. 55. 56`) is left as written. Saints for whom the OLM prints no proper readings keep the CEI book's
+choice from the Common. Values `hr` held before it was filled are left as they were, `Usp.` included, except where the
+OLM covers other verses: the Easter Vigil's second reading (`Post 22,1-2.9a.10-13.15-18`), and the acclamations of the
+Christmas weekdays that did not match it (29 December is now `Lk 2,32` and 4 January `Heb 1,1-2`; 30 December and
+5 January are empty, because the OLM prints their text without a citation).
+
+`hr`'s responsorial psalms stay as the corpus wrote most of them, a bare Hebrew number (`Ps 34`): `it` records no psalm
+verses, and that leaves no verified source for them. Canticles carry verses as `it` records them, or as the OLM
+records them where the two differ. If an authoritative Croatian lectionary is found and differs, the differences belong
+in a Croatian lectionary file that records only what differs, not in this one. `LectionaryCroatianCitationFormTest` pins
+`hr`'s form.
+
 ## The lint
 
 `composer lint:lectionary-psalms` (`scripts/lint-lectionary-psalms.php`) walks every `{locale}.json`
@@ -305,10 +331,6 @@ That pass filled the fields the website had left empty, corrected the citations 
 
 Some fields stay empty on purpose:
 
-- **Readings that depend on the Sunday cycle** (Monday and Tuesday of week 18, Monday of Easter week 4, Monday of Advent
-  week 1, the Transfiguration gospel). A flat field cannot choose by cycle.
-- **Psalms of Hebrew 114–116** (`Sal 113A (114)`, `Sal 113B (115)`, `Sal 114 (115)`). The numbering convention has no
-  spelling for them yet.
 - **Memorials whose book entry names only a Common**, with no readings (for example St Juan Diego).
 - **Acclamations the book prints without a citation.**
 
