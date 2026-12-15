@@ -801,6 +801,18 @@ foreach ($sectionPaths as $sectionPath) {
                         115     => 'B',
                         default => null,
                     };
+                    // A letter must name the half the Hebrew number is. Checked before the Ps 116/147 skip
+                    // below, which would otherwise accept `113A (116)` with no verses unchecked.
+                    $misplacedHalf = static function (?string $vulgateHalf, ?string $hebrewHalf, int $hebrew) use ($expectedHalf): ?string {
+                        if ($hebrewHalf !== null) {
+                            return 'puts the half letter on the Hebrew number; it belongs to the Vulgate 113';
+                        }
+                        if ($vulgateHalf !== null && $vulgateHalf !== $expectedHalf($hebrew)) {
+                            return "writes 113{$vulgateHalf}, which is Hebrew " . ( $vulgateHalf === 'A' ? 114 : 115 )
+                                . ", but the citation is Hebrew {$hebrew}";
+                        }
+                        return null;
+                    };
 
                     if ($locale === 'en' || $locale === 'hr') {
                         if ($half1 !== null) {
@@ -843,6 +855,11 @@ foreach ($sectionPaths as $sectionPath) {
                                 . " cites Hebrew {$hebrew} for the same reading";
                             continue;
                         }
+                        $halfError = $misplacedHalf($half1, $half2, $hebrew);
+                        if ($halfError !== null) {
+                            $failures[] = "{$refLabel} — {$halfError}";
+                            continue;
+                        }
                         [$expectedVulgate, $skip] = $expectedVulgateFor($hebrew, $ref['remainder']);
                         if ($skip) {
                             ++$skipCount;
@@ -853,9 +870,7 @@ foreach ($sectionPaths as $sectionPath) {
                                 . ( $expectedVulgate !== null ? " (expected {$expectedVulgate})" : ' (unmappable Hebrew number)' );
                             continue;
                         }
-                        if ($half2 !== null) {
-                            $failures[] = "{$refLabel} — puts the half letter on the Hebrew gloss; it belongs to the Vulgate 113";
-                        } elseif ($n1 === 113 && $half1 !== $expectedHalf($hebrew)) {
+                        if ($n1 === 113 && $half1 === null) {
                             $failures[] = "{$refLabel} — Vulgate 113 for Hebrew {$hebrew} is written 113" . $expectedHalf($hebrew)
                                 . ', naming the half of the psalm, as the Ordo and CEI print it';
                         }
@@ -893,6 +908,13 @@ foreach ($sectionPaths as $sectionPath) {
                     $vulgateWritten = $hebrewLeading ? $n2 : $n1;
                     $hebrewWritten  = $hebrewLeading ? $n1 : $n2;
 
+                    $vulgateHalf = $hebrewLeading ? $half2 : $half1;
+                    $hebrewHalf  = $hebrewLeading ? $half1 : $half2;
+                    $halfError   = $misplacedHalf($vulgateHalf, $hebrewHalf, $hebrewWritten);
+                    if ($halfError !== null) {
+                        $failures[] = "{$refLabel} — {$halfError}";
+                        continue;
+                    }
                     [$expectedVulgate, $skip] = $expectedVulgateFor($hebrewWritten, $ref['remainder']);
                     if ($skip) {
                         ++$skipCount;
@@ -903,11 +925,7 @@ foreach ($sectionPaths as $sectionPath) {
                             . ( $expectedVulgate !== null ? " (Hebrew {$hebrewWritten} maps to Vulgate {$expectedVulgate})" : '' );
                         continue;
                     }
-                    $vulgateHalf = $hebrewLeading ? $half2 : $half1;
-                    $hebrewHalf  = $hebrewLeading ? $half1 : $half2;
-                    if ($hebrewHalf !== null) {
-                        $failures[] = "{$refLabel} — puts the half letter on the Hebrew number; it belongs to the Vulgate 113";
-                    } elseif ($vulgateWritten === 113 && $vulgateHalf !== $expectedHalf($hebrewWritten)) {
+                    if ($vulgateWritten === 113 && $vulgateHalf === null) {
                         $failures[] = "{$refLabel} — Vulgate 113 for Hebrew {$hebrewWritten} is written 113" . $expectedHalf($hebrewWritten)
                             . ', naming the half of the psalm, as the Ordo and CEI print it';
                     }

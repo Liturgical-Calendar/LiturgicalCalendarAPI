@@ -88,7 +88,8 @@ Vulgate 113 joins Hebrew 114 and 115. The lectionaries that number by the Vulgat
 with a letter, each with the Hebrew psalm's own verse numbers: the *Ordo Lectionum Missae* prints
 `Ps 113 A, 1-2. 3-4. 5-6` and `Ps 113 B, 3-4. 5-6. 7ab-8. 9-10`, CEI `Sal 113A (114)` and
 `Sal 113B (115)`. The corpus writes the letter on the Vulgate number, wherever it stands:
-`Salmo 113B (115)` in `it`, `fr` and `la`, `Psalm 115 (113B)` in `nl` and `es`. `en` and `hr`, bare
+`Salmo 113B (115)` in `it`, `Psaume 113B (115)` in `fr`, `Psalmo 113B (115)` in `la`,
+`Psalm 115 (113B)` in `nl` and `Salmo 115 (113B)` in `es`. `en` and `hr`, bare
 Hebrew, write `114` and `115`. The lint refuses a bare `113` for either, a letter that does not match
 the Hebrew number, and a letter on any other number.
 
