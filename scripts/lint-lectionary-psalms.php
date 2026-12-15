@@ -132,6 +132,7 @@ if (PHP_SAPI !== 'cli') {
 require_once dirname(__DIR__) . '/vendor/autoload.php';
 
 use LiturgicalCalendar\Api\Enum\JsonData;
+use LiturgicalCalendar\Api\Models\Lectionary\LectionaryOverrides;
 use LiturgicalCalendar\Api\Router;
 
 // Initialize the file-path prefix that JsonData::path() requires.
@@ -735,11 +736,16 @@ foreach ($sectionPaths as $sectionPath) {
     $enFile            = $sectionPath . DIRECTORY_SEPARATOR . GROUND_TRUTH_LOCALE . '.json';
     $hebrewGroundTruth = $buildHebrewGroundTruth($enFile, $relativePath($enFile), $failures);
 
-    $localeFiles = glob($sectionPath . DIRECTORY_SEPARATOR . '*.json') ?: [];
+    $localeFiles   = glob($sectionPath . DIRECTORY_SEPARATOR . '*.json') ?: [];
+    $overrideFiles = glob($sectionPath . DIRECTORY_SEPARATOR . LectionaryOverrides::FOLDER . DIRECTORY_SEPARATOR . '*.json') ?: [];
     sort($localeFiles);
+    sort($overrideFiles);
 
-    foreach ($localeFiles as $localeFile) {
-        $locale       = basename($localeFile, '.json');
+    foreach ([...$localeFiles, ...$overrideFiles] as $localeFile) {
+        // A sparse override file (`it_IT.json`) is held to the convention of its language.
+        $locale       = in_array($localeFile, $overrideFiles, true)
+            ? (string) \Locale::getPrimaryLanguage(basename($localeFile, '.json'))
+            : basename($localeFile, '.json');
         $relativeFile = $relativePath($localeFile);
 
         if (!array_key_exists($locale, REQUIRED_PREFIX)) {

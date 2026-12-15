@@ -466,17 +466,26 @@ final class ReadingsMap implements \ArrayAccess
      * Instantiates a ReadingsMap from a JSON file.
      *
      * @param string $file The path to the JSON file containing the readings.
+     * @param string|null $locale The locale the map is loaded for, {@see setLocale()}.
+     * @param string|null $overridesFile A sparse file of citations to lay over the readings, {@see LectionaryOverrides}.
      * @return ReadingsMap The readings loaded from the file.
      * @throws \InvalidArgumentException If the file does not exist, is not readable, or contains invalid JSON.
      */
-    public static function fromFile(string $file, ?string $locale = null): ReadingsMap
+    public static function fromFile(string $file, ?string $locale = null, ?string $overridesFile = null): ReadingsMap
     {
-        $dataRaw = Utilities::rawContentsFromFile($file);
+        $dataDecoded = json_decode(Utilities::rawContentsFromFile($file), true, 512, JSON_THROW_ON_ERROR);
+
+        if (null !== $overridesFile) {
+            $overrides = json_decode(Utilities::rawContentsFromFile($overridesFile), true, 512, JSON_THROW_ON_ERROR);
+            if (is_array($dataDecoded) && is_array($overrides)) {
+                $dataDecoded = LectionaryOverrides::merge($dataDecoded, $overrides);
+            }
+        }
 
         /**
          * @var array<string,ReadingsFerialArray|ReadingsFestiveArray|ReadingsPalmSundayArray|ReadingsEasterVigilArray|ReadingsFestiveWithVigilArray|ReadingsChristmasArray|ReadingsMultipleSchemasArray|ReadingsWithEveningArray|ReadingsSeasonalArray|ReadingsByCycleArray> $dataJson
          */
-        $dataJson = json_decode($dataRaw, true, 512, JSON_THROW_ON_ERROR);
+        $dataJson = $dataDecoded;
 
         $readingsMap = new self();
         $readingsMap->addFromArray($dataJson);

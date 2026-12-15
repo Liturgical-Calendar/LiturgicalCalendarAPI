@@ -68,7 +68,7 @@ final class DecreedReadingsAfterMoveTest extends AbstractHandlerTestCase
         }
         self::$plantedFile = $planted;
         file_put_contents($planted, json_encode($decrees, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
-        $lectionary = new ReadingsGeneralRoman('en');
+        $lectionary = new ReadingsGeneralRoman('en', 'en_CA');
         new \ReflectionProperty(ReadingsGeneralRoman::class, 'decreeReadings')->setValue($lectionary, ReadingsMap::fromFile($planted, 'en'));
         LiturgicalEventCollection::$lectionary = $lectionary;
 

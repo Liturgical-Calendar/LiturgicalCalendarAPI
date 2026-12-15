@@ -20,6 +20,7 @@ use LiturgicalCalendar\Api\Http\Exception\ServiceUnavailableException;
 use LiturgicalCalendar\Api\Http\Exception\ValidationException;
 use LiturgicalCalendar\Api\Http\Logs\LoggerFactory;
 use LiturgicalCalendar\Api\Http\Negotiator;
+use LiturgicalCalendar\Api\Models\Lectionary\LectionaryOverrides;
 use LiturgicalCalendar\Api\Models\MissalsPath\MissalMetadataMap;
 use LiturgicalCalendar\Api\Params\MissalsParams;
 use LiturgicalCalendar\Api\Services\ChangeResource;
@@ -768,7 +769,8 @@ final class MissalsHandler extends AbstractHandler
                 continue;
             }
             unset($arr[$eventKey]);
-            $this->stageFile($file, ChangeOperation::UPDATE, self::encodeSanctoraleFile($arr));
+            // An emptied map must still encode as `{}`: a sparse override file may hold a single entry.
+            $this->stageFile($file, ChangeOperation::UPDATE, self::encodeSanctoraleFile([] === $arr ? new \stdClass() : $arr));
             $staged[] = $file;
         }
 
@@ -1286,7 +1288,12 @@ final class MissalsHandler extends AbstractHandler
             // in particular never the Roman one, which a rite-level fallback used to reach.
             $readingsFolder = $target['readings_folder'];
             if (false === $stillDeclaredElsewhere && is_string($readingsFolder)) {
-                $touched = array_merge($touched, $this->removeKeyFromLocaleFiles($eventKey, $readingsFolder));
+                $touched = array_merge(
+                    $touched,
+                    $this->removeKeyFromLocaleFiles($eventKey, $readingsFolder),
+                    // An override of an entry that no longer exists is an orphan (lint:lectionary-overrides).
+                    $this->removeKeyFromLocaleFiles($eventKey, $readingsFolder . DIRECTORY_SEPARATOR . LectionaryOverrides::FOLDER)
+                );
             }
 
             $changeRequest = $this->commitMissalChangeRequest($missalId, $target['structure_file'], $prior);
