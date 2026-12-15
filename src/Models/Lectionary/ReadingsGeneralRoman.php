@@ -30,7 +30,12 @@ final class ReadingsGeneralRoman
     private ReadingsMap $weekdaysLent;
     private ReadingsMap $decreeReadings;
 
-    public function __construct(string $locale)
+    /**
+     * @param string $locale The language of the base lectionary files, e.g. `it`.
+     * @param string|null $overridesLocale The full locale of the calendar, e.g. `it_IT`: where a section has a sparse
+     *                                     file for it, its citations replace those of the base ({@see LectionaryOverrides}).
+     */
+    public function __construct(private readonly string $locale, private readonly ?string $overridesLocale = null)
     {
         $filesToLoad = [
             'sanctorale'               => strtr(
@@ -80,8 +85,20 @@ final class ReadingsGeneralRoman
         ];
 
         foreach ($filesToLoad as $key => $file) {
-            $this->{$key} = ReadingsMap::fromFile($file, $locale);
+            $this->{$key} = ReadingsMap::fromFile(
+                $file,
+                $locale,
+                null === $overridesLocale ? null : LectionaryOverrides::fileFor($file, $overridesLocale)
+            );
         }
+    }
+
+    /**
+     * Whether these are the readings of the given language and overrides locale.
+     */
+    public function isFor(string $locale, ?string $overridesLocale): bool
+    {
+        return $this->locale === $locale && $this->overridesLocale === $overridesLocale;
     }
 
     /**

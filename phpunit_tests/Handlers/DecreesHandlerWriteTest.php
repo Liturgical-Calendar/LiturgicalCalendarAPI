@@ -330,10 +330,14 @@ final class DecreesHandlerWriteTest extends AbstractHandlerTestCase
         ( new DecreesHandler(['StTest_Create']) )->handle(
             $this->requestFor('PUT', '/decrees/StTest_Create', ['Accept-Language' => 'en'], self::createNewPayload())
         );
+        $overrides = JsonData::LECTIONARY_DECREES_FOLDER->path() . '/overrides';
+        mkdir($overrides);
+        file_put_contents($overrides . '/en_US.json', '{"StTest":{"gospel":"x"}}');
         $resp = ( new DecreesHandler(['StTest_Create']) )->handle(
             $this->requestFor('DELETE', '/decrees/StTest_Create', ['Accept-Language' => 'en'])
         );
         self::assertSame(200, $resp->getStatusCode());
+        self::assertSame('{}', trim((string) file_get_contents($overrides . '/en_US.json')));
 
         $db = json_decode((string) file_get_contents(JsonData::DECREES_FILE->path()), true);
         self::assertNotContains('StTest_Create', array_column($db, 'decree_id'));

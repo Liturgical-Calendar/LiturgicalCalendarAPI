@@ -22,6 +22,7 @@ use LiturgicalCalendar\Api\Http\Negotiator;
 use LiturgicalCalendar\Api\JsonFormatter;
 use LiturgicalCalendar\Api\Models\Decrees\DecreeItemCollection;
 use LiturgicalCalendar\Api\Models\Decrees\DecreeWritePayloadGuard;
+use LiturgicalCalendar\Api\Models\Lectionary\LectionaryOverrides;
 use LiturgicalCalendar\Api\Params\DecreesParams;
 use LiturgicalCalendar\Api\Services\ChangeResource;
 use LiturgicalCalendar\Api\Utilities;
@@ -848,6 +849,7 @@ final class DecreesHandler extends AbstractHandler
                 if (false === $stillReferenced) {
                     $this->removeKeyFromLocaleFiles($eventKey, JsonData::DECREES_I18N_FOLDER->path());
                     $this->removeKeyFromLocaleFiles($eventKey, JsonData::LECTIONARY_DECREES_FOLDER->path());
+                    $this->removeKeyFromLocaleFiles($eventKey, JsonData::LECTIONARY_DECREES_FOLDER->path() . DIRECTORY_SEPARATOR . LectionaryOverrides::FOLDER);
                     $gcFolders = [JsonData::DECREES_I18N_FOLDER->path(), JsonData::LECTIONARY_DECREES_FOLDER->path()];
                 }
             }
@@ -872,7 +874,8 @@ final class DecreesHandler extends AbstractHandler
             $arr = $this->loadSidecarArray($file);
             if (array_key_exists($eventKey, $arr)) {
                 unset($arr[$eventKey]);
-                $this->stageFile($file, ChangeOperation::UPDATE, JsonFormatter::encode($arr) . PHP_EOL);
+                // An emptied map must still encode as `{}`: a sparse override file may hold a single entry.
+                $this->stageFile($file, ChangeOperation::UPDATE, JsonFormatter::encode([] === $arr ? new \stdClass() : $arr) . PHP_EOL);
             }
         }
     }

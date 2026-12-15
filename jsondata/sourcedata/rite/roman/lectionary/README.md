@@ -4,6 +4,37 @@ This folder holds the rite-level Roman lectionary readings, one file per section
 `dominicale_et_festivum_A`/`_B`/`_C`, `feriale_tempus_*`, `feriale_per_annum_*`), each keyed by
 `event_key` and holding one `{locale}.json` per supported locale (`en`, `hr`, `it`, `fr`, `nl`, `la`).
 
+## Overrides: where a conference's lectionary differs
+
+A `{locale}.json` here is named by bare language and holds every entry of its section. Two conferences that share a language may
+still print different citations, because their lectionaries follow different Bible editions (#1126). Such a conference records
+only its differences, in a sparse file named by full locale, in the section's `overrides` folder:
+
+```text
+dominicale_et_festivum_A/it.json                  every entry, for the language
+dominicale_et_festivum_A/overrides/it_IT.json     only the citations that the CEI lectionary prints differently
+```
+
+```json
+{
+    "Lent2": { "gospel_acclamation": "…" }
+}
+```
+
+- The calendar lays the file over the language's file field by field. A national or diocesan calendar uses the overrides of the
+  locale it is served in, so Italy and its dioceses always use those of `it_IT`.
+- The General Roman Calendar uses them only when the request names the region: `it_IT` gets the CEI citations, and a bare `it`
+  gets the language's file. `settings.locale` reports `it_IT` in both cases, because the API completes a bare language.
+- The readings of a national missal, a wider region, a nation or a diocese still replace the whole entry afterwards.
+- An override changes a citation, never the shape of an entry: it cannot add a second reading, or a set of readings per year, where
+  the language's file has none. A path the language's file does not have is ignored by the calendar.
+- An empty string says that the conference's book prints no citation there.
+- Psalms follow the numbering convention of the language.
+- The decrees lectionary (`decrees/lectionary/overrides/`) works the same way.
+
+`composer lint:lectionary-overrides` fails on a path the language's file does not have, and on a value that repeats it. No section has
+an override file yet. When one is added, record here which printed lectionary it follows.
+
 ## Readings that depend on the Sunday cycle
 
 The weekday and sanctorale sections are not divided by Sunday cycle, but a few of their entries still change with it. The Ordo
