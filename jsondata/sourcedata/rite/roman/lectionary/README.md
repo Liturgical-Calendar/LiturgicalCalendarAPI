@@ -310,11 +310,8 @@ the OLM and not the Italian book:
   Tuesday of the fifth week of Lent).
 
 A citation that covers the same verses as the OLM but writes them differently (`Dn 3,52-56` for the OLM's
-`52. 53. 54. 55. 56`) is left as written. Saints for whom the OLM prints no proper readings keep the CEI book's
-choice from the Common. Values `hr` held before it was filled are left as they were, `Usp.` included, except where the
-OLM covers other verses: the Easter Vigil's second reading (`Post 22,1-2.9a.10-13.15-18`), and the acclamations of the
-Christmas weekdays that did not match it (29 December is now `Lk 2,32` and 4 January `Heb 1,1-2`; 30 December and
-5 January are empty, because the OLM prints their text without a citation).
+`52. 53. 54. 55. 56`) is left as written. Every gospel acclamation, those of the saints included, is the one the OLM names,
+with `Usp.` only where it prints *cf.* Celebrations that are not in the 1981 OLM keep the CEI book's choice.
 
 `hr`'s responsorial psalms stay as the corpus wrote most of them, a bare Hebrew number (`Ps 34`): `it` records no psalm
 verses, and that leaves no verified source for them. Canticles carry verses as `it` records them, or as the OLM
@@ -412,8 +409,10 @@ The `en` fields that were empty were filled from `it`, which then held the CEI b
 - every psalm verse list comes from the OLM, since `it` psalm fields carry no verses;
 - where another year's `en` value already existed for the same reading, it was copied.
 
-Where the OLM and the CEI book disagree, the OLM is followed. The one case is St John Mary Vianney's acclamation,
-which the OLM prints as `Lc 4, 18` and the CEI book as `Lc 4, 18cd`.
+Every gospel acclamation is the one the OLM names, with `Cf.` only where the OLM prints it. The exceptions:
+
+- the Second Sunday of Lent keeps `Matthew 17:5`, although the OLM prints its text without a citation;
+- saints who are not in the 1981 OLM keep the acclamation the corpus had.
 
 The fields the CEI books leave empty are mostly empty in `en` too: the acclamations printed without a citation and the
 memorials that name only a Common.
