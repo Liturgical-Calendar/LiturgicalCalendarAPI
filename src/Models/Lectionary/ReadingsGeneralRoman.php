@@ -283,12 +283,16 @@ final class ReadingsGeneralRoman
     /**
      * Retrieves the readings for a decreed event.
      *
+     * The decrees lectionary is validated by the same `SourceReadings` as every other lectionary file, so an entry
+     * may depend on the year of the Sunday cycle (`ReadingsByCycle`); the cycle of the event's date resolves it.
+     *
      * @param string $offset The offset to retrieve the readings for.
+     * @param string|null $sundayCycle 'A', 'B' or 'C': the Sunday cycle of the liturgical year the event falls in.
      * @return ReadingsAbstract The readings for the specified decreed event.
      */
-    public function getReadingsForDecreedEvent(string $offset): ReadingsAbstract
+    public function getReadingsForDecreedEvent(string $offset, ?string $sundayCycle = null): ReadingsAbstract
     {
-        $readings = $this->decreeReadings->getReadings($offset);
+        $readings = $this->decreeReadings->getReadings($offset, $sundayCycle);
 
         if (false === $readings instanceof ReadingsAbstract) {
             throw new \UnexpectedValueException('The readings for decreed events are expected to be an instance that extends ReadingsAbstract');

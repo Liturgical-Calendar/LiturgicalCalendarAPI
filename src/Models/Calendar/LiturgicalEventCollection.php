@@ -1237,7 +1237,7 @@ final class LiturgicalEventCollection
      * @param DateTime $date The date of the liturgical event.
      * @return string 'A', 'B' or 'C'
      */
-    private function sundayCycleFor(DateTime $date): string
+    public function sundayCycleFor(DateTime $date): string
     {
         $firstSundayOfAdvent = $this->liturgicalEvents->getEvent('Advent1');
         if (null === $firstSundayOfAdvent) {
