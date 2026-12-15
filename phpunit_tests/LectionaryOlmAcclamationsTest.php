@@ -10,7 +10,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * `it`, `hr` and `en` all record the gospel acclamations of the *Ordo lectionum Missae* (1981), so they name the same
- * verses and have `Cf.` in the same places (#1126). A conference's own choice belongs in `overrides/{locale}.json`.
+ * books and verses and have `Cf.` in the same places (#1126). A conference's own choice belongs in `overrides/{locale}.json`.
  */
 #[CoversNothing]
 final class LectionaryOlmAcclamationsTest extends TestCase
@@ -30,6 +30,34 @@ final class LectionaryOlmAcclamationsTest extends TestCase
         'StRitaCascia',
         'StSharbelMakhluf',
         'StsLawrenceRuiz',
+    ];
+
+    /** Every book the acclamations cite: the Italian name => the Croatian and English ones. */
+    private const array BOOKS = [
+        'Amos'          => ['Am', 'Amos'],
+        'Apocalisse'    => ['Otk', 'Revelation'],
+        'Atti'          => ['Dj', 'Acts'],
+        'Colossesi'     => ['Kol', 'Colossians'],
+        'Corinzi'       => ['Kor', 'Corinthians'],
+        'Cronache'      => ['Ljet', 'Chronicles'],
+        'Ebrei'         => ['Heb', 'Hebrews'],
+        'Efesini'       => ['Ef', 'Ephesians'],
+        'Ezechiele'     => ['Ez', 'Ezekiel'],
+        'Filippesi'     => ['Fil', 'Philippians'],
+        'Galati'        => ['Gal', 'Galatians'],
+        'Giacomo'       => ['Jak', 'James'],
+        'Gioele'        => ['Jl', 'Joel'],
+        'Giovanni'      => ['Iv', 'John'],
+        'Isaia'         => ['Iz', 'Isaiah'],
+        'Luca'          => ['Lk', 'Luke'],
+        'Marco'         => ['Mk', 'Mark'],
+        'Matteo'        => ['Mt', 'Matthew'],
+        'Pietro'        => ['Pt', 'Peter'],
+        'Romani'        => ['Rim', 'Romans'],
+        'Salmo'         => ['Ps', 'Psalm'],
+        'Samuele'       => ['Sam', 'Samuel'],
+        'Tessalonicesi' => ['Sol', 'Thessalonians'],
+        'Timoteo'       => ['Tim', 'Timothy'],
     ];
 
     /** @return array<string, array{0: string, 1: list<string>}> */
@@ -58,7 +86,7 @@ final class LectionaryOlmAcclamationsTest extends TestCase
                     continue;
                 }
                 self::assertArrayHasKey($path, $other);
-                if (self::verses($citation) !== self::verses($other[$path])) {
+                if (self::reference($citation) !== self::reference($other[$path])) {
                     $differences[] = basename(dirname($file)) . " {$path}: it `{$citation}`, {$locale} `{$other[$path]}`";
                 }
             }
@@ -90,16 +118,23 @@ final class LectionaryOlmAcclamationsTest extends TestCase
     }
 
     /**
-     * A citation without its language: whether it has a `Cf.`, then its numbers, a psalm by its Hebrew one. English
-     * repeats the verse number that the others share between two parts (`17b, 17a` for `17b.a`).
+     * A citation without its language: its books by their Italian names, whether it has a `Cf.`, and its numbers, a
+     * psalm by its Hebrew one. English repeats the verse number that the others share between two parts (`17b, 17a` for
+     * `17b.a`). A book that {@see self::BOOKS} lacks stays as written, and so never matches.
      *
      * @return list<string>
      */
-    private static function verses(string $citation): array
+    private static function reference(string $citation): array
     {
         $hebrew = (string) preg_replace('/\d+ \((\d+)\)/', '$1', $citation);
         $full   = (string) preg_replace('/(\d+)([a-z])\.([a-z])\b/', '$1$2.$1$3', $hebrew);
-        preg_match_all('/^(?:Cf|Usp)\.|\d+[a-z]*|[-|;]/u', str_replace('–', '-', $full), $matches);
-        return array_map(static fn (string $part): string => 'Usp.' === $part ? 'Cf.' : $part, $matches[0]);
+        preg_match_all('/(?:Cf|Usp)\.|\p{Lu}\p{L}+|\d+[a-z]*|[-|;]/u', str_replace('–', '-', $full), $matches);
+
+        $italian = ['Usp.' => 'Cf.'];
+        foreach (self::BOOKS as $book => [$croatian, $english]) {
+            $italian[$croatian] = $book;
+            $italian[$english]  = $book;
+        }
+        return array_map(static fn (string $part): string => $italian[$part] ?? $part, $matches[0]);
     }
 }
