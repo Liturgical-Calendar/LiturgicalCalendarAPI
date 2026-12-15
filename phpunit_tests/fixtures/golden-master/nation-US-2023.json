@@ -4604,9 +4604,9 @@
             "color_lcl": [
                 "white"
             ],
-            "grade": 2,
-            "grade_lcl": "optional memorial",
-            "grade_abbr": "m",
+            "grade": 1,
+            "grade_lcl": "commemoration",
+            "grade_abbr": "m*",
             "grade_display": null,
             "common": [
                 "Virgins:For One Virgin"
@@ -19880,6 +19880,7 @@
         "'<i>Saint Irenaeus, Bishop and Martyr</i>' has been declared a Doctor of the Church since the year 2022, applicable to the year 2022 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2022/01/21/0048/00099.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
         "Found Missals for region United States: US_2011.",
         "Found a sanctorale data file for 2011 Roman Missal issued by the USCCB",
+        "The optional memorial '[ US ] Saint Katharine Drexel, Virgin' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2022, rank reduced to Commemoration.",
         "US: The optional memorial '<i>Saint Isidore</i>' (May 15th), added to the national calendar in the 2011 Roman Missal issued by the USCCB, is superseded by the <i>celebration with precedence over solemnities</i> 'Fifth Sunday of Easter' in the year 2022",
         "US: The Memorial '<i>Saint Frances Xavier Cabrini, Virgin</i>' (November 13th), added to the national calendar in the 2011 Roman Missal issued by the USCCB, is superseded by the Sunday '33rd Sunday of Ordinary Time' in the year 2022",
         "The liturgical event 'StVincentDeacon' has been moved to January 23rd since the year 2011 in the national calendar 'US', but this could not take place in the year 2022 since the new date January 23rd seems to be a Sunday or a liturgical event of greater rank.",
@@ -19971,6 +19972,7 @@
         "'<i>Saint Irenaeus, Bishop and Martyr</i>' has been declared a Doctor of the Church since the year 2022, applicable to the year 2023 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2022/01/21/0048/00099.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
         "Found Missals for region United States: US_2011.",
         "Found a sanctorale data file for 2011 Roman Missal issued by the USCCB",
+        "The optional memorial '[ US ] Saint Katharine Drexel, Virgin' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2023, rank reduced to Commemoration.",
         "The optional memorial 'Saint Vincent, Deacon and Martyr' has been moved from January 22nd to January 23rd since the year 2011 in the national calendar 'US', applicable to the year 2023.",
         "The optional memorial '<i>Saint Paul of the Cross, Priest</i>' is transferred from October 19th to October 20th as per the 2011 Roman Missal issued by the USCCB, to make room for '<i>Saint John Brebeuf (elevated to memorial)</i>': applicable to the year 2023.",
         "The grade of the optional memorial 'Saints John de Brébeuf and Isaac Jogues, Priests, and Companions, Martyrs' has been changed to 'Memorial' in the national calendar 'US' since the year 1970 (source unknown #handleNationalCalendarEvents), applicable to the year 2023.",
