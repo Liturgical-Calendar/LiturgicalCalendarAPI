@@ -281,14 +281,40 @@ final class ReadingsGeneralRoman
     }
 
     /**
+     * Whether the given readings are one year of the decrees lectionary's by-cycle entry for the event.
+     *
+     * True only when the event still carries the set the decree gave it for some year of the Sunday cycle,
+     * compared by identity: readings a national or diocesan lectionary set in its place are never matched,
+     * so a caller can re-pick the year without overriding them.
+     *
+     * @param string $offset The event key.
+     * @param object $readings The readings the event currently carries.
+     */
+    public function isDecreeCycleReadings(string $offset, object $readings): bool
+    {
+        if (false === $this->decreeReadings->offsetExists($offset)) {
+            return false;
+        }
+        $entry = $this->decreeReadings[$offset];
+        if (false === $entry instanceof ReadingsByCycle) {
+            return false;
+        }
+        return $readings === $entry->year_a || $readings === $entry->year_b || $readings === $entry->year_c;
+    }
+
+    /**
      * Retrieves the readings for a decreed event.
      *
+     * The decrees lectionary is validated by the same `SourceReadings` as every other lectionary file, so an entry
+     * may depend on the year of the Sunday cycle (`ReadingsByCycle`); the cycle of the event's date resolves it.
+     *
      * @param string $offset The offset to retrieve the readings for.
+     * @param string|null $sundayCycle 'A', 'B' or 'C': the Sunday cycle of the liturgical year the event falls in.
      * @return ReadingsAbstract The readings for the specified decreed event.
      */
-    public function getReadingsForDecreedEvent(string $offset): ReadingsAbstract
+    public function getReadingsForDecreedEvent(string $offset, ?string $sundayCycle = null): ReadingsAbstract
     {
-        $readings = $this->decreeReadings->getReadings($offset);
+        $readings = $this->decreeReadings->getReadings($offset, $sundayCycle);
 
         if (false === $readings instanceof ReadingsAbstract) {
             throw new \UnexpectedValueException('The readings for decreed events are expected to be an instance that extends ReadingsAbstract');
