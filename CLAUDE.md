@@ -205,6 +205,9 @@ composer lint:locales
 # Missal naming convention and event_key identity (see "Missal folder conventions")
 composer lint:missals
 
+# Sparse per-locale lectionary overrides against the base files
+composer lint:lectionary-overrides
+
 # deploy/systemd/*.in rendered and checked by `systemd-analyze verify` (fails on any warning)
 composer lint:systemd
 
@@ -423,6 +426,8 @@ a lint failure, because that is what a half-finished rename looks like.
   - `LitCalTest.json`: Schema for test source files
   - `LitCalTranslation.json`: Schema for i18n data
   - `Lectionary.json`: Schema for lectionary source files (a map of `event_key` to that event's readings)
+  - `LectionaryOverrides.json`: Schema for the sparse `{section}/overrides/{locale}.json` files, which hold only the citations that
+    a bishops' conference's lectionary prints differently from its language's file (see the lectionary `README.md`)
 
 #### Schema roles: source vs. output
 

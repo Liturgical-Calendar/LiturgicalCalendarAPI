@@ -11,6 +11,7 @@ use LiturgicalCalendar\Api\Enum\ReadingsType;
 use LiturgicalCalendar\Api\FerialEventNameGenerator;
 use LiturgicalCalendar\Api\Handlers\Auth\ClientIpTrait;
 use LiturgicalCalendar\Api\JsonFormatter;
+use LiturgicalCalendar\Api\Models\Lectionary\LectionaryOverrides;
 use LiturgicalCalendar\Api\Models\Lectionary\ReadingsMap;
 use LiturgicalCalendar\Api\Http\Enum\AcceptabilityLevel;
 use LiturgicalCalendar\Api\Http\Enum\RequestMethod;
@@ -1758,53 +1759,20 @@ final class TemporaleHandler extends AbstractHandler
         $category = LectionaryCategory::forEventKey($eventKey);
 
         if ($category->hasYearCycle()) {
-            // Remove from all three-year cycle files (A, B, C)
-            foreach (['A', 'B', 'C'] as $year) {
-                $folder = $category->folderForYear($year)->path();
-                if (!is_dir($folder)) {
-                    continue;
-                }
-
-                $files = glob($folder . '/*.json');
-                if ($files === false) {
-                    continue;
-                }
-
-                foreach ($files as $file) {
-                    $this->removeEventKeyFromLectionaryFile($file, $eventKey);
-                }
-            }
+            $folders = array_map(static fn (string $year): JsonData => $category->folderForYear($year), ['A', 'B', 'C']);
         } elseif ($category->hasTwoYearCycle()) {
-            // Remove from all two-year cycle files (I, II)
-            foreach (['I', 'II'] as $year) {
-                $folder = $category->folderForTwoYearCycle($year)->path();
-                if (!is_dir($folder)) {
-                    continue;
-                }
+            $folders = array_map(static fn (string $year): JsonData => $category->folderForTwoYearCycle($year), ['I', 'II']);
+        } else {
+            $folders = [$category->folder()];
+        }
 
-                $files = glob($folder . '/*.json');
-                if ($files === false) {
-                    continue;
-                }
-
-                foreach ($files as $file) {
+        foreach ($folders as $folder) {
+            $path = $folder->path();
+            // The section's complete files, then its sparse overrides, which would otherwise be orphaned.
+            foreach ([$path, $path . '/' . LectionaryOverrides::FOLDER] as $dir) {
+                foreach (glob($dir . '/*.json') ?: [] as $file) {
                     $this->removeEventKeyFromLectionaryFile($file, $eventKey);
                 }
-            }
-        } else {
-            // Remove from flat file for all locales
-            $folder = $category->folder()->path();
-            if (!is_dir($folder)) {
-                return;
-            }
-
-            $files = glob($folder . '/*.json');
-            if ($files === false) {
-                return;
-            }
-
-            foreach ($files as $file) {
-                $this->removeEventKeyFromLectionaryFile($file, $eventKey);
             }
         }
     }

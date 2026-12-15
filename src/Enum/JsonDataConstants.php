@@ -371,6 +371,12 @@ class JsonDataConstants
      */
     public const LECTIONARY_SAINTS_FILE = JsonDataConstants::LECTIONARY_SAINTS_FOLDER . '/{locale}.json';
 
+    /**
+     * The sparse per-locale file laid over one lectionary section ({@see \LiturgicalCalendar\Api\Models\Lectionary\LectionaryOverrides}).
+     * Requires `strtr` on `{section}` and `{locale}`.
+     */
+    public const LECTIONARY_OVERRIDES_FILE = JsonDataConstants::LECTIONARY_FOLDER . '/{section}/overrides/{locale}.json';
+
     /** The lectionary sources sidecar (#1074). Must stay a `.json` file under sourcedata: the engine cache digest covers it there. */
     public const LECTIONARY_SOURCES_FILE = JsonDataConstants::ROMAN_RITE_FOLDER . '/lectionary_sources.json';
 
@@ -386,6 +392,12 @@ class JsonDataConstants
      * Evaluates to 'jsondata/sourcedata/rite/roman/decrees/lectionary/{locale}.json'.
      */
     public const LECTIONARY_DECREES_FILE = JsonDataConstants::LECTIONARY_DECREES_FOLDER . '/{locale}.json';
+
+    /**
+     * The sparse per-locale file laid over the decrees lectionary.
+     * Requires `strtr` on `{locale}`.
+     */
+    public const LECTIONARY_DECREES_OVERRIDES_FILE = JsonDataConstants::LECTIONARY_DECREES_FOLDER . '/overrides/{locale}.json';
 
     /**
      * The folder containing calendar data.
