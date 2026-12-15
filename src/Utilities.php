@@ -175,13 +175,6 @@ class Utilities
             ];
         }
 
-        if ($itemKeyCount === count(ReadingsMap::READINGS_SEASONAL_KEYS) && array_diff(ReadingsMap::READINGS_SEASONAL_KEYS, $itemKeys) === []) {
-            return [
-                'attribute' => 'seasonal',
-                'xsi'       => 'cl:ReadingsSeasonalType'
-            ];
-        }
-
         // Then we test for the one dimensional readings instances,
         // starting from the most complex to the most simple.
         // This is important to calculate correctly the diff between the keys!

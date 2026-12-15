@@ -78,7 +78,7 @@
                             "$ref": "./CommonDef.json#/definitions/Month"
                         },
                         "readings": {
-                            "$ref": "./CommonDef.json#/definitions/Readings"
+                            "$ref": "./CommonDef.json#/definitions/SourceReadings"
                         },
                         "name": {
                             "type": "string"
@@ -152,7 +152,7 @@
                             "$ref": "./CommonDef.json#/definitions/LitCommon"
                         },
                         "readings": {
-                            "$ref": "./CommonDef.json#/definitions/Readings"
+                            "$ref": "./CommonDef.json#/definitions/SourceReadings"
                         },
                         "name": {
                             "type": "string"

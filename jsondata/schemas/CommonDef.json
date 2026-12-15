@@ -201,9 +201,6 @@
                 },
                 {
                     "$ref": "#/definitions/ReadingsCommons"
-                },
-                {
-                    "$ref": "#/definitions/ReadingsSeasonal"
                 }
             ]
         },
@@ -558,7 +555,7 @@
         },
         "SourceReadings": {
             "title": "Lectionary Readings (source data)",
-            "description": "The readings for one liturgical event as stored in source data: everything Readings admits, plus the shapes only source data uses: the two vigil-bearing ones, and readings that depend on the year of the Sunday cycle. Readings itself describes OUTPUT and must not be widened to admit these — doing so would let LitCal.json validate a shape the API cannot emit.",
+            "description": "The readings for one liturgical event as stored in source data: everything Readings admits, plus the shapes only source data uses: the two vigil-bearing ones, readings that depend on the year of the Sunday cycle, and the seasonal shape, which the engine resolves to one of its two sets before output. Readings itself describes OUTPUT and must not be widened to admit these — doing so would let LitCal.json validate a shape the API cannot emit.",
             "oneOf": [
                 {
                     "$ref": "#/definitions/Readings"
@@ -568,6 +565,24 @@
                 },
                 {
                     "$ref": "#/definitions/ReadingsChristmasWithVigil"
+                },
+                {
+                    "$ref": "#/definitions/ReadingsByCycle"
+                },
+                {
+                    "$ref": "#/definitions/ReadingsSeasonal"
+                }
+            ]
+        },
+        "DecreeReadings": {
+            "title": "Lectionary Readings (decreed event)",
+            "description": "The readings a decree may give its liturgical event: one ferial or festive set, or one such set for each year of the Sunday cycle. These are the shapes the calendar can resolve for a decreed event (ReadingsGeneralRoman::getReadingsForDecreedEvent). The other source shapes — a vigil, Christmas's four Masses, a seasonal pair — would be stored and then break calendar generation, so decree writes refuse them, and the /decrees response, which returns what was stored, never carries them.",
+            "oneOf": [
+                {
+                    "$ref": "#/definitions/ReadingsFerial"
+                },
+                {
+                    "$ref": "#/definitions/ReadingsFestive"
                 },
                 {
                     "$ref": "#/definitions/ReadingsByCycle"
