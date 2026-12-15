@@ -66,6 +66,10 @@ final class LectionaryOverridesIntegrationTest extends AbstractHandlerTestCase
         self::$shadowRoot    = self::createShadowProjectRoot(self::$realRoot, 'litcal-lectionary-overrides');
         Router::$apiFilePath = self::$shadowRoot . DIRECTORY_SEPARATOR;
 
+        // Only the overrides planted here, not those the repository ships.
+        foreach (glob(JsonData::LECTIONARY_FOLDER->path() . '/*/overrides') ?: [] as $shipped) {
+            self::removeTree($shipped);
+        }
         foreach (self::OVERRIDES as $eventKey => [$section, $field, $value]) {
             $folder = JsonData::LECTIONARY_FOLDER->path() . "/{$section}/overrides";
             mkdir($folder, 0755, true);
