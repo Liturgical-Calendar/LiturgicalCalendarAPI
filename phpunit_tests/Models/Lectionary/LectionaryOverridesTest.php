@@ -117,6 +117,30 @@ final class LectionaryOverridesTest extends TestCase
         self::assertStringContainsString("'it_ZZ' is not a locale a calendar can be requested in", implode("\n", $failures));
     }
 
+    public function testLintReportsAnEntryThatOverridesNothing(): void
+    {
+        file_put_contents($this->section . '/overrides/it_IT.json', '{"StA":{}}');
+
+        self::assertSame(['sanctorum/overrides/it_IT.json: StA — overrides nothing; remove it'], $this->lint());
+    }
+
+    public function testLintReportsAFileThatIsNotAJsonObject(): void
+    {
+        file_put_contents($this->section . '/overrides/it_IT.json', '{"StA": ');
+
+        self::assertSame(['sanctorum/overrides/it_IT.json: not a JSON object'], $this->lint());
+    }
+
+    public function testLintCountsWhatItChecked(): void
+    {
+        $this->put('overrides/it_IT.json', ['StA' => ['gospel' => 'Marco 9, 7', 'first_reading' => 'Isaia 1, 1-2']]);
+        $linter = new LectionaryOverridesLinter();
+        $linter->lint([$this->section]);
+
+        self::assertSame(1, $linter->fileCount());
+        self::assertSame(2, $linter->citationCount());
+    }
+
     public function testSchemaAdmitsPartialEntriesAndRefusesUnknownFields(): void
     {
         $schema = Schema::import(dirname(__DIR__, 3) . '/jsondata/schemas/LectionaryOverrides.json');

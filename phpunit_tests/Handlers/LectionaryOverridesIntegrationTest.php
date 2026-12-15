@@ -16,7 +16,9 @@ use LiturgicalCalendar\Api\Http\Logs\LoggerFactory;
 use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEventCollection;
 use LiturgicalCalendar\Api\Models\Lectionary\LectionaryOverrides;
 use LiturgicalCalendar\Api\Models\Lectionary\ReadingsGeneralRoman;
+use LiturgicalCalendar\Api\Models\Lectionary\ReadingsMap;
 use LiturgicalCalendar\Api\Models\ValidationsPath\CheckableInventory;
+use LiturgicalCalendar\Api\Params\CalendarParams;
 use LiturgicalCalendar\Api\Router;
 use LiturgicalCalendar\Api\Utilities;
 use LiturgicalCalendar\Tests\Support\ShadowProjectRootTrait;
@@ -30,6 +32,12 @@ use Swaggest\JsonSchema\Schema;
  */
 #[CoversClass(LectionaryOverrides::class)]
 #[CoversClass(ReadingsGeneralRoman::class)]
+#[CoversClass(ReadingsMap::class)]
+#[CoversClass(CalendarParams::class)]
+#[CoversClass(LiturgicalEventCollection::class)]
+#[CoversClass(LectionaryHandler::class)]
+#[CoversClass(TemporaleHandler::class)]
+#[CoversClass(CheckableInventory::class)]
 final class LectionaryOverridesIntegrationTest extends AbstractHandlerTestCase
 {
     use ShadowProjectRootTrait;
