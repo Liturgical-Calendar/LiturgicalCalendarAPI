@@ -32,7 +32,7 @@
     "AdventWeekday1Saturday": {
         "first_reading": "Iz 30,19-21.23-26",
         "responsorial_psalm": "Ps 147",
-        "gospel_acclamation": "Usp. Iz 33,22",
+        "gospel_acclamation": "Iz 33,22",
         "gospel": "Mt 9,35–10,1.6-8"
     },
     "AdventWeekday2Monday": {
@@ -72,7 +72,7 @@
         "gospel": "Mt 17,10-13"
     },
     "AdventWeekday3Monday": {
-        "first_reading": "Br 24,2-7.15-17b",
+        "first_reading": "Br 24,2-7.15-17a",
         "responsorial_psalm": "Ps 25",
         "gospel_acclamation": "Ps 85,8",
         "gospel": "Mt 21,23-27"
@@ -86,13 +86,13 @@
     "AdventWeekday3Wednesday": {
         "first_reading": "Iz 45,6b-8.18.21b-25",
         "responsorial_psalm": "Ps 85",
-        "gospel_acclamation": "Usp. Iz 40,9-10",
+        "gospel_acclamation": "Iz 40,9-10",
         "gospel": "Lk 7,19-23"
     },
     "AdventWeekday3Thursday": {
         "first_reading": "Iz 54,1-10",
         "responsorial_psalm": "Ps 30",
-        "gospel_acclamation": "Usp. Lk 3,4.6",
+        "gospel_acclamation": "Lk 3,4.6",
         "gospel": "Lk 7,24-30"
     },
     "AdventWeekday3Friday": {
@@ -133,7 +133,7 @@
     },
     "AdventWeekdayDec22": {
         "first_reading": "1 Sam 1,24-28",
-        "responsorial_psalm": "1 Sam 2,1.4-8",
+        "responsorial_psalm": "1 Sam 2,1.4-5.6-7.8abcd",
         "gospel_acclamation": "",
         "gospel": "Lk 1,46-56"
     },

@@ -39,7 +39,7 @@
     "LentWeekday1Wednesday": {
         "first_reading": "Jon 3,1-10",
         "responsorial_psalm": "Ps 51",
-        "gospel_acclamation": "Usp. Jl 2,12-13",
+        "gospel_acclamation": "Jl 2,12-13",
         "gospel": "Lk 11,29-32"
     },
     "LentWeekday1Thursday": {
@@ -51,7 +51,7 @@
     "LentWeekday1Friday": {
         "first_reading": "Ez 18,21-28",
         "responsorial_psalm": "Ps 130",
-        "gospel_acclamation": "Usp. Ez 18,31a",
+        "gospel_acclamation": "Ez 18,31",
         "gospel": "Mt 5,20-26"
     },
     "LentWeekday1Saturday": {
@@ -69,7 +69,7 @@
     "LentWeekday2Tuesday": {
         "first_reading": "Iz 1,10.16-20",
         "responsorial_psalm": "Ps 50",
-        "gospel_acclamation": "Usp. Ez 18,31a",
+        "gospel_acclamation": "Ez 18,31",
         "gospel": "Mt 23,1-12"
     },
     "LentWeekday2Wednesday": {
@@ -87,7 +87,7 @@
     "LentWeekday2Friday": {
         "first_reading": "Post 37,3-4.12-13a.17b-28",
         "responsorial_psalm": "Ps 105",
-        "gospel_acclamation": "Usp. Iv 3,16",
+        "gospel_acclamation": "Iv 3,16",
         "gospel": "Mt 21,33-43.45-46"
     },
     "LentWeekday2Saturday": {
@@ -105,7 +105,7 @@
     "LentWeekday3Tuesday": {
         "first_reading": "Dn 3,25.34-43",
         "responsorial_psalm": "Ps 25",
-        "gospel_acclamation": "Usp. Jl 2,12-13",
+        "gospel_acclamation": "Jl 2,12-13",
         "gospel": "Mt 18,21-35"
     },
     "LentWeekday3Wednesday": {
@@ -117,7 +117,7 @@
     "LentWeekday3Thursday": {
         "first_reading": "Jr 7,23-28",
         "responsorial_psalm": "Ps 95",
-        "gospel_acclamation": "Usp. Jl 2,12-13",
+        "gospel_acclamation": "Jl 2,12-13",
         "gospel": "Lk 11,14-23"
     },
     "LentWeekday3Friday": {
@@ -147,19 +147,19 @@
     "LentWeekday4Wednesday": {
         "first_reading": "Iz 49,8-15",
         "responsorial_psalm": "Ps 145",
-        "gospel_acclamation": "Usp. Iv 11,25a.26",
+        "gospel_acclamation": "Iv 11,25a.26",
         "gospel": "Iv 5,17-30"
     },
     "LentWeekday4Thursday": {
         "first_reading": "Izl 32,7-14",
         "responsorial_psalm": "Ps 106",
-        "gospel_acclamation": "Usp. Iv 3,16",
+        "gospel_acclamation": "Iv 3,16",
         "gospel": "Iv 5,31-47"
     },
     "LentWeekday4Friday": {
         "first_reading": "Mudr 2,1a.12-22",
         "responsorial_psalm": "Ps 34",
-        "gospel_acclamation": "Usp. Mt 4,4b",
+        "gospel_acclamation": "Mt 4,4b",
         "gospel": "Iv 7,1-2.10.25-30"
     },
     "LentWeekday4Saturday": {
@@ -177,7 +177,7 @@
     "LentWeekday5Tuesday": {
         "first_reading": "Br 21,4-9",
         "responsorial_psalm": "Ps 102",
-        "gospel_acclamation": "Iv 3,16",
+        "gospel_acclamation": "",
         "gospel": "Iv 8,21-30"
     },
     "LentWeekday5Wednesday": {
@@ -201,7 +201,7 @@
     "LentWeekday5Saturday": {
         "first_reading": "Ez 37,21-28",
         "responsorial_psalm": "Jr 31,10-12b.13",
-        "gospel_acclamation": "Usp. Ez 18,31a",
+        "gospel_acclamation": "Ez 18,31",
         "gospel": "Iv 11,45-56"
     },
     "MonHolyWeek": {

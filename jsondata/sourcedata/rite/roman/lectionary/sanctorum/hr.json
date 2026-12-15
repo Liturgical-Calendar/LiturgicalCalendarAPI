@@ -114,7 +114,7 @@
     },
     "ImmaculateHeart": {
         "first_reading": "Iz 61,9-11",
-        "responsorial_psalm": "1 Sam 2,1.4-8",
+        "responsorial_psalm": "1 Sam 2,1.4-5.6-7.8abcd",
         "gospel_acclamation": "Usp. Lk 2,19",
         "gospel": "Lk 2,41-51"
     },
@@ -699,12 +699,12 @@
     "StJeanVianney": {
         "first_reading": "Ez 3,16-21",
         "responsorial_psalm": "Ps 117",
-        "gospel_acclamation": "Lk 4,18cd",
+        "gospel_acclamation": "Lk 4,18",
         "gospel": "Mt 9,35–10,1"
     },
     "DedicationStMaryMajor": {
         "first_reading": "Otk 21,1-5a",
-        "responsorial_psalm": "Jdt 13,18-19",
+        "responsorial_psalm": "Jdt 13,18bcde.19",
         "gospel_acclamation": "",
         "gospel": "Lk 11,27-28"
     },
@@ -907,7 +907,7 @@
         "gospel": "Mt 18,1-5"
     },
     "GuardianAngels": {
-        "first_reading": "Izl 23,20-23a",
+        "first_reading": "Izl 23,20-23",
         "responsorial_psalm": "Ps 91",
         "gospel_acclamation": "Ps 103,21",
         "gospel": "Mt 18,1-5.10"
@@ -1029,7 +1029,7 @@
     "StMartinTours": {
         "first_reading": "Iz 61,1-3a",
         "responsorial_psalm": "Ps 89",
-        "gospel_acclamation": "Usp. Iv 13,34",
+        "gospel_acclamation": "Iv 13,34",
         "gospel": "Mt 25,31-40"
     },
     "StJosaphat": {
@@ -1095,7 +1095,7 @@
     "StAndrewAp": {
         "first_reading": "Rim 10,9-18",
         "responsorial_psalm": "Ps 19",
-        "gospel_acclamation": "Usp. Mt 4,19",
+        "gospel_acclamation": "Mt 4,19",
         "gospel": "Mt 4,18-22"
     },
     "StFrancisXavier": {

@@ -50,8 +50,8 @@
     "EasterWeekday2Tuesday": {
         "first_reading": "Dj 4,32-37",
         "responsorial_psalm": "Ps 93",
-        "gospel_acclamation": "Usp. Iv 3,15",
-        "gospel": "Iv 3,7-15"
+        "gospel_acclamation": "Iv 3,15",
+        "gospel": "Iv 3,7b-15"
     },
     "EasterWeekday2Wednesday": {
         "first_reading": "Dj 5,17-26",
@@ -126,7 +126,7 @@
         "gospel": "Iv 10,22-30"
     },
     "EasterWeekday4Wednesday": {
-        "first_reading": "Dj 12,24–13,5",
+        "first_reading": "Dj 12,24–13,5a",
         "responsorial_psalm": "Ps 67",
         "gospel_acclamation": "Iv 8,12",
         "gospel": "Iv 12,44-50"
@@ -134,7 +134,7 @@
     "EasterWeekday4Thursday": {
         "first_reading": "Dj 13,13-25",
         "responsorial_psalm": "Ps 89",
-        "gospel_acclamation": "Usp. Otk 1,5",
+        "gospel_acclamation": "Usp. Otk 1,5ab",
         "gospel": "Iv 13,16-20"
     },
     "EasterWeekday4Friday": {
@@ -188,13 +188,13 @@
     "EasterWeekday6Monday": {
         "first_reading": "Dj 16,11-15",
         "responsorial_psalm": "Ps 149",
-        "gospel_acclamation": "Usp. Iv 15,26b.27a",
+        "gospel_acclamation": "Iv 15,26b.27a",
         "gospel": "Iv 15,26–16,4a"
     },
     "EasterWeekday6Tuesday": {
         "first_reading": "Dj 16,22-34",
         "responsorial_psalm": "Ps 138",
-        "gospel_acclamation": "Iv 16,7.13",
+        "gospel_acclamation": "Usp. Iv 16,7.13",
         "gospel": "Iv 16,5-11"
     },
     "EasterWeekday6Wednesday": {
@@ -218,7 +218,7 @@
     "EasterWeekday6Saturday": {
         "first_reading": "Dj 18,23-28",
         "responsorial_psalm": "Ps 47",
-        "gospel_acclamation": "Usp. Iv 16,28",
+        "gospel_acclamation": "Iv 16,28",
         "gospel": "Iv 16,23b-28"
     },
     "EasterWeekday7Monday": {
@@ -246,7 +246,7 @@
         "gospel": "Iv 17,20-26"
     },
     "EasterWeekday7Friday": {
-        "first_reading": "Dj 25,13-21",
+        "first_reading": "Dj 25,13b-21",
         "responsorial_psalm": "Ps 103",
         "gospel_acclamation": "Iv 14,26",
         "gospel": "Iv 21,15-19"

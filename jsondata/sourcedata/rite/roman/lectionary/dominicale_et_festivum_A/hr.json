@@ -82,7 +82,7 @@
         "first_reading": "Iz 60,1-6",
         "responsorial_psalm": "Ps 72",
         "second_reading": "Ef 3,2-3a.5-6",
-        "gospel_acclamation": "Usp. Mt 2,2",
+        "gospel_acclamation": "Mt 2,2",
         "gospel": "Mt 2,1-12"
     },
     "BaptismLord": {
@@ -173,7 +173,7 @@
         "first_reading": "2 Kr 4,8-11.14-16a",
         "responsorial_psalm": "Ps 89",
         "second_reading": "Rim 6,3-4.8-11",
-        "gospel_acclamation": "Usp. 1 Pt 2,9",
+        "gospel_acclamation": "1 Pt 2,9",
         "gospel": "Mt 10,37-42"
     },
     "OrdSunday14": {
@@ -243,7 +243,7 @@
         "first_reading": "Ez 33,7-9",
         "responsorial_psalm": "Ps 95",
         "second_reading": "Rim 13,8-10",
-        "gospel_acclamation": "Usp. 2 Kor 5,19",
+        "gospel_acclamation": "2 Kor 5,19",
         "gospel": "Mt 18,15-20"
     },
     "OrdSunday24": {
@@ -258,7 +258,7 @@
         "responsorial_psalm": "Ps 145",
         "second_reading": "Fil 1,20c-24.27a",
         "gospel_acclamation": "Usp. Dj 16,14b",
-        "gospel": "Mt 20,1-16"
+        "gospel": "Mt 20,1-16a"
     },
     "OrdSunday26": {
         "first_reading": "Ez 18,25-28",
@@ -348,7 +348,7 @@
         "first_reading": "Ez 37,12-14",
         "responsorial_psalm": "Ps 130",
         "second_reading": "Rim 8,8-11",
-        "gospel_acclamation": "Usp. Iv 11,25a.26",
+        "gospel_acclamation": "Iv 11,25a.26",
         "gospel": "Iv 11,1-45|Iv 11,3-7.17.20-27.33b-45"
     },
     "PalmSun": {
@@ -370,14 +370,14 @@
         "first_reading": "Izl 12,1-8.11-14",
         "responsorial_psalm": "Ps 116",
         "second_reading": "1 Kor 11,23-26",
-        "gospel_acclamation": "Usp. Iv 13,34",
+        "gospel_acclamation": "Iv 13,34",
         "gospel": "Iv 13,1-15"
     },
     "GoodFri": {
         "first_reading": "Iz 52,13–53,12",
         "responsorial_psalm": "Ps 31",
         "second_reading": "Heb 4,14-16; 5,7-9",
-        "gospel_acclamation": "Usp. Fil 2,8-9",
+        "gospel_acclamation": "Fil 2,8-9",
         "gospel": "Iv 18,1–19,42"
     },
     "EasterVigil": {
@@ -405,14 +405,14 @@
             "first_reading": "Dj 10,34a.37-43",
             "responsorial_psalm": "Ps 118",
             "second_reading": "Kol 3,1-4|1 Kor 5,6b-8",
-            "gospel_acclamation": "Usp. 1 Kor 5,7-8",
+            "gospel_acclamation": "1 Kor 5,7b-8a",
             "gospel": "Iv 20,1-9|Mt 28,1-10"
         },
         "evening": {
             "first_reading": "Dj 10,34a.37-43",
             "responsorial_psalm": "Ps 118",
             "second_reading": "Kol 3,1-4|1 Kor 5,6b-8",
-            "gospel_acclamation": "Usp. 1 Kor 5,7-8",
+            "gospel_acclamation": "1 Kor 5,7b-8a",
             "gospel": "Lk 24,13-35"
         }
     },
@@ -424,7 +424,7 @@
         "gospel": "Iv 20,19-31"
     },
     "Easter3": {
-        "first_reading": "Dj 2,14a.22-33",
+        "first_reading": "Dj 2,14.22-33",
         "responsorial_psalm": "Ps 16",
         "second_reading": "1 Pt 1,17-21",
         "gospel_acclamation": "Usp. Lk 24,32",
