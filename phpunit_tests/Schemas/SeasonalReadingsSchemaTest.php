@@ -16,10 +16,12 @@ use Swaggest\JsonSchema\Schema;
  * The engine resolves it to one of its two sets before a calendar is output
  * (`LiturgicalEventCollection`, by `liturgical_season`), so `CommonDef.json#/definitions/Readings`,
  * which describes OUTPUT, must reject it: admitting it would let `LitCal.json` validate a response
- * the API cannot emit. `SourceReadings` must accept it, and so must every schema that stores or
- * echoes source readings: a lectionary file (one diocesan lectionary uses the shape), a diocesan
- * calendar, a decree write payload, and the `/decrees` response, which returns a decree's
- * lectionary entries as stored.
+ * the API cannot emit. `SourceReadings` must accept it, and so must a lectionary file (one diocesan
+ * lectionary uses the shape).
+ *
+ * Decrees are the exception among source data: a decreed event's readings are resolved by
+ * `ReadingsGeneralRoman::getReadingsForDecreedEvent()`, which does not resolve the seasonal pair, so a
+ * decree write refuses it and the `/decrees` response never carries it (see DecreeReadingsSchemaTest).
  */
 final class SeasonalReadingsSchemaTest extends TestCase
 {
@@ -70,22 +72,6 @@ final class SeasonalReadingsSchemaTest extends TestCase
         $file                 = new \stdClass();
         $file->MaterEcclesiae = self::seasonal();
         Schema::import(LitSchema::LECTIONARY->path())->in($file);
-        $this->addToAssertionCount(1);
-    }
-
-    public function testADecreeWritePayloadAcceptsTheSeasonalShape(): void
-    {
-        $readings     = new \stdClass();
-        $readings->it = self::seasonal();
-        Schema::import(LitSchema::DECREE_WRITE->path() . '#/definitions/Readings')->in($readings);
-        $this->addToAssertionCount(1);
-    }
-
-    public function testTheDecreesResponseAcceptsTheSeasonalShape(): void
-    {
-        $readings     = new \stdClass();
-        $readings->it = self::seasonal();
-        Schema::import(LitSchema::DECREES->path() . '#/definitions/SingleDecreeReadings')->in($readings);
         $this->addToAssertionCount(1);
     }
 }

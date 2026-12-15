@@ -39,7 +39,7 @@
                 "pattern": "^[a-z]{2,3}$"
             },
             "additionalProperties": {
-                "$ref": "./CommonDef.json#/definitions/SourceReadings"
+                "$ref": "./CommonDef.json#/definitions/DecreeReadings"
             },
             "title": "Readings"
         },
