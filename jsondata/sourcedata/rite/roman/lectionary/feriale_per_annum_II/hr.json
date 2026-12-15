@@ -356,7 +356,7 @@
     "OrdWeekday10Saturday": {
         "first_reading": "1 Kr 19,19-21",
         "responsorial_psalm": "Ps 16",
-        "gospel_acclamation": "Ps 119,36.29b",
+        "gospel_acclamation": "Ps 119,36a.29b",
         "gospel": "Mt 5,33-37"
     },
     "OrdWeekday11Monday": {
@@ -475,7 +475,7 @@
     },
     "OrdWeekday14Tuesday": {
         "first_reading": "Hoš 8,4-7.11-13",
-        "responsorial_psalm": "",
+        "responsorial_psalm": "Ps 115",
         "gospel_acclamation": "Iv 10,14",
         "gospel": "Mt 9,32-38"
     },
@@ -727,7 +727,7 @@
         "first_reading": "Ez 34,1-11",
         "responsorial_psalm": "Ps 23",
         "gospel_acclamation": "Heb 4,12",
-        "gospel": "Mt 20,1-16"
+        "gospel": "Mt 20,1-16a"
     },
     "OrdWeekday20Thursday": {
         "first_reading": "Ez 36,23-28",
@@ -786,7 +786,7 @@
     "OrdWeekday22Monday": {
         "first_reading": "1 Kor 2,1-5",
         "responsorial_psalm": "Ps 119",
-        "gospel_acclamation": "Lk 4,18",
+        "gospel_acclamation": "Usp. Lk 4,18",
         "gospel": "Lk 4,16-30"
     },
     "OrdWeekday22Tuesday": {
@@ -798,7 +798,7 @@
     "OrdWeekday22Wednesday": {
         "first_reading": "1 Kor 3,1-9",
         "responsorial_psalm": "Ps 33",
-        "gospel_acclamation": "Usp. Lk 4,18",
+        "gospel_acclamation": "Lk 4,18",
         "gospel": "Lk 4,38-44"
     },
     "OrdWeekday22Thursday": {
@@ -1092,7 +1092,7 @@
     "OrdWeekday30Thursday": {
         "first_reading": "Ef 6,10-20",
         "responsorial_psalm": "Ps 144",
-        "gospel_acclamation": "Usp. Lk 19,38",
+        "gospel_acclamation": "Usp. Lk 19,38; 2,14",
         "gospel": "Lk 13,31-35"
     },
     "OrdWeekday30Friday": {

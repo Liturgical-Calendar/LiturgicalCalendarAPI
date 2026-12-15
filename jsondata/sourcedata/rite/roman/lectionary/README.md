@@ -278,7 +278,10 @@ the OLM and not the Italian book:
 
 A citation that covers the same verses as the OLM but writes them differently (`Dn 3,52-56` for the OLM's
 `52. 53. 54. 55. 56`) is left as written. Saints for whom the OLM prints no proper readings keep the CEI book's
-choice from the Common. Values `hr` held before it was filled are left as they were, `Usp.` included.
+choice from the Common. Values `hr` held before it was filled are left as they were, `Usp.` included, except where the
+OLM covers other verses: the Easter Vigil's second reading (`Post 22,1-2.9a.10-13.15-18`), and the acclamations of the
+Christmas weekdays that did not match it (29 December is now `Lk 2,32` and 4 January `Heb 1,1-2`; 30 December and
+5 January are empty, because the OLM prints their text without a citation).
 
 `hr`'s responsorial psalms stay as the corpus wrote most of them, a bare Hebrew number (`Ps 34`): `it` records no psalm
 verses, and that leaves no verified source for them. Canticles carry verses as `it` records them, or as the OLM
@@ -328,10 +331,6 @@ That pass filled the fields the website had left empty, corrected the citations 
 
 Some fields stay empty on purpose:
 
-- **Readings that depend on the Sunday cycle** (Monday and Tuesday of week 18, Monday of Easter week 4, Monday of Advent
-  week 1, the Transfiguration gospel). A flat field cannot choose by cycle.
-- **Psalms of Hebrew 114–116** (`Sal 113A (114)`, `Sal 113B (115)`, `Sal 114 (115)`). The numbering convention has no
-  spelling for them yet.
 - **Memorials whose book entry names only a Common**, with no readings (for example St Juan Diego).
 - **Acclamations the book prints without a citation.**
 

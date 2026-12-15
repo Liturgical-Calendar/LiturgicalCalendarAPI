@@ -117,7 +117,7 @@
         "first_reading": "Iz 58,7-10",
         "responsorial_psalm": "Ps 112",
         "second_reading": "1 Kor 2,1-5",
-        "gospel_acclamation": "Usp. Iv 8,12",
+        "gospel_acclamation": "Iv 8,12",
         "gospel": "Mt 5,13-16"
     },
     "OrdSunday6": {
@@ -138,7 +138,7 @@
         "first_reading": "Iz 49,14-15",
         "responsorial_psalm": "Ps 62",
         "second_reading": "1 Kor 4,1-5",
-        "gospel_acclamation": "Usp. Heb 4,12",
+        "gospel_acclamation": "Heb 4,12",
         "gospel": "Mt 6,24-34"
     },
     "OrdSunday9": {
@@ -194,14 +194,14 @@
         "first_reading": "Mudr 12,13.16-19",
         "responsorial_psalm": "Ps 86",
         "second_reading": "Rim 8,26-27",
-        "gospel_acclamation": "Mt 11,25",
+        "gospel_acclamation": "Usp. Mt 11,25",
         "gospel": "Mt 13,24-43|Mt 13,24-30"
     },
     "OrdSunday17": {
         "first_reading": "1 Kr 3,5.7-12",
         "responsorial_psalm": "Ps 119",
         "second_reading": "Rim 8,28-30",
-        "gospel_acclamation": "Mt 11,25",
+        "gospel_acclamation": "Usp. Mt 11,25",
         "gospel": "Mt 13,44-52|Mt 13,44-46"
     },
     "OrdSunday18": {
@@ -341,7 +341,7 @@
         "first_reading": "1 Sam 16,1b.6-7.10-13a",
         "responsorial_psalm": "Ps 23",
         "second_reading": "Ef 5,8-14",
-        "gospel_acclamation": "Usp. Iv 8,12",
+        "gospel_acclamation": "Iv 8,12",
         "gospel": "Iv 9,1-41|Iv 9,1.6-9.13-17.34-38"
     },
     "Lent5": {

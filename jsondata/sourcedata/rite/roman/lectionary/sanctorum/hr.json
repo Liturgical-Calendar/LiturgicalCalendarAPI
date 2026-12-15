@@ -110,7 +110,7 @@
             "first_reading": "Mudr 3,1-9",
             "responsorial_psalm": "Ps 42; 43",
             "second_reading": "Otk 21,1-5a.6b-7",
-            "gospel_acclamation": "Mt 11,25",
+            "gospel_acclamation": "Usp. Mt 11,25",
             "gospel": "Mt 5,1-12a"
         }
     },
@@ -685,7 +685,7 @@
     "StMartha": {
         "first_reading": "1 Iv 4,7-16",
         "responsorial_psalm": "Ps 34",
-        "gospel_acclamation": "Usp. Iv 8,12",
+        "gospel_acclamation": "Iv 8,12",
         "gospel": "Iv 11,19-27|Lk 10,38-42"
     },
     "StPeterChrysologus": {
@@ -739,7 +739,7 @@
     "StDominic": {
         "first_reading": "1 Kor 2,1-10a",
         "responsorial_psalm": "Ps 96",
-        "gospel_acclamation": "Usp. Iv 8,12",
+        "gospel_acclamation": "Iv 8,12",
         "gospel": "Lk 9,57-62"
     },
     "StLawrenceDeacon": {
@@ -823,7 +823,7 @@
     "StMonica": {
         "first_reading": "Sir 26,1-4.16-21",
         "responsorial_psalm": "Ps 131",
-        "gospel_acclamation": "Usp. Iv 8,12",
+        "gospel_acclamation": "Iv 8,12",
         "gospel": "Lk 7,11-17"
     },
     "StAugustineHippo": {
@@ -919,7 +919,7 @@
     "StThereseChildJesus": {
         "first_reading": "Iz 66,10-14c",
         "responsorial_psalm": "Ps 131",
-        "gospel_acclamation": "Mt 11,25",
+        "gospel_acclamation": "Usp. Mt 11,25",
         "gospel": "Mt 18,1-5"
     },
     "GuardianAngels": {
