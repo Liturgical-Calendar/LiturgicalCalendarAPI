@@ -63,7 +63,7 @@ final class LectionaryOverridesLinter
         $label    = basename($sectionFolder) . '/' . LectionaryOverrides::FOLDER . '/' . $locale . '.json';
         $language = \Locale::getPrimaryLanguage($locale);
 
-        if (null === $language || $locale === $language || \Locale::canonicalize($locale) !== $locale) {
+        if (null === $language || false === LectionaryOverrides::isFullLocale($locale) || \Locale::canonicalize($locale) !== $locale) {
             $this->failures[] = "{$label}: the file must be named by a full locale in canonical form (e.g. it_IT), not '{$locale}'";
             return;
         }

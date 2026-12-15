@@ -391,7 +391,8 @@ final class LectionaryHandler extends AbstractHandler
                 $entry              = $obj->{$eventKey};
                 $entries->{$locale} = $entry;
                 $withEntry[]        = $locale;
-                if (false === self::hasReadingsContent($entry)) {
+                // An empty string in an override is not a placeholder: that book prints no citation there.
+                if (self::TIER_OVERRIDE !== $source['tier'] && false === self::hasReadingsContent($entry)) {
                     $emptyEntry[] = $locale;
                 }
             }

@@ -39,7 +39,7 @@ final class LectionaryOverrides
     public static function fileFor(string $baseFile, string $locale): ?string
     {
         $canonical = \Locale::canonicalize($locale);
-        if (null === $canonical || 1 !== preg_match('/^[A-Za-z]+(?:_[A-Za-z0-9]+)+$/', $canonical)) {
+        if (null === $canonical || false === self::isFullLocale($canonical)) {
             // A bare language has no overrides: it IS the base.
             return null;
         }
@@ -47,6 +47,15 @@ final class LectionaryOverrides
         $file = dirname($baseFile) . DIRECTORY_SEPARATOR . self::FOLDER . DIRECTORY_SEPARATOR . $canonical . '.json';
 
         return is_file($file) && is_readable($file) ? $file : null;
+    }
+
+    /**
+     * Whether an override file may be named by this locale: a language with at least one more subtag, and
+     * none of the keywords (`it_IT@calendar=gregorian`) that a locale may also carry.
+     */
+    public static function isFullLocale(string $locale): bool
+    {
+        return 1 === preg_match('/^[A-Za-z]+(?:_[A-Za-z0-9]+)+$/D', $locale);
     }
 
     /**

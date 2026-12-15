@@ -18,6 +18,7 @@ use LiturgicalCalendar\Api\Models\Lectionary\LectionaryOverrides;
 use LiturgicalCalendar\Api\Models\Lectionary\ReadingsGeneralRoman;
 use LiturgicalCalendar\Api\Models\ValidationsPath\CheckableInventory;
 use LiturgicalCalendar\Api\Router;
+use LiturgicalCalendar\Api\Utilities;
 use LiturgicalCalendar\Tests\Support\ShadowProjectRootTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -119,6 +120,36 @@ final class LectionaryOverridesIntegrationTest extends AbstractHandlerTestCase
 
         $schema = Schema::import(LitSchema::LECTIONARY_PATH->path());
         $schema->in(json_decode((string) $response->getBody()));
+
+        // A partial entry is admitted in the override tier only.
+        $misfiled = json_decode((string) $response->getBody());
+        self::assertInstanceOf(\stdClass::class, $misfiled);
+        self::assertIsArray($misfiled->readings);
+        self::assertInstanceOf(\stdClass::class, $misfiled->readings[1]);
+        $misfiled->readings[1]->tier = 'rite';
+        $this->expectException(\Swaggest\JsonSchema\Exception::class);
+        $schema->in($misfiled);
+    }
+
+    public function testABlankOverrideIsNotReportedAsAnUnwrittenEntry(): void
+    {
+        $file  = JsonData::LECTIONARY_SAINTS_FOLDER->path() . '/overrides/it_IT.json';
+        $saved = (string) file_get_contents($file);
+        file_put_contents($file, '{"StLawrenceDeacon":{"gospel_acclamation":""}}');
+        Utilities::invalidateJsonFileCache($file);
+        try {
+            $body = $this->decodeJsonBody(
+                ( new LectionaryHandler(['sanctorale', 'StLawrenceDeacon']) )
+                    ->handle($this->requestFor('GET', '/lectionary/sanctorale/StLawrenceDeacon'))
+            );
+        } finally {
+            file_put_contents($file, $saved);
+            Utilities::invalidateJsonFileCache($file);
+        }
+        self::assertIsArray($body['readings']);
+        self::assertIsArray($body['readings'][1]);
+        self::assertSame(['it_IT' => ['gospel_acclamation' => '']], $body['readings'][1]['entries']);
+        self::assertSame([], $body['readings'][1]['locales_with_empty_entry']);
     }
 
     public function testTheInventoryAdvertisesTheOverridesWithNoLocaleExpectation(): void

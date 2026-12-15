@@ -107,10 +107,11 @@ final class LectionaryOverridesTest extends TestCase
     {
         $this->put('overrides/it.json', []);
         $this->put('overrides/it-IT.json', []);
+        $this->put('overrides/it_IT@calendar=gregorian.json', []);
         $this->put('overrides/de_DE.json', []);
 
         $failures = $this->lint();
-        self::assertCount(3, $failures);
+        self::assertCount(4, $failures);
         self::assertStringContainsString('the section has no de.json', implode("\n", $failures));
     }
 
