@@ -39,11 +39,27 @@
         }
     },
     "Transfiguration": {
-        "first_reading": "Daniele 7, 9-10.13-14",
-        "responsorial_psalm": "Salmo 96 (97)",
-        "second_reading": "2 Pietro 1, 16-19",
-        "gospel_acclamation": "Matteo 17, 5c",
-        "gospel": ""
+        "year_a": {
+            "first_reading": "Daniele 7, 9-10.13-14",
+            "responsorial_psalm": "Salmo 96 (97)",
+            "second_reading": "2 Pietro 1, 16-19",
+            "gospel_acclamation": "Matteo 17, 5c",
+            "gospel": "Matteo 17, 1-9"
+        },
+        "year_b": {
+            "first_reading": "Daniele 7, 9-10.13-14",
+            "responsorial_psalm": "Salmo 96 (97)",
+            "second_reading": "2 Pietro 1, 16-19",
+            "gospel_acclamation": "Matteo 17, 5c",
+            "gospel": "Marco 9, 2-10"
+        },
+        "year_c": {
+            "first_reading": "Daniele 7, 9-10.13-14",
+            "responsorial_psalm": "Salmo 96 (97)",
+            "second_reading": "2 Pietro 1, 16-19",
+            "gospel_acclamation": "Matteo 17, 5c",
+            "gospel": "Luca 9, 28b-36"
+        }
     },
     "Assumption": {
         "vigil": {

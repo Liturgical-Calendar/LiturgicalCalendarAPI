@@ -1,9 +1,23 @@
 {
     "AdventWeekday1Monday": {
-        "first_reading": "",
-        "responsorial_psalm": "Ps 122",
-        "gospel_acclamation": "Usp. Ps 80,4",
-        "gospel": "Mt 8,5-11"
+        "year_a": {
+            "first_reading": "Iz 4,2-6",
+            "responsorial_psalm": "Ps 122",
+            "gospel_acclamation": "Usp. Ps 80,4",
+            "gospel": "Mt 8,5-11"
+        },
+        "year_b": {
+            "first_reading": "Iz 2,1-5",
+            "responsorial_psalm": "Ps 122",
+            "gospel_acclamation": "Usp. Ps 80,4",
+            "gospel": "Mt 8,5-11"
+        },
+        "year_c": {
+            "first_reading": "Iz 2,1-5",
+            "responsorial_psalm": "Ps 122",
+            "gospel_acclamation": "Usp. Ps 80,4",
+            "gospel": "Mt 8,5-11"
+        }
     },
     "AdventWeekday1Tuesday": {
         "first_reading": "Iz 11,1-10",

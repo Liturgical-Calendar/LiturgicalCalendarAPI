@@ -114,10 +114,24 @@
         "gospel": "Iv 6,60-69"
     },
     "EasterWeekday4Monday": {
-        "first_reading": "Dj 11,1-18",
-        "responsorial_psalm": "Ps 42; 43",
-        "gospel_acclamation": "Iv 10,14",
-        "gospel": ""
+        "year_a": {
+            "first_reading": "Dj 11,1-18",
+            "responsorial_psalm": "Ps 42; 43",
+            "gospel_acclamation": "Iv 10,14",
+            "gospel": "Iv 10,11-18"
+        },
+        "year_b": {
+            "first_reading": "Dj 11,1-18",
+            "responsorial_psalm": "Ps 42; 43",
+            "gospel_acclamation": "Iv 10,14",
+            "gospel": "Iv 10,1-10"
+        },
+        "year_c": {
+            "first_reading": "Dj 11,1-18",
+            "responsorial_psalm": "Ps 42; 43",
+            "gospel_acclamation": "Iv 10,14",
+            "gospel": "Iv 10,1-10"
+        }
     },
     "EasterWeekday4Tuesday": {
         "first_reading": "Dj 11,19-26",

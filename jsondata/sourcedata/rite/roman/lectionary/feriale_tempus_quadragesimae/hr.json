@@ -169,10 +169,24 @@
         "gospel": "Iv 7,40-53"
     },
     "LentWeekday5Monday": {
-        "first_reading": "Dn 13,1-9.15-17.19-30.33-62|Dn 13,41c-62",
-        "responsorial_psalm": "Ps 23",
-        "gospel_acclamation": "Ez 33,11",
-        "gospel": "Iv 8,1-11"
+        "year_a": {
+            "first_reading": "Dn 13,1-9.15-17.19-30.33-62|Dn 13,41c-62",
+            "responsorial_psalm": "Ps 23",
+            "gospel_acclamation": "Ez 33,11",
+            "gospel": "Iv 8,1-11"
+        },
+        "year_b": {
+            "first_reading": "Dn 13,1-9.15-17.19-30.33-62|Dn 13,41c-62",
+            "responsorial_psalm": "Ps 23",
+            "gospel_acclamation": "Ez 33,11",
+            "gospel": "Iv 8,1-11"
+        },
+        "year_c": {
+            "first_reading": "Dn 13,1-9.15-17.19-30.33-62|Dn 13,41c-62",
+            "responsorial_psalm": "Ps 23",
+            "gospel_acclamation": "Iv 8,12",
+            "gospel": "Iv 8,12-20"
+        }
     },
     "LentWeekday5Tuesday": {
         "first_reading": "Br 21,4-9",

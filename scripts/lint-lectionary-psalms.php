@@ -26,9 +26,11 @@
  *   | `es`   | Hebrew (Vulgate)   | `Salmo 89 (88)`  |
  *   | `la`   | Vulgate (Hebrew)   | `Psalmo 88 (89)` |
  *
- * The gloss is omitted where the two numberings coincide (Ps 1–8, Ps 148–150) — there is
- * nothing to gloss there. Vulgate 147 (Hebrew 147:12-20) also coincides, so `it`/`fr` may cite
- * it bare, as CEI does (`Sal 147`), or glossed as `147 (147)`.
+ * A citation is glossed if and only if its two numbers differ. Where they coincide it is cited bare,
+ * and a gloss repeating the number (`147 (147)`, `9 (9)`) is refused: Ps 1–8, Hebrew 9 (Vulgate 9 is
+ * Hebrew 9–10, so the number is the same), Hebrew 147:12-20 (Vulgate 147, which CEI prints bare as
+ * `Sal 147`) and Ps 148–150. Hebrew 116 and 147 split by verse, so a bare 147 must say which half by
+ * its verses, except where the Vulgate number leads: Vulgate 147 is only ever Hebrew 147:12-20.
  *
  * THREE TRAPS this script exists to not fall into. All three are the same shape — the check
  * looks at LESS than it appears to, and reports the silence as a pass:
@@ -151,7 +153,7 @@ Router::$apiFilePath = dirname(__DIR__) . DIRECTORY_SEPARATOR;
  * corpora of 130, which is the "check that reports an untruth" failure this repository keeps
  * hitting (#822, #833, #834, #835). Recognising it turns silence into a finding.
  */
-const PSALM_CITATION_REGEX = '/^(?:Cf\.?\s*)?(Psalmus|Psalmo|Psaume|Psalm|Salmo|Ps)\s+(\d+)\s*(?:\((\d+)\))?/u';
+const PSALM_CITATION_REGEX = '/^(?:Cf\.?\s*)?(Psalmus|Psalmo|Psaume|Psalm|Salmo|Ps)\s+(\d+)([AB])?\s*(?:\((\d+)([AB])?\))?/u';
 
 /**
  * A CONTINUATION reference: a second psalm named inside the same citation after a `;`, with or
@@ -170,7 +172,7 @@ const PSALM_CITATION_REGEX = '/^(?:Cf\.?\s*)?(Psalmus|Psalmo|Psaume|Psalm|Salmo|
  * Anything after a `;` that this cannot read as a psalm reference is FAILED, not skipped — see
  * `$parseReferences()`.
  */
-const CONTINUATION_REFERENCE_REGEX = '/^\s*(?:(Psalmus|Psalmo|Psaume|Psalm|Salmo|Ps)\s+)?(\d+)\s*(?:\((\d+)\))?(?=$|[,:\s])/u';
+const CONTINUATION_REFERENCE_REGEX = '/^\s*(?:(Psalmus|Psalmo|Psaume|Psalm|Salmo|Ps)\s+)?(\d+)([AB])?\s*(?:\((\d+)([AB])?\))?(?=$|[,:\s])/u';
 
 /** The prefix each locale's own liturgical books require, per the README's convention table. */
 const REQUIRED_PREFIX = [
@@ -195,7 +197,7 @@ const GROUND_TRUTH_LOCALE = 'en';
 /**
  * Match one citation alternative against every psalm prefix the corpus uses.
  *
- * @return array{prefix:string,n1:int,n2:?int,remainder:string}|null null when `$alt` is not a
+ * @return array{prefix:string,n1:int,n2:?int,half1:?string,half2:?string,remainder:string}|null null when `$alt` is not a
  *         psalm citation at all (e.g. a reading from another book).
  */
 $matchPsalmCitation = static function (string $alt): ?array {
@@ -206,7 +208,10 @@ $matchPsalmCitation = static function (string $alt): ?array {
     return [
         'prefix'    => $m[1],
         'n1'        => (int) $m[2],
-        'n2'        => isset($m[3]) && $m[3] !== '' ? (int) $m[3] : null,
+        'n2'        => isset($m[4]) && $m[4] !== '' ? (int) $m[4] : null,
+        // `113A` / `113B`: the half of Vulgate 113 a lectionary names (see the docblock)
+        'half1'     => isset($m[3]) && $m[3] !== '' ? $m[3] : null,
+        'half2'     => isset($m[5]) && $m[5] !== '' ? $m[5] : null,
         // Whatever is left after the matched prefix/number(s) — verse numbers, punctuation, etc.
         // Non-empty exactly when the citation carries verse-level detail rather than naming the
         // whole psalm.
@@ -228,7 +233,7 @@ $matchPsalmCitation = static function (string $alt): ?array {
  * citation reach here, so a `;`-joined pair of gospel references such as
  * `John 1:7; Luke 1:17` — which the corpus does hold — is never examined.)
  *
- * @return array{refs:array<int,array{prefix:?string,n1:int,n2:?int,remainder:string,text:string}>,error:?string}|null
+ * @return array{refs:array<int,array{prefix:?string,n1:int,n2:?int,half1:?string,half2:?string,remainder:string,text:string}>,error:?string}|null
  *         null when `$alt` is not a psalm citation at all.
  */
 $parseReferences = static function (string $alt) use ($matchPsalmCitation): ?array {
@@ -242,6 +247,8 @@ $parseReferences = static function (string $alt) use ($matchPsalmCitation): ?arr
             'prefix'    => $leading['prefix'],
             'n1'        => $leading['n1'],
             'n2'        => $leading['n2'],
+            'half1'     => $leading['half1'],
+            'half2'     => $leading['half2'],
             // Only up to the first `;`: what follows is the next reference, and its numbers must not
             // be read as this one's verses (a verse-less 147 would otherwise resolve its split on them).
             'remainder' => trim(explode(';', $leading['remainder'])[0]),
@@ -264,18 +271,15 @@ $parseReferences = static function (string $alt) use ($matchPsalmCitation): ?arr
         $refs[] = [
             'prefix'    => isset($m[1]) && $m[1] !== '' ? $m[1] : null,
             'n1'        => (int) $m[2],
-            'n2'        => isset($m[3]) && $m[3] !== '' ? (int) $m[3] : null,
+            'n2'        => isset($m[4]) && $m[4] !== '' ? (int) $m[4] : null,
+            'half1'     => isset($m[3]) && $m[3] !== '' ? $m[3] : null,
+            'half2'     => isset($m[5]) && $m[5] !== '' ? $m[5] : null,
             'remainder' => trim(substr($segment, strlen($m[0]))),
             'text'      => trim($segment),
         ];
     }
 
     return ['refs' => $refs, 'error' => null];
-};
-
-/** Psalms 1–8 and 148–150: Hebrew and Vulgate numbering coincide, so there is nothing to gloss. */
-$isAlignedPsalm = static function (int $hebrew): bool {
-    return ( $hebrew >= 1 && $hebrew <= 8 ) || ( $hebrew >= 148 && $hebrew <= 150 );
 };
 
 /**
@@ -333,6 +337,21 @@ $expectedVulgateFor = static function (int $hebrew, string $remainder) use ($res
         return $resolveAmbiguousVulgate($hebrew, $remainder);
     }
     return [$simpleHebrewToVulgate($hebrew), false];
+};
+
+/**
+ * Whether Hebrew and Vulgate give this citation the same number, which is when it must be cited bare.
+ *
+ * True for Ps 1-8, Hebrew 9 (Vulgate 9 is Hebrew 9-10, so the number is the same), Hebrew 147:12-20
+ * (Vulgate 147) and Ps 148-150; false where the numbers differ; null where the verses do not say which
+ * half of Hebrew 116 or 147 is meant.
+ */
+$numbersCoincide = static function (int $hebrew, string $remainder) use ($expectedVulgateFor): ?bool {
+    [$vulgate, $skip] = $expectedVulgateFor($hebrew, $remainder);
+    if ($skip) {
+        return null;
+    }
+    return $vulgate === $hebrew;
 };
 
 /**
@@ -455,7 +474,7 @@ $buildHebrewGroundTruth = static function (
  *
  * @return string[] human-readable descriptions of every failed assertion (empty when all pass)
  */
-$runSelfTest = static function () use ($matchPsalmCitation, $parseReferences, $simpleHebrewToVulgate, $expectedVulgateFor): array {
+$runSelfTest = static function () use ($matchPsalmCitation, $parseReferences, $simpleHebrewToVulgate, $expectedVulgateFor, $numbersCoincide): array {
     $failures = [];
 
     $assertPrefix = static function (string $alt, string $expectedPrefix, int $expectedN1) use ($matchPsalmCitation, &$failures): void {
@@ -542,6 +561,16 @@ $runSelfTest = static function () use ($matchPsalmCitation, $parseReferences, $s
             . ' continuation parsing must fail closed, not skip what it cannot classify';
     }
 
+    // The halves of Vulgate 113 are read as a number and a letter, not mistaken for a gloss or dropped.
+    $half = $matchPsalmCitation('Salmo 113B (115), 3-4');
+    if ($half === null || $half['n1'] !== 113 || $half['half1'] !== 'B' || $half['n2'] !== 115 || $half['half2'] !== null) {
+        $failures[] = "matchPsalmCitation('Salmo 113B (115), 3-4') should read Vulgate 113, half B, glossed Hebrew 115";
+    }
+    $halfNl = $matchPsalmCitation('Psalm 114 (113A):1-2');
+    if ($halfNl === null || $halfNl['n1'] !== 114 || $halfNl['n2'] !== 113 || $halfNl['half2'] !== 'A') {
+        $failures[] = "matchPsalmCitation('Psalm 114 (113A):1-2') should read Hebrew 114 glossed Vulgate 113, half A";
+    }
+
     // Non-psalm readings must not match at all.
     if ($matchPsalmCitation('Isaiah 49:1-6') !== null) {
         $failures[] = "matchPsalmCitation('Isaiah 49:1-6') matched a non-psalm citation";
@@ -591,6 +620,25 @@ $runSelfTest = static function () use ($matchPsalmCitation, $parseReferences, $s
     [, $skip] = $expectedVulgateFor(147, '');
     if (!$skip) {
         $failures[] = 'expectedVulgateFor(147, no verse) should be skipped, since the split is verse-dependent';
+    }
+
+    // Glossed if and only if the numbers differ: these say where a bare number is the right citation.
+    foreach (
+        [
+            [5, '', true],
+            [9, ':2-3', true],
+            [10, ':1', false],
+            [147, ':12-13', true],
+            [147, ':5', false],
+            [147, '', null],
+            [116, ':5', false],
+            [150, '', true],
+        ] as [$hebrew, $remainder, $expected]
+    ) {
+        if ($numbersCoincide($hebrew, $remainder) !== $expected) {
+            $failures[] = "numbersCoincide({$hebrew}, '{$remainder}') should be " . var_export($expected, true)
+                . ' — a bare citation is right exactly where Hebrew and Vulgate give the same number';
+        }
     }
 
     // A `;` ends a reference: nothing after it may stand in for the leading reference's verses. A
@@ -768,7 +816,40 @@ foreach ($sectionPaths as $sectionPath) {
                         }
                     }
 
+                    // Vulgate 113 joins Hebrew 114 and 115, and the lectionaries that number by the Vulgate name
+                    // the two halves `113A` (Hebrew 114) and `113B` (Hebrew 115): CEI `Sal 113B (115)`, the
+                    // Ordo `Ps 113 B`. A half letter belongs to no other number.
+                    $half1 = $ref['half1'];
+                    $half2 = $ref['half2'];
+                    foreach ([[$n1, $half1], [$n2, $half2]] as [$number, $half]) {
+                        if ($half !== null && $number !== 113) {
+                            $failures[] = "{$refLabel} — writes {$number}{$half}, but only Vulgate 113 is divided into 113A and 113B";
+                            continue 2;
+                        }
+                    }
+                    $expectedHalf = static fn (int $hebrew): ?string => match ($hebrew) {
+                        114     => 'A',
+                        115     => 'B',
+                        default => null,
+                    };
+                    // A letter must name the half the Hebrew number is. Checked before the Ps 116/147 skip
+                    // below, which would otherwise accept `113A (116)` with no verses unchecked.
+                    $misplacedHalf = static function (?string $vulgateHalf, ?string $hebrewHalf, int $hebrew) use ($expectedHalf): ?string {
+                        if ($hebrewHalf !== null) {
+                            return 'puts the half letter on the Hebrew number; it belongs to the Vulgate 113';
+                        }
+                        if ($vulgateHalf !== null && $vulgateHalf !== $expectedHalf($hebrew)) {
+                            return "writes 113{$vulgateHalf}, which is Hebrew " . ( $vulgateHalf === 'A' ? 114 : 115 )
+                                . ", but the citation is Hebrew {$hebrew}";
+                        }
+                        return null;
+                    };
+
                     if ($locale === 'en' || $locale === 'hr') {
+                        if ($half1 !== null) {
+                            $failures[] = "{$refLabel} — writes 113{$half1}, but {$locale} is bare Hebrew (114 or 115)";
+                            continue;
+                        }
                         if ($n2 !== null) {
                             $failures[] = "{$refLabel} — carries a parenthetical gloss, but {$locale} must be bare Hebrew with no gloss";
                         }
@@ -781,15 +862,10 @@ foreach ($sectionPaths as $sectionPath) {
                         // against en's at the same reading: the gloss is what BibleGet resolves the
                         // psalm by on a Hebrew-numbered edition (NVBSE), so a gloss that disagrees
                         // with en fetches a different psalm even when the pair is a valid one.
-                        if ($isAlignedPsalm($n1)) {
-                            if ($n2 !== null) {
-                                $failures[] = "{$refLabel} — glosses psalm {$n1}, which is in the aligned range (1-8, 148-150) where"
-                                    . ' Hebrew and Vulgate coincide — there is nothing to gloss';
-                                continue;
-                            }
-                        } elseif ($n2 === null) {
-                            $failures[] = "{$refLabel} — is missing the parenthetical Hebrew gloss la requires for a psalm outside"
-                                . ' the aligned range (1-8, 148-150)';
+                        // Glossed if and only if the two numbers differ (see the docblock).
+                        if ($n2 !== null && $n2 === $n1) {
+                            $failures[] = "{$refLabel} — glosses psalm {$n1} with the same number; where Hebrew and Vulgate"
+                                . ' coincide there is nothing to gloss, so it is cited bare';
                             continue;
                         }
                         $groundTruthKey = implode('/', $leaf['path']) . '#' . $altIndex . '#' . $refIndex;
@@ -800,9 +876,28 @@ foreach ($sectionPaths as $sectionPath) {
                             continue;
                         }
                         $hebrew = $hebrewGroundTruth[$groundTruthKey];
+                        // A bare citation is right only where the Hebrew number, taken from en and not
+                        // from the citation's own Vulgate number, coincides with its Vulgate one: a bare
+                        // `Psalmo 9` against en's `Psalm 10` needs `9 (10)`, though Hebrew 9 is Vulgate 9.
+                        // The one bare citation the verses cannot settle is a verse-less Vulgate 147,
+                        // which names Hebrew 147:12-20 and is accepted, as in the other Vulgate locales.
+                        if ($n2 === null) {
+                            $coincide            = $numbersCoincide($hebrew, $ref['remainder']);
+                            $verselessVulgate147 = $coincide === null && $n1 === 147 && $hebrew === 147;
+                            if ($coincide !== true && !$verselessVulgate147) {
+                                $failures[] = "{$refLabel} — is missing the parenthetical Hebrew gloss la requires where the"
+                                    . ' Hebrew and Vulgate numbers differ (' . GROUND_TRUTH_LOCALE . " cites Hebrew {$hebrew})";
+                                continue;
+                            }
+                        }
                         if ($n2 !== null && $n2 !== $hebrew) {
                             $failures[] = "{$refLabel} — glosses Hebrew {$n2}, but " . GROUND_TRUTH_LOCALE
                                 . " cites Hebrew {$hebrew} for the same reading";
+                            continue;
+                        }
+                        $halfError = $misplacedHalf($half1, $half2, $hebrew);
+                        if ($halfError !== null) {
+                            $failures[] = "{$refLabel} — {$halfError}";
                             continue;
                         }
                         [$expectedVulgate, $skip] = $expectedVulgateFor($hebrew, $ref['remainder']);
@@ -813,6 +908,11 @@ foreach ($sectionPaths as $sectionPath) {
                         if ($expectedVulgate === null || $n1 !== $expectedVulgate) {
                             $failures[] = "{$refLabel} — number {$n1} is not the Vulgate equivalent of Hebrew {$hebrew}"
                                 . ( $expectedVulgate !== null ? " (expected {$expectedVulgate})" : ' (unmappable Hebrew number)' );
+                            continue;
+                        }
+                        if ($n1 === 113 && $half1 === null) {
+                            $failures[] = "{$refLabel} — Vulgate 113 for Hebrew {$hebrew} is written 113" . $expectedHalf($hebrew)
+                                . ', naming the half of the psalm, as the Ordo and CEI print it';
                         }
                         continue;
                     }
@@ -821,26 +921,28 @@ foreach ($sectionPaths as $sectionPath) {
                     // The parenthetical (n2 from the regex) is always the SECOND number written,
                     // regardless of which numbering system it represents for this locale — so "is
                     // the gloss missing" is always "$n2 === null", never role-dependent.
-                    // Vulgate 147 is only the second half of Hebrew 147 (vv. 12-20), so where the Vulgate
-                    // number leads (it, fr) the two numbers coincide and the gloss adds nothing: CEI prints
-                    // a bare "Sal 147". Read it as "147 (147)", so every check below still applies. Not
-                    // for nl/es, whose leading Hebrew 147 could be either half without its gloss.
-                    if ($n2 === null && $n1 === 147 && !in_array($locale, HEBREW_LEADING_LOCALES, true)) {
-                        $n2 = 147;
-                    }
-
-                    $aligned = $isAlignedPsalm($n1); // leading number; aligned range is the same in both systems
-
-                    if ($aligned) {
-                        if ($n2 !== null) {
-                            $failures[] = "{$refLabel} — glosses psalm {$n1}, which is in the aligned range (1-8, 148-150) where"
-                                . ' Hebrew and Vulgate coincide — there is nothing to gloss';
-                        }
+                    // Glossed if and only if the two numbers differ. A bare number is read as both numbers at
+                    // once, so it must be one where they coincide: Ps 1-8, Hebrew 9, Hebrew 147:12-20 (Vulgate
+                    // 147; CEI prints a bare `Sal 147`) and Ps 148-150. A gloss repeating the number, such as
+                    // `147 (147)` or `9 (9)`, says nothing and is refused.
+                    if ($n2 !== null && $n2 === $n1) {
+                        $failures[] = "{$refLabel} — glosses psalm {$n1} with the same number; where Hebrew and Vulgate"
+                            . ' coincide there is nothing to gloss, so it is cited bare';
                         continue;
                     }
-
                     if ($n2 === null) {
-                        $failures[] = "{$refLabel} — is missing the parenthetical gloss {$locale} requires for a psalm outside the aligned range (1-8, 148-150)";
+                        $coincide = $numbersCoincide($n1, $ref['remainder']);
+                        if ($coincide === true || ( $coincide === null && $n1 === 147 && !in_array($locale, HEBREW_LEADING_LOCALES, true) )) {
+                            // A bare Vulgate 147 with no verses is still only Hebrew 147:12-20. No pair is
+                            // checked for it, so it counts among the skipped whole-psalm citations.
+                            if ($coincide === null) {
+                                ++$skipCount;
+                            }
+                            continue;
+                        }
+                        $failures[] = $coincide === null
+                            ? "{$refLabel} — cites psalm {$n1} bare with no verse, so it cannot tell which half is meant; gloss it"
+                            : "{$refLabel} — is missing the parenthetical gloss {$locale} requires where the Hebrew and Vulgate numbers differ";
                         continue;
                     }
 
@@ -848,6 +950,13 @@ foreach ($sectionPaths as $sectionPath) {
                     $vulgateWritten = $hebrewLeading ? $n2 : $n1;
                     $hebrewWritten  = $hebrewLeading ? $n1 : $n2;
 
+                    $vulgateHalf = $hebrewLeading ? $half2 : $half1;
+                    $hebrewHalf  = $hebrewLeading ? $half1 : $half2;
+                    $halfError   = $misplacedHalf($vulgateHalf, $hebrewHalf, $hebrewWritten);
+                    if ($halfError !== null) {
+                        $failures[] = "{$refLabel} — {$halfError}";
+                        continue;
+                    }
                     [$expectedVulgate, $skip] = $expectedVulgateFor($hebrewWritten, $ref['remainder']);
                     if ($skip) {
                         ++$skipCount;
@@ -856,6 +965,11 @@ foreach ($sectionPaths as $sectionPath) {
                     if ($expectedVulgate === null || $vulgateWritten !== $expectedVulgate) {
                         $failures[] = "{$refLabel} — numbers {$n1} ({$n2}) are not a valid Hebrew/Vulgate pair per the mapping table"
                             . ( $expectedVulgate !== null ? " (Hebrew {$hebrewWritten} maps to Vulgate {$expectedVulgate})" : '' );
+                        continue;
+                    }
+                    if ($vulgateWritten === 113 && $vulgateHalf === null) {
+                        $failures[] = "{$refLabel} — Vulgate 113 for Hebrew {$hebrewWritten} is written 113" . $expectedHalf($hebrewWritten)
+                            . ', naming the half of the psalm, as the Ordo and CEI print it';
                     }
                 }
             }

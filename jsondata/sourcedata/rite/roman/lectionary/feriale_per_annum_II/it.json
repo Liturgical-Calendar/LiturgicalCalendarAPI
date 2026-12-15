@@ -475,7 +475,7 @@
     },
     "OrdWeekday14Tuesday": {
         "first_reading": "Osea 8, 4-7.11-13",
-        "responsorial_psalm": "",
+        "responsorial_psalm": "Salmo 113B (115)",
         "gospel_acclamation": "Giovanni 10, 14",
         "gospel": "Matteo 9, 32-38"
     },
@@ -612,16 +612,44 @@
         "gospel": "Matteo 14, 1-12"
     },
     "OrdWeekday18Monday": {
-        "first_reading": "Geremia 28, 1-17",
-        "responsorial_psalm": "Salmo 118 (119)",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "year_a": {
+            "first_reading": "Geremia 28, 1-17",
+            "responsorial_psalm": "Salmo 118 (119)",
+            "gospel_acclamation": "Giovanni 1, 49b",
+            "gospel": "Matteo 14, 22-36"
+        },
+        "year_b": {
+            "first_reading": "Geremia 28, 1-17",
+            "responsorial_psalm": "Salmo 118 (119)",
+            "gospel_acclamation": "Matteo 4, 4b",
+            "gospel": "Matteo 14, 13-21"
+        },
+        "year_c": {
+            "first_reading": "Geremia 28, 1-17",
+            "responsorial_psalm": "Salmo 118 (119)",
+            "gospel_acclamation": "Matteo 4, 4b",
+            "gospel": "Matteo 14, 13-21"
+        }
     },
     "OrdWeekday18Tuesday": {
-        "first_reading": "Geremia 30, 1-2.12-15.18-22",
-        "responsorial_psalm": "Salmo 101 (102)",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "year_a": {
+            "first_reading": "Geremia 30, 1-2.12-15.18-22",
+            "responsorial_psalm": "Salmo 101 (102)",
+            "gospel_acclamation": "Cf. Atti 16, 14b",
+            "gospel": "Matteo 15, 1-2.10-14"
+        },
+        "year_b": {
+            "first_reading": "Geremia 30, 1-2.12-15.18-22",
+            "responsorial_psalm": "Salmo 101 (102)",
+            "gospel_acclamation": "Giovanni 1, 49b",
+            "gospel": "Matteo 14, 22-36"
+        },
+        "year_c": {
+            "first_reading": "Geremia 30, 1-2.12-15.18-22",
+            "responsorial_psalm": "Salmo 101 (102)",
+            "gospel_acclamation": "Giovanni 1, 49b",
+            "gospel": "Matteo 14, 22-36"
+        }
     },
     "OrdWeekday18Wednesday": {
         "first_reading": "Geremia 31, 1-7",
@@ -643,7 +671,7 @@
     },
     "OrdWeekday18Saturday": {
         "first_reading": "Abacuc 1, 12 - 2, 4",
-        "responsorial_psalm": "Salmo 9 (9)",
+        "responsorial_psalm": "Salmo 9",
         "gospel_acclamation": "Cf. 2 Timoteo 1, 10",
         "gospel": "Matteo 17, 14-20"
     },

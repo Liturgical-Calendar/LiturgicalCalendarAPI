@@ -39,11 +39,27 @@
         }
     },
     "Transfiguration": {
-        "first_reading": "Dn 7,9-10.13-14",
-        "responsorial_psalm": "Ps 97",
-        "second_reading": "2 Pt 1,16-19",
-        "gospel_acclamation": "Mt 17,5c",
-        "gospel": ""
+        "year_a": {
+            "first_reading": "Dn 7,9-10.13-14",
+            "responsorial_psalm": "Ps 97",
+            "second_reading": "2 Pt 1,16-19",
+            "gospel_acclamation": "Mt 17,5c",
+            "gospel": "Mt 17,1-9"
+        },
+        "year_b": {
+            "first_reading": "Dn 7,9-10.13-14",
+            "responsorial_psalm": "Ps 97",
+            "second_reading": "2 Pt 1,16-19",
+            "gospel_acclamation": "Mt 17,5c",
+            "gospel": "Mk 9,2-10"
+        },
+        "year_c": {
+            "first_reading": "Dn 7,9-10.13-14",
+            "responsorial_psalm": "Ps 97",
+            "second_reading": "2 Pt 1,16-19",
+            "gospel_acclamation": "Mt 17,5c",
+            "gospel": "Lk 9,28b-36"
+        }
     },
     "Assumption": {
         "vigil": {
