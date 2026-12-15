@@ -77,8 +77,12 @@ same psalm as the books, cannot be misread as the other numbering, and is the fo
 client fetching an `es` citation from a Hebrew-numbered Bible takes the leading number; the verse numbers
 are the same in both.
 
-The parenthetical is **omitted where the two numberings coincide**: Ps 1–8 and Ps 148–150. CEI
-prints a bare `Sal 5` for 7 September 2026, confirming the rule.
+The parenthetical is written **if and only if the two numbers differ**. Where they coincide the psalm is
+cited bare, and a gloss that repeats the number (`147 (147)`, `9 (9)`) is refused. They coincide for
+Ps 1–8, Hebrew 9 (Vulgate 9 is Hebrew 9–10, so the number is the same), Hebrew 147:12-20 (Vulgate 147)
+and Ps 148–150. CEI prints a bare `Sal 5` for 7 September 2026, and a bare `Sal 147`, as the rule
+expects. Hebrew 147 splits by verse, so where the Hebrew number leads (`nl`, `es`) a bare `147` needs
+its verses to say which half it is; a Vulgate `147` is only ever Hebrew 147:12-20.
 
 The Latin finding is the load-bearing one. The 1987 Latin lectionary prints bare Vulgate numbers,
 proven by its incipits:
@@ -189,12 +193,11 @@ printed lectionaries to **Vulgate 147** — the *Lauda, Ierusalem* half of the H
 | `DayAfterEpiphanyFriday` | [AELF, 10 January 2025](https://www.aelf.org/2025-01-10/romain/messe)       | `147 (147B), 12-13, 14-15, 19-20`                 |
 | `DayAfterEpiphanyJan11`  | [CEI, 11 January 2025](https://www.chiesacattolica.it/liturgia-del-giorno/) | `Dal Sal 147` (*Celebra il Signore, Gerusalemme*) |
 
-Because Hebrew 147:12-20 and Vulgate 147 carry the **same** number, `it` records these as CEI prints
-them, a bare `Salmo 147`, just as CEI prints `Sal 2` or `Sal 5` where the two numberings agree.
-`fr`/`nl` keep `Psaume 147 (147)` / `Psalm 147 (147)`: the gloss is redundant but not wrong, and it is
-what the convention rule produces, since the aligned range where the gloss is dropped is 1–8 and
-148–150 and 147 is not in it. The citations still carry no verses, so the lint continues to count
-them among its skips.
+Because Hebrew 147:12-20 and Vulgate 147 carry the **same** number, every locale cites them bare:
+`it` as CEI prints them (`Salmo 147`, without verses, like every Italian psalm), the others with the
+verses the *Ordo Lectionum Missae* gives (nn. 209 and 216: `Ps 147, 12-13. 14-15. 19-20`), so a
+Hebrew-leading `nl` citation says which half of Hebrew 147 it is. They used to be glossed
+`Psaume 147 (147)` / `Psalmo 147 (147)` / `Psalm 147 (147)` with no verses, which the rule now refuses.
 
 ### Findings this conversion turned up, and what was done with each
 
