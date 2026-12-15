@@ -418,6 +418,8 @@ final class LectionaryHandlerTest extends AbstractHandlerTestCase
         $cases = [
             'roman index'     => [['sanctorale'], Rite::ROMAN],
             'roman event'     => [['sanctorale', $someKey], Rite::ROMAN],
+            // An entry whose gospel depends on the Sunday cycle is served verbatim, as year_a / year_b / year_c.
+            'roman by cycle'  => [['sanctorale', 'Transfiguration'], Rite::ROMAN],
             'ambrosian index' => [['sanctorale'], Rite::AMBROSIAN],
             'ambrosian event' => [['sanctorale', $someKey], Rite::AMBROSIAN],
         ];
@@ -431,5 +433,11 @@ final class LectionaryHandlerTest extends AbstractHandlerTestCase
             Schema::import(LitSchema::LECTIONARY_PATH->path())->in($decoded);
             $this->addToAssertionCount(1);
         }
+
+        $transfiguration = $this->get(['sanctorale', 'Transfiguration']);
+        $entries         = $transfiguration['readings'][0]['entries'] ?? null;
+        self::assertIsArray($entries);
+        self::assertSame('Mark 9:2-10', $entries['en']['year_b']['gospel'] ?? null);
+        self::assertNotContains('en', $transfiguration['readings'][0]['locales_with_empty_entry'] ?? null);
     }
 }

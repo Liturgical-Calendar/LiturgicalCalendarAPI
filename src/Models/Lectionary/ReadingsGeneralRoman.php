@@ -14,6 +14,7 @@ use LiturgicalCalendar\Api\Enum\JsonData;
  * @phpstan-import-type ReadingsEasterVigilArray from ReadingsMap
  * @phpstan-import-type ReadingsWithEveningArray from ReadingsMap
  * @phpstan-import-type ReadingsSeasonalArray from ReadingsMap
+ * @phpstan-import-type ReadingsByCycleArray from ReadingsMap
  */
 final class ReadingsGeneralRoman
 {
@@ -119,11 +120,12 @@ final class ReadingsGeneralRoman
      * Retrieves the readings for the specified offset during weekdays of Advent.
      *
      * @param string $offset The offset to retrieve the readings for.
+     * @param string|null $sundayCycle 'A', 'B' or 'C': resolves an entry whose readings depend on the Sunday cycle.
      * @return ReadingsAbstract The readings associated with the specified offset.
      */
-    public function getWeekdaysAdventReadings(string $offset): ReadingsAbstract
+    public function getWeekdaysAdventReadings(string $offset, ?string $sundayCycle = null): ReadingsAbstract
     {
-        $readings = $this->weekdaysAdvent->getReadings($offset);
+        $readings = $this->weekdaysAdvent->getReadings($offset, $sundayCycle);
 
         if (false === $readings instanceof ReadingsAbstract) {
             throw new \UnexpectedValueException('The readings for weekdays of Advent are expected to be an instance that extends ReadingsAbstract');
@@ -136,11 +138,12 @@ final class ReadingsGeneralRoman
      * Retrieves the readings for the specified offset during weekdays of Christmas.
      *
      * @param string $offset The offset to retrieve the readings for.
+     * @param string|null $sundayCycle 'A', 'B' or 'C': resolves an entry whose readings depend on the Sunday cycle.
      * @return ReadingsAbstract The readings associated with the specified offset.
      */
-    public function getWeekdaysChristmasReadings(string $offset): ReadingsAbstract
+    public function getWeekdaysChristmasReadings(string $offset, ?string $sundayCycle = null): ReadingsAbstract
     {
-        $readings = $this->weekdaysChristmas->getReadings($offset);
+        $readings = $this->weekdaysChristmas->getReadings($offset, $sundayCycle);
         if (false === $readings instanceof ReadingsAbstract) {
             throw new \UnexpectedValueException('The readings for weekdays of Christmas are expected to be an instance that extends ReadingsAbstract');
         }
@@ -151,11 +154,12 @@ final class ReadingsGeneralRoman
      * Retrieves the readings for the specified offset during weekdays of Lent.
      *
      * @param string $offset The offset to retrieve the readings for.
+     * @param string|null $sundayCycle 'A', 'B' or 'C': resolves an entry whose readings depend on the Sunday cycle.
      * @return ReadingsAbstract The readings associated with the specified offset.
      */
-    public function getWeekdaysLentReadings(string $offset): ReadingsAbstract
+    public function getWeekdaysLentReadings(string $offset, ?string $sundayCycle = null): ReadingsAbstract
     {
-        $readings = $this->weekdaysLent->getReadings($offset);
+        $readings = $this->weekdaysLent->getReadings($offset, $sundayCycle);
         if (false === $readings instanceof ReadingsAbstract) {
             throw new \UnexpectedValueException('The readings for weekdays of Lent are expected to be an instance that extends ReadingsAbstract');
         }
@@ -166,11 +170,12 @@ final class ReadingsGeneralRoman
      * Retrieves the readings for the specified offset during weekdays of Easter.
      *
      * @param string $offset The offset to retrieve the readings for.
+     * @param string|null $sundayCycle 'A', 'B' or 'C': resolves an entry whose readings depend on the Sunday cycle.
      * @return ReadingsAbstract The readings associated with the specified offset.
      */
-    public function getWeekdaysEasterReadings(string $offset): ReadingsAbstract
+    public function getWeekdaysEasterReadings(string $offset, ?string $sundayCycle = null): ReadingsAbstract
     {
-        $readings = $this->weekdaysEaster->getReadings($offset);
+        $readings = $this->weekdaysEaster->getReadings($offset, $sundayCycle);
         if (false === $readings instanceof ReadingsAbstract) {
             throw new \UnexpectedValueException('The readings for weekdays of Easter are expected to be an instance that extends ReadingsAbstract');
         }
@@ -199,11 +204,12 @@ final class ReadingsGeneralRoman
      * and is of type ReadingsMultipleSchemas.
      *
      * @param string $offset The offset to retrieve the readings for.
+     * @param string|null $sundayCycle 'A', 'B' or 'C': resolves an entry whose readings depend on the Sunday cycle (the Transfiguration).
      * @return ReadingsAbstract|ReadingsSeasonal|ReadingsMultipleSchemas The readings for the specified sanctorale offset.
      */
-    public function getSanctoraleReadings(string $offset): ReadingsAbstract|ReadingsSeasonal|ReadingsMultipleSchemas
+    public function getSanctoraleReadings(string $offset, ?string $sundayCycle = null): ReadingsAbstract|ReadingsSeasonal|ReadingsMultipleSchemas
     {
-        $readings = $this->sanctorale->getReadings($offset);
+        $readings = $this->sanctorale->getReadings($offset, $sundayCycle);
 
         if (
             false === $readings instanceof ReadingsAbstract
@@ -257,7 +263,7 @@ final class ReadingsGeneralRoman
     }
 
     /**
-     * @param array<string,ReadingsFerialArray|ReadingsFestiveArray|ReadingsFestiveWithVigilArray|ReadingsSeasonalArray|ReadingsMultipleSchemasArray> $readings
+     * @param array<string,ReadingsFerialArray|ReadingsFestiveArray|ReadingsFestiveWithVigilArray|ReadingsSeasonalArray|ReadingsMultipleSchemasArray|ReadingsByCycleArray> $readings
      */
     public function addSanctoraleReadings(array $readings): void
     {

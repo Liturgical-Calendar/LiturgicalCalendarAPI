@@ -11,6 +11,7 @@ use LiturgicalCalendar\Api\Enum\ReadingsType;
 use LiturgicalCalendar\Api\FerialEventNameGenerator;
 use LiturgicalCalendar\Api\Handlers\Auth\ClientIpTrait;
 use LiturgicalCalendar\Api\JsonFormatter;
+use LiturgicalCalendar\Api\Models\Lectionary\ReadingsMap;
 use LiturgicalCalendar\Api\Http\Enum\AcceptabilityLevel;
 use LiturgicalCalendar\Api\Http\Enum\RequestMethod;
 use LiturgicalCalendar\Api\Http\Enum\StatusCode;
@@ -1293,6 +1294,53 @@ final class TemporaleHandler extends AbstractHandler
     }
 
     /**
+     * Validates one set of readings against the shape its event expects.
+     *
+     * A weekday whose readings depend on the year of the Sunday cycle is stored as `year_a`, `year_b` and `year_c`
+     * (CommonDef.json `ReadingsByCycle`, e.g. `OrdWeekday18Monday`, whose gospel changes in Year A), so that
+     * wrapper is accepted too, on three conditions the lectionary model (`ReadingsByCycle`) also imposes:
+     * - only in a section not already divided by Sunday cycle (`$cycleAllowed`): an `annum_a` holds one year;
+     * - only around ferial or festive readings, the two shapes a year may have;
+     * - each year is one flat set of readings, held to the expected shape directly, so a second wrapper nested
+     *   inside a year is refused rather than saved for the next lectionary load to fail on.
+     *
+     * @param ReadingsType $readingsType The shape the event's readings must have.
+     * @param \stdClass $readings The readings to validate.
+     * @param string $where Where the readings sit, for the error message.
+     * @param bool $cycleAllowed Whether a `year_a`/`year_b`/`year_c` wrapper may stand here.
+     * @throws ValidationException If the structure is invalid.
+     */
+    private static function validateReadingsShape(ReadingsType $readingsType, \stdClass $readings, string $where, bool $cycleAllowed): void
+    {
+        $keys = array_keys(get_object_vars($readings));
+        sort($keys);
+        if ($keys === ReadingsMap::READINGS_BY_CYCLE_KEYS) {
+            if (!$cycleAllowed) {
+                throw new ValidationException("year_a, year_b and year_c are not allowed in {$where}: this section is already divided by Sunday cycle");
+            }
+            if ($readingsType !== ReadingsType::FERIAL && $readingsType !== ReadingsType::FESTIVE) {
+                throw new ValidationException(
+                    "year_a, year_b and year_c are allowed only around ferial or festive readings, not {$readingsType->value} readings, in {$where}"
+                );
+            }
+            foreach (ReadingsMap::READINGS_BY_CYCLE_KEYS as $year) {
+                $yearReadings = $readings->{$year};
+                if (!( $yearReadings instanceof \stdClass )) {
+                    throw new ValidationException("{$year} must be an object in {$where}");
+                }
+                if (!$readingsType->validateStructure($yearReadings)) {
+                    throw new ValidationException($readingsType->getValidationError($yearReadings) . " in {$where}.{$year}");
+                }
+            }
+            return;
+        }
+
+        if (!$readingsType->validateStructure($readings)) {
+            throw new ValidationException($readingsType->getValidationError($readings) . " in {$where}");
+        }
+    }
+
+    /**
      * Validate readings structure on an event.
      *
      * Expected structure for year-cycle events (SUNDAYS_SOLEMNITIES):
@@ -1365,12 +1413,7 @@ final class TemporaleHandler extends AbstractHandler
                 foreach (['annum_a', 'annum_b', 'annum_c'] as $annum) {
                     /** @var \stdClass $annumReadings */
                     $annumReadings = $localeReadings->$annum;
-                    if (!$readingsType->validateStructure($annumReadings)) {
-                        throw new ValidationException(
-                            $readingsType->getValidationError($annumReadings)
-                            . " in event '{$eventKey}' readings.{$locale}.{$annum}"
-                        );
-                    }
+                    self::validateReadingsShape($readingsType, $annumReadings, "event '{$eventKey}' readings.{$locale}.{$annum}", false);
                 }
             } elseif ($category->hasTwoYearCycle()) {
                 // Two-year-cycle events (Ordinary Time weekdays) must have annum_I, annum_II
@@ -1395,21 +1438,11 @@ final class TemporaleHandler extends AbstractHandler
                 foreach (['annum_I', 'annum_II'] as $annum) {
                     /** @var \stdClass $annumReadings */
                     $annumReadings = $localeReadings->$annum;
-                    if (!$readingsType->validateStructure($annumReadings)) {
-                        throw new ValidationException(
-                            $readingsType->getValidationError($annumReadings)
-                            . " in event '{$eventKey}' readings.{$locale}.{$annum}"
-                        );
-                    }
+                    self::validateReadingsShape($readingsType, $annumReadings, "event '{$eventKey}' readings.{$locale}.{$annum}", true);
                 }
             } else {
                 // Flat-category events have readings directly under locale
-                if (!$readingsType->validateStructure($localeReadings)) {
-                    throw new ValidationException(
-                        $readingsType->getValidationError($localeReadings)
-                        . " in event '{$eventKey}' readings.{$locale}"
-                    );
-                }
+                self::validateReadingsShape($readingsType, $localeReadings, "event '{$eventKey}' readings.{$locale}", true);
             }
         }
     }
