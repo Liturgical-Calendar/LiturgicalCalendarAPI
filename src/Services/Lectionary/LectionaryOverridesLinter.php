@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Api\Services\Lectionary;
 
+use LiturgicalCalendar\Api\Enum\LitLocale;
 use LiturgicalCalendar\Api\Models\Lectionary\LectionaryOverrides;
 
 /**
@@ -12,7 +13,7 @@ use LiturgicalCalendar\Api\Models\Lectionary\LectionaryOverrides;
  * The calendar ignores an override that the base has no place for, so without this check a misspelled
  * event key or field would leave the base citation in use and nobody would know. What it enforces:
  *
- * - the file is named by a full locale, and the section has a base file for that locale's language;
+ * - the file is named by a full locale that a calendar can be requested in, and the section has a base file for that locale's language;
  * - every path in it exists in the base, with the same kind of value: an override never changes an
  *   entry's shape;
  * - every value differs from the base. The file's only purpose is to say what differs, and a value
@@ -65,6 +66,11 @@ final class LectionaryOverridesLinter
 
         if (null === $language || false === LectionaryOverrides::isFullLocale($locale) || \Locale::canonicalize($locale) !== $locale) {
             $this->failures[] = "{$label}: the file must be named by a full locale in canonical form (e.g. it_IT), not '{$locale}'";
+            return;
+        }
+
+        if (false === LitLocale::isValid($locale)) {
+            $this->failures[] = "{$label}: '{$locale}' is not a locale a calendar can be requested in, so the file would never be used";
             return;
         }
 

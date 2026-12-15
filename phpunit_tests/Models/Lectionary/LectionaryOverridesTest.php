@@ -109,10 +109,12 @@ final class LectionaryOverridesTest extends TestCase
         $this->put('overrides/it-IT.json', []);
         $this->put('overrides/it_IT@calendar=gregorian.json', []);
         $this->put('overrides/de_DE.json', []);
+        $this->put('overrides/it_ZZ.json', []);
 
         $failures = $this->lint();
-        self::assertCount(4, $failures);
+        self::assertCount(5, $failures);
         self::assertStringContainsString('the section has no de.json', implode("\n", $failures));
+        self::assertStringContainsString("'it_ZZ' is not a locale a calendar can be requested in", implode("\n", $failures));
     }
 
     public function testSchemaAdmitsPartialEntriesAndRefusesUnknownFields(): void
