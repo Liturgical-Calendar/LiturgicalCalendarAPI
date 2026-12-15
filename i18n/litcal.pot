@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 03:20+0000\n"
+"POT-Creation-Date: 2026-12-15 15:09+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -818,7 +818,7 @@ msgstr ""
 #: src/Handlers/CalendarHandler.php:2711 src/Handlers/CalendarHandler.php:3005
 #: src/Handlers/CalendarHandler.php:3512 src/Handlers/CalendarHandler.php:3528
 #: src/Handlers/CalendarHandler.php:3546 src/Handlers/CalendarHandler.php:3585
-#: src/Models/Calendar/LiturgicalEventCollection.php:1758
+#: src/Models/Calendar/LiturgicalEventCollection.php:1764
 #: src/Models/Decrees/DecreeEventMetadata.php:75
 #: src/Models/RegionalData/NationalData/LitCalItemMakePatronMetadata.php:54
 msgid ""
@@ -1482,8 +1482,8 @@ msgstr ""
 #. translators: when there are multiple possible commons, this will be the glue "[; or] From the Common of..."
 #: src/Models/Calendar/LitCommons.php:228
 #: src/Models/Calendar/Temporale/RomanTemporale.php:198
-#: src/Models/DerivesLiturgicalFieldsTrait.php:171 src/Utilities.php:450
-#: src/Utilities.php:456
+#: src/Models/DerivesLiturgicalFieldsTrait.php:171 src/Utilities.php:443
+#: src/Utilities.php:449
 msgid "or"
 msgstr ""
 
@@ -1496,7 +1496,7 @@ msgstr ""
 msgid "Vigil Mass"
 msgstr ""
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1752
+#: src/Models/Calendar/LiturgicalEventCollection.php:1758
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1504,7 +1504,7 @@ msgid ""
 "is confirmed as are I Vespers."
 msgstr ""
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1767
+#: src/Models/Calendar/LiturgicalEventCollection.php:1773
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1513,7 +1513,7 @@ msgid ""
 "or an evening Mass."
 msgstr ""
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1777
+#: src/Models/Calendar/LiturgicalEventCollection.php:1783
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1522,7 +1522,7 @@ msgid ""
 "Vigil Mass or Vespers I."
 msgstr ""
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1862
+#: src/Models/Calendar/LiturgicalEventCollection.php:1868
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
