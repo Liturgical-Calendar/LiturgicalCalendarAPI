@@ -873,7 +873,11 @@ foreach ($sectionPaths as $sectionPath) {
                     if ($n2 === null) {
                         $coincide = $numbersCoincide($n1, $ref['remainder']);
                         if ($coincide === true || ( $coincide === null && $n1 === 147 && !in_array($locale, HEBREW_LEADING_LOCALES, true) )) {
-                            // A bare Vulgate 147 with no verses is still only Hebrew 147:12-20.
+                            // A bare Vulgate 147 with no verses is still only Hebrew 147:12-20. No pair is
+                            // checked for it, so it counts among the skipped whole-psalm citations.
+                            if ($coincide === null) {
+                                ++$skipCount;
+                            }
                             continue;
                         }
                         $failures[] = $coincide === null
