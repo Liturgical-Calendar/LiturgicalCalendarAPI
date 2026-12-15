@@ -333,20 +333,32 @@ final class LectionaryCorpusTest extends TestCase
 
         $failures = [];
         $compared = 0;
-        foreach ($byLocale['en'] as $key => $entry) {
-            $english = is_array($entry) ? $bookOf($entry['gospel'] ?? null) : null;
-            if (null === $english) {
-                continue;
+        // An entry whose gospel depends on the Sunday cycle (the Transfiguration) is compared year by year.
+        $blocks = static function (mixed $entry): array {
+            if (!is_array($entry)) {
+                return [];
             }
-            foreach (['it', 'fr'] as $locale) {
-                $other = $byLocale[$locale][$key] ?? null;
-                $book  = is_array($other) ? $bookOf($other['gospel'] ?? null) : null;
-                if (null === $book) {
+            if (isset($entry['year_a'], $entry['year_b'], $entry['year_c'])) {
+                return ['/year_a' => $entry['year_a'], '/year_b' => $entry['year_b'], '/year_c' => $entry['year_c']];
+            }
+            return ['' => $entry];
+        };
+        foreach ($byLocale['en'] as $key => $entry) {
+            foreach ($blocks($entry) as $path => $block) {
+                $english = is_array($block) ? $bookOf($block['gospel'] ?? null) : null;
+                if (null === $english) {
                     continue;
                 }
-                $compared++;
-                if ($book !== $english) {
-                    $failures[] = sprintf('%s: en names %s, %s names %s', $key, $english, $locale, $book);
+                foreach (['it', 'fr'] as $locale) {
+                    $other = $blocks($byLocale[$locale][$key] ?? null)[$path] ?? null;
+                    $book  = is_array($other) ? $bookOf($other['gospel'] ?? null) : null;
+                    if (null === $book) {
+                        continue;
+                    }
+                    $compared++;
+                    if ($book !== $english) {
+                        $failures[] = sprintf('%s%s: en names %s, %s names %s', $key, $path, $english, $locale, $book);
+                    }
                 }
             }
         }

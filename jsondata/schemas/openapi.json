@@ -14664,7 +14664,7 @@
           },
           "readings": {
             "type": "object",
-            "description": "Lectionary readings for this event. Structure varies by event type: year-cycle events have annum_a/b/c, ferial events have flat or annum_I/II structure."
+            "description": "Lectionary readings for this event. Structure varies by event type: year-cycle events have annum_a/b/c, ferial events have flat or annum_I/II structure. A weekday whose readings depend on the year of the Sunday cycle holds, in place of a flat set, one set per year under year_a, year_b and year_c (CommonDef.json ReadingsByCycle)."
           },
           "lectionary_category": {
             "type": "string",
