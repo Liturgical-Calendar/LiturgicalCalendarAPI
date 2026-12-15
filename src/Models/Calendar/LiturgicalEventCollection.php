@@ -194,8 +194,10 @@ final class LiturgicalEventCollection
         $this->suppressedEvents          = new SuppressedEventsMap();
         $this->reinstatedEvents          = new ReinstatedEventsMap();
         $this->Messages                  = [];
-        if (!isset(self::$lectionary)) {
-            self::$lectionary = new ReadingsGeneralRoman(LitLocale::$PRIMARY_LANGUAGE, $this->CalendarParams->lectionaryOverridesLocale());
+        // Kept for the process, but only while the locale is the same: another one has other citations.
+        $overridesLocale = $this->CalendarParams->lectionaryOverridesLocale();
+        if (!isset(self::$lectionary) || !self::$lectionary->isFor(LitLocale::$PRIMARY_LANGUAGE, $overridesLocale)) {
+            self::$lectionary = new ReadingsGeneralRoman(LitLocale::$PRIMARY_LANGUAGE, $overridesLocale);
         }
     }
 

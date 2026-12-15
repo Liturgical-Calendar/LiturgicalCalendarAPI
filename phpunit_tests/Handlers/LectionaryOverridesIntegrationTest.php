@@ -21,7 +21,6 @@ use LiturgicalCalendar\Api\Router;
 use LiturgicalCalendar\Tests\Support\ShadowProjectRootTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use Swaggest\JsonSchema\Schema;
 
 /**
@@ -64,6 +63,9 @@ final class LectionaryOverridesIntegrationTest extends AbstractHandlerTestCase
             file_put_contents($folder . '/it_IT.json', json_encode([$eventKey => [$field => $value]], JSON_THROW_ON_ERROR));
         }
         CheckableInventory::reset();
+        // An earlier class may have left the `it_IT` readings of the real tree; a calendar reloads them only
+        // when the locale changes.
+        LiturgicalEventCollection::$lectionary = new ReadingsGeneralRoman('en');
     }
 
     public static function tearDownAfterClass(): void
@@ -87,13 +89,7 @@ final class LectionaryOverridesIntegrationTest extends AbstractHandlerTestCase
         ];
     }
 
-    /**
-     * In its own process, because the lectionary is a process-wide static loaded for the first calendar: a
-     * served request starts without it, and PHP cannot return a typed static to that state.
-     *
-     * @param list<string> $path
-     */
-    #[RunInSeparateProcess]
+    /** @param list<string> $path */
     #[DataProvider('calendarProvider')]
     public function testTheCalendarUsesTheOverridesOfItsLocale(array $path, string $locale, bool $overridden): void
     {

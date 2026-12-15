@@ -35,7 +35,7 @@ final class ReadingsGeneralRoman
      * @param string|null $overridesLocale The full locale of the calendar, e.g. `it_IT`: where a section has a sparse
      *                                     file for it, its citations replace those of the base ({@see LectionaryOverrides}).
      */
-    public function __construct(string $locale, ?string $overridesLocale = null)
+    public function __construct(private readonly string $locale, private readonly ?string $overridesLocale = null)
     {
         $filesToLoad = [
             'sanctorale'               => strtr(
@@ -91,6 +91,14 @@ final class ReadingsGeneralRoman
                 null === $overridesLocale ? null : LectionaryOverrides::fileFor($file, $overridesLocale)
             );
         }
+    }
+
+    /**
+     * Whether these are the readings of the given language and overrides locale.
+     */
+    public function isFor(string $locale, ?string $overridesLocale): bool
+    {
+        return $this->locale === $locale && $this->overridesLocale === $overridesLocale;
     }
 
     /**
