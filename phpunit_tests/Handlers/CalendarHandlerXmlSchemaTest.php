@@ -44,10 +44,13 @@ final class CalendarHandlerXmlSchemaTest extends AbstractHandlerTestCase
     public static function xmlCalendarRoutes(): array
     {
         return [
-            'general roman calendar'  => [[], Rite::ROMAN, '/calendar'],
-            'roman national calendar' => [['nation', 'IT'], Rite::ROMAN, '/calendar/nation/IT'],
-            'ambrosian rite'          => [[], Rite::AMBROSIAN, '/calendar/ambrosian'],
-            'ambrosian diocese'       => [['diocese', 'milano_it'], Rite::AMBROSIAN, '/calendar/ambrosian/diocese/milano_it'],
+            'general roman calendar'           => [[], Rite::ROMAN, '/calendar'],
+            'roman national calendar'          => [['nation', 'IT'], Rite::ROMAN, '/calendar/nation/IT'],
+            // BeataVergineMariaSalusPopuliRomani's readings are stored seasonal (easter_season /
+            // outside_easter_season); the XML must carry the one set the engine picked.
+            'roman diocese, seasonal readings' => [['diocese', 'romamo_it'], Rite::ROMAN, '/calendar/diocese/romamo_it'],
+            'ambrosian rite'                   => [[], Rite::AMBROSIAN, '/calendar/ambrosian'],
+            'ambrosian diocese'                => [['diocese', 'milano_it'], Rite::AMBROSIAN, '/calendar/ambrosian/diocese/milano_it'],
         ];
     }
 

@@ -3084,7 +3084,7 @@ final class CalendarHandler extends AbstractHandler
         if ($liturgicalEvent->grade === LitGrade::MEMORIAL_OPT) {
             if ($this->Cal->notInSolemnitiesFeastsOrMemorials($date)) {
                 $litEvent = LiturgicalEvent::fromObject($liturgicalEvent);
-                $litEvent->setReadings($this->Cal::$lectionary->getReadingsForDecreedEvent($liturgicalEvent->event_key));
+                $litEvent->setReadings($this->Cal::$lectionary->getReadingsForDecreedEvent($liturgicalEvent->event_key, $this->Cal->sundayCycleFor($date)));
                 $this->Cal->addLiturgicalEvent($liturgicalEvent->event_key, $litEvent);
                 $this->Messages[] = sprintf(
                     /**translators:
@@ -3340,7 +3340,7 @@ final class CalendarHandler extends AbstractHandler
         /** @var DecreeItemCreateNewMobile $liturgicalEvent */
         $liturgicalEvent = $decreeItem->liturgical_event;
         $litEvent        = LiturgicalEvent::fromObject($liturgicalEvent);
-        $litEvent->setReadings($this->Cal::$lectionary->getReadingsForDecreedEvent($liturgicalEvent->event_key));
+        $litEvent->setReadings($this->Cal::$lectionary->getReadingsForDecreedEvent($liturgicalEvent->event_key, $this->Cal->sundayCycleFor($litEvent->date)));
         $this->Cal->addLiturgicalEvent($liturgicalEvent->event_key, $litEvent);
 
         $this->Messages[] = sprintf(
