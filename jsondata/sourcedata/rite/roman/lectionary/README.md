@@ -77,8 +77,12 @@ same psalm as the books, cannot be misread as the other numbering, and is the fo
 client fetching an `es` citation from a Hebrew-numbered Bible takes the leading number; the verse numbers
 are the same in both.
 
-The parenthetical is **omitted where the two numberings coincide**: Ps 1–8 and Ps 148–150. CEI
-prints a bare `Sal 5` for 7 September 2026, confirming the rule.
+The parenthetical is written **if and only if the two numbers differ**. Where they coincide the psalm is
+cited bare, and a gloss that repeats the number (`147 (147)`, `9 (9)`) is refused. They coincide for
+Ps 1–8, Hebrew 9 (Vulgate 9 is Hebrew 9–10, so the number is the same), Hebrew 147:12-20 (Vulgate 147)
+and Ps 148–150. CEI prints a bare `Sal 5` for 7 September 2026, and a bare `Sal 147`, as the rule
+expects. Hebrew 147 splits by verse, so where the Hebrew number leads (`nl`, `es`) a bare `147` needs
+its verses to say which half it is; a Vulgate `147` is only ever Hebrew 147:12-20.
 
 The Latin finding is the load-bearing one. The 1987 Latin lectionary prints bare Vulgate numbers,
 proven by its incipits:
@@ -109,16 +113,25 @@ omitted in the aligned range (1–8, 148–150), as for every other glossed loca
 
 Deterministic except in two zones, which depend on the verse range:
 
-| Hebrew               | Vulgate   |
-|----------------------|-----------|
-| 1–8                  | same      |
-| 9–10                 | 9         |
-| 11–113               | −1        |
-| 114–115              | 113       |
-| 116:1-9 / 116:10-19  | 114 / 115 |
-| 117–146              | −1        |
-| 147:1-11 / 147:12-20 | 146 / 147 |
-| 148–150              | same      |
+| Hebrew               | Vulgate     |
+|----------------------|-------------|
+| 1–8                  | same        |
+| 9–10                 | 9           |
+| 11–113               | −1          |
+| 114 / 115            | 113A / 113B |
+| 116:1-9 / 116:10-19  | 114 / 115   |
+| 117–146              | −1          |
+| 147:1-11 / 147:12-20 | 146 / 147   |
+| 148–150              | same        |
+
+Vulgate 113 joins Hebrew 114 and 115. The lectionaries that number by the Vulgate name its two halves
+with a letter, each with the Hebrew psalm's own verse numbers: the *Ordo Lectionum Missae* prints
+`Ps 113 A, 1-2. 3-4. 5-6` and `Ps 113 B, 3-4. 5-6. 7ab-8. 9-10`, CEI `Sal 113A (114)` and
+`Sal 113B (115)`. The corpus writes the letter on the Vulgate number, wherever it stands:
+`Salmo 113B (115)` in `it`, `Psaume 113B (115)` in `fr`, `Psalmo 113B (115)` in `la`,
+`Psalm 115 (113B)` in `nl` and `Salmo 115 (113B)` in `es`. `en` and `hr`, bare
+Hebrew, write `114` and `115`. The lint refuses a bare `113` for either, a letter that does not match
+the Hebrew number, and a letter on any other number.
 
 `Ps 116` and `Ps 147` are the two exceptions: whether a citation of either maps to the first or the
 second Vulgate value depends on which verses are cited, not on the psalm number alone. A whole-psalm
@@ -143,6 +156,10 @@ Hebrew Ps 23 ("The LORD is my shepherd") from each version:
 | `BLPD`    | es   | Hebrew            | the leading number: `Salmo 23 (22)` → `Sal23`                                  |
 | `DRB`     | en   | Vulgate           | the Vulgate number; its verse numbering is not the lectionary's, so avoid it   |
 | `VGCL`    | la   | Vulgate           | the Vulgate number; its verse numbering is not the lectionary's, so avoid it   |
+
+BibleGet does not read a half letter: in `Sal113B(115),3-4` the `B` is taken for the start of a book
+name and the query fails. Send the Hebrew number alone with the same verses (`Sal115,3-4`), since the
+halves keep Hebrew 114's and 115's verse numbers.
 
 BibleGet serves no `fr`, `nl` or `hr` Bible. In the aligned range (Ps 1–8, 148–150) there is one number
 and it is sent as is.
@@ -176,12 +193,11 @@ printed lectionaries to **Vulgate 147** — the *Lauda, Ierusalem* half of the H
 | `DayAfterEpiphanyFriday` | [AELF, 10 January 2025](https://www.aelf.org/2025-01-10/romain/messe)       | `147 (147B), 12-13, 14-15, 19-20`                 |
 | `DayAfterEpiphanyJan11`  | [CEI, 11 January 2025](https://www.chiesacattolica.it/liturgia-del-giorno/) | `Dal Sal 147` (*Celebra il Signore, Gerusalemme*) |
 
-Because Hebrew 147:12-20 and Vulgate 147 carry the **same** number, `it` records these as CEI prints
-them, a bare `Salmo 147`, just as CEI prints `Sal 2` or `Sal 5` where the two numberings agree.
-`fr`/`nl` keep `Psaume 147 (147)` / `Psalm 147 (147)`: the gloss is redundant but not wrong, and it is
-what the convention rule produces, since the aligned range where the gloss is dropped is 1–8 and
-148–150 and 147 is not in it. The citations still carry no verses, so the lint continues to count
-them among its skips.
+Because Hebrew 147:12-20 and Vulgate 147 carry the **same** number, every locale cites them bare:
+`it` as CEI prints them (`Salmo 147`, without verses, like every Italian psalm), the others with the
+verses the *Ordo Lectionum Missae* gives (nn. 209 and 216: `Ps 147, 12-13. 14-15. 19-20`), so a
+Hebrew-leading `nl` citation says which half of Hebrew 147 it is. They used to be glossed
+`Psaume 147 (147)` / `Psalmo 147 (147)` / `Psalm 147 (147)` with no verses, which the rule now refuses.
 
 ### Findings this conversion turned up, and what was done with each
 
