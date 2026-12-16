@@ -47,20 +47,7 @@ final class CalendarWithoutLectionaryTest extends AbstractHandlerTestCase
     #[DataProvider('calendarProvider')]
     public function testTheCalendarIsServedWithBlankReadings(string $locale, int $year, string $yearType): void
     {
-        ( new \ReflectionProperty(LiturgicalEvent::class, 'internal_index') )->setValue(null, 0);
-        $handler = new CalendarHandler([(string) $year]);
-        $handler->setAllowedReturnTypes([ReturnTypeParam::JSON]);
-        $response = $handler->handle($this->requestFor('GET', "/calendar/{$year}?year_type={$yearType}", [
-            'Accept'          => 'application/json',
-            'Accept-Language' => $locale,
-        ]));
-
-        self::assertSame(200, $response->getStatusCode());
-        $body = json_decode((string) $response->getBody(), flags: JSON_THROW_ON_ERROR);
-        self::assertInstanceOf(\stdClass::class, $body);
-        self::assertInstanceOf(\stdClass::class, $body->settings);
-        self::assertIsString($body->settings->locale);
-        self::assertSame($locale, \Locale::getPrimaryLanguage($body->settings->locale));
+        $body = $this->calendar($locale, $year, $yearType);
         self::assertIsArray($body->litcal);
         self::assertGreaterThan(400, count($body->litcal));
         foreach ($body->litcal as $event) {
@@ -77,6 +64,44 @@ final class CalendarWithoutLectionaryTest extends AbstractHandlerTestCase
             self::assertSame([''], array_values(array_unique(get_object_vars($event->readings))), (string) $event->event_key);
         }
         Schema::import(LitSchema::LITCAL->path())->in($body);
+    }
+
+    private function calendar(string $locale, int $year, string $yearType): \stdClass
+    {
+        ( new \ReflectionProperty(LiturgicalEvent::class, 'internal_index') )->setValue(null, 0);
+        $handler = new CalendarHandler([(string) $year]);
+        $handler->setAllowedReturnTypes([ReturnTypeParam::JSON]);
+        $response = $handler->handle($this->requestFor('GET', "/calendar/{$year}?year_type={$yearType}", [
+            'Accept'          => 'application/json',
+            'Accept-Language' => $locale,
+        ]));
+
+        self::assertSame(200, $response->getStatusCode());
+        $body = json_decode((string) $response->getBody(), flags: JSON_THROW_ON_ERROR);
+        self::assertInstanceOf(\stdClass::class, $body);
+        self::assertInstanceOf(\stdClass::class, $body->settings);
+        self::assertIsString($body->settings->locale);
+        self::assertSame($locale, \Locale::getPrimaryLanguage($body->settings->locale));
+        return $body;
+    }
+
+    /**
+     * A saint added by a decree is referred to the Common, like any other saint with no entry of their own. `es` has
+     * a decrees lectionary, whose blank entries stay blank.
+     */
+    public function testASaintAddedByADecreeIsReferredToTheCommon(): void
+    {
+        $body = $this->calendar('de', 2026, 'CIVIL');
+        self::assertIsArray($body->litcal);
+        $readings = array_column($body->litcal, 'readings', 'event_key');
+        foreach (['StJohnXXIII', 'StJohnPaulII', 'StFaustinaKowalska', 'StPaulVI', 'StHildegardBingen'] as $eventKey) {
+            if (array_key_exists($eventKey, $readings)) {
+                self::assertIsString($readings[$eventKey], $eventKey);
+                self::assertNotSame('', $readings[$eventKey], $eventKey);
+            }
+        }
+        self::assertArrayHasKey('StFaustinaKowalska', $readings);
+        self::assertArrayHasKey('StJohnPaulII', $readings);
     }
 
     public function testAnOfficialLanguageStillFailsWithoutAFile(): void

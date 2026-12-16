@@ -330,6 +330,19 @@ final class ReadingsGeneralRoman
     }
 
     /**
+     * Whether an event created by a decree has to do without readings of its own, so that it is referred to the Common.
+     *
+     * Only a language still being worked on may lack an entry. An official one promises complete data, so for it
+     * this is always false and {@see self::getReadingsForDecreedEvent()} reports the gap.
+     *
+     * @param string $offset The event key.
+     */
+    public function lacksDecreeReadings(string $offset): bool
+    {
+        return false === $this->decreeReadings->offsetExists($offset) && false === SupportedLocales::isOfficial($this->locale);
+    }
+
+    /**
      * Retrieves the readings for a decreed event.
      *
      * The decrees lectionary is validated by the same `SourceReadings` as every other lectionary file, so an entry

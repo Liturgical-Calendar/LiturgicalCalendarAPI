@@ -3069,6 +3069,20 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
+     * Gives an event created by a decree its readings from the decrees lectionary.
+     *
+     * Where the language has none for it, the readings stay unset:
+     * {@see LiturgicalEventCollection::setYearCyclesAndVigils()} then refers the event to its Common.
+     */
+    private function setDecreeReadings(string $eventKey, LiturgicalEvent $litEvent): void
+    {
+        if ($this->Cal::$lectionary->lacksDecreeReadings($eventKey)) {
+            return;
+        }
+        $litEvent->setReadings($this->Cal::$lectionary->getReadingsForDecreedEvent($eventKey, $this->Cal->sundayCycleFor($litEvent->date)));
+    }
+
+    /**
      * Handle a fixed liturgical event whose date is specified using the "day" and "month" properties
      *
      * @param DecreeItem $decreeItem
@@ -3084,7 +3098,7 @@ final class CalendarHandler extends AbstractHandler
         if ($liturgicalEvent->grade === LitGrade::MEMORIAL_OPT) {
             if ($this->Cal->notInSolemnitiesFeastsOrMemorials($date)) {
                 $litEvent = LiturgicalEvent::fromObject($liturgicalEvent);
-                $litEvent->setReadings($this->Cal::$lectionary->getReadingsForDecreedEvent($liturgicalEvent->event_key, $this->Cal->sundayCycleFor($date)));
+                $this->setDecreeReadings($liturgicalEvent->event_key, $litEvent);
                 $this->Cal->addLiturgicalEvent($liturgicalEvent->event_key, $litEvent);
                 $this->Messages[] = sprintf(
                     /**translators:
@@ -3340,7 +3354,7 @@ final class CalendarHandler extends AbstractHandler
         /** @var DecreeItemCreateNewMobile $liturgicalEvent */
         $liturgicalEvent = $decreeItem->liturgical_event;
         $litEvent        = LiturgicalEvent::fromObject($liturgicalEvent);
-        $litEvent->setReadings($this->Cal::$lectionary->getReadingsForDecreedEvent($liturgicalEvent->event_key, $this->Cal->sundayCycleFor($litEvent->date)));
+        $this->setDecreeReadings($liturgicalEvent->event_key, $litEvent);
         $this->Cal->addLiturgicalEvent($liturgicalEvent->event_key, $litEvent);
 
         $this->Messages[] = sprintf(
