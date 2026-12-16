@@ -4115,10 +4115,10 @@ final class CalendarHandler extends AbstractHandler
      *
      * @param string $eventKey The event key of the liturgical event that was created.
      * @param string $dateStr The date of the created liturgical event, as shown in the message that announced it.
-     * @param int $sinceYear The year from which the liturgical event has been added.
+     * @param int|null $sinceYear The year from which the liturgical event has been added.
      * @param string $infoSource The source of the information about the created liturgical event.
      */
-    private function suppressMemorialsImpededByRegionalOrNationalLiturgicalEvent(string $eventKey, string $dateStr, int $sinceYear, string $infoSource): void
+    private function suppressMemorialsImpededByRegionalOrNationalLiturgicalEvent(string $eventKey, string $dateStr, ?int $sinceYear, string $infoSource): void
     {
         $createdLitEvent = $this->Cal->getLiturgicalEvent($eventKey);
         if (null === $createdLitEvent || $createdLitEvent->grade->value < LitGrade::FEAST->value) {
