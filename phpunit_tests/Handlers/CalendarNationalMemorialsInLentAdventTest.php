@@ -109,8 +109,9 @@ final class CalendarNationalMemorialsInLentAdventTest extends AbstractHandlerTes
 
     public function testMemorialRaisedByNationalCalendarInLateAdventIsReducedToCommemoration(): void
     {
-        // 21 December 2026 is a Monday, a weekday of Advent after 17 December
-        $event = self::eventWithKey($this->litcalForNation('NL', 2026), 'StPeterCanisius');
+        // 21 December 2026 is a Monday, a weekday of Advent after 17 December. It falls in the liturgical year 2027,
+        // which the calendar returns by default; in the liturgical year 2026, 21 December 2025 is a Sunday.
+        $event = self::eventWithKey($this->litcalForNation('NL', 2027), 'StPeterCanisius');
 
         self::assertDateIs('2026-12-21', $event);
         self::assertSame(LitGrade::COMMEMORATION->value, $event['grade']);
