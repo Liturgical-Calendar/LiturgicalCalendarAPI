@@ -9,10 +9,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-16 21:36+0000\n"
-"PO-Revision-Date: 2026-12-15 15:20+0000\n"
-"Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
+"PO-Revision-Date: 2026-12-16 21:42+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Latin <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/la/>\n"
 "Language: la\n"
@@ -1570,13 +1570,13 @@ msgstr ""
 
 #. translators: Do not translate 'strtotime'! 1. Name of the mobile liturgical event being created, 2. Value of the 'strtotime' property
 #: src/Handlers/CalendarHandler.php:5037
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s': the 'strtotime' property with "
 "value '%2$s' is not a valid date expression."
 msgstr ""
-"Non potest creare eventum liturgicum mobile '%1$s': proprietas 'strtotime' "
-"debet esse vel obiectum vel catena, sed est generis '%2$s'."
+"Can not create mobile liturgical event '%1$s': the 'strtotime' property with "
+"value '%2$s' is not a valid date expression."
 
 #. translators: Do not translate 'strtotime'! 1. Name of the mobile liturgical event being created
 #: src/Handlers/CalendarHandler.php:5046
