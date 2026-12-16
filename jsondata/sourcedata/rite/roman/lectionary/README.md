@@ -451,3 +451,17 @@ These are not recorded as differences:
 
 The list is not complete. Part of `en` was in the corpus before the USCCB pages were read, so a difference there has no known
 source and is left as it was. It should be checked against the printed *Lectionary for Mass* for the United States.
+
+## Latin: the *Ordo lectionum Missae*
+
+`la.json` holds the citations of the *Ordo lectionum Missae* (editio typica altera, 1981). They were converted from `it.json`,
+which holds the same citations, and then checked against the OLM celebration by celebration. The form is the OLM's
+punctuation (`3, 1-4.6`) with the book's name in full, as the lectionary announces it: the gospels and the letters in the
+accusative (`Matthæum`, `I Corinthios`), the others as the title of the book gives them (`Isaiæ`, `I Regum`, `Siracidæ`, `Qohelet`).
+`LectionaryLatinCorpusTest` checks the form and the coverage.
+
+- Where the OLM numbers the verses in two ways, Latin has the number it prints first: `Genesis 32, 22-32` (Hebrew 23-33),
+  `Siracidæ 48, 1-15` (Greek 1-14), `Sapientiæ 9, 13-19` (Greek 13-18b) and `Cf. Marcum 9, 6`, which is verse 7 in modern Bibles.
+- An acclamation stays empty where the OLM prints the text without a citation, as in the other languages.
+- The 22 celebrations added by the Missal of 2002 and its 2008 reprint, and those added by later decrees, are not in the OLM.
+  They have no Latin citations until a Latin source for them is consulted.
