@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 22:18+0000\n"
+"POT-Creation-Date: 2026-12-16 23:17+0000\n"
 "PO-Revision-Date: 2026-12-16 21:42+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Indonesian <https://translate.johnromanodorazio.com/projects/"
@@ -960,7 +960,7 @@ msgstr "'%1$s' digantikan oleh %2$s '%3$s' di tahun %4$d."
 #.  6. Requested calendar year
 #.
 #: src/Handlers/CalendarHandler.php:2657 src/Handlers/CalendarHandler.php:3177
-#: src/Handlers/CalendarHandler.php:3434 src/Handlers/CalendarHandler.php:4330
+#: src/Handlers/CalendarHandler.php:3434 src/Handlers/CalendarHandler.php:4394
 #, php-format
 msgid ""
 "The %1$s '%2$s' has been added on %3$s since the year %4$d (%5$s), "
@@ -996,7 +996,7 @@ msgstr ""
 #.
 #. translators: 1. Grade of the superseded event, 2. Name of the superseded event, 3. Grade of the superseding event, 4. Name of the superseding event, 5. Requested calendar year
 #: src/Handlers/CalendarHandler.php:2855 src/Handlers/CalendarHandler.php:2903
-#: src/Handlers/CalendarHandler.php:4210
+#: src/Handlers/CalendarHandler.php:4266
 #, php-format
 msgid "The %1$s '%2$s' is superseded by the %3$s '%4$s' in the year %5$d."
 msgstr "%1$s '%2$s' digantikan oleh %3$s '%4$s' di tahun %5$d."
@@ -1183,7 +1183,7 @@ msgstr ""
 #.  7. Year from which the liturgical event has been added
 #.  8. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:3516
+#: src/Handlers/CalendarHandler.php:3516 src/Handlers/CalendarHandler.php:4235
 #, php-format
 msgid ""
 "In the year %1$d, the %2$s '%3$s' has been suppressed by the %4$s '%5$s', "
@@ -1331,7 +1331,7 @@ msgstr ""
 "atau Hari Raya '%3$s' pada tahun %4$d! Apakah ada yang perlu dilakukan "
 "tentang ini?"
 
-#: src/Handlers/CalendarHandler.php:4255
+#: src/Handlers/CalendarHandler.php:4311
 #, php-format
 msgid ""
 "Cannot create liturgical event with key \"%1$s\": the day (%2$d) of the "
@@ -1342,7 +1342,7 @@ msgstr ""
 "acara liturgi lebih besar dari jumlah hari (%3$d) di bulan (%4$d) tahun "
 "acara liturgi (%5$d)."
 
-#: src/Handlers/CalendarHandler.php:4280
+#: src/Handlers/CalendarHandler.php:4336
 msgid ""
 "We should be creating a new liturgical event, however we do not seem to have "
 "the correct date information in order to proceed"
@@ -1356,7 +1356,7 @@ msgstr ""
 #.  3. Date of the liturgical event (localized date for fixed events, or mobile date expression for some mobile events)
 #.  4. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:4362
+#: src/Handlers/CalendarHandler.php:4426
 #, php-format
 msgid ""
 "The %1$s '%2$s' was not added to the calendar on %3$s because it conflicts "
@@ -1373,7 +1373,7 @@ msgstr ""
 #.  5. Year from which the name has been changed
 #.  6. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:4431
+#: src/Handlers/CalendarHandler.php:4495
 #, php-format
 msgid ""
 "The name of the %1$s '%2$s' has been changed to '%3$s' in the national "
@@ -1389,7 +1389,7 @@ msgstr ""
 #.  4. Year from which the name has been changed
 #.  5. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:4449
+#: src/Handlers/CalendarHandler.php:4513
 #, php-format
 msgid ""
 "The name of the celebration '%1$s' has been changed to '%2$s' in the "
@@ -1409,7 +1409,7 @@ msgstr ""
 #.  6. Source of the information
 #.  7. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:4479
+#: src/Handlers/CalendarHandler.php:4543
 #, php-format
 msgid ""
 "The grade of the %1$s '%2$s' has been changed to '%3$s' in the national "
@@ -1425,7 +1425,7 @@ msgstr ""
 #.  4. Year from which the name has been changed
 #.  5. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:4499
+#: src/Handlers/CalendarHandler.php:4563
 #, php-format
 msgid ""
 "The grade of the celebration '%1$s' has been changed to '%2$s' in the "
@@ -1445,7 +1445,7 @@ msgstr ""
 #.  6. ID of the national calendar
 #.  7. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:4534
+#: src/Handlers/CalendarHandler.php:4598
 #, php-format
 msgid ""
 "The %1$s '%2$s' has been moved from %3$s to %4$s since the year %5$d in the "
@@ -1461,7 +1461,7 @@ msgstr ""
 #.  4. ID of the national calendar
 #.  5. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:4553
+#: src/Handlers/CalendarHandler.php:4617
 #, php-format
 msgid ""
 "The liturgical event '%1$s' has been moved to %2$s since the year %3$d in "
@@ -1479,7 +1479,7 @@ msgstr ""
 #.  4. ID of the national calendar
 #.  5. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:4584
+#: src/Handlers/CalendarHandler.php:4648
 #, php-format
 msgid ""
 "The liturgical event '%1$s' has been moved to %2$s since the year %3$d in "
@@ -1493,13 +1493,13 @@ msgstr ""
 "dengan peringkat lebih tinggi."
 
 #. translators: 1. Country name, 2. List of missals
-#: src/Handlers/CalendarHandler.php:4623
+#: src/Handlers/CalendarHandler.php:4687
 #, php-format
 msgid "Found Missals for region %1$s: %2$s."
 msgstr "Ditemukan Misale untuk wilayah %1$s: %2$s."
 
 #. translators: Name of the Roman Missal
-#: src/Handlers/CalendarHandler.php:4647
+#: src/Handlers/CalendarHandler.php:4711
 #, php-format
 msgid "Found a sanctorale data file for %s"
 msgstr "Ditemukan file data sanctorale untuk %s"
@@ -1513,7 +1513,7 @@ msgstr "Ditemukan file data sanctorale untuk %s"
 #.  6. Superseding liturgical event name
 #.  7. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:4684
+#: src/Handlers/CalendarHandler.php:4748
 #, php-format
 msgid ""
 "The %1$s '%2$s' (%3$s), added to the national calendar in the %4$s, is "
@@ -1523,13 +1523,13 @@ msgstr ""
 "oleh %5$s '%6$s' pada tahun %7$d"
 
 #. translators: Name of the Roman Missal
-#: src/Handlers/CalendarHandler.php:4698
+#: src/Handlers/CalendarHandler.php:4762
 #, php-format
 msgid "Could not find a sanctorale data file for %s"
 msgstr "Tidak dapat menemukan file data sanctorale untuk %s"
 
 #. translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. New liturgical event name, 4: Requested calendar year, 5. Old date, 6. New date
-#: src/Handlers/CalendarHandler.php:4773
+#: src/Handlers/CalendarHandler.php:4837
 #, php-format
 msgid ""
 "The %1$s '%2$s' is transferred from %5$s to %6$s as per the %7$s, to make "
@@ -1539,7 +1539,7 @@ msgstr ""
 "ruang bagi '%3$s': berlaku untuk tahun %4$d."
 
 #. translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. Old date, 4. New date, 5. Source of the information, 6. New liturgical event name, 7. Superseding liturgical event grade, 8. Superseding liturgical event name, 9: Requested calendar year
-#: src/Handlers/CalendarHandler.php:4791
+#: src/Handlers/CalendarHandler.php:4855
 #, php-format
 msgid ""
 "The %1$s '%2$s' would have been transferred from %3$s to %4$s as per the "
@@ -1551,7 +1551,7 @@ msgstr ""
 "%9$d."
 
 #. translators: 1. Name of the mobile liturgical event being created, 2. Name of the liturgical event that it is relative to
-#: src/Handlers/CalendarHandler.php:4980
+#: src/Handlers/CalendarHandler.php:5044
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s' relative to liturgical event "
@@ -1561,7 +1561,7 @@ msgstr ""
 "liturgi dengan kunci '%2$s', acara liturgi tidak ada."
 
 #. translators: 1. Name of the mobile liturgical event being created, 2. event_key of the liturgical event that it is relative to, 3. List of valid keywords
-#: src/Handlers/CalendarHandler.php:4996
+#: src/Handlers/CalendarHandler.php:5060
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s': the `strtotime.relative_time` "
@@ -1573,7 +1573,7 @@ msgstr ""
 "acara liturgi dengan kunci '%2$s' menggunakan kata kunci %3$s."
 
 #. translators: Do not translate 'strtotime'! 1. Name of the mobile liturgical event being created, 2. Value of the 'strtotime' property
-#: src/Handlers/CalendarHandler.php:5075
+#: src/Handlers/CalendarHandler.php:5139
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s': the 'strtotime' property with "
@@ -1583,7 +1583,7 @@ msgstr ""
 "nilai '%2$s' bukan ekspresi tanggal yang valid."
 
 #. translators: Do not translate 'strtotime'! 1. Name of the mobile liturgical event being created
-#: src/Handlers/CalendarHandler.php:5084
+#: src/Handlers/CalendarHandler.php:5148
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s': 'strtotime' property must be "
@@ -1593,7 +1593,7 @@ msgstr ""
 "berupa objek atau string, namun saat ini bertipe '%2$s'."
 
 #. translators: 1: LiturgicalEvent name, 2: Name of the diocese, 3: LiturgicalEvent date, 4: Coinciding liturgical event name, 5: Requested calendar year
-#: src/Handlers/CalendarHandler.php:5176
+#: src/Handlers/CalendarHandler.php:5240
 #, php-format
 msgid ""
 "The Solemnity '%1$s', proper to the calendar of the %2$s and usually "
@@ -1605,7 +1605,7 @@ msgstr ""
 "Apakah ada yang perlu dilakukan tentang ini?"
 
 #. translators: 1: LiturgicalEvent grade, 2: LiturgicalEvent name, 3: Name of the diocese, 4: LiturgicalEvent date, 5: Coinciding liturgical event name, 6: Requested calendar year
-#: src/Handlers/CalendarHandler.php:5201
+#: src/Handlers/CalendarHandler.php:5265
 #, php-format
 msgid ""
 "The %1$s '%2$s', proper to the calendar of the %3$s and usually celebrated "
@@ -1614,11 +1614,11 @@ msgstr ""
 "%1$s '%2$s', yang sesuai dengan kalender %3$s dan biasanya dirayakan pada "
 "%4$s, dibatalkan oleh %5$s %6$s pada tahun %7$d."
 
-#: src/Handlers/CalendarHandler.php:5650
+#: src/Handlers/CalendarHandler.php:5714
 msgid "Error converting Liturgical Calendar to XML."
 msgstr "Kesalahan mengonversi Kalender Liturgi ke XML."
 
-#: src/Handlers/CalendarHandler.php:5682
+#: src/Handlers/CalendarHandler.php:5746
 msgid "Error serializing Liturgical Calendar."
 msgstr "Kesalahan saat melakukan serialisasi Kalender Liturgi."
 
