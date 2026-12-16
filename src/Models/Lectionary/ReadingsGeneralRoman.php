@@ -3,6 +3,7 @@
 namespace LiturgicalCalendar\Api\Models\Lectionary;
 
 use LiturgicalCalendar\Api\Enum\JsonData;
+use LiturgicalCalendar\Api\Services\SupportedLocales;
 
 /**
  * @phpstan-import-type ReadingsFerialArray from ReadingsMap
@@ -84,7 +85,16 @@ final class ReadingsGeneralRoman
             )
         ];
 
+        $isOfficial = SupportedLocales::isOfficial($locale);
+
         foreach ($filesToLoad as $key => $file) {
+            if (false === $isOfficial && false === is_file($file)) {
+                // A language still being worked on may have no lectionary yet: its calendar has blank readings,
+                // as it does for a missing entry ({@see ReadingsMap::getReadings()}).
+                $this->{$key} = new ReadingsMap();
+                $this->{$key}->setLocale($locale);
+                continue;
+            }
             $this->{$key} = ReadingsMap::fromFile(
                 $file,
                 $locale,
@@ -317,6 +327,19 @@ final class ReadingsGeneralRoman
             return false;
         }
         return $readings === $entry->year_a || $readings === $entry->year_b || $readings === $entry->year_c;
+    }
+
+    /**
+     * Whether an event created by a decree has to do without readings of its own, so that it is referred to the Common.
+     *
+     * Only a language still being worked on may lack an entry. An official one promises complete data, so for it
+     * this is always false and {@see self::getReadingsForDecreedEvent()} reports the gap.
+     *
+     * @param string $offset The event key.
+     */
+    public function lacksDecreeReadings(string $offset): bool
+    {
+        return false === $this->decreeReadings->offsetExists($offset) && false === SupportedLocales::isOfficial($this->locale);
     }
 
     /**

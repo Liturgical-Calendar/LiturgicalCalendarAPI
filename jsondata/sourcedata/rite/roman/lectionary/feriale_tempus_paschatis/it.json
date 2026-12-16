@@ -50,8 +50,8 @@
     "EasterWeekday2Tuesday": {
         "first_reading": "Atti 4, 32-37",
         "responsorial_psalm": "Salmo 92 (93)",
-        "gospel_acclamation": "Cf. Giovanni 3, 15",
-        "gospel": "Giovanni 3, 7-15"
+        "gospel_acclamation": "Giovanni 3, 15",
+        "gospel": "Giovanni 3, 7b-15"
     },
     "EasterWeekday2Wednesday": {
         "first_reading": "Atti 5, 17-26",
@@ -140,7 +140,7 @@
         "gospel": "Giovanni 10, 22-30"
     },
     "EasterWeekday4Wednesday": {
-        "first_reading": "Atti 12, 24 - 13, 5",
+        "first_reading": "Atti 12, 24 - 13, 5a",
         "responsorial_psalm": "Salmo 66 (67)",
         "gospel_acclamation": "Giovanni 8, 12",
         "gospel": "Giovanni 12, 44-50"
@@ -148,7 +148,7 @@
     "EasterWeekday4Thursday": {
         "first_reading": "Atti 13, 13-25",
         "responsorial_psalm": "Salmo 88 (89)",
-        "gospel_acclamation": "Cf. Apocalisse 1, 5",
+        "gospel_acclamation": "Cf. Apocalisse 1, 5ab",
         "gospel": "Giovanni 13, 16-20"
     },
     "EasterWeekday4Friday": {
@@ -202,13 +202,13 @@
     "EasterWeekday6Monday": {
         "first_reading": "Atti 16, 11-15",
         "responsorial_psalm": "Salmo 149",
-        "gospel_acclamation": "Cf. Giovanni 15, 26b.27a",
+        "gospel_acclamation": "Giovanni 15, 26b.27a",
         "gospel": "Giovanni 15, 26 - 16, 4a"
     },
     "EasterWeekday6Tuesday": {
         "first_reading": "Atti 16, 22-34",
         "responsorial_psalm": "Salmo 137 (138)",
-        "gospel_acclamation": "Giovanni 16, 7.13",
+        "gospel_acclamation": "Cf. Giovanni 16, 7.13",
         "gospel": "Giovanni 16, 5-11"
     },
     "EasterWeekday6Wednesday": {
@@ -232,7 +232,7 @@
     "EasterWeekday6Saturday": {
         "first_reading": "Atti 18, 23-28",
         "responsorial_psalm": "Salmo 46 (47)",
-        "gospel_acclamation": "Cf. Giovanni 16, 28",
+        "gospel_acclamation": "Giovanni 16, 28",
         "gospel": "Giovanni 16, 23b-28"
     },
     "EasterWeekday7Monday": {
@@ -260,7 +260,7 @@
         "gospel": "Giovanni 17, 20-26"
     },
     "EasterWeekday7Friday": {
-        "first_reading": "Atti 25, 13-21",
+        "first_reading": "Atti 25, 13b-21",
         "responsorial_psalm": "Salmo 102 (103)",
         "gospel_acclamation": "Giovanni 14, 26",
         "gospel": "Giovanni 21, 15-19"

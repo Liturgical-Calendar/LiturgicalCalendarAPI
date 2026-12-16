@@ -132,6 +132,10 @@ final class CalendarReadingsSourceUrlTest extends AbstractHandlerTestCase
     public function testGeneralCalendarHasNoLinks(): void
     {
         self::assertSame(0, self::linkCount($this->body(['2025'], '/calendar/2025')));
+        // The nation decides, not the language: US English alone does not bring the USCCB's links.
+        foreach (['en', 'en_US', 'it_IT'] as $locale) {
+            self::assertSame(0, self::linkCount($this->body(['2025'], "/calendar/2025?locale={$locale}")), $locale);
+        }
     }
 
     public function testAmbrosianDioceseHasNoLinks(): void

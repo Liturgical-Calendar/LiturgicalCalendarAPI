@@ -440,12 +440,7 @@ final class ReadingsMap implements \ArrayAccess
                 throw new \InvalidArgumentException("No readings found for offset: $offset, available offsets: " . implode(', ', array_keys($this->readings)));
             }
 
-            return ReadingsFerial::fromArray([
-                'first_reading'      => '',
-                'responsorial_psalm' => '',
-                'gospel_acclamation' => '',
-                'gospel'             => ''
-            ]);
+            return ReadingsFerial::blank();
         }
 
         if ($readingsObject instanceof ReadingsFestiveWithVigil) {

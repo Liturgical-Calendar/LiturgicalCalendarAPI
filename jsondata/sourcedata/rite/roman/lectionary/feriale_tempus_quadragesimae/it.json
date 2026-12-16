@@ -39,7 +39,7 @@
     "LentWeekday1Wednesday": {
         "first_reading": "Giona 3, 1-10",
         "responsorial_psalm": "Salmo 50 (51)",
-        "gospel_acclamation": "Cf. Gioele 2, 12-13",
+        "gospel_acclamation": "Gioele 2, 12-13",
         "gospel": "Luca 11, 29-32"
     },
     "LentWeekday1Thursday": {
@@ -51,7 +51,7 @@
     "LentWeekday1Friday": {
         "first_reading": "Ezechiele 18, 21-28",
         "responsorial_psalm": "Salmo 129 (130)",
-        "gospel_acclamation": "Cf. Ezechiele 18, 31a",
+        "gospel_acclamation": "Ezechiele 18, 31",
         "gospel": "Matteo 5, 20-26"
     },
     "LentWeekday1Saturday": {
@@ -69,13 +69,13 @@
     "LentWeekday2Tuesday": {
         "first_reading": "Isaia 1, 10.16-20",
         "responsorial_psalm": "Salmo 49 (50)",
-        "gospel_acclamation": "Cf. Ezechiele 18, 31a",
+        "gospel_acclamation": "Ezechiele 18, 31",
         "gospel": "Matteo 23, 1-12"
     },
     "LentWeekday2Wednesday": {
         "first_reading": "Geremia 18, 18-20",
         "responsorial_psalm": "Salmo 30 (31)",
-        "gospel_acclamation": "Cf. Giovanni 8, 12",
+        "gospel_acclamation": "Giovanni 8, 12",
         "gospel": "Matteo 20, 17-28"
     },
     "LentWeekday2Thursday": {
@@ -87,7 +87,7 @@
     "LentWeekday2Friday": {
         "first_reading": "Genesi 37, 3-4.12-13a.17b-28",
         "responsorial_psalm": "Salmo 104 (105)",
-        "gospel_acclamation": "Cf. Giovanni 3, 16",
+        "gospel_acclamation": "Giovanni 3, 16",
         "gospel": "Matteo 21, 33-43.45-46"
     },
     "LentWeekday2Saturday": {
@@ -105,7 +105,7 @@
     "LentWeekday3Tuesday": {
         "first_reading": "Daniele 3, 25.34-43",
         "responsorial_psalm": "Salmo 24 (25)",
-        "gospel_acclamation": "Cf. Gioele 2, 12-13",
+        "gospel_acclamation": "Gioele 2, 12-13",
         "gospel": "Matteo 18, 21-35"
     },
     "LentWeekday3Wednesday": {
@@ -117,7 +117,7 @@
     "LentWeekday3Thursday": {
         "first_reading": "Geremia 7, 23-28",
         "responsorial_psalm": "Salmo 94 (95)",
-        "gospel_acclamation": "Cf. Gioele 2, 12-13",
+        "gospel_acclamation": "Gioele 2, 12-13",
         "gospel": "Luca 11, 14-23"
     },
     "LentWeekday3Friday": {
@@ -147,19 +147,19 @@
     "LentWeekday4Wednesday": {
         "first_reading": "Isaia 49, 8-15",
         "responsorial_psalm": "Salmo 144 (145)",
-        "gospel_acclamation": "Cf. Giovanni 11, 25a.26",
+        "gospel_acclamation": "Giovanni 11, 25a.26",
         "gospel": "Giovanni 5, 17-30"
     },
     "LentWeekday4Thursday": {
         "first_reading": "Esodo 32, 7-14",
         "responsorial_psalm": "Salmo 105 (106)",
-        "gospel_acclamation": "Cf. Giovanni 3, 16",
+        "gospel_acclamation": "Giovanni 3, 16",
         "gospel": "Giovanni 5, 31-47"
     },
     "LentWeekday4Friday": {
         "first_reading": "Sapienza 2, 1a.12-22",
         "responsorial_psalm": "Salmo 33 (34)",
-        "gospel_acclamation": "Cf. Matteo 4, 4b",
+        "gospel_acclamation": "Matteo 4, 4b",
         "gospel": "Giovanni 7, 1-2.10.25-30"
     },
     "LentWeekday4Saturday": {
@@ -184,18 +184,18 @@
         "year_c": {
             "first_reading": "Daniele 13, 1-9.15-17.19-30.33-62|Daniele 13, 41c-62",
             "responsorial_psalm": "Salmo 22 (23)",
-            "gospel_acclamation": "Giovanni 8, 12",
+            "gospel_acclamation": "Ezechiele 33, 11",
             "gospel": "Giovanni 8, 12-20"
         }
     },
     "LentWeekday5Tuesday": {
         "first_reading": "Numeri 21, 4-9",
         "responsorial_psalm": "Salmo 101 (102)",
-        "gospel_acclamation": "Giovanni 3, 16",
+        "gospel_acclamation": "",
         "gospel": "Giovanni 8, 21-30"
     },
     "LentWeekday5Wednesday": {
-        "first_reading": "Daniele 3, 14-20.46.50.91-92.95",
+        "first_reading": "Daniele 3, 14-20.91-92.95",
         "responsorial_psalm": "Daniele 3, 52-56",
         "gospel_acclamation": "Cf. Luca 8, 15",
         "gospel": "Giovanni 8, 31-42"
@@ -215,7 +215,7 @@
     "LentWeekday5Saturday": {
         "first_reading": "Ezechiele 37, 21-28",
         "responsorial_psalm": "Geremia 31, 10-12b.13",
-        "gospel_acclamation": "Cf. Ezechiele 18, 31a",
+        "gospel_acclamation": "Ezechiele 18, 31",
         "gospel": "Giovanni 11, 45-56"
     },
     "MonHolyWeek": {

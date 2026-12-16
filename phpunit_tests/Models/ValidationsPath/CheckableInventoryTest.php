@@ -120,7 +120,11 @@ final class CheckableInventoryTest extends TestCase
                 $isLectionary = str_ends_with($item->id, ':lectionary') || str_starts_with($item->id, 'lectionary:');
                 self::assertTrue($isI18n || $isLectionary, "folder item {$item->id} is neither an i18n nor a lectionary folder");
                 self::assertSame(
-                    $isI18n ? LitSchema::I18N : LitSchema::LECTIONARY,
+                    match (true) {
+                        $isI18n                                => LitSchema::I18N,
+                        str_ends_with($item->id, ':overrides') => LitSchema::LECTIONARY_OVERRIDES,
+                        default                                => LitSchema::LECTIONARY,
+                    },
                     $item->schema,
                     "folder item {$item->id} validates against the wrong schema"
                 );

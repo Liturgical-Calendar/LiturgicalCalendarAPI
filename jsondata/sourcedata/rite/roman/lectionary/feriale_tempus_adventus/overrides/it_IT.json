@@ -1,0 +1,22 @@
+{
+    "AdventWeekday1Saturday": {
+        "gospel_acclamation": "Cf. Isaia 33, 22",
+        "gospel": "Matteo 9, 35-38 - 10, 1.6-8"
+    },
+    "AdventWeekday3Monday": {
+        "first_reading": "Numeri 24, 2-7.15-17b"
+    },
+    "AdventWeekday3Wednesday": {
+        "gospel_acclamation": "Cf. Isaia 40, 9-10"
+    },
+    "AdventWeekday3Thursday": {
+        "gospel_acclamation": "Cf. Luca 3, 4.6"
+    },
+    "AdventWeekdayDec21": {
+        "first_reading": "Cantico 2, 8-14|Sofonia 3, 14-17"
+    },
+    "AdventWeekdayDec22": {
+        "responsorial_psalm": "1 Samuele 2, 1.4-8",
+        "gospel": "Luca 1, 46-55"
+    }
+}
