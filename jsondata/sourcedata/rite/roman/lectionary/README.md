@@ -185,12 +185,22 @@ numbers the larger is the Hebrew one, in either order, so `Salmo 88 (89)` and `P
 psalm, and each Bible edition is queried by its own numbering
 ([BibleGet-I-O/endpoint#210](https://github.com/BibleGet-I-O/endpoint/issues/210)). The letter of a half is
 read too, on either number: `Sal 113B (115), 3-4` and `Psalm 115 (113B), 3-4` are both Hebrew 115:3-4
-([BibleGet-I-O/endpoint#303](https://github.com/BibleGet-I-O/endpoint/issues/303)). One citation still needs
-a change: where the Vulgate number leads (`it`, `la`, `fr`), a bare `147` with no verses means only Hebrew
-147:12-20, but BibleGet returns the whole Hebrew psalm. Send `147B` or `147,12-20`. Do not do this for a bare
-Hebrew `147` (`en`, `hr`), which does not say which half is meant: `hr`'s `Ps 147` on the first Saturday of
-Advent is 147:1-6. The rules are in BibleGet's wiki, under
-[Psalms Numbering](https://github.com/BibleGet-I-O/endpoint/wiki/Psalms-Numbering).
+([BibleGet-I-O/endpoint#303](https://github.com/BibleGet-I-O/endpoint/issues/303)). The rules are in
+BibleGet's wiki, under [Psalms Numbering](https://github.com/BibleGet-I-O/endpoint/wiki/Psalms-Numbering).
+
+**Psalms 116 and 147 cited without verses are the exception.** Each is two psalms in the Vulgate, and such a
+citation means one of them, but BibleGet returns the whole Hebrew psalm. Send the verses of the half:
+
+| `it`, `la`, `fr` | `nl`        | means     | send, for example |
+|------------------|-------------|-----------|-------------------|
+| `114 (116)`      | `116 (114)` | 116:1-9   | `Sal116,1-9`      |
+| `115 (116)`      | `116 (115)` | 116:10-19 | `Sal116,10-19`    |
+| `146 (147)`      | `147 (146)` | 147:1-11  | `Sal147,1-11`     |
+| `147`            |             | 147:12-20 | `Sal147,12-20`    |
+
+`nl` always gives the verses of the second half of 147, and `en` gives the verses of both psalms. `hr`'s bare
+`Ps 116` and `Ps 147` do not say which half is meant: take it from the same entry in `it`. `Ps 147` on the
+first Saturday of Advent, for example, is `Salmo 146 (147)` there, so 147:1-11.
 
 **On a deployment without those changes**, such as v3, send one number only. Which one depends on the Bible
 version. Checked against
