@@ -37,7 +37,7 @@ final class LectionaryEasterVigilTest extends TestCase
 
     /** How each locale names the two books. */
     private const string BARUCH  = '/^(?:Baruch|Baruc|Bar)\s/u';
-    private const string EZEKIEL = '/^(?:Ezekiel|Ézéchiel|Ezechielis|Ezechiele|Ez)\s/u';
+    private const string EZEKIEL = '/^(?:Ezekiel|Ézéchiel|Ezechielis|Ezechiele|Ezechiël|Ez)\s/u';
     private const string GENESIS = '/^(?:Genesis|Genèse|Genesi|Post)\s/u';
 
     /** @return array<string, array{string, string}> "year locale" => [year, locale] */
