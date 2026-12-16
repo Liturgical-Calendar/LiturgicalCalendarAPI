@@ -465,3 +465,17 @@ accusative (`Matthæum`, `I Corinthios`), the others as the title of the book gi
 - An acclamation stays empty where the OLM prints the text without a citation, as in the other languages.
 - The 22 celebrations added by the Missal of 2002 and its 2008 reprint, and those added by later decrees, are not in the OLM.
   They have no Latin citations until a Latin source for them is consulted.
+
+## French and Dutch: the *Ordo lectionum Missae*
+
+`fr.json` and `nl.json` hold the citations of the OLM too, converted from `it.json` in the same way as Latin, with the OLM's
+punctuation and the psalm form of each language. `LectionaryFrenchDutchCorpusTest` compares every citation with `it`.
+
+- **Book names.** French uses the usual names (`Siracide`, where the AELF announces "Ben Sira le Sage"), and `Qohèleth` as the
+  AELF spells it. Dutch uses the spelling of the Dutch lectionary (`Matteüs`, `1 Korintiërs`, `1 Tessalonicenzen`, `Sirach`),
+  as printed on the site cited in the psalm table above. Dutch had Latin book names until then (#1117).
+- **Verse numbers** are those of modern Bibles, as in `it`: `Genèse 32, 23-33`, where Latin has `Genesis 32, 22-32`.
+- **Psalm 147** has its verses in every Dutch entry, because the bare number would not say which half of the Hebrew psalm is meant.
+- The celebrations added after 1981 are empty, as in Latin.
+- The French and Dutch lectionaries themselves have not been compared. Where they print another citation than the OLM, it
+  belongs in `overrides/` (for example `fr_FR.json`).
