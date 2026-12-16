@@ -1,166 +1,166 @@
 {
     "AdventWeekday1Monday": {
         "year_a": {
-            "first_reading": "",
-            "responsorial_psalm": "",
-            "gospel_acclamation": "",
-            "gospel": ""
+            "first_reading": "Isaiæ 4, 2-6",
+            "responsorial_psalm": "Psalmo 121 (122)",
+            "gospel_acclamation": "Cf. Psalmo 79 (80), 4",
+            "gospel": "Matthæum 8, 5-11"
         },
         "year_b": {
-            "first_reading": "",
-            "responsorial_psalm": "",
-            "gospel_acclamation": "",
-            "gospel": ""
+            "first_reading": "Isaiæ 2, 1-5",
+            "responsorial_psalm": "Psalmo 121 (122)",
+            "gospel_acclamation": "Cf. Psalmo 79 (80), 4",
+            "gospel": "Matthæum 8, 5-11"
         },
         "year_c": {
-            "first_reading": "",
-            "responsorial_psalm": "",
-            "gospel_acclamation": "",
-            "gospel": ""
+            "first_reading": "Isaiæ 2, 1-5",
+            "responsorial_psalm": "Psalmo 121 (122)",
+            "gospel_acclamation": "Cf. Psalmo 79 (80), 4",
+            "gospel": "Matthæum 8, 5-11"
         }
     },
     "AdventWeekday1Tuesday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Isaiæ 11, 1-10",
+        "responsorial_psalm": "Psalmo 71 (72)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Lucam 10, 21-24"
     },
     "AdventWeekday1Wednesday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Isaiæ 25, 6-10a",
+        "responsorial_psalm": "Psalmo 22 (23)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matthæum 15, 29-37"
     },
     "AdventWeekday1Thursday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Isaiæ 26, 1-6",
+        "responsorial_psalm": "Psalmo 117 (118)",
+        "gospel_acclamation": "Isaiæ 55, 6",
+        "gospel": "Matthæum 7, 21.24-27"
     },
     "AdventWeekday1Friday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Isaiæ 29, 17-24",
+        "responsorial_psalm": "Psalmo 26 (27)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matthæum 9, 27-31"
     },
     "AdventWeekday1Saturday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Isaiæ 30, 19-21.23-26",
+        "responsorial_psalm": "Psalmo 146 (147)",
+        "gospel_acclamation": "Isaiæ 33, 22",
+        "gospel": "Matthæum 9, 35 - 10, 1.6-8"
     },
     "AdventWeekday2Monday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Isaiæ 35, 1-10",
+        "responsorial_psalm": "Psalmo 84 (85)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Lucam 5, 17-26"
     },
     "AdventWeekday2Tuesday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Isaiæ 40, 1-11",
+        "responsorial_psalm": "Psalmo 95 (96)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matthæum 18, 12-14"
     },
     "AdventWeekday2Wednesday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Isaiæ 40, 25-31",
+        "responsorial_psalm": "Psalmo 102 (103)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matthæum 11, 28-30"
     },
     "AdventWeekday2Thursday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Isaiæ 41, 13-20",
+        "responsorial_psalm": "Psalmo 144 (145)",
+        "gospel_acclamation": "Cf. Isaiæ 45, 8",
+        "gospel": "Matthæum 11, 11-15"
     },
     "AdventWeekday2Friday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Isaiæ 48, 17-19",
+        "responsorial_psalm": "Psalmo 1",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matthæum 11, 16-19"
     },
     "AdventWeekday2Saturday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Siracidæ 48, 1-4.9-11",
+        "responsorial_psalm": "Psalmo 79 (80)",
+        "gospel_acclamation": "Lucam 3, 4.6",
+        "gospel": "Matthæum 17, 10-13"
     },
     "AdventWeekday3Monday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Numeri 24, 2-7.15-17a",
+        "responsorial_psalm": "Psalmo 24 (25)",
+        "gospel_acclamation": "Psalmo 84 (85), 8",
+        "gospel": "Matthæum 21, 23-27"
     },
     "AdventWeekday3Tuesday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Sophoniæ 3, 1-2.9-13",
+        "responsorial_psalm": "Psalmo 33 (34)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matthæum 21, 28-32"
     },
     "AdventWeekday3Wednesday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Isaiæ 45, 6b-8.18.21b-25",
+        "responsorial_psalm": "Psalmo 84 (85)",
+        "gospel_acclamation": "Isaiæ 40, 9-10",
+        "gospel": "Lucam 7, 19-23"
     },
     "AdventWeekday3Thursday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Isaiæ 54, 1-10",
+        "responsorial_psalm": "Psalmo 29 (30)",
+        "gospel_acclamation": "Lucam 3, 4.6",
+        "gospel": "Lucam 7, 24-30"
     },
     "AdventWeekday3Friday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Isaiæ 56, 1-3a.6-8",
+        "responsorial_psalm": "Psalmo 66 (67)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Ioannem 5, 33-36"
     },
     "AdventWeekdayDec17": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Genesis 49, 2.8-10",
+        "responsorial_psalm": "Psalmo 71 (72)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matthæum 1, 1-17"
     },
     "AdventWeekdayDec18": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Ieremiæ 23, 5-8",
+        "responsorial_psalm": "Psalmo 71 (72)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Matthæum 1, 18-24"
     },
     "AdventWeekdayDec19": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Iudicum 13, 2-7.24-25a",
+        "responsorial_psalm": "Psalmo 70 (71)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Lucam 1, 5-25"
     },
     "AdventWeekdayDec20": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Isaiæ 7, 10-14",
+        "responsorial_psalm": "Psalmo 23 (24)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Lucam 1, 26-38"
     },
     "AdventWeekdayDec21": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Canticum 2, 8-14|Sophoniæ 3, 14-18a",
+        "responsorial_psalm": "Psalmo 32 (33)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Lucam 1, 39-45"
     },
     "AdventWeekdayDec22": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "I Samuelis 1, 24-28",
+        "responsorial_psalm": "I Samuelis 2, 1.4-7.8abcd",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Lucam 1, 46-56"
     },
     "AdventWeekdayDec23": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Malachiæ 3, 1-4.23-24",
+        "responsorial_psalm": "Psalmo 24 (25)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Lucam 1, 57-66"
     },
     "AdventWeekdayDec24": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "II Samuelis 7, 1-5.8b-12.14a.16",
+        "responsorial_psalm": "Psalmo 88 (89)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Lucam 1, 67-79"
     }
 }
