@@ -3,6 +3,7 @@
 namespace LiturgicalCalendar\Api\Models\Lectionary;
 
 use LiturgicalCalendar\Api\Enum\JsonData;
+use LiturgicalCalendar\Api\Services\SupportedLocales;
 
 /**
  * @phpstan-import-type ReadingsFerialArray from ReadingsMap
@@ -84,7 +85,16 @@ final class ReadingsGeneralRoman
             )
         ];
 
+        $isOfficial = SupportedLocales::isOfficial($locale);
+
         foreach ($filesToLoad as $key => $file) {
+            if (false === $isOfficial && false === is_file($file)) {
+                // A language still being worked on may have no lectionary yet: its calendar has blank readings,
+                // as it does for a missing entry ({@see ReadingsMap::getReadings()}).
+                $this->{$key} = new ReadingsMap();
+                $this->{$key}->setLocale($locale);
+                continue;
+            }
             $this->{$key} = ReadingsMap::fromFile(
                 $file,
                 $locale,
