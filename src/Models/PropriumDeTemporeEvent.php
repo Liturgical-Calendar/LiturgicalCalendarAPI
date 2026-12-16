@@ -179,4 +179,35 @@ final class PropriumDeTemporeEvent extends AbstractJsonSrcData
     {
         $this->date = $date;
     }
+
+    /**
+     * Returns a copy of this event with a different grade, keeping its name and date if they are set.
+     *
+     * The grade read from the source data is the event's current grade; this is for an event whose grade
+     * has changed over the years, such as the Immaculate Heart of Mary, an optional memorial before 1996.
+     *
+     * @param LitGrade $grade The grade of the copy.
+     * @return self A copy of this event with the given grade.
+     */
+    public function withGrade(LitGrade $grade): self
+    {
+        $copy = new self(
+            $this->event_key,
+            $grade,
+            $this->type,
+            $this->color,
+            $this->is_dominical,
+            $this->is_aliturgical,
+            $this->is_bvm,
+            $this->since_year,
+            $this->until_year
+        );
+        if (isset($this->name)) {
+            $copy->setName($this->name);
+        }
+        if (isset($this->date)) {
+            $copy->setDate($this->date);
+        }
+        return $copy;
+    }
 }
