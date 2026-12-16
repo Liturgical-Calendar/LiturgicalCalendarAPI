@@ -5,6 +5,7 @@ namespace LiturgicalCalendar\Api\Models\Metadata;
 use LiturgicalCalendar\Api\Enum\Ascension;
 use LiturgicalCalendar\Api\Enum\CorpusChristi;
 use LiturgicalCalendar\Api\Enum\Epiphany;
+use LiturgicalCalendar\Api\Enum\SundayTransfer;
 use LiturgicalCalendar\Api\Models\AbstractJsonRepresentation;
 
 /**
@@ -12,6 +13,8 @@ use LiturgicalCalendar\Api\Models\AbstractJsonRepresentation;
  *      epiphany:string,
  *      ascension:string,
  *      corpus_christi:string,
+ *      assumption?:string,
+ *      all_saints?:string,
  *      eternal_high_priest:bool,
  *      holydays_of_obligation:\stdClass
  * }
@@ -19,6 +22,8 @@ use LiturgicalCalendar\Api\Models\AbstractJsonRepresentation;
  *      epiphany:string,
  *      ascension:string,
  *      corpus_christi:string,
+ *      assumption?:string,
+ *      all_saints?:string,
  *      eternal_high_priest:bool,
  *      holydays_of_obligation:array<string,bool>
  * }
@@ -30,6 +35,12 @@ final class MetadataNationalCalendarSettings extends AbstractJsonRepresentation
     public Ascension $ascension;
 
     public CorpusChristi $corpus_christi;
+
+    /** null when the calendar does not say, which is the same as the fixed date. */
+    public ?SundayTransfer $assumption;
+
+    /** null when the calendar does not say, which is the same as the fixed date. */
+    public ?SundayTransfer $all_saints;
 
     public bool $eternal_high_priest;
 
@@ -57,17 +68,23 @@ final class MetadataNationalCalendarSettings extends AbstractJsonRepresentation
      * @param string $corpus_christi When Corpus Christi is celebrated
      * @param bool $eternal_high_priest Whether the Eternal High Priest is celebrated
      * @param array<string,bool> $holydays_of_obligation An array of holydays of obligation, where the keys are the `event_key`s of the holydays and the values are booleans indicating whether they are observed as holydays of obligation.
+     * @param string|null $assumption When the Assumption is celebrated
+     * @param string|null $all_saints When All Saints is celebrated
      */
     private function __construct(
         string $epiphany,
         string $ascension,
         string $corpus_christi,
         bool $eternal_high_priest,
-        array $holydays_of_obligation
+        array $holydays_of_obligation,
+        ?string $assumption,
+        ?string $all_saints
     ) {
         $this->epiphany               = Epiphany::from($epiphany);
         $this->ascension              = Ascension::from($ascension);
         $this->corpus_christi         = CorpusChristi::from($corpus_christi);
+        $this->assumption             = null === $assumption ? null : SundayTransfer::from($assumption);
+        $this->all_saints             = null === $all_saints ? null : SundayTransfer::from($all_saints);
         $this->eternal_high_priest    = $eternal_high_priest;
         $this->holydays_of_obligation = array_merge($this->holydays_of_obligation, $holydays_of_obligation);
     }
@@ -75,7 +92,7 @@ final class MetadataNationalCalendarSettings extends AbstractJsonRepresentation
     /**
      * {@inheritDoc}
      *
-     * @return array{epiphany:string,ascension:string,corpus_christi:string,eternal_high_priest:bool,holydays_of_obligation:array<string,bool>}
+     * @return array{epiphany:string,ascension:string,corpus_christi:string,assumption?:string,all_saints?:string,eternal_high_priest:bool,holydays_of_obligation:array<string,bool>}
      */
     public function jsonSerialize(): array
     {
@@ -83,6 +100,8 @@ final class MetadataNationalCalendarSettings extends AbstractJsonRepresentation
             'epiphany'               => $this->epiphany->value,
             'ascension'              => $this->ascension->value,
             'corpus_christi'         => $this->corpus_christi->value,
+            ...( null === $this->assumption ? [] : ['assumption' => $this->assumption->value] ),
+            ...( null === $this->all_saints ? [] : ['all_saints' => $this->all_saints->value] ),
             'eternal_high_priest'    => $this->eternal_high_priest,
             'holydays_of_obligation' => $this->holydays_of_obligation
         ];
@@ -126,7 +145,9 @@ final class MetadataNationalCalendarSettings extends AbstractJsonRepresentation
             $data['ascension'],
             $data['corpus_christi'],
             $data['eternal_high_priest'],
-            $holydays_of_obligation
+            $holydays_of_obligation,
+            $data['assumption'] ?? null,
+            $data['all_saints'] ?? null
         );
     }
 
@@ -168,7 +189,9 @@ final class MetadataNationalCalendarSettings extends AbstractJsonRepresentation
             $data->ascension,
             $data->corpus_christi,
             $data->eternal_high_priest,
-            $holydays_of_obligation
+            $holydays_of_obligation,
+            $data->assumption ?? null,
+            $data->all_saints ?? null
         );
     }
 }

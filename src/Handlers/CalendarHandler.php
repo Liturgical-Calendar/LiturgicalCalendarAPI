@@ -19,6 +19,7 @@ use LiturgicalCalendar\Api\Enum\LitEventType;
 use LiturgicalCalendar\Api\Enum\LitGrade;
 use LiturgicalCalendar\Api\Enum\LitLocale;
 use LiturgicalCalendar\Api\Enum\Rite;
+use LiturgicalCalendar\Api\Enum\SundayTransfer;
 use LiturgicalCalendar\Api\Enum\RomanMissal;
 use LiturgicalCalendar\Api\Enum\YearType;
 use LiturgicalCalendar\Api\Enum\GrammaticalGender;
@@ -419,6 +420,8 @@ final class CalendarHandler extends AbstractHandler
             $this->CalendarParams->Epiphany             = $settings->epiphany;
             $this->CalendarParams->Ascension            = $settings->ascension;
             $this->CalendarParams->CorpusChristi        = $settings->corpus_christi;
+            $this->CalendarParams->Assumption           = $settings->assumption;
+            $this->CalendarParams->AllSaints            = $settings->all_saints;
             $this->CalendarParams->EternalHighPriest    = $settings->eternal_high_priest;
             $this->CalendarParams->HolyDaysOfObligation = $settings->holydays_of_obligation;
         }
@@ -474,6 +477,8 @@ final class CalendarHandler extends AbstractHandler
         $this->CalendarParams->Epiphany             = $fixedSettings->epiphany;
         $this->CalendarParams->Ascension            = $fixedSettings->ascension;
         $this->CalendarParams->CorpusChristi        = $fixedSettings->corpus_christi;
+        $this->CalendarParams->Assumption           = null;
+        $this->CalendarParams->AllSaints            = null;
         $this->CalendarParams->EternalHighPriest    = $fixedSettings->eternal_high_priest;
         $this->CalendarParams->HolyDaysOfObligation = $fixedSettings->holydays_of_obligation;
     }
@@ -560,6 +565,14 @@ final class CalendarHandler extends AbstractHandler
                     case 'corpus_christi':
                         /** @var CorpusChristi $value */
                         $this->CalendarParams->CorpusChristi = $value;
+                        break;
+                    case 'assumption':
+                        /** @var SundayTransfer $value */
+                        $this->CalendarParams->Assumption = $value;
+                        break;
+                    case 'all_saints':
+                        /** @var SundayTransfer $value */
+                        $this->CalendarParams->AllSaints = $value;
                         break;
                 }
             }
@@ -1890,6 +1903,45 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
+     * The day on which a calendar celebrates the Assumption, All Saints or All Souls (#1151).
+     *
+     * A bishops' conference can have the Assumption and All Saints celebrated on the Sunday after their date. When
+     * 1 November is a Saturday, All Saints is then on 2 November, and All Souls moves to Monday 3 November.
+     *
+     * It is applied before the weekdays and memorials are calculated, so that they take the day left free.
+     */
+    private function transferToSunday(string $eventKey, string $name, DateTime $fixedDate): DateTime
+    {
+        $setting = match ($eventKey) {
+            'Assumption' => $this->CalendarParams->Assumption,
+            'AllSaints'  => $this->CalendarParams->AllSaints,
+            default      => null
+        };
+        $newDate = clone $fixedDate;
+        if (null !== $setting) {
+            $newDate->modify($setting->dateFor($fixedDate)->format('Y-m-d'));
+        } elseif (
+            $eventKey === 'AllSouls'
+            && $this->CalendarParams->AllSaints === SundayTransfer::SUNDAY_AFTER
+            && $fixedDate->format('N') === '7'
+        ) {
+            $newDate->modify('+1 day');
+        }
+
+        if ($newDate != $fixedDate) {
+            $this->Messages[] = sprintf(
+                /**translators: 1: Name of the celebration, 2: Its usual date, 3: The date to which it is transferred, 4: Requested calendar year */
+                _('\'%1$s\' is transferred from %2$s to %3$s in the year %4$d, according to the settings of the calendar.'),
+                $name,
+                $this->localeDateFormatter->formatLocalizedDate($fixedDate),
+                $this->localeDateFormatter->formatLocalizedDate($newDate),
+                $this->CalendarParams->Year
+            );
+        }
+        return $newDate;
+    }
+
+    /**
      * Calculates the dates for fixed date Solemnities and creates the corresponding LiturgicalEvents in the calendar.
      *
      * Solemnities are celebrations of the highest rank in the Liturgical Calendar. They are days of special importance
@@ -1915,6 +1967,7 @@ final class CalendarHandler extends AbstractHandler
 
         foreach ($propriumDeSanctisSolemnities as $propriumDeSanctisEvent) {
             $currentLitEventDate = DateTime::fromFormat($propriumDeSanctisEvent->day . '-' . $propriumDeSanctisEvent->month . '-' . $this->CalendarParams->Year);
+            $currentLitEventDate = $this->transferToSunday($propriumDeSanctisEvent->event_key, $propriumDeSanctisEvent->name, $currentLitEventDate);
             $propriumDeSanctisEvent->setDate($currentLitEventDate);
             $tempLiturgicalEvent = LiturgicalEvent::fromObject($propriumDeSanctisEvent);
 
@@ -5589,13 +5642,20 @@ final class CalendarHandler extends AbstractHandler
     private function prepareResponseBody(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
         $this->setReadingsSourceUrls();
-        $SerializeableLitCal                                   = new \stdClass();
-        $SerializeableLitCal->litcal                           = $this->Cal->getLiturgicalEventsCollection();
-        $SerializeableLitCal->settings                         = new \stdClass();
-        $SerializeableLitCal->settings->year                   = $this->CalendarParams->Year;
-        $SerializeableLitCal->settings->epiphany               = $this->CalendarParams->Epiphany;
-        $SerializeableLitCal->settings->ascension              = $this->CalendarParams->Ascension;
-        $SerializeableLitCal->settings->corpus_christi         = $this->CalendarParams->CorpusChristi;
+        $SerializeableLitCal                           = new \stdClass();
+        $SerializeableLitCal->litcal                   = $this->Cal->getLiturgicalEventsCollection();
+        $SerializeableLitCal->settings                 = new \stdClass();
+        $SerializeableLitCal->settings->year           = $this->CalendarParams->Year;
+        $SerializeableLitCal->settings->epiphany       = $this->CalendarParams->Epiphany;
+        $SerializeableLitCal->settings->ascension      = $this->CalendarParams->Ascension;
+        $SerializeableLitCal->settings->corpus_christi = $this->CalendarParams->CorpusChristi;
+        // Only echoed for a calendar that has these settings
+        if (null !== $this->CalendarParams->Assumption) {
+            $SerializeableLitCal->settings->assumption = $this->CalendarParams->Assumption;
+        }
+        if (null !== $this->CalendarParams->AllSaints) {
+            $SerializeableLitCal->settings->all_saints = $this->CalendarParams->AllSaints;
+        }
         $SerializeableLitCal->settings->locale                 = LitLocale::$RUNTIME_LOCALE;
         $SerializeableLitCal->settings->return_type            = $this->CalendarParams->ReturnType;
         $SerializeableLitCal->settings->year_type              = $this->CalendarParams->YearType;
