@@ -34,7 +34,7 @@ final class LectionaryOverrides
      * The override file that goes with a base lectionary file, or null when the locale has none.
      *
      * @param string $baseFile The language's complete file, e.g. `…/sanctorum/it.json`.
-     * @param string $locale   The full locale the calendar is requested in, e.g. `it_IT`.
+     * @param string $locale   The full locale the calendar is served in, e.g. `it_IT`.
      */
     public static function fileFor(string $baseFile, string $locale): ?string
     {

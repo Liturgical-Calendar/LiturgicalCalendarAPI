@@ -23,8 +23,8 @@ dominicale_et_festivum_A/overrides/it_IT.json     only the citations that the CE
 
 - The calendar lays the file over the language's file field by field. A national or diocesan calendar uses the overrides of the
   locale it is served in, so Italy and its dioceses always use those of `it_IT`.
-- The General Roman Calendar uses them only when the request names the region: `it_IT` gets the CEI citations, and a bare `it`
-  gets the language's file. `settings.locale` reports `it_IT` in both cases, because the API completes a bare language.
+- The General Roman Calendar never uses them, since it belongs to no conference: it has the citations of the language's file
+  whether the request asks for `it` or `it_IT`.
 - The readings of a national missal, a wider region, a nation or a diocese still replace the whole entry afterwards.
 - An override changes a citation, never the shape of an entry: it cannot add a second reading, or a set of readings per year, where
   the language's file has none. A path the language's file does not have is ignored by the calendar.
@@ -346,8 +346,8 @@ data violation, if any of them is relaxed.
 ## Italian: the OLM in `it`, the CEI lectionaries in `it_IT`
 
 Plain `it` follows the *Ordo lectionum Missae* (editio typica altera, 1981), the book every conference's lectionary
-translates. `overrides/it_IT.json` holds the 274 citations that the printed CEI lectionaries give differently, so Italy, its
-dioceses and the General Roman Calendar requested as `it_IT` read exactly what the CEI books print (#1126).
+translates. `overrides/it_IT.json` holds the 274 citations that the printed CEI lectionaries give differently, so Italy and
+its dioceses read exactly what the CEI books print (#1126).
 
 | section                        | printed CEI book                                                 |
 |--------------------------------|------------------------------------------------------------------|

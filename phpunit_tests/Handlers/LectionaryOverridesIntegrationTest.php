@@ -94,7 +94,7 @@ final class LectionaryOverridesIntegrationTest extends AbstractHandlerTestCase
     public static function calendarProvider(): array
     {
         return [
-            'General Roman Calendar in it_IT' => [['2026'], 'it_IT', true],
+            'General Roman Calendar in it_IT' => [['2026'], 'it_IT', false],
             'General Roman Calendar in it'    => [['2026'], 'it', false],
             'Italy'                           => [['nation', 'IT', '2026'], 'it_IT', true],
             'Italy, asked for in bare it'     => [['nation', 'IT', '2026'], 'it', true],
@@ -104,7 +104,7 @@ final class LectionaryOverridesIntegrationTest extends AbstractHandlerTestCase
 
     /** @param list<string> $path */
     #[DataProvider('calendarProvider')]
-    public function testTheCalendarUsesTheOverridesOfItsLocale(array $path, string $locale, bool $overridden): void
+    public function testOnlyTheCalendarOfAConferenceUsesOverrides(array $path, string $locale, bool $overridden): void
     {
         $events = $this->calendar($path, $locale);
 
