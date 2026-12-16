@@ -2767,6 +2767,54 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
+     * Reduces a memorial or optional memorial of a national or wider-region calendar to a Commemoration
+     * when it falls between 17 Dec. and 24 Dec., during the Octave of Christmas, or on a weekday of Lent,
+     * as {@see CalendarHandler::reduceMemorialsInAdventLentToCommemoration()} does for the General Roman Calendar
+     * (Table of Liturgical Days, no. 12; GIRM 355a).
+     *
+     * It is called after a national or wider-region calendar has created a liturgical event or changed its grade,
+     * and does nothing if the event is not in the calendar, is not a memorial or optional memorial,
+     * or does not fall on one of those weekdays.
+     *
+     * @param string $eventKey The event key of the liturgical event to check.
+     */
+    private function reduceRegionalOrNationalMemorialInAdventLentToCommemoration(string $eventKey): void
+    {
+        $litEvent = $this->Cal->getLiturgicalEvent($eventKey);
+        if (null === $litEvent) {
+            return;
+        }
+
+        if ($litEvent->grade !== LitGrade::MEMORIAL && $litEvent->grade !== LitGrade::MEMORIAL_OPT) {
+            return;
+        }
+
+        // LiturgicalEventCollection::inWeekdaysAdventChristmasLent() also counts the weekdays of Christmas time from 2 January,
+        // which are not privileged: by the time national calendars are applied they are already in the calendar,
+        // so of the Christmas weekdays only those of the Octave, in December, are checked here
+        $date                = $litEvent->date;
+        $inOctaveOfChristmas = (int) $date->format('n') === 12 && $this->Cal->inWeekdaysChristmas($date);
+        if ($this->Cal->inWeekdaysAdventAfterDec17($date) || $inOctaveOfChristmas || $this->Cal->inWeekdaysLent($date)) {
+            $grade = $litEvent->grade;
+            $this->Cal->setProperty($eventKey, 'grade', LitGrade::COMMEMORATION);
+            /**translators:
+             * 1. Grade or rank of the liturgical event
+             * 2. Name of the liturgical event
+             * 3. Requested calendar year
+             */
+            $message          = _(
+                'The %1$s \'%2$s\' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year %3$d, rank reduced to Commemoration.'
+            );
+            $this->Messages[] = sprintf(
+                $message,
+                $grade->i18n($this->CalendarParams->Locale, false),
+                $litEvent->name,
+                $this->CalendarParams->Year
+            );
+        }
+    }
+
+    /**
      * If a weekday of Epiphany is overridden by a Memorial, remove the weekday of Epiphany
      *
      * @param string $event_key the event_key of the liturgical event that may be overriding a weekday of Epiphany
@@ -4249,6 +4297,9 @@ final class CalendarHandler extends AbstractHandler
                 $infoSource,
                 $this->CalendarParams->Year
             );
+
+            // Once the liturgical event has been created, a memorial that falls on a privileged weekday is reduced to a commemoration
+            $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($liturgicalEvent->event_key);
         } else {
             $this->reportLiturgicalEventNotAdded($liturgicalEvent, $dateStr);
         }
@@ -4314,6 +4365,7 @@ final class CalendarHandler extends AbstractHandler
                                 $this->Cal->setProperty($liturgicalEvent->event_key, 'grade', $liturgicalEvent->grade);
                             }
                             $this->Cal->setProperty($liturgicalEvent->event_key, 'name', $liturgicalEvent->name);
+                            $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($liturgicalEvent->event_key);
                         } else {
                             $this->handleMissingPatronEvent($litEventItem);
                         }
@@ -4396,6 +4448,7 @@ final class CalendarHandler extends AbstractHandler
                                         $this->CalendarParams->Year
                                     );
                                     $this->Cal->setProperty($liturgicalEvent->event_key, 'grade', $liturgicalEvent->grade);
+                                    $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($liturgicalEvent->event_key);
                                 } else {
                                     $this->Messages[] = sprintf(
                                         /**translators:
@@ -4577,6 +4630,7 @@ final class CalendarHandler extends AbstractHandler
                                 //$propriumDeSanctisEvent->type = LitEventType::FIXED;
                                 $litEvent = LiturgicalEvent::fromObject($propriumDeSanctisEvent);
                                 $this->Cal->addLiturgicalEvent($propriumDeSanctisEvent->event_key, $litEvent);
+                                $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($propriumDeSanctisEvent->event_key);
                             } else {
                                 $coincidingLiturgicalEvent = $this->Cal->determineSundaySolemnityOrFeast($currentLitEventDate, $propriumDeSanctisEvent->event_key);
                                 $this->Messages[]          = sprintf(
