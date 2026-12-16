@@ -17,7 +17,6 @@ final class LectionaryOlmAcclamationsTest extends TestCase
 {
     /** Where `en` keeps a citation the OLM does not have; the README gives the reasons. */
     private const array EN_EXCEPTIONS = [
-        'Lent2',
         'HolyNameMary',
         'JuanDiego',
         'NameJesus',
