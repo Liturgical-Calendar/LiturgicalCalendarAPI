@@ -58,10 +58,10 @@
         }
     },
     "HolyFamily": {
-        "first_reading": "1 Samuël 1, 20-22.24-28",
-        "responsorial_psalm": "Psalm 84 (83)",
-        "second_reading": "1 Johannes 3, 1-2.21-24",
-        "gospel_acclamation": "Cf. Handelingen 16, 14b",
+        "first_reading": "Sirach 3, 3-7.14-17a|1 Samuël 1, 20-22.24-28",
+        "responsorial_psalm": "Psalm 128 (127)|Psalm 84 (83)",
+        "second_reading": "Kolossenzen 3, 12-21|1 Johannes 3, 1-2.21-24",
+        "gospel_acclamation": "Kolossenzen 3, 15a.16a|Cf. Handelingen 16, 14b",
         "gospel": "Lucas 2, 41-52"
     },
     "MaryMotherOfGod": {
@@ -86,10 +86,10 @@
         "gospel": "Matteüs 2, 1-12"
     },
     "BaptismLord": {
-        "first_reading": "Jesaja 40, 1-5.9-11",
-        "responsorial_psalm": "Psalm 104 (103)",
-        "second_reading": "Titus 2, 11-14; 3, 4-7",
-        "gospel_acclamation": "Cf. Lucas 3, 16",
+        "first_reading": "Jesaja 42, 1-4.6-7|Jesaja 40, 1-5.9-11",
+        "responsorial_psalm": "Psalm 29 (28)|Psalm 104 (103)",
+        "second_reading": "Handelingen 10, 34-38|Titus 2, 11-14; 3, 4-7",
+        "gospel_acclamation": "Cf. Marcus 9, 7|Cf. Lucas 3, 16",
         "gospel": "Lucas 3, 15-16.21-22"
     },
     "OrdSunday2": {
@@ -461,7 +461,7 @@
     "Ascension": {
         "first_reading": "Handelingen 1, 1-11",
         "responsorial_psalm": "Psalm 47 (46)",
-        "second_reading": "Hebreeën 9, 24-28; 10, 19-23",
+        "second_reading": "Efeziërs 1, 17-23|Hebreeën 9, 24-28; 10, 19-23",
         "gospel_acclamation": "Matteüs 28, 19a.20b",
         "gospel": "Lucas 24, 46-53"
     },
@@ -476,9 +476,9 @@
         "day": {
             "first_reading": "Handelingen 2, 1-11",
             "responsorial_psalm": "Psalm 104 (103)",
-            "second_reading": "Romeinen 8, 8-17",
+            "second_reading": "1 Korintiërs 12, 3b-7.12-13|Romeinen 8, 8-17",
             "gospel_acclamation": "",
-            "gospel": "Johannes 14, 15-16.23b-26"
+            "gospel": "Johannes 20, 19-23|Johannes 14, 15-16.23b-26"
         }
     },
     "Trinity": {

@@ -58,10 +58,10 @@
         }
     },
     "HolyFamily": {
-        "first_reading": "1 Samuel 1, 20-22.24-28",
-        "responsorial_psalm": "Psaume 83 (84)",
-        "second_reading": "1 Jean 3, 1-2.21-24",
-        "gospel_acclamation": "Cf. Actes 16, 14b",
+        "first_reading": "Siracide 3, 3-7.14-17a|1 Samuel 1, 20-22.24-28",
+        "responsorial_psalm": "Psaume 127 (128)|Psaume 83 (84)",
+        "second_reading": "Colossiens 3, 12-21|1 Jean 3, 1-2.21-24",
+        "gospel_acclamation": "Colossiens 3, 15a.16a|Cf. Actes 16, 14b",
         "gospel": "Luc 2, 41-52"
     },
     "MaryMotherOfGod": {
@@ -86,10 +86,10 @@
         "gospel": "Matthieu 2, 1-12"
     },
     "BaptismLord": {
-        "first_reading": "Isaïe 40, 1-5.9-11",
-        "responsorial_psalm": "Psaume 103 (104)",
-        "second_reading": "Tite 2, 11-14; 3, 4-7",
-        "gospel_acclamation": "Cf. Luc 3, 16",
+        "first_reading": "Isaïe 42, 1-4.6-7|Isaïe 40, 1-5.9-11",
+        "responsorial_psalm": "Psaume 28 (29)|Psaume 103 (104)",
+        "second_reading": "Actes 10, 34-38|Tite 2, 11-14; 3, 4-7",
+        "gospel_acclamation": "Cf. Marc 9, 7|Cf. Luc 3, 16",
         "gospel": "Luc 3, 15-16.21-22"
     },
     "OrdSunday2": {
@@ -461,7 +461,7 @@
     "Ascension": {
         "first_reading": "Actes 1, 1-11",
         "responsorial_psalm": "Psaume 46 (47)",
-        "second_reading": "Hébreux 9, 24-28; 10, 19-23",
+        "second_reading": "Éphésiens 1, 17-23|Hébreux 9, 24-28; 10, 19-23",
         "gospel_acclamation": "Matthieu 28, 19a.20b",
         "gospel": "Luc 24, 46-53"
     },
@@ -476,9 +476,9 @@
         "day": {
             "first_reading": "Actes 2, 1-11",
             "responsorial_psalm": "Psaume 103 (104)",
-            "second_reading": "Romains 8, 8-17",
+            "second_reading": "1 Corinthiens 12, 3b-7.12-13|Romains 8, 8-17",
             "gospel_acclamation": "",
-            "gospel": "Jean 14, 15-16.23b-26"
+            "gospel": "Jean 20, 19-23|Jean 14, 15-16.23b-26"
         }
     },
     "Trinity": {
