@@ -188,6 +188,15 @@ final class CalendarHandler extends AbstractHandler
     /** @var string[] */
     private array $Messages = [];
 
+    /**
+     * The year from which the Immaculate Heart of Mary is an obligatory memorial.
+     *
+     * The decree of the Congregation for Divine Worship of 1 January 1996 (Prot. 2376/95/L, Notitiae 32 [1996] 654-656)
+     * entered it in the General Roman Calendar as an obligatory memorial, "loco memoriae ad libitum";
+     * from 1970 until then it was an optional memorial.
+     */
+    private const IMMACULATE_HEART_OBLIGATORY_SINCE = 1996;
+
     private const ONLY_USEFUL_HEADERS = [
         'Accept',
         'Accept-Language',
@@ -2669,7 +2678,9 @@ final class CalendarHandler extends AbstractHandler
      */
     private function calculateMemorials(LitGrade $grade = LitGrade::MEMORIAL, string $missal = RomanMissal::EDITIO_TYPICA_1970): void
     {
-        if ($missal === RomanMissal::EDITIO_TYPICA_1970 && $grade === LitGrade::MEMORIAL) {
+        // The Immaculate Heart of Mary is created with the obligatory memorials from 1996,
+        // and with the optional memorials before then, when it was an optional memorial
+        if ($missal === RomanMissal::EDITIO_TYPICA_1970 && $grade === $this->immaculateHeartGrade()) {
             $this->createImmaculateHeart();
         }
 
@@ -3022,6 +3033,12 @@ final class CalendarHandler extends AbstractHandler
         //IMMACULATEHEART: in years when the memorial of the Immaculate Heart of Mary coincides with another obligatory memorial,
         //as happened in 2014 [ 28 June, Saint Irenaeus ] and 2015 [ 13 June, Saint Anthony of Padua ], both must be considered optional for that year
         //source: https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000630_memoria-immaculati-cordis-mariae-virginis_lt.html
+        //This applies only while the Immaculate Heart is an obligatory memorial, that is from 1996:
+        //before then it is an optional memorial, and it simply gives way to an obligatory memorial on the same day
+        if ($this->CalendarParams->Year < self::IMMACULATE_HEART_OBLIGATORY_SINCE) {
+            return false;
+        }
+
         $ImmaculateHeart = $this->Cal->getLiturgicalEvent('ImmaculateHeart');
         if ($ImmaculateHeart !== null) {
             if ($propriumDeSanctisEvent->grade === LitGrade::MEMORIAL) {
@@ -3517,8 +3534,24 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
-     * Creates the memorial of the Immaculate Heart of Mary, if it does not fall on a Solemnity or Feast.
-     * If it does not, we check if it coincides with another obligatory memorial in which case both are reduced to optional memorials.
+     * The grade of the Immaculate Heart of Mary in the requested year:
+     * an optional memorial until 1995, an obligatory memorial from 1996.
+     *
+     * @return LitGrade
+     */
+    private function immaculateHeartGrade(): LitGrade
+    {
+        return $this->CalendarParams->Year >= self::IMMACULATE_HEART_OBLIGATORY_SINCE
+            ? LitGrade::MEMORIAL
+            : LitGrade::MEMORIAL_OPT;
+    }
+
+    /**
+     * Creates the memorial of the Immaculate Heart of Mary, if it does not fall on a Solemnity, Feast or Memorial.
+     * From 1996, when it is an obligatory memorial, a coincidence with another obligatory memorial is handled
+     * by {@see CalendarHandler::checkImmaculateHeartCoincidence()}, which reduces both to optional memorials.
+     * Before 1996 it is an optional memorial, created with the other optional memorials, and it gives way
+     * to an obligatory memorial on the same day.
      *
      * @return void
      *
@@ -3526,16 +3559,21 @@ final class CalendarHandler extends AbstractHandler
      */
     private function createImmaculateHeart()
     {
+        //Immaculate Heart of Mary fixed on the Saturday following the second Sunday after Pentecost
+        //( see Calendarium Romanum Generale in Missale Romanum Editio Typica 1970 )
+        //Pentecost = Utilities::calcGregEaster( $this->CalendarParams->Year )->add( new \DateInterval( 'P'.( 7*7 ).'D' ) )
+        //Second Sunday after Pentecost = Utilities::calcGregEaster( $this->CalendarParams->Year )->add( new \DateInterval( 'P'.( 7*9 ).'D' ) )
+        //Following Saturday = Utilities::calcGregEaster( $this->CalendarParams->Year )->add( new \DateInterval( 'P'.( 7*9+6 ).'D' ) )
         $this->PropriumDeTempore['ImmaculateHeart']->setDate(Utilities::calcGregEaster($this->CalendarParams->Year)->add(new \DateInterval('P' . ( 7 * 9 + 6 ) . 'D')));
-        if ($this->Cal->notInSolemnitiesFeastsOrMemorials($this->PropriumDeTempore['ImmaculateHeart']->date)) {
-            //Immaculate Heart of Mary fixed on the Saturday following the second Sunday after Pentecost
-            //( see Calendarium Romanum Generale in Missale Romanum Editio Typica 1970 )
-            //Pentecost = Utilities::calcGregEaster( $this->CalendarParams->Year )->add( new \DateInterval( 'P'.( 7*7 ).'D' ) )
-            //Second Sunday after Pentecost = Utilities::calcGregEaster( $this->CalendarParams->Year )->add( new \DateInterval( 'P'.( 7*9 ).'D' ) )
-            //Following Saturday = Utilities::calcGregEaster( $this->CalendarParams->Year )->add( new \DateInterval( 'P'.( 7*9+6 ).'D' ) )
+        $immaculateHeart = $this->PropriumDeTempore['ImmaculateHeart'];
+        if ($immaculateHeart->grade !== $this->immaculateHeartGrade()) {
+            $immaculateHeart = $immaculateHeart->withGrade($this->immaculateHeartGrade());
+        }
+
+        if ($this->Cal->notInSolemnitiesFeastsOrMemorials($immaculateHeart->date)) {
             $this->Cal->addLiturgicalEvent(
                 'ImmaculateHeart',
-                LiturgicalEvent::fromObject($this->PropriumDeTempore['ImmaculateHeart'])
+                LiturgicalEvent::fromObject($immaculateHeart)
             );
 
             //In years when this memorial coincides with another obligatory memorial, as happened in 2014 [ 28 June, Saint Irenaeus ] and 2015 [ 13 June, Saint Anthony of Padua ],
@@ -3543,7 +3581,7 @@ final class CalendarHandler extends AbstractHandler
             //source: https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000630_memoria-immaculati-cordis-mariae-virginis_lt.html
             //This is taken care of in the next code cycle, see tag IMMACULATEHEART: in the code comments ahead
         } else {
-            $this->handleCoincidence($this->PropriumDeTempore['ImmaculateHeart'], RomanMissal::EDITIO_TYPICA_1970);
+            $this->handleCoincidence($immaculateHeart, RomanMissal::EDITIO_TYPICA_1970);
         }
     }
 
