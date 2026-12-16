@@ -140,14 +140,17 @@ final class LectionaryEnglishCitationFormTest extends TestCase
      */
     private static function englishCitations(): \Generator
     {
-        $files = glob(dirname(__DIR__) . '/jsondata/sourcedata/rite/roman/lectionary/*/en.json');
-        self::assertIsArray($files);
-        foreach ($files as $file) {
+        $folder = dirname(__DIR__) . '/jsondata/sourcedata/rite/roman/lectionary/';
+        $base   = glob($folder . '*/en.json');
+        $us     = glob($folder . '*/overrides/en_US.json');
+        self::assertIsArray($base);
+        self::assertNotEmpty($us);
+        foreach ([...$base, ...$us] as $file) {
             $contents = file_get_contents($file);
             self::assertIsString($contents);
             $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
             self::assertIsArray($data);
-            yield from self::leaves($data, basename(dirname($file)));
+            yield from self::leaves($data, substr($file, strlen($folder)));
         }
     }
 

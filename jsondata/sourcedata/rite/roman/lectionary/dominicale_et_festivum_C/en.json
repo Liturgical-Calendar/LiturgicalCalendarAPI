@@ -242,7 +242,7 @@
     "OrdSunday23": {
         "first_reading": "Wisdom 9:13-18b",
         "responsorial_psalm": "Psalm 90:3-4, 5-6, 12-13, 14, 17",
-        "second_reading": "Philemon 9-10, 12-17",
+        "second_reading": "Philemon 9b-10, 12-17",
         "gospel_acclamation": "Psalm 119:135",
         "gospel": "Luke 14:25-33"
     },
@@ -327,7 +327,7 @@
         "first_reading": "Genesis 15:5-12, 17-18",
         "responsorial_psalm": "Psalm 27:1, 7-8, 8-9, 13-14",
         "second_reading": "Philippians 3:17-4:1",
-        "gospel_acclamation": "Matthew 17:5",
+        "gospel_acclamation": "",
         "gospel": "Luke 9:28b-36"
     },
     "Lent3": {
@@ -424,7 +424,7 @@
         "gospel": "John 20:19-31"
     },
     "Easter3": {
-        "first_reading": "Acts 5:27-32, 40b-41",
+        "first_reading": "Acts 5:27b-32, 40b-41",
         "responsorial_psalm": "Psalm 30:2, 4, 5-6, 11-12, 13",
         "second_reading": "Revelation 5:11-14",
         "gospel_acclamation": "",
@@ -438,7 +438,7 @@
         "gospel": "John 10:27-30"
     },
     "Easter5": {
-        "first_reading": "Acts 14:21-27",
+        "first_reading": "Acts 14:21b-27",
         "responsorial_psalm": "Psalm 145:8-9, 10-11, 12-13",
         "second_reading": "Revelation 21:1-5a",
         "gospel_acclamation": "John 13:34",

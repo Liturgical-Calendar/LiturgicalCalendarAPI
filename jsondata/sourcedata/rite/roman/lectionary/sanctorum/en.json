@@ -659,7 +659,7 @@
         "gospel": "Mark 4:1-10, 13-20|Mark 4:1-9"
     },
     "StMaryMagdalene": {
-        "first_reading": "Song of Songs 3:1-4b|2 Corinthians 5:14-17",
+        "first_reading": "Song of Songs 3:1-4a|2 Corinthians 5:14-17",
         "responsorial_psalm": "Psalm 63:2, 3-4, 5-6, 8-9",
         "gospel_acclamation": "",
         "gospel": "John 20:1-2, 11-18"
@@ -905,7 +905,7 @@
         "gospel": "Matthew 10:34-39"
     },
     "StsArchangels": {
-        "first_reading": "Daniel 7:9-10, 13-14|Revelation 12:7-12ab",
+        "first_reading": "Daniel 7:9-10, 13-14|Revelation 12:7-12a",
         "responsorial_psalm": "Psalm 138:1-2ab, 2cde-3, 4-5",
         "gospel_acclamation": "Psalm 103:21",
         "gospel": "John 1:47-51"
@@ -920,7 +920,7 @@
         "first_reading": "Isaiah 66:10-14c",
         "responsorial_psalm": "Psalm 131:1bcde, 2, 3",
         "gospel_acclamation": "Cf. Matthew 11:25",
-        "gospel": "Matthew 18:1-4"
+        "gospel": "Matthew 18:1-5"
     },
     "GuardianAngels": {
         "first_reading": "Exodus 23:20-23",
@@ -1022,7 +1022,7 @@
         "first_reading": "Ephesians 2:19-22",
         "responsorial_psalm": "Psalm 19:2-3, 4-5",
         "gospel_acclamation": "",
-        "gospel": "Luke 6:12-16"
+        "gospel": "Luke 6:12-19"
     },
     "StMartinPorres": {
         "first_reading": "Philippians 4:4-9",
@@ -1043,7 +1043,7 @@
         "gospel": "Matthew 16:13-19"
     },
     "StMartinTours": {
-        "first_reading": "Isaiah 61:1-3abcd",
+        "first_reading": "Isaiah 61:1-3a",
         "responsorial_psalm": "Psalm 89:2-3, 4-5, 21-22, 25, 27",
         "gospel_acclamation": "John 13:34",
         "gospel": "Matthew 25:31-40"
