@@ -170,10 +170,11 @@ final class CalendarRelativeDateTest extends AbstractHandlerTestCase
 
         self::assertArrayHasKey('JesusChristEternalHighPriest', $calendar['events']);
         self::assertArrayNotHasKey('SecondFeastOfTheLord', $calendar['events']);
-        // Only the message about the coincidence, which names both.
+        // One message names both, the other says that the second was left out.
         $messages = array_values(preg_grep('/SecondFeastOfTheLord/', $calendar['messages']) ?: []);
-        self::assertCount(1, $messages);
+        self::assertCount(2, $messages);
         self::assertStringContainsString('JesusChristEternalHighPriest', $messages[0]);
+        self::assertStringContainsString('nije dodan u kalendar', $messages[1]);
     }
 
     public function testAMissingReferenceIsReportedAndSkipped(): void

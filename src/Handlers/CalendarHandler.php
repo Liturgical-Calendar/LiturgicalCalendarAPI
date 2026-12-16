@@ -4214,7 +4214,8 @@ final class CalendarHandler extends AbstractHandler
             } else {
                 $this->handleLiturgicalEventCreationWithCoincidence($liturgicalEvent);
                 if ($liturgicalEvent->grade === LitGrade::FEAST_LORD) {
-                    // The message about the coincidence is enough: the event has not been added.
+                    // The message about the coincidence does not say which of the two was left out.
+                    $this->reportLiturgicalEventNotAdded($liturgicalEvent, $dateStr);
                     return;
                 }
             }
@@ -4249,20 +4250,32 @@ final class CalendarHandler extends AbstractHandler
                 $this->CalendarParams->Year
             );
         } else {
-            $this->Messages[] = sprintf(
-                /**translators:
-                 * 1. Grade or rank of the liturgical event
-                 * 2. Name of the liturgical event
-                 * 3. Date of the liturgical event (localized date for fixed events, or mobile date expression for some mobile events)
-                 * 4. Requested calendar year
-                 */
-                _('The %1$s \'%2$s\' was not added to the calendar on %3$s because it conflicts with an existing liturgical event in the year %4$d.'),
-                $liturgicalEvent->grade->i18n($this->CalendarParams->Locale, false),
-                $liturgicalEvent->name,
-                $dateStr,
-                $this->CalendarParams->Year
-            );
+            $this->reportLiturgicalEventNotAdded($liturgicalEvent, $dateStr);
         }
+    }
+
+    /**
+     * Adds a message that says that a regional or national liturgical event was left out of the calendar.
+     *
+     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent
+     * @param string $dateStr the date, as it is shown in the messages about this event
+     * @return void
+     */
+    private function reportLiturgicalEventNotAdded(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent, string $dateStr): void
+    {
+        $this->Messages[] = sprintf(
+            /**translators:
+             * 1. Grade or rank of the liturgical event
+             * 2. Name of the liturgical event
+             * 3. Date of the liturgical event (localized date for fixed events, or mobile date expression for some mobile events)
+             * 4. Requested calendar year
+             */
+            _('The %1$s \'%2$s\' was not added to the calendar on %3$s because it conflicts with an existing liturgical event in the year %4$d.'),
+            $liturgicalEvent->grade->i18n($this->CalendarParams->Locale, false),
+            $liturgicalEvent->name,
+            $dateStr,
+            $this->CalendarParams->Year
+        );
     }
 
     /**
