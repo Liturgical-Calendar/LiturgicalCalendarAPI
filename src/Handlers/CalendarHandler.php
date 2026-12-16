@@ -4105,6 +4105,34 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
+     * Removes the Feasts that fall on the date of a Feast of the Lord that is about to be created.
+     *
+     * A Feast of the Lord takes precedence over the other Feasts, as it does when the engine itself places one
+     * ({@see CalendarHandler::calculateFeastsMarySaints()}).
+     *
+     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $feastOfTheLord
+     * @return void
+     */
+    private function suppressFeastsImpededByFeastOfTheLord(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $feastOfTheLord): void
+    {
+        foreach ($this->Cal->getCalEventsFromDate($feastOfTheLord->date) as $key => $impededEvent) {
+            if ($impededEvent->grade !== LitGrade::FEAST) {
+                continue;
+            }
+            $this->Messages[] = sprintf(
+                /**translators: 1. Grade of the superseded event, 2. Name of the superseded event, 3. Grade of the superseding event, 4. Name of the superseding event, 5. Requested calendar year */
+                _('The %1$s \'%2$s\' is superseded by the %3$s \'%4$s\' in the year %5$d.'),
+                $impededEvent->grade->i18n($this->CalendarParams->Locale, false),
+                '<i>' . $impededEvent->name . '</i>',
+                $feastOfTheLord->grade->i18n($this->CalendarParams->Locale, false),
+                '<i>' . $feastOfTheLord->name . '</i>',
+                $this->CalendarParams->Year
+            );
+            $this->Cal->removeLiturgicalEvent($key);
+        }
+    }
+
+    /**
      * Creates a new regional or national liturgical event and adds it to the calendar.
      *
      * @param LitCalItem $litEvent The row from the database containing the information about the liturgical event
@@ -4178,10 +4206,17 @@ final class CalendarHandler extends AbstractHandler
 
         if ($this->liturgicalEventCanBeCreated($liturgicalEvent)) {
             if ($this->liturgicalEventDoesNotCoincide($liturgicalEvent)) {
+                if ($liturgicalEvent->grade === LitGrade::FEAST_LORD) {
+                    $this->suppressFeastsImpededByFeastOfTheLord($liturgicalEvent);
+                }
                 $newLitEvent = LiturgicalEvent::fromObject($liturgicalEvent);
                 $this->Cal->addLiturgicalEvent($liturgicalEvent->event_key, $newLitEvent);
             } else {
                 $this->handleLiturgicalEventCreationWithCoincidence($liturgicalEvent);
+                if ($liturgicalEvent->grade === LitGrade::FEAST_LORD) {
+                    // The message about the coincidence is enough: the event has not been added.
+                    return;
+                }
             }
 
             // TODO: if we are only creating new liturgical events here,

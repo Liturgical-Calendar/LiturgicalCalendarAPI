@@ -60,6 +60,7 @@ final class CalendarRelativeDateTest extends AbstractHandlerTestCase
             strtr(JsonData::NATIONAL_CALENDAR_I18N_FILE->path(), ['{nation}' => 'HR', '{locale}' => 'hr_HR']),
             [
                 self::row('JesusChristEternalHighPriest', LitGrade::FEAST_LORD, self::AFTER_TRINITY),
+                self::row('SecondFeastOfTheLord', LitGrade::FEAST_LORD, self::AFTER_TRINITY),
                 self::row('BeforeAdvent', LitGrade::FEAST, ['day_of_the_week' => 'Friday', 'relative_time' => 'before', 'event_key' => 'Advent1']),
                 self::row('FeastOfTheLordOnASunday', LitGrade::FEAST_LORD, ['day_of_the_week' => 'Sunday', 'relative_time' => 'after', 'event_key' => 'Trinity']),
                 self::row('AfterNothing', LitGrade::FEAST, ['day_of_the_week' => 'Monday', 'relative_time' => 'after', 'event_key' => 'NoSuchEvent']),
@@ -150,6 +151,29 @@ final class CalendarRelativeDateTest extends AbstractHandlerTestCase
 
         self::assertArrayNotHasKey('FeastOfTheLordOnASunday', $calendar['events']);
         self::assertArrayHasKey('CorpusChristi', $calendar['events']);
+    }
+
+    public function testAFeastOfTheLordReplacesAFeast(): void
+    {
+        // The Thursday after Trinity Sunday is 31 May, the Visitation, in 2029.
+        $calendar = $this->calendar('HR', 2029);
+
+        self::assertSame('2029-05-31T00:00:00+00:00', $calendar['events']['JesusChristEternalHighPriest']['date']);
+        self::assertArrayNotHasKey('Visitation', $calendar['events']);
+        self::assertNotEmpty(preg_grep('/JesusChristEternalHighPriest<\/i>.* 2029/', $calendar['messages']));
+        self::assertSame('2027-05-31T00:00:00+00:00', $this->calendar('HR', 2027)['events']['Visitation']['date']);
+    }
+
+    public function testASecondFeastOfTheLordIsNotReportedAsAdded(): void
+    {
+        $calendar = $this->calendar('HR', 2027);
+
+        self::assertArrayHasKey('JesusChristEternalHighPriest', $calendar['events']);
+        self::assertArrayNotHasKey('SecondFeastOfTheLord', $calendar['events']);
+        // Only the message about the coincidence, which names both.
+        $messages = array_values(preg_grep('/SecondFeastOfTheLord/', $calendar['messages']) ?: []);
+        self::assertCount(1, $messages);
+        self::assertStringContainsString('JesusChristEternalHighPriest', $messages[0]);
     }
 
     public function testAMissingReferenceIsReportedAndSkipped(): void
