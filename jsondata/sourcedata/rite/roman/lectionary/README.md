@@ -177,8 +177,21 @@ from the failure count.
 ### Fetching a citation from BibleGet
 
 Every citation names the Hebrew psalm (bare in `en`/`hr`, glossed in `it`/`fr`/`la`, leading in
-`nl`/`es`), and the verse numbers are the same in both numberings. Which of the two numbers a client
-sends depends only on the BibleGet version it queries. Checked against
+`nl`/`es`), and the verse numbers are the same in both numberings. What a client sends depends on the
+BibleGet deployment.
+
+**On the `dev` endpoint, send the psalm as it is cited here.** A single number is read as Hebrew. Of two
+numbers the larger is the Hebrew one, in either order, so `Salmo 88 (89)` and `Psalm 89 (88)` are the same
+psalm, and each Bible edition is queried by its own numbering
+([BibleGet-I-O/endpoint#210](https://github.com/BibleGet-I-O/endpoint/issues/210)). The letter of a half is
+read too, on either number: `Sal 113B (115), 3-4` and `Psalm 115 (113B), 3-4` are both Hebrew 115:3-4
+([BibleGet-I-O/endpoint#303](https://github.com/BibleGet-I-O/endpoint/issues/303)). One citation still needs
+a change: a bare `147` with no verses, as CEI prints it, means only Hebrew 147:12-20, and BibleGet returns the
+whole Hebrew psalm. Send `147B` or `147,12-20`. The rules are in BibleGet's wiki, under
+[Psalms Numbering](https://github.com/BibleGet-I-O/endpoint/wiki/Psalms-Numbering).
+
+**On a deployment without those changes**, such as v3, send one number only. Which one depends on the Bible
+version. Checked against
 [`query.bibleget.io`](https://query.bibleget.io/v3/metadata.php?query=bibleversions) by fetching
 Hebrew Ps 23 ("The LORD is my shepherd") from each version:
 
@@ -191,8 +204,8 @@ Hebrew Ps 23 ("The LORD is my shepherd") from each version:
 | `DRB`     | en   | Vulgate           | the Vulgate number; its verse numbering is not the lectionary's, so avoid it   |
 | `VGCL`    | la   | Vulgate           | the Vulgate number; its verse numbering is not the lectionary's, so avoid it   |
 
-BibleGet does not read a half letter: in `Sal113B(115),3-4` the `B` is taken for the start of a book
-name and the query fails. Send the Hebrew number alone with the same verses (`Sal115,3-4`), since the
+Such a deployment does not read a half letter: in `Sal113B(115),3-4` the `B` is taken for the start of a
+book name and the query fails. Send the Hebrew number alone with the same verses (`Sal115,3-4`), since the
 halves keep Hebrew 114's and 115's verse numbers.
 
 BibleGet serves no `fr`, `nl` or `hr` Bible. In the aligned range (Ps 1–8, 148–150) there is one number
