@@ -158,9 +158,7 @@
                             "type": "string"
                         },
                         "strtotime": {
-                            "type": "string",
-                            "description": "supports PHP strtotime string format",
-                            "minLength": 1
+                            "$ref": "./CommonDef.json#/definitions/MobileDate"
                         }
                     },
                     "required": [
