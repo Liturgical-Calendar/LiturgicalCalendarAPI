@@ -32,6 +32,9 @@
         "settings": {
             "$ref": "#/definitions/Settings"
         },
+        "settings_history": {
+            "$ref": "./CommonDef.json#/definitions/NationalSettingsHistory"
+        },
         "metadata": {
             "$ref": "#/definitions/NationalCalendarMetadata"
         },

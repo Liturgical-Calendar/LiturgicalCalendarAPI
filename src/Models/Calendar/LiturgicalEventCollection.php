@@ -1094,9 +1094,11 @@ final class LiturgicalEventCollection
      * Holy Days of Obligation are defined in Can. 1246 of the Code of Canon Law but can be adapted based on local episcopal conference decisions
      * (and even on a more local level such as diocesan concessions).
      *
+     * @param array<string,bool>|null $holyDaysFromAdvent The holy days of obligation from the First Sunday of Advent, when the next
+     *                                                    liturgical year begins, if they can differ from those of the requested year.
      * @return void
      */
-    public function setSeasonsAndHolyDaysOfObligation(): void
+    public function setSeasonsAndHolyDaysOfObligation(?array $holyDaysFromAdvent = null): void
     {
         $Advent1      = $this->liturgicalEvents->getEvent('Advent1');
         $Christmas    = $this->liturgicalEvents->getEvent('Christmas');
@@ -1112,6 +1114,7 @@ final class LiturgicalEventCollection
 
         // Since we are filtering for true values only, we can just take the keys of the resulting array
         $HolyDaysofObligation = array_keys(array_filter($this->CalendarParams->HolyDaysOfObligation));
+        $holyDaysFromAdvent   = null === $holyDaysFromAdvent ? $HolyDaysofObligation : array_keys(array_filter($holyDaysFromAdvent));
 
         // DEFINE LITURGICAL SEASONS and set HDOB markers
         foreach ($this->liturgicalEvents as $litEvent) {
@@ -1137,7 +1140,7 @@ final class LiturgicalEventCollection
                 $litEvent->liturgical_season = LitSeason::ORDINARY_TIME;
             }
 
-            if (in_array($litEvent->event_key, $HolyDaysofObligation)) {
+            if (in_array($litEvent->event_key, $litEvent->date >= $Advent1->date ? $holyDaysFromAdvent : $HolyDaysofObligation, true)) {
                 $litEvent->holy_day_of_obligation = true;
             }
         }

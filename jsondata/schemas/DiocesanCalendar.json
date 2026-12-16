@@ -11,6 +11,9 @@
             "$ref": "./CommonDef.json#/definitions/CalendarSettings",
             "title": "Settings"
         },
+        "settings_history": {
+            "$ref": "./CommonDef.json#/definitions/DiocesanSettingsHistory"
+        },
         "metadata": {
             "$ref": "#/definitions/DiocesanCalendarMetadata"
         },

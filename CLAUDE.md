@@ -352,7 +352,9 @@ text instead — which is how a stale `locales` declaration surfaces.
   - `propriumdetempore/`: Temporal cycle events
   - `propriumdesanctis_*/`: Saints and feasts by edition (1970, 2002, 2008, US 2011, IT 1983)
 - `calendars/`: Regional calendar definitions
-  - `nations/`: National calendars
+  - `nations/`: National calendars. `settings` holds the current settings; the optional `settings_history` gives the
+    values some of them had before a liturgical year (`until_year`, exclusive), and each setting is looked up on its
+    own. Dioceses can have one too, for `epiphany`, `ascension` and `corpus_christi`.
   - `dioceses/`: Diocesan calendars
   - `wider_regions/`: Layers shared by several national calendars (e.g. a continent, a language area). A region is
     identified by a lowercase kebab-case id (`europe`, `middle-east`) that names its folder. A national calendar
