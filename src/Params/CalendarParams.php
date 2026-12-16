@@ -92,14 +92,6 @@ class CalendarParams implements ParamsInterface
     /** @var ReturnTypeParam[] */
     private array $allowedReturnTypes;
 
-    /**
-     * Whether the region in `$Locale` was supplied here rather than by the client: `it` becomes `it_IT`.
-     *
-     * Part of the engine cache key, like every property of this object, so that the two requests do not
-     * share a calendar ({@see self::lectionaryOverridesLocale()}).
-     */
-    private bool $regionInferred = false;
-
     public const ALLOWED_PARAMS = [
         'year',
         'year_type',
@@ -330,21 +322,17 @@ class CalendarParams implements ParamsInterface
     private function validateLocaleParam(string $value): void
     {
         $normalized        = self::normalizeLocale($value);
-        $canonical         = \Locale::canonicalize($value);
-        $regionInferred    = null !== $canonical && false === self::hasRegion($canonical);
         $primaryLanguage   = \Locale::getPrimaryLanguage($normalized);
         $region            = \Locale::getRegion($normalized);
         $languageAndRegion = $primaryLanguage . ( $region ? '_' . $region : '' );
 
         if (LitLocale::isValid($normalized)) {
-            $this->Locale         = $normalized;
-            $this->regionInferred = $regionInferred;
+            $this->Locale = $normalized;
             return;
         }
 
         if ($languageAndRegion !== '' && LitLocale::isValid($languageAndRegion)) {
-            $this->Locale         = $languageAndRegion;
-            $this->regionInferred = $regionInferred;
+            $this->Locale = $languageAndRegion;
             return;
         }
         throw new ValidationException("Invalid value `{$normalized}` for parameter `locale`, valid values are: la, la_VA, " . implode(', ', LitLocale::$AllAvailableLocales));
@@ -354,15 +342,15 @@ class CalendarParams implements ParamsInterface
      * The locale whose lectionary overrides apply to this calendar, or null when it takes the base
      * lectionary of its language ({@see \LiturgicalCalendar\Api\Models\Lectionary\LectionaryOverrides}).
      *
-     * On the General Roman Calendar a bare language asks for no conference's lectionary, so a region inferred
-     * from it does not count: `en` must not be served the citations of the United States' lectionary. A
-     * national or diocesan calendar does have a conference, and takes its locale from its own data.
+     * Only a national or diocesan calendar belongs to a bishops' conference. The General Roman Calendar always
+     * takes the base, also when the request names a region: a browser set to US English sends `en-US` without
+     * anyone having asked for the lectionary of the United States.
      */
     public function lectionaryOverridesLocale(): ?string
     {
         $isGeneralCalendar = null === $this->NationalCalendar && null === $this->DiocesanCalendar;
 
-        return $this->regionInferred && $isGeneralCalendar ? null : $this->Locale;
+        return $isGeneralCalendar ? null : $this->Locale;
     }
 
     private static function hasRegion(string $locale): bool
