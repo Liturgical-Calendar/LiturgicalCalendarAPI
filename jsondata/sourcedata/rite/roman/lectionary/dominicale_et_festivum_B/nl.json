@@ -58,10 +58,10 @@
         }
     },
     "HolyFamily": {
-        "first_reading": "Genesis 15, 1-6; 21, 1-3",
-        "responsorial_psalm": "Psalm 105 (104)",
-        "second_reading": "Hebreeën 11, 8.11-12.17-19",
-        "gospel_acclamation": "Hebreeën 1, 1-2",
+        "first_reading": "Sirach 3, 3-7.14-17a|Genesis 15, 1-6; 21, 1-3",
+        "responsorial_psalm": "Psalm 128 (127)|Psalm 105 (104)",
+        "second_reading": "Kolossenzen 3, 12-21|Hebreeën 11, 8.11-12.17-19",
+        "gospel_acclamation": "Kolossenzen 3, 15a.16a|Hebreeën 1, 1-2",
         "gospel": "Lucas 2, 22-40|Lucas 2, 22.39-40"
     },
     "MaryMotherOfGod": {
@@ -86,10 +86,10 @@
         "gospel": "Matteüs 2, 1-12"
     },
     "BaptismLord": {
-        "first_reading": "Jesaja 55, 1-11",
-        "responsorial_psalm": "Jesaja 12, 2-3.4bcd.5-6",
-        "second_reading": "1 Johannes 5, 1-9",
-        "gospel_acclamation": "Cf. Johannes 1, 29",
+        "first_reading": "Jesaja 42, 1-4.6-7|Jesaja 55, 1-11",
+        "responsorial_psalm": "Psalm 29 (28)|Jesaja 12, 2-3.4bcd.5-6",
+        "second_reading": "Handelingen 10, 34-38|1 Johannes 5, 1-9",
+        "gospel_acclamation": "Cf. Marcus 9, 7|Cf. Johannes 1, 29",
         "gospel": "Marcus 1, 7-11"
     },
     "OrdSunday2": {
@@ -461,7 +461,7 @@
     "Ascension": {
         "first_reading": "Handelingen 1, 1-11",
         "responsorial_psalm": "Psalm 47 (46)",
-        "second_reading": "Efeziërs 4, 1-13",
+        "second_reading": "Efeziërs 1, 17-23|Efeziërs 4, 1-13|Efeziërs 4, 1-7.11-13",
         "gospel_acclamation": "Matteüs 28, 19a.20b",
         "gospel": "Marcus 16, 15-20"
     },
@@ -476,9 +476,9 @@
         "day": {
             "first_reading": "Handelingen 2, 1-11",
             "responsorial_psalm": "Psalm 104 (103)",
-            "second_reading": "Galaten 5, 16-25",
+            "second_reading": "1 Korintiërs 12, 3b-7.12-13|Galaten 5, 16-25",
             "gospel_acclamation": "",
-            "gospel": "Johannes 15, 26-27; 16, 12-15"
+            "gospel": "Johannes 20, 19-23|Johannes 15, 26-27; 16, 12-15"
         }
     },
     "Trinity": {

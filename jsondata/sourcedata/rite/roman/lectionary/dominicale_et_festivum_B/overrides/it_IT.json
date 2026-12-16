@@ -6,11 +6,20 @@
         "first_reading": "Isaia 61, 1-2.10-11",
         "responsorial_psalm": "Luca 1, 46-54"
     },
+    "HolyFamily": {
+        "first_reading": "Genesi 15, 1-6; 21, 1-3",
+        "responsorial_psalm": "Salmo 104 (105)",
+        "second_reading": "Ebrei 11, 8.11-12.17-19",
+        "gospel_acclamation": "Ebrei 1, 1-2"
+    },
     "Epiphany": {
         "gospel_acclamation": "Cf. Matteo 2, 2"
     },
     "BaptismLord": {
-        "responsorial_psalm": "Isaia 12, 2-6"
+        "first_reading": "Isaia 55, 1-11",
+        "responsorial_psalm": "Isaia 12, 2-6",
+        "second_reading": "1 Giovanni 5, 1-9",
+        "gospel_acclamation": "Cf. Giovanni 1, 29"
     },
     "OrdSunday6": {
         "first_reading": "Levitico 13, 1-2.45-46"
@@ -46,6 +55,15 @@
     },
     "Easter7": {
         "gospel_acclamation": "Cf. Giovanni 14, 18; 16, 22"
+    },
+    "Ascension": {
+        "second_reading": "Efesini 4, 1-13"
+    },
+    "Pentecost": {
+        "day": {
+            "second_reading": "Galati 5, 16-25",
+            "gospel": "Giovanni 15, 26-27; 16, 12-15"
+        }
     },
     "SacredHeart": {
         "responsorial_psalm": "Isaia 12, 2-6",

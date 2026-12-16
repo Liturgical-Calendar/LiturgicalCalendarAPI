@@ -58,10 +58,10 @@
         }
     },
     "HolyFamily": {
-        "first_reading": "Genèse 15, 1-6; 21, 1-3",
-        "responsorial_psalm": "Psaume 104 (105)",
-        "second_reading": "Hébreux 11, 8.11-12.17-19",
-        "gospel_acclamation": "Hébreux 1, 1-2",
+        "first_reading": "Siracide 3, 3-7.14-17a|Genèse 15, 1-6; 21, 1-3",
+        "responsorial_psalm": "Psaume 127 (128)|Psaume 104 (105)",
+        "second_reading": "Colossiens 3, 12-21|Hébreux 11, 8.11-12.17-19",
+        "gospel_acclamation": "Colossiens 3, 15a.16a|Hébreux 1, 1-2",
         "gospel": "Luc 2, 22-40|Luc 2, 22.39-40"
     },
     "MaryMotherOfGod": {
@@ -86,10 +86,10 @@
         "gospel": "Matthieu 2, 1-12"
     },
     "BaptismLord": {
-        "first_reading": "Isaïe 55, 1-11",
-        "responsorial_psalm": "Isaïe 12, 2-3.4bcd.5-6",
-        "second_reading": "1 Jean 5, 1-9",
-        "gospel_acclamation": "Cf. Jean 1, 29",
+        "first_reading": "Isaïe 42, 1-4.6-7|Isaïe 55, 1-11",
+        "responsorial_psalm": "Psaume 28 (29)|Isaïe 12, 2-3.4bcd.5-6",
+        "second_reading": "Actes 10, 34-38|1 Jean 5, 1-9",
+        "gospel_acclamation": "Cf. Marc 9, 7|Cf. Jean 1, 29",
         "gospel": "Marc 1, 7-11"
     },
     "OrdSunday2": {
@@ -461,7 +461,7 @@
     "Ascension": {
         "first_reading": "Actes 1, 1-11",
         "responsorial_psalm": "Psaume 46 (47)",
-        "second_reading": "Éphésiens 4, 1-13",
+        "second_reading": "Éphésiens 1, 17-23|Éphésiens 4, 1-13|Éphésiens 4, 1-7.11-13",
         "gospel_acclamation": "Matthieu 28, 19a.20b",
         "gospel": "Marc 16, 15-20"
     },
@@ -476,9 +476,9 @@
         "day": {
             "first_reading": "Actes 2, 1-11",
             "responsorial_psalm": "Psaume 103 (104)",
-            "second_reading": "Galates 5, 16-25",
+            "second_reading": "1 Corinthiens 12, 3b-7.12-13|Galates 5, 16-25",
             "gospel_acclamation": "",
-            "gospel": "Jean 15, 26-27; 16, 12-15"
+            "gospel": "Jean 20, 19-23|Jean 15, 26-27; 16, 12-15"
         }
     },
     "Trinity": {

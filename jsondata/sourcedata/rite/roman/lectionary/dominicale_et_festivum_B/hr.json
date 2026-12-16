@@ -58,10 +58,10 @@
         }
     },
     "HolyFamily": {
-        "first_reading": "Post 15,1-6; 21,1-3",
-        "responsorial_psalm": "Ps 105",
-        "second_reading": "Heb 11,8.11-12.17-19",
-        "gospel_acclamation": "Heb 1,1-2",
+        "first_reading": "Sir 3,3-7.14-17a|Post 15,1-6; 21,1-3",
+        "responsorial_psalm": "Ps 128|Ps 105",
+        "second_reading": "Kol 3,12-21|Heb 11,8.11-12.17-19",
+        "gospel_acclamation": "Kol 3,15a.16a|Heb 1,1-2",
         "gospel": "Lk 2,22-40|Lk 2,22.39-40"
     },
     "MaryMotherOfGod": {
@@ -86,10 +86,10 @@
         "gospel": "Mt 2,1-12"
     },
     "BaptismLord": {
-        "first_reading": "Iz 55,1-11",
-        "responsorial_psalm": "Iz 12,2-3.4bcd.5-6",
-        "second_reading": "1 Iv 5,1-9",
-        "gospel_acclamation": "Usp. Iv 1,29",
+        "first_reading": "Iz 42,1-4.6-7|Iz 55,1-11",
+        "responsorial_psalm": "Ps 29|Iz 12,2-3.4bcd.5-6",
+        "second_reading": "Dj 10,34-38|1 Iv 5,1-9",
+        "gospel_acclamation": "Usp. Mk 9,7|Usp. Iv 1,29",
         "gospel": "Mk 1,7-11"
     },
     "OrdSunday2": {
@@ -461,7 +461,7 @@
     "Ascension": {
         "first_reading": "Dj 1,1-11",
         "responsorial_psalm": "Ps 47",
-        "second_reading": "Ef 4,1-13",
+        "second_reading": "Ef 1,17-23|Ef 4,1-13|Ef 4,1-7.11-13",
         "gospel_acclamation": "Mt 28,19a.20b",
         "gospel": "Mk 16,15-20"
     },
@@ -476,9 +476,9 @@
         "day": {
             "first_reading": "Dj 2,1-11",
             "responsorial_psalm": "Ps 104",
-            "second_reading": "Gal 5,16-25",
+            "second_reading": "1 Kor 12,3b-7.12-13|Gal 5,16-25",
             "gospel_acclamation": "",
-            "gospel": "Iv 15,26-27; 16,12-15"
+            "gospel": "Iv 20,19-23|Iv 15,26-27; 16,12-15"
         }
     },
     "Trinity": {

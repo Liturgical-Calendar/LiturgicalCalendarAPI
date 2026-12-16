@@ -58,10 +58,10 @@
         }
     },
     "HolyFamily": {
-        "first_reading": "Genesis 15, 1-6; 21, 1-3",
-        "responsorial_psalm": "Psalmo 104 (105)",
-        "second_reading": "Hebræos 11, 8.11-12.17-19",
-        "gospel_acclamation": "Hebræos 1, 1-2",
+        "first_reading": "Siracidæ 3, 3-7.14-17a|Genesis 15, 1-6; 21, 1-3",
+        "responsorial_psalm": "Psalmo 127 (128)|Psalmo 104 (105)",
+        "second_reading": "Colossenses 3, 12-21|Hebræos 11, 8.11-12.17-19",
+        "gospel_acclamation": "Colossenses 3, 15a.16a|Hebræos 1, 1-2",
         "gospel": "Lucam 2, 22-40|Lucam 2, 22.39-40"
     },
     "MaryMotherOfGod": {
@@ -86,10 +86,10 @@
         "gospel": "Matthæum 2, 1-12"
     },
     "BaptismLord": {
-        "first_reading": "Isaiæ 55, 1-11",
-        "responsorial_psalm": "Isaiæ 12, 2-3.4bcd.5-6",
-        "second_reading": "I Ioannis 5, 1-9",
-        "gospel_acclamation": "Cf. Ioannem 1, 29",
+        "first_reading": "Isaiæ 42, 1-4.6-7|Isaiæ 55, 1-11",
+        "responsorial_psalm": "Psalmo 28 (29)|Isaiæ 12, 2-3.4bcd.5-6",
+        "second_reading": "Actus 10, 34-38|I Ioannis 5, 1-9",
+        "gospel_acclamation": "Cf. Marcum 9, 6|Cf. Ioannem 1, 29",
         "gospel": "Marcum 1, 7-11"
     },
     "OrdSunday2": {
@@ -461,7 +461,7 @@
     "Ascension": {
         "first_reading": "Actus 1, 1-11",
         "responsorial_psalm": "Psalmo 46 (47)",
-        "second_reading": "Ephesios 4, 1-13",
+        "second_reading": "Ephesios 1, 17-23|Ephesios 4, 1-13|Ephesios 4, 1-7.11-13",
         "gospel_acclamation": "Matthæum 28, 19a.20b",
         "gospel": "Marcum 16, 15-20"
     },
@@ -476,9 +476,9 @@
         "day": {
             "first_reading": "Actus 2, 1-11",
             "responsorial_psalm": "Psalmo 103 (104)",
-            "second_reading": "Galatas 5, 16-25",
+            "second_reading": "I Corinthios 12, 3b-7.12-13|Galatas 5, 16-25",
             "gospel_acclamation": "",
-            "gospel": "Ioannem 15, 26-27; 16, 12-15"
+            "gospel": "Ioannem 20, 19-23|Ioannem 15, 26-27; 16, 12-15"
         }
     },
     "Trinity": {
