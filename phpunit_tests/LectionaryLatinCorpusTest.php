@@ -140,6 +140,10 @@ final class LectionaryLatinCorpusTest extends TestCase
         $this->assertSame('Genesis 32, 22-32', $latin['feriale_per_annum_I/OrdWeekday14Tuesday/first_reading']);
         $this->assertSame('Siracidæ 48, 1-15', $latin['feriale_per_annum_II/OrdWeekday11Thursday/first_reading']);
         $this->assertSame('Sapientiæ 9, 13-19', $latin['dominicale_et_festivum_C/OrdSunday23/first_reading']);
+        // Vulgate 147 is only the second half of the Hebrew psalm, so its verses are kept (see the README).
+        foreach (['ChristmasWeekdayJan6', 'DayAfterEpiphanyJan11', 'DayAfterEpiphanyFriday'] as $day) {
+            $this->assertSame('Psalmo 147, 12-13.14-15.19-20', $latin["feriale_tempus_nativitatis/$day/responsorial_psalm"]);
+        }
         $this->assertSame('Cf. Marcum 9, 6', $latin['dominicale_et_festivum_A/BaptismLord/gospel_acclamation']);
     }
 
