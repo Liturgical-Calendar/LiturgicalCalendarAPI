@@ -3992,6 +3992,7 @@ final class CalendarHandler extends AbstractHandler
                 return $this->Cal->notInSolemnitiesOrFeasts($liturgicalEvent->date);
                 //however we still have to handle possible coincidences with another memorial
             case LitGrade::FEAST:
+            case LitGrade::FEAST_LORD:
                 return $this->Cal->notInSolemnities($liturgicalEvent->date);
                 //however we still have to handle possible coincidences with another feast
             case LitGrade::SOLEMNITY:
@@ -4016,6 +4017,8 @@ final class CalendarHandler extends AbstractHandler
                 return $this->Cal->notInMemorials($liturgicalEvent->date);
             case LitGrade::FEAST:
                 return $this->Cal->notInFeasts($liturgicalEvent->date);
+            case LitGrade::FEAST_LORD:
+                return $this->Cal->notInFeastsLord($liturgicalEvent->date);
             case LitGrade::SOLEMNITY:
                 return $this->Cal->notInSolemnities($liturgicalEvent->date);
         }
@@ -4059,11 +4062,12 @@ final class CalendarHandler extends AbstractHandler
                 $this->Cal->addLiturgicalEvent($liturgicalEvent->event_key, $newLitEvent);
                 break;
             case LitGrade::FEAST:
+            case LitGrade::FEAST_LORD:
                 //there seems to be a coincidence with a different Feast on the same day!
                 //what should we do about this? perhaps move one of them?
                 $coincidingLiturgicalEvents = $this->Cal->getCalEventsFromDate($liturgicalEvent->date);
-                $coincidingFeasts           = array_filter($coincidingLiturgicalEvents, function ($el) {
-                    return $el->grade === LitGrade::FEAST;
+                $coincidingFeasts           = array_filter($coincidingLiturgicalEvents, function ($el) use ($liturgicalEvent) {
+                    return $el->grade === $liturgicalEvent->grade;
                 });
                 foreach ($coincidingFeasts as $key => $value) {
                     $this->Messages[] = '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> '
@@ -4117,8 +4121,12 @@ final class CalendarHandler extends AbstractHandler
             && $liturgicalEvent->strtotime !== ''
         ) {
             /** @var LitCalItemCreateNewMobile $liturgicalEvent */
-            $strtotime = $liturgicalEvent->strtotime . ' ' . $this->CalendarParams->Year;
-            $liturgicalEvent->setDate(new DateTime($strtotime, new \DateTimeZone('UTC')));
+            $mobileEventDate = $this->interpretStrtotime($liturgicalEvent);
+            if (false === $mobileEventDate) {
+                // interpretStrtotime() has already added a message that explains why.
+                return;
+            }
+            $liturgicalEvent->setDate($mobileEventDate);
         } elseif (
             property_exists($liturgicalEvent, 'month')
             && property_exists($liturgicalEvent, 'day')
@@ -4817,10 +4825,10 @@ final class CalendarHandler extends AbstractHandler
      * If the strtotime object is invalid, or if the liturgical event that it is relative to does not exist,
      * an error message will be added to the Messages array and false will be returned.
      *
-     * @param DiocesanLitCalItemCreateNewMobile $mobileLiturgicalEvent the unit of data for the mobile liturgical event from the JSON file
+     * @param LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewMobile $mobileLiturgicalEvent the unit of data for the mobile liturgical event from the JSON file
      * @return DateTime|false the date of the mobile liturgical event, or false if there was an error
      */
-    private function handleMobileEventRelativeToLiturgicalEvent(DiocesanLitCalItemCreateNewMobile $mobileLiturgicalEvent): DateTime|false
+    private function handleMobileEventRelativeToLiturgicalEvent(LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewMobile $mobileLiturgicalEvent): DateTime|false
     {
         /** @var RelativeLiturgicalDate $strtotime */
         $strtotime = $mobileLiturgicalEvent->strtotime;
@@ -4862,10 +4870,10 @@ final class CalendarHandler extends AbstractHandler
      * Since however PHP's strtotime function does not handle strings such as "wednesday after March 12",
      * we create our own logic to parse this kind of string and handle it accordingly.
      *
-     * @param DiocesanLitCalItemCreateNewMobile $mobileLiturgicalEvent the row containing data for the mobile liturgical event from the JSON file
+     * @param LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewMobile $mobileLiturgicalEvent the row containing data for the mobile liturgical event from the JSON file
      * @return DateTime the date of the mobile liturgical event, or false if there was an error
      */
-    private function handleMobileEventRelativeToCalendarDate(DiocesanLitCalItemCreateNewMobile $mobileLiturgicalEvent): DateTime|false
+    private function handleMobileEventRelativeToCalendarDate(LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewMobile $mobileLiturgicalEvent): DateTime|false
     {
         /** @var string $strtotime */
         $strtotime = $mobileLiturgicalEvent->strtotime;
@@ -4911,10 +4919,10 @@ final class CalendarHandler extends AbstractHandler
      *
      * If the 'strtotime' property is invalid, an error message will be added to the Messages array and false will be returned.
      *
-     * @param DiocesanLitCalItemCreateNewMobile $liturgicalEvent An item from a collection of liturgical events, containing data for the mobile liturgical event from the JSON file
+     * @param LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewMobile $liturgicalEvent An item from a collection of liturgical events, containing data for the mobile liturgical event from the JSON file
      * @return DateTime|false The date of the mobile liturgical event, or false if there was an error
      */
-    private function interpretStrtotime(DiocesanLitCalItemCreateNewMobile $liturgicalEvent): DateTime|false
+    private function interpretStrtotime(LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewMobile $liturgicalEvent): DateTime|false
     {
         if ($liturgicalEvent->strtotime instanceof RelativeLiturgicalDate) {
             return $this->handleMobileEventRelativeToLiturgicalEvent($liturgicalEvent);
@@ -5000,6 +5008,7 @@ final class CalendarHandler extends AbstractHandler
                     }
                     **/
                 }
+                // When the date is false, interpretStrtotime() has already added a message that explains why.
                 if ($currentLitEventDate !== false) {
                     $liturgicalEvent->setDate($currentLitEventDate);
                     if ($liturgicalEvent->grade->value > LitGrade::FEAST->value) {
@@ -5049,8 +5058,6 @@ final class CalendarHandler extends AbstractHandler
                             $this->CalendarParams->Year
                         );
                     }
-                } else {
-                    throw new \Exception('Unable to create DateTime object for LiturgicalEvent: ' . $liturgicalEvent->name);
                 }
             }
         }

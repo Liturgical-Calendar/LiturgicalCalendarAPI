@@ -90,6 +90,9 @@
                 "month": {
                     "$ref": "./CommonDef.json#/definitions/Month"
                 },
+                "strtotime": {
+                    "$ref": "./CommonDef.json#/definitions/MobileDate"
+                },
                 "common": {
                     "$ref": "./CommonDef.json#/definitions/LitCommon"
                 },
@@ -100,10 +103,40 @@
             "required": [
                 "event_key",
                 "color",
-                "day",
-                "month",
                 "common",
                 "grade"
+            ],
+            "oneOf": [
+                {
+                    "required": [
+                        "day",
+                        "month"
+                    ],
+                    "not": {
+                        "required": [
+                            "strtotime"
+                        ]
+                    }
+                },
+                {
+                    "required": [
+                        "strtotime"
+                    ],
+                    "not": {
+                        "anyOf": [
+                            {
+                                "required": [
+                                    "day"
+                                ]
+                            },
+                            {
+                                "required": [
+                                    "month"
+                                ]
+                            }
+                        ]
+                    }
+                }
             ],
             "title": "LiturgicalEventCreateNew"
         },
