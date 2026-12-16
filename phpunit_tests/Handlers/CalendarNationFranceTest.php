@@ -110,6 +110,51 @@ final class CalendarNationFranceTest extends AbstractHandlerTestCase
         self::assertArrayNotHasKey('holy_day_of_obligation', $events['ImmaculateConception']);
     }
 
+    /**
+     * The list that P. Jounel published when the calendar came into force on 1 January 1971:
+     * "Calendrier romain général et calendrier propre à la France", La Maison-Dieu 104 (1970), pp. 188-195.
+     *
+     * @return array<string,array{string,string,LitGrade}>
+     */
+    public static function calendarOf1971(): array
+    {
+        return [
+            '3 January'    => ['StGenevieve', '01-03', LitGrade::MEMORIAL_OPT],
+            '15 January'   => ['StRemi', '01-15', LitGrade::MEMORIAL_OPT],
+            '18 February'  => ['StBernadetteSoubirous', '02-18', LitGrade::MEMORIAL_OPT],
+            '19 May'       => ['StYves', '05-19', LitGrade::MEMORIAL_OPT],
+            '30 May'       => ['StJoanOfArc', '05-30', LitGrade::MEMORIAL],
+            '2 June'       => ['StsPothinusBlandina', '06-02', LitGrade::MEMORIAL_OPT],
+            '4 June'       => ['StClotilde', '06-04', LitGrade::MEMORIAL_OPT],
+            '15 August'    => ['Assumption', '08-15', LitGrade::SOLEMNITY],
+            '25 August, 1' => ['StLouis', '08-25', LitGrade::MEMORIAL_OPT],
+            '25 August, 2' => ['StJosephCalasanz', '08-25', LitGrade::MEMORIAL_OPT],
+            '26 August'    => ['StCaesariusArles', '08-26', LitGrade::MEMORIAL_OPT],
+            '1 October'    => ['StThereseChildJesus', '10-01', LitGrade::MEMORIAL],
+            '6 November'   => ['DedicationUnknown', '11-06', LitGrade::SOLEMNITY],
+        ];
+    }
+
+    #[DataProvider('calendarOf1971')]
+    public function testEachCelebrationOfTheCalendarOf1971(string $key, string $monthDay, LitGrade $grade): void
+    {
+        // In 1971 itself 3 January and 30 May (Pentecost) are Sundays.
+        $year   = in_array($key, ['StGenevieve', 'StJoanOfArc'], true) ? 1974 : 1971;
+        $events = $this->eventsOf($year);
+
+        self::assertArrayHasKey($key, $events);
+        self::assertSame("{$year}-{$monthDay}T00:00:00+00:00", $events[$key]['date']);
+        self::assertSame($grade->value, $events[$key]['grade']);
+    }
+
+    /**
+     * A note of the Congregation for Divine Worship allowed the Sunday before All Saints or 25 October (Notitiae 71, 1972, p. 103).
+     */
+    public function testTheDedicationIsOnTheSundayBeforeAllSaintsSince1972(): void
+    {
+        self::assertSame('1972-10-29T00:00:00+00:00', $this->eventsOf(1972)['DedicationUnknown']['date']);
+    }
+
     public function testTheCelebrationsOfTheMissalOf2021StartIn2022(): void
     {
         $before = $this->eventsOf(2020);
