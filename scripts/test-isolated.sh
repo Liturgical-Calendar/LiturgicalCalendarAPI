@@ -1,0 +1,161 @@
+#!/usr/bin/env bash
+#
+# Run the whole PHPUnit suite, database and HTTP tests included, against throwaway services.
+#
+#   composer test:isolated                                  # everything CI runs
+#   composer test:isolated -- --exclude-group slow          # any PHPUnit arguments
+#   composer test:isolated -- phpunit_tests/Repositories
+#
+# What it sets up, and removes again at the end:
+#   - a copy of this checkout, uncommitted changes included, in a temporary folder. The tests and the
+#     servers run there, so nothing in your checkout is written to: not .env.local, not jsondata/
+#   - a Postgres container on a free port, migrated and marked as a test database
+#   - the API and the WebSocket server on free ports, serving that copy
+#
+# It needs Docker and an installed vendor/ folder. It never touches a server or database that is already
+# running, so it can be used in several worktrees at once.
+#
+# Environment:
+#   KEEP_TEST_FILES=1   keep the temporary folder (with its logs/) to look into a failure
+
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+fail() {
+    echo "test:isolated: $*" >&2
+    exit 1
+}
+
+command -v docker > /dev/null || fail "Docker is needed for the test database."
+docker info > /dev/null 2>&1 || fail "Docker is installed but not running."
+[ -f vendor/autoload.php ] || fail "vendor/ is missing, run 'composer install' first."
+
+WORK="$(mktemp -d "${TMPDIR:-/tmp}/litcal-test.XXXXXXXX")"
+CONTAINER=""
+API_PID=""
+WS_PID=""
+
+cleanup() {
+    trap - EXIT INT TERM
+    for pid in "$API_PID" "$WS_PID"; do
+        if [ -n "$pid" ]; then
+            kill -TERM "$pid" 2> /dev/null || true
+            wait "$pid" 2> /dev/null || true
+        fi
+    done
+    if [ -n "$CONTAINER" ]; then
+        docker rm -f -v "$CONTAINER" > /dev/null 2>&1 || true
+    fi
+    if [ -n "${KEEP_TEST_FILES:-}" ]; then
+        echo "The test files are kept in $WORK"
+    else
+        rm -rf -- "${WORK:?}"
+    fi
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+# Two free ports, with four digits: the schemas accept no other port in the links of a localhost response.
+read -r API_PORT WS_PORT < <(php -r '
+    $ports = range(8100, 9999);
+    shuffle($ports);
+    $found = [];
+    foreach ($ports as $port) {
+        if ($socket = @stream_socket_server("tcp://127.0.0.1:$port")) {
+            fclose($socket);
+            $found[] = $port;
+            if (count($found) === 2) {
+                break;
+            }
+        }
+    }
+    echo implode(" ", $found), PHP_EOL;
+')
+[ -n "$WS_PORT" ] || fail "no free ports between 8100 and 9999."
+
+echo "Copying the checkout to $WORK ..."
+# Tracked and new files, without the ignored ones. A file deleted but not committed is listed and skipped.
+git ls-files -z --cached --others --exclude-standard \
+    | while IFS= read -r -d '' file; do
+        if [ -e "$file" ] || [ -L "$file" ]; then printf '%s\0' "$file"; fi
+    done \
+    | tar --null --files-from=- -cf - \
+    | tar -xf - -C "$WORK"
+# A real copy: with a symlinked vendor/, Composer's autoloader would load this checkout's src/.
+cp -aL vendor "$WORK/vendor"
+
+echo "Starting the test database ..."
+CONTAINER="$(docker run -d --rm \
+    -e POSTGRES_PASSWORD=postgres -e PGUSER=postgres \
+    -p 127.0.0.1::5432 \
+    --tmpfs /var/lib/postgresql/data \
+    postgres:17 -c fsync=off)"
+DB_PORT="$(docker port "$CONTAINER" 5432/tcp | head -n 1 | sed 's/.*://' || true)"
+[ -n "$DB_PORT" ] || fail "Docker did not publish the port of the test database."
+
+ready=""
+for _ in $(seq 1 60); do
+    # Over TCP: while the image initialises itself, Postgres answers on its socket only.
+    if docker exec "$CONTAINER" pg_isready -q -h 127.0.0.1 -U postgres 2> /dev/null; then
+        ready=1
+        break
+    fi
+    sleep 0.5
+done
+[ -n "$ready" ] || fail "the test database did not start."
+docker exec -i "$CONTAINER" psql -q -U postgres -v ON_ERROR_STOP=1 < scripts/init-db.sql > /dev/null
+# The tests refuse to empty a database without this mark (phpunit_tests/Support/TestDatabaseGuard.php).
+docker exec "$CONTAINER" psql -q -U postgres -v ON_ERROR_STOP=1 \
+    -c "ALTER DATABASE litcal SET litcal.test_database = 'on'"
+
+# The same settings as CI (.github/workflows/phpunit.yml). Dotenv lets this file win over the shell.
+cat .env.example - > "$WORK/.env.local" << EOF
+
+APP_ENV=test
+API_PROTOCOL=http
+API_HOST=localhost
+API_PORT=$API_PORT
+API_BASE_PATH=
+API_TEST_SERVER_DISPOSABLE=true
+UNAUTHENTICATED_RATE_LIMIT=999999
+WS_PROTOCOL=ws
+WS_HOST=127.0.0.1
+WS_PORT=$WS_PORT
+DB_HOST=localhost
+DB_PORT=$DB_PORT
+DB_NAME=litcal
+DB_USER=litcal
+DB_PASSWORD=litcal_secure_password
+EOF
+
+cd "$WORK"
+mkdir -p logs
+
+echo "Applying the migrations ..."
+composer --quiet db:migrate
+
+echo "Starting the API on port $API_PORT and the WebSocket server on port $WS_PORT ..."
+PHP_CLI_SERVER_WORKERS=6 php -S "localhost:$API_PORT" -t public > logs/test-api-server.log 2>&1 &
+API_PID=$!
+php bin/LitCalTestServer.php > logs/test-ws-server.log 2>&1 &
+WS_PID=$!
+
+port_open() {
+    php -r 'exit(@fsockopen($argv[1], (int) $argv[2], $e, $m, 1) ? 0 : 1);' "$1" "$2"
+}
+for server in "localhost:$API_PORT:$API_PID:API" "127.0.0.1:$WS_PORT:$WS_PID:WebSocket server"; do
+    IFS=: read -r host port pid name <<< "$server"
+    for _ in $(seq 1 60); do
+        if port_open "$host" "$port"; then continue 2; fi
+        kill -0 "$pid" 2> /dev/null || break
+        sleep 0.5
+    done
+    tail -n 20 logs/test-*-server.log >&2
+    fail "the $name did not start."
+done
+
+status=0
+vendor/bin/phpunit --display-warnings --exclude-group golden-master-generate "$@" || status=$?
+exit "$status"

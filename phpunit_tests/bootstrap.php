@@ -44,9 +44,16 @@ if (!extension_loaded('redis')) {
 
 use Dotenv\Dotenv;
 use LiturgicalCalendar\Api\ApcuCache;
+use LiturgicalCalendar\Tests\Support\TestDatabaseGuard;
 
 $dotenv = Dotenv::createMutable($projectFolder, ['.env', '.env.local', '.env.development', '.env.staging', '.env.production'], false);
 $dotenv->safeLoad();
+
+// The database tests empty their tables, so they only get a database that is marked for it.
+$litcalDatabaseRefusal = TestDatabaseGuard::apply();
+if (null !== $litcalDatabaseRefusal) {
+    fwrite(STDERR, "The database tests are skipped: {$litcalDatabaseRefusal}. Run them with `composer test:isolated`." . PHP_EOL);
+}
 
 // Settle the APCu question once, here, before any test can change the answer (#836).
 //
