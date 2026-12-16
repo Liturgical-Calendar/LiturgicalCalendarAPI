@@ -186,8 +186,10 @@ psalm, and each Bible edition is queried by its own numbering
 ([BibleGet-I-O/endpoint#210](https://github.com/BibleGet-I-O/endpoint/issues/210)). The letter of a half is
 read too, on either number: `Sal 113B (115), 3-4` and `Psalm 115 (113B), 3-4` are both Hebrew 115:3-4
 ([BibleGet-I-O/endpoint#303](https://github.com/BibleGet-I-O/endpoint/issues/303)). One citation still needs
-a change: a bare `147` with no verses, as CEI prints it, means only Hebrew 147:12-20, and BibleGet returns the
-whole Hebrew psalm. Send `147B` or `147,12-20`. The rules are in BibleGet's wiki, under
+a change: where the Vulgate number leads (`it`, `la`, `fr`), a bare `147` with no verses means only Hebrew
+147:12-20, but BibleGet returns the whole Hebrew psalm. Send `147B` or `147,12-20`. Do not do this for a bare
+Hebrew `147` (`en`, `hr`), which does not say which half is meant: `hr`'s `Ps 147` on the first Saturday of
+Advent is 147:1-6. The rules are in BibleGet's wiki, under
 [Psalms Numbering](https://github.com/BibleGet-I-O/endpoint/wiki/Psalms-Numbering).
 
 **On a deployment without those changes**, such as v3, send one number only. Which one depends on the Bible
