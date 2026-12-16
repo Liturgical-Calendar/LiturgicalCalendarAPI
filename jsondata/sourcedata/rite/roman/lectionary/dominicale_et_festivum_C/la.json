@@ -58,10 +58,10 @@
         }
     },
     "HolyFamily": {
-        "first_reading": "I Samuelis 1, 20-22.24-28",
-        "responsorial_psalm": "Psalmo 83 (84)",
-        "second_reading": "I Ioannis 3, 1-2.21-24",
-        "gospel_acclamation": "Cf. Actus 16, 14b",
+        "first_reading": "Siracidæ 3, 3-7.14-17a|I Samuelis 1, 20-22.24-28",
+        "responsorial_psalm": "Psalmo 127 (128)|Psalmo 83 (84)",
+        "second_reading": "Colossenses 3, 12-21|I Ioannis 3, 1-2.21-24",
+        "gospel_acclamation": "Colossenses 3, 15a.16a|Cf. Actus 16, 14b",
         "gospel": "Lucam 2, 41-52"
     },
     "MaryMotherOfGod": {
@@ -86,10 +86,10 @@
         "gospel": "Matthæum 2, 1-12"
     },
     "BaptismLord": {
-        "first_reading": "Isaiæ 40, 1-5.9-11",
-        "responsorial_psalm": "Psalmo 103 (104)",
-        "second_reading": "Titum 2, 11-14; 3, 4-7",
-        "gospel_acclamation": "Cf. Lucam 3, 16",
+        "first_reading": "Isaiæ 42, 1-4.6-7|Isaiæ 40, 1-5.9-11",
+        "responsorial_psalm": "Psalmo 28 (29)|Psalmo 103 (104)",
+        "second_reading": "Actus 10, 34-38|Titum 2, 11-14; 3, 4-7",
+        "gospel_acclamation": "Cf. Marcum 9, 6|Cf. Lucam 3, 16",
         "gospel": "Lucam 3, 15-16.21-22"
     },
     "OrdSunday2": {
@@ -461,7 +461,7 @@
     "Ascension": {
         "first_reading": "Actus 1, 1-11",
         "responsorial_psalm": "Psalmo 46 (47)",
-        "second_reading": "Hebræos 9, 24-28; 10, 19-23",
+        "second_reading": "Ephesios 1, 17-23|Hebræos 9, 24-28; 10, 19-23",
         "gospel_acclamation": "Matthæum 28, 19a.20b",
         "gospel": "Lucam 24, 46-53"
     },
@@ -476,9 +476,9 @@
         "day": {
             "first_reading": "Actus 2, 1-11",
             "responsorial_psalm": "Psalmo 103 (104)",
-            "second_reading": "Romanos 8, 8-17",
+            "second_reading": "I Corinthios 12, 3b-7.12-13|Romanos 8, 8-17",
             "gospel_acclamation": "",
-            "gospel": "Ioannem 14, 15-16.23b-26"
+            "gospel": "Ioannem 20, 19-23|Ioannem 14, 15-16.23b-26"
         }
     },
     "Trinity": {

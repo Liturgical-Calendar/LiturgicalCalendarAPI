@@ -3,8 +3,20 @@
         "first_reading": "Sofonia 3, 14-17",
         "responsorial_psalm": "Isaia 12, 2-6"
     },
+    "HolyFamily": {
+        "first_reading": "1 Samuele 1, 20-22.24-28",
+        "responsorial_psalm": "Salmo 83 (84)",
+        "second_reading": "1 Giovanni 3, 1-2.21-24",
+        "gospel_acclamation": "Cf. Atti 16, 14b"
+    },
     "Epiphany": {
         "gospel_acclamation": "Cf. Matteo 2, 2"
+    },
+    "BaptismLord": {
+        "first_reading": "Isaia 40, 1-5.9-11",
+        "responsorial_psalm": "Salmo 103 (104)",
+        "second_reading": "Tito 2, 11-14; 3, 4-7",
+        "gospel_acclamation": "Cf. Luca 3, 16"
     },
     "OrdSunday14": {
         "gospel_acclamation": "Colossesi 3, 15a-16a"
@@ -52,5 +64,14 @@
     },
     "Easter7": {
         "gospel_acclamation": "Cf. Giovanni 14, 18; 16, 22"
+    },
+    "Ascension": {
+        "second_reading": "Ebrei 9, 24-28; 10, 19-23"
+    },
+    "Pentecost": {
+        "day": {
+            "second_reading": "Romani 8, 8-17",
+            "gospel": "Giovanni 14, 15-16.23b-26"
+        }
     }
 }

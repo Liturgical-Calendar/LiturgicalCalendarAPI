@@ -58,10 +58,10 @@
         }
     },
     "HolyFamily": {
-        "first_reading": "1 Samuel 1:20-22, 24-28",
-        "responsorial_psalm": "Psalm 84:2-3, 5-6, 9-10",
-        "second_reading": "1 John 3:1-2, 21-24",
-        "gospel_acclamation": "Cf. Acts 16:14b",
+        "first_reading": "Sirach 3:2-6, 12-14|1 Samuel 1:20-22, 24-28",
+        "responsorial_psalm": "Psalm 128:1-2, 3, 4-5|Psalm 84:2-3, 5-6, 9-10",
+        "second_reading": "Colossians 3:12-21|1 John 3:1-2, 21-24",
+        "gospel_acclamation": "Colossians 3:15a, 16a|Cf. Acts 16:14b",
         "gospel": "Luke 2:41-52"
     },
     "MaryMotherOfGod": {
@@ -86,10 +86,10 @@
         "gospel": "Matthew 2:1-12"
     },
     "BaptismLord": {
-        "first_reading": "Isaiah 40:1-5, 9-11",
-        "responsorial_psalm": "Psalm 104:1b-2, 3-4, 24-25, 27-28, 29-30",
-        "second_reading": "Titus 2:11-14; 3:4-7",
-        "gospel_acclamation": "Cf. Luke 3:16",
+        "first_reading": "Isaiah 42:1-4, 6-7|Isaiah 40:1-5, 9-11",
+        "responsorial_psalm": "Psalm 29:1-2, 3-4, 3, 9-10|Psalm 104:1b-2, 3-4, 24-25, 27-28, 29-30",
+        "second_reading": "Acts 10:34-38|Titus 2:11-14; 3:4-7",
+        "gospel_acclamation": "Cf. Mark 9:7|Cf. Luke 3:16",
         "gospel": "Luke 3:15-16, 21-22"
     },
     "OrdSunday2": {
@@ -461,7 +461,7 @@
     "Ascension": {
         "first_reading": "Acts 1:1-11",
         "responsorial_psalm": "Psalm 47:2-3, 6-7, 8-9",
-        "second_reading": "Hebrews 9:24-28; 10:19-23",
+        "second_reading": "Ephesians 1:17-23|Hebrews 9:24-28; 10:19-23",
         "gospel_acclamation": "Matthew 28:19a, 20b",
         "gospel": "Luke 24:46-53"
     },
@@ -476,9 +476,9 @@
         "day": {
             "first_reading": "Acts 2:1-11",
             "responsorial_psalm": "Psalm 104:1, 24, 29-30, 31, 34",
-            "second_reading": "Romans 8:8-17",
+            "second_reading": "1 Corinthians 12:3b-7, 12-13|Romans 8:8-17",
             "gospel_acclamation": "",
-            "gospel": "John 14:15-16, 23b-26"
+            "gospel": "John 20:19-23|John 14:15-16, 23b-26"
         }
     },
     "Trinity": {
