@@ -1,128 +1,128 @@
 {
     "ChristmasWeekdayDec29": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "1 Jean 2, 3-11",
+        "responsorial_psalm": "Psaume 95 (96)",
+        "gospel_acclamation": "Luc 2, 32",
+        "gospel": "Luc 2, 22-35"
     },
     "ChristmasWeekdayDec30": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "1 Jean 2, 12-17",
+        "responsorial_psalm": "Psaume 95 (96)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Luc 2, 36-40"
     },
     "ChristmasWeekdayDec31": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "1 Jean 2, 18-21",
+        "responsorial_psalm": "Psaume 95 (96)",
+        "gospel_acclamation": "Jean 1, 14a.12a",
+        "gospel": "Jean 1, 1-18"
     },
     "ChristmasWeekdayJan2": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "1 Jean 2, 22-28",
+        "responsorial_psalm": "Psaume 97 (98)",
+        "gospel_acclamation": "Hébreux 1, 1-2",
+        "gospel": "Jean 1, 19-28"
     },
     "ChristmasWeekdayJan3": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "1 Jean 2, 29 - 3, 6",
+        "responsorial_psalm": "Psaume 97 (98)",
+        "gospel_acclamation": "Jean 1, 14a.12a",
+        "gospel": "Jean 1, 29-34"
     },
     "ChristmasWeekdayJan4": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "1 Jean 3, 7-10",
+        "responsorial_psalm": "Psaume 97 (98)",
+        "gospel_acclamation": "Hébreux 1, 1-2",
+        "gospel": "Jean 1, 35-42"
     },
     "ChristmasWeekdayJan5": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "1 Jean 3, 11-21",
+        "responsorial_psalm": "Psaume 99 (100)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Jean 1, 43-51"
     },
     "ChristmasWeekdayJan6": {
-        "first_reading": "1 Jean 5:5-13",
-        "responsorial_psalm": "Psaume 147:12-13,14-15,19-20",
-        "gospel_acclamation": "Marc 9:7",
-        "gospel": "Marc 1:7-11|Luc 3:23-38"
+        "first_reading": "1 Jean 5, 5-13",
+        "responsorial_psalm": "Psaume 147, 12-13.14-15.19-20",
+        "gospel_acclamation": "Cf. Marc 9, 7",
+        "gospel": "Marc 1, 7-11|Luc 3, 23-38"
     },
     "ChristmasWeekdayJan7": {
-        "first_reading": "1 Jean 5:14-21",
+        "first_reading": "1 Jean 5, 14-21",
         "responsorial_psalm": "Psaume 149",
-        "gospel_acclamation": "Luc 7:16",
-        "gospel": "Jean 2:1-11"
+        "gospel_acclamation": "Luc 7, 16",
+        "gospel": "Jean 2, 1-11"
     },
     "DayAfterEpiphanyJan7": {
-        "first_reading": "1 Jean 3:22–4:6",
+        "first_reading": "1 Jean 3, 22 - 4, 6",
         "responsorial_psalm": "Psaume 2",
-        "gospel_acclamation": "Matthieu 4:23",
-        "gospel": "Matthieu 4:12-17,23-25"
+        "gospel_acclamation": "Cf. Matthieu 4, 23",
+        "gospel": "Matthieu 4, 12-17.23-25"
     },
     "DayAfterEpiphanyJan8": {
-        "first_reading": "1 Jean 4:7-10",
+        "first_reading": "1 Jean 4, 7-10",
         "responsorial_psalm": "Psaume 71 (72)",
-        "gospel_acclamation": "Luc 4:18",
-        "gospel": "Marc 6:34-44"
+        "gospel_acclamation": "Luc 4, 18",
+        "gospel": "Marc 6, 34-44"
     },
     "DayAfterEpiphanyJan9": {
-        "first_reading": "1 Jean 4:11-18",
+        "first_reading": "1 Jean 4, 11-18",
         "responsorial_psalm": "Psaume 71 (72)",
-        "gospel_acclamation": "1 Timothée 3:16",
-        "gospel": "Marc 6:45-52"
+        "gospel_acclamation": "Cf. 1 Timothée 3, 16",
+        "gospel": "Marc 6, 45-52"
     },
     "DayAfterEpiphanyJan10": {
-        "first_reading": "1 Jean 4:19–5:4",
+        "first_reading": "1 Jean 4, 19 - 5, 4",
         "responsorial_psalm": "Psaume 71 (72)",
-        "gospel_acclamation": "Luc 4:18",
-        "gospel": "Luc 4:14-22a"
+        "gospel_acclamation": "Luc 4, 18",
+        "gospel": "Luc 4, 14-22a"
     },
     "DayAfterEpiphanyJan11": {
-        "first_reading": "1 Jean 5:5-13",
-        "responsorial_psalm": "Psaume 147:12-13,14-15,19-20",
-        "gospel_acclamation": "Matthieu 4:23",
-        "gospel": "Luc 5:12-16"
+        "first_reading": "1 Jean 5, 5-13",
+        "responsorial_psalm": "Psaume 147, 12-13.14-15.19-20",
+        "gospel_acclamation": "Cf. Matthieu 4, 23",
+        "gospel": "Luc 5, 12-16"
     },
     "DayAfterEpiphanyJan12": {
-        "first_reading": "1 Jean 5:14-21",
+        "first_reading": "1 Jean 5, 14-21",
         "responsorial_psalm": "Psaume 149",
-        "gospel_acclamation": "Matthieu 4:16",
-        "gospel": "Jean 3:22-30"
+        "gospel_acclamation": "Matthieu 4, 16",
+        "gospel": "Jean 3, 22-30"
     },
     "DayAfterEpiphanyMonday": {
-        "first_reading": "1 Jean 3:22–4:6",
+        "first_reading": "1 Jean 3, 22 - 4, 6",
         "responsorial_psalm": "Psaume 2",
-        "gospel_acclamation": "Matthieu 4:23",
-        "gospel": "Matthieu 4:12-17,23-25"
+        "gospel_acclamation": "Cf. Matthieu 4, 23",
+        "gospel": "Matthieu 4, 12-17.23-25"
     },
     "DayAfterEpiphanyTuesday": {
-        "first_reading": "1 Jean 4:7-10",
+        "first_reading": "1 Jean 4, 7-10",
         "responsorial_psalm": "Psaume 71 (72)",
-        "gospel_acclamation": "Luc 4:18",
-        "gospel": "Marc 6:34-44"
+        "gospel_acclamation": "Luc 4, 18",
+        "gospel": "Marc 6, 34-44"
     },
     "DayAfterEpiphanyWednesday": {
-        "first_reading": "1 Jean 4:11-18",
+        "first_reading": "1 Jean 4, 11-18",
         "responsorial_psalm": "Psaume 71 (72)",
-        "gospel_acclamation": "1 Timothée 3:16",
-        "gospel": "Marc 6:45-52"
+        "gospel_acclamation": "Cf. 1 Timothée 3, 16",
+        "gospel": "Marc 6, 45-52"
     },
     "DayAfterEpiphanyThursday": {
-        "first_reading": "1 Jean 4:19–5:4",
+        "first_reading": "1 Jean 4, 19 - 5, 4",
         "responsorial_psalm": "Psaume 71 (72)",
-        "gospel_acclamation": "Luc 4:18",
-        "gospel": "Luc 4:14-22a"
+        "gospel_acclamation": "Luc 4, 18",
+        "gospel": "Luc 4, 14-22a"
     },
     "DayAfterEpiphanyFriday": {
-        "first_reading": "1 Jean 5:5-13",
-        "responsorial_psalm": "Psaume 147:12-13,14-15,19-20",
-        "gospel_acclamation": "Matthieu 4:23",
-        "gospel": "Luc 5:12-16"
+        "first_reading": "1 Jean 5, 5-13",
+        "responsorial_psalm": "Psaume 147, 12-13.14-15.19-20",
+        "gospel_acclamation": "Cf. Matthieu 4, 23",
+        "gospel": "Luc 5, 12-16"
     },
     "DayAfterEpiphanySaturday": {
-        "first_reading": "1 Jean 5:14-21",
+        "first_reading": "1 Jean 5, 14-21",
         "responsorial_psalm": "Psaume 149",
-        "gospel_acclamation": "Matthieu 4:16",
-        "gospel": "Jean 3:22-30"
+        "gospel_acclamation": "Matthieu 4, 16",
+        "gospel": "Jean 3, 22-30"
     }
 }
