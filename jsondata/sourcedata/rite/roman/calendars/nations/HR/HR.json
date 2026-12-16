@@ -3,7 +3,7 @@
         {
             "liturgical_event": {
                 "event_key": "StJoseph",
-                "grade": 4
+                "grade": 6
             },
             "metadata": {
                 "action": "makePatron",
