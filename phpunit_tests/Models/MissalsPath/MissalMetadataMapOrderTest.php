@@ -112,6 +112,7 @@ final class MissalMetadataMapOrderTest extends TestCase
                 'EDITIO_TYPICA_2008',
                 'NL_1978',
                 'IT_1983',
+                'PL_1986',
                 'CA_2011',
                 'US_2011',
                 'CA_2016',
