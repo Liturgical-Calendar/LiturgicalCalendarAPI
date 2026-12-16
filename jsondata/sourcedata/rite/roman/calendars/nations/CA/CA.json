@@ -131,7 +131,22 @@
             },
             "metadata": {
                 "action": "createNew",
-                "since_year": 1985
+                "since_year": 1985,
+                "until_year": 2025
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StMarieLeonieParadis",
+                "day": 4,
+                "month": 5,
+                "color": [ "white" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2025
             }
         },
         {
@@ -398,7 +413,22 @@
             },
             "metadata": {
                 "action": "createNew",
-                "since_year": 2016
+                "since_year": 2016,
+                "until_year": 2025
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "DedicationUnknown",
+                "day": 25,
+                "month": 10,
+                "color": [ "white" ],
+                "grade": 6,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2025
             }
         },
         {
