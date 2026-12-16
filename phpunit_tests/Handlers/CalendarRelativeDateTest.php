@@ -64,6 +64,9 @@ final class CalendarRelativeDateTest extends AbstractHandlerTestCase
                 self::row('BeforeAdvent', LitGrade::FEAST, ['day_of_the_week' => 'Friday', 'relative_time' => 'before', 'event_key' => 'Advent1']),
                 self::row('FeastOfTheLordOnASunday', LitGrade::FEAST_LORD, ['day_of_the_week' => 'Sunday', 'relative_time' => 'after', 'event_key' => 'Trinity']),
                 self::row('AfterNothing', LitGrade::FEAST, ['day_of_the_week' => 'Monday', 'relative_time' => 'after', 'event_key' => 'NoSuchEvent']),
+                self::row('Unreadable', LitGrade::FEAST, 'no such day'),
+                self::row('UnreadableAfter', LitGrade::FEAST, 'tuesday after Septembruary 22'),
+                self::row('UnreadableWeekday', LitGrade::FEAST, 'blursday after September 22'),
                 self::row('AfterACalendarDate', LitGrade::FEAST, 'tuesday after September 22'),
                 self::row('PlainExpression', LitGrade::FEAST, 'third tuesday of october')
             ],
@@ -185,6 +188,20 @@ final class CalendarRelativeDateTest extends AbstractHandlerTestCase
         self::assertStringContainsString('NoSuchEvent', implode("\n", $calendar['messages']));
         // The rows that follow it are still applied.
         self::assertSame('2027-10-19T00:00:00+00:00', $calendar['events']['PlainExpression']['date']);
+    }
+
+    public function testAnUnreadableDateIsReportedAndSkipped(): void
+    {
+        $calendar = $this->calendar('HR', 2027);
+
+        foreach (['Unreadable' => 'no such day', 'UnreadableAfter' => 'tuesday after Septembruary 22', 'UnreadableWeekday' => 'blursday after September 22'] as $key => $date) {
+            self::assertArrayNotHasKey($key, $calendar['events']);
+            $messages = array_values(preg_grep("/'{$key}'/", $calendar['messages']) ?: []);
+            self::assertCount(1, $messages);
+            self::assertStringContainsString($date, $messages[0]);
+        }
+        // The rows that follow them are still applied.
+        self::assertArrayHasKey('PlainExpression', $calendar['events']);
     }
 
     public function testANationalDateCanBeRelativeToACalendarDate(): void

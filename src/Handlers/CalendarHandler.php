@@ -4975,7 +4975,17 @@ final class CalendarHandler extends AbstractHandler
         if ($liturgicalEvent->strtotime instanceof RelativeLiturgicalDate) {
             return $this->handleMobileEventRelativeToLiturgicalEvent($liturgicalEvent);
         } elseif (gettype($liturgicalEvent->strtotime) === 'string') {
-            return $this->handleMobileEventRelativeToCalendarDate($liturgicalEvent);
+            try {
+                return $this->handleMobileEventRelativeToCalendarDate($liturgicalEvent);
+            } catch (\DateMalformedStringException) {
+                $this->Messages[] = sprintf(
+                    /**translators: Do not translate 'strtotime'! 1. Name of the mobile liturgical event being created, 2. Value of the 'strtotime' property */
+                    _('Cannot create mobile liturgical event \'%1$s\': the \'strtotime\' property with value \'%2$s\' is not a valid date expression.'),
+                    $liturgicalEvent->name,
+                    $liturgicalEvent->strtotime
+                );
+                return false;
+            }
         } else {
             $this->Messages[] = sprintf(
                 /**translators: Do not translate 'strtotime'! 1. Name of the mobile liturgical event being created */
