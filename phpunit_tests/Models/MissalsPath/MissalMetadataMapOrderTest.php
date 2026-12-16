@@ -115,7 +115,8 @@ final class MissalMetadataMapOrderTest extends TestCase
                 'CA_2011',
                 'US_2011',
                 'CA_2016',
-                'IT_2020'
+                'IT_2020',
+                'FR_2021'
             ],
             self::catalogueOrder($map)
         );

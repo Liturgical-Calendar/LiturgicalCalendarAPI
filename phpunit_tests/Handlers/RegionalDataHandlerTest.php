@@ -1063,32 +1063,32 @@ final class RegionalDataHandlerTest extends AbstractHandlerTestCase
      * asserts only that the failure is not the color one.
      */
     /**
-     * A diocesan calendar depends on its national calendar (#993): Agen is a real diocese, so it
-     * passes the dioceses-data checks, but France has no national calendar to inherit from.
+     * A diocesan calendar depends on its national calendar (#993): Albacete is a real diocese, so it
+     * passes the dioceses-data checks, but Spain has no national calendar to inherit from.
      */
     public function testPutDiocesanCalendarRejectsANationWithoutANationalCalendar(): void
     {
-        $franceFile = Router::$apiFilePath . strtr(JsonData::NATIONAL_CALENDAR_FILE->value, ['{nation}' => 'FR']);
-        if (file_exists($franceFile)) {
-            $this->markTestSkipped('An FR national calendar already exists; this test needs a nation without one.');
+        $spainFile = Router::$apiFilePath . strtr(JsonData::NATIONAL_CALENDAR_FILE->value, ['{nation}' => 'ES']);
+        if (file_exists($spainFile)) {
+            $this->markTestSkipped('An ES national calendar already exists; this test needs a nation without one.');
         }
 
-        $payload                         = self::diocesanPayloadWithColor('roman', 'white', 'ageneg_fr', 'Agen');
-        $payload['metadata']['nation']   = 'FR';
-        $payload['metadata']['locales']  = ['fr_FR'];
-        $payload['metadata']['timezone'] = 'Europe/Paris';
-        $payload['i18n']                 = ['fr_FR' => ['StsProtaseGervase' => 'Saints Gervais et Protais']];
+        $payload                         = self::diocesanPayloadWithColor('roman', 'white', 'albace_es', 'Albacete');
+        $payload['metadata']['nation']   = 'ES';
+        $payload['metadata']['locales']  = ['es_ES'];
+        $payload['metadata']['timezone'] = 'Europe/Madrid';
+        $payload['i18n']                 = ['es_ES' => ['StsProtaseGervase' => 'Santos Gervasio y Protasio']];
 
         try {
-            ( new RegionalDataHandler(['diocese', 'ageneg_fr']) )
-                ->handle($this->requestFor('PUT', '/data/diocese/ageneg_fr', [], $payload));
+            ( new RegionalDataHandler(['diocese', 'albace_es']) )
+                ->handle($this->requestFor('PUT', '/data/diocese/albace_es', [], $payload));
             self::fail('A diocesan calendar whose nation has no national calendar must be rejected.');
         } catch (UnprocessableContentException $e) {
-            self::assertStringContainsString('national calendar of FR', $e->getMessage());
+            self::assertStringContainsString('national calendar of ES', $e->getMessage());
         }
 
         self::assertDirectoryDoesNotExist(
-            JsonData::DIOCESAN_CALENDARS_FOLDER->path() . '/FR',
+            JsonData::DIOCESAN_CALENDARS_FOLDER->path() . '/ES',
             'Nothing is written for a rejected PUT.'
         );
     }
@@ -1218,9 +1218,8 @@ final class RegionalDataHandlerTest extends AbstractHandlerTestCase
     public function testPutNationalCalendarNamesEveryLocaleThatIsNotOfficial(): void
     {
         $franceFile = Router::$apiFilePath . strtr(JsonData::NATIONAL_CALENDAR_FILE->value, ['{nation}' => 'FR']);
-        if (file_exists($franceFile)) {
-            $this->markTestSkipped('An FR national calendar already exists; this test needs a nation without one.');
-        }
+        // France has a calendar; the shadow root is a copy, so it can be removed here to leave a nation without one.
+        self::removeTree(dirname($franceFile));
 
         $locales                        = ['br_FR', 'ca_FR', 'fr_FR', 'gsw_FR'];
         $payload                        = self::mtNationalCalendarPayload();

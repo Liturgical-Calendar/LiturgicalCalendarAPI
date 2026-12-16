@@ -1,0 +1,226 @@
+{
+    "litcal": [
+        {
+            "liturgical_event": {
+                "event_key": "StGenevieve",
+                "day": 3,
+                "month": 1,
+                "color": [ "white" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1971
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StRemi",
+                "day": 15,
+                "month": 1,
+                "color": [ "white" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1971
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StBernadetteSoubirous",
+                "day": 18,
+                "month": 2,
+                "color": [ "white" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1971
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StLouiseDeMarillac",
+                "day": 9,
+                "month": 5,
+                "color": [ "white" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2022
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StYves",
+                "day": 19,
+                "month": 5,
+                "color": [ "white" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1971
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StJoanOfArc",
+                "day": 30,
+                "month": 5,
+                "color": [ "white" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1971
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StsPothinusBlandina",
+                "day": 2,
+                "month": 6,
+                "color": [ "red" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1971
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StClotilde",
+                "day": 4,
+                "month": 6,
+                "color": [ "white" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1971
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "Assumption",
+                "grade": 6
+            },
+            "metadata": {
+                "action": "makePatron",
+                "since_year": 1971
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StLouis",
+                "grade": 3
+            },
+            "metadata": {
+                "action": "setProperty",
+                "property": "grade",
+                "since_year": 2022
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StJosephCalasanz",
+                "day": 26,
+                "month": 8
+            },
+            "metadata": {
+                "action": "moveEvent",
+                "since_year": 2022,
+                "missal": "FR_2021",
+                "reason": "make way for Saint Louis, an obligatory memorial on August 25"
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StCaesariusArles",
+                "day": 26,
+                "month": 8,
+                "color": [ "white" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1971
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "OurLadyOfLaSalette",
+                "day": 19,
+                "month": 9,
+                "color": [ "white" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2022
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StThereseChildJesus",
+                "name": "Sainte Thérèse de l'Enfant-Jésus, vierge et docteur de l'Église, patronne secondaire de la France"
+            },
+            "metadata": {
+                "action": "setProperty",
+                "property": "name",
+                "since_year": 1998
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "DedicationUnknown",
+                "strtotime": "last sunday of october",
+                "color": [ "white" ],
+                "grade": 6,
+                "common": [ "Dedication of a Church" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1971
+            }
+        }
+    ],
+    "settings": {
+        "epiphany": "SUNDAY_JAN2_JAN8",
+        "ascension": "THURSDAY",
+        "corpus_christi": "SUNDAY",
+        "eternal_high_priest": false,
+        "holydays_of_obligation": {
+            "Christmas": true,
+            "Epiphany": false,
+            "Ascension": true,
+            "CorpusChristi": false,
+            "MaryMotherOfGod": false,
+            "ImmaculateConception": false,
+            "Assumption": true,
+            "StJoseph": false,
+            "StsPeterPaulAp": false,
+            "AllSaints": true
+        }
+    },
+    "metadata": {
+        "nation": "FR",
+        "wider_regions": [ "europe" ],
+        "missals": [ "FR_2021" ],
+        "locales": [ "fr_FR" ]
+    }
+}
