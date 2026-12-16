@@ -6,6 +6,7 @@ namespace LiturgicalCalendar\Tests\Handlers;
 
 use LiturgicalCalendar\Api\Enum\LitGrade;
 use LiturgicalCalendar\Api\Handlers\CalendarHandler;
+use LiturgicalCalendar\Api\Handlers\EventsHandler;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -321,5 +322,17 @@ final class CalendarNationPolandTest extends AbstractHandlerTestCase
     public function testATransferredSolemnityTakesTheDayOfAFeast(): void
     {
         self::assertArrayNotHasKey('StCatherineSiena', $this->eventsOf(2019));
+    }
+
+    /** A change of rank can concern an event of the temporale, which the catalog keeps apart (the Immaculate Heart). */
+    public function testTheEventsCatalogIsServed(): void
+    {
+        $response = ( new EventsHandler(['nation', 'PL']) )
+            ->handle($this->requestFor('GET', '/events/nation/PL', ['Accept' => 'application/json', 'Accept-Language' => 'pl-PL']));
+
+        self::assertSame(200, $response->getStatusCode());
+        $grades = array_column($this->decodeJsonBody($response)['litcal_events'], 'grade', 'event_key');
+        self::assertSame(LitGrade::MEMORIAL->value, $grades['ImmaculateHeart']);
+        self::assertSame(LitGrade::SOLEMNITY->value, $grades['OurLadyQueenOfPoland']);
     }
 }
