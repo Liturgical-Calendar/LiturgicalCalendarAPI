@@ -36,6 +36,7 @@ dominicale_et_festivum_A/overrides/it_IT.json     only the citations that the CE
 an override file is added, record here which printed lectionary it follows:
 
 - `it_IT`: the CEI lectionaries; see [the Italian section](#italian-the-olm-in-it-the-cei-lectionaries-in-it_it).
+- `en_US`: the readings the USCCB publishes; see [the United States section](#united-states-what-the-usccb-prints-in-en_us).
 
 ## Readings that depend on the Sunday cycle
 
@@ -409,10 +410,8 @@ The `en` fields that were empty were filled from `it`, which then held the CEI b
 - every psalm verse list comes from the OLM, since `it` psalm fields carry no verses;
 - where another year's `en` value already existed for the same reading, it was copied.
 
-Every gospel acclamation is the one the OLM names, with `Cf.` only where the OLM prints it. The exceptions:
-
-- the Second Sunday of Lent keeps `Matthew 17:5`, although the OLM prints its text without a citation;
-- saints who are not in the 1981 OLM keep the acclamation the corpus had.
+Every gospel acclamation is the one the OLM names, with `Cf.` only where the OLM prints it. Only saints who are not in the
+1981 OLM keep the acclamation the corpus had.
 
 The fields the CEI books leave empty are mostly empty in `en` too: the acclamations printed without a citation and the
 memorials that name only a Common.
@@ -430,3 +429,25 @@ what differs (#1126). Fields most likely to differ in English Bibles:
 
 `LectionaryEnglishCitationFormTest` pins one form for every `en` citation. The fill normalized the variants the
 corpus held (`1:1,26-31a`, spaced dashes in chapter spans, `Matthew 5,3`) to that form.
+
+## United States: what the USCCB prints, in `en_US`
+
+`overrides/en_US.json` holds 39 citations where the readings on the USCCB's site (bible.usccb.org) cover other verses than the
+OLM. Each was copied from a USCCB page when `en` was first filled from that site (#1072). `en` had kept those values, and now has
+the OLM's. Three are inferred: the gospels of Tuesday of week 1, Thursday of week 9 and Monday of week 10 are the same in Year II
+as in Year I, where the page was read.
+
+- **Verses**: for example `Luke 6:12-16` for Sts Simon and Jude, where the OLM reads to verse 19.
+- **Parts of verses**: `Mark 12:28-34`, where the OLM has `12:28b-34`.
+- **A short form** of the second reading of the 21st Sunday, Year B.
+- **The Second Sunday of Lent**: the acclamation is cited (`Cf. Matthew 17:5`) and the OLM prints it without a citation.
+
+These are not recorded as differences:
+
+- **`Cf.` and verse letters in acclamations.** The site is not consistent: John 4:42 has *Cf.* in 2024 and not in 2025.
+- **Sirach's verse numbers.** The USCCB numbers it as other English Bibles do, so `en` has that numbering too.
+- **Psalms and canticles.** `en` already has the verses the USCCB prints, where they are known.
+- **Short forms a page leaves out**, since the printed lectionary may have them.
+
+The list is not complete. Part of `en` was in the corpus before the USCCB pages were read, so a difference there has no known
+source and is left as it was. It should be checked against the printed *Lectionary for Mass* for the United States.
