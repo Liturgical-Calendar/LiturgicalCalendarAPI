@@ -9,12 +9,12 @@ use LiturgicalCalendar\Api\Handlers\CalendarHandler;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
 
 /**
- * Pins the rule that a Feast created by a national calendar impedes the memorials of the same day
+ * Pins the rule that a Feast or a Solemnity created by a national calendar impedes the memorials of the same day
  * (Universal Norms on the Liturgical Year, no. 60), as Feasts of the General Roman Calendar already do.
  *
- * Memorials of the General Roman Calendar are created before a national calendar is applied, so a national Feast
+ * Memorials of the General Roman Calendar are created before a national calendar is applied, so a national celebration
  * on their day used to leave them in place: the Martyrs of Gorcum (NL, 9 July) sat beside St Augustine Zhao Rong
- * and companions, and the Dedication of churches whose date is unknown (CA, 22 October) beside St John Paul II.
+ * and companions, and the Dedication of churches whose date is unknown (CA, 22 October until 2024) beside St John Paul II.
  */
 final class CalendarNationalFeastImpedesMemorialsTest extends AbstractHandlerTestCase
 {
@@ -102,11 +102,11 @@ final class CalendarNationalFeastImpedesMemorialsTest extends AbstractHandlerTes
 
     public function testDedicationOfChurchesWhoseDateIsUnknownImpedesStJohnPaulII(): void
     {
-        $litcal = $this->litcalForNation('CA', 2026);
+        $litcal = $this->litcalForNation('CA', 2024);
 
-        self::assertSame(LitGrade::FEAST->value, self::eventWithKey($litcal, 'DedicationUnknown')['grade']);
-        self::assertContains('DedicationUnknown', self::eventKeysOn($litcal, '2026-10-22'));
-        self::assertNotContains('StJohnPaulII', self::eventKeysOn($litcal, '2026-10-22'));
+        self::assertSame(LitGrade::SOLEMNITY->value, self::eventWithKey($litcal, 'DedicationUnknown')['grade']);
+        self::assertContains('DedicationUnknown', self::eventKeysOn($litcal, '2024-10-22'));
+        self::assertNotContains('StJohnPaulII', self::eventKeysOn($litcal, '2024-10-22'));
     }
 
     public function testMemorialKeepsItsDayInTheNationalCalendarWithoutTheFeast(): void

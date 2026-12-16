@@ -74,6 +74,22 @@ Where the OLM makes the change optional (*vel, ad libitum*), the entry records t
 `LentWeekday5Monday` (Year C: Gv 8, 12), `OrdWeekday18Monday` (Year A: Gv 1, 49b) and `OrdWeekday18Tuesday` (Year A: Cf. At 16,
 14b). These six are every entry the OLM and the printed CEI books mark as changing with the Sunday cycle.
 
+### General readings and optional sets in Years B and C
+
+For four celebrations the OLM gives one set of readings for every year (only the gospel changes) and a second set that may be
+used instead (*ad libitum*) in Years B and C. The entries of those years list both, the general reading first:
+
+| entry             | OLM | fields with two sets in Years B and C                    |
+| ----------------- | --- | -------------------------------------------------------- |
+| `HolyFamily`      | 17  | first reading, psalm, second reading, gospel acclamation |
+| `BaptismLord`     | 21  | first reading, psalm, second reading, gospel acclamation |
+| `Ascension`       | 58  | second reading (Year B's own also has a short form)      |
+| `Pentecost` (day) | 63  | second reading, gospel                                   |
+
+The alternatives of one set belong together: `Psalm 128` goes with `Sirach 3`, and `Psalm 105` with `Genesis 15`. The fields do
+not say so, because each lists its alternatives on its own. `LectionaryGeneralReadingsTest` checks that the general set is the one
+of Year A.
+
 ## Psalm numbering convention (#973)
 
 The Psalter is numbered two incompatible ways — Hebrew/Masoretic and Greek/Vulgate — and a locale's
@@ -177,8 +193,33 @@ from the failure count.
 ### Fetching a citation from BibleGet
 
 Every citation names the Hebrew psalm (bare in `en`/`hr`, glossed in `it`/`fr`/`la`, leading in
-`nl`/`es`), and the verse numbers are the same in both numberings. Which of the two numbers a client
-sends depends only on the BibleGet version it queries. Checked against
+`nl`/`es`), and the verse numbers are the same in both numberings. What a client sends depends on the
+BibleGet deployment.
+
+**On the `dev` endpoint, send the psalm as it is cited here.** A single number is read as Hebrew. Of two
+numbers the larger is the Hebrew one, in either order, so `Salmo 88 (89)` and `Psalm 89 (88)` are the same
+psalm, and each Bible edition is queried by its own numbering
+([BibleGet-I-O/endpoint#210](https://github.com/BibleGet-I-O/endpoint/issues/210)). The letter of a half is
+read too, on either number: `Sal 113B (115), 3-4` and `Psalm 115 (113B), 3-4` are both Hebrew 115:3-4
+([BibleGet-I-O/endpoint#303](https://github.com/BibleGet-I-O/endpoint/issues/303)). The rules are in
+BibleGet's wiki, under [Psalms Numbering](https://github.com/BibleGet-I-O/endpoint/wiki/Psalms-Numbering).
+
+**Psalms 116 and 147 cited without verses are the exception.** Each is two psalms in the Vulgate, and such a
+citation means one of them, but BibleGet returns the whole Hebrew psalm. Send the verses of the half:
+
+| `it`, `la`, `fr` | `nl`        | means     | send, for example |
+|------------------|-------------|-----------|-------------------|
+| `114 (116)`      | `116 (114)` | 116:1-9   | `Sal116,1-9`      |
+| `115 (116)`      | `116 (115)` | 116:10-19 | `Sal116,10-19`    |
+| `146 (147)`      | `147 (146)` | 147:1-11  | `Sal147,1-11`     |
+| `147`            |             | 147:12-20 | `Sal147,12-20`    |
+
+`nl` always gives the verses of the second half of 147, and `en` gives the verses of both psalms. `hr`'s bare
+`Ps 116` and `Ps 147` do not say which half is meant: take it from the same entry in `it`. `Ps 147` on the
+first Saturday of Advent, for example, is `Salmo 146 (147)` there, so 147:1-11.
+
+**On a deployment without those changes**, such as v3, send one number only. Which one depends on the Bible
+version. Checked against
 [`query.bibleget.io`](https://query.bibleget.io/v3/metadata.php?query=bibleversions) by fetching
 Hebrew Ps 23 ("The LORD is my shepherd") from each version:
 
@@ -191,8 +232,8 @@ Hebrew Ps 23 ("The LORD is my shepherd") from each version:
 | `DRB`     | en   | Vulgate           | the Vulgate number; its verse numbering is not the lectionary's, so avoid it   |
 | `VGCL`    | la   | Vulgate           | the Vulgate number; its verse numbering is not the lectionary's, so avoid it   |
 
-BibleGet does not read a half letter: in `Sal113B(115),3-4` the `B` is taken for the start of a book
-name and the query fails. Send the Hebrew number alone with the same verses (`Sal115,3-4`), since the
+Such a deployment does not read a half letter: in `Sal113B(115),3-4` the `B` is taken for the start of a
+book name and the query fails. Send the Hebrew number alone with the same verses (`Sal115,3-4`), since the
 halves keep Hebrew 114's and 115's verse numbers.
 
 BibleGet serves no `fr`, `nl` or `hr` Bible. In the aligned range (Ps 1–8, 148–150) there is one number
@@ -347,7 +388,7 @@ data violation, if any of them is relaxed.
 ## Italian: the OLM in `it`, the CEI lectionaries in `it_IT`
 
 Plain `it` follows the *Ordo lectionum Missae* (editio typica altera, 1981), the book every conference's lectionary
-translates. `overrides/it_IT.json` holds the 274 citations that the printed CEI lectionaries give differently, so Italy and
+translates. `overrides/it_IT.json` holds the 295 citations that the printed CEI lectionaries give differently, so Italy and
 its dioceses read exactly what the CEI books print (#1126).
 
 | section                        | printed CEI book                                                 |
@@ -365,6 +406,8 @@ The differences are of these kinds:
 - **`Cf.`**: each file has it where its own book prints it. The CEI books print it more often.
 - **Acclamations of the saints**: the OLM and the CEI book often choose another one. The CEI book prints 44 of them without a
   citation, which is an empty string in `it_IT`.
+- **The optional sets of Years B and C** (see [below](#general-readings-and-optional-sets-in-years-b-and-c)). The CEI books for
+  those years print only the year's own set, without the general readings.
 - **Acclamations the OLM prints without a citation** and the CEI book with one, which are empty in `it`.
 
 What `it` does not change although the two books look different:
@@ -375,9 +418,6 @@ What `it` does not change although the two books look different:
 - **Celebrations the 1981 OLM does not have**, such as the Holy Name of Mary, and memorials it only refers to a Common: `it`
   keeps the CEI book's choice, as `en` and `hr` do.
 - **Shorter forms** the OLM allows in some memorials' readings are not recorded.
-- **Holy Family, Baptism of the Lord, Ascension and Pentecost in Years B and C.** The OLM gives one set of readings for every
-  year and the Year B and C sets as a free choice. The CEI books for those years print only the year's own set, and both
-  files record that one.
 
 `LectionaryItalianCitationFormTest` pins the written form of every citation in both files, and
 `LectionaryItalianOverridesTest` pins an example of each kind of difference.
@@ -432,14 +472,14 @@ corpus held (`1:1,26-31a`, spaced dashes in chapter spans, `Matthew 5,3`) to tha
 
 ## United States: what the USCCB prints, in `en_US`
 
-`overrides/en_US.json` holds 39 citations where the readings on the USCCB's site (bible.usccb.org) cover other verses than the
+`overrides/en_US.json` holds 42 citations where the readings on the USCCB's site (bible.usccb.org) cover other verses than the
 OLM. Each was copied from a USCCB page when `en` was first filled from that site (#1072). `en` had kept those values, and now has
 the OLM's. Three are inferred: the gospels of Tuesday of week 1, Thursday of week 9 and Monday of week 10 are the same in Year II
 as in Year I, where the page was read.
 
 - **Verses**: for example `Luke 6:12-16` for Sts Simon and Jude, where the OLM reads to verse 19.
 - **Parts of verses**: `Mark 12:28-34`, where the OLM has `12:28b-34`.
-- **A short form** of the second reading of the 21st Sunday, Year B.
+- **A short form** of the second reading of the 21st Sunday, Year B, and of the Holy Family (`Colossians 3:12-17`), all years.
 - **The Second Sunday of Lent**: the acclamation is cited (`Cf. Matthew 17:5`) and the OLM prints it without a citation.
 
 These are not recorded as differences:
@@ -465,3 +505,17 @@ accusative (`Matthæum`, `I Corinthios`), the others as the title of the book gi
 - An acclamation stays empty where the OLM prints the text without a citation, as in the other languages.
 - The 22 celebrations added by the Missal of 2002 and its 2008 reprint, and those added by later decrees, are not in the OLM.
   They have no Latin citations until a Latin source for them is consulted.
+
+## French and Dutch: the *Ordo lectionum Missae*
+
+`fr.json` and `nl.json` hold the citations of the OLM too, converted from `it.json` in the same way as Latin, with the OLM's
+punctuation and the psalm form of each language. `LectionaryFrenchDutchCorpusTest` compares every citation with `it`.
+
+- **Book names.** French uses the usual names (`Siracide`, where the AELF announces "Ben Sira le Sage"), and `Qohèleth` as the
+  AELF spells it. Dutch uses the spelling of the Dutch lectionary (`Matteüs`, `1 Korintiërs`, `1 Tessalonicenzen`, `Sirach`),
+  as printed on the site cited in the psalm table above. Dutch had Latin book names until then (#1117).
+- **Verse numbers** are those of modern Bibles, as in `it`: `Genèse 32, 23-33`, where Latin has `Genesis 32, 22-32`.
+- **Psalm 147** has its verses in every Dutch entry, because the bare number would not say which half of the Hebrew psalm is meant.
+- The celebrations added after 1981 are empty, as in Latin.
+- The French and Dutch lectionaries themselves have not been compared. Where they print another citation than the OLM, it
+  belongs in `overrides/` (for example `fr_FR.json`).

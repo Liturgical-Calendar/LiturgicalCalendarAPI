@@ -188,6 +188,15 @@ final class CalendarHandler extends AbstractHandler
     /** @var string[] */
     private array $Messages = [];
 
+    /**
+     * The year from which the Immaculate Heart of Mary is an obligatory memorial.
+     *
+     * The decree of the Congregation for Divine Worship of 1 January 1996 (Prot. 2376/95/L, Notitiae 32 [1996] 654-656)
+     * entered it in the General Roman Calendar as an obligatory memorial, "loco memoriae ad libitum";
+     * from 1970 until then it was an optional memorial.
+     */
+    private const IMMACULATE_HEART_OBLIGATORY_SINCE = 1996;
+
     private const ONLY_USEFUL_HEADERS = [
         'Accept',
         'Accept-Language',
@@ -2669,7 +2678,9 @@ final class CalendarHandler extends AbstractHandler
      */
     private function calculateMemorials(LitGrade $grade = LitGrade::MEMORIAL, string $missal = RomanMissal::EDITIO_TYPICA_1970): void
     {
-        if ($missal === RomanMissal::EDITIO_TYPICA_1970 && $grade === LitGrade::MEMORIAL) {
+        // The Immaculate Heart of Mary is created with the obligatory memorials from 1996,
+        // and with the optional memorials before then, when it was an optional memorial
+        if ($missal === RomanMissal::EDITIO_TYPICA_1970 && $grade === $this->immaculateHeartGrade()) {
             $this->createImmaculateHeart();
         }
 
@@ -2761,6 +2772,54 @@ final class CalendarHandler extends AbstractHandler
                 $message,
                 $propriumDeSanctisEvent->grade->i18n($this->CalendarParams->Locale, false),
                 $propriumDeSanctisEvent->name,
+                $this->CalendarParams->Year
+            );
+        }
+    }
+
+    /**
+     * Reduces a memorial or optional memorial of a national or wider-region calendar to a Commemoration
+     * when it falls between 17 Dec. and 24 Dec., during the Octave of Christmas, or on a weekday of Lent,
+     * as {@see CalendarHandler::reduceMemorialsInAdventLentToCommemoration()} does for the General Roman Calendar
+     * (Table of Liturgical Days, no. 12; GIRM 355a).
+     *
+     * It is called after a national or wider-region calendar has created a liturgical event or changed its grade,
+     * and does nothing if the event is not in the calendar, is not a memorial or optional memorial,
+     * or does not fall on one of those weekdays.
+     *
+     * @param string $eventKey The event key of the liturgical event to check.
+     */
+    private function reduceRegionalOrNationalMemorialInAdventLentToCommemoration(string $eventKey): void
+    {
+        $litEvent = $this->Cal->getLiturgicalEvent($eventKey);
+        if (null === $litEvent) {
+            return;
+        }
+
+        if ($litEvent->grade !== LitGrade::MEMORIAL && $litEvent->grade !== LitGrade::MEMORIAL_OPT) {
+            return;
+        }
+
+        // LiturgicalEventCollection::inWeekdaysAdventChristmasLent() also counts the weekdays of Christmas time from 2 January,
+        // which are not privileged: by the time national calendars are applied they are already in the calendar,
+        // so of the Christmas weekdays only those of the Octave, in December, are checked here
+        $date                = $litEvent->date;
+        $inOctaveOfChristmas = (int) $date->format('n') === 12 && $this->Cal->inWeekdaysChristmas($date);
+        if ($this->Cal->inWeekdaysAdventAfterDec17($date) || $inOctaveOfChristmas || $this->Cal->inWeekdaysLent($date)) {
+            $grade = $litEvent->grade;
+            $this->Cal->setProperty($eventKey, 'grade', LitGrade::COMMEMORATION);
+            /**translators:
+             * 1. Grade or rank of the liturgical event
+             * 2. Name of the liturgical event
+             * 3. Requested calendar year
+             */
+            $message          = _(
+                'The %1$s \'%2$s\' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year %3$d, rank reduced to Commemoration.'
+            );
+            $this->Messages[] = sprintf(
+                $message,
+                $grade->i18n($this->CalendarParams->Locale, false),
+                $litEvent->name,
                 $this->CalendarParams->Year
             );
         }
@@ -2974,6 +3033,12 @@ final class CalendarHandler extends AbstractHandler
         //IMMACULATEHEART: in years when the memorial of the Immaculate Heart of Mary coincides with another obligatory memorial,
         //as happened in 2014 [ 28 June, Saint Irenaeus ] and 2015 [ 13 June, Saint Anthony of Padua ], both must be considered optional for that year
         //source: https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000630_memoria-immaculati-cordis-mariae-virginis_lt.html
+        //This applies only while the Immaculate Heart is an obligatory memorial, that is from 1996:
+        //before then it is an optional memorial, and it simply gives way to an obligatory memorial on the same day
+        if ($this->CalendarParams->Year < self::IMMACULATE_HEART_OBLIGATORY_SINCE) {
+            return false;
+        }
+
         $ImmaculateHeart = $this->Cal->getLiturgicalEvent('ImmaculateHeart');
         if ($ImmaculateHeart !== null) {
             if ($propriumDeSanctisEvent->grade === LitGrade::MEMORIAL) {
@@ -3469,8 +3534,24 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
-     * Creates the memorial of the Immaculate Heart of Mary, if it does not fall on a Solemnity or Feast.
-     * If it does not, we check if it coincides with another obligatory memorial in which case both are reduced to optional memorials.
+     * The grade of the Immaculate Heart of Mary in the requested year:
+     * an optional memorial until 1995, an obligatory memorial from 1996.
+     *
+     * @return LitGrade
+     */
+    private function immaculateHeartGrade(): LitGrade
+    {
+        return $this->CalendarParams->Year >= self::IMMACULATE_HEART_OBLIGATORY_SINCE
+            ? LitGrade::MEMORIAL
+            : LitGrade::MEMORIAL_OPT;
+    }
+
+    /**
+     * Creates the memorial of the Immaculate Heart of Mary, if it does not fall on a Solemnity, Feast or Memorial.
+     * From 1996, when it is an obligatory memorial, a coincidence with another obligatory memorial is handled
+     * by {@see CalendarHandler::checkImmaculateHeartCoincidence()}, which reduces both to optional memorials.
+     * Before 1996 it is an optional memorial, created with the other optional memorials, and it gives way
+     * to an obligatory memorial on the same day.
      *
      * @return void
      *
@@ -3478,16 +3559,21 @@ final class CalendarHandler extends AbstractHandler
      */
     private function createImmaculateHeart()
     {
+        //Immaculate Heart of Mary fixed on the Saturday following the second Sunday after Pentecost
+        //( see Calendarium Romanum Generale in Missale Romanum Editio Typica 1970 )
+        //Pentecost = Utilities::calcGregEaster( $this->CalendarParams->Year )->add( new \DateInterval( 'P'.( 7*7 ).'D' ) )
+        //Second Sunday after Pentecost = Utilities::calcGregEaster( $this->CalendarParams->Year )->add( new \DateInterval( 'P'.( 7*9 ).'D' ) )
+        //Following Saturday = Utilities::calcGregEaster( $this->CalendarParams->Year )->add( new \DateInterval( 'P'.( 7*9+6 ).'D' ) )
         $this->PropriumDeTempore['ImmaculateHeart']->setDate(Utilities::calcGregEaster($this->CalendarParams->Year)->add(new \DateInterval('P' . ( 7 * 9 + 6 ) . 'D')));
-        if ($this->Cal->notInSolemnitiesFeastsOrMemorials($this->PropriumDeTempore['ImmaculateHeart']->date)) {
-            //Immaculate Heart of Mary fixed on the Saturday following the second Sunday after Pentecost
-            //( see Calendarium Romanum Generale in Missale Romanum Editio Typica 1970 )
-            //Pentecost = Utilities::calcGregEaster( $this->CalendarParams->Year )->add( new \DateInterval( 'P'.( 7*7 ).'D' ) )
-            //Second Sunday after Pentecost = Utilities::calcGregEaster( $this->CalendarParams->Year )->add( new \DateInterval( 'P'.( 7*9 ).'D' ) )
-            //Following Saturday = Utilities::calcGregEaster( $this->CalendarParams->Year )->add( new \DateInterval( 'P'.( 7*9+6 ).'D' ) )
+        $immaculateHeart = $this->PropriumDeTempore['ImmaculateHeart'];
+        if ($immaculateHeart->grade !== $this->immaculateHeartGrade()) {
+            $immaculateHeart = $immaculateHeart->withGrade($this->immaculateHeartGrade());
+        }
+
+        if ($this->Cal->notInSolemnitiesFeastsOrMemorials($immaculateHeart->date)) {
             $this->Cal->addLiturgicalEvent(
                 'ImmaculateHeart',
-                LiturgicalEvent::fromObject($this->PropriumDeTempore['ImmaculateHeart'])
+                LiturgicalEvent::fromObject($immaculateHeart)
             );
 
             //In years when this memorial coincides with another obligatory memorial, as happened in 2014 [ 28 June, Saint Irenaeus ] and 2015 [ 13 June, Saint Anthony of Padua ],
@@ -3495,7 +3581,7 @@ final class CalendarHandler extends AbstractHandler
             //source: https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000630_memoria-immaculati-cordis-mariae-virginis_lt.html
             //This is taken care of in the next code cycle, see tag IMMACULATEHEART: in the code comments ahead
         } else {
-            $this->handleCoincidence($this->PropriumDeTempore['ImmaculateHeart'], RomanMissal::EDITIO_TYPICA_1970);
+            $this->handleCoincidence($immaculateHeart, RomanMissal::EDITIO_TYPICA_1970);
         }
     }
 
@@ -3992,6 +4078,7 @@ final class CalendarHandler extends AbstractHandler
                 return $this->Cal->notInSolemnitiesOrFeasts($liturgicalEvent->date);
                 //however we still have to handle possible coincidences with another memorial
             case LitGrade::FEAST:
+            case LitGrade::FEAST_LORD:
                 return $this->Cal->notInSolemnities($liturgicalEvent->date);
                 //however we still have to handle possible coincidences with another feast
             case LitGrade::SOLEMNITY:
@@ -4016,6 +4103,8 @@ final class CalendarHandler extends AbstractHandler
                 return $this->Cal->notInMemorials($liturgicalEvent->date);
             case LitGrade::FEAST:
                 return $this->Cal->notInFeasts($liturgicalEvent->date);
+            case LitGrade::FEAST_LORD:
+                return $this->Cal->notInFeastsLord($liturgicalEvent->date);
             case LitGrade::SOLEMNITY:
                 return $this->Cal->notInSolemnities($liturgicalEvent->date);
         }
@@ -4059,11 +4148,12 @@ final class CalendarHandler extends AbstractHandler
                 $this->Cal->addLiturgicalEvent($liturgicalEvent->event_key, $newLitEvent);
                 break;
             case LitGrade::FEAST:
+            case LitGrade::FEAST_LORD:
                 //there seems to be a coincidence with a different Feast on the same day!
                 //what should we do about this? perhaps move one of them?
                 $coincidingLiturgicalEvents = $this->Cal->getCalEventsFromDate($liturgicalEvent->date);
-                $coincidingFeasts           = array_filter($coincidingLiturgicalEvents, function ($el) {
-                    return $el->grade === LitGrade::FEAST;
+                $coincidingFeasts           = array_filter($coincidingLiturgicalEvents, function ($el) use ($liturgicalEvent) {
+                    return $el->grade === $liturgicalEvent->grade;
                 });
                 foreach ($coincidingFeasts as $key => $value) {
                     $this->Messages[] = '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> '
@@ -4157,6 +4247,34 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
+     * Removes the Feasts that fall on the date of a Feast of the Lord that is about to be created.
+     *
+     * A Feast of the Lord takes precedence over the other Feasts, as it does when the engine itself places one
+     * ({@see CalendarHandler::calculateFeastsMarySaints()}).
+     *
+     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $feastOfTheLord
+     * @return void
+     */
+    private function suppressFeastsImpededByFeastOfTheLord(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $feastOfTheLord): void
+    {
+        foreach ($this->Cal->getCalEventsFromDate($feastOfTheLord->date) as $key => $impededEvent) {
+            if ($impededEvent->grade !== LitGrade::FEAST) {
+                continue;
+            }
+            $this->Messages[] = sprintf(
+                /**translators: 1. Grade of the superseded event, 2. Name of the superseded event, 3. Grade of the superseding event, 4. Name of the superseding event, 5. Requested calendar year */
+                _('The %1$s \'%2$s\' is superseded by the %3$s \'%4$s\' in the year %5$d.'),
+                $impededEvent->grade->i18n($this->CalendarParams->Locale, false),
+                '<i>' . $impededEvent->name . '</i>',
+                $feastOfTheLord->grade->i18n($this->CalendarParams->Locale, false),
+                '<i>' . $feastOfTheLord->name . '</i>',
+                $this->CalendarParams->Year
+            );
+            $this->Cal->removeLiturgicalEvent($key);
+        }
+    }
+
+    /**
      * Creates a new regional or national liturgical event and adds it to the calendar.
      *
      * @param LitCalItem $litEvent The row from the database containing the information about the liturgical event
@@ -4173,8 +4291,12 @@ final class CalendarHandler extends AbstractHandler
             && $liturgicalEvent->strtotime !== ''
         ) {
             /** @var LitCalItemCreateNewMobile $liturgicalEvent */
-            $strtotime = $liturgicalEvent->strtotime . ' ' . $this->CalendarParams->Year;
-            $liturgicalEvent->setDate(new DateTime($strtotime, new \DateTimeZone('UTC')));
+            $mobileEventDate = $this->interpretStrtotime($liturgicalEvent);
+            if (false === $mobileEventDate) {
+                // interpretStrtotime() has already added a message that explains why.
+                return;
+            }
+            $liturgicalEvent->setDate($mobileEventDate);
         } elseif (
             property_exists($liturgicalEvent, 'month')
             && property_exists($liturgicalEvent, 'day')
@@ -4226,10 +4348,18 @@ final class CalendarHandler extends AbstractHandler
 
         if ($this->liturgicalEventCanBeCreated($liturgicalEvent)) {
             if ($this->liturgicalEventDoesNotCoincide($liturgicalEvent)) {
+                if ($liturgicalEvent->grade === LitGrade::FEAST_LORD) {
+                    $this->suppressFeastsImpededByFeastOfTheLord($liturgicalEvent);
+                }
                 $newLitEvent = LiturgicalEvent::fromObject($liturgicalEvent);
                 $this->Cal->addLiturgicalEvent($liturgicalEvent->event_key, $newLitEvent);
             } else {
                 $this->handleLiturgicalEventCreationWithCoincidence($liturgicalEvent);
+                if ($liturgicalEvent->grade === LitGrade::FEAST_LORD) {
+                    // The message about the coincidence does not say which of the two was left out.
+                    $this->reportLiturgicalEventNotAdded($liturgicalEvent, $dateStr);
+                    return;
+                }
             }
 
             // TODO: if we are only creating new liturgical events here,
@@ -4269,21 +4399,36 @@ final class CalendarHandler extends AbstractHandler
                 $infoSource,
                 $this->CalendarParams->Year
             );
+
+            // Once the liturgical event has been created, a memorial that falls on a privileged weekday is reduced to a commemoration
+            $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($liturgicalEvent->event_key);
         } else {
-            $this->Messages[] = sprintf(
-                /**translators:
-                 * 1. Grade or rank of the liturgical event
-                 * 2. Name of the liturgical event
-                 * 3. Date of the liturgical event (localized date for fixed events, or mobile date expression for some mobile events)
-                 * 4. Requested calendar year
-                 */
-                _('The %1$s \'%2$s\' was not added to the calendar on %3$s because it conflicts with an existing liturgical event in the year %4$d.'),
-                $liturgicalEvent->grade->i18n($this->CalendarParams->Locale, false),
-                $liturgicalEvent->name,
-                $dateStr,
-                $this->CalendarParams->Year
-            );
+            $this->reportLiturgicalEventNotAdded($liturgicalEvent, $dateStr);
         }
+    }
+
+    /**
+     * Adds a message that says that a regional or national liturgical event was left out of the calendar.
+     *
+     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent
+     * @param string $dateStr the date, as it is shown in the messages about this event
+     * @return void
+     */
+    private function reportLiturgicalEventNotAdded(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent, string $dateStr): void
+    {
+        $this->Messages[] = sprintf(
+            /**translators:
+             * 1. Grade or rank of the liturgical event
+             * 2. Name of the liturgical event
+             * 3. Date of the liturgical event (localized date for fixed events, or mobile date expression for some mobile events)
+             * 4. Requested calendar year
+             */
+            _('The %1$s \'%2$s\' was not added to the calendar on %3$s because it conflicts with an existing liturgical event in the year %4$d.'),
+            $liturgicalEvent->grade->i18n($this->CalendarParams->Locale, false),
+            $liturgicalEvent->name,
+            $dateStr,
+            $this->CalendarParams->Year
+        );
     }
 
     /**
@@ -4322,6 +4467,7 @@ final class CalendarHandler extends AbstractHandler
                                 $this->Cal->setProperty($liturgicalEvent->event_key, 'grade', $liturgicalEvent->grade);
                             }
                             $this->Cal->setProperty($liturgicalEvent->event_key, 'name', $liturgicalEvent->name);
+                            $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($liturgicalEvent->event_key);
                         } else {
                             $this->handleMissingPatronEvent($litEventItem);
                         }
@@ -4404,6 +4550,7 @@ final class CalendarHandler extends AbstractHandler
                                         $this->CalendarParams->Year
                                     );
                                     $this->Cal->setProperty($liturgicalEvent->event_key, 'grade', $liturgicalEvent->grade);
+                                    $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($liturgicalEvent->event_key);
                                 } else {
                                     $this->Messages[] = sprintf(
                                         /**translators:
@@ -4585,6 +4732,7 @@ final class CalendarHandler extends AbstractHandler
                                 //$propriumDeSanctisEvent->type = LitEventType::FIXED;
                                 $litEvent = LiturgicalEvent::fromObject($propriumDeSanctisEvent);
                                 $this->Cal->addLiturgicalEvent($propriumDeSanctisEvent->event_key, $litEvent);
+                                $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($propriumDeSanctisEvent->event_key);
                             } else {
                                 $coincidingLiturgicalEvent = $this->Cal->determineSundaySolemnityOrFeast($currentLitEventDate, $propriumDeSanctisEvent->event_key);
                                 $this->Messages[]          = sprintf(
@@ -4881,10 +5029,10 @@ final class CalendarHandler extends AbstractHandler
      * If the strtotime object is invalid, or if the liturgical event that it is relative to does not exist,
      * an error message will be added to the Messages array and false will be returned.
      *
-     * @param DiocesanLitCalItemCreateNewMobile $mobileLiturgicalEvent the unit of data for the mobile liturgical event from the JSON file
+     * @param LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewMobile $mobileLiturgicalEvent the unit of data for the mobile liturgical event from the JSON file
      * @return DateTime|false the date of the mobile liturgical event, or false if there was an error
      */
-    private function handleMobileEventRelativeToLiturgicalEvent(DiocesanLitCalItemCreateNewMobile $mobileLiturgicalEvent): DateTime|false
+    private function handleMobileEventRelativeToLiturgicalEvent(LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewMobile $mobileLiturgicalEvent): DateTime|false
     {
         /** @var RelativeLiturgicalDate $strtotime */
         $strtotime = $mobileLiturgicalEvent->strtotime;
@@ -4926,10 +5074,10 @@ final class CalendarHandler extends AbstractHandler
      * Since however PHP's strtotime function does not handle strings such as "wednesday after March 12",
      * we create our own logic to parse this kind of string and handle it accordingly.
      *
-     * @param DiocesanLitCalItemCreateNewMobile $mobileLiturgicalEvent the row containing data for the mobile liturgical event from the JSON file
+     * @param LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewMobile $mobileLiturgicalEvent the row containing data for the mobile liturgical event from the JSON file
      * @return DateTime the date of the mobile liturgical event, or false if there was an error
      */
-    private function handleMobileEventRelativeToCalendarDate(DiocesanLitCalItemCreateNewMobile $mobileLiturgicalEvent): DateTime|false
+    private function handleMobileEventRelativeToCalendarDate(LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewMobile $mobileLiturgicalEvent): DateTime|false
     {
         /** @var string $strtotime */
         $strtotime = $mobileLiturgicalEvent->strtotime;
@@ -4975,15 +5123,25 @@ final class CalendarHandler extends AbstractHandler
      *
      * If the 'strtotime' property is invalid, an error message will be added to the Messages array and false will be returned.
      *
-     * @param DiocesanLitCalItemCreateNewMobile $liturgicalEvent An item from a collection of liturgical events, containing data for the mobile liturgical event from the JSON file
+     * @param LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewMobile $liturgicalEvent An item from a collection of liturgical events, containing data for the mobile liturgical event from the JSON file
      * @return DateTime|false The date of the mobile liturgical event, or false if there was an error
      */
-    private function interpretStrtotime(DiocesanLitCalItemCreateNewMobile $liturgicalEvent): DateTime|false
+    private function interpretStrtotime(LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewMobile $liturgicalEvent): DateTime|false
     {
         if ($liturgicalEvent->strtotime instanceof RelativeLiturgicalDate) {
             return $this->handleMobileEventRelativeToLiturgicalEvent($liturgicalEvent);
         } elseif (gettype($liturgicalEvent->strtotime) === 'string') {
-            return $this->handleMobileEventRelativeToCalendarDate($liturgicalEvent);
+            try {
+                return $this->handleMobileEventRelativeToCalendarDate($liturgicalEvent);
+            } catch (\DateMalformedStringException) {
+                $this->Messages[] = sprintf(
+                    /**translators: Do not translate 'strtotime'! 1. Name of the mobile liturgical event being created, 2. Value of the 'strtotime' property */
+                    _('Cannot create mobile liturgical event \'%1$s\': the \'strtotime\' property with value \'%2$s\' is not a valid date expression.'),
+                    $liturgicalEvent->name,
+                    $liturgicalEvent->strtotime
+                );
+                return false;
+            }
         } else {
             $this->Messages[] = sprintf(
                 /**translators: Do not translate 'strtotime'! 1. Name of the mobile liturgical event being created */
@@ -5064,6 +5222,7 @@ final class CalendarHandler extends AbstractHandler
                     }
                     **/
                 }
+                // When the date is false, interpretStrtotime() has already added a message that explains why.
                 if ($currentLitEventDate !== false) {
                     $liturgicalEvent->setDate($currentLitEventDate);
                     if ($liturgicalEvent->grade->value > LitGrade::FEAST->value) {
@@ -5113,8 +5272,6 @@ final class CalendarHandler extends AbstractHandler
                             $this->CalendarParams->Year
                         );
                     }
-                } else {
-                    throw new \Exception('Unable to create DateTime object for LiturgicalEvent: ' . $liturgicalEvent->name);
                 }
             }
         }

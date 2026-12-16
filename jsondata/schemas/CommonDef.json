@@ -8143,6 +8143,20 @@
                 "VA"
             ]
         },
+        "MobileDate": {
+            "title": "Mobile Date",
+            "description": "the date of a moveable celebration in a calendar's source data: either a PHP strtotime expression such as `fourth thursday of november`, a weekday before or after a calendar date such as `wednesday after March 12`, or an object giving a weekday before or after another celebration",
+            "oneOf": [
+                {
+                    "type": "string",
+                    "description": "supports PHP strtotime string format",
+                    "minLength": 1
+                },
+                {
+                    "$ref": "#/definitions/RelativeDateObject"
+                }
+            ]
+        },
         "RelativeDateObject": {
             "type": "object",
             "title": "Relative Date Object",

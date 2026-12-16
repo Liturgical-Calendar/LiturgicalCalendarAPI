@@ -58,10 +58,10 @@
         }
     },
     "HolyFamily": {
-        "first_reading": "1 Samuele 1, 20-22.24-28",
-        "responsorial_psalm": "Salmo 83 (84)",
-        "second_reading": "1 Giovanni 3, 1-2.21-24",
-        "gospel_acclamation": "Cf. Atti 16, 14b",
+        "first_reading": "Siracide 3, 3-7.14-17a|1 Samuele 1, 20-22.24-28",
+        "responsorial_psalm": "Salmo 127 (128)|Salmo 83 (84)",
+        "second_reading": "Colossesi 3, 12-21|1 Giovanni 3, 1-2.21-24",
+        "gospel_acclamation": "Colossesi 3, 15a.16a|Cf. Atti 16, 14b",
         "gospel": "Luca 2, 41-52"
     },
     "MaryMotherOfGod": {
@@ -86,10 +86,10 @@
         "gospel": "Matteo 2, 1-12"
     },
     "BaptismLord": {
-        "first_reading": "Isaia 40, 1-5.9-11",
-        "responsorial_psalm": "Salmo 103 (104)",
-        "second_reading": "Tito 2, 11-14; 3, 4-7",
-        "gospel_acclamation": "Cf. Luca 3, 16",
+        "first_reading": "Isaia 42, 1-4.6-7|Isaia 40, 1-5.9-11",
+        "responsorial_psalm": "Salmo 28 (29)|Salmo 103 (104)",
+        "second_reading": "Atti 10, 34-38|Tito 2, 11-14; 3, 4-7",
+        "gospel_acclamation": "Cf. Marco 9, 7|Cf. Luca 3, 16",
         "gospel": "Luca 3, 15-16.21-22"
     },
     "OrdSunday2": {
@@ -461,7 +461,7 @@
     "Ascension": {
         "first_reading": "Atti 1, 1-11",
         "responsorial_psalm": "Salmo 46 (47)",
-        "second_reading": "Ebrei 9, 24-28; 10, 19-23",
+        "second_reading": "Efesini 1, 17-23|Ebrei 9, 24-28; 10, 19-23",
         "gospel_acclamation": "Matteo 28, 19a.20b",
         "gospel": "Luca 24, 46-53"
     },
@@ -476,9 +476,9 @@
         "day": {
             "first_reading": "Atti 2, 1-11",
             "responsorial_psalm": "Salmo 103 (104)",
-            "second_reading": "Romani 8, 8-17",
+            "second_reading": "1 Corinzi 12, 3b-7.12-13|Romani 8, 8-17",
             "gospel_acclamation": "",
-            "gospel": "Giovanni 14, 15-16.23b-26"
+            "gospel": "Giovanni 20, 19-23|Giovanni 14, 15-16.23b-26"
         }
     },
     "Trinity": {
