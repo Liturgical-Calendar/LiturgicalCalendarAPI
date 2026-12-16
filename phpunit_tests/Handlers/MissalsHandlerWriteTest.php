@@ -586,9 +586,9 @@ final class MissalsHandlerWriteTest extends AbstractHandlerTestCase
     {
         $key = $this->keyDeclaredOnlyBy(RomanMissal::EDITIO_TYPICA_1970);
         self::assertArrayHasKey($key, $this->sidecar(JsonData::LECTIONARY_SAINTS_FOLDER->path() . '/en.json'));
-        // A sparse override of the entry (#1126), the only one in its file, would be left an orphan.
+        // A sparse override of the entry (#1126), here the only one in its file, would be left an orphan.
         $overrides = JsonData::LECTIONARY_SAINTS_FOLDER->path() . '/overrides';
-        mkdir($overrides);
+        self::assertDirectoryExists($overrides);
         file_put_contents($overrides . '/it_IT.json', json_encode([$key => ['gospel' => 'x']], JSON_THROW_ON_ERROR));
 
         $body = $this->write('DELETE', RomanMissal::EDITIO_TYPICA_1970, $key);

@@ -46,8 +46,8 @@
     "AdventWeekday1Saturday": {
         "first_reading": "Isaia 30, 19-21.23-26",
         "responsorial_psalm": "Salmo 146 (147)",
-        "gospel_acclamation": "Cf. Isaia 33, 22",
-        "gospel": "Matteo 9, 35-38 - 10, 1.6-8"
+        "gospel_acclamation": "Isaia 33, 22",
+        "gospel": "Matteo 9, 35 - 10, 1.6-8"
     },
     "AdventWeekday2Monday": {
         "first_reading": "Isaia 35, 1-10",
@@ -86,7 +86,7 @@
         "gospel": "Matteo 17, 10-13"
     },
     "AdventWeekday3Monday": {
-        "first_reading": "Numeri 24, 2-7.15-17b",
+        "first_reading": "Numeri 24, 2-7.15-17a",
         "responsorial_psalm": "Salmo 24 (25)",
         "gospel_acclamation": "Salmo 84 (85), 8",
         "gospel": "Matteo 21, 23-27"
@@ -100,13 +100,13 @@
     "AdventWeekday3Wednesday": {
         "first_reading": "Isaia 45, 6b-8.18.21b-25",
         "responsorial_psalm": "Salmo 84 (85)",
-        "gospel_acclamation": "Cf. Isaia 40, 9-10",
+        "gospel_acclamation": "Isaia 40, 9-10",
         "gospel": "Luca 7, 19-23"
     },
     "AdventWeekday3Thursday": {
         "first_reading": "Isaia 54, 1-10",
         "responsorial_psalm": "Salmo 29 (30)",
-        "gospel_acclamation": "Cf. Luca 3, 4.6",
+        "gospel_acclamation": "Luca 3, 4.6",
         "gospel": "Luca 7, 24-30"
     },
     "AdventWeekday3Friday": {
@@ -140,16 +140,16 @@
         "gospel": "Luca 1, 26-38"
     },
     "AdventWeekdayDec21": {
-        "first_reading": "Cantico 2, 8-14|Sofonia 3, 14-17",
+        "first_reading": "Cantico 2, 8-14|Sofonia 3, 14-18a",
         "responsorial_psalm": "Salmo 32 (33)",
         "gospel_acclamation": "",
         "gospel": "Luca 1, 39-45"
     },
     "AdventWeekdayDec22": {
         "first_reading": "1 Samuele 1, 24-28",
-        "responsorial_psalm": "1 Samuele 2, 1.4-8",
+        "responsorial_psalm": "1 Samuele 2, 1.4-7.8abcd",
         "gospel_acclamation": "",
-        "gospel": "Luca 1, 46-55"
+        "gospel": "Luca 1, 46-56"
     },
     "AdventWeekdayDec23": {
         "first_reading": "Malachia 3, 1-4.23-24",

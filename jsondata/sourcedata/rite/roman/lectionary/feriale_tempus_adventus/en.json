@@ -3,19 +3,19 @@
         "year_a": {
             "first_reading": "Isaiah 4:2-6",
             "responsorial_psalm": "Psalm 122:1-2, 3-4b, 4cd-5, 6-7, 8-9",
-            "gospel_acclamation": "Psalm 80:4",
+            "gospel_acclamation": "Cf. Psalm 80:4",
             "gospel": "Matthew 8:5-11"
         },
         "year_b": {
             "first_reading": "Isaiah 2:1-5",
             "responsorial_psalm": "Psalm 122:1-2, 3-4b, 4cd-5, 6-7, 8-9",
-            "gospel_acclamation": "Psalm 80:4",
+            "gospel_acclamation": "Cf. Psalm 80:4",
             "gospel": "Matthew 8:5-11"
         },
         "year_c": {
             "first_reading": "Isaiah 2:1-5",
             "responsorial_psalm": "Psalm 122:1-2, 3-4b, 4cd-5, 6-7, 8-9",
-            "gospel_acclamation": "Psalm 80:4",
+            "gospel_acclamation": "Cf. Psalm 80:4",
             "gospel": "Matthew 8:5-11"
         }
     },
@@ -70,7 +70,7 @@
     "AdventWeekday2Thursday": {
         "first_reading": "Isaiah 41:13-20",
         "responsorial_psalm": "Psalm 145:1, 9, 10-11, 12-13ab",
-        "gospel_acclamation": "Isaiah 45:8",
+        "gospel_acclamation": "Cf. Isaiah 45:8",
         "gospel": "Matthew 11:11-15"
     },
     "AdventWeekday2Friday": {

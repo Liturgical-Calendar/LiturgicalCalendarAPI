@@ -440,7 +440,7 @@
     "OrdWeekday13Tuesday": {
         "first_reading": "Post 19,15-29",
         "responsorial_psalm": "Ps 26",
-        "gospel_acclamation": "Usp. Ps 130,5",
+        "gospel_acclamation": "Ps 130,5",
         "gospel": "Mt 8,23-27"
     },
     "OrdWeekday13Wednesday": {
@@ -615,7 +615,7 @@
         "year_a": {
             "first_reading": "Br 11,4b-15",
             "responsorial_psalm": "Ps 81",
-            "gospel_acclamation": "Iv 1,49b",
+            "gospel_acclamation": "Mt 4,4b",
             "gospel": "Mt 14,22-36"
         },
         "year_b": {
@@ -635,7 +635,7 @@
         "year_a": {
             "first_reading": "Br 12,1-13",
             "responsorial_psalm": "Ps 51",
-            "gospel_acclamation": "Usp. Dj 16,14b",
+            "gospel_acclamation": "Iv 1,49b",
             "gospel": "Mt 15,1-2.10-14"
         },
         "year_b": {

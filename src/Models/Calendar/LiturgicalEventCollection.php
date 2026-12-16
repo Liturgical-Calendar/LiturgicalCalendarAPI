@@ -1467,7 +1467,8 @@ final class LiturgicalEventCollection
                     }
                 } elseif ($litEvent->common instanceof LitCommons) {
                     $commonsReadings = new ReadingsCommons($litEvent->common);
-                    $litEvent->setReadings($commonsReadings);
+                    // With no Common to refer to either (the Immaculate Heart of Mary), the readings are blank.
+                    $litEvent->setReadings('' === $commonsReadings->jsonSerialize() ? ReadingsFerial::blank() : $commonsReadings);
                 } else {
                     throw new \InvalidArgumentException('No readings found or able to be set for liturgical event: ' . $litEvent->event_key);
                 }

@@ -1,0 +1,46 @@
+{
+    "LentWeekday1Wednesday": {
+        "gospel_acclamation": "Cf. Gioele 2, 12-13"
+    },
+    "LentWeekday1Friday": {
+        "gospel_acclamation": "Cf. Ezechiele 18, 31a"
+    },
+    "LentWeekday2Tuesday": {
+        "gospel_acclamation": "Cf. Ezechiele 18, 31a"
+    },
+    "LentWeekday2Wednesday": {
+        "gospel_acclamation": "Cf. Giovanni 8, 12"
+    },
+    "LentWeekday2Friday": {
+        "gospel_acclamation": "Cf. Giovanni 3, 16"
+    },
+    "LentWeekday3Tuesday": {
+        "gospel_acclamation": "Cf. Gioele 2, 12-13"
+    },
+    "LentWeekday3Thursday": {
+        "gospel_acclamation": "Cf. Gioele 2, 12-13"
+    },
+    "LentWeekday4Wednesday": {
+        "gospel_acclamation": "Cf. Giovanni 11, 25a.26"
+    },
+    "LentWeekday4Thursday": {
+        "gospel_acclamation": "Cf. Giovanni 3, 16"
+    },
+    "LentWeekday4Friday": {
+        "gospel_acclamation": "Cf. Matteo 4, 4b"
+    },
+    "LentWeekday5Monday": {
+        "year_c": {
+            "gospel_acclamation": "Giovanni 8, 12"
+        }
+    },
+    "LentWeekday5Tuesday": {
+        "gospel_acclamation": "Giovanni 3, 16"
+    },
+    "LentWeekday5Wednesday": {
+        "first_reading": "Daniele 3, 14-20.46.50.91-92.95"
+    },
+    "LentWeekday5Saturday": {
+        "gospel_acclamation": "Cf. Ezechiele 18, 31a"
+    }
+}
