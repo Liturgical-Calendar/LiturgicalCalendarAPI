@@ -256,6 +256,8 @@ final class CalendarNationPolandTest extends AbstractHandlerTestCase
             'conceded for 2020 (Prot. 211/19)'                => ['OurLadyQueenOfPoland', 2020, '05-02'],
             'conceded for 2026'                               => ['OurLadyQueenOfPoland', 2026, '05-02'],
             '8 May on a Sunday'                               => ['StStanislaus', 2022, '05-09'],
+            '8 May on the Ascension, before 1991'             => ['StStanislaus', 1986, '05-09'],
+            '8 May on the Ascension'                          => ['StStanislaus', 1997, '05-09'],
             '23 April on a Sunday, until 1990'                => ['StAdalbert', 1989, '04-22'],
             '23 April on a Sunday'                            => ['StAdalbert', 2023, '04-24'],
             '23 April on the Second Sunday of Easter'         => ['StAdalbert', 2017, '04-24'],
@@ -344,5 +346,29 @@ final class CalendarNationPolandTest extends AbstractHandlerTestCase
         $grades = array_column($this->decodeJsonBody($response)['litcal_events'], 'grade', 'event_key');
         self::assertSame(LitGrade::MEMORIAL->value, $grades['ImmaculateHeart']);
         self::assertSame(LitGrade::SOLEMNITY->value, $grades['OurLadyQueenOfPoland']);
+    }
+
+    /**
+     * From 30 November 2003, the First Sunday of Advent, the Ascension is on Sunday, and three solemnities are no longer
+     * holy days of obligation (Prot. 1784/01/L, 4 March 2003).
+     */
+    public function testTheAscensionAndTheHolyDaysBefore30November2003(): void
+    {
+        $before = $this->eventsOf(2003);
+        self::assertSame('2003-05-29T00:00:00+00:00', $before['Ascension']['date']);
+        self::assertArrayHasKey('Easter7', $before);
+        foreach (['Ascension', 'ImmaculateConception', 'StJoseph', 'StsPeterPaulAp', 'Epiphany', 'CorpusChristi', 'Assumption'] as $key) {
+            self::assertTrue($before[$key]['holy_day_of_obligation'] ?? null, $key);
+        }
+
+        $after = $this->eventsOf(2004);
+        self::assertSame('2004-05-23T00:00:00+00:00', $after['Ascension']['date']);
+        self::assertSame('2003-12-08T00:00:00+00:00', $after['ImmaculateConception']['date']);
+        foreach (['ImmaculateConception', 'StJoseph', 'StsPeterPaulAp'] as $key) {
+            self::assertNull($after[$key]['holy_day_of_obligation'] ?? null, $key);
+        }
+        foreach (['Epiphany', 'CorpusChristi', 'Assumption'] as $key) {
+            self::assertTrue($after[$key]['holy_day_of_obligation'] ?? null, $key);
+        }
     }
 }
