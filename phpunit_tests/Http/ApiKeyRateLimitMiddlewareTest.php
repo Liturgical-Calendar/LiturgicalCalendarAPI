@@ -453,4 +453,103 @@ final class ApiKeyRateLimitMiddlewareTest extends TestCase
         $this->expectException(TooManyRequestsException::class);
         $middleware->process($request, $this->okHandler);
     }
+
+    /**
+     * Run $fn with the given settings in both $_ENV and the process environment, restoring them afterwards.
+     *
+     * @param array<string, string|null> $settings
+     */
+    private function withEnv(array $settings, callable $fn): void
+    {
+        $backup = [];
+        foreach (array_keys($settings) as $name) {
+            $backup[$name] = [$_ENV[$name] ?? null, getenv($name)];
+        }
+        try {
+            foreach ($settings as $name => $value) {
+                if ($value === null) {
+                    unset($_ENV[$name]);
+                    putenv($name);
+                } else {
+                    $_ENV[$name] = $value;
+                    putenv($name . '=' . $value);
+                }
+            }
+            $fn();
+        } finally {
+            foreach ($backup as $name => [$env, $process]) {
+                if ($env === null) {
+                    unset($_ENV[$name]);
+                } else {
+                    $_ENV[$name] = $env;
+                }
+                putenv($process === false ? $name : $name . '=' . $process);
+            }
+        }
+    }
+
+    private function statusOf(ApiKeyRateLimitMiddleware $middleware, string $ip): int
+    {
+        try {
+            return $middleware->process($this->makeRequest($ip, $ip), $this->okHandler)->getStatusCode();
+        } catch (TooManyRequestsException) {
+            return 429;
+        }
+    }
+
+    /**
+     * /health has an allowance of its own: it keeps answering once the anonymous allowance of the data routes is used
+     * up, it is refused past its own, and health checks use up nothing of the data routes' allowance.
+     */
+    public function testHealthHasItsOwnBucket(): void
+    {
+        $this->withEnv([
+            'APP_ENV'                    => 'production',
+            'TRUST_PROXY_HEADERS'        => 'false',
+            'RATE_LIMIT_STORAGE_PATH'    => $this->storagePath,
+            'UNAUTHENTICATED_RATE_LIMIT' => '1',
+            'HEALTH_RATE_LIMIT'          => '3',
+        ], function (): void {
+            $data   = ApiKeyRateLimitMiddleware::fromEnv();
+            $health = ApiKeyRateLimitMiddleware::forHealthFromEnv();
+
+            // The anonymous allowance is used up...
+            self::assertSame(200, $this->statusOf($data, '203.0.113.70'));
+            self::assertSame(429, $this->statusOf($data, '203.0.113.70'));
+            // ...and /health still answers, up to its own allowance.
+            for ($i = 0; $i < 3; $i++) {
+                self::assertSame(200, $this->statusOf($health, '203.0.113.70'), 'health call ' . ( $i + 1 ));
+            }
+            self::assertSame(429, $this->statusOf($health, '203.0.113.70'), 'Past its own allowance');
+
+            // Health checks first, from another address: the data allowance is untouched.
+            for ($i = 0; $i < 3; $i++) {
+                $this->statusOf($health, '203.0.113.71');
+            }
+            self::assertSame(200, $this->statusOf($data, '203.0.113.71'), 'Health calls do not count against data requests');
+            self::assertSame(
+                '3',
+                $health->process($this->makeRequest('203.0.113.72', '203.0.113.72'), $this->okHandler)->getHeaderLine('X-RateLimit-Limit')
+            );
+        });
+    }
+
+    /** @return array<string, array{?string}> */
+    public static function healthLimitFallbacks(): array
+    {
+        return ['unset' => [null], 'zero' => ['0'], 'negative' => ['-5'], 'not a number' => ['lots']];
+    }
+
+    #[DataProvider('healthLimitFallbacks')]
+    public function testHealthLimitDefaultsTo600(?string $value): void
+    {
+        $this->withEnv([
+            'APP_ENV'                 => 'production',
+            'RATE_LIMIT_STORAGE_PATH' => $this->storagePath,
+            'HEALTH_RATE_LIMIT'       => $value,
+        ], function (): void {
+            $response = ApiKeyRateLimitMiddleware::forHealthFromEnv()->process($this->makeRequest('203.0.113.73', '203.0.113.73'), $this->okHandler);
+            self::assertSame('600', $response->getHeaderLine('X-RateLimit-Limit'));
+        });
+    }
 }

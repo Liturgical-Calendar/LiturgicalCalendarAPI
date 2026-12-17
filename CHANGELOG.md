@@ -12,8 +12,8 @@
   `GET /health` get `503`. While it is off, `API_KEY_REQUIRED_FROM` (`YYYY-MM-DD`) adds `Deprecation` and `Sunset` headers with that date to
   the answers it would refuse (including a `429` from the rate limit), and `DEVELOPER_DASHBOARD_URL` is quoted in the refusals.
   `GET /health` reports both settings in `api_keys.required` and `api_keys.required_from` (`misconfigured` for a value it
-  cannot read), and is no longer subject to the anonymous per-IP rate limit. The deploy workflow now checks `/health`
-  instead of `/calendars`, and prints its `api_keys` block
+  cannot read), and is rate limited per IP in a bucket of its own (`HEALTH_RATE_LIMIT`, default 600 an hour) instead of the
+  anonymous allowance. The deploy workflow now checks `/health` instead of `/calendars`, and prints its `api_keys` block
 * add `GET /statistics` (usage totals open to anyone holding a key: applications, websites, monthly requests; no names, `503` without a database) and
   `GET /admin/statistics?days=` (administrators: requests per application, per client-key component and per route)
 * **breaking:** a developer may set a key's `rate_limit` at most to `API_KEY_DEFAULT_RATE_LIMIT`; a larger value is refused with `400` "rate_limit may be at

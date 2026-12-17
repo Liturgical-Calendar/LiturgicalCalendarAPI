@@ -40,7 +40,8 @@ also wants to see how many applications have registered and how many requests th
 - `ClientKeyMiddleware` reads a public key (`?client_key=litclient_…`) from browser components and records the website from `Origin`. Without an `Origin`, the key is
   ignored and the request is anonymous.
 - `ApiKeyRateLimitMiddleware` limits per secret key, per IP for client keys (300 an hour), or per IP for anonymous requests (default 10 an hour, 100 on staging).
-- These run on every route except `auth`, `admin`, `applications`, `_ops` and `health`. `/health` has no per-IP limit either, so monitors and the deploy check cannot use one up.
+- These run on every route except `auth`, `admin`, `applications`, `_ops` and `health`. `/health` has a per-IP limit of its own (`HEALTH_RATE_LIMIT`,
+  600 an hour), apart from the anonymous allowance, so monitors and the deploy check cannot use that up.
 - Developers register applications in the frontend's developer dashboard; an administrator approves them; they then create keys.
 - `scripts/mint-official-key.php` creates system keys (`is_system`). The test interface already uses one, through its own small server-side relay (`api-proxy.php`).
 - Website requests are counted per day in Redis and flushed to `installation_usage_daily` by a `litcal-jobs` job. Secret-key requests write one `audit_log` row each,

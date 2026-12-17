@@ -440,8 +440,8 @@ jobs:
         env:
           BASE: ${{ vars.VPS_APP_BASE_URL }}
           SUBDIR: ${{ steps.params.outputs.deploy_subdir }}
-        # /health needs no key (REQUIRE_API_KEY may be on), is not rate limited, and answers 503 when Postgres is
-        # unreachable. Its api_keys block is printed so the key requirement each release goes out with is in the log.
+        # /health needs no key (REQUIRE_API_KEY may be on), has a per-IP allowance of its own (HEALTH_RATE_LIMIT, apart
+        # from the anonymous one), and answers 503 when Postgres is unreachable. Its api_keys block is printed so the key requirement each release goes out with is in the log.
         # It does not touch the data path, so GET /schemas (which stays keyless) is checked as well. /schemas does use
         # the anonymous per-IP allowance: a 429 there is the API itself answering (the limiter runs inside the app),
         # so it counts as up, with a warning, rather than failing a deploy that went through.

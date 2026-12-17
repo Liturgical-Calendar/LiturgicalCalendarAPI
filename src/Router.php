@@ -975,12 +975,16 @@ class Router
         $pipeline->pipe(new JsonBodyParserMiddleware());
 
         // Apply API key validation and rate limiting for public API routes.
-        // /health is an unauthenticated monitoring endpoint, polled by uptime checks and by the deploy workflow: it gets
-        // neither the key check nor the anonymous per-IP limit, which a monitor (or the post-deploy probe) could otherwise
-        // use up, turning a healthy API into a 429. It answers GET only, with a handful of cheap queries.
+        // /health is an unauthenticated monitoring endpoint: it is excluded from the API-key check but KEEPS per-IP
+        // rate limiting, because it touches openfga_outbox and Postgres on every request, and without a limit an
+        // unauthenticated flood could exhaust database capacity. Its allowance (HEALTH_RATE_LIMIT) is counted in a bucket
+        // of its own, apart from the anonymous allowance of the data routes, so uptime monitors and the post-deploy probe
+        // neither use that allowance up nor are refused when it is used up.
         $skipAuthRoutes = ['auth', 'admin', 'applications', '_ops', 'health'];
         if (!in_array($route, $skipAuthRoutes, true)) {
             $this->pipePublicRouteMiddlewares($pipeline, $route);
+        } elseif ($route === 'health') {
+            $pipeline->pipe(ApiKeyRateLimitMiddleware::forHealthFromEnv());
         }
 
         // Apply HTTPS enforcement middleware for auth, admin, and applications routes in production

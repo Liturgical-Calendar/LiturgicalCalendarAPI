@@ -360,6 +360,7 @@ beyond that the request is still served under the key, with no website recorded,
 | Limit                         | Applies to                                                                                                                       | Default             |
 |-------------------------------|----------------------------------------------------------------------------------------------------------------------------------|---------------------|
 | `UNAUTHENTICATED_RATE_LIMIT`  | each IP address, without a key                                                                                                   | 10                  |
+| `HEALTH_RATE_LIMIT`           | each IP address, for `GET /health` (a separate bucket)                                                                           | 600                 |
 | `CLIENT_KEY_PER_IP_LIMIT`     | each IP address, with a valid client key (a separate bucket)                                                                     | 300                 |
 | `SUBSCRIPTION_RATE_LIMIT`     | each IP address, for calendar subscriptions (ICS), without a key                                                                 | 300                 |
 | `CLIENT_KEY_PER_SITE_LIMIT`   | each website, requests with a valid key only                                                                                     | 20000 (needs Redis) |
@@ -369,7 +370,7 @@ beyond that the request is still served under the key, with no website recorded,
 Over a limit the API answers `429` with a `Retry-After` header. The `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset` headers describe the
 per-visitor bucket and, like `Retry-After`, are listed in `Access-Control-Expose-Headers` so that browser code can read them. `OPTIONS` preflights are never counted.
 A request without a key never meets the per-website ceiling; a site that drops the key falls back to the anonymous per-IP limit.
-`GET /health` is not rate limited, so that monitors and the deploy check cannot use up an allowance.
+`GET /health` has its own per-IP bucket (`HEALTH_RATE_LIMIT`), so monitors and the deploy check neither use up the anonymous allowance nor are refused by it.
 
 **Blocking.** An administrator can block a website, or bulk-block the websites a key registered in a time window (the response to a registration burst), and can
 revoke a key. A blocked website gets `403` on every request from its `Origin` on the key-checked routes, with or without a key. Apart from the `429` of the
