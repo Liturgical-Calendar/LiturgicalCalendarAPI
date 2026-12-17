@@ -101,7 +101,9 @@ Two health checks call `/calendars` and would fail with the switch on: the one a
 The `api_key` query parameter is removed in v6: it put secret keys in addresses and logs, and subscriptions, its only good use, need no key. When sent it is ignored.
 
 Anything else gets `401` as `application/problem+json`, with the usual CORS headers. The text distinguishes "no key" from "unknown, revoked or expired key", says how to
-get one, and links to the developer dashboard. An invalid key is refused even if the request would otherwise be open, except on subscriptions, where keys are not looked at.
+get one, and links to the developer dashboard. An invalid key is refused even if the request would otherwise be open, except on
+subscriptions, where it is ignored. A valid key on a subscription request is used as anywhere else (its own limit, counted under the key), because the test interface
+fetches many calendars in that format.
 
 ### What stays open
 
