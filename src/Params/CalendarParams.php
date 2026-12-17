@@ -41,6 +41,9 @@ use LiturgicalCalendar\Api\Services\LikelySubtags;
 class CalendarParams implements ParamsInterface
 {
     public int $Year;
+
+    /** Whether the request named a year; without one, `Year` is the current year. */
+    public bool $YearExplicit = false;
     public string $Locale;
     public YearType $YearType             = YearType::LITURGICAL;
     public ?ReturnTypeParam $ReturnType   = null;
@@ -140,6 +143,7 @@ class CalendarParams implements ParamsInterface
         // whether General Roman, or national, or diocesan
         $this->allowedReturnTypes = ReturnTypeParam::cases();
         $this->Year               = (int) date('Y');
+        $this->YearExplicit       = false;
         $this->Locale             = LitLocale::LATIN;
 
         // Build the calendars metadata index in-process from local source data
@@ -201,6 +205,7 @@ class CalendarParams implements ParamsInterface
                     case 'year':
                         /** @var int $value */
                         $this->validateYearParam($value);
+                        $this->YearExplicit = true;
                         break;
                     case 'epiphany':
                         /** @var string $value */

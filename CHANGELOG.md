@@ -23,7 +23,8 @@
   most …". `API_KEY_DEFAULT_RATE_LIMIT` is a ceiling a deployment may raise (default 100, see below)
 * calendar answers (`200` and `304`, JSON, YAML, XML and ICS, both freshly calculated and from the server cache) now carry
   `Cache-Control: private, max-age=86400`, so browsers reuse a calendar for a day and then revalidate with the existing `ETag`. It is `private` because
-  `metadata.request_headers` echoes `Origin` and `X-Requested-With`, which `Vary` does not cover. Error responses carry no `Cache-Control`
+  `metadata.request_headers` echoes `Origin` and `X-Requested-With`, so those answers now also `Vary` on both.
+  A request without a `year` is fresh only until the next 1 January. Error responses carry no `Cache-Control`
 * **behaviour change:** `API_KEY_DEFAULT_RATE_LIMIT` (a project key's default hourly limit, and the most a developer may choose) defaults to 100 requests an
   hour, in code, `.env.example` and the docs. Servers and scripts should cache their results; administrators raise an individual key with
   `PATCH /admin/api-keys/{id}`

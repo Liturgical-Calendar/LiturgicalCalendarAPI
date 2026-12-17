@@ -19187,9 +19187,8 @@
           },
           "rate_limit": {
             "type": "integer",
-            "description": "Rate limit per hour. At most API_KEY_DEFAULT_RATE_LIMIT (100 unless set otherwise); a larger value is refused with 400 and only an administrator can raise it (PATCH /admin/api-keys/{id}).",
-            "minimum": 1,
-            "default": 1000
+            "description": "Rate limit per hour. At most API_KEY_DEFAULT_RATE_LIMIT (100 unless set otherwise); a larger value is refused with 400 and only an administrator can raise it (PATCH /admin/api-keys/{id}). When omitted, the key gets the deployment's configured API_KEY_DEFAULT_RATE_LIMIT (100 unless configured), which is also the most a developer may choose.",
+            "minimum": 1
           },
           "expires_at": {
             "type": "string",

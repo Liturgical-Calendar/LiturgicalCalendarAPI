@@ -209,13 +209,32 @@ final class CalendarHandler extends AbstractHandler
     private array $requestHeaders = [];
 
     /**
+     * Vary for successful calendar answers: metadata.request_headers echoes Origin and X-Requested-With
+     * as well as Accept and Accept-Language, so a cached body must not be reused across them.
+     */
+    private const VARY = 'Accept, Accept-Language, Origin, X-Requested-With';
+
+    /** The longest a browser may reuse a successful calendar answer without revalidating. */
+    private const MAX_AGE = 86400;
+
+    /**
      * Cache-Control for successful calendar answers (200 and 304), never for errors.
      *
-     * `private` because metadata.request_headers echoes Origin and X-Requested-With, which
-     * `Vary: Accept, Accept-Language` does not cover: a shared cache must not hand one caller's
-     * echoed headers to another. A browser may keep it for a day, then revalidates with the ETag.
+     * `private` because the body echoes request headers (see {@see self::VARY}) and a shared cache
+     * must not hand one caller's echo to another. A browser may keep it for a day, then revalidates
+     * with the ETag. A request without a year gets the current year, so its freshness stops at the
+     * next 1 January 00:00 in the PHP default timezone, the one that decides the current year.
      */
-    private const CACHE_CONTROL = 'private, max-age=86400';
+    public static function cacheControl(bool $yearExplicit, ?\DateTimeImmutable $now = null): string
+    {
+        $maxAge = self::MAX_AGE;
+        if (!$yearExplicit) {
+            $now      = $now ?? new \DateTimeImmutable('now');
+            $boundary = new \DateTimeImmutable(( (int) $now->format('Y') + 1 ) . '-01-01 00:00:00', $now->getTimezone());
+            $maxAge   = max(0, min($maxAge, $boundary->getTimestamp() - $now->getTimestamp()));
+        }
+        return 'private, max-age=' . $maxAge;
+    }
 
     /**
      * The following schemas for ordinal spellouts have been taken from
@@ -5872,8 +5891,8 @@ final class CalendarHandler extends AbstractHandler
                                   ->withHeader('X-LitCal-Endtime', $this->endTime . '')
                                   ->withHeader('X-LitCal-Executiontime', $executionTime . '')
                                   ->withHeader('Etag', $etag)
-                                  ->withHeader('Cache-Control', self::CACHE_CONTROL)
-                                  ->withHeader('Vary', 'Accept, Accept-Language');
+                                  ->withHeader('Cache-Control', self::cacheControl($this->CalendarParams->YearExplicit))
+                                  ->withHeader('Vary', self::VARY);
 
         if (self::ifNoneMatchSatisfiedBy($request->getHeaderLine('If-None-Match'), $responseHash)) {
             return $response->withStatus(StatusCode::NOT_MODIFIED->value, StatusCode::NOT_MODIFIED->reason())
@@ -6426,8 +6445,8 @@ final class CalendarHandler extends AbstractHandler
                 ->withHeader('X-LitCal-Endtime', $this->endTime . '')
                 ->withHeader('X-LitCal-Executiontime', $executionTime . '')
                 ->withHeader('Etag', $etag)
-                ->withHeader('Cache-Control', self::CACHE_CONTROL)
-                ->withHeader('Vary', 'Accept, Accept-Language');
+                ->withHeader('Cache-Control', self::cacheControl($this->CalendarParams->YearExplicit))
+                ->withHeader('Vary', self::VARY);
 
             if (self::ifNoneMatchSatisfiedBy($request->getHeaderLine('If-None-Match'), $responseHash)) {
                 return $response
