@@ -28,7 +28,7 @@ final class ClientUsageFlushJob implements Job
             return;
         }
         $first     = null;
-        $rows      = 0;
+        $rows      = null;
         $usageRows = 0;
         try {
             $rows = $this->flusher->flush();
@@ -36,15 +36,17 @@ final class ClientUsageFlushJob implements Job
             $first = $e;
         }
         try {
-            $usageRows = $this->usageFlusher?->flush() ?? 0;
+            $usageRows = $this->usageFlusher === null ? 0 : $this->usageFlusher->flush();
         } catch (\Throwable $e) {
-            $first ??= $e;
+            $first   ??= $e;
+            $usageRows = null;
         }
+        // A flusher that threw lost its row count, though some days may have committed first: say so as "unknown".
         $context->say(sprintf(
-            'client-usage-flush rows=%d skipped=%d usage_rows=%d usage_skipped=%d',
-            $rows,
+            'client-usage-flush rows=%s skipped=%d usage_rows=%s usage_skipped=%d',
+            $rows ?? 'unknown',
             $this->flusher->skipped(),
-            $usageRows,
+            $usageRows ?? 'unknown',
             $this->usageFlusher?->skipped() ?? 0
         ));
         if ($first !== null) {

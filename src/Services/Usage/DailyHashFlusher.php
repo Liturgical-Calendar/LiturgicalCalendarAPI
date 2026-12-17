@@ -13,6 +13,10 @@ use LiturgicalCalendar\Api\Services\ClientKeys\KeyValueStore;
  * hash and are never lost; the flushing key is deleted only after its rows are committed. A failed run leaves it,
  * and the next run flushes it first.
  *
+ * A flushing key is owned by one run from its claim to its deletion: the run first takes a lock (`SET NX` with a
+ * lease) named after the key, and a run that finds the lock held skips the key. A run that dies leaves the lock to
+ * expire, after which the key is recovered. Only a run stalled past the lease can overlap another's.
+ *
  * A crash or store failure after the commit and before the DEL re-adds that key's counts on the next run. That
  * overcount is accepted: the counts are advisory usage statistics.
  *
@@ -22,6 +26,9 @@ use LiturgicalCalendar\Api\Services\ClientKeys\KeyValueStore;
  */
 final class DailyHashFlusher
 {
+    /** Seconds a run owns a flushing key before another may recover it as abandoned. */
+    private const LEASE_SECONDS = 900;
+
     private int $skipped = 0;
 
     /**
@@ -56,6 +63,14 @@ final class DailyHashFlusher
         // Leftovers from a failed run first: {prefix}flushing:{date}:{uniqid}.
         foreach ($this->store->keys($this->prefix . 'flushing:*') as $key) {
             $parts = explode(':', substr($key, strlen($this->prefix . 'flushing:')));
+            try {
+                if (!$this->store->setNx($this->lockKey($key), '1', self::LEASE_SECONDS)) {
+                    continue; // owned by a run still working on it
+                }
+            } catch (\Throwable $e) {
+                $first ??= $e;
+                continue;
+            }
             $rows += $this->tryFlushKey($key, $parts[0], $first);
         }
 
@@ -64,7 +79,10 @@ final class DailyHashFlusher
             $day      = substr($key, strlen($this->prefix));
             $flushing = $this->prefix . 'flushing:' . $day . ':' . uniqid('', true);
             try {
+                // Locked before the rename, so no other run's leftover pass can take the key in between.
+                $this->store->setNx($this->lockKey($flushing), '1', self::LEASE_SECONDS);
                 if (!$this->store->rename($key, $flushing)) {
+                    $this->store->del($this->lockKey($flushing));
                     continue;
                 }
             } catch (\Throwable $e) {
@@ -81,12 +99,24 @@ final class DailyHashFlusher
         return $rows;
     }
 
+    /** The lock key shares no prefix with `flushing:*`, so it is never mistaken for a hash. */
+    private function lockKey(string $flushingKey): string
+    {
+        return $this->prefix . 'lock:' . substr($flushingKey, strlen($this->prefix . 'flushing:'));
+    }
+
     private function tryFlushKey(string $key, string $day, ?\Throwable &$first): int
     {
         try {
             return $this->flushKey($key, $day);
         } catch (\Throwable $e) {
             $first ??= $e;
+            // The run is over with this key: release it so the next run retries at once, not after the lease.
+            try {
+                $this->store->del($this->lockKey($key));
+            } catch (\Throwable) {
+                // The lease expires on its own.
+            }
 
             return 0;
         }
@@ -109,7 +139,7 @@ final class DailyHashFlusher
             }
         });
         $this->skipped += $skipped;
-        $this->store->del($key);
+        $this->store->del($key, $this->lockKey($key));
 
         return $rows;
     }

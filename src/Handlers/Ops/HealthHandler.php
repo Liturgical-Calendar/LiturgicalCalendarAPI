@@ -8,6 +8,7 @@ use LiturgicalCalendar\Api\Database\Connection;
 use LiturgicalCalendar\Api\Handlers\AbstractHandler;
 use LiturgicalCalendar\Api\Health;
 use LiturgicalCalendar\Api\Http\Enum\RequestMethod;
+use LiturgicalCalendar\Api\Services\ClientKeys\KeyValueStore;
 use LiturgicalCalendar\Api\Services\ClientKeys\RedisKeyValueStore;
 use LiturgicalCalendar\Api\Services\Jobs\JobsHealth;
 use Nyholm\Psr7\Response;
@@ -33,7 +34,7 @@ use Psr\Http\Message\ServerRequestInterface;
  * {@see \LiturgicalCalendar\Api\Health::buildWiderRegionMembershipStatus()}, and a jobs block
  * reporting whether the job runner's supervisor is running and every background job is running on
  * schedule — see {@see JobsHealth}, and an api_keys block whose `counting` says whether answered requests can be
- * counted (`unavailable` when Redis is not configured or not reachable).
+ * counted (`unavailable` when Redis is not configured, not reachable or refuses commands).
  *
  * Each of those blocks carries its own nested `status`, and a nested `warning` deliberately
  * does NOT degrade the top-level `status` or the HTTP status code: only an unreachable
@@ -104,9 +105,27 @@ final class HealthHandler extends AbstractHandler
         );
     }
 
-    /** `ok` when Redis, where answered requests are counted, is configured and reachable; never affects the overall status. */
+    /** `ok` when Redis, where answered requests are counted, is configured and accepts commands; never affects the overall status. */
     private static function countingStatus(): string
     {
-        return RedisKeyValueStore::fromEnv() === null ? 'unavailable' : 'ok';
+        return self::countingStatusFor(RedisKeyValueStore::lazyFromEnv());
+    }
+
+    /**
+     * Connecting is not enough: Redis that demands a password refuses every command without one, so the store is
+     * asked a cheap question (EXISTS on a key that is never written), within the request store's short timeouts.
+     */
+    public static function countingStatusFor(?KeyValueStore $store): string
+    {
+        if ($store === null) {
+            return 'unavailable';
+        }
+        try {
+            $store->exists('litcal:health:probe');
+        } catch (\Throwable) {
+            return 'unavailable';
+        }
+
+        return 'ok';
     }
 }

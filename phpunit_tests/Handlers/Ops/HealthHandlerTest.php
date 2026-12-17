@@ -62,6 +62,16 @@ final class HealthHandlerTest extends AbstractHandlerTestCase
         self::assertSame('ok', $body['status'], 'counting never changes the top-level status');
     }
 
+    public function testCountingStatusProbesTheStore(): void
+    {
+        $store = new \LiturgicalCalendar\Tests\Support\InMemoryKeyValueStore();
+        self::assertSame('ok', HealthHandler::countingStatusFor($store));
+
+        $store->failCommand('exists');
+        self::assertSame('unavailable', HealthHandler::countingStatusFor($store), 'a store that refuses commands cannot count');
+        self::assertSame('unavailable', HealthHandler::countingStatusFor(null));
+    }
+
     /**
      * Both source-data blocks must actually reach the HTTP response.
      *

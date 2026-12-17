@@ -957,11 +957,7 @@ class Router
             if (Connection::isConfigured()) {
                 $this->pipeKeyMiddlewares($pipeline, $route);
             } else {
-                // Without a database, API key validation is unavailable.
-                // Apply IP-only rate limiting for unauthenticated requests.
-                $pipeline->pipe(ApiKeyRateLimitMiddleware::fromEnv());
-                // Counting needs Redis, not Postgres.
-                $pipeline->pipe(self::usageMiddleware(RedisKeyValueStore::lazyFromEnv(), $route));
+                $this->pipeDatabaseFreeKeyMiddlewares($pipeline, $route);
             }
         } elseif ($route === 'health') {
             // /health still needs IP-based throttling — see comment above.
@@ -1283,8 +1279,7 @@ class Router
                 LoggerFactory::create('api_keys', null, 30, false, true, false)
                     ->warning('API key database unreachable; requests are served without key checks', ['error' => $e->getMessage()]);
             }
-            $carriesKey    = $this->request->getHeaderLine('X-Api-Key') !== '' || ( $this->request->getQueryParams()['client_key'] ?? '' ) !== '';
-            $this->request = $this->request->withAttribute(KeyStatus::ATTRIBUTE, $carriesKey ? KeyStatus::UNVERIFIABLE : KeyStatus::NONE);
+            $this->markKeyStatusUnchecked();
             $pipeline->pipe(ApiKeyRateLimitMiddleware::fromEnv());
             $pipeline->pipe(self::usageMiddleware($clientKeyStore, $route));
             return;
@@ -1294,6 +1289,24 @@ class Router
         $pipeline->pipe($clientKeyMiddleware);
         $pipeline->pipe(ApiKeyRateLimitMiddleware::fromEnv($clientKeyStore));
         $pipeline->pipe(self::usageMiddleware($clientKeyStore, $route));
+    }
+
+    /**
+     * Without a database, API key validation is unavailable: only IP rate limiting is applied, and a request that
+     * carried a key is marked `UNVERIFIABLE`, as when the database cannot be reached. Counting needs Redis, not Postgres.
+     */
+    private function pipeDatabaseFreeKeyMiddlewares(MiddlewarePipeline $pipeline, string $route): void
+    {
+        $this->markKeyStatusUnchecked();
+        $pipeline->pipe(ApiKeyRateLimitMiddleware::fromEnv());
+        $pipeline->pipe(self::usageMiddleware(RedisKeyValueStore::lazyFromEnv(), $route));
+    }
+
+    /** Record the key verdict of a request whose key cannot be checked: `UNVERIFIABLE` when it carried one, else `NONE`. */
+    private function markKeyStatusUnchecked(): void
+    {
+        $carriesKey    = $this->request->getHeaderLine('X-Api-Key') !== '' || ( $this->request->getQueryParams()['client_key'] ?? '' ) !== '';
+        $this->request = $this->request->withAttribute(KeyStatus::ATTRIBUTE, $carriesKey ? KeyStatus::UNVERIFIABLE : KeyStatus::NONE);
     }
 
     /**

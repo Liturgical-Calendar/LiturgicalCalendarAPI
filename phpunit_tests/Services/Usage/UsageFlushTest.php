@@ -79,7 +79,7 @@ final class UsageFlushTest extends RepositoryTestCase
         }
 
         self::assertSame(['project:' . self::ID . ':calendar' => 3], $this->stored());
-        self::assertSame(['client-usage-flush rows=0 skipped=0 usage_rows=1 usage_skipped=0'], $said);
+        self::assertSame(['client-usage-flush rows=unknown skipped=0 usage_rows=1 usage_skipped=0'], $said);
     }
 
     public function testTheLineReportsBothFlushers(): void
