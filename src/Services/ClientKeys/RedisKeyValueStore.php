@@ -106,6 +106,19 @@ final class RedisKeyValueStore implements KeyValueStore
         return $this->run(fn (): mixed => $this->redis->set($key, $value, ['nx', 'ex' => $seconds]), 'SET', true) !== false;
     }
 
+    public function get(string $key): ?string
+    {
+        // False with no error recorded means the key does not exist.
+        $value = $this->run(fn (): mixed => $this->redis->get($key), 'GET', true);
+
+        return is_scalar($value) && $value !== false ? (string) $value : null;
+    }
+
+    public function setEx(string $key, string $value, int $seconds): void
+    {
+        $this->run(fn (): mixed => $this->redis->set($key, $value, ['ex' => $seconds]), 'SET');
+    }
+
     public function hMSet(string $key, array $values): void
     {
         $this->run(fn (): mixed => $this->redis->hMSet($key, $values), 'HMSET');

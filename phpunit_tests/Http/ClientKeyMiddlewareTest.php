@@ -12,6 +12,7 @@ use LiturgicalCalendar\Api\Repositories\InstallationRepository;
 use LiturgicalCalendar\Api\Services\ClientKeys\BlockedHostCache;
 use LiturgicalCalendar\Api\Services\ClientKeys\ClientKeyCounters;
 use LiturgicalCalendar\Api\Services\ClientKeys\KeyValueStore;
+use LiturgicalCalendar\Api\Services\ClientKeys\LazyKeyValueStore;
 use LiturgicalCalendar\Tests\Support\InMemoryKeyValueStore;
 use Nyholm\Psr7\Response;
 use Nyholm\Psr7\ServerRequest;
@@ -280,6 +281,72 @@ final class ClientKeyMiddlewareTest extends TestCase
         $middleware->process($this->request(), $this->capture());
         $middleware->process($this->request(), $this->capture());
         $this->assertSame([['inst-1', 'key-1'], ['inst-1', 'key-1']], $this->counters->calls);
+    }
+
+    public function testAKeyChangeIsTouchedEvenWhenTheOldKeyIsSeenAgain(): void
+    {
+        $touched  = [];
+        $installs = $this->createStub(InstallationRepository::class);
+        $installs->method('findOrRegister')->willReturn($this->installRow);
+        $installs->method('touch')->willReturnCallback(function (string $id, $origin, string $keyId) use (&$touched): void {
+            $touched[] = $keyId;
+        });
+        $store = new InMemoryKeyValueStore();
+
+        foreach (['key-A', 'key-B', 'key-A', 'key-A'] as $keyId) {
+            $this->keyRow['id'] = $keyId;
+            $this->middleware('development', $installs, $store)->process($this->request(), $this->capture());
+        }
+
+        // A, then B, then A again (a change back) are each recorded; the repeated A is throttled.
+        $this->assertSame(['key-A', 'key-B', 'key-A'], $touched);
+    }
+
+    public function testAKeyChangeFromAnotherOriginIsNotHiddenByTheFirstOriginsMarker(): void
+    {
+        $touched  = [];
+        $installs = $this->createStub(InstallationRepository::class);
+        $installs->method('findOrRegister')->willReturn($this->installRow);
+        $installs->method('touch')->willReturnCallback(function (string $id, $origin, string $keyId) use (&$touched): void {
+            $touched[] = $keyId;
+        });
+        $store = new InMemoryKeyValueStore();
+
+        $steps = [['key-A', 'https://www.example.org'], ['key-B', 'https://example.org'], ['key-A', 'https://www.example.org']];
+        foreach ($steps as [$keyId, $origin]) {
+            $this->keyRow['id'] = $keyId;
+            $this->middleware('development', $installs, $store)->process($this->request('GET', $origin), $this->capture());
+        }
+
+        $this->assertSame(['key-A', 'key-B', 'key-A'], $touched);
+    }
+
+    public function testRepeatedUseOfOneKeyFromTwoOriginsTouchesOncePerOrigin(): void
+    {
+        $installs = $this->createMock(InstallationRepository::class);
+        $installs->method('findOrRegister')->willReturn($this->installRow);
+        $installs->expects($this->exactly(2))->method('touch');
+        $middleware = $this->middleware('development', $installs, new InMemoryKeyValueStore());
+
+        foreach (['https://www.example.org', 'https://example.org', 'https://www.example.org', 'https://example.org'] as $origin) {
+            $middleware->process($this->request('GET', $origin), $this->capture());
+        }
+    }
+
+    public function testAFailingWriteThroughTheLazyStoreLeavesNoMarkerAndStillTouches(): void
+    {
+        $inner = new InMemoryKeyValueStore();
+        $inner->failCommand('setEx');
+        $store    = new LazyKeyValueStore(static fn (): KeyValueStore => $inner);
+        $installs = $this->createMock(InstallationRepository::class);
+        $installs->method('findOrRegister')->willReturn($this->installRow);
+        $installs->expects($this->exactly(2))->method('touch');
+        $middleware = $this->middleware('development', $installs, $store);
+
+        $middleware->process($this->request(), $this->capture());
+        $this->assertSame([], $inner->keys('*'));
+        // Nothing was left behind to throttle the same key, so it is recorded again.
+        $middleware->process($this->request(), $this->capture());
     }
 
     public function testTouchMarkerIsPerOrigin(): void

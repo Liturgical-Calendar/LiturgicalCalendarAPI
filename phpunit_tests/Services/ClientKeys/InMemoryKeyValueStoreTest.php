@@ -38,6 +38,18 @@ final class InMemoryKeyValueStoreTest extends TestCase
         $store->expire('a', 1);
     }
 
+    public function testGetAndSetExSetValueAndTtlTogether(): void
+    {
+        $store = new InMemoryKeyValueStore();
+        $this->assertNull($store->get('k'));
+        $store->setEx('k', 'v', 60);
+        $this->assertSame('v', $store->get('k'));
+        $this->assertSame(60, $store->ttl('k'));
+        $store->setEx('k', 'w', 30);
+        $this->assertSame('w', $store->get('k'));
+        $this->assertSame(30, $store->ttl('k'));
+    }
+
     public function testHMGetAndSetNx(): void
     {
         $store = new InMemoryKeyValueStore();
