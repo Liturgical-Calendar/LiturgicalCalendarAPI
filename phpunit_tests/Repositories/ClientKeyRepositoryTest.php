@@ -103,6 +103,25 @@ final class ClientKeyRepositoryTest extends RepositoryTestCase
         $this->repo->register('litclient_live_abc', 'c', '1', null, 'cli');
     }
 
+    /**
+     * `$` also matches before a final LF; the pattern must not. A key with a trailing newline would otherwise be stored
+     * under the hash of the key plus LF, which the key itself never finds.
+     */
+    public function testAKeyFollowedByANewlineIsMalformedAndNotRegistered(): void
+    {
+        $key = 'litclient_live_' . str_repeat('ab', 32);
+        self::assertTrue(ClientKeyRepository::isWellFormed($key));
+        self::assertFalse(ClientKeyRepository::isWellFormed($key . "\n"));
+        self::assertNull(ClientKeyRepository::environmentOf($key . "\n"));
+
+        try {
+            $this->repo->register($key . "\n", 'c', '1', null, 'cli');
+            self::fail('A key followed by a newline must be refused');
+        } catch (\InvalidArgumentException) {
+            self::assertSame(0, (int) self::$pdo->query('SELECT COUNT(*) FROM client_keys')->fetchColumn());
+        }
+    }
+
     public function testRegisteringAnExistingKeyThrowsAndLeavesTheRowAlone(): void
     {
         $key   = 'litclient_live_' . str_repeat('ef', 32);

@@ -15,7 +15,7 @@ class ClientKeyRepository
 {
     use TransactionalTrait;
 
-    public const PATTERN = '/^litclient_(live|test)_[0-9a-f]{64}$/';
+    public const PATTERN = '/^litclient_(live|test)_[0-9a-f]{64}\z/';
 
     private const COLUMNS = 'id, key_prefix, environment, component, component_version, notes, is_active,
         registration_cap_per_hour, created_at, created_by, revoked_at, revoked_by, revoked_reason';
