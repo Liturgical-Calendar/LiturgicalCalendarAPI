@@ -5,19 +5,22 @@
 
 * **breaking (when switched on):** `REQUIRE_API_KEY` (default off) requires a key on data requests. A request without
   one, or with a key that is unknown, revoked or expired, or a client key sent from outside a web page, gets `401` as
-  `application/problem+json`, readable from any page. Calendar subscriptions (ICS), `/schemas` without a key, signed-in
-  writes and preflights stay open, and a key that cannot be checked because the database is down is served. Refused
+  `application/problem+json`, readable from any page. Calendar subscriptions (ICS), `GET` and `HEAD` on `/schemas` without a key
+  (a keyless `POST /schemas` is refused), signed-in writes and preflights stay open, and a key that cannot be checked because
+  the database is down is served (a malformed client key is still refused). Refused
   requests use up no rate limit and are not counted. Switched on without a database configured, data requests and
   `GET /health` get `503`. While it is off, `API_KEY_REQUIRED_FROM` (`YYYY-MM-DD`) adds `Deprecation` and `Sunset` headers with that date to
-  the answers it would refuse, and `DEVELOPER_DASHBOARD_URL` is quoted in the refusals. `GET /health` reports both
-  settings in `api_keys.required` and `api_keys.required_from` (`misconfigured` for a value it cannot read), and the
-  deploy workflow now checks `/health` instead of `/calendars`
+  the answers it would refuse (including a `429` from the rate limit), and `DEVELOPER_DASHBOARD_URL` is quoted in the refusals.
+  `GET /health` reports both settings in `api_keys.required` and `api_keys.required_from` (`misconfigured` for a value it
+  cannot read), and is no longer subject to the anonymous per-IP rate limit. The deploy workflow now checks `/health`
+  instead of `/calendars`, and prints its `api_keys` block
 * add `GET /statistics` (usage totals open to anyone holding a key: applications, websites, monthly requests; no names, `503` without a database) and
   `GET /admin/statistics?days=` (administrators: requests per application, per client-key component and per route)
 * **breaking:** a developer may set a key's `rate_limit` at most to `API_KEY_DEFAULT_RATE_LIMIT`; a larger value is refused with `400` "rate_limit may be at
   most …". `API_KEY_DEFAULT_RATE_LIMIT` now defaults to 1000 (it was 100). A deployment that still sets it to 100 explicitly caps every developer at 100
 * add `PATCH /admin/api-keys/{id}` (body `{"rate_limit": n}`, administrators only, up to 2147483647) to raise a key above the developer cap; the change is
   audited with the old and new limits
+* **breaking:** rotating an API key that is revoked (already rotated, say) or expired now gets `409`; it used to issue another active key
 * `GET /admin/applications/{uuid}` now lists the application's `keys` (`id`, `key_prefix`, `name`, `rate_limit_per_hour`)
 * `scripts/mint-client-key.php --key=litclient_...` registers an existing client key in another database instead of minting one, and the script now rejects
   unknown arguments and options given without `=value`. `GET /health` answers `503` when `REQUIRE_API_KEY` has an unrecognised value

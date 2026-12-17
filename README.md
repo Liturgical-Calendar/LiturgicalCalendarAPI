@@ -369,6 +369,7 @@ beyond that the request is still served under the key, with no website recorded,
 Over a limit the API answers `429` with a `Retry-After` header. The `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset` headers describe the
 per-visitor bucket and, like `Retry-After`, are listed in `Access-Control-Expose-Headers` so that browser code can read them. `OPTIONS` preflights are never counted.
 A request without a key never meets the per-website ceiling; a site that drops the key falls back to the anonymous per-IP limit.
+`GET /health` is not rate limited, so that monitors and the deploy check cannot use up an allowance.
 
 **Blocking.** An administrator can block a website, or bulk-block the websites a key registered in a time window (the response to a registration burst), and can
 revoke a key. A blocked website gets `403` on every request from its `Origin` on the key-checked routes, with or without a key. Apart from the `429` of the
@@ -423,7 +424,7 @@ With the switch on, every request on the key-checked routes needs one of them, e
 | Request                                                                                      | Why it stays open                                                      |
 |----------------------------------------------------------------------------------------------|------------------------------------------------------------------------|
 | A calendar subscription: `GET` on a calendar route as ICS                                    | calendar apps cannot send a key; an invalid key sent anyway is ignored |
-| `GET /schemas` without a key                                                                 | JSON Schema tools fetch these addresses directly                       |
+| `GET` or `HEAD` on `/schemas` without a key                                                  | JSON Schema tools fetch these addresses directly                       |
 | `PUT`, `PATCH`, `DELETE` without a key on `data`, `tests`, `temporale`, `missals`, `decrees` | writes there need a signed-in user instead, as before                  |
 | `OPTIONS`, `/health`, `/auth`, `/admin`, `/applications`, `/_ops`                            | they have their own checks                                             |
 
@@ -431,6 +432,7 @@ Anything else without a key, or with a key that is unknown, revoked or expired, 
 `application/problem+json`, readable from any page. If `DEVELOPER_DASHBOARD_URL` is set, the message ends with "Get a key at" that address.
 A refused request uses up no rate limit and is not counted. Requests from the loopback address need a key like any other.
 A key that cannot be checked because the database is down is served, under the per-IP limit: an outage must not take every consumer down.
+What can be checked without the database still is: a client key that is malformed, or sent from outside a web page, is refused.
 The switch needs a database: switched on without `DB_HOST`, `DB_NAME`, `DB_USER` or `DB_PASSWORD`, every data request gets `503`, and so does `GET /health`,
 so a misconfigured deployment is noticed at once.
 

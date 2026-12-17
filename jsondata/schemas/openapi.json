@@ -7040,7 +7040,7 @@
         ],
         "summary": "Rotate API key",
         "operationId": "rotateApiKey",
-        "description": "Rotate an API key (revoke old, create new with same settings). The new plain text key is only shown once. Requires developer role and ownership.",
+        "description": "Rotate an API key (revoke old, create new with same settings). The new plain text key is only shown once. Requires developer role and ownership. Only an active key can be rotated: a key that is revoked (for instance because it was already rotated) or expired gets 409.",
         "parameters": [
           {
             "name": "uuid",
@@ -7082,6 +7082,9 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict409"
           }
         }
       }
@@ -18614,7 +18617,12 @@
         "additionalProperties": false
       },
       "Application": {
+        "$ref": "#/components/schemas/ApplicationProperties",
+        "unevaluatedProperties": false
+      },
+      "ApplicationProperties": {
         "type": "object",
+        "description": "The fields of an application, open so that a response can add its own (`keys`, `key_count`) next to them; close the composed schema with `unevaluatedProperties: false`, as `Application` does.",
         "properties": {
           "id": {
             "type": "string",
@@ -18706,13 +18714,12 @@
           "is_active",
           "created_at",
           "updated_at"
-        ],
-        "unevaluatedProperties": false
+        ]
       },
       "ApplicationWithKeys": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/Application"
+            "$ref": "#/components/schemas/ApplicationProperties"
           },
           {
             "type": "object",
@@ -18902,7 +18909,7 @@
       "AdminApplicationDetail": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/Application"
+            "$ref": "#/components/schemas/ApplicationProperties"
           },
           {
             "type": "object",
@@ -18990,7 +18997,7 @@
             "items": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Application"
+                  "$ref": "#/components/schemas/ApplicationProperties"
                 },
                 {
                   "type": "object",
@@ -21231,7 +21238,7 @@
         }
       },
       "ApiKeyRequired401": {
-        "description": "401 Unauthorized: an API key is required. Returned only when the deployment sets `REQUIRE_API_KEY`, for a request without a key (other than a calendar subscription, `GET /schemas`, a signed-in write or a preflight), or with a key that is unknown, revoked or expired, or a client key sent from outside a web page. Readable from any page (`Access-Control-Allow-Origin`), it uses up no rate limit and is not counted. The detail says which of the two it is and, when the deployment sets `DEVELOPER_DASHBOARD_URL`, ends with where to get a key. A deployment that sets the switch without a database answers `503` instead.",
+        "description": "401 Unauthorized: an API key is required. Returned only when the deployment sets `REQUIRE_API_KEY`, for a request without a key (other than a calendar subscription, `GET` or `HEAD` on `/schemas`, a signed-in write or a preflight), or with a key that is unknown, revoked or expired, or a client key sent from outside a web page. Readable from any page (`Access-Control-Allow-Origin`), it uses up no rate limit and is not counted. The detail says which of the two it is and, when the deployment sets `DEVELOPER_DASHBOARD_URL`, ends with where to get a key. A deployment that sets the switch without a database answers `503` instead.",
         "content": {
           "application/problem+json": {
             "schema": {
