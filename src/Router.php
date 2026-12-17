@@ -1245,12 +1245,12 @@ class Router
      */
     private function isSubscription(): bool
     {
-        if (!$this->handler instanceof CalendarHandler || $this->request->getMethod() !== 'GET') {
+        if (!$this->handler instanceof CalendarHandler) {
             return false;
         }
 
         try {
-            return $this->handler->requestedReturnType($this->request) === ReturnTypeParam::ICS;
+            return $this->handler->isSubscription($this->request);
         } catch (\Throwable) {
             return false;
         }

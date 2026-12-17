@@ -6245,6 +6245,17 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
+     * Whether the request is a calendar subscription: a GET this handler accepts for the path (an invalid path is
+     * configured with no methods, and is answered 405) that it will answer in the ICS format.
+     */
+    public function isSubscription(ServerRequestInterface $request): bool
+    {
+        return $request->getMethod() === 'GET'
+            && $this->allowsRequestMethod('GET')
+            && $this->requestedReturnType($request) === ReturnTypeParam::ICS;
+    }
+
+    /**
      * @inheritDoc
      */
     public function handle(ServerRequestInterface $request): ResponseInterface

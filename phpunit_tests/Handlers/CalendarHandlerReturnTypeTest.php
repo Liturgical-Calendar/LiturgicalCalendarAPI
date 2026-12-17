@@ -6,6 +6,7 @@ namespace LiturgicalCalendar\Tests\Handlers;
 
 use LiturgicalCalendar\Api\Handlers\CalendarHandler;
 use LiturgicalCalendar\Api\Http\Enum\AcceptHeader;
+use LiturgicalCalendar\Api\Http\Enum\RequestMethod;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
 use Nyholm\Psr7\ServerRequest;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -51,5 +52,23 @@ final class CalendarHandlerReturnTypeTest extends TestCase
         $request = $request->withQueryParams($parsed);
 
         self::assertSame($expected, self::handler()->requestedReturnType($request));
+    }
+
+    public function testSubscriptionOnlyForAcceptedGet(): void
+    {
+        $request = ( new ServerRequest('GET', '/calendar/roman/2026?return_type=ICS') )->withQueryParams(['return_type' => 'ICS']);
+
+        $allowed = self::handler();
+        $allowed->setAllowedRequestMethods([RequestMethod::GET, RequestMethod::POST]);
+        self::assertTrue($allowed->isSubscription($request));
+
+        // An invalid path is configured with no methods (and answered 405): never a subscription.
+        $invalidPath = self::handler();
+        $invalidPath->setAllowedRequestMethods([]);
+        self::assertFalse($invalidPath->isSubscription($request));
+
+        // A POST asking for ICS is not a subscription.
+        $post = ( new ServerRequest('POST', '/calendar/roman/2026?return_type=ICS') )->withQueryParams(['return_type' => 'ICS']);
+        self::assertFalse($allowed->isSubscription($post));
     }
 }
