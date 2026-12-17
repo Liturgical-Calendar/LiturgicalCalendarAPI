@@ -152,6 +152,8 @@ DB_PORT=$DB_PORT
 DB_NAME=litcal
 DB_USER=litcal
 DB_PASSWORD=litcal_secure_password
+# No Redis: without settings the WebSocket server would try 127.0.0.1:6379, and a Redis running there isn't ours.
+REDIS_SOCKET=$WORK/no-redis.sock
 EOF
 
 cd "$WORK"
@@ -209,5 +211,6 @@ rm -f -- public/test-isolated-token.txt
 kill -0 "$WS_PID" 2> /dev/null || fail "the WebSocket server stopped, run the command again."
 
 status=0
-"${ISOLATED[@]}" vendor/bin/phpunit --display-warnings --exclude-group golden-master-generate "$@" || status=$?
+# As in CI: some tests skip on a local server that may be out of date, and must fail on this one.
+"${ISOLATED[@]}" CI=true vendor/bin/phpunit --display-warnings --exclude-group golden-master-generate "$@" || status=$?
 exit "$status"
