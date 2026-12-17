@@ -249,7 +249,7 @@ final class AccessRequestAdminHandlerTest extends AbstractHandlerTestCase
     {
         $repo = new AccessRequestRepository(self::$pdo);
         $id   = $repo->create('user-a', 'a@x.test', null, 'developer', [
-            ['object_type' => 'diocesan_calendar', 'object_id' => 'roman/ageneg_fr', 'relation' => 'admin'],
+            ['object_type' => 'diocesan_calendar', 'object_id' => 'roman/albace_es', 'relation' => 'admin'],
         ]);
 
         try {
@@ -261,8 +261,8 @@ final class AccessRequestAdminHandlerTest extends AbstractHandlerTestCase
             );
             self::fail('Approving a grant over a diocese whose calendar cannot be created must be refused.');
         } catch (UnprocessableContentException $e) {
-            self::assertStringContainsString('roman/ageneg_fr', $e->getMessage());
-            self::assertStringContainsString('national calendar of FR', $e->getMessage());
+            self::assertStringContainsString('roman/albace_es', $e->getMessage());
+            self::assertStringContainsString('national calendar of ES', $e->getMessage());
         }
 
         $row = $repo->getById($id);

@@ -862,7 +862,9 @@
                 "ITALY_EDITION_2020",
                 "NETHERLANDS_EDITION_1978",
                 "CANADA_EDITION_2011",
-                "CANADA_EDITION_2016"
+                "CANADA_EDITION_2016",
+                "FRANCE_EDITION_2021",
+                "POLAND_EDITION_1986"
             ]
         },
         "MissalID": {
@@ -880,7 +882,9 @@
                 "IT_2020",
                 "NL_1978",
                 "CA_2011",
-                "CA_2016"
+                "CA_2016",
+                "FR_2021",
+                "PL_1986"
             ]
         },
         "MissalName": {
@@ -898,7 +902,9 @@
                 "Messale Romano ed. 2020 pubblicata dalla CEI",
                 "Romeins Missaal ed. 1978 goedgekeurd door de Nederlandse bisschoppenconferentie",
                 "2011 Roman Missal issued by the CCCB",
-                "2016 Roman Missal issued by the CCCB"
+                "2016 Roman Missal issued by the CCCB",
+                "Missel romain éd. 2021 approuvé par la Conférence des évêques de France",
+                "Mszał rzymski dla diecezji polskich, wyd. 1986"
             ]
         },
         "MissalFileName": {

@@ -3770,6 +3770,9 @@ final class CalendarHandler extends AbstractHandler
      * - The event psalter_week is set to the week number.
      *
      * III. 13. ***Weekdays of the Easter season, from the Monday after the Octave of Easter to the Saturday before Pentecost***
+     * Weekdays that are already in the calendar are left as they are, so that this can be called again
+     * to fill the days that a national calendar has freed.
+     *
      * @return void
      */
     private function calculateWeekdaysEaster(): void
@@ -3812,7 +3815,9 @@ final class CalendarHandler extends AbstractHandler
                     null
                 );
                 $litEvent->psalter_week = $this->Cal::psalterWeek($currentEasterWeek);
-                $this->Cal->addLiturgicalEvent($event_key, $litEvent);
+                if (null === $this->Cal->getLiturgicalEvent($event_key)) {
+                    $this->Cal->addLiturgicalEvent($event_key, $litEvent);
+                }
             }
             $weekdayEasterCnt++;
         }
@@ -3833,6 +3838,9 @@ final class CalendarHandler extends AbstractHandler
      * The event color is green, and the event type is MOBILE, with a grade of WEEKDAY.
      *
      * III. 13. ***Weekdays of Ordinary time***
+     * Weekdays that are already in the calendar are left as they are, so that this can be called again
+     * to fill the days that a national calendar has freed.
+     *
      * @return void
      */
     private function calculateWeekdaysOrdinaryTime(): void
@@ -3884,7 +3892,9 @@ final class CalendarHandler extends AbstractHandler
                     null
                 );
                 $litEvent->psalter_week = $this->Cal::psalterWeek($currentOrdWeek);
-                $this->Cal->addLiturgicalEvent($event_key, $litEvent);
+                if (null === $this->Cal->getLiturgicalEvent($event_key)) {
+                    $this->Cal->addLiturgicalEvent($event_key, $litEvent);
+                }
             }
             $ordWeekday++;
         }
@@ -3933,7 +3943,9 @@ final class CalendarHandler extends AbstractHandler
                 );
 
                 $litEvent->psalter_week = $this->Cal::psalterWeek($currentOrdWeek);
-                $this->Cal->addLiturgicalEvent($event_key, $litEvent);
+                if (null === $this->Cal->getLiturgicalEvent($event_key)) {
+                    $this->Cal->addLiturgicalEvent($event_key, $litEvent);
+                }
             }
             $ordWeekday++;
         }
@@ -4314,17 +4326,17 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
-     * Removes the Feasts that fall on the date of a Feast of the Lord that is about to be created.
+     * Removes the Feasts that fall on the date of a Feast of the Lord or a Solemnity that is about to be created.
      *
-     * A Feast of the Lord takes precedence over the other Feasts, as it does when the engine itself places one
+     * These take precedence over the other Feasts, as they do when the engine itself places one
      * ({@see CalendarHandler::calculateFeastsMarySaints()}).
      *
-     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $feastOfTheLord
+     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $celebration
      * @return void
      */
-    private function suppressFeastsImpededByFeastOfTheLord(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $feastOfTheLord): void
+    private function suppressFeastsImpededByHigherRankingCelebration(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $celebration): void
     {
-        foreach ($this->Cal->getCalEventsFromDate($feastOfTheLord->date) as $key => $impededEvent) {
+        foreach ($this->Cal->getCalEventsFromDate($celebration->date) as $key => $impededEvent) {
             if ($impededEvent->grade !== LitGrade::FEAST) {
                 continue;
             }
@@ -4333,8 +4345,8 @@ final class CalendarHandler extends AbstractHandler
                 _('The %1$s \'%2$s\' is superseded by the %3$s \'%4$s\' in the year %5$d.'),
                 $impededEvent->grade->i18n($this->CalendarParams->Locale, false),
                 '<i>' . $impededEvent->name . '</i>',
-                $feastOfTheLord->grade->i18n($this->CalendarParams->Locale, false),
-                '<i>' . $feastOfTheLord->name . '</i>',
+                $celebration->grade->i18n($this->CalendarParams->Locale, false),
+                '<i>' . $celebration->name . '</i>',
                 $this->CalendarParams->Year
             );
             $this->Cal->removeLiturgicalEvent($key);
@@ -4415,10 +4427,13 @@ final class CalendarHandler extends AbstractHandler
 
         if ($this->liturgicalEventCanBeCreated($liturgicalEvent)) {
             if ($this->liturgicalEventDoesNotCoincide($liturgicalEvent)) {
-                if ($liturgicalEvent->grade === LitGrade::FEAST_LORD) {
-                    $this->suppressFeastsImpededByFeastOfTheLord($liturgicalEvent);
+                if ($liturgicalEvent->grade->value >= LitGrade::FEAST_LORD->value) {
+                    $this->suppressFeastsImpededByHigherRankingCelebration($liturgicalEvent);
                 }
                 $newLitEvent = LiturgicalEvent::fromObject($liturgicalEvent);
+                // The celebration may already be in the calendar, with another date or grade: St Stanislaus is a Memorial
+                // on 11 April in the General Roman Calendar, and a Solemnity on 8 May in Poland
+                $this->Cal->forgetRankOfLiturgicalEvent($liturgicalEvent->event_key);
                 $this->Cal->addLiturgicalEvent($liturgicalEvent->event_key, $newLitEvent);
             } else {
                 $this->handleLiturgicalEventCreationWithCoincidence($liturgicalEvent);
@@ -4471,6 +4486,12 @@ final class CalendarHandler extends AbstractHandler
             $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($liturgicalEvent->event_key);
         } else {
             $this->reportLiturgicalEventNotAdded($liturgicalEvent, $dateStr);
+            // The same celebration may already be in the calendar on another day, from which the national calendar moves it:
+            // St Paul VI is on 29 May in the General Roman Calendar, and on 27 May in Poland
+            $existingLitEvent = $this->Cal->getLiturgicalEvent($liturgicalEvent->event_key);
+            if (null !== $existingLitEvent && $existingLitEvent->date != $liturgicalEvent->date) {
+                $this->Cal->removeLiturgicalEvent($liturgicalEvent->event_key);
+            }
         }
     }
 
@@ -4682,7 +4703,7 @@ final class CalendarHandler extends AbstractHandler
                                          * 5. Requested calendar year
                                          */
                                         _('The liturgical event \'%1$s\' has been moved to %2$s since the year %3$d in the national calendar \'%4$s\', but cannot be applied in the year %5$d simply because we could not find the data for it from the Roman Missal events.'),
-                                        $liturgicalEvent->name,
+                                        $liturgicalEvent->event_key,
                                         $this->localeDateFormatter->formatLocalizedDate($litEventNewDate),
                                         $litEventItemMetadata->since_year,
                                         $this->CalendarParams->NationalCalendar,
@@ -4844,6 +4865,10 @@ final class CalendarHandler extends AbstractHandler
         if ($this->NationalData !== null && property_exists($this->NationalData, 'litcal')) {
             $this->handleNationalCalendarEvents($this->NationalData->litcal);
         }
+
+        // A day whose memorial was moved away or lowered in rank is a weekday again
+        $this->calculateWeekdaysEaster();
+        $this->calculateWeekdaysOrdinaryTime();
     }
 
     /**

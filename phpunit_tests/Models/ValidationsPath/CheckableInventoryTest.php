@@ -147,7 +147,7 @@ final class CheckableInventoryTest extends TestCase
         foreach (['EDITIO_TYPICA_1970', 'EDITIO_TYPICA_2002', 'EDITIO_TYPICA_2008', 'US_2011', 'IT_1983'] as $missalId) {
             self::assertContains("sanctorale:roman:{$missalId}", $ids);
         }
-        foreach (['EDITIO_TYPICA_1971', 'EDITIO_TYPICA_1975', 'IT_2020', 'NL_1978', 'CA_2011', 'CA_2016'] as $missalId) {
+        foreach (['EDITIO_TYPICA_1971', 'EDITIO_TYPICA_1975', 'IT_2020', 'NL_1978', 'CA_2011', 'CA_2016', 'FR_2021', 'PL_1986'] as $missalId) {
             self::assertNotContains("sanctorale:roman:{$missalId}", $ids);
         }
     }

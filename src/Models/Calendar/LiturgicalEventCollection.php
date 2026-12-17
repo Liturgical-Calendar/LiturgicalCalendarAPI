@@ -949,6 +949,23 @@ final class LiturgicalEventCollection
     }
 
     /**
+     * Removes a liturgical event from the solemnities, feasts and memorials, without removing it from the calendar.
+     *
+     * To be used before an event is replaced by another with the same key: {@see LiturgicalEventCollection::addLiturgicalEvent()}
+     * files the new one by its own grade, and would otherwise leave the old one on record on its old day.
+     *
+     * @param string $key The key of the liturgical event.
+     */
+    public function forgetRankOfLiturgicalEvent(string $key): void
+    {
+        foreach ([$this->solemnities, $this->feastsLord, $this->feasts, $this->memorials] as $rankedEvents) {
+            if ($rankedEvents->hasKey($key)) {
+                $rankedEvents->removeEvent($key);
+            }
+        }
+    }
+
+    /**
      * Adds a LiturgicalEvent to the collection of suppressed events.
      *
      * This method does not perform any checks and simply adds the liturgical event to the

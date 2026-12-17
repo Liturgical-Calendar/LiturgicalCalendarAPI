@@ -841,9 +841,11 @@
               "type": "string",
               "enum": [
                 "CA",
+                "FR",
                 "HR",
                 "IT",
                 "NL",
+                "PL",
                 "US",
                 "VA"
               ],
@@ -993,9 +995,11 @@
               "type": "string",
               "enum": [
                 "CA",
+                "FR",
                 "HR",
                 "IT",
                 "NL",
+                "PL",
                 "US",
                 "VA"
               ],
@@ -1148,9 +1152,11 @@
               "type": "string",
               "enum": [
                 "CA",
+                "FR",
                 "HR",
                 "IT",
                 "NL",
+                "PL",
                 "US",
                 "VA"
               ]
@@ -1313,9 +1319,11 @@
               "type": "string",
               "enum": [
                 "CA",
+                "FR",
                 "HR",
                 "IT",
                 "NL",
+                "PL",
                 "US",
                 "VA"
               ]
@@ -7146,9 +7154,11 @@
               "type": "string",
               "enum": [
                 "CA",
+                "FR",
                 "HR",
                 "IT",
                 "NL",
+                "PL",
                 "US",
                 "VA"
               ]
@@ -7216,9 +7226,11 @@
               "type": "string",
               "enum": [
                 "CA",
+                "FR",
                 "HR",
                 "IT",
                 "NL",
+                "PL",
                 "US",
                 "VA"
               ]
@@ -7287,9 +7299,11 @@
               "type": "string",
               "enum": [
                 "CA",
+                "FR",
                 "HR",
                 "IT",
                 "NL",
+                "PL",
                 "US",
                 "VA"
               ]
@@ -7346,9 +7360,11 @@
               "type": "string",
               "enum": [
                 "CA",
+                "FR",
                 "HR",
                 "IT",
                 "NL",
+                "PL",
                 "US",
                 "VA"
               ]
@@ -18986,9 +19002,11 @@
           "type": "string",
           "enum": [
             "CA",
+            "FR",
             "HR",
             "IT",
             "NL",
+            "PL",
             "US",
             "VA"
           ]
