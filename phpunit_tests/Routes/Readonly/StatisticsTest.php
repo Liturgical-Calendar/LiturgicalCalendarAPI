@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Tests\Routes\Readonly;
 
+use LiturgicalCalendar\Api\Http\Middleware\OidcAuthMiddleware;
 use LiturgicalCalendar\Tests\ApiTestCase;
 
 /**
@@ -36,10 +37,11 @@ final class StatisticsTest extends ApiTestCase
         self::assertSame(405, $response->getStatusCode());
     }
 
+    /** Signed out: `401` where OIDC is configured; without it, admin routes answer `503` before any sign-in check. */
     public function testAdminStatisticsNeedsSignIn(): void
     {
         $response = self::$http->get('/admin/statistics', ['http_errors' => false]);
 
-        self::assertSame(401, $response->getStatusCode());
+        self::assertSame(OidcAuthMiddleware::isConfigured() ? 401 : 503, $response->getStatusCode());
     }
 }
