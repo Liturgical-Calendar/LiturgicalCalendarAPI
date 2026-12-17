@@ -17,6 +17,9 @@
 #
 # Environment:
 #   KEEP_TEST_FILES=1   keep the temporary folder (with its logs/) to look into a failure
+#
+# A run that is killed (kill -9) can't clean up. Its container and its temporary folder have the same name:
+#   docker ps --filter 'name=^litcal-test\.'     # then: docker rm -f -v <name>
 
 set -euo pipefail
 
@@ -89,11 +92,21 @@ git ls-files -z --cached --others --exclude-standard \
     done \
     | tar --null --files-from=- -cf - \
     | tar -xf - -C "$WORK"
+# Links are copied as links. One that leads out of the copy would let the run write somewhere else.
+while IFS= read -r -d '' link; do
+    case "$(realpath -m -- "$link")" in
+        "$(realpath -- "$WORK")"/*) ;;
+        *) fail "${link#"$WORK"/} is a link that leads out of the checkout, remove it first." ;;
+    esac
+done < <(find "$WORK" -type l -print0)
 # A real copy: with a symlinked vendor/, Composer's autoloader would load this checkout's src/.
 cp -aL vendor "$WORK/vendor"
 
+# Shows that the database and the API that answer are the ones started here.
+TOKEN="$(php -r 'echo bin2hex(random_bytes(16));')"
+
 echo "Starting the test database ..."
-CONTAINER="$(docker run -d --rm \
+CONTAINER="$(docker run -d --rm --name "$(basename "$WORK")" \
     -e POSTGRES_PASSWORD=postgres -e PGUSER=postgres \
     -p 127.0.0.1::5432 \
     --tmpfs /var/lib/postgresql/data \
@@ -114,7 +127,8 @@ done
 docker exec -i "$CONTAINER" psql -q -U postgres -v ON_ERROR_STOP=1 < scripts/init-db.sql > /dev/null
 # The tests refuse to empty a database without this mark (phpunit_tests/Support/TestDatabaseGuard.php).
 docker exec "$CONTAINER" psql -q -U postgres -v ON_ERROR_STOP=1 \
-    -c "ALTER DATABASE litcal SET litcal.test_database = 'on'"
+    -c "ALTER DATABASE litcal SET litcal.test_database = 'on'" \
+    -c "ALTER DATABASE litcal SET litcal.test_run = '$TOKEN'"
 
 # The same settings as CI (.github/workflows/phpunit.yml).
 cat .env.example - > "$WORK/.env.local" << EOF
@@ -143,12 +157,20 @@ mkdir -p logs
 # variable win over .env.local, so a DB_HOST in the shell could lead them to another database.
 ISOLATED=(env -i "PATH=$PATH" "HOME=$HOME" "LANG=${LANG:-C.UTF-8}" "TERM=${TERM:-dumb}" "TMPDIR=${TMPDIR:-/tmp}")
 
+# With a Docker on another machine, the port would lead to whatever database runs on this one.
+found="$("${ISOLATED[@]}" php -r '
+    try {
+        $db = new PDO("pgsql:host=127.0.0.1;port=$argv[1];dbname=litcal", "litcal", "litcal_secure_password");
+        echo $db->query("SELECT current_setting(\x27litcal.test_run\x27, true)")->fetchColumn();
+    } catch (PDOException) {
+    }
+' "$DB_PORT")"
+[ "$found" = "$TOKEN" ] || fail "the test database can't be reached on port $DB_PORT. Is Docker running on this machine?"
+
 echo "Applying the migrations ..."
 "${ISOLATED[@]}" composer --quiet db:migrate
 
 # A file that only our API serves: some tests write through it, so it must not be another server on that port.
-TOKEN="$(php -r 'echo bin2hex(random_bytes(16));')"
-# A link of that name in the checkout would lead out of the copy.
 rm -f -- public/test-isolated-token.txt
 echo "$TOKEN" > public/test-isolated-token.txt
 
