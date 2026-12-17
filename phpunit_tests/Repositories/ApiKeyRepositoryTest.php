@@ -312,6 +312,18 @@ final class ApiKeyRepositoryTest extends RepositoryTestCase
         self::assertNull($this->repo->setRateLimit('00000000-0000-0000-0000-000000000000', 5000));
     }
 
+    public function testIsLiveNeedsAnActiveUnexpiredKey(): void
+    {
+        $future = ( new \DateTimeImmutable('+1 day', new \DateTimeZone('Europe/Vatican')) )->format('Y-m-d H:i:s');
+        $past   = ( new \DateTimeImmutable('-1 day', new \DateTimeZone('Europe/Vatican')) )->format('Y-m-d H:i:s');
+
+        self::assertTrue(ApiKeyRepository::isLive(['is_active' => true, 'expires_at' => null]));
+        self::assertTrue(ApiKeyRepository::isLive(['is_active' => 't', 'expires_at' => $future]));
+        self::assertFalse(ApiKeyRepository::isLive(['is_active' => false, 'expires_at' => null]));
+        self::assertFalse(ApiKeyRepository::isLive(['is_active' => 'f', 'expires_at' => null]));
+        self::assertFalse(ApiKeyRepository::isLive(['is_active' => true, 'expires_at' => $past]));
+    }
+
     public function testLockByIdReadsTheKeyInsideATransaction(): void
     {
         $generated = $this->repo->generate($this->appId, 'k', 'read', 100);

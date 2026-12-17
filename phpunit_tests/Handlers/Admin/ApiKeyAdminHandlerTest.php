@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LiturgicalCalendar\Tests\Handlers\Admin;
 
 use LiturgicalCalendar\Api\Handlers\Admin\ApiKeyAdminHandler;
+use LiturgicalCalendar\Api\Http\Exception\ConflictException;
 use LiturgicalCalendar\Api\Http\Exception\ForbiddenException;
 use LiturgicalCalendar\Api\Http\Exception\NotFoundException;
 use LiturgicalCalendar\Api\Http\Exception\UnprocessableContentException;
@@ -129,6 +130,30 @@ final class ApiKeyAdminHandlerTest extends AbstractHandlerTestCase
         self::assertIsArray($details);
         self::assertSame(100, $details['old']);
         self::assertSame(5000, $details['new']);
+    }
+
+    /**
+     * A revoked (for instance rotated) or expired key is refused with 409 and nothing changes: its limit governs nothing,
+     * and a 200 would hide that a rotation took the limit to a successor.
+     */
+    public function testRevokedOrExpiredKeyIs409AndChangesNothing(): void
+    {
+        foreach (
+            [
+                'revoked' => 'UPDATE api_keys SET is_active = FALSE WHERE id = :id',
+                'expired' => "UPDATE api_keys SET is_active = TRUE, expires_at = now() - interval '2 days' WHERE id = :id",
+            ] as $label => $sql
+        ) {
+            self::$pdo->prepare($sql)->execute(['id' => $this->keyId]);
+            try {
+                $this->patch($this->keyId, ['rate_limit' => 5000]);
+                self::fail($label . ': expected 409');
+            } catch (ConflictException $e) {
+                self::assertStringContainsString('active key that replaced it', $e->getMessage(), $label);
+            }
+            self::assertSame(100, $this->storedLimit(), $label);
+            self::assertSame(0, $this->auditCount(), $label);
+        }
     }
 
     public function testNonAdminIsForbidden(): void

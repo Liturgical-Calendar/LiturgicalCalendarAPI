@@ -9,6 +9,7 @@ use LiturgicalCalendar\Api\Http\Enum\AcceptabilityLevel;
 use LiturgicalCalendar\Api\Http\Enum\AcceptHeader;
 use LiturgicalCalendar\Api\Http\Enum\RequestContentType;
 use LiturgicalCalendar\Api\Http\Enum\RequestMethod;
+use LiturgicalCalendar\Api\Http\Exception\ConflictException;
 use LiturgicalCalendar\Api\Http\Exception\MethodNotAllowedException;
 use LiturgicalCalendar\Api\Http\Exception\NotFoundException;
 use LiturgicalCalendar\Api\Http\Exception\UnprocessableContentException;
@@ -82,7 +83,8 @@ final class ApiKeyAdminHandler extends AbstractHandler
     }
 
     /**
-     * One transaction: the key is read with its row locked, so the audited old limit is the one this update replaces;
+     * One transaction: the key is read with its row locked, and must be live (a revoked or expired key is `409`), so the
+     * audited old limit is the one this update replaces;
      * the update returns the row it wrote, which is what the response shows (a later read could show another
      * administrator's change); and when no row was updated nothing is audited.
      */
@@ -100,6 +102,14 @@ final class ApiKeyAdminHandler extends AbstractHandler
             $old = $this->keys()->lockById($id);
             if ($old === null) {
                 throw new NotFoundException('API key not found');
+            }
+            // A retired key's limit governs nothing: when it was rotated, its successor took the limit. Refusing it (under
+            // the same lock, so a rotation that commits first is seen) makes such a race visible instead of a 200.
+            if (!ApiKeyRepository::isLive($old)) {
+                throw new ConflictException(
+                    'This API key is revoked or expired, so its limit governs nothing. If it was rotated, change the limit of the active key '
+                    . 'that replaced it (listed in keys on GET /admin/applications/{uuid}).'
+                );
             }
 
             $updated = $this->keys()->setRateLimit($id, $limit);

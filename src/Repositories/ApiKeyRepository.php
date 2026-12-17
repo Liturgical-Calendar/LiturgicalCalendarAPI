@@ -161,6 +161,18 @@ class ApiKeyRepository
         return $result;
     }
 
+    /**
+     * Whether a key row (from {@see self::lockById()} or {@see self::getById()}) is live: active, and not expired.
+     *
+     * @param array<string, mixed> $row
+     */
+    public static function isLive(array $row): bool
+    {
+        $active = $row['is_active'] ?? null;
+
+        return ( $active === true || $active === 't' ) && !self::isExpired($row['expires_at'] ?? null);
+    }
+
     /** Whether an `expires_at` value is in the past (read in the Europe/Vatican time zone, for consistency). */
     private static function isExpired(mixed $expiresAt): bool
     {
@@ -358,7 +370,7 @@ class ApiKeyRepository
                 );
             }
 
-            if (( $oldKey['is_active'] !== true && $oldKey['is_active'] !== 't' ) || self::isExpired($oldKey['expires_at'])) {
+            if (!self::isLive($oldKey)) {
                 throw new ConflictException('This API key is revoked or expired, so it cannot be rotated.');
             }
 
