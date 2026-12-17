@@ -49,6 +49,8 @@ use LiturgicalCalendar\Api\Handlers\Ops\HealthHandler;
 use LiturgicalCalendar\Api\Handlers\Ops\MigrateHandler;
 use LiturgicalCalendar\Api\Handlers\Ops\OpcacheResetHandler;
 use LiturgicalCalendar\Api\Http\Enum\StatusCode;
+use LiturgicalCalendar\Api\Http\Enum\KeyStatus;
+use LiturgicalCalendar\Api\Http\Logs\LoggerFactory;
 use LiturgicalCalendar\Api\Http\Exception\ServiceUnavailableException;
 use LiturgicalCalendar\Api\Http\Middleware\AuthorizationMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\DeployTokenMiddleware;
@@ -89,6 +91,9 @@ class Router
     private string $requestId;
     private ResponseInterface $response;
     private static bool $debug;
+
+    /** Whether the unreachable key database has been logged in this process. */
+    private static bool $keyDatabaseFailureLogged = false;
 
     public function __construct()
     {
@@ -944,12 +949,7 @@ class Router
         $skipAuthRoutes = ['auth', 'admin', 'applications', '_ops', 'health'];
         if (!in_array($route, $skipAuthRoutes, true)) {
             if (Connection::isConfigured()) {
-                $pipeline->pipe(ApiKeyMiddleware::fromEnv());
-                // One store for the request, connecting on its first command: a request with no public Origin and no
-                // client key never reaches Redis, and a failed connect is not retried within the request.
-                $clientKeyStore = RedisKeyValueStore::lazyFromEnv();
-                $pipeline->pipe(ClientKeyMiddleware::fromEnv($clientKeyStore));
-                $pipeline->pipe(ApiKeyRateLimitMiddleware::fromEnv($clientKeyStore));
+                $this->pipeKeyMiddlewares($pipeline);
             } else {
                 // Without a database, API key validation is unavailable.
                 // Apply IP-only rate limiting for unauthenticated requests.
@@ -1233,6 +1233,38 @@ class Router
         return in_array($serverAddress, $localhostAddresses) ||
                in_array($remoteAddress, $localhostAddresses) ||
                in_array($serverName, $localhostNames);
+    }
+
+    /**
+     * Pipe the secret key, client key and rate limiting middlewares.
+     *
+     * The repositories connect to the database in their constructors, which runs here, outside ErrorHandlingMiddleware.
+     * When the database cannot be reached the key middlewares are skipped and only IP rate limiting is kept: a key that
+     * cannot be checked is not an invalid key, so a request that carried one is marked `UNVERIFIABLE`, any other `NONE`.
+     */
+    private function pipeKeyMiddlewares(MiddlewarePipeline $pipeline): void
+    {
+        try {
+            $apiKeyMiddleware = ApiKeyMiddleware::fromEnv();
+            // One store for the request, connecting on its first command: a request with no public Origin and no
+            // client key never reaches Redis, and a failed connect is not retried within the request.
+            $clientKeyStore      = RedisKeyValueStore::lazyFromEnv();
+            $clientKeyMiddleware = ClientKeyMiddleware::fromEnv($clientKeyStore);
+        } catch (\Throwable $e) {
+            if (!self::$keyDatabaseFailureLogged) {
+                self::$keyDatabaseFailureLogged = true;
+                LoggerFactory::create('api_keys', null, 30, false, true, false)
+                    ->warning('API key database unreachable; requests are served without key checks', ['error' => $e->getMessage()]);
+            }
+            $carriesKey    = $this->request->getHeaderLine('X-Api-Key') !== '' || ( $this->request->getQueryParams()['client_key'] ?? '' ) !== '';
+            $this->request = $this->request->withAttribute(KeyStatus::ATTRIBUTE, $carriesKey ? KeyStatus::UNVERIFIABLE : KeyStatus::NONE);
+            $pipeline->pipe(ApiKeyRateLimitMiddleware::fromEnv());
+            return;
+        }
+
+        $pipeline->pipe($apiKeyMiddleware);
+        $pipeline->pipe($clientKeyMiddleware);
+        $pipeline->pipe(ApiKeyRateLimitMiddleware::fromEnv($clientKeyStore));
     }
 
     /**

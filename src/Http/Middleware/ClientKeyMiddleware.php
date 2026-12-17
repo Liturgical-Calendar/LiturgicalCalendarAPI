@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Api\Http\Middleware;
 
+use LiturgicalCalendar\Api\Http\Enum\KeyStatus;
 use LiturgicalCalendar\Api\Http\Exception\ForbiddenException;
 use LiturgicalCalendar\Api\Http\Logs\LoggerFactory;
 use LiturgicalCalendar\Api\Repositories\ClientKeyRepository;
 use LiturgicalCalendar\Api\Repositories\InstallationRepository;
 use LiturgicalCalendar\Api\Services\ClientKeys\BlockedHostCache;
+use LiturgicalCalendar\Api\Services\ClientKeys\BrowserSource;
 use LiturgicalCalendar\Api\Services\ClientKeys\ClientKeyCounters;
 use LiturgicalCalendar\Api\Services\ClientKeys\KeyValueStore;
 use LiturgicalCalendar\Api\Services\ClientKeys\KeyValueStoreException;
@@ -24,9 +26,11 @@ use Psr\Log\LoggerInterface;
 /**
  * Public client key middleware.
  *
- * Refuses requests from blocked websites (403, with or without a key), and for requests carrying a valid
- * `client_key` query parameter from a public browser Origin records the website (installation) and counts usage.
- * Attaches the `client_key` and `installation` request attributes. A secret key (`api_key` attribute) wins.
+ * Refuses requests from blocked websites (403, with or without a key), and for requests carrying a `client_key` query
+ * parameter says whether the key is good: it must be an active key, sent from a browser (see {@see BrowserSource}).
+ * Attaches the `client_key` request attribute, and for a public website the `installation` too, and records the verdict
+ * in the `key_status` attribute ({@see KeyStatus}). A secret key (`api_key` attribute) wins, and a secret key's own
+ * status is never overwritten.
  */
 class ClientKeyMiddleware implements MiddlewareInterface
 {
@@ -38,6 +42,9 @@ class ClientKeyMiddleware implements MiddlewareInterface
 
     private static bool $dbFailureLogged = false;
 
+    /**
+     * @param SiteOrigin|null $ownSite The API's own website, for `same-origin` requests that carry no `Origin`
+     */
     public function __construct(
         private readonly ClientKeyRepository $keys,
         private readonly InstallationRepository $installations,
@@ -46,7 +53,8 @@ class ClientKeyMiddleware implements MiddlewareInterface
         private readonly string $appEnv,
         private readonly int $registrationCap = 200,
         private readonly ?LoggerInterface $logger = null,
-        private readonly ?KeyValueStore $store = null
+        private readonly ?KeyValueStore $store = null,
+        private readonly ?SiteOrigin $ownSite = null
     ) {
     }
 
@@ -72,26 +80,48 @@ class ClientKeyMiddleware implements MiddlewareInterface
             $appEnv,
             $cap,
             $logger,
-            $store
+            $store,
+            self::ownSiteFromEnv()
+        );
+    }
+
+    /** The API's own website from `API_PROTOCOL`, `API_HOST` and `API_PORT`; null when `API_HOST` is unset. */
+    private static function ownSiteFromEnv(): ?SiteOrigin
+    {
+        $env = static function (string $name): string {
+            $value = getenv($name) ?: ( $_ENV[$name] ?? '' );
+            return is_string($value) ? $value : '';
+        };
+
+        $host = $env('API_HOST');
+        if ($host === '') {
+            return null;
+        }
+        $protocol = $env('API_PROTOCOL');
+        $port     = $env('API_PORT');
+
+        return SiteOrigin::fromHeader(
+            ( $protocol !== '' ? $protocol : 'https' ) . '://' . $host . ( $port !== '' ? ':' . $port : '' )
         );
     }
 
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
-        $method     = strtoupper($request->getMethod());
-        $originInfo = SiteOrigin::fromHeader($request->getHeaderLine('Origin'));
+        $method = strtoupper($request->getMethod());
+        $source = BrowserSource::of($request, $this->ownSite);
+        $site   = $source->site;
 
         // 1. Blocked websites are refused with or without a key (preflights are never blocked).
-        if ($originInfo !== null && $originInfo->isPublic && $method !== 'OPTIONS') {
+        if ($site !== null && $site->isPublic && $method !== 'OPTIONS') {
             try {
-                $reason = $this->blocked->reasonFor($originInfo->website);
+                $reason = $this->blocked->reasonFor($site->website);
             } catch (\PDOException $e) {
                 $this->logDbFailure($e, null);
                 $reason = null;
             }
             if ($reason !== null) {
                 throw new ForbiddenException(
-                    "This website ({$originInfo->website}) is blocked from the Liturgical Calendar API: {$reason}"
+                    "This website ({$site->website}) is blocked from the Liturgical Calendar API: {$reason}"
                 );
             }
         }
@@ -108,12 +138,27 @@ class ClientKeyMiddleware implements MiddlewareInterface
             return $handler->handle($request);
         }
 
-        // 3. Look the key up.
+        // A secret key that was refused or could not be checked has already set the status, and keeps it.
+        $secretStatus = KeyStatus::of($request);
+        $withStatus   = static fn(ServerRequestInterface $r, KeyStatus $status): ServerRequestInterface
+            => $secretStatus === KeyStatus::NONE ? $r->withAttribute(KeyStatus::ATTRIBUTE, $status) : $r;
+
+        // 3. A key from something that is not a browser is not accepted: the key is public, so a program could send it.
+        if (!$source->isBrowser) {
+            $this->logger?->info('Client key sent from a request that does not look like a browser', [
+                'key_prefix' => substr($plainKey, 0, self::KEY_PREFIX_LENGTH),
+                'path'       => $request->getUri()->getPath(),
+                'method'     => $method,
+            ]);
+            return $handler->handle($withStatus($request, KeyStatus::INVALID));
+        }
+
+        // 4. Look the key up.
         try {
             $keyRow = $this->keys->findActive($plainKey);
         } catch (\PDOException $e) {
             $this->logDbFailure($e, $plainKey);
-            return $handler->handle($request);
+            return $handler->handle($withStatus($request, KeyStatus::UNVERIFIABLE));
         }
         if ($keyRow === null || ( $keyRow['environment'] === 'test' && $this->appEnv === 'production' )) {
             $this->logger?->info('Unknown, revoked or disallowed client key provided', [
@@ -121,12 +166,7 @@ class ClientKeyMiddleware implements MiddlewareInterface
                 'path'       => $request->getUri()->getPath(),
                 'method'     => $method,
             ]);
-            return $handler->handle($request);
-        }
-
-        // 4. No usable origin: anonymous. Non-public origin: key only.
-        if ($originInfo === null) {
-            return $handler->handle($request);
+            return $handler->handle($withStatus($request, KeyStatus::INVALID));
         }
 
         $clientKey = [
@@ -134,15 +174,17 @@ class ClientKeyMiddleware implements MiddlewareInterface
             'component'         => $keyRow['component'],
             'component_version' => $keyRow['component_version'],
         ];
+        $request   = $withStatus($request->withAttribute('client_key', $clientKey), KeyStatus::VALID);
 
-        if (!$originInfo->isPublic) {
-            return $handler->handle($request->withAttribute('client_key', $clientKey));
+        // 5. No website (a navigation) or a non-public one: the key only.
+        if ($site === null || !$site->isPublic) {
+            return $handler->handle($request);
         }
 
-        // 5. Public origin: find or register the installation.
+        // 6. Public website: find or register the installation. Failing to is no reason to refuse a valid key.
         try {
             $installation = $this->installations->findOrRegister(
-                $originInfo,
+                $site,
                 $keyRow['id'],
                 $keyRow['registration_cap_per_hour'] ?? $this->registrationCap
             );
@@ -151,9 +193,9 @@ class ClientKeyMiddleware implements MiddlewareInterface
             return $handler->handle($request);
         }
         if ($installation === null) {
-            $this->logger?->warning('Client key registration cap reached; serving request anonymously', [
+            $this->logger?->warning('Client key registration cap reached; serving request under the key without recording the website', [
                 'key_prefix' => substr($plainKey, 0, self::KEY_PREFIX_LENGTH),
-                'website'    => $originInfo->website,
+                'website'    => $site->website,
             ]);
             return $handler->handle($request);
         }
@@ -161,32 +203,30 @@ class ClientKeyMiddleware implements MiddlewareInterface
         // The cache may be stale: the database row is authoritative.
         if ($installation['is_blocked']) {
             try {
-                $reason = $this->installations->blockReason($originInfo->website);
+                $reason = $this->installations->blockReason($site->website);
                 $this->blocked->invalidate();
             } catch (\PDOException $e) {
                 $this->logDbFailure($e, $plainKey);
                 $reason = null;
             }
             throw new ForbiddenException(
-                "This website ({$originInfo->website}) is blocked from the Liturgical Calendar API: " . ( $reason ?? 'blocked' )
+                "This website ({$site->website}) is blocked from the Liturgical Calendar API: " . ( $reason ?? 'blocked' )
             );
         }
 
-        if ($this->firstSightingThisMinute($installation['id'], $originInfo->origin, $keyRow['id'])) {
+        if ($this->firstSightingThisMinute($installation['id'], $site->origin, $keyRow['id'])) {
             try {
-                $this->installations->touch($installation['id'], $originInfo, $keyRow['id']);
+                $this->installations->touch($installation['id'], $site, $keyRow['id']);
             } catch (\PDOException $e) {
                 $this->logDbFailure($e, $plainKey);
             }
         }
 
-        $request  = $request
-            ->withAttribute('client_key', $clientKey)
-            ->withAttribute('installation', [
-                'id'     => $installation['id'],
-                'host'   => $originInfo->website,
-                'origin' => $originInfo->origin,
-            ]);
+        $request  = $request->withAttribute('installation', [
+            'id'     => $installation['id'],
+            'host'   => $site->website,
+            'origin' => $site->origin,
+        ]);
         $response = $handler->handle($request);
 
         // Reached only when the downstream handler returns (a thrown 429 is not counted).
@@ -222,7 +262,7 @@ class ClientKeyMiddleware implements MiddlewareInterface
         }
     }
 
-    /** Database failures fail open: log once per process (key prefix only) and serve the request anonymously. */
+    /** Database failures fail open: log once per process (key prefix only) and serve the request. */
     private function logDbFailure(\PDOException $e, ?string $plainKey): void
     {
         if (self::$dbFailureLogged) {

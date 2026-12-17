@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Tests\Http;
 
+use LiturgicalCalendar\Api\Http\Enum\KeyStatus;
 use LiturgicalCalendar\Api\Http\Middleware\ApiKeyMiddleware;
 use LiturgicalCalendar\Api\Repositories\ApiKeyRepository;
-use LiturgicalCalendar\Api\Repositories\AuditLogRepository;
 use Nyholm\Psr7\Response;
 use Nyholm\Psr7\ServerRequest;
 use PHPUnit\Framework\TestCase;
@@ -75,30 +75,6 @@ final class ApiKeyMiddlewareTest extends TestCase
             'rate_limit_per_hour' => 1000000,
             'app_is_system'       => true,
         ], $overrides);
-    }
-
-    public function testUsageIsAuditedForUuidIds(): void
-    {
-        $audit = $this->createMock(AuditLogRepository::class);
-        $audit->expects(self::once())
-            ->method('log')
-            ->with(
-                'owner-1',
-                'api_request',
-                'api_key',
-                '0b7f1c52-1111-4222-8333-444455556666'
-            )
-            ->willReturn('log-id');
-
-        $repo = $this->createStub(ApiKeyRepository::class);
-        $repo->method('validate')->willReturn($this->validKeyRow([
-            'id'             => '0b7f1c52-1111-4222-8333-444455556666',
-            'application_id' => '1a2b3c4d-1111-4222-8333-444455556666',
-        ]));
-
-        $middleware = new ApiKeyMiddleware($repo, $audit);
-        $request    = ( new ServerRequest('GET', '/calendar') )->withHeader('X-Api-Key', 'litcal_test_x');
-        $middleware->process($request, $this->captureHandler());
     }
 
     public function testSystemKeySurfacesIsSystemTrue(): void
@@ -192,86 +168,95 @@ final class ApiKeyMiddlewareTest extends TestCase
         $this->assertFalse(ApiKeyMiddleware::isSystem($request));
     }
 
-    /** A forwarding header that is not an IP address (`unknown`) is recorded as no address: audit_log.ip_address is INET. */
-    public function testANonIpForwardedForIsAuditedWithoutAnAddress(): void
+    private function captured(RequestHandlerInterface $handler): ServerRequestInterface
     {
-        $audit = $this->createMock(AuditLogRepository::class);
-        $audit->expects(self::once())
-            ->method('log')
-            ->with('owner-1', 'api_request', 'api_key', 'key-uuid', self::anything(), null)
-            ->willReturn('log-id');
-
-        $repo = $this->createStub(ApiKeyRepository::class);
-        $repo->method('validate')->willReturn($this->validKeyRow());
-
-        $request = ( new ServerRequest('GET', '/calendar') )
-            ->withHeader('X-Api-Key', 'litcal_test_x')
-            ->withHeader('X-Forwarded-For', 'unknown');
-        new ApiKeyMiddleware($repo, $audit)->process($request, $this->captureHandler());
+        $request = $handler->captured;
+        if (!$request instanceof ServerRequestInterface) {
+            self::fail('Handler did not capture a request.');
+        }
+        return $request;
     }
 
-    public function testAValidForwardedAddressIsStillAudited(): void
+    public function testNoKeyIsNone(): void
     {
-        $audit = $this->createMock(AuditLogRepository::class);
-        $audit->expects(self::once())
-            ->method('log')
-            ->with('owner-1', 'api_request', 'api_key', 'key-uuid', self::anything(), '2001:db8::1')
-            ->willReturn('log-id');
+        $handler = $this->captureHandler();
+        $this->middlewareReturning(null)->process(new ServerRequest('GET', '/calendar'), $handler);
 
-        $repo = $this->createStub(ApiKeyRepository::class);
-        $repo->method('validate')->willReturn($this->validKeyRow());
-
-        $request = ( new ServerRequest('GET', '/calendar') )
-            ->withHeader('X-Api-Key', 'litcal_test_x')
-            ->withHeader('X-Real-IP', '2001:db8::1');
-        new ApiKeyMiddleware($repo, $audit)->process($request, $this->captureHandler());
+        self::assertSame(KeyStatus::NONE, KeyStatus::of($this->captured($handler)));
     }
 
-    /** Usage auditing never stops a request: a failing INSERT is logged (once per process) and the handler still runs. */
-    public function testAFailingUsageAuditStillServesTheRequest(): void
+    public function testValidKeyIsValid(): void
+    {
+        $handler = $this->captureHandler();
+        $this->middlewareReturning($this->validKeyRow())
+            ->process(( new ServerRequest('GET', '/calendar') )->withHeader('X-Api-Key', 'litcal_test_x'), $handler);
+
+        $request = $this->captured($handler);
+        self::assertSame(KeyStatus::VALID, KeyStatus::of($request));
+        self::assertNotNull($request->getAttribute('api_key'));
+    }
+
+    public function testUnknownKeyIsInvalid(): void
+    {
+        $handler = $this->captureHandler();
+        $this->middlewareReturning(null)
+            ->process(( new ServerRequest('GET', '/calendar') )->withHeader('X-Api-Key', 'litcal_test_x'), $handler);
+
+        $request = $this->captured($handler);
+        self::assertSame(KeyStatus::INVALID, KeyStatus::of($request));
+        self::assertNull($request->getAttribute('api_key'));
+    }
+
+    public function testDatabaseFailureIsUnverifiable(): void
     {
         ApiKeyMiddleware::resetLoggedState();
-        $audit = $this->createStub(AuditLogRepository::class);
-        $audit->method('log')->willThrowException(new \PDOException('invalid input syntax for type inet: "unknown"'));
-
         $repo = $this->createStub(ApiKeyRepository::class);
-        $repo->method('validate')->willReturn($this->validKeyRow());
+        $repo->method('validate')->willThrowException(new \PDOException('down'));
 
         $logger = new class extends AbstractLogger {
             /** @var list<string> */
-            public array $errors = [];
+            public array $warnings = [];
 
             public function log($level, \Stringable|string $message, array $context = []): void
             {
-                if ($level === 'error') {
-                    $this->errors[] = (string) $message;
+                if ($level === 'warning') {
+                    $this->warnings[] = (string) $message;
                 }
             }
         };
 
-        $middleware = new ApiKeyMiddleware($repo, $audit, $logger);
+        $middleware = new ApiKeyMiddleware($repo, $logger);
         $request    = ( new ServerRequest('GET', '/calendar') )->withHeader('X-Api-Key', 'litcal_test_x');
         foreach ([1, 2] as $_) {
             $handler  = $this->captureHandler();
             $response = $middleware->process($request, $handler);
             self::assertSame(200, $response->getStatusCode());
-            self::assertNotNull($handler->captured);
-            self::assertNotNull($handler->captured->getAttribute('api_key'));
+            $captured = $this->captured($handler);
+            self::assertSame(KeyStatus::UNVERIFIABLE, KeyStatus::of($captured));
+            self::assertNull($captured->getAttribute('api_key'));
         }
-        self::assertCount(1, $logger->errors);
+        self::assertCount(1, $logger->warnings);
         ApiKeyMiddleware::resetLoggedState();
     }
 
-    /**
-     * The pipeline builds the middleware through fromEnv(), which must give it a logger:
-     * otherwise a failing usage audit is swallowed without the one log line that reports it.
-     */
+    public function testQueryParameterIsIgnored(): void
+    {
+        $repo = $this->createMock(ApiKeyRepository::class);
+        $repo->expects(self::never())->method('validate');
+
+        $handler = $this->captureHandler();
+        $request = ( new ServerRequest('GET', '/calendar') )->withQueryParams(['api_key' => 'litcal_test_x']);
+        new ApiKeyMiddleware($repo)->process($request, $handler);
+
+        $captured = $this->captured($handler);
+        self::assertSame(KeyStatus::NONE, KeyStatus::of($captured));
+        self::assertNull($captured->getAttribute('api_key'));
+    }
+
+    /** The pipeline builds the middleware through fromEnv(), which must give it a logger. */
     public function testFromEnvSuppliesALogger(): void
     {
-        $middleware = ApiKeyMiddleware::fromEnv(
-            $this->createStub(ApiKeyRepository::class),
-            $this->createStub(AuditLogRepository::class)
-        );
+        $middleware = ApiKeyMiddleware::fromEnv($this->createStub(ApiKeyRepository::class));
 
         $logger = ( new \ReflectionProperty(ApiKeyMiddleware::class, 'logger') )->getValue($middleware);
         self::assertInstanceOf(\Psr\Log\LoggerInterface::class, $logger);

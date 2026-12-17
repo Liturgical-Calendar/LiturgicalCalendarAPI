@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Tests\Http;
 
+use LiturgicalCalendar\Api\Database\Connection;
 use LiturgicalCalendar\Api\Enum\Rite;
+use LiturgicalCalendar\Api\Http\Enum\KeyStatus;
+use LiturgicalCalendar\Api\Http\Middleware\ApiKeyRateLimitMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\AuthorizationMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\OpenFgaAuthorizationMiddleware;
 use LiturgicalCalendar\Api\Http\Server\MiddlewarePipeline;
@@ -462,6 +465,68 @@ final class RouterPipelineTest extends TestCase
                 $mw,
                 'No fine-grained FGA middleware should be added when the missal id is absent'
             );
+        }
+    }
+
+    // ── keys: database down while the pipeline is built ──────────────────────
+
+    /**
+     * The key repositories connect in their constructors, outside ErrorHandlingMiddleware: with the database
+     * unreachable the request must still be served (under the anonymous limit), not fail with a 500.
+     */
+    public function testUnreachableDatabaseStillServesReads(): void
+    {
+        $saved = [];
+        foreach (['DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASSWORD'] as $name) {
+            $saved[$name] = $_ENV[$name] ?? null;
+        }
+        $_ENV['DB_HOST']     = '127.0.0.1';
+        $_ENV['DB_PORT']     = '1';
+        $_ENV['DB_NAME']     = 'unreachable';
+        $_ENV['DB_USER']     = 'unreachable';
+        $_ENV['DB_PASSWORD'] = 'unreachable';
+        Connection::close();
+
+        try {
+            foreach ([['X-Api-Key', 'litcal_test_x', KeyStatus::UNVERIFIABLE], [null, null, KeyStatus::NONE]] as [$header, $value, $expected]) {
+                $request = new ServerRequest('GET', 'http://localhost/calendar', [], null, '1.1', ['REMOTE_ADDR' => '203.0.113.' . random_int(1, 250)]);
+                if ($header !== null) {
+                    $request = $request->withHeader($header, $value);
+                }
+                $router = $this->routerWithoutConstructor($request);
+
+                $captured = new class implements RequestHandlerInterface {
+                    public ?ServerRequestInterface $request = null;
+
+                    public function handle(ServerRequestInterface $request): ResponseInterface
+                    {
+                        $this->request = $request;
+                        return new Response(200);
+                    }
+                };
+                $pipeline = new MiddlewarePipeline($captured);
+                ( new ReflectionMethod(Router::class, 'pipeKeyMiddlewares') )->invoke($router, $pipeline);
+
+                $queue = $this->getQueue($pipeline);
+                self::assertCount(1, $queue, 'Only IP rate limiting is kept');
+                self::assertInstanceOf(ApiKeyRateLimitMiddleware::class, $queue[0]);
+
+                $routerRequest = ( new ReflectionClass(Router::class) )->getProperty('request')->getValue($router);
+                self::assertInstanceOf(ServerRequestInterface::class, $routerRequest);
+                $response = $pipeline->handle($routerRequest);
+                self::assertSame(200, $response->getStatusCode());
+                self::assertNotNull($captured->request);
+                self::assertSame($expected, KeyStatus::of($captured->request));
+            }
+        } finally {
+            foreach ($saved as $name => $value) {
+                if ($value === null) {
+                    unset($_ENV[$name]);
+                } else {
+                    $_ENV[$name] = $value;
+                }
+            }
+            Connection::close();
         }
     }
 }
