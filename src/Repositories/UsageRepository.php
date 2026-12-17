@@ -44,10 +44,25 @@ class UsageRepository
      * that introduced the totals deleted them once; this repeats it, so rows an older release wrote during a rollback
      * do not survive a later forward deploy (which would not rerun the migration).
      *
-     * @return int Rows deleted.
+     * Does nothing until that migration has run (`usage_daily` exists), so code deployed ahead of it never deletes
+     * what the migration has not taken over. Runs in a transaction with short statement and lock timeouts, so a
+     * blocked DELETE fails fast.
+     *
+     * @return ?int Rows deleted; null when skipped because the migration has not run.
+     * @throws \Throwable When the DELETE fails or times out.
      */
-    public function purgeApiRequestAudit(): int
+    public function purgeApiRequestAudit(int $statementTimeoutMs = 5000, int $lockTimeoutMs = 2000): ?int
     {
-        return $this->db->exec("DELETE FROM audit_log WHERE action = 'api_request'") ?: 0;
+        $exists = $this->db->query("SELECT to_regclass('public.usage_daily') IS NOT NULL");
+        if ($exists === false || $exists->fetchColumn() !== true) {
+            return null;
+        }
+
+        return $this->transactional(function () use ($statementTimeoutMs, $lockTimeoutMs): int {
+            $this->db->exec('SET LOCAL statement_timeout = ' . max(1, $statementTimeoutMs));
+            $this->db->exec('SET LOCAL lock_timeout = ' . max(1, $lockTimeoutMs));
+
+            return $this->db->exec("DELETE FROM audit_log WHERE action = 'api_request'") ?: 0;
+        });
     }
 }

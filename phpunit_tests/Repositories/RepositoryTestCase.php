@@ -63,7 +63,7 @@ abstract class RepositoryTestCase extends TestCase
      * setUpBeforeClass(), so the single `self::$pdo === null` check there cannot be
      * bypassed and the class can never proceed with a null connection.
      */
-    private static function connect(): ?PDO
+    protected static function connect(): ?PDO
     {
         $host     = self::env('DB_HOST');
         $port     = self::env('DB_PORT') ?? '5432';

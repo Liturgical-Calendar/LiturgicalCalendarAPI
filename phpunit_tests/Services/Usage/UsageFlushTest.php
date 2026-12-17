@@ -123,4 +123,77 @@ final class UsageFlushTest extends RepositoryTestCase
         self::assertNotFalse($left);
         self::assertSame(['login'], $left->fetchAll(\PDO::FETCH_COLUMN));
     }
+
+    private function context(array &$said): JobContext
+    {
+        return new JobContext(false, static fn (): bool => false, new RecordingLogger(), function (string $line) use (&$said): void {
+            $said[] = $line;
+        });
+    }
+
+    public function testAFailingPurgeStillFlushesAndIsRethrownLast(): void
+    {
+        $store = new InMemoryKeyValueStore();
+        $store->hIncrBy('litcal:usage:' . self::DAY, 'project:' . self::ID . ':calendar', 3);
+        $failing = new class (self::$pdo) extends UsageRepository {
+            public function purgeApiRequestAudit(int $statementTimeoutMs = 5000, int $lockTimeoutMs = 2000): ?int
+            {
+                throw new \RuntimeException('purge failed');
+            }
+        };
+
+        $said = [];
+        try {
+            ( new ClientUsageFlushJob(
+                new ClientUsageFlusher($store, new InstallationRepository(self::$pdo)),
+                RedisUsageCounters::flusher($store, new UsageRepository(self::$pdo)),
+                $failing
+            ) )->run($this->context($said));
+            self::fail('the purge failure must be rethrown');
+        } catch (\RuntimeException $e) {
+            self::assertSame('purge failed', $e->getMessage());
+        }
+
+        self::assertSame(['project:' . self::ID . ':calendar' => 3], $this->stored());
+        self::assertSame(['client-usage-flush rows=0 skipped=0 usage_rows=1 usage_skipped=0 audit_purged=unknown'], $said);
+    }
+
+    public function testThePurgeWaitsForTheMigration(): void
+    {
+        self::$pdo->exec("INSERT INTO audit_log (action, resource_type) VALUES ('api_request', 'api')");
+        self::$pdo->beginTransaction();
+        try {
+            self::$pdo->exec('ALTER TABLE usage_daily RENAME TO usage_daily_hidden');
+            $said = [];
+            ( new ClientUsageFlushJob(null, null, new UsageRepository(self::$pdo)) )->run($this->context($said));
+        } finally {
+            self::$pdo->rollBack();
+        }
+
+        self::assertSame(['client-usage-flush: Redis unavailable, nothing flushed audit_purged=skipped'], $said);
+        $count = self::$pdo->query("SELECT count(*) FROM audit_log WHERE action = 'api_request'");
+        self::assertNotFalse($count);
+        self::assertSame(1, (int) $count->fetchColumn(), 'nothing was deleted before the migration');
+    }
+
+    public function testABlockedDeleteFailsFastOnTheLockTimeout(): void
+    {
+        $other = self::connect();
+        self::assertNotNull($other);
+        $other->beginTransaction();
+        try {
+            $other->exec('LOCK TABLE audit_log IN ACCESS EXCLUSIVE MODE');
+            $started = microtime(true);
+            try {
+                ( new UsageRepository(self::$pdo) )->purgeApiRequestAudit(5000, 200);
+                self::fail('the blocked DELETE should time out');
+            } catch (\PDOException $e) {
+                self::assertStringContainsString('lock timeout', $e->getMessage());
+            }
+            self::assertLessThan(3.0, microtime(true) - $started);
+        } finally {
+            $other->rollBack();
+        }
+        self::assertFalse(self::$pdo->inTransaction(), 'the failed purge rolled back');
+    }
 }
