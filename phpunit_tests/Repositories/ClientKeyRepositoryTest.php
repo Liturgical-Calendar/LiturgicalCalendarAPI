@@ -127,4 +127,21 @@ final class ClientKeyRepositoryTest extends RepositoryTestCase
             self::assertNull($this->repo->findActive($key));
         }
     }
+
+    public function testDuplicateInsertGivesConflictViaOnConflictWithoutAbortingTheTransaction(): void
+    {
+        $key = 'litclient_test_' . str_repeat('9f', 32);
+        $this->repo->register($key, 'c', '1', null, 'cli');
+
+        self::assertTrue(self::$pdo->beginTransaction());
+        try {
+            $this->repo->register($key, 'c', '1', null, 'cli');
+            self::fail('Expected ConflictException');
+        } catch (ConflictException) {
+            // ON CONFLICT DO NOTHING does not abort the surrounding transaction, so this still works.
+            self::assertCount(1, $this->repo->list());
+        } finally {
+            self::$pdo->rollBack();
+        }
+    }
 }

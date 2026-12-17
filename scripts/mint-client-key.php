@@ -58,6 +58,17 @@ if ($component === '' || $version === '') {
     exit(1);
 }
 
+if (isset($args['key'])) {
+    if (isset($args['test'])) {
+        fwrite(STDERR, "Error: --test cannot be combined with --key; the environment is read from the key.\n");
+        exit(1);
+    }
+    if (!ClientKeyRepository::isWellFormed($args['key'])) {
+        fwrite(STDERR, "Error: --key is not a well-formed client key (litclient_live_ or litclient_test_ plus 64 lowercase hex characters).\n");
+        exit(1);
+    }
+}
+
 if (!Connection::isConfigured()) {
     fwrite(STDERR, "Error: database is not configured (set DB_HOST, DB_NAME, DB_USER, DB_PASSWORD).\n");
     exit(1);
@@ -66,21 +77,17 @@ if (!Connection::isConfigured()) {
 $environment = isset($args['test']) ? 'test' : 'live';
 $notes       = isset($args['notes']) && $args['notes'] !== '' ? $args['notes'] : null;
 
-$repo = new ClientKeyRepository(Connection::getInstance());
-
 if (isset($args['key'])) {
-    if (isset($args['test'])) {
-        fwrite(STDERR, "Error: --test cannot be combined with --key; the environment is read from the key.\n");
-        exit(1);
-    }
+    // Never let an exception message or trace out: they could carry the key.
     try {
+        $repo   = new ClientKeyRepository(Connection::getInstance());
         $record = $repo->register($args['key'], $component, $version, $notes, 'cli');
-    } catch (\InvalidArgumentException) {
-        fwrite(STDERR, "Error: --key is not a well-formed client key (litclient_live_ or litclient_test_ plus 64 lowercase hex characters).\n");
-        exit(1);
     } catch (ConflictException) {
         $prefix = substr($args['key'], 0, 20);
         fwrite(STDERR, "Error: a client key with prefix {$prefix} is already registered in this database; nothing was changed.\n");
+        exit(1);
+    } catch (\Throwable $e) {
+        fwrite(STDERR, 'Could not register the key: ' . get_class($e) . "\n");
         exit(1);
     }
 
@@ -94,6 +101,7 @@ if (isset($args['key'])) {
     exit(0);
 }
 
+$repo   = new ClientKeyRepository(Connection::getInstance());
 $result = $repo->generate($component, $version, $environment, $notes, 'cli');
 
 $keyPrefix = is_string($result['record']['key_prefix'] ?? null) ? $result['record']['key_prefix'] : '(unknown)';
