@@ -116,6 +116,13 @@ final class RequireKeyMiddlewareTest extends TestCase
             'OPTIONS calendar, no key'             => ['OPTIONS', 'calendar', 'calendar', KeyStatus::NONE, false, null],
             'HEAD events, no key'                  => ['HEAD', 'events', 'events', KeyStatus::NONE, false, self::NO_KEY_TEXT],
             'GET the bare root (calendar), no key' => ['GET', '', '', KeyStatus::NONE, false, self::NO_KEY_TEXT],
+            'put data (lowercase), no key'         => ['put', 'data', 'data', KeyStatus::NONE, false, self::NO_KEY_TEXT],
+            'PUT calendar, no key'                 => ['PUT', 'calendar', 'calendar', KeyStatus::NONE, false, self::NO_KEY_TEXT],
+            'DELETE schemas, no key'               => ['DELETE', 'schemas', 'schemas', KeyStatus::NONE, false, self::NO_KEY_TEXT],
+            'PATCH tests, no key'                  => ['PATCH', 'tests', 'tests', KeyStatus::NONE, false, null],
+            'PUT temporale, no key'                => ['PUT', 'temporale', 'temporale', KeyStatus::NONE, false, null],
+            'DELETE missals, no key'               => ['DELETE', 'missals', 'missals', KeyStatus::NONE, false, null],
+            'PATCH decrees, no key'                => ['PATCH', 'decrees', 'decrees', KeyStatus::NONE, false, null],
         ];
     }
 
@@ -220,7 +227,7 @@ final class RequireKeyMiddlewareTest extends TestCase
             self::fail('Expected a 503');
         } catch (ServiceUnavailableException $e) {
             self::assertSame(503, $e->getStatus());
-            self::assertStringContainsString('DB_HOST', $e->getMessage());
+            self::assertStringContainsString('(DB_HOST, DB_NAME, DB_USER or DB_PASSWORD is not set)', $e->getMessage());
             self::assertSame(0, $handler->calls);
         }
     }
@@ -259,7 +266,8 @@ final class RequireKeyMiddlewareTest extends TestCase
             '0'            => ['0', false, false],
             'empty'        => ['', false, false],
             'maybe'        => ['maybe', false, true],
-            'off'          => ['off', false, true],
+            'off'          => ['off', false, false],
+            'No'           => ['No', false, false],
         ];
     }
 

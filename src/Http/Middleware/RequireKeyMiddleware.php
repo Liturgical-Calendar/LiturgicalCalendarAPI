@@ -8,6 +8,7 @@ use LiturgicalCalendar\Api\Database\Connection;
 use LiturgicalCalendar\Api\Http\Enum\KeyStatus;
 use LiturgicalCalendar\Api\Http\Exception\ServiceUnavailableException;
 use LiturgicalCalendar\Api\Http\Exception\UnauthorizedException;
+use LiturgicalCalendar\Api\Router;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
@@ -22,8 +23,10 @@ use Psr\Http\Server\RequestHandlerInterface;
  * With the switch on, a request is refused with `401` when its key is missing or was not accepted, except:
  * - a valid key, or one the database could not check (`UNVERIFIABLE`: an outage must not take every consumer down);
  * - a calendar subscription (the `subscription` attribute), where a missing or invalid key is ignored;
- * - `/schemas` without a key (JSON Schema tools fetch these addresses directly), though an invalid key is refused;
- * - `PUT`, `PATCH` and `DELETE` without a key: the sign-in and permission checks that follow decide;
+ * - `GET` and `HEAD` on `/schemas` without a key (JSON Schema tools fetch these addresses directly), though an invalid key is
+ *   refused;
+ * - `PUT`, `PATCH` and `DELETE` without a key on the routes the sign-in gate covers ({@see Router::SIGN_IN_WRITE_ROUTES}):
+ *   the sign-in and permission checks that follow decide. A keyless write anywhere else follows the rules above;
  * - `OPTIONS` preflights.
  * With the switch on and no database configured, every request but a preflight is `503`: keys cannot be checked, and a
  * misconfigured release must be noticed rather than launch open.
@@ -72,7 +75,8 @@ final class RequireKeyMiddleware implements MiddlewareInterface
 
     /**
      * The switch as configured: `true`, `false`, or `misconfigured` for a value that is neither (which means off).
-     * `true`, `1`, `yes` and `on` are on; unset, empty, `false` and `0` are off; case and surrounding spaces are ignored.
+     * `true`, `1`, `yes` and `on` are on; unset, empty, `false`, `0`, `no` and `off` are off; case and surrounding spaces
+     * are ignored.
      *
      * @return bool|'misconfigured'
      */
@@ -82,7 +86,7 @@ final class RequireKeyMiddleware implements MiddlewareInterface
 
         return match ($value) {
             'true', '1', 'yes', 'on' => true,
-            '', 'false', '0'         => false,
+            '', 'false', '0', 'no', 'off' => false,
             default                  => self::MISCONFIGURED,
         };
     }
@@ -111,11 +115,11 @@ final class RequireKeyMiddleware implements MiddlewareInterface
 
         if ($this->required && !$this->databaseConfigured) {
             throw new ServiceUnavailableException(
-                'REQUIRE_API_KEY is on, but no database is configured (DB_HOST is not set), so API keys cannot be checked.'
+                'REQUIRE_API_KEY is on, but no database is configured (DB_HOST, DB_NAME, DB_USER or DB_PASSWORD is not set), so API keys cannot be checked.'
             );
         }
 
-        $refusal = $this->refusal($request, $method);
+        $refusal = $this->refusal($request, $request->getMethod());
         if ($refusal === null) {
             return $handler->handle($request);
         }
@@ -147,9 +151,11 @@ final class RequireKeyMiddleware implements MiddlewareInterface
             // Subscriptions need no key, and a bad one is ignored rather than breaking somebody's calendar.
             $request->getAttribute('subscription') === true => null,
             $status === KeyStatus::INVALID => self::NOT_ACCEPTED,
-            // Writes carry a signed-in user instead: the sign-in and permission checks that follow decide.
-            in_array($method, ['PUT', 'PATCH', 'DELETE'], true) => null,
-            $this->route === 'schemas' => null,
+            // Signed-in writes carry a user instead: the sign-in and permission checks that follow decide. Exactly the
+            // Router's gate: the same case-sensitive methods, on the same routes.
+            in_array($method, ['PUT', 'PATCH', 'DELETE'], true) && in_array($this->route, Router::SIGN_IN_WRITE_ROUTES, true) => null,
+            // JSON Schema tools fetch these addresses directly; only reads are open.
+            $this->route === 'schemas' && in_array($method, ['GET', 'HEAD'], true) => null,
             default => self::NO_KEY,
         };
     }

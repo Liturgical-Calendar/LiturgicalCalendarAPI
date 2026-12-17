@@ -400,7 +400,8 @@ requests and those counted under keys that no longer exist.
 
 ## Requiring a key
 
-From v6, a deployment can require a key on data requests by setting `REQUIRE_API_KEY=true` (`1`, `yes` and `on` work too; the default is off).
+From v6, a deployment can require a key on data requests by setting `REQUIRE_API_KEY=true` (`1`, `yes` and `on` work too).
+Unset, empty, `false`, `0`, `no` and `off` leave it off, the default.
 Get a key from the developer dashboard:
 
 * a **project key**, secret, for servers and scripts: send it in the `X-Api-Key` header;
@@ -408,18 +409,19 @@ Get a key from the developer dashboard:
 
 With the switch on, every request on the key-checked routes needs one of them, except:
 
-| Request                                                           | Why it stays open                                                      |
-|-------------------------------------------------------------------|------------------------------------------------------------------------|
-| A calendar subscription: `GET` on a calendar route as ICS         | calendar apps cannot send a key; an invalid key sent anyway is ignored |
-| `GET /schemas` without a key                                      | JSON Schema tools fetch these addresses directly                       |
-| `PUT`, `PATCH` and `DELETE` without a key                         | writes need a signed-in user instead, as before                        |
-| `OPTIONS`, `/health`, `/auth`, `/admin`, `/applications`, `/_ops` | they have their own checks                                             |
+| Request                                                                                      | Why it stays open                                                      |
+|----------------------------------------------------------------------------------------------|------------------------------------------------------------------------|
+| A calendar subscription: `GET` on a calendar route as ICS                                    | calendar apps cannot send a key; an invalid key sent anyway is ignored |
+| `GET /schemas` without a key                                                                 | JSON Schema tools fetch these addresses directly                       |
+| `PUT`, `PATCH`, `DELETE` without a key on `data`, `tests`, `temporale`, `missals`, `decrees` | writes there need a signed-in user instead, as before                  |
+| `OPTIONS`, `/health`, `/auth`, `/admin`, `/applications`, `/_ops`                            | they have their own checks                                             |
 
 Anything else without a key, or with a key that is unknown, revoked or expired, or with a client key sent from outside a web page, gets `401` as
 `application/problem+json`, readable from any page. If `DEVELOPER_DASHBOARD_URL` is set, the message ends with "Get a key at" that address.
 A refused request uses up no rate limit and is not counted. Requests from the loopback address need a key like any other.
 A key that cannot be checked because the database is down is served, under the per-IP limit: an outage must not take every consumer down.
-The switch needs a database: switched on without `DB_HOST`, every data request gets `503`, and so does `GET /health`, so a misconfigured deployment is noticed at once.
+The switch needs a database: switched on without `DB_HOST`, `DB_NAME`, `DB_USER` or `DB_PASSWORD`, every data request gets `503`, and so does `GET /health`,
+so a misconfigured deployment is noticed at once.
 
 **Announcing the date.** While the switch is off, `API_KEY_REQUIRED_FROM=YYYY-MM-DD` (midnight UTC) adds `Deprecation: @<Unix time>` and
 `Sunset: <HTTP date>` headers with that date to the answers the switch would refuse, and to no others. Both are listed in `Access-Control-Expose-Headers`.

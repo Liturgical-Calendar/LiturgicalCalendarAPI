@@ -104,6 +104,12 @@ class Router
     /** Whether the unreachable key database has been logged in this process. */
     private static bool $keyDatabaseFailureLogged = false;
 
+    /**
+     * The routes whose `PUT`, `PATCH` and `DELETE` requests pass the sign-in gate (and authorization) instead of a key:
+     * {@see RequireKeyMiddleware} exempts exactly these keyless writes.
+     */
+    public const SIGN_IN_WRITE_ROUTES = ['data', 'tests', 'temporale', 'missals', 'decrees'];
+
     public function __construct()
     {
         if (
@@ -1003,7 +1009,7 @@ class Router
 
         // Apply authentication middleware for protected routes
         if (
-            in_array($route, ['data', 'tests', 'temporale', 'missals', 'decrees'], true)
+            in_array($route, self::SIGN_IN_WRITE_ROUTES, true)
             && in_array($this->request->getMethod(), [RequestMethod::PUT->value, RequestMethod::PATCH->value, RequestMethod::DELETE->value], true)
         ) {
             // Use OIDC (Zitadel) authentication if configured (with legacy JWT fallback),
