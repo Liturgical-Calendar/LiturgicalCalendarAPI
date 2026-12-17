@@ -216,6 +216,13 @@ class ClientKeyMiddleware implements MiddlewareInterface
 
             return true;
         } catch (KeyValueStoreException) {
+            // A marker written without its TTL would throttle this key for good: drop it, best effort.
+            try {
+                $this->store->del($marker);
+            } catch (KeyValueStoreException) {
+                // Nothing more to do; the request is still recorded.
+            }
+
             return true;
         }
     }

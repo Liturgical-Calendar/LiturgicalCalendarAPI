@@ -30,9 +30,18 @@ final class InMemoryKeyValueStore implements KeyValueStore
 
     private bool $fail = false;
 
+    /** @var array<string, true> */
+    private array $failCommands = [];
+
     public function failAll(bool $fail): void
     {
         $this->fail = $fail;
+    }
+
+    /** Makes only the named command throw, leaving the others working. */
+    public function failCommand(string $command): void
+    {
+        $this->failCommands[$command] = true;
     }
 
     /** Remaining TTL as last set by expire(), or null when none. */
@@ -148,7 +157,7 @@ final class InMemoryKeyValueStore implements KeyValueStore
     private function guard(string $command): void
     {
         $this->calls[$command] = ( $this->calls[$command] ?? 0 ) + 1;
-        if ($this->fail) {
+        if ($this->fail || isset($this->failCommands[$command])) {
             throw new KeyValueStoreException('InMemoryKeyValueStore forced failure');
         }
     }

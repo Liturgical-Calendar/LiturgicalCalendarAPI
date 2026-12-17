@@ -301,6 +301,21 @@ final class ClientKeyMiddlewareTest extends TestCase
         $this->assertSame(['key-A', 'key-B', 'key-A'], $touched);
     }
 
+    public function testAMarkerWithoutATtlIsDroppedWhenExpireFails(): void
+    {
+        $store = new InMemoryKeyValueStore();
+        $store->failCommand('expire');
+        $installs = $this->createMock(InstallationRepository::class);
+        $installs->method('findOrRegister')->willReturn($this->installRow);
+        $installs->expects($this->exactly(2))->method('touch');
+        $middleware = $this->middleware('development', $installs, $store);
+
+        $middleware->process($this->request(), $this->capture());
+        $this->assertSame([], $store->keys(ClientKeyMiddleware::TOUCH_MARKER_PREFIX . '*'));
+        // With no marker left, the same key is recorded again instead of being throttled for good.
+        $middleware->process($this->request(), $this->capture());
+    }
+
     public function testTouchMarkerIsPerOrigin(): void
     {
         $installs = $this->createMock(InstallationRepository::class);
