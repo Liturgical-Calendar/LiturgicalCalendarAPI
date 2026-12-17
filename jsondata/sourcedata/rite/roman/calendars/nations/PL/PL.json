@@ -1,0 +1,1611 @@
+{
+    "litcal": [
+        {
+            "liturgical_event": {
+                "event_key": "StJozefSebastianPelczar",
+                "day": 19,
+                "month": 1,
+                "color": [ "white" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1993,
+                "until_year": 2006
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StJozefSebastianPelczar",
+                "day": 19,
+                "month": 1,
+                "color": [ "white" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2006
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StVincentPallotti",
+                "day": 22,
+                "month": 1,
+                "color": [ "white" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2001
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlWincentyLewoniukCompanions",
+                "day": 23,
+                "month": 1,
+                "color": [ "red" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1998,
+                "until_year": 2018
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StAngelaMerici",
+                "day": 29,
+                "month": 1
+            },
+            "metadata": {
+                "action": "moveEvent",
+                "since_year": 1989,
+                "until_year": 2018,
+                "missal": "PL_1986",
+                "reason": "Błogosławiony Jerzy Matulewicz, biskup"
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlJerzyMatulewicz",
+                "day": 27,
+                "month": 1,
+                "color": [ "white" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1989,
+                "until_year": 2018
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlBoleslawaLament",
+                "day": 29,
+                "month": 1,
+                "color": [ "white" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1993,
+                "until_year": 2018
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StCasimir",
+                "grade": 4
+            },
+            "metadata": {
+                "action": "setProperty",
+                "since_year": 1975,
+                "property": "grade"
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StsPhilipJames",
+                "day": 6,
+                "month": 5
+            },
+            "metadata": {
+                "action": "moveEvent",
+                "since_year": 1975,
+                "missal": "PL_1986",
+                "reason": "Najświętsza Maryja Panna, Królowa Polski, główna patronka Polski"
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "OurLadyQueenOfPoland",
+                "day": 3,
+                "month": 5,
+                "color": [ "white" ],
+                "grade": 6,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1975,
+                "until_year": 1991,
+                "rules": [
+                    {
+                        "condition": {
+                            "if_weekday": "sunday"
+                        },
+                        "then": {
+                            "move": "-P1D"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "OurLadyQueenOfPoland",
+                "day": 3,
+                "month": 5,
+                "color": [ "white" ],
+                "grade": 6,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1991,
+                "until_year": 2015,
+                "rules": [
+                    {
+                        "condition": {
+                            "if_weekday": "sunday"
+                        },
+                        "then": {
+                            "move": "P1D"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "OurLadyQueenOfPoland",
+                "day": 3,
+                "month": 5,
+                "color": [ "white" ],
+                "grade": 6,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2015,
+                "until_year": 2027,
+                "rules": [
+                    {
+                        "condition": {
+                            "if_weekday": "sunday"
+                        },
+                        "then": {
+                            "move": "-P1D"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "OurLadyQueenOfPoland",
+                "day": 3,
+                "month": 5,
+                "color": [ "white" ],
+                "grade": 6,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2027,
+                "rules": [
+                    {
+                        "condition": {
+                            "if_weekday": "sunday"
+                        },
+                        "then": {
+                            "move": "P1D"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StGeorge",
+                "day": 24,
+                "month": 4
+            },
+            "metadata": {
+                "action": "moveEvent",
+                "since_year": 1972,
+                "missal": "PL_1986",
+                "reason": "Święty Wojciech, biskup i męczennik, główny patron Polski"
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StAdalbert",
+                "day": 23,
+                "month": 4,
+                "color": [ "red" ],
+                "grade": 6,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1972,
+                "until_year": 1991,
+                "rules": [
+                    {
+                        "condition": {
+                            "if_weekday": "sunday"
+                        },
+                        "then": {
+                            "move": "-P1D"
+                        }
+                    },
+                    {
+                        "condition": {
+                            "if_grade": 6
+                        },
+                        "then": {
+                            "move": "P1D"
+                        }
+                    },
+                    {
+                        "condition": {
+                            "if_grade": 6
+                        },
+                        "then": {
+                            "move": "P1D"
+                        }
+                    },
+                    {
+                        "condition": {
+                            "if_grade": 6
+                        },
+                        "then": {
+                            "move": "P1D"
+                        }
+                    },
+                    {
+                        "condition": {
+                            "if_grade": 6
+                        },
+                        "then": {
+                            "move": "P1D"
+                        }
+                    },
+                    {
+                        "condition": {
+                            "if_grade": 6
+                        },
+                        "then": {
+                            "move": "P1D"
+                        }
+                    },
+                    {
+                        "condition": {
+                            "if_grade": 6
+                        },
+                        "then": {
+                            "move": "P1D"
+                        }
+                    },
+                    {
+                        "condition": {
+                            "if_grade": 6
+                        },
+                        "then": {
+                            "move": "P1D"
+                        }
+                    },
+                    {
+                        "condition": {
+                            "if_grade": 6
+                        },
+                        "then": {
+                            "move": "P1D"
+                        }
+                    },
+                    {
+                        "condition": {
+                            "if_grade": 6
+                        },
+                        "then": {
+                            "move": "P1D"
+                        }
+                    },
+                    {
+                        "condition": {
+                            "if_grade": 6
+                        },
+                        "then": {
+                            "move": "P1D"
+                        }
+                    },
+                    {
+                        "condition": {
+                            "if_grade": 6
+                        },
+                        "then": {
+                            "move": "P1D"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StAdalbert",
+                "day": 23,
+                "month": 4,
+                "color": [ "red" ],
+                "grade": 6,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1991,
+                "rules": [
+                    {
+                        "condition": {
+                            "if_weekday": "sunday"
+                        },
+                        "then": {
+                            "move": "P1D"
+                        }
+                    },
+                    {
+                        "condition": {
+                            "if_grade": 6
+                        },
+                        "then": {
+                            "move": "P1D"
+                        }
+                    },
+                    {
+                        "condition": {
+                            "if_grade": 6
+                        },
+                        "then": {
+                            "move": "P1D"
+                        }
+                    },
+                    {
+                        "condition": {
+                            "if_grade": 6
+                        },
+                        "then": {
+                            "move": "P1D"
+                        }
+                    },
+                    {
+                        "condition": {
+                            "if_grade": 6
+                        },
+                        "then": {
+                            "move": "P1D"
+                        }
+                    },
+                    {
+                        "condition": {
+                            "if_grade": 6
+                        },
+                        "then": {
+                            "move": "P1D"
+                        }
+                    },
+                    {
+                        "condition": {
+                            "if_grade": 6
+                        },
+                        "then": {
+                            "move": "P1D"
+                        }
+                    },
+                    {
+                        "condition": {
+                            "if_grade": 6
+                        },
+                        "then": {
+                            "move": "P1D"
+                        }
+                    },
+                    {
+                        "condition": {
+                            "if_grade": 6
+                        },
+                        "then": {
+                            "move": "P1D"
+                        }
+                    },
+                    {
+                        "condition": {
+                            "if_grade": 6
+                        },
+                        "then": {
+                            "move": "P1D"
+                        }
+                    },
+                    {
+                        "condition": {
+                            "if_grade": 6
+                        },
+                        "then": {
+                            "move": "P1D"
+                        }
+                    },
+                    {
+                        "condition": {
+                            "if_grade": 6
+                        },
+                        "then": {
+                            "move": "P1D"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StStanislaus",
+                "day": 8,
+                "month": 5,
+                "color": [ "red" ],
+                "grade": 6,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1972,
+                "until_year": 1991,
+                "rules": [
+                    {
+                        "condition": {
+                            "if_weekday": "sunday"
+                        },
+                        "then": {
+                            "move": "-P1D"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StStanislaus",
+                "day": 8,
+                "month": 5,
+                "color": [ "red" ],
+                "grade": 6,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1991,
+                "rules": [
+                    {
+                        "condition": {
+                            "if_weekday": "sunday"
+                        },
+                        "then": {
+                            "move": "P1D"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StAthanasius",
+                "day": 4,
+                "month": 5
+            },
+            "metadata": {
+                "action": "moveEvent",
+                "since_year": 2026,
+                "until_year": 2027,
+                "missal": "PL_1986",
+                "reason": "Najświętsza Maryja Panna, Królowa Polski, główna patronka Polski"
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StFlorian",
+                "day": 4,
+                "month": 5,
+                "color": [ "red" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1975
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StStanislawKazimierczyk",
+                "day": 5,
+                "month": 5,
+                "color": [ "white" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1995
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "MaryMotherChurch",
+                "strtotime": {
+                    "day_of_the_week": "Monday",
+                    "relative_time": "after",
+                    "event_key": "Pentecost"
+                },
+                "color": [ "white" ],
+                "grade": 4,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1975,
+                "until_year": 2018
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "MaryMotherChurch",
+                "grade": 4
+            },
+            "metadata": {
+                "action": "setProperty",
+                "since_year": 2018,
+                "property": "grade"
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StAndrewBobola",
+                "day": 16,
+                "month": 5,
+                "color": [ "red" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1975,
+                "until_year": 2002
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StAndrewBobola",
+                "day": 16,
+                "month": 5,
+                "color": [ "red" ],
+                "grade": 4,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2002
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "OurLadyHelpOfChristians",
+                "day": 24,
+                "month": 5,
+                "color": [ "white" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1975
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StPaulVI",
+                "day": 27,
+                "month": 5,
+                "color": [ "white" ],
+                "grade": 2,
+                "common": [ "Pastors:For a Pope" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2020
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlStefanWyszynski",
+                "day": 28,
+                "month": 5,
+                "color": [ "white" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2022
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StUrszulaLedochowska",
+                "day": 29,
+                "month": 5,
+                "color": [ "white" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1984
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StJohnSarkander",
+                "day": 30,
+                "month": 5,
+                "color": [ "red" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1975
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StZdislava",
+                "day": 30,
+                "month": 5,
+                "color": [ "white" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2003
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "ImmaculateHeart",
+                "grade": 3
+            },
+            "metadata": {
+                "action": "setProperty",
+                "since_year": 1972,
+                "until_year": 1996,
+                "property": "grade"
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StJadwigaQueen",
+                "day": 17,
+                "month": 7,
+                "color": [ "white" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1980,
+                "until_year": 2000
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StJadwigaQueen",
+                "day": 8,
+                "month": 6,
+                "color": [ "white" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2000
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlBogumil",
+                "day": 10,
+                "month": 6,
+                "color": [ "white" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1975,
+                "until_year": 2017
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlAntoniNowowiejskiCompanions",
+                "day": 12,
+                "month": 6,
+                "color": [ "red" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2000
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlMichalKozal",
+                "day": 14,
+                "month": 6,
+                "color": [ "red" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1989
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlJolanta",
+                "day": 15,
+                "month": 6,
+                "color": [ "white" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1975,
+                "until_year": 2017
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StAlbertChmielowski",
+                "day": 17,
+                "month": 6,
+                "color": [ "white" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1984
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StZygmuntGorazdowski",
+                "day": 26,
+                "month": 6,
+                "color": [ "white" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2008
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StOttoBamberg",
+                "day": 1,
+                "month": 7,
+                "color": [ "white" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1975
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StMariaGoretti",
+                "day": 5,
+                "month": 7
+            },
+            "metadata": {
+                "action": "moveEvent",
+                "since_year": 1976,
+                "missal": "PL_1986",
+                "reason": "Błogosławiona Maria Teresa Ledóchowska, dziewica"
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlMariaTeresaLedochowska",
+                "day": 6,
+                "month": 7,
+                "color": [ "white" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1976
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StJohnDukla",
+                "day": 3,
+                "month": 10,
+                "color": [ "white" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1975,
+                "until_year": 2000
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StJohnDukla",
+                "day": 8,
+                "month": 7,
+                "color": [ "white" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2000
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StBrunoQuerfurt",
+                "day": 12,
+                "month": 7,
+                "color": [ "red" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1975
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StHenry",
+                "day": 14,
+                "month": 7
+            },
+            "metadata": {
+                "action": "moveEvent",
+                "since_year": 1975,
+                "missal": "PL_1986",
+                "reason": "Święci Andrzej Świerad i Benedykt, pustelnicy"
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StsAndrewZoerardBenedict",
+                "day": 13,
+                "month": 7,
+                "color": [ "white" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1975
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "OurLadyOfMountCarmel",
+                "grade": 3
+            },
+            "metadata": {
+                "action": "setProperty",
+                "since_year": 1972,
+                "property": "grade"
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StSzymonLipnica",
+                "day": 18,
+                "month": 7,
+                "color": [ "white" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1975
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StApollinaris",
+                "day": 21,
+                "month": 7
+            },
+            "metadata": {
+                "action": "moveEvent",
+                "since_year": 2003,
+                "missal": "PL_1986",
+                "reason": "Błogosławiony Czesław, prezbiter"
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlCzeslaw",
+                "day": 20,
+                "month": 7,
+                "color": [ "white" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1975,
+                "until_year": 2017
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlCzeslaw",
+                "day": 20,
+                "month": 7,
+                "color": [ "white" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2017
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StSharbelMakhluf",
+                "day": 28,
+                "month": 7
+            },
+            "metadata": {
+                "action": "moveEvent",
+                "since_year": 2003,
+                "missal": "PL_1986",
+                "reason": "Święta Kinga, dziewica"
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StKinga",
+                "day": 24,
+                "month": 7,
+                "color": [ "white" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1975
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlEdmundBojanowski",
+                "day": 7,
+                "month": 8,
+                "color": [ "white" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2000,
+                "until_year": 2017
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlEdithStein",
+                "day": 9,
+                "month": 8,
+                "color": [ "red" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1989,
+                "until_year": 1999
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StHyacinthPoland",
+                "day": 17,
+                "month": 8,
+                "color": [ "white" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1975
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "OurLadyOfCzestochowa",
+                "day": 26,
+                "month": 8,
+                "color": [ "white" ],
+                "grade": 6,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1975
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlBronislawa",
+                "day": 1,
+                "month": 9,
+                "color": [ "white" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1975,
+                "until_year": 2017
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlMariaStellaCompanions",
+                "day": 4,
+                "month": 9,
+                "color": [ "red" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2002
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StMelchiorGrodziecki",
+                "day": 7,
+                "month": 9,
+                "color": [ "red" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1975
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlAnielaSalawa",
+                "day": 9,
+                "month": 9,
+                "color": [ "white" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1992,
+                "until_year": 2017
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StZygmuntFelinski",
+                "day": 17,
+                "month": 9,
+                "color": [ "white" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2011
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StStanislausKostka",
+                "day": 18,
+                "month": 9,
+                "color": [ "white" ],
+                "grade": 4,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1975
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlLadislausGielniow",
+                "day": 25,
+                "month": 9,
+                "color": [ "white" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1975,
+                "until_year": 2017
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StsLawrenceRuiz",
+                "day": 26,
+                "month": 9
+            },
+            "metadata": {
+                "action": "moveEvent",
+                "since_year": 2002,
+                "missal": "PL_1986",
+                "reason": "Święty Wacław, męczennik"
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StWenceslaus",
+                "grade": 3
+            },
+            "metadata": {
+                "action": "setProperty",
+                "since_year": 1975,
+                "property": "grade"
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StFaustinaKowalska",
+                "day": 5,
+                "month": 10,
+                "color": [ "white" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1995,
+                "until_year": 2004
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StFaustinaKowalska",
+                "day": 5,
+                "month": 10,
+                "color": [ "white" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2004,
+                "until_year": 2020
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StFaustinaKowalska",
+                "grade": 3
+            },
+            "metadata": {
+                "action": "setProperty",
+                "since_year": 2020,
+                "property": "grade"
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StDenis",
+                "day": 10,
+                "month": 10
+            },
+            "metadata": {
+                "action": "moveEvent",
+                "since_year": 1975,
+                "until_year": 2017,
+                "missal": "PL_1986",
+                "reason": "Błogosławiony Wincenty Kadłubek, biskup"
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StJohnLeonardi",
+                "day": 10,
+                "month": 10
+            },
+            "metadata": {
+                "action": "moveEvent",
+                "since_year": 1975,
+                "until_year": 2017,
+                "missal": "PL_1986",
+                "reason": "Błogosławiony Wincenty Kadłubek, biskup"
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlWincentyKadlubek",
+                "day": 9,
+                "month": 10,
+                "color": [ "white" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1975,
+                "until_year": 2017
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlMariaAngelaTruszkowska",
+                "day": 10,
+                "month": 10,
+                "color": [ "white" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1995,
+                "until_year": 2017
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlJanBeyzym",
+                "day": 12,
+                "month": 10,
+                "color": [ "white" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2005
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlHonoratKozminski",
+                "day": 13,
+                "month": 10,
+                "color": [ "white" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1989
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StMargaretAlacoque",
+                "day": 14,
+                "month": 10
+            },
+            "metadata": {
+                "action": "moveEvent",
+                "since_year": 1975,
+                "missal": "PL_1986",
+                "reason": "Święta Jadwiga Śląska"
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StHedwig",
+                "grade": 3
+            },
+            "metadata": {
+                "action": "setProperty",
+                "since_year": 1975,
+                "property": "grade"
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StJohnKanty",
+                "day": 20,
+                "month": 10
+            },
+            "metadata": {
+                "action": "moveEvent",
+                "since_year": 1975,
+                "missal": "PL_1986",
+                "reason": "Kalendarz własny diecezji polskich"
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StJohnKanty",
+                "grade": 3
+            },
+            "metadata": {
+                "action": "setProperty",
+                "since_year": 1975,
+                "property": "grade"
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlJakubStrzemie",
+                "day": 21,
+                "month": 10,
+                "color": [ "white" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1975,
+                "until_year": 2017
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StJohnPaulII",
+                "day": 22,
+                "month": 10,
+                "color": [ "white" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2011,
+                "until_year": 2014
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StJohnPaulII",
+                "grade": 3
+            },
+            "metadata": {
+                "action": "setProperty",
+                "since_year": 2014,
+                "property": "grade"
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StJozefBilczewski",
+                "day": 23,
+                "month": 10,
+                "color": [ "white" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2008
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "DedicationUnknown",
+                "strtotime": "last sunday of october",
+                "color": [ "white" ],
+                "grade": 6,
+                "common": [ "Dedication of a Church" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1975
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "FirstMartyrsPoland",
+                "day": 13,
+                "month": 11,
+                "color": [ "red" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1975
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "DedicationStsPeterPaul",
+                "day": 16,
+                "month": 11
+            },
+            "metadata": {
+                "action": "moveEvent",
+                "since_year": 1989,
+                "missal": "PL_1986",
+                "reason": "Błogosławiona Karolina Kózkówna, dziewica i męczennica"
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlKarolinaKozka",
+                "day": 18,
+                "month": 11,
+                "color": [ "red" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1989
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlSalomea",
+                "day": 19,
+                "month": 11,
+                "color": [ "white" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1975,
+                "until_year": 2017
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StRafalKalinowski",
+                "day": 20,
+                "month": 11,
+                "color": [ "white" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1984
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlMariaSiedliska",
+                "day": 25,
+                "month": 11,
+                "color": [ "white" ],
+                "grade": 3,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1990,
+                "until_year": 2004
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlMariaSiedliska",
+                "day": 25,
+                "month": 11,
+                "color": [ "white" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2004,
+                "until_year": 2017
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlRafalChylinski",
+                "day": 2,
+                "month": 12,
+                "color": [ "white" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1992,
+                "until_year": 2017
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StBarbara",
+                "day": 4,
+                "month": 12,
+                "color": [ "red" ],
+                "grade": 2,
+                "common": []
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1975
+            }
+        }
+    ],
+    "settings": {
+        "epiphany": "JAN6",
+        "ascension": "SUNDAY",
+        "corpus_christi": "THURSDAY",
+        "eternal_high_priest": true,
+        "holydays_of_obligation": {
+            "Christmas": true,
+            "Epiphany": true,
+            "Ascension": false,
+            "CorpusChristi": true,
+            "MaryMotherOfGod": true,
+            "ImmaculateConception": false,
+            "Assumption": true,
+            "StJoseph": false,
+            "StsPeterPaulAp": false,
+            "AllSaints": true
+        }
+    },
+    "metadata": {
+        "nation": "PL",
+        "wider_regions": [ "europe" ],
+        "missals": [ "PL_1986" ],
+        "locales": [ "pl_PL" ]
+    }
+}

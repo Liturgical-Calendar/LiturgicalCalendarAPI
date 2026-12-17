@@ -85,7 +85,7 @@ final class CalendarMetadataProviderTest extends TestCase
         $asia     = array_find($metadata->wider_regions, static fn ($r) => $r->name === 'asia');
 
         self::assertNotNull($europe);
-        self::assertSame(['FR', 'HR', 'IT', 'NL'], $europe->national_calendars);
+        self::assertSame(['FR', 'HR', 'IT', 'NL', 'PL'], $europe->national_calendars);
         self::assertNotNull($asia);
         self::assertSame([], $asia->national_calendars, 'China and Japan are on the roster but have no calendar');
     }
