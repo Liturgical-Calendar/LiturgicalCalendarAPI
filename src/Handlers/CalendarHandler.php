@@ -4258,6 +4258,62 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
+     * Removes the memorials, optional memorials and commemorations that fall on the same day
+     * as a Feast or Solemnity just created by a national or wider-region calendar.
+     *
+     * A Feast or Solemnity impedes the memorials of its day: when several celebrations fall on the same day,
+     * the one of highest rank in the Table of Liturgical Days is observed (Universal Norms on the Liturgical Year, no. 60).
+     * The General Roman Calendar already follows this, since its memorials are only created on days that are free.
+     * Memorials of the General Roman Calendar are created before a national or wider-region calendar is applied,
+     * so when such a calendar creates a Feast on their day they have to be removed here:
+     * for example the Martyrs of Gorcum (NL, 9 July) and St Augustine Zhao Rong and companions.
+     *
+     * It does nothing if the liturgical event was not created, or is not a Feast or higher.
+     *
+     * @param string $eventKey The event key of the liturgical event that was created.
+     * @param string $dateStr The date of the created liturgical event, as shown in the message that announced it.
+     * @param int|null $sinceYear The year from which the liturgical event has been added.
+     * @param string $infoSource The source of the information about the created liturgical event.
+     */
+    private function suppressMemorialsImpededByRegionalOrNationalLiturgicalEvent(string $eventKey, string $dateStr, ?int $sinceYear, string $infoSource): void
+    {
+        $createdLitEvent = $this->Cal->getLiturgicalEvent($eventKey);
+        if (null === $createdLitEvent || $createdLitEvent->grade->value < LitGrade::FEAST->value) {
+            return;
+        }
+
+        $impededGrades = [LitGrade::MEMORIAL, LitGrade::MEMORIAL_OPT, LitGrade::COMMEMORATION];
+        foreach ($this->Cal->getCalEventsFromDate($createdLitEvent->date) as $coincidingKey => $coincidingLitEvent) {
+            if ($coincidingKey === $eventKey || false === in_array($coincidingLitEvent->grade, $impededGrades, true)) {
+                continue;
+            }
+
+            $this->Messages[] = sprintf(
+                /**translators:
+                 * 1. Requested calendar year
+                 * 2. Grade or rank of suppressed liturgical event
+                 * 3. Name of suppressed liturgical event
+                 * 4. Grade or rank of the liturgical event being created
+                 * 5. Name of the liturgical event being created
+                 * 6. Indication of the mobile date for the liturgical event being created
+                 * 7. Year from which the liturgical event has been added
+                 * 8. Source of the information
+                 */
+                _('In the year %1$d, the %2$s \'%3$s\' has been suppressed by the %4$s \'%5$s\', added on %6$s since the year %7$d (%8$s).'),
+                $this->CalendarParams->Year,
+                $coincidingLitEvent->grade->i18n($this->CalendarParams->Locale, false),
+                '<i>' . $coincidingLitEvent->name . '</i>',
+                $createdLitEvent->grade->i18n($this->CalendarParams->Locale, false),
+                '<i>' . $createdLitEvent->name . '</i>',
+                $dateStr,
+                $sinceYear,
+                $infoSource
+            );
+            $this->Cal->removeLiturgicalEvent($coincidingKey);
+        }
+    }
+
+    /**
      * Removes the Feasts that fall on the date of a Feast of the Lord that is about to be created.
      *
      * A Feast of the Lord takes precedence over the other Feasts, as it does when the engine itself places one
@@ -4384,6 +4440,14 @@ final class CalendarHandler extends AbstractHandler
             } elseif ($litEvent->metadata instanceof LitCalItemMoveEventMetadata) {
                 $infoSource = RomanMissal::getName($litEvent->metadata->missal) . ' #createNewRegionalOrNationalLiturgicalEvent';
             }
+
+            // A Feast or Solemnity created by a national or wider-region calendar impedes the memorials of the same day
+            $this->suppressMemorialsImpededByRegionalOrNationalLiturgicalEvent(
+                $liturgicalEvent->event_key,
+                $dateStr,
+                $litEvent->metadata->since_year,
+                $infoSource
+            );
 
             $this->Messages[] = sprintf(
                 /**translators:

@@ -750,7 +750,7 @@ final class RegionalDataHandler extends AbstractHandler
             throw new ServiceUnavailableException($description);
         }
 
-        self::carryOverStoredSettingsHistory($rawPayload, $calendarFile);
+        $this->carryOverStoredSettingsHistory($rawPayload, $calendarFile);
 
         // Use raw payload for json_encode to preserve schema-compliant structure
         $calendarData = JsonFormatter::encode($rawPayload);
@@ -1096,7 +1096,7 @@ final class RegionalDataHandler extends AbstractHandler
             throw new ServiceUnavailableException($description);
         }
 
-        self::carryOverStoredSettingsHistory($rawPayload, $DiocesanCalendarFile);
+        $this->carryOverStoredSettingsHistory($rawPayload, $DiocesanCalendarFile);
 
         // Use raw payload for json_encode to preserve schema-compliant structure
         $calendarData = JsonFormatter::encode($rawPayload);
@@ -1595,15 +1595,15 @@ final class RegionalDataHandler extends AbstractHandler
      * A national or diocesan PATCH that sends no `settings_history` keeps the stored one (#1153).
      *
      * The raw payload is what is written, so a client that does not know of the history (the current Frontend) would
-     * otherwise erase it with every save. An explicit `settings_history`, including `[]`, replaces it.
+     * otherwise erase it with every save. An explicit `settings_history`, including `[]`, replaces it. "Stored" includes a
+     * change of this submitter's that is still awaiting review.
      */
-    private static function carryOverStoredSettingsHistory(\stdClass $rawPayload, string $calendarFile): void
+    private function carryOverStoredSettingsHistory(\stdClass $rawPayload, string $calendarFile): void
     {
         if (property_exists($rawPayload, 'settings_history')) {
             return;
         }
-        $raw    = file_get_contents($calendarFile);
-        $stored = $raw === false ? null : json_decode($raw);
+        $stored = json_decode($this->unpublishedSourceContent($calendarFile) ?? Utilities::rawContentsFromFile($calendarFile));
         if ($stored instanceof \stdClass && is_array($stored->settings_history ?? null)) {
             $rawPayload->settings_history = $stored->settings_history;
         }
