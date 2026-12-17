@@ -915,6 +915,8 @@ final class RouterPipelineTest extends TestCase
         $this->requireDatabase();
         $this->rateLimit(1000);
         $this->setKeyEnv('REQUIRE_API_KEY', 'true');
+        // The fixture is a test key, which production refuses by its form: pin the environment it is valid in.
+        $this->setKeyEnv('APP_ENV', 'development');
 
         $host    = 'refused-pipeline-' . bin2hex(random_bytes(6)) . '.example.com';
         $db      = Connection::getInstance();
