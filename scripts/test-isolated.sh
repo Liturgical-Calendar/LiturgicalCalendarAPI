@@ -95,7 +95,7 @@ git ls-files -z --cached --others --exclude-standard \
 # Links are copied as links. One that leads out of the copy would let the run write somewhere else.
 while IFS= read -r -d '' link; do
     case "$(realpath -m -- "$link")" in
-        "$(realpath -- "$WORK")"/*) ;;
+        "$(realpath -- "$WORK")" | "$(realpath -- "$WORK")"/*) ;;
         *) fail "${link#"$WORK"/} is a link that leads out of the checkout, remove it first." ;;
     esac
 done < <(find "$WORK" -type l -print0)
