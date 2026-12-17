@@ -4,6 +4,7 @@ namespace LiturgicalCalendar\Api\Models\RegionalData\DiocesanData;
 
 use LiturgicalCalendar\Api\Models\AbstractJsonSrcData;
 use LiturgicalCalendar\Api\Models\Metadata\MetadataDiocesanCalendarSettings;
+use LiturgicalCalendar\Api\Models\RegionalData\CalendarSettingsHistory;
 use LiturgicalCalendar\Api\Models\RegionalData\Translations;
 
 /**
@@ -21,12 +22,14 @@ use LiturgicalCalendar\Api\Models\RegionalData\Translations;
  *      litcal:DiocesanLitCalItemArray[],
  *      metadata:DiocesanMetadataArray,
  *      settings?:DiocesanCalendarSettingsArray,
+ *      settings_history?:array<array<string,mixed>>,
  *      i18n?:I18nArray
  * }
  * @phpstan-type DiocesanCalendarDataObject \stdClass&object{
  *      litcal:DiocesanLitCalItemObject[],
  *      metadata:DiocesanMetadataObject,
  *      settings?:DiocesanCalendarSettingsObject,
+ *      settings_history?:\stdClass[],
  *      i18n?:I18nObject
  * }
  */
@@ -36,7 +39,10 @@ final class DiocesanData extends AbstractJsonSrcData
 
     public readonly DiocesanMetadata $metadata;
 
+    /** The current settings. For those of a given year, see {@see self::settingsFor()}. */
     public readonly ?MetadataDiocesanCalendarSettings $settings;
+
+    public readonly ?CalendarSettingsHistory $settingsHistory;
 
     public Translations $i18n;
 
@@ -44,11 +50,13 @@ final class DiocesanData extends AbstractJsonSrcData
         DiocesanLitCalItemCollection $litcal,
         DiocesanMetadata $metadata,
         ?MetadataDiocesanCalendarSettings $settings = null,
-        ?\stdClass $i18n = null
+        ?\stdClass $i18n = null,
+        ?CalendarSettingsHistory $settingsHistory = null
     ) {
-        $this->litcal   = $litcal;
-        $this->metadata = $metadata;
-        $this->settings = $settings;
+        $this->litcal          = $litcal;
+        $this->metadata        = $metadata;
+        $this->settings        = $settings;
+        $this->settingsHistory = $settingsHistory;
 
         if (null !== $i18n) {
             $this->validateTranslations($i18n);
@@ -191,7 +199,8 @@ final class DiocesanData extends AbstractJsonSrcData
             DiocesanLitCalItemCollection::fromArray($data['litcal']),
             DiocesanMetadata::fromArray($data['metadata']),
             isset($data['settings']) ? MetadataDiocesanCalendarSettings::fromArray($data['settings']) : null,
-            $i18n
+            $i18n,
+            isset($data['settings_history']) ? CalendarSettingsHistory::fromSource($data['settings_history'], CalendarSettingsHistory::DIOCESAN_SETTINGS) : null
         );
     }
 
@@ -213,8 +222,20 @@ final class DiocesanData extends AbstractJsonSrcData
             DiocesanLitCalItemCollection::fromObject($data->litcal),
             DiocesanMetadata::fromObject($data->metadata),
             property_exists($data, 'settings') && $data->settings instanceof \stdClass ? MetadataDiocesanCalendarSettings::fromObject($data->settings) : null,
-            isset($data->i18n) ? $data->i18n : null
+            isset($data->i18n) ? $data->i18n : null,
+            isset($data->settings_history) ? CalendarSettingsHistory::fromSource($data->settings_history, CalendarSettingsHistory::DIOCESAN_SETTINGS) : null
         );
+    }
+
+    /**
+     * The diocese's own settings in a liturgical year (#1153), or null if it had none and followed its nation's.
+     */
+    public function settingsFor(int $liturgicalYear): ?MetadataDiocesanCalendarSettings
+    {
+        $past = $this->settingsHistory?->settingsIn($liturgicalYear) ?? [];
+        return [] === $past
+            ? $this->settings
+            : MetadataDiocesanCalendarSettings::fromArray($past + ( $this->settings?->jsonSerialize() ?? [] ));
     }
 
     public function hasSettings(): bool

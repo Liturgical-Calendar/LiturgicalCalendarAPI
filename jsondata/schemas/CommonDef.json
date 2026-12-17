@@ -701,6 +701,80 @@
                 "const": true
             }
         },
+        "NationalSettingsHistory": {
+            "type": "array",
+            "title": "National Settings History",
+            "description": "the values that settings had in the past. `settings` holds the current ones; each entry here gives those that were different before its `until_year`. For a given year, a setting has the value of the entry with the nearest later `until_year` that gives it, or the current one if there is none",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "until_year"
+                ],
+                "minProperties": 2,
+                "properties": {
+                    "until_year": {
+                        "type": "integer",
+                        "minimum": 1971,
+                        "maximum": 9999,
+                        "description": "the first liturgical year in which the setting no longer had this value. A liturgical year starts on the First Sunday of Advent of the year before"
+                    },
+                    "epiphany": {
+                        "$ref": "#/definitions/Epiphany"
+                    },
+                    "ascension": {
+                        "$ref": "#/definitions/Ascension"
+                    },
+                    "corpus_christi": {
+                        "$ref": "#/definitions/CorpusChristi"
+                    },
+                    "eternal_high_priest": {
+                        "$ref": "#/definitions/EternalHighPriest"
+                    },
+                    "holydays_of_obligation": {
+                        "type": "object",
+                        "minProperties": 1,
+                        "description": "only the holy days of obligation that were different: `true` if the day was of obligation, `false` if it was not",
+                        "propertyNames": {
+                            "pattern": "^[A-Z]"
+                        },
+                        "additionalProperties": {
+                            "type": "boolean"
+                        }
+                    }
+                }
+            }
+        },
+        "DiocesanSettingsHistory": {
+            "type": "array",
+            "title": "Diocesan Settings History",
+            "description": "the values that settings had in the past. `settings` holds the current ones; each entry here gives those that were different before its `until_year`. For a given year, a setting has the value of the entry with the nearest later `until_year` that gives it, or the current one if there is none",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "until_year"
+                ],
+                "minProperties": 2,
+                "properties": {
+                    "until_year": {
+                        "type": "integer",
+                        "minimum": 1971,
+                        "maximum": 9999,
+                        "description": "the first liturgical year in which the setting no longer had this value. A liturgical year starts on the First Sunday of Advent of the year before"
+                    },
+                    "epiphany": {
+                        "$ref": "#/definitions/Epiphany"
+                    },
+                    "ascension": {
+                        "$ref": "#/definitions/Ascension"
+                    },
+                    "corpus_christi": {
+                        "$ref": "#/definitions/CorpusChristi"
+                    }
+                }
+            }
+        },
         "CalendarSettings": {
             "type": "object",
             "title": "Calendar Settings",

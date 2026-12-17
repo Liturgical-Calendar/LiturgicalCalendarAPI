@@ -66,7 +66,6 @@ use LiturgicalCalendar\Api\Models\Decrees\DecreeItemSetPropertyGradeMetadata;
 use LiturgicalCalendar\Api\Models\Decrees\DecreeItemSetPropertyName;
 use LiturgicalCalendar\Api\Models\Decrees\DecreeItemSetPropertyNameMetadata;
 use LiturgicalCalendar\Api\Models\Lectionary\AmbrosianReadings;
-use LiturgicalCalendar\Api\Models\Metadata\MetadataDiocesanCalendarSettings;
 use LiturgicalCalendar\Api\Models\ConditionalRule;
 use LiturgicalCalendar\Api\Models\RegionalData\DiocesanData\DiocesanData;
 use LiturgicalCalendar\Api\Models\RegionalData\DiocesanData\DiocesanLitCalItemCreateNewFixed;
@@ -380,7 +379,7 @@ final class CalendarHandler extends AbstractHandler
     /**
      * Updates the CalendarParams object based on the settings defined in the NationalData object for the
      * NationalCalendar that has been requested. If the NationalCalendar is 'VA', it will use the default
-     * settings for the Vatican, otherwise it will use the settings defined in the NationalData object.
+     * settings for the Vatican, otherwise it will use the settings defined in the NationalData object for the requested year.
      *
      * @return void
      */
@@ -416,12 +415,28 @@ final class CalendarHandler extends AbstractHandler
                     . ' — Pseudo-Dionysius the Areopagite, Mystical Theology, Chapter 1'
                 );
             }
-            $this->CalendarParams->Epiphany             = $this->NationalData->settings->epiphany;
-            $this->CalendarParams->Ascension            = $this->NationalData->settings->ascension;
-            $this->CalendarParams->CorpusChristi        = $this->NationalData->settings->corpus_christi;
-            $this->CalendarParams->EternalHighPriest    = $this->NationalData->settings->eternal_high_priest;
-            $this->CalendarParams->HolyDaysOfObligation = $this->NationalData->settings->holydays_of_obligation;
+            $settings                                   = $this->NationalData->settingsFor($this->CalendarParams->Year);
+            $this->CalendarParams->Epiphany             = $settings->epiphany;
+            $this->CalendarParams->Ascension            = $settings->ascension;
+            $this->CalendarParams->CorpusChristi        = $settings->corpus_christi;
+            $this->CalendarParams->EternalHighPriest    = $settings->eternal_high_priest;
+            $this->CalendarParams->HolyDaysOfObligation = $settings->holydays_of_obligation;
         }
+    }
+
+    /**
+     * The holy days of obligation from the First Sunday of Advent of the year being calculated, when the next liturgical
+     * year begins: a national calendar's settings belong to liturgical years (#1153).
+     *
+     * The other settings need no such distinction, since they only concern celebrations between January and June.
+     *
+     * @return array<string,bool>|null null when no national calendar is applied, and the requested holy days are kept.
+     */
+    private function holyDaysOfObligationFromAdvent(): ?array
+    {
+        return null === $this->CalendarParams->NationalCalendar
+            ? null
+            : $this->NationalData?->settingsFor($this->CalendarParams->Year + 1)->holydays_of_obligation;
     }
 
     /**
@@ -530,9 +545,8 @@ final class CalendarHandler extends AbstractHandler
             return;
         }
 
-        if ($this->DiocesanData->hasSettings()) {
-            /** @var MetadataDiocesanCalendarSettings $settings */
-            $settings = $this->DiocesanData->settings;
+        $settings = $this->DiocesanData->settingsFor($this->CalendarParams->Year);
+        if (null !== $settings) {
             foreach ($settings as $key => $value) {
                 switch ($key) {
                     case 'epiphany':
@@ -6368,7 +6382,7 @@ final class CalendarHandler extends AbstractHandler
                     $this->applyDiocesanCalendar();
                 }
 
-                $this->Cal->setSeasonsAndHolyDaysOfObligation();
+                $this->Cal->setSeasonsAndHolyDaysOfObligation($this->holyDaysOfObligationFromAdvent());
 
                 $this->Cal->setYearCyclesAndVigils();
 
@@ -6399,7 +6413,7 @@ final class CalendarHandler extends AbstractHandler
                         $this->applyDiocesanCalendar();
                     }
 
-                    $this->Cal->setSeasonsAndHolyDaysOfObligation();
+                    $this->Cal->setSeasonsAndHolyDaysOfObligation($this->holyDaysOfObligationFromAdvent());
                     $this->Cal->setYearCyclesAndVigils();
                     $this->Cal->calculatePsalterWeek();
                     $this->Cal->sortLiturgicalEvents();

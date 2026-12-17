@@ -4,6 +4,7 @@ namespace LiturgicalCalendar\Api\Models\RegionalData\NationalData;
 
 use LiturgicalCalendar\Api\Models\AbstractJsonSrcData;
 use LiturgicalCalendar\Api\Models\Metadata\MetadataNationalCalendarSettings;
+use LiturgicalCalendar\Api\Models\RegionalData\CalendarSettingsHistory;
 use LiturgicalCalendar\Api\Models\LitCalItem;
 use LiturgicalCalendar\Api\Models\LitCalItemCollection;
 use LiturgicalCalendar\Api\Models\RegionalData\Translations;
@@ -20,12 +21,14 @@ use LiturgicalCalendar\Api\Models\RegionalData\Translations;
  * @phpstan-type NationalCalendarDataObject \stdClass&object{
  *      litcal:LitCalItemObject[],
  *      settings:NationalCalendarSettingsObject,
+ *      settings_history?:\stdClass[],
  *      metadata:NationalMetadataObject,
  *      i18n?:I18nObject
  * }
  * @phpstan-type NationalCalendarDataArray array{
  *      litcal:LitCalItemArray[],
  *      settings:NationalCalendarSettingsArray,
+ *      settings_history?:array<array<string,mixed>>,
  *      metadata:NationalMetadataArray,
  *      i18n?:I18nArray
  * }
@@ -34,7 +37,10 @@ final class NationalData extends AbstractJsonSrcData
 {
     public readonly LitCalItemCollection $litcal;
 
+    /** The current settings. For those of a given year, see {@see self::settingsFor()}. */
     public readonly MetadataNationalCalendarSettings $settings;
+
+    public readonly ?CalendarSettingsHistory $settingsHistory;
 
     public readonly NationalMetadata $metadata;
 
@@ -42,16 +48,38 @@ final class NationalData extends AbstractJsonSrcData
 
     private const REQUIRED_PROPS = ['litcal', 'metadata', 'settings'];
 
-    private function __construct(LitCalItemCollection $litcal, MetadataNationalCalendarSettings $settings, NationalMetadata $metadata, ?\stdClass $i18n)
-    {
-        $this->litcal   = $litcal;
-        $this->settings = $settings;
-        $this->metadata = $metadata;
+    private function __construct(
+        LitCalItemCollection $litcal,
+        MetadataNationalCalendarSettings $settings,
+        NationalMetadata $metadata,
+        ?\stdClass $i18n,
+        ?CalendarSettingsHistory $settingsHistory
+    ) {
+        $this->litcal          = $litcal;
+        $this->settings        = $settings;
+        $this->metadata        = $metadata;
+        $this->settingsHistory = $settingsHistory;
 
         if (null !== $i18n) {
             $this->validateTranslations($i18n);
             $this->i18n = Translations::fromObject($i18n);
         }
+    }
+
+    /**
+     * The settings that applied in a liturgical year (#1153).
+     */
+    public function settingsFor(int $liturgicalYear): MetadataNationalCalendarSettings
+    {
+        $past    = $this->settingsHistory?->settingsIn($liturgicalYear) ?? [];
+        $current = $this->settings->jsonSerialize();
+        return [] === $past ? $this->settings : MetadataNationalCalendarSettings::fromArray([
+            'epiphany'               => $past['epiphany'] ?? $current['epiphany'],
+            'ascension'              => $past['ascension'] ?? $current['ascension'],
+            'corpus_christi'         => $past['corpus_christi'] ?? $current['corpus_christi'],
+            'eternal_high_priest'    => $past['eternal_high_priest'] ?? $current['eternal_high_priest'],
+            'holydays_of_obligation' => array_replace($current['holydays_of_obligation'], $past['holydays_of_obligation'] ?? [])
+        ]);
     }
 
     /**
@@ -213,7 +241,8 @@ final class NationalData extends AbstractJsonSrcData
             LitCalItemCollection::fromArray($data['litcal']),
             MetadataNationalCalendarSettings::fromArray($data['settings']),
             NationalMetadata::fromArray($data['metadata']),
-            $i18n
+            $i18n,
+            isset($data['settings_history']) ? CalendarSettingsHistory::fromSource($data['settings_history'], CalendarSettingsHistory::NATIONAL_SETTINGS) : null
         );
     }
 
@@ -235,7 +264,8 @@ final class NationalData extends AbstractJsonSrcData
             LitCalItemCollection::fromObject($data->litcal),
             MetadataNationalCalendarSettings::fromObject($data->settings),
             NationalMetadata::fromObject($data->metadata),
-            isset($data->i18n) ? $data->i18n : null
+            isset($data->i18n) ? $data->i18n : null,
+            isset($data->settings_history) ? CalendarSettingsHistory::fromSource($data->settings_history, CalendarSettingsHistory::NATIONAL_SETTINGS) : null
         );
     }
 

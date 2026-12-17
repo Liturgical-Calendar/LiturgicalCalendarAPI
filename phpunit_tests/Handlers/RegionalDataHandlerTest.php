@@ -1295,6 +1295,37 @@ final class RegionalDataHandlerTest extends AbstractHandlerTestCase
         self::assertSame(200, $response->getStatusCode());
     }
 
+    /**
+     * A client that does not know of `settings_history` must not erase it with a save; one that sends it replaces it (#1153).
+     */
+    public function testPatchNationalCalendarKeepsTheStoredSettingsHistoryUnlessItSendsOne(): void
+    {
+        $history = [['until_year' => 2004, 'ascension' => 'SUNDAY']];
+        $patch   = function (array $payload): array {
+            $response = ( new RegionalDataHandler(['nation', 'HR']) )
+                ->handle($this->requestFor('PATCH', '/data/nation/HR', ['Accept-Language' => 'hr-HR'], $payload));
+            self::assertSame(200, $response->getStatusCode());
+            $stored = json_decode((string) file_get_contents(strtr(JsonData::NATIONAL_CALENDAR_FILE->path(), ['{nation}' => 'HR'])), true);
+            self::assertIsArray($stored);
+            return $stored;
+        };
+
+        $payload = self::shippedNationalCalendarPayload('HR');
+        self::assertSame($history, $patch($payload + ['settings_history' => $history])['settings_history'] ?? null);
+        self::assertSame($history, $patch($payload)['settings_history'] ?? null);
+        self::assertSame([], $patch($payload + ['settings_history' => []])['settings_history'] ?? null);
+    }
+
+    public function testPatchNationalCalendarRefusesTwoHistoryEntriesOfTheSameYear(): void
+    {
+        $payload                     = self::shippedNationalCalendarPayload('HR');
+        $payload['settings_history'] = [['until_year' => 2004, 'ascension' => 'SUNDAY'], ['until_year' => 2004, 'epiphany' => 'JAN6']];
+
+        $this->expectException(UnprocessableContentException::class);
+        ( new RegionalDataHandler(['nation', 'HR']) )
+            ->handle($this->requestFor('PATCH', '/data/nation/HR', ['Accept-Language' => 'hr-HR'], $payload));
+    }
+
     public function testPatchNationalCalendarRejectsALocaleItAddsThatIsNotOfficial(): void
     {
         $payload = self::shippedNationalCalendarPayload('NL');
