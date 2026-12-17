@@ -64,6 +64,11 @@ read -r API_PORT WS_PORT < <(php -r '
     shuffle($ports);
     $found = [];
     foreach ($ports as $port) {
+        // Nothing may answer over IPv6 either: "localhost" can lead there.
+        if ($other = @fsockopen("tcp://[::1]", $port, $e, $m, 0.5)) {
+            fclose($other);
+            continue;
+        }
         if ($socket = @stream_socket_server("tcp://127.0.0.1:$port")) {
             fclose($socket);
             $found[] = $port;
@@ -124,7 +129,7 @@ UNAUTHENTICATED_RATE_LIMIT=999999
 WS_PROTOCOL=ws
 WS_HOST=127.0.0.1
 WS_PORT=$WS_PORT
-DB_HOST=localhost
+DB_HOST=127.0.0.1
 DB_PORT=$DB_PORT
 DB_NAME=litcal
 DB_USER=litcal
@@ -143,6 +148,8 @@ echo "Applying the migrations ..."
 
 # A file that only our API serves: some tests write through it, so it must not be another server on that port.
 TOKEN="$(php -r 'echo bin2hex(random_bytes(16));')"
+# A link of that name in the checkout would lead out of the copy.
+rm -f -- public/test-isolated-token.txt
 echo "$TOKEN" > public/test-isolated-token.txt
 
 echo "Starting the API on port $API_PORT and the WebSocket server on port $WS_PORT ..."
@@ -165,8 +172,13 @@ for server in "localhost:$API_PORT:$API_PID:API" "127.0.0.1:$WS_PORT:$WS_PID:Web
     fail "the $name did not start."
 done
 
-served="$(php -r 'echo trim((string) @file_get_contents($argv[1]));' "http://localhost:$API_PORT/test-isolated-token.txt")"
-[ "$served" = "$TOKEN" ] || fail "another server answers on port $API_PORT, run the command again."
+# The tests take whichever address of localhost answers, so each one that answers must be our API.
+for address in 127.0.0.1 "[::1]"; do
+    if port_open "$address" "$API_PORT"; then
+        served="$(php -r 'echo trim((string) @file_get_contents($argv[1]));' "http://$address:$API_PORT/test-isolated-token.txt")"
+        [ "$served" = "$TOKEN" ] || fail "another server answers on port $API_PORT, run the command again."
+    fi
+done
 rm -f -- public/test-isolated-token.txt
 kill -0 "$WS_PID" 2> /dev/null || fail "the WebSocket server stopped, run the command again."
 
