@@ -14,6 +14,7 @@ trait SkipsWithoutDatabaseTrait
 {
     private static function skipWithoutDatabase(): void
     {
+        TestDatabaseGuard::apply();
         if (false === Connection::isConfigured()) {
             self::markTestSkipped('This test needs a test database: run `composer test:isolated`.');
         }

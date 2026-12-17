@@ -16,7 +16,9 @@ use PDO;
  *     ALTER DATABASE litcal SET litcal.test_database = 'on';
  *
  * `scripts/test-isolated.sh` and the CI workflow do that for the databases they create. For any other
- * database the bootstrap removes the DB_* settings, and the database tests are skipped.
+ * database the bootstrap removes the DB_* settings, and the database tests are skipped. A test that loads the
+ * .env files again has to call {@see apply()} again. The base classes that empty tables also check the mark on
+ * the connection they do it with.
  */
 final class TestDatabaseGuard
 {
@@ -33,8 +35,7 @@ final class TestDatabaseGuard
     {
         $settings = [];
         foreach (self::SETTINGS as $name) {
-            $value           = $_ENV[$name] ?? getenv($name);
-            $settings[$name] = is_string($value) ? $value : '';
+            $settings[$name] = self::setting($name);
         }
         if ($settings['DB_HOST'] === '' || $settings['DB_NAME'] === '') {
             return null;
@@ -51,23 +52,42 @@ final class TestDatabaseGuard
         return $reason;
     }
 
+    /** Whether the tests may empty the database of this connection. */
+    public static function isMarked(PDO $pdo): bool
+    {
+        $statement = $pdo->query("SELECT current_setting('" . self::MARK . "', true)");
+
+        return $statement !== false && $statement->fetchColumn() === 'on';
+    }
+
+    /** An empty value in $_ENV doesn't hide one in the process environment: the test base classes read it like this. */
+    private static function setting(string $name): string
+    {
+        $value = $_ENV[$name] ?? '';
+        if (!is_string($value) || $value === '') {
+            $value = (string) getenv($name);
+        }
+
+        return $value;
+    }
+
     /** @param array<string, string> $settings */
     private static function refusal(array $settings): ?string
     {
         $port     = $settings['DB_PORT'] !== '' ? $settings['DB_PORT'] : '5432';
         $database = "\"{$settings['DB_NAME']}\" on {$settings['DB_HOST']}:{$port}";
         try {
-            $pdo  = new PDO(
+            $pdo    = new PDO(
                 "pgsql:host={$settings['DB_HOST']};port={$port};dbname={$settings['DB_NAME']}",
                 $settings['DB_USER'],
                 $settings['DB_PASSWORD'],
                 [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_TIMEOUT => 5]
             );
-            $mark = $pdo->query("SELECT current_setting('" . self::MARK . "', true)")->fetchColumn();
+            $marked = self::isMarked($pdo);
         } catch (\PDOException $e) {
             return "the database {$database} cannot be reached ({$e->getMessage()})";
         }
 
-        return $mark === 'on' ? null : "the database {$database} is not marked as a test database, and the tests would empty its tables";
+        return $marked ? null : "the database {$database} is not marked as a test database, and the tests would empty its tables";
     }
 }

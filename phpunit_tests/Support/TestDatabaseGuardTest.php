@@ -66,6 +66,19 @@ final class TestDatabaseGuardTest extends TestCase
         $this->assertNoSettingsLeft();
     }
 
+    /** The test base classes fall back to the process environment when $_ENV has an empty value. */
+    public function testAnEmptyValueDoesNotHideTheProcessEnvironment(): void
+    {
+        $_ENV['DB_HOST'] = '';
+        $_ENV['DB_NAME'] = '';
+        $_ENV['DB_PORT'] = '1';
+        putenv('DB_HOST=127.0.0.1');
+        putenv('DB_NAME=litcal');
+
+        self::assertStringContainsString('cannot be reached', (string) TestDatabaseGuard::apply());
+        $this->assertNoSettingsLeft();
+    }
+
     public function testThereIsNothingToSayWithoutSettings(): void
     {
         foreach (self::SETTINGS as $name) {

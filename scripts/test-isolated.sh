@@ -45,7 +45,8 @@ cleanup() {
         fi
     done
     if [ -n "$CONTAINER" ]; then
-        docker rm -f -v "$CONTAINER" > /dev/null 2>&1 || true
+        docker rm -f -v "$CONTAINER" > /dev/null \
+            || echo "The test database could not be removed. Remove it with: docker rm -f -v $CONTAINER" >&2
     fi
     if [ -n "${KEEP_TEST_FILES:-}" ]; then
         echo "The test files are kept in $WORK"
@@ -110,7 +111,7 @@ docker exec -i "$CONTAINER" psql -q -U postgres -v ON_ERROR_STOP=1 < scripts/ini
 docker exec "$CONTAINER" psql -q -U postgres -v ON_ERROR_STOP=1 \
     -c "ALTER DATABASE litcal SET litcal.test_database = 'on'"
 
-# The same settings as CI (.github/workflows/phpunit.yml). Dotenv lets this file win over the shell.
+# The same settings as CI (.github/workflows/phpunit.yml).
 cat .env.example - > "$WORK/.env.local" << EOF
 
 APP_ENV=test
@@ -133,13 +134,21 @@ EOF
 cd "$WORK"
 mkdir -p logs
 
+# Everything below runs without the variables of the calling shell. The migrations and the servers let an exported
+# variable win over .env.local, so a DB_HOST in the shell could lead them to another database.
+ISOLATED=(env -i "PATH=$PATH" "HOME=$HOME" "LANG=${LANG:-C.UTF-8}" "TERM=${TERM:-dumb}" "TMPDIR=${TMPDIR:-/tmp}")
+
 echo "Applying the migrations ..."
-composer --quiet db:migrate
+"${ISOLATED[@]}" composer --quiet db:migrate
+
+# A file that only our API serves: some tests write through it, so it must not be another server on that port.
+TOKEN="$(php -r 'echo bin2hex(random_bytes(16));')"
+echo "$TOKEN" > public/test-isolated-token.txt
 
 echo "Starting the API on port $API_PORT and the WebSocket server on port $WS_PORT ..."
-PHP_CLI_SERVER_WORKERS=6 php -S "localhost:$API_PORT" -t public > logs/test-api-server.log 2>&1 &
+"${ISOLATED[@]}" PHP_CLI_SERVER_WORKERS=6 php -S "localhost:$API_PORT" -t public > logs/test-api-server.log 2>&1 &
 API_PID=$!
-php bin/LitCalTestServer.php > logs/test-ws-server.log 2>&1 &
+"${ISOLATED[@]}" php bin/LitCalTestServer.php > logs/test-ws-server.log 2>&1 &
 WS_PID=$!
 
 port_open() {
@@ -156,6 +165,11 @@ for server in "localhost:$API_PORT:$API_PID:API" "127.0.0.1:$WS_PORT:$WS_PID:Web
     fail "the $name did not start."
 done
 
+served="$(php -r 'echo trim((string) @file_get_contents($argv[1]));' "http://localhost:$API_PORT/test-isolated-token.txt")"
+[ "$served" = "$TOKEN" ] || fail "another server answers on port $API_PORT, run the command again."
+rm -f -- public/test-isolated-token.txt
+kill -0 "$WS_PID" 2> /dev/null || fail "the WebSocket server stopped, run the command again."
+
 status=0
-vendor/bin/phpunit --display-warnings --exclude-group golden-master-generate "$@" || status=$?
+"${ISOLATED[@]}" vendor/bin/phpunit --display-warnings --exclude-group golden-master-generate "$@" || status=$?
 exit "$status"

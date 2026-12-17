@@ -25,6 +25,8 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(TestsHandler::class)]
 final class TestsQueueModeTest extends AbstractHandlerTestCase
 {
+    protected static bool $requiresDatabase = true;
+
     /** @var array<string, string|false> */
     private array $originalEnv = [];
 
@@ -35,8 +37,7 @@ final class TestsQueueModeTest extends AbstractHandlerTestCase
     {
         parent::setUp();
 
-        // AbstractHandlerTestCase does not open a connection of its own here, so this must
-        // use the same one the handler writes through or it silently truncates nothing.
+        // On the connection the handler writes through, like the other queue-mode tests.
         Connection::getInstance()->exec('TRUNCATE TABLE sourcedata_change_requests RESTART IDENTITY CASCADE');
 
         foreach ([SourceDataWriteMode::FLAG, 'OPENFGA_API_URL', 'OPENFGA_STORE_ID', 'OPENFGA_MODEL_ID'] as $key) {
