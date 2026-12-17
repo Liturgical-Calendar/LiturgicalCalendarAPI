@@ -5783,7 +5783,7 @@
         ],
         "summary": "Set an API key's hourly limit",
         "operationId": "adminSetApiKeyRateLimit",
-        "description": "Developers may choose a limit of at most `API_KEY_DEFAULT_RATE_LIMIT` (1000 unless the setting says otherwise) for their keys; only an administrator can set a higher one, here, up to 2147483647 (the column's maximum; a larger value is refused with 422). Rotating a key keeps its limit, even one above that cap. Find the key's id in `keys` on `GET /admin/applications/{uuid}`. Requires admin role. The change is recorded in the audit log with the old and new limits (never the key itself). Only a live key can be changed: a revoked or expired key gets 409, because its limit governs nothing; if it was rotated, its successor took the limit (the active key whose `rotated_from` is this key's id), so change that key instead.",
+        "description": "Developers may choose a limit of at most `API_KEY_DEFAULT_RATE_LIMIT` (100 unless the setting says otherwise) for their keys; only an administrator can set a higher one, here, up to 2147483647 (the column's maximum; a larger value is refused with 422). Rotating a key keeps its limit, even one above that cap. Find the key's id in `keys` on `GET /admin/applications/{uuid}`. Requires admin role. The change is recorded in the audit log with the old and new limits (never the key itself). Only a live key can be changed: a revoked or expired key gets 409, because its limit governs nothing; if it was rotated, its successor took the limit (the active key whose `rotated_from` is this key's id), so change that key instead.",
         "parameters": [
           {
             "name": "id",
@@ -19187,7 +19187,7 @@
           },
           "rate_limit": {
             "type": "integer",
-            "description": "Rate limit per hour. At most API_KEY_DEFAULT_RATE_LIMIT (1000 unless set otherwise); a larger value is refused with 400 and only an administrator can raise it (PATCH /admin/api-keys/{id}).",
+            "description": "Rate limit per hour. At most API_KEY_DEFAULT_RATE_LIMIT (100 unless set otherwise); a larger value is refused with 400 and only an administrator can raise it (PATCH /admin/api-keys/{id}).",
             "minimum": 1,
             "default": 1000
           },

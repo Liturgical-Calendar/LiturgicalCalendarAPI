@@ -30,7 +30,7 @@ final class ApplicationsHandlerTest extends AbstractHandlerTestCase
         $this->savedDefaultRateLimit        = $_ENV['API_KEY_DEFAULT_RATE_LIMIT'] ?? null;
         $this->savedProcessDefaultRateLimit = getenv('API_KEY_DEFAULT_RATE_LIMIT');
         parent::setUp();
-        // Unset in both places means the built-in 1000, which the cap tests below expect.
+        // Unset in both places means the built-in 100, which the cap tests below expect.
         unset($_ENV['API_KEY_DEFAULT_RATE_LIMIT']);
         putenv('API_KEY_DEFAULT_RATE_LIMIT');
     }
@@ -206,20 +206,20 @@ final class ApplicationsHandlerTest extends AbstractHandlerTestCase
         );
     }
 
-    public function testNewKeyWithoutALimitGets1000(): void
+    public function testNewKeyWithoutALimitGets100(): void
     {
         $response = $this->createKey($this->approvedAppId(), ['name' => 'k']);
 
         self::assertSame(201, $response->getStatusCode());
-        self::assertSame(1000, $this->decodeJsonBody($response)['record']['rate_limit_per_hour']);
+        self::assertSame(100, $this->decodeJsonBody($response)['record']['rate_limit_per_hour']);
     }
 
     public function testDeveloperMayChooseUpToTheCap(): void
     {
-        $response = $this->createKey($this->approvedAppId(), ['name' => 'k', 'rate_limit' => 1000]);
+        $response = $this->createKey($this->approvedAppId(), ['name' => 'k', 'rate_limit' => 100]);
 
         self::assertSame(201, $response->getStatusCode());
-        self::assertSame(1000, $this->decodeJsonBody($response)['record']['rate_limit_per_hour']);
+        self::assertSame(100, $this->decodeJsonBody($response)['record']['rate_limit_per_hour']);
     }
 
     /** The operator's ceiling holds when the worker exposes it only to getenv(). */
@@ -235,7 +235,7 @@ final class ApplicationsHandlerTest extends AbstractHandlerTestCase
     public function testDeveloperCannotExceedTheCap(): void
     {
         $this->expectException(ValidationException::class);
-        $this->expectExceptionMessage('rate_limit may be at most 1000; ask an administrator for more');
-        $this->createKey($this->approvedAppId(), ['name' => 'k', 'rate_limit' => 1001]);
+        $this->expectExceptionMessage('rate_limit may be at most 100; ask an administrator for more');
+        $this->createKey($this->approvedAppId(), ['name' => 'k', 'rate_limit' => 101]);
     }
 }

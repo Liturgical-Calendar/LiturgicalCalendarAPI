@@ -369,7 +369,7 @@ beyond that the request is still served under the key, with no website recorded,
 | `SUBSCRIPTION_RATE_LIMIT`     | each IP address, for calendar subscriptions (ICS), without a key                                                                 | 300                 |
 | `CLIENT_KEY_PER_SITE_LIMIT`   | each website, requests with a valid key only                                                                                     | 5000 (needs Redis)  |
 | `CLIENT_KEY_REGISTRATION_CAP` | new websites one key may register                                                                                                | 200                 |
-| `API_KEY_DEFAULT_RATE_LIMIT`  | each project key: the default, and the most a developer may choose; administrators raise a key with `PATCH /admin/api-keys/{id}` | 1000                |
+| `API_KEY_DEFAULT_RATE_LIMIT`  | each project key: the default, and the most a developer may choose; administrators raise a key with `PATCH /admin/api-keys/{id}` | 100                 |
 
 Over a limit the API answers `429` with a `Retry-After` header. The `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset` headers describe the
 per-visitor bucket and, like `Retry-After`, are listed in `Access-Control-Expose-Headers` so that browser code can read them. `OPTIONS` preflights are never counted.
@@ -423,7 +423,7 @@ From v6, a deployment can require a key on data requests by setting `REQUIRE_API
 Unset, empty, `false`, `0`, `no` and `off` leave it off, the default.
 Get a key from the developer dashboard:
 
-* a **project key**, secret, for servers and scripts: send it in the `X-Api-Key` header. Its hourly limit defaults to `API_KEY_DEFAULT_RATE_LIMIT` (1000), which
+* a **project key**, secret, for servers and scripts: send it in the `X-Api-Key` header. Its hourly limit defaults to `API_KEY_DEFAULT_RATE_LIMIT` (100), which
   is also the most a developer may choose (a larger value is refused with `400`); an administrator can set a higher one with `PATCH /admin/api-keys/{id}`
   (body `{"rate_limit": n}`, up to 2147483647), and finds the key's id in `keys` on `GET /admin/applications/{uuid}`;
 * a **client key**, public, for code running in a web page: send it in the `client_key` query parameter (see above).

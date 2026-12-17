@@ -23,7 +23,7 @@ class ApiKeyRepository
     /**
      * The hourly limit a key gets when none is asked for, and the most a developer may choose.
      */
-    public const DEFAULT_RATE_LIMIT = 1000;
+    public const DEFAULT_RATE_LIMIT = 100;
 
     /** The start of the `409` for a revoked or expired key: where its limit went, if it was rotated. */
     public const RETIRED_KEY = 'This API key is revoked or expired. If it was rotated, its successor is the active key whose rotated_from is this key\'s id.';
@@ -45,7 +45,7 @@ class ApiKeyRepository
 
     /**
      * The `API_KEY_DEFAULT_RATE_LIMIT` setting: both the limit a new key gets and the most a developer may choose
-     * (only administrators go higher). A value that is not a number, or is below 1, means 1000. Read like
+     * (only administrators go higher). A value that is not a number, or is below 1, means 100. Read like
      * `REQUIRE_API_KEY`: the process environment (`getenv()`) first, then `$_ENV`, so a worker that only exposes it to
      * `getenv()` still enforces the operator's ceiling.
      */
@@ -78,7 +78,7 @@ class ApiKeyRepository
         string $applicationId,
         ?string $name = null,
         string $scope = 'read',
-        int $rateLimitPerHour = 1000,
+        int $rateLimitPerHour = self::DEFAULT_RATE_LIMIT,
         ?\DateTimeInterface $expiresAt = null,
         ?string $rotatedFrom = null
     ): array {
@@ -397,7 +397,7 @@ class ApiKeyRepository
 
             $oldName   = is_string($oldKey['name']) ? $oldKey['name'] : null;
             $scope     = is_string($oldKey['scope']) ? $oldKey['scope'] : 'read';
-            $rateLimit = is_int($oldKey['rate_limit_per_hour']) ? $oldKey['rate_limit_per_hour'] : 1000;
+            $rateLimit = is_int($oldKey['rate_limit_per_hour']) ? $oldKey['rate_limit_per_hour'] : self::DEFAULT_RATE_LIMIT;
 
             return $this->generate(
                 $oldKey['application_id'],
