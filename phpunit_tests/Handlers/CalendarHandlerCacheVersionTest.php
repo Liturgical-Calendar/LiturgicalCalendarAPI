@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Tests\Handlers;
 
+use LiturgicalCalendar\Api\Enum\JsonData;
 use LiturgicalCalendar\Api\Handlers\CalendarHandler;
+use LiturgicalCalendar\Api\Router;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
@@ -41,17 +43,14 @@ final class CalendarHandlerCacheVersionTest extends TestCase
         file_put_contents($root . 'jsondata/sourcedata/calendar.json', '{"a":1}');
         file_put_contents($root . 'jsondata/sourcedata/nested/missal.json', '{"b":2}');
         file_put_contents($root . 'i18n/it/LC_MESSAGES/litcal.mo', 'MO-IT-v1');
+        mkdir($root . 'src/Handlers', 0777, true);
+        file_put_contents($root . 'src/Handlers/CalendarHandler.php', '<?php // v1');
+        file_put_contents($root . 'composer.lock', '{"packages":[]}');
     }
 
     private function versionFor(string $root): string
     {
-        return CalendarHandler::computeEngineCacheDataVersion(
-            [
-                $root . 'jsondata/sourcedata' => 'json',
-                $root . 'i18n'                => 'mo',
-            ],
-            $root
-        );
+        return CalendarHandler::computeEngineCacheDataVersion(CalendarHandler::engineCacheInputs($root), $root);
     }
 
     private function version(): string
@@ -66,11 +65,95 @@ final class CalendarHandlerCacheVersionTest extends TestCase
         self::assertSame($version, $this->version());
     }
 
+    /**
+     * #1074: `lectionary_sources.json` holds each readings site's published range. A deploy that
+     * moves a range must rebuild the cached calendars, or they keep serving the old links with
+     * nothing to say so. That holds only while the file is a `.json` under `jsondata/sourcedata`.
+     */
+    public function testLectionarySourcesFileIsCoveredByTheDigest(): void
+    {
+        Router::getApiPaths();
+        $real   = JsonData::LECTIONARY_SOURCES_FILE->path();
+        $prefix = Router::$apiFilePath . 'jsondata/sourcedata/';
+        self::assertStringStartsWith($prefix, $real);
+        self::assertStringEndsWith('.json', $real);
+        self::assertFileExists($real);
+
+        $copy = $this->root . 'jsondata/sourcedata/' . substr($real, strlen($prefix));
+        if (!is_dir(dirname($copy))) {
+            mkdir(dirname($copy), 0777, true);
+        }
+        copy($real, $copy);
+        $before = $this->version();
+        file_put_contents($copy, str_replace('"last_date": "', '"last_date": "x', (string) file_get_contents($copy)));
+        self::assertNotSame($before, $this->version());
+    }
+
     public function testChangesWhenSourceJsonChanges(): void
     {
         $before = $this->version();
         file_put_contents($this->root . 'jsondata/sourcedata/calendar.json', '{"a":999}');
         self::assertNotSame($before, $this->version());
+    }
+
+    /**
+     * The digest is not only a data digest: a code-only change (a precedence fix, a serialization
+     * change) must not keep serving the calendars the old code cached.
+     */
+    public function testChangesWhenSourceCodeChanges(): void
+    {
+        $before = $this->version();
+        file_put_contents($this->root . 'src/Handlers/CalendarHandler.php', '<?php // v2');
+        self::assertNotSame($before, $this->version());
+    }
+
+    public function testChangesWhenADependencyChanges(): void
+    {
+        $before = $this->version();
+        file_put_contents($this->root . 'composer.lock', '{"packages":[{"name":"a/b","version":"2.0.0"}]}');
+        self::assertNotSame($before, $this->version());
+    }
+
+    public function testIgnoresFilesOtherThanPhpUnderSrc(): void
+    {
+        $before = $this->version();
+        file_put_contents($this->root . 'src/Handlers/README.md', 'notes');
+        self::assertSame($before, $this->version());
+    }
+
+    /**
+     * The production inputs reach the real calendar code and lock file, so the cases above hold
+     * for the deployed tree and not only for the seeded one.
+     */
+    public function testProductionInputsCoverTheCalendarCode(): void
+    {
+        Router::getApiPaths();
+        $inputs = CalendarHandler::engineCacheInputs(Router::$apiFilePath);
+        self::assertSame('php', $inputs[Router::$apiFilePath . 'src'] ?? null);
+        self::assertFileExists(Router::$apiFilePath . 'src/Handlers/CalendarHandler.php');
+        self::assertSame('lock', $inputs[Router::$apiFilePath . 'composer.lock'] ?? null);
+        self::assertFileExists(Router::$apiFilePath . 'composer.lock');
+    }
+
+    /**
+     * The sweep of stale versions runs on the response path, so a stale tree it cannot read must
+     * not throw: the request that created the new version directory still gets its answer.
+     */
+    public function testCreatingAVersionDirectorySurvivesAnUnreadableStaleTree(): void
+    {
+        if (function_exists('posix_geteuid') && posix_geteuid() === 0) {
+            self::markTestSkipped('root reads a mode-000 folder anyway');
+        }
+        $locked = $this->root . 'engineCache/v0_0-stale/locked';
+        mkdir($locked, 0777, true);
+        file_put_contents($locked . '/a.json', 'x');
+        chmod($locked, 0000);
+        try {
+            self::assertTrue(CalendarHandler::createEngineCacheVersionDirectory($this->root . 'engineCache/v9_9-current'));
+            self::assertDirectoryExists($this->root . 'engineCache/v9_9-current');
+        } finally {
+            chmod($locked, 0777);
+        }
     }
 
     public function testChangesWhenTranslationChanges(): void

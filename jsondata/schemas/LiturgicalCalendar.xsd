@@ -98,6 +98,7 @@
                     <xs:element name="GradeDisplay" type="xs:string" nillable="true" />
                     <xs:element name="GradeLcl" type="xs:string" />
                     <xs:element name="Readings" type="cl:ReadingsType" />
+                    <xs:element name="ReadingsSourceUrl" minOccurs="0" type="xs:anyURI" />
                     <xs:element name="HasVesperI" minOccurs="0" type="xs:boolean" />
                     <xs:element name="HasVesperII" minOccurs="0" type="xs:boolean" />
                     <xs:element name="HasVigilMass" minOccurs="0" type="xs:boolean" />
@@ -191,6 +192,22 @@
                   <xs:restriction base="xs:string">
                     <xs:enumeration value="THURSDAY" />
                     <xs:enumeration value="SUNDAY" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Assumption" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:enumeration value="FIXED_DATE" />
+                    <xs:enumeration value="SUNDAY_AFTER" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="AllSaints" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:enumeration value="FIXED_DATE" />
+                    <xs:enumeration value="SUNDAY_AFTER" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
@@ -525,17 +542,6 @@
           <xs:element name="SchemaThree" type="cl:ReadingsFestiveType" minOccurs="1" maxOccurs="1" />
         </xs:sequence>
         <xs:attribute name="readingsType" type="xs:string" use="required" fixed="multipleSchemas" />
-      </xs:extension>
-    </xs:complexContent>
-  </xs:complexType>
-  <xs:complexType name="ReadingsSeasonalType" mixed="true">
-    <xs:complexContent>
-      <xs:extension base="cl:ReadingsType">
-        <xs:sequence>
-          <xs:element name="OutsideEasterSeason" type="cl:ReadingsFerialType" minOccurs="1" maxOccurs="1" />
-          <xs:element name="EasterSeason" type="cl:ReadingsFerialType" minOccurs="1" maxOccurs="1" />
-        </xs:sequence>
-        <xs:attribute name="readingsType" type="xs:string" use="required" fixed="seasonal" />
       </xs:extension>
     </xs:complexContent>
   </xs:complexType>

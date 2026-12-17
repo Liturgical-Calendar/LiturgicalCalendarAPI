@@ -205,6 +205,9 @@ composer lint:locales
 # Missal naming convention and event_key identity (see "Missal folder conventions")
 composer lint:missals
 
+# Sparse per-locale lectionary overrides against the base files
+composer lint:lectionary-overrides
+
 # deploy/systemd/*.in rendered and checked by `systemd-analyze verify` (fails on any warning)
 composer lint:systemd
 
@@ -349,7 +352,10 @@ text instead — which is how a stale `locales` declaration surfaces.
   - `propriumdetempore/`: Temporal cycle events
   - `propriumdesanctis_*/`: Saints and feasts by edition (1970, 2002, 2008, US 2011, IT 1983)
 - `calendars/`: Regional calendar definitions
-  - `nations/`: National calendars
+  - `nations/`: National calendars. `settings` holds the current settings; the optional `settings_history` gives the
+    values some of them had before a liturgical year (`until_year`, exclusive), and each setting is looked up on its
+    own. Dioceses can have one too, for every setting except `eternal_high_priest` and `holydays_of_obligation`.
+    `assumption` and `all_saints` are optional: `SUNDAY_AFTER` puts the solemnity on the Sunday after its date.
   - `dioceses/`: Diocesan calendars
   - `wider_regions/`: Layers shared by several national calendars (e.g. a continent, a language area). A region is
     identified by a lowercase kebab-case id (`europe`, `middle-east`) that names its folder. A national calendar
@@ -423,6 +429,8 @@ a lint failure, because that is what a half-finished rename looks like.
   - `LitCalTest.json`: Schema for test source files
   - `LitCalTranslation.json`: Schema for i18n data
   - `Lectionary.json`: Schema for lectionary source files (a map of `event_key` to that event's readings)
+  - `LectionaryOverrides.json`: Schema for the sparse `{section}/overrides/{locale}.json` files, which hold only the citations that
+    a bishops' conference's lectionary prints differently from its language's file (see the lectionary `README.md`)
 
 #### Schema roles: source vs. output
 
@@ -616,17 +624,24 @@ disabling the cache until somebody notices.
 > If you use `--group` for anything, confirm with `--list-tests` that it actually selected something. Migrating those existing docblocks to attributes is
 > open work — that migration means changing the *spelling* of groups already applied, not adding the group to further tests.
 
-**Engine cache (`engineCache/`) — a trap when comparing revisions:**
+**Engine cache (`engineCache/`) — what its key covers, and what it does not:**
 
-`CalendarHandler` caches assembled calendars under `engineCache/v<API_VERSION>-<dataDigest>/`. Two properties make this dangerous during verification:
+`CalendarHandler` caches assembled calendars under `engineCache/v<API_VERSION>-<digest>/`. The digest (`CalendarHandler::engineCacheInputs()`) hashes the
+**content** of `jsondata/sourcedata/**/*.json`, `i18n/**/*.mo`, `src/**/*.php` and `composer.lock`, so a code-only change, committed or not, starts a fresh
+directory. Until December 2026 it covered only the data: a code fix kept serving the calendars the old code had cached, and two revisions with identical data
+served each other's output. Several agents reached confidently wrong conclusions that way, the last when regenerating golden masters (#1101).
 
-- `computeEngineCacheDataVersion()` hashes **only** `jsondata/sourcedata` and `i18n/*.mo` — **never the PHP source**. A code-only change (e.g. a precedence
-  fix with no data change) does not invalidate the cache, so a deploy can keep serving stale calendars, and two revisions with identical data will serve
-  each other's cached output.
-- The cache path is relative to the **process working directory**, so running from a different cwd silently changes which cache is consulted.
+What the key still does not cover, so keep these in mind when comparing calendar output:
 
-When bisecting or diffing calendar output across commits, clear `engineCache/` between runs (or use a fresh cwd per invocation) and stamp the provenance
-of each dump. Two separate agents have already reached confidently wrong conclusions by skipping this.
+- **A `vendor/` that differs from `composer.lock`** (a symlinked or hand-edited vendor).
+- **The cache path is relative to the process working directory**, so running from a different cwd silently changes which cache is consulted.
+
+`public/index.php` and environment variables are deliberately left out: neither may change calendar output. `/easter` caches in the `easter/` folder of
+the same versioned directory (`EasterHandler::cacheDir()`), so it is keyed and pruned with the calendars; the calendar itself does not read that cache,
+it computes Easter with `Utilities::calcGregEaster()`.
+
+When bisecting or diffing calendar output across commits, clearing `engineCache/` between runs is still the safe habit, and stamp the provenance of each
+dump.
 
 In production the web process's cwd is `public/`, so the live cache is `public/engineCache/`. The job runner's `engine-cache-prune` job deletes files
 there older than `ENGINE_CACHE_MAX_AGE_DAYS` (default 30, `0` disables) once a day; it resolves the path with `EngineCache::directory()` because the job

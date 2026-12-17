@@ -60,6 +60,8 @@ final class SourceDataSchemaResolverTest extends TestCase
             'missal sanctorale'            => ['jsondata/sourcedata/rite/roman/missals/propriumdesanctis_1970/propriumdesanctis_1970.json', LitSchema::PROPRIUMDESANCTIS],
             'missal sanctorale i18n'       => ['jsondata/sourcedata/rite/roman/missals/propriumdesanctis_1970/i18n/en.json', LitSchema::I18N],
             'missal lectionary sidecar'    => ['jsondata/sourcedata/rite/roman/missals/propriumdesanctis_US_2011/lectionary/en_US.json', LitSchema::LECTIONARY],
+            'lectionary overrides'         => ['jsondata/sourcedata/rite/roman/lectionary/sanctorum/overrides/it_IT.json', LitSchema::LECTIONARY_OVERRIDES],
+            'decrees lectionary overrides' => ['jsondata/sourcedata/rite/roman/decrees/lectionary/overrides/it_IT.json', LitSchema::LECTIONARY_OVERRIDES],
             'rite sanctorum lectionary'    => ['jsondata/sourcedata/rite/roman/lectionary/sanctorum/en.json', LitSchema::LECTIONARY],
             'temporale'                    => ['jsondata/sourcedata/rite/roman/missals/propriumdetempore/propriumdetempore.json', LitSchema::PROPRIUMDETEMPORE],
         ];

@@ -1,0 +1,142 @@
+{
+    "OrdWeekday1Tuesday": {
+        "responsorial_psalm": "1 Samuele 2, 1.4-8"
+    },
+    "OrdWeekday1Thursday": {
+        "first_reading": "1 Samuele 4, 1b-11"
+    },
+    "OrdWeekday1Saturday": {
+        "first_reading": "1 Samuele 9, 1-4.17-19.26a; 10, 1a"
+    },
+    "OrdWeekday2Tuesday": {
+        "first_reading": "1 Samuele 16, 1-13a"
+    },
+    "OrdWeekday2Friday": {
+        "gospel_acclamation": "Cf. 2 Corinzi 5, 19"
+    },
+    "OrdWeekday2Saturday": {
+        "first_reading": "2 Samuele 1, 1-4.11-12.17.19.23-27"
+    },
+    "OrdWeekday4Tuesday": {
+        "first_reading": "2 Samuele 18, 9-10.14b.21a.24-25a.30-32; 19, 1-3",
+        "gospel_acclamation": "Cf. Matteo 8, 17"
+    },
+    "OrdWeekday4Thursday": {
+        "responsorial_psalm": "1 Cronache 29, 10-12"
+    },
+    "OrdWeekday8Friday": {
+        "gospel": "Marco 11, 11-25"
+    },
+    "OrdWeekday8Saturday": {
+        "first_reading": "Giuda 17.20-25"
+    },
+    "OrdWeekday9Monday": {
+        "gospel_acclamation": "Cf. Apocalisse 1, 5"
+    },
+    "OrdWeekday9Tuesday": {
+        "first_reading": "2 Pietro 3, 11b-15a.17-18"
+    },
+    "OrdWeekday9Wednesday": {
+        "gospel_acclamation": "Cf. Giovanni 11, 25a.26"
+    },
+    "OrdWeekday9Friday": {
+        "first_reading": "2 Timoteo 3, 10-16"
+    },
+    "OrdWeekday10Saturday": {
+        "gospel_acclamation": "Salmo 118 (119), 36.29b"
+    },
+    "OrdWeekday11Monday": {
+        "first_reading": "1 Re 21, 1b-16"
+    },
+    "OrdWeekday12Friday": {
+        "gospel_acclamation": "Cf. Matteo 8, 17"
+    },
+    "OrdWeekday12Saturday": {
+        "gospel_acclamation": "Cf. Matteo 8, 17"
+    },
+    "OrdWeekday13Tuesday": {
+        "gospel_acclamation": "Cf. Salmo 129 (130), 5"
+    },
+    "OrdWeekday13Thursday": {
+        "gospel_acclamation": "Cf. 2 Corinzi 5, 19"
+    },
+    "OrdWeekday15Friday": {
+        "responsorial_psalm": "Isaia 38, 10-12.16"
+    },
+    "OrdWeekday15Saturday": {
+        "gospel_acclamation": "Cf. 2 Corinzi 5, 19"
+    },
+    "OrdWeekday16Friday": {
+        "responsorial_psalm": "Geremia 31, 10-13"
+    },
+    "OrdWeekday17Tuesday": {
+        "first_reading": "Geremia 14, 17b-22"
+    },
+    "OrdWeekday18Monday": {
+        "year_a": {
+            "gospel_acclamation": "Giovanni 1, 49b"
+        }
+    },
+    "OrdWeekday18Tuesday": {
+        "year_a": {
+            "gospel_acclamation": "Cf. Atti 16, 14b"
+        }
+    },
+    "OrdWeekday18Wednesday": {
+        "responsorial_psalm": "Geremia 31, 10-13"
+    },
+    "OrdWeekday18Friday": {
+        "responsorial_psalm": "Deuteronomio 32, 35-41"
+    },
+    "OrdWeekday19Wednesday": {
+        "gospel_acclamation": "Cf. 2 Corinzi 5, 19"
+    },
+    "OrdWeekday19Friday": {
+        "responsorial_psalm": "Isaia 12, 2-6"
+    },
+    "OrdWeekday20Tuesday": {
+        "responsorial_psalm": "Deuteronomio 32, 26-36"
+    },
+    "OrdWeekday20Wednesday": {
+        "gospel": "Matteo 20, 1-16"
+    },
+    "OrdWeekday21Tuesday": {
+        "first_reading": "2 Tessalonicesi 2, 1-3a.13-17"
+    },
+    "OrdWeekday22Monday": {
+        "gospel_acclamation": "Luca 4, 18"
+    },
+    "OrdWeekday22Wednesday": {
+        "gospel_acclamation": "Cf. Luca 4, 18"
+    },
+    "OrdWeekday23Tuesday": {
+        "gospel_acclamation": "Giovanni 15, 16"
+    },
+    "OrdWeekday24Monday": {
+        "gospel_acclamation": "Cf. Giovanni 3, 16"
+    },
+    "OrdWeekday26Wednesday": {
+        "gospel_acclamation": "Cf. Filippesi 3, 8-9"
+    },
+    "OrdWeekday26Thursday": {
+        "first_reading": "Giobbe 19, 21-27b"
+    },
+    "OrdWeekday27Thursday": {
+        "responsorial_psalm": "Luca 1, 68-75"
+    },
+    "OrdWeekday28Saturday": {
+        "gospel_acclamation": "Cf. Giovanni 15, 26b.27a"
+    },
+    "OrdWeekday29Wednesday": {
+        "responsorial_psalm": "Isaia 12, 2-6"
+    },
+    "OrdWeekday30Thursday": {
+        "gospel_acclamation": "Cf. Luca 19, 38"
+    },
+    "OrdWeekday32Friday": {
+        "first_reading": "2 Giovanni 1a.3-9"
+    },
+    "OrdWeekday33Monday": {
+        "first_reading": "Apocalisse 1, 1-5a; 2, 1-5a"
+    }
+}

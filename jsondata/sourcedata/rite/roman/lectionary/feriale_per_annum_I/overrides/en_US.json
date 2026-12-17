@@ -1,0 +1,45 @@
+{
+    "OrdWeekday1Tuesday": {
+        "gospel": "Mark 1:21-28"
+    },
+    "OrdWeekday9Thursday": {
+        "first_reading": "Tobit 6:10-11; 7:1bcde, 9-17; 8:4-9a",
+        "gospel": "Mark 12:28-34"
+    },
+    "OrdWeekday10Monday": {
+        "gospel": "Matthew 5:1-12"
+    },
+    "OrdWeekday11Friday": {
+        "first_reading": "2 Corinthians 11:18, 21-30"
+    },
+    "OrdWeekday13Wednesday": {
+        "first_reading": "Genesis 21:5, 8-20a"
+    },
+    "OrdWeekday13Thursday": {
+        "first_reading": "Genesis 22:1b-19"
+    },
+    "OrdWeekday18Wednesday": {
+        "first_reading": "Numbers 13:1-2, 25-14:1, 26a-29a, 34-35"
+    },
+    "OrdWeekday20Wednesday": {
+        "gospel": "Matthew 20:1-16"
+    },
+    "OrdWeekday25Friday": {
+        "first_reading": "Haggai 2:1-9"
+    },
+    "OrdWeekday27Monday": {
+        "first_reading": "Jonah 1:1-2:1-2, 11"
+    },
+    "OrdWeekday27Thursday": {
+        "first_reading": "Malachi 3:13-20b"
+    },
+    "OrdWeekday31Tuesday": {
+        "first_reading": "Romans 12:5-16ab"
+    },
+    "OrdWeekday32Thursday": {
+        "first_reading": "Wisdom 7:22b-8:1"
+    },
+    "OrdWeekday33Monday": {
+        "first_reading": "1 Maccabees 1:10-15, 41-43, 54-57, 62-63"
+    }
+}

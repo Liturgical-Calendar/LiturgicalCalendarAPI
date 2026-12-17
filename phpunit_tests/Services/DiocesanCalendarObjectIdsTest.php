@@ -40,7 +40,7 @@ final class DiocesanCalendarObjectIdsTest extends TestCase
         return [
             'existing Roman diocesan calendar'                       => ['roman/boston_us', true],
             'prospective diocese of a nation with a calendar'        => ['roman/albany_us', true],
-            'prospective diocese of a nation without one'            => ['roman/ageneg_fr', false],
+            'prospective diocese of a nation without one'            => ['roman/albace_es', false],
             'id naming no diocese'                                   => ['roman/not_a_diocese', false],
             'existing Ambrosian diocesan calendar'                   => ['ambrosian/lugano_ch', true],
             'Ambrosian id with no calendar'                          => ['ambrosian/not_a_diocese', false],
@@ -60,11 +60,11 @@ final class DiocesanCalendarObjectIdsTest extends TestCase
 
     public function testReasonNamesTheMissingNationalCalendar(): void
     {
-        $reason = DiocesanCalendarObjectIds::invalidReason('roman/ageneg_fr');
+        $reason = DiocesanCalendarObjectIds::invalidReason('roman/albace_es');
 
         self::assertNotNull($reason);
         self::assertStringContainsString('national calendar', $reason);
-        self::assertStringContainsString('FR', $reason);
+        self::assertStringContainsString('ES', $reason);
     }
 
     public function testReasonSaysTheIdNamesNoDiocese(): void

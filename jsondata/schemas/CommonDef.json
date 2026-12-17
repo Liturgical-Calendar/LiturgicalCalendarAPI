@@ -7,6 +7,15 @@
             "description": "the `event_key` property of liturgical events in the output of the LitCal API and similar endpoints",
             "pattern": "^([a-z]+_[a-z]+_)?[A-Z][a-zA-Z0-9]+(?:[A-Z][a-zA-Z0-9]+)*(?:_\\d+)?(?:_vigil)?$"
         },
+        "GrammaticalGender": {
+            "type": "string",
+            "title": "Grammatical gender",
+            "description": "The grammatical gender of a saint, so that a message about the saint can agree with it in gendered languages",
+            "enum": [
+                "feminine",
+                "masculine"
+            ]
+        },
         "EventKeyVigilMass": {
             "type": "string",
             "title": "Event Key Vigil Mass",
@@ -192,9 +201,6 @@
                 },
                 {
                     "$ref": "#/definitions/ReadingsCommons"
-                },
-                {
-                    "$ref": "#/definitions/ReadingsSeasonal"
                 }
             ]
         },
@@ -455,6 +461,54 @@
                 "outside_easter_season"
             ]
         },
+        "ReadingsByCycle": {
+            "title": "Readings by Sunday cycle",
+            "description": "SOURCE-DATA shape for a weekday or sanctorale entry whose readings depend on the year of the Sunday cycle, in a lectionary section not itself divided by cycle: Monday of the 1st week of Advent reads Isaiah 4:2-6 in Year A, when Isaiah 2:1-5 was the Sunday's first reading; the Transfiguration has a gospel of its own in each year. Each year holds the full set of readings the entry would otherwise have, ferial or festive, the same in all three. The calendar resolves it to the year of the liturgical year the event falls in, so output never uses this shape, which is why it is absent from Readings and present in SourceReadings. A year may not differ in shape from the others: the wrapper is three ferial years or three festive years.",
+            "oneOf": [
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "year_a": {
+                            "$ref": "#/definitions/ReadingsFerial"
+                        },
+                        "year_b": {
+                            "$ref": "#/definitions/ReadingsFerial"
+                        },
+                        "year_c": {
+                            "$ref": "#/definitions/ReadingsFerial"
+                        }
+                    },
+                    "required": [
+                        "year_a",
+                        "year_b",
+                        "year_c"
+                    ],
+                    "title": "Ferial readings by Sunday cycle"
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "year_a": {
+                            "$ref": "#/definitions/ReadingsFestive"
+                        },
+                        "year_b": {
+                            "$ref": "#/definitions/ReadingsFestive"
+                        },
+                        "year_c": {
+                            "$ref": "#/definitions/ReadingsFestive"
+                        }
+                    },
+                    "required": [
+                        "year_a",
+                        "year_b",
+                        "year_c"
+                    ],
+                    "title": "Festive readings by Sunday cycle"
+                }
+            ]
+        },
         "ReadingsWithVigil": {
             "type": "object",
             "title": "Readings with a Vigil Mass",
@@ -501,7 +555,7 @@
         },
         "SourceReadings": {
             "title": "Lectionary Readings (source data)",
-            "description": "The readings for one liturgical event as stored in source data: everything Readings admits, plus the two vigil-bearing shapes only source data uses. Readings itself describes OUTPUT and must not be widened to admit these — doing so would let LitCal.json validate a shape the API cannot emit.",
+            "description": "The readings for one liturgical event as stored in source data: everything Readings admits, plus the shapes only source data uses: the two vigil-bearing ones, readings that depend on the year of the Sunday cycle, and the seasonal shape, which the engine resolves to one of its two sets before output. Readings itself describes OUTPUT and must not be widened to admit these — doing so would let LitCal.json validate a shape the API cannot emit.",
             "oneOf": [
                 {
                     "$ref": "#/definitions/Readings"
@@ -511,6 +565,27 @@
                 },
                 {
                     "$ref": "#/definitions/ReadingsChristmasWithVigil"
+                },
+                {
+                    "$ref": "#/definitions/ReadingsByCycle"
+                },
+                {
+                    "$ref": "#/definitions/ReadingsSeasonal"
+                }
+            ]
+        },
+        "DecreeReadings": {
+            "title": "Lectionary Readings (decreed event)",
+            "description": "The readings a decree may give its liturgical event: one ferial or festive set, or one such set for each year of the Sunday cycle. These are the shapes the calendar can resolve for a decreed event (ReadingsGeneralRoman::getReadingsForDecreedEvent). The other source shapes — a vigil, Christmas's four Masses, a seasonal pair — would be stored and then break calendar generation, so decree writes refuse them, and the /decrees response, which returns what was stored, never carries them.",
+            "oneOf": [
+                {
+                    "$ref": "#/definitions/ReadingsFerial"
+                },
+                {
+                    "$ref": "#/definitions/ReadingsFestive"
+                },
+                {
+                    "$ref": "#/definitions/ReadingsByCycle"
                 }
             ]
         },
@@ -561,6 +636,15 @@
             "enum": [
                 "JAN6",
                 "SUNDAY_JAN2_JAN8"
+            ]
+        },
+        "SundayTransfer": {
+            "type": "string",
+            "title": "Sunday Transfer",
+            "description": "when a calendar celebrates a solemnity that has a fixed date: on that date (`FIXED_DATE`), or on the Sunday after it, unless the date itself is a Sunday (`SUNDAY_AFTER`). `FIXED_DATE` when not given",
+            "enum": [
+                "FIXED_DATE",
+                "SUNDAY_AFTER"
             ]
         },
         "Ascension": {
@@ -626,6 +710,92 @@
                 "const": true
             }
         },
+        "NationalSettingsHistory": {
+            "type": "array",
+            "title": "National Settings History",
+            "description": "the values that settings had in the past. `settings` holds the current ones; each entry here gives those that were different before its `until_year`. For a given year, a setting has the value of the entry with the nearest later `until_year` that gives it, or the current one if there is none",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "until_year"
+                ],
+                "minProperties": 2,
+                "properties": {
+                    "until_year": {
+                        "type": "integer",
+                        "minimum": 1971,
+                        "maximum": 9999,
+                        "description": "the first liturgical year in which the setting no longer had this value. A liturgical year starts on the First Sunday of Advent of the year before"
+                    },
+                    "epiphany": {
+                        "$ref": "#/definitions/Epiphany"
+                    },
+                    "ascension": {
+                        "$ref": "#/definitions/Ascension"
+                    },
+                    "corpus_christi": {
+                        "$ref": "#/definitions/CorpusChristi"
+                    },
+                    "assumption": {
+                        "$ref": "#/definitions/SundayTransfer"
+                    },
+                    "all_saints": {
+                        "$ref": "#/definitions/SundayTransfer"
+                    },
+                    "eternal_high_priest": {
+                        "$ref": "#/definitions/EternalHighPriest"
+                    },
+                    "holydays_of_obligation": {
+                        "type": "object",
+                        "minProperties": 1,
+                        "description": "only the holy days of obligation that were different: `true` if the day was of obligation, `false` if it was not",
+                        "propertyNames": {
+                            "pattern": "^[A-Z]"
+                        },
+                        "additionalProperties": {
+                            "type": "boolean"
+                        }
+                    }
+                }
+            }
+        },
+        "DiocesanSettingsHistory": {
+            "type": "array",
+            "title": "Diocesan Settings History",
+            "description": "the values that settings had in the past. `settings` holds the current ones; each entry here gives those that were different before its `until_year`. For a given year, a setting has the value of the entry with the nearest later `until_year` that gives it, or the current one if there is none",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "until_year"
+                ],
+                "minProperties": 2,
+                "properties": {
+                    "until_year": {
+                        "type": "integer",
+                        "minimum": 1971,
+                        "maximum": 9999,
+                        "description": "the first liturgical year in which the setting no longer had this value. A liturgical year starts on the First Sunday of Advent of the year before"
+                    },
+                    "epiphany": {
+                        "$ref": "#/definitions/Epiphany"
+                    },
+                    "ascension": {
+                        "$ref": "#/definitions/Ascension"
+                    },
+                    "corpus_christi": {
+                        "$ref": "#/definitions/CorpusChristi"
+                    },
+                    "assumption": {
+                        "$ref": "#/definitions/SundayTransfer"
+                    },
+                    "all_saints": {
+                        "$ref": "#/definitions/SundayTransfer"
+                    }
+                }
+            }
+        },
         "CalendarSettings": {
             "type": "object",
             "title": "Calendar Settings",
@@ -640,6 +810,12 @@
                 },
                 "corpus_christi": {
                     "$ref": "#/definitions/CorpusChristi"
+                },
+                "assumption": {
+                    "$ref": "#/definitions/SundayTransfer"
+                },
+                "all_saints": {
+                    "$ref": "#/definitions/SundayTransfer"
                 },
                 "eternal_high_priest": {
                     "$ref": "#/definitions/EternalHighPriest"
@@ -686,7 +862,9 @@
                 "ITALY_EDITION_2020",
                 "NETHERLANDS_EDITION_1978",
                 "CANADA_EDITION_2011",
-                "CANADA_EDITION_2016"
+                "CANADA_EDITION_2016",
+                "FRANCE_EDITION_2021",
+                "POLAND_EDITION_1986"
             ]
         },
         "MissalID": {
@@ -704,7 +882,9 @@
                 "IT_2020",
                 "NL_1978",
                 "CA_2011",
-                "CA_2016"
+                "CA_2016",
+                "FR_2021",
+                "PL_1986"
             ]
         },
         "MissalName": {
@@ -722,7 +902,9 @@
                 "Messale Romano ed. 2020 pubblicata dalla CEI",
                 "Romeins Missaal ed. 1978 goedgekeurd door de Nederlandse bisschoppenconferentie",
                 "2011 Roman Missal issued by the CCCB",
-                "2016 Roman Missal issued by the CCCB"
+                "2016 Roman Missal issued by the CCCB",
+                "Missel romain éd. 2021 approuvé par la Conférence des évêques de France",
+                "Mszał rzymski dla diecezji polskich, wyd. 1986"
             ]
         },
         "MissalFileName": {
@@ -8066,6 +8248,20 @@
                 "US",
                 "NL",
                 "VA"
+            ]
+        },
+        "MobileDate": {
+            "title": "Mobile Date",
+            "description": "the date of a moveable celebration in a calendar's source data: either a PHP strtotime expression such as `fourth thursday of november`, a weekday before or after a calendar date such as `wednesday after March 12`, or an object giving a weekday before or after another celebration",
+            "oneOf": [
+                {
+                    "type": "string",
+                    "description": "supports PHP strtotime string format",
+                    "minLength": 1
+                },
+                {
+                    "$ref": "#/definitions/RelativeDateObject"
+                }
             ]
         },
         "RelativeDateObject": {

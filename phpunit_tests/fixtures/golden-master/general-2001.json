@@ -14222,7 +14222,7 @@
         },
         {
             "event_key": "StTeresaJesus",
-            "name": "Sanctæ Teresiæ de Avila, virginis",
+            "name": "Sanctæ Teresiæ a Iesu, virginis et Ecclesiæ doctoris",
             "color": [
                 "white"
             ],
@@ -14283,7 +14283,7 @@
         },
         {
             "event_key": "StHedwig",
-            "name": "Sancti Hedvigis, religiosæ",
+            "name": "Sanctæ Hedvigis, religiosæ",
             "color": [
                 "white"
             ],
@@ -17397,18 +17397,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StsPerpetuaFelicity",
-                "date": "2001-03-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJohnBaptistDeLaSalle",
-                "date": "2001-04-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StAthanasius",
                 "date": "2001-05-02T00:00:00+00:00",
                 "timezone_type": 3,
@@ -17634,8 +17622,6 @@
             "StScholastica",
             "StsCyrilMethodius",
             "StPolycarp",
-            "StsPerpetuaFelicity",
-            "StJohnBaptistDeLaSalle",
             "StAthanasius",
             "StPhilipNeri",
             "StJustinMartyr",
@@ -18122,13 +18108,14 @@
         "The Memoria obligatoria 'Sanctæ Monicæ', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 27 Augustus, is suppressed by the Die Domini 'Dominica XXI «Per Annum»' in the year 2000.",
         "The Memoria obligatoria 'Sancti Gregorii Magni, papæ et Ecclesiæ doctoris', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 3 September, is suppressed by the Die Domini 'Dominica XXII «Per Annum»' in the year 2000.",
         "The Memoria obligatoria 'Sanctæ Teresiæ a Iesu Infante, virginis', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 1 October, is suppressed by the Die Domini 'Dominica XXVI «Per Annum»' in the year 2000.",
-        "The Memoria obligatoria 'Sanctæ Teresiæ de Avila, virginis', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 15 October, is suppressed by the Die Domini 'Dominica XXVIII «Per Annum»' in the year 2000.",
+        "The Memoria obligatoria 'Sanctæ Teresiæ a Iesu, virginis', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 15 October, is suppressed by the Die Domini 'Dominica XXVIII «Per Annum»' in the year 2000.",
         "The Memoria obligatoria 'Sancti Iosaphat, episcopi et martyris', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 12 November, is suppressed by the Die Domini 'Dominica XXXII «Per Annum»' in the year 2000.",
         "The Memoria obligatoria 'Sancti Francisci Xavier, presbyteri', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 3 December, is suppressed by the <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica Prima Adventus' in the year 2000.",
         "The <I>feria</I> 'Feria V Hebdomadæ Primæ Adventus' is superseded by the Memoria obligatoria 'Sancti Ambrosii, episcopi et Ecclesiæ doctoris' in the year 2000.",
         "The <I>feria</I> 'Feria IV Hebdomadæ Secundæ Adventus' is superseded by the Memoria obligatoria 'Sanctæ Luciæ, virginis et martyris' in the year 2000.",
         "The <I>feria</I> 'Feria V Hebdomadæ Secundæ Adventus' is superseded by the Memoria obligatoria 'Sancti Ioannis a Cruce, presbyteri et Ecclesiæ doctoris' in the year 2000.",
         "The memoria ad libitum 'Sancti Ioannis a Deo, religiosi', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 8 Martius, is suppressed by the <i>celebratio altioris ordinis quam sollemnitatis</i> 'Feria IV Cinerum' in the year 2000.",
+        "The memoria ad libitum 'Sanctæ Franciscæ Romanæ, religiosæ' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2000, rank reduced to Commemoration.",
         "The memoria ad libitum 'Sancti Patricii, episcopi' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2000, rank reduced to Commemoration.",
         "The memoria ad libitum 'Sancti Cyrilli Hierosolymitani, episcopi et Ecclesiæ doctoris' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2000, rank reduced to Commemoration.",
         "The memoria ad libitum 'Sancti Turibii de Mongrovejo, episcopi' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2000, rank reduced to Commemoration.",
@@ -18200,6 +18187,7 @@
         "The memoria ad libitum 'Sancti Ioannis de Kęty, presbyteri', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 23 December, is suppressed by the <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica Quarta Adventus' in the year 2001.",
         "The memoria ad libitum 'Sancti Thomæ Becket, episcopi et martyris' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2001, rank reduced to Commemoration.",
         "The memoria ad libitum 'Sancti Silvestri I, papæ' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2001, rank reduced to Commemoration.",
+        "'<i>Sanctæ Teresiæ a Iesu, virginis</i>' has been declared a Doctor of the Church since the year 1971, applicable to the year 2001 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_letters/documents/hf_p-vi_apl_19700927_multiformis-sapientia.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
         "'<i>Sanctæ Teresiæ a Iesu Infante, virginis</i>' has been declared a Doctor of the Church since the year 1998, applicable to the year 2001 (<a href=\"https://www.vatican.va/content/john-paul-ii/la/apost_letters/1997/documents/hf_jp-ii_apl_19101997_divini-amoris.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>)."
     ]
 }

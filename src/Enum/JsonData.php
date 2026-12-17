@@ -345,6 +345,12 @@ enum JsonData: string
     case LECTIONARY_SAINTS_FILE = JsonDataConstants::LECTIONARY_SAINTS_FILE;
 
     /**
+     * The lectionary sources sidecar (#1074): the USCCB and CEI readings pages and their leftovers.
+     * Evaluates to 'jsondata/sourcedata/rite/roman/lectionary_sources.json'.
+     */
+    case LECTIONARY_SOURCES_FILE = JsonDataConstants::LECTIONARY_SOURCES_FILE;
+
+    /**
      * The folder containing readings for memorials created via Decrees of the Dicastery for Divine Worship and the Discipline of the Sacraments.
      * Evaluates to 'jsondata/sourcedata/rite/roman/decrees/lectionary';
      */
@@ -356,6 +362,12 @@ enum JsonData: string
      * Evaluates to 'jsondata/sourcedata/rite/roman/decrees/lectionary/{locale}.json'.
      */
     case LECTIONARY_DECREES_FILE = JsonDataConstants::LECTIONARY_DECREES_FILE;
+
+    /** The sparse per-locale file laid over one lectionary section. Requires `strtr` on `{section}` and `{locale}`. */
+    case LECTIONARY_OVERRIDES_FILE = JsonDataConstants::LECTIONARY_OVERRIDES_FILE;
+
+    /** The sparse per-locale file laid over the decrees lectionary. Requires `strtr` on `{locale}`. */
+    case LECTIONARY_DECREES_OVERRIDES_FILE = JsonDataConstants::LECTIONARY_DECREES_OVERRIDES_FILE;
 
     /**
      * The folder containing calendar data.

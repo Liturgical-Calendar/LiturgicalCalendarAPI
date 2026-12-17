@@ -1,9 +1,9 @@
 {
     "Advent1": {
         "first_reading": "Isaiah 2:1-5",
-        "responsorial_psalm": "Psalm 122: 1-2, 3-4, 4-5, 6-7, 8-9",
+        "responsorial_psalm": "Psalm 122:1-2, 3-4, 4-5, 6-7, 8-9",
         "second_reading": "Romans 13:11-14",
-        "gospel_acclamation": "Cf. Psalm 85:8",
+        "gospel_acclamation": "Psalm 85:8",
         "gospel": "Matthew 24:37-44"
     },
     "Advent2": {
@@ -60,13 +60,13 @@
     "HolyFamily": {
         "first_reading": "Sirach 3:2-6, 12-14",
         "responsorial_psalm": "Psalm 128:1-2, 3, 4-5",
-        "second_reading": "Colossians 3:12-21|Colossians 3:12-17",
+        "second_reading": "Colossians 3:12-21",
         "gospel_acclamation": "Colossians 3:15a, 16a",
         "gospel": "Matthew 2:13-15, 19-23"
     },
     "MaryMotherOfGod": {
         "first_reading": "Numbers 6:22-27",
-        "responsorial_psalm": "Psalm 66 (67)",
+        "responsorial_psalm": "Psalm 67:2-3, 5, 6, 8",
         "second_reading": "Galatians 4:4-7",
         "gospel_acclamation": "Hebrews 1:1-2",
         "gospel": "Luke 2:16-21"
@@ -103,7 +103,7 @@
         "first_reading": "Isaiah 8:23; 9:1-3",
         "responsorial_psalm": "Psalm 27:1, 4, 13-14",
         "second_reading": "1 Corinthians 1:10-13, 17",
-        "gospel_acclamation": "Matthew 4:23",
+        "gospel_acclamation": "Cf. Matthew 4:23",
         "gospel": "Matthew 4:12-23|Matthew 4:12-17"
     },
     "OrdSunday4": {
@@ -124,7 +124,7 @@
         "first_reading": "Sirach 15:15-20",
         "responsorial_psalm": "Psalm 119:1-2, 4-5, 17-18, 33-34",
         "second_reading": "1 Corinthians 2:6-10",
-        "gospel_acclamation": "Matthew 11:25",
+        "gospel_acclamation": "Cf. Matthew 11:25",
         "gospel": "Matthew 5:17-37|Matthew 5:20-22a, 27-28, 33-34a, 37"
     },
     "OrdSunday7": {
@@ -173,7 +173,7 @@
         "first_reading": "2 Kings 4:8-11, 14-16a",
         "responsorial_psalm": "Psalm 89:2-3, 16-17, 18-19",
         "second_reading": "Romans 6:3-4, 8-11",
-        "gospel_acclamation": "1 Peter 2:19",
+        "gospel_acclamation": "1 Peter 2:9",
         "gospel": "Matthew 10:37-42"
     },
     "OrdSunday14": {
@@ -327,7 +327,7 @@
         "first_reading": "Genesis 12:1-4a",
         "responsorial_psalm": "Psalm 33:4-5, 18-19, 20, 22",
         "second_reading": "2 Timothy 1:8b-10",
-        "gospel_acclamation": "Matthew 17:5",
+        "gospel_acclamation": "",
         "gospel": "Matthew 17:1-9"
     },
     "Lent3": {
@@ -381,22 +381,22 @@
         "gospel": "John 18:1-19:42"
     },
     "EasterVigil": {
-        "first_reading": "Genesis 1:1-2:2|Genesis 1:1,26-31a",
-        "responsorial_psalm": "Psalm 104:1-2,5-6,10,12,13-14,24,35|Psalm 33:4-5,6-7,12-13,20,22",
-        "second_reading": "Genesis 22:1-18|Genesis 22:1-2,9,10-13,15-18",
-        "responsorial_psalm_2": "Psalm 16:5,8,9-10,11",
+        "first_reading": "Genesis 1:1-2:2|Genesis 1:1, 26-31a",
+        "responsorial_psalm": "Psalm 104:1-2, 5-6, 10, 12, 13-14, 24, 35|Psalm 33:4-5, 6-7, 12-13, 20, 22",
+        "second_reading": "Genesis 22:1-18|Genesis 22:1-2, 9a, 10-13, 15-18",
+        "responsorial_psalm_2": "Psalm 16:5, 8, 9-10, 11",
         "third_reading": "Exodus 14:15-15:1",
-        "responsorial_psalm_3": "Exodus 15:1-2,3-4,5-6,17-18",
+        "responsorial_psalm_3": "Exodus 15:1-2, 3-4, 5-6, 17-18",
         "fourth_reading": "Isaiah 54:5-14",
-        "responsorial_psalm_4": "Psalm 30:2,4,5-6,11-12,13",
+        "responsorial_psalm_4": "Psalm 30:2, 4, 5-6, 11-12, 13",
         "fifth_reading": "Isaiah 55:1-11",
-        "responsorial_psalm_5": "Isaiah 12:2-3,4,5-6",
-        "sixth_reading": "Baruch 3:9-15,32;4:4",
-        "responsorial_psalm_6": "Psalm 19:8,9,10,11",
-        "seventh_reading": "Ezekiel 36:16-17,18-28",
-        "responsorial_psalm_7": "Psalm 42:3,5;43:3,4|Isaiah 12:2-3,4,5-6|Psalm 51:12-13,14-15,18-19",
+        "responsorial_psalm_5": "Isaiah 12:2-3, 4, 5-6",
+        "sixth_reading": "Baruch 3:9-15, 32-4:4",
+        "responsorial_psalm_6": "Psalm 19:8, 9, 10, 11",
+        "seventh_reading": "Ezekiel 36:16-17a, 18-28",
+        "responsorial_psalm_7": "Psalm 42:3, 5; 43:3, 4|Isaiah 12:2-3, 4, 5-6|Psalm 51:12-13, 14-15, 18-19",
         "epistle": "Romans 6:3-11",
-        "responsorial_psalm_epistle": "Psalm 118:1-2,16-17,22-23",
+        "responsorial_psalm_epistle": "Psalm 118:1-2, 16-17, 22-23",
         "gospel_acclamation": "",
         "gospel": "Matthew 28:1-10"
     },
@@ -405,14 +405,14 @@
             "first_reading": "Acts 10:34a, 37-43",
             "responsorial_psalm": "Psalm 118:1-2, 16-17, 22-23",
             "second_reading": "Colossians 3:1-4|1 Corinthians 5:6b-8",
-            "gospel_acclamation": "Cf. 1 Corinthians 5:7",
+            "gospel_acclamation": "1 Corinthians 5:7b-8a",
             "gospel": "John 20:1-9|Matthew 28:1-10"
         },
         "evening": {
             "first_reading": "Acts 10:34a, 37-43",
             "responsorial_psalm": "Psalm 118:1-2, 16-17, 22-23",
             "second_reading": "Colossians 3:1-4|1 Corinthians 5:6b-8",
-            "gospel_acclamation": "Cf. 1 Corinthians 5:7",
+            "gospel_acclamation": "1 Corinthians 5:7b-8a",
             "gospel": "Luke 24:13-35"
         }
     },
@@ -455,7 +455,7 @@
         "first_reading": "Acts 1:12-14",
         "responsorial_psalm": "Psalm 27:1, 4, 7-8",
         "second_reading": "1 Peter 4:13-16",
-        "gospel_acclamation": "John 14:18",
+        "gospel_acclamation": "Cf. John 14:18",
         "gospel": "John 17:1-11a"
     },
     "Ascension": {
@@ -490,7 +490,7 @@
     },
     "JesusChristEternalHighPriest": {
         "first_reading": "Genesis 22:9-18",
-        "responsorial_psalm": "Psalm 39:7-8a,8b-9,10-11ab,17",
+        "responsorial_psalm": "Psalm 40:7-8a, 8b-9, 10-11ab, 17",
         "second_reading": "Hebrews 10:4-10",
         "gospel_acclamation": "Philippians 2:8-9",
         "gospel": "Matthew 26:36-42"

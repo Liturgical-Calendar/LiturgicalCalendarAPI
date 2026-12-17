@@ -1,0 +1,139 @@
+{
+    "$schema": "https://json-schema.org/draft-07/schema#",
+    "title": "LectionaryOverrides",
+    "description": "SOURCE-DATA shape: the citations one bishops' conference's lectionary prints differently from the base lectionary of its language, for one section of the corpus. A map of event_key to the fields that differ, laid field by field over `{section}/{language}.json`. An empty string says that the conference's book prints no citation there. That each field exists in the base entry is checked by `composer lint:lectionary-overrides`, since a schema sees one file at a time.",
+    "type": "object",
+    "propertyNames": {
+        "$ref": "./CommonDef.json#/definitions/EventKey"
+    },
+    "additionalProperties": {
+        "$ref": "#/definitions/OverriddenEntry"
+    },
+    "definitions": {
+        "OverriddenReadings": {
+            "type": "object",
+            "title": "Overridden Readings",
+            "description": "the fields that differ in one set of readings",
+            "minProperties": 1,
+            "additionalProperties": false,
+            "properties": {
+                "palm_gospel": {
+                    "type": "string"
+                },
+                "first_reading": {
+                    "type": "string"
+                },
+                "responsorial_psalm": {
+                    "type": "string"
+                },
+                "second_reading": {
+                    "type": "string"
+                },
+                "responsorial_psalm_2": {
+                    "type": "string"
+                },
+                "third_reading": {
+                    "type": "string"
+                },
+                "responsorial_psalm_3": {
+                    "type": "string"
+                },
+                "fourth_reading": {
+                    "type": "string"
+                },
+                "responsorial_psalm_4": {
+                    "type": "string"
+                },
+                "fifth_reading": {
+                    "type": "string"
+                },
+                "responsorial_psalm_5": {
+                    "type": "string"
+                },
+                "sixth_reading": {
+                    "type": "string"
+                },
+                "responsorial_psalm_6": {
+                    "type": "string"
+                },
+                "seventh_reading": {
+                    "type": "string"
+                },
+                "responsorial_psalm_7": {
+                    "type": "string"
+                },
+                "epistle": {
+                    "type": "string"
+                },
+                "responsorial_psalm_epistle": {
+                    "type": "string"
+                },
+                "gospel_acclamation": {
+                    "type": "string"
+                },
+                "gospel": {
+                    "type": "string"
+                }
+            }
+        },
+        "OverriddenMasses": {
+            "type": "object",
+            "title": "Overridden Masses",
+            "description": "the fields that differ, for an entry that holds several sets of readings: one per Mass, schema, season or year of the Sunday cycle",
+            "minProperties": 1,
+            "additionalProperties": false,
+            "properties": {
+                "vigil": {
+                    "$ref": "#/definitions/OverriddenReadings"
+                },
+                "night": {
+                    "$ref": "#/definitions/OverriddenReadings"
+                },
+                "dawn": {
+                    "$ref": "#/definitions/OverriddenReadings"
+                },
+                "day": {
+                    "$ref": "#/definitions/OverriddenReadings"
+                },
+                "evening": {
+                    "$ref": "#/definitions/OverriddenReadings"
+                },
+                "schema_one": {
+                    "$ref": "#/definitions/OverriddenReadings"
+                },
+                "schema_two": {
+                    "$ref": "#/definitions/OverriddenReadings"
+                },
+                "schema_three": {
+                    "$ref": "#/definitions/OverriddenReadings"
+                },
+                "easter_season": {
+                    "$ref": "#/definitions/OverriddenReadings"
+                },
+                "outside_easter_season": {
+                    "$ref": "#/definitions/OverriddenReadings"
+                },
+                "year_a": {
+                    "$ref": "#/definitions/OverriddenReadings"
+                },
+                "year_b": {
+                    "$ref": "#/definitions/OverriddenReadings"
+                },
+                "year_c": {
+                    "$ref": "#/definitions/OverriddenReadings"
+                }
+            }
+        },
+        "OverriddenEntry": {
+            "title": "Overridden Entry",
+            "oneOf": [
+                {
+                    "$ref": "#/definitions/OverriddenReadings"
+                },
+                {
+                    "$ref": "#/definitions/OverriddenMasses"
+                }
+            ]
+        }
+    }
+}

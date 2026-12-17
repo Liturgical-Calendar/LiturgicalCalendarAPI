@@ -8,6 +8,7 @@ use LiturgicalCalendar\Api\Enum\Ascension;
 use LiturgicalCalendar\Api\Enum\CorpusChristi;
 use LiturgicalCalendar\Api\Enum\LitLocale;
 use LiturgicalCalendar\Api\Enum\Rite;
+use LiturgicalCalendar\Api\Enum\SundayTransfer;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
 use LiturgicalCalendar\Api\Http\Exception\ServiceUnavailableException;
 use LiturgicalCalendar\Api\Http\Exception\ValidationException;
@@ -52,6 +53,13 @@ class CalendarParams implements ParamsInterface
     public Ascension $Ascension         = Ascension::THURSDAY;
     public CorpusChristi $CorpusChristi = CorpusChristi::THURSDAY;
     public bool $EternalHighPriest      = false;
+
+    /** Set by a national or diocesan calendar, not by a request parameter. null is the fixed date. */
+    public ?SundayTransfer $Assumption = null;
+
+    /** Set by a national or diocesan calendar, not by a request parameter. null is the fixed date. */
+    public ?SundayTransfer $AllSaints = null;
+
 
     /**
      * **1983 Code of Canon Law**
@@ -336,6 +344,21 @@ class CalendarParams implements ParamsInterface
             return;
         }
         throw new ValidationException("Invalid value `{$normalized}` for parameter `locale`, valid values are: la, la_VA, " . implode(', ', LitLocale::$AllAvailableLocales));
+    }
+
+    /**
+     * The locale whose lectionary overrides apply to this calendar, or null when it takes the base
+     * lectionary of its language ({@see \LiturgicalCalendar\Api\Models\Lectionary\LectionaryOverrides}).
+     *
+     * Only a national or diocesan calendar belongs to a bishops' conference. The General Roman Calendar always
+     * takes the base, also when the request names a region: a browser set to US English sends `en-US` without
+     * anyone having asked for the lectionary of the United States.
+     */
+    public function lectionaryOverridesLocale(): ?string
+    {
+        $isGeneralCalendar = null === $this->NationalCalendar && null === $this->DiocesanCalendar;
+
+        return $isGeneralCalendar ? null : $this->Locale;
     }
 
     private static function hasRegion(string $locale): bool

@@ -3394,9 +3394,9 @@
             "color_lcl": [
                 "albus"
             ],
-            "grade": 3,
-            "grade_lcl": "Memoria obligatoria",
-            "grade_abbr": "M",
+            "grade": 1,
+            "grade_lcl": "commemoratio",
+            "grade_abbr": "m*",
             "grade_display": null,
             "common": [
                 "Virgins:For One Virgin",
@@ -3455,9 +3455,9 @@
             "color_lcl": [
                 "albus"
             ],
-            "grade": 2,
-            "grade_lcl": "memoria ad libitum",
-            "grade_abbr": "m",
+            "grade": 1,
+            "grade_lcl": "commemoratio",
+            "grade_abbr": "m*",
             "grade_display": null,
             "common": [
                 "Blessed Virgin Mary"
@@ -6749,7 +6749,7 @@
         },
         {
             "event_key": "StCatherineSiena",
-            "name": "Sanctæ Catharinæ Senensis, virginis",
+            "name": "Sanctæ Catharinæ Senensis, virginis et Ecclesiæ doctoris",
             "color": [
                 "white"
             ],
@@ -13836,10 +13836,10 @@
             "event_key": "StAndrewKimTaegon",
             "name": "Sanctorum Andreæ Kim Tægon, presbyteri, et Pauli Chong Hasang et sociorum, martyrum",
             "color": [
-                "white"
+                "red"
             ],
             "color_lcl": [
-                "albus"
+                "ruber"
             ],
             "grade": 3,
             "grade_lcl": "Memoria obligatoria",
@@ -14918,7 +14918,7 @@
         },
         {
             "event_key": "StTeresaJesus",
-            "name": "Sanctæ Teresiæ de Avila, virginis",
+            "name": "Sanctæ Teresiæ a Iesu, virginis et Ecclesiæ doctoris",
             "color": [
                 "white"
             ],
@@ -17904,30 +17904,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StScholastica",
-                "date": "2005-02-10T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsCyrilMethodius",
-                "date": "2005-02-14T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StPolycarp",
-                "date": "2005-02-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsPerpetuaFelicity",
-                "date": "2005-03-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StJohnBaptistDeLaSalle",
                 "date": "2005-04-07T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18193,10 +18169,6 @@
             "StThomasAquinas",
             "StJohnBosco",
             "StAgatha",
-            "StScholastica",
-            "StsCyrilMethodius",
-            "StPolycarp",
-            "StsPerpetuaFelicity",
             "StJohnBaptistDeLaSalle",
             "StStanislaus",
             "StCatherineSiena",
@@ -18762,12 +18734,15 @@
         "The memoria ad libitum 'Sanctorum Laurentii Ruiz et sociorum, martyrum' has been added on 28 September since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2004.",
         "The memoria ad libitum 'Sanctæ Catharinæ Alexandrinæ, virginis et martyris' has been added on 25 November since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2004.",
         "The optional memorial 'Sanctæ Ioannæ Franciscæ de Chantal, religiosæ', which would have been superseded this year by a Sunday or Solemnity were it on Dec. 12, has however been transferred to Aug. 12 since the year 2002 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_lt.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2004.",
+        "'<i>Sanctæ Teresiæ a Iesu, virginis</i>' has been declared a Doctor of the Church since the year 1971, applicable to the year 2004 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_letters/documents/hf_p-vi_apl_19700927_multiformis-sapientia.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
+        "'<i>Sanctæ Catharinæ Senensis, virginis</i>' has been declared a Doctor of the Church since the year 1971, applicable to the year 2004 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_letters/documents/hf_p-vi_apl_19701004_mirabilis-in-ecclesia.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
         "'<i>Sanctæ Teresiæ a Iesu Infante, virginis</i>' has been declared a Doctor of the Church since the year 1998, applicable to the year 2004 (<a href=\"https://www.vatican.va/content/john-paul-ii/la/apost_letters/1997/documents/hf_jp-ii_apl_19101997_divini-amoris.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
         "The Solemnity 'In Annuntiatione Domini' falls on Feria VI in Passione Domini in the year 2005, the celebration has been transferred to the Monday following the Second Sunday of Easter (4 Aprilis) as per the <a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/2000/notitiae-42-(2006)/Notitiae-475-476-2006.pdf\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>.",
         "'In Nativitate Domini' falls on a Sunday in the year 2005, therefore the Feast 'S. Familiæ Iesu, Mariæ et Joseph' is celebrated on 30 December rather than on the Sunday after Christmas.",
         "The FESTUM 'Sancti Thomæ, Apostoli', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 3 Iulius, is suppressed by the Die Domini 'Dominica XIV «Per Annum»' in the year 2005.",
         "The Memoria obligatoria 'Sancti Basilii Magni et Gregorii Nazianzeni, episcoporum et Ecclesiæ doctorum', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 2 Ianuarius, is suppressed by the Die Domini 'Dominica II Post Nativitatem' in the year 2005.",
         "The Memoria obligatoria 'Sanctorum Pauli Miki et sociorum, martyrum', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 6 Februarius, is suppressed by the Die Domini 'Dominica V «Per Annum»' in the year 2005.",
+        "The Memoria obligatoria 'Sanctæ Scholasticæ, virginis' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2005, rank reduced to Commemoration.",
         "The Memoria obligatoria 'Sancti Cyrilli, monachi, et Methodii, episcopi' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2005, rank reduced to Commemoration.",
         "The Memoria obligatoria 'Sancti Polycarpi, episcopi et martyris' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2005, rank reduced to Commemoration.",
         "The Memoria obligatoria 'Sanctarum Perpetuæ et Felicitatis, martyrum' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2005, rank reduced to Commemoration.",
@@ -18785,6 +18760,7 @@
         "The Memoria obligatoria 'Sancti Maximiliani Mariæ Kolbe, presbyteri et martyris', added in the Editio Typica Tertia 2002 of the Roman Missal since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>) and usually celebrated on 14 Augustus, is suppressed by the Die Domini 'Dominica XX «Per Annum»' in the year 2005.",
         "The Memoria obligatoria 'Sanctorum Andreæ Kim Tægon, presbyteri, et Pauli Chong Hasang et sociorum, martyrum' has been added on 20 September since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2005.",
         "The Memoria obligatoria 'Sanctorum Andreæ Dung-Lac, presbyteri, et sociorum, martyrum' has been added on 24 November since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2005.",
+        "The memoria ad libitum 'Beatæ Mariæ Virginis de Lourdes' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2005, rank reduced to Commemoration.",
         "The memoria ad libitum 'Sanctorum Septem Fundatorum Ordinis Servorum B. M. V.' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2005, rank reduced to Commemoration.",
         "The memoria ad libitum 'Sancti Petri Damiani, episcopi et Ecclesiæ doctoris' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2005, rank reduced to Commemoration.",
         "The memoria ad libitum 'Sancti Casimiri' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2005, rank reduced to Commemoration.",
@@ -18802,7 +18778,7 @@
         "The memoria ad libitum 'Sancti Caietani, presbyteri', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 7 Augustus, is suppressed by the Die Domini 'Dominica XIX «Per Annum»' in the year 2005.",
         "The memoria ad libitum 'Sanctorum Dionysii, episcopi, et sociorum, martyrum', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 9 October, is suppressed by the Die Domini 'Dominica XXVIII «Per Annum»' in the year 2005.",
         "The memoria ad libitum 'Sancti Ioannis Leonardi, presbyteri', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 9 October, is suppressed by the Die Domini 'Dominica XXVIII «Per Annum»' in the year 2005.",
-        "The memoria ad libitum 'Sancti Hedvigis, religiosæ', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 16 October, is suppressed by the Die Domini 'Dominica XXIX «Per Annum»' in the year 2005.",
+        "The memoria ad libitum 'Sanctæ Hedvigis, religiosæ', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 16 October, is suppressed by the Die Domini 'Dominica XXIX «Per Annum»' in the year 2005.",
         "The memoria ad libitum 'Sanctæ Margaritæ Mariæ Alacoque, virginis', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 16 October, is suppressed by the Die Domini 'Dominica XXIX «Per Annum»' in the year 2005.",
         "The memoria ad libitum 'Sancti Ioannis de Capestrano, presbyteri', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 23 October, is suppressed by the Die Domini 'Dominica XXX «Per Annum»' in the year 2005.",
         "The memoria ad libitum 'Sancti Ioannis Damasceni, presbyteri et Ecclesiæ doctoris', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 4 December, is suppressed by the <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica Secunda Adventus' in the year 2005.",
@@ -18828,6 +18804,8 @@
         "The memoria ad libitum 'Sanctorum Laurentii Ruiz et sociorum, martyrum' has been added on 28 September since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2005.",
         "The memoria ad libitum 'Sanctæ Catharinæ Alexandrinæ, virginis et martyris' has been added on 25 November since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2005.",
         "The optional memorial 'Sanctæ Ioannæ Franciscæ de Chantal, religiosæ' has been transferred from Dec. 12 to Aug. 12 since the year 2002 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_lt.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2005.",
+        "'<i>Sanctæ Teresiæ a Iesu, virginis</i>' has been declared a Doctor of the Church since the year 1971, applicable to the year 2005 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_letters/documents/hf_p-vi_apl_19700927_multiformis-sapientia.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
+        "'<i>Sanctæ Catharinæ Senensis, virginis</i>' has been declared a Doctor of the Church since the year 1971, applicable to the year 2005 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_letters/documents/hf_p-vi_apl_19701004_mirabilis-in-ecclesia.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
         "'<i>Sanctæ Teresiæ a Iesu Infante, virginis</i>' has been declared a Doctor of the Church since the year 1998, applicable to the year 2005 (<a href=\"https://www.vatican.va/content/john-paul-ii/la/apost_letters/1997/documents/hf_jp-ii_apl_19101997_divini-amoris.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>)."
     ]
 }

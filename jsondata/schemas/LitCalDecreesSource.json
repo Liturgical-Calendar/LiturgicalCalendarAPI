@@ -355,12 +355,16 @@
                 },
                 "common": {
                     "$ref": "./CommonDef.json#/definitions/LitCommon"
+                },
+                "gender": {
+                    "$ref": "./CommonDef.json#/definitions/GrammaticalGender"
                 }
             },
             "required": [
                 "event_key",
                 "calendar",
-                "common"
+                "common",
+                "gender"
             ],
             "title": "LiturgicalEventMakeDoctor"
         },

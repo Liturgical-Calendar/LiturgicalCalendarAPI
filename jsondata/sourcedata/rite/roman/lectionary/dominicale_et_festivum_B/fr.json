@@ -1,519 +1,519 @@
 {
     "Advent1": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Isaïe 63, 16b-17.19b; 64, 2b-7",
+        "responsorial_psalm": "Psaume 79 (80)",
+        "second_reading": "1 Corinthiens 1, 3-9",
+        "gospel_acclamation": "Psaume 84 (85), 8",
+        "gospel": "Marc 13, 33-37"
     },
     "Advent2": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Isaïe 40, 1-5.9-11",
+        "responsorial_psalm": "Psaume 84 (85)",
+        "second_reading": "2 Pierre 3, 8-14",
+        "gospel_acclamation": "Luc 3, 4.6",
+        "gospel": "Marc 1, 1-8"
     },
     "Advent3": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Isaïe 61, 1-2a.10-11",
+        "responsorial_psalm": "Luc 1, 46-50.53-54",
+        "second_reading": "1 Thessaloniciens 5, 16-24",
+        "gospel_acclamation": "Isaïe 61, 1",
+        "gospel": "Jean 1, 6-8.19-28"
     },
     "Advent4": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "2 Samuel 7, 1-5.8b-12.14a.16",
+        "responsorial_psalm": "Psaume 88 (89)",
+        "second_reading": "Romains 16, 25-27",
+        "gospel_acclamation": "Luc 1, 38",
+        "gospel": "Luc 1, 26-38"
     },
     "Christmas": {
         "vigil": {
-            "first_reading": "",
-            "responsorial_psalm": "",
-            "second_reading": "",
+            "first_reading": "Isaïe 62, 1-5",
+            "responsorial_psalm": "Psaume 88 (89)",
+            "second_reading": "Actes 13, 16-17.22-25",
             "gospel_acclamation": "",
-            "gospel": ""
+            "gospel": "Matthieu 1, 1-25|Matthieu 1, 18-25"
         },
         "night": {
-            "first_reading": "",
-            "responsorial_psalm": "",
-            "second_reading": "",
-            "gospel_acclamation": "",
-            "gospel": ""
+            "first_reading": "Isaïe 9, 1-6",
+            "responsorial_psalm": "Psaume 95 (96)",
+            "second_reading": "Tite 2, 11-14",
+            "gospel_acclamation": "Luc 2, 10-11",
+            "gospel": "Luc 2, 1-14"
         },
         "dawn": {
-            "first_reading": "",
-            "responsorial_psalm": "",
-            "second_reading": "",
-            "gospel_acclamation": "",
-            "gospel": ""
+            "first_reading": "Isaïe 62, 11-12",
+            "responsorial_psalm": "Psaume 96 (97)",
+            "second_reading": "Tite 3, 4-7",
+            "gospel_acclamation": "Luc 2, 14",
+            "gospel": "Luc 2, 15-20"
         },
         "day": {
-            "first_reading": "",
-            "responsorial_psalm": "",
-            "second_reading": "",
+            "first_reading": "Isaïe 52, 7-10",
+            "responsorial_psalm": "Psaume 97 (98)",
+            "second_reading": "Hébreux 1, 1-6",
             "gospel_acclamation": "",
-            "gospel": ""
+            "gospel": "Jean 1, 1-18|Jean 1, 1-5.9-14"
         }
     },
     "HolyFamily": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Siracide 3, 3-7.14-17a|Genèse 15, 1-6; 21, 1-3",
+        "responsorial_psalm": "Psaume 127 (128)|Psaume 104 (105)",
+        "second_reading": "Colossiens 3, 12-21|Hébreux 11, 8.11-12.17-19",
+        "gospel_acclamation": "Colossiens 3, 15a.16a|Hébreux 1, 1-2",
+        "gospel": "Luc 2, 22-40|Luc 2, 22.39-40"
     },
     "MaryMotherOfGod": {
-        "first_reading": "Nombres 6:22-27",
+        "first_reading": "Nombres 6, 22-27",
         "responsorial_psalm": "Psaume 66 (67)",
-        "second_reading": "Galates 4:4-7",
-        "gospel_acclamation": "Hébreux 1:1-2",
-        "gospel": "Luc 2:16-21"
+        "second_reading": "Galates 4, 4-7",
+        "gospel_acclamation": "Hébreux 1, 1-2",
+        "gospel": "Luc 2, 16-21"
     },
     "Christmas2": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Siracide 24, 1-4.12-16",
+        "responsorial_psalm": "Psaume 147",
+        "second_reading": "Éphésiens 1, 3-6.15-18",
+        "gospel_acclamation": "Cf. 1 Timothée 3, 16",
+        "gospel": "Jean 1, 1-18|Jean 1, 1-5.9-14"
     },
     "Epiphany": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Isaïe 60, 1-6",
+        "responsorial_psalm": "Psaume 71 (72)",
+        "second_reading": "Éphésiens 3, 2-3a.5-6",
+        "gospel_acclamation": "Matthieu 2, 2",
+        "gospel": "Matthieu 2, 1-12"
     },
     "BaptismLord": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Isaïe 42, 1-4.6-7|Isaïe 55, 1-11",
+        "responsorial_psalm": "Psaume 28 (29)|Isaïe 12, 2-3.4bcd.5-6",
+        "second_reading": "Actes 10, 34-38|1 Jean 5, 1-9",
+        "gospel_acclamation": "Cf. Marc 9, 7|Cf. Jean 1, 29",
+        "gospel": "Marc 1, 7-11"
     },
     "OrdSunday2": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "1 Samuel 3, 3b-10.19",
+        "responsorial_psalm": "Psaume 39 (40)",
+        "second_reading": "1 Corinthiens 6, 13c-15a.17-20",
+        "gospel_acclamation": "Jean 1, 41.17b",
+        "gospel": "Jean 1, 35-42"
     },
     "OrdSunday3": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Jonas 3, 1-5.10",
+        "responsorial_psalm": "Psaume 24 (25)",
+        "second_reading": "1 Corinthiens 7, 29-31",
+        "gospel_acclamation": "Marc 1, 15",
+        "gospel": "Marc 1, 14-20"
     },
     "OrdSunday4": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Deutéronome 18, 15-20",
+        "responsorial_psalm": "Psaume 94 (95)",
+        "second_reading": "1 Corinthiens 7, 32-35",
+        "gospel_acclamation": "Matthieu 4, 16",
+        "gospel": "Marc 1, 21-28"
     },
     "OrdSunday5": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Job 7, 1-4.6-7",
+        "responsorial_psalm": "Psaume 146 (147)",
+        "second_reading": "1 Corinthiens 9, 16-19.22-23",
+        "gospel_acclamation": "Matthieu 8, 17",
+        "gospel": "Marc 1, 29-39"
     },
     "OrdSunday6": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Lévitique 13, 1-2.44-46",
+        "responsorial_psalm": "Psaume 31 (32)",
+        "second_reading": "1 Corinthiens 10, 31 - 11, 1",
+        "gospel_acclamation": "Luc 7, 16",
+        "gospel": "Marc 1, 40-45"
     },
     "OrdSunday7": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Isaïe 43, 18-19.21-22.24b-25",
+        "responsorial_psalm": "Psaume 40 (41)",
+        "second_reading": "2 Corinthiens 1, 18-22",
+        "gospel_acclamation": "Luc 4, 18",
+        "gospel": "Marc 2, 1-12"
     },
     "OrdSunday8": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Osée 2, 16b.17b.21-22",
+        "responsorial_psalm": "Psaume 102 (103)",
+        "second_reading": "2 Corinthiens 3, 1b-6",
+        "gospel_acclamation": "Jacques 1, 18",
+        "gospel": "Marc 2, 18-22"
     },
     "OrdSunday9": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Deutéronome 5, 12-15",
+        "responsorial_psalm": "Psaume 80 (81)",
+        "second_reading": "2 Corinthiens 4, 6-11",
+        "gospel_acclamation": "Cf. Jean 17, 17b.a",
+        "gospel": "Marc 2, 23 - 3, 6|Marc 2, 23-28"
     },
     "OrdSunday10": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Genèse 3, 9-15",
+        "responsorial_psalm": "Psaume 129 (130)",
+        "second_reading": "2 Corinthiens 4, 13 - 5, 1",
+        "gospel_acclamation": "Jean 12, 31b.32",
+        "gospel": "Marc 3, 20-35"
     },
     "OrdSunday11": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
+        "first_reading": "Ézéchiel 17, 22-24",
+        "responsorial_psalm": "Psaume 91 (92)",
+        "second_reading": "2 Corinthiens 5, 6-10",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Marc 4, 26-34"
     },
     "OrdSunday12": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Job 38, 1.8-11",
+        "responsorial_psalm": "Psaume 106 (107)",
+        "second_reading": "2 Corinthiens 5, 14-17",
+        "gospel_acclamation": "Luc 7, 16",
+        "gospel": "Marc 4, 35-41"
     },
     "OrdSunday13": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Sagesse 1, 13-15; 2, 23-24",
+        "responsorial_psalm": "Psaume 29 (30)",
+        "second_reading": "2 Corinthiens 8, 7.9.13-15",
+        "gospel_acclamation": "Cf. 2 Timothée 1, 10",
+        "gospel": "Marc 5, 21-43|Marc 5, 21-24.35b-43"
     },
     "OrdSunday14": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Ézéchiel 2, 2-5",
+        "responsorial_psalm": "Psaume 122 (123)",
+        "second_reading": "2 Corinthiens 12, 7-10",
+        "gospel_acclamation": "Cf. Luc 4, 18",
+        "gospel": "Marc 6, 1-6"
     },
     "OrdSunday15": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Amos 7, 12-15",
+        "responsorial_psalm": "Psaume 84 (85)",
+        "second_reading": "Éphésiens 1, 3-14|Éphésiens 1, 3-10",
+        "gospel_acclamation": "Cf. Éphésiens 1, 17-18",
+        "gospel": "Marc 6, 7-13"
     },
     "OrdSunday16": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Jérémie 23, 1-6",
+        "responsorial_psalm": "Psaume 22 (23)",
+        "second_reading": "Éphésiens 2, 13-18",
+        "gospel_acclamation": "Jean 10, 27",
+        "gospel": "Marc 6, 30-34"
     },
     "OrdSunday17": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "2 Rois 4, 42-44",
+        "responsorial_psalm": "Psaume 144 (145)",
+        "second_reading": "Éphésiens 4, 1-6",
+        "gospel_acclamation": "Luc 7, 16",
+        "gospel": "Jean 6, 1-15"
     },
     "OrdSunday18": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Exode 16, 2-4.12-15",
+        "responsorial_psalm": "Psaume 77 (78)",
+        "second_reading": "Éphésiens 4, 17.20-24",
+        "gospel_acclamation": "Matthieu 4, 4b",
+        "gospel": "Jean 6, 24-35"
     },
     "OrdSunday19": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "1 Rois 19, 4-8",
+        "responsorial_psalm": "Psaume 33 (34)",
+        "second_reading": "Éphésiens 4, 30 - 5, 2",
+        "gospel_acclamation": "Jean 6, 51",
+        "gospel": "Jean 6, 41-51"
     },
     "OrdSunday20": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Proverbes 9, 1-6",
+        "responsorial_psalm": "Psaume 33 (34)",
+        "second_reading": "Éphésiens 5, 15-20",
+        "gospel_acclamation": "Jean 6, 56",
+        "gospel": "Jean 6, 51-58"
     },
     "OrdSunday21": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Josué 24, 1-2a.15-17.18b",
+        "responsorial_psalm": "Psaume 33 (34)",
+        "second_reading": "Éphésiens 5, 21-32",
+        "gospel_acclamation": "Cf. Jean 6, 63c.68c",
+        "gospel": "Jean 6, 60-69"
     },
     "OrdSunday22": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Deutéronome 4, 1-2.6-8",
+        "responsorial_psalm": "Psaume 14 (15)",
+        "second_reading": "Jacques 1, 17-18.21b-22.27",
+        "gospel_acclamation": "Jacques 1, 18",
+        "gospel": "Marc 7, 1-8.14-15.21-23"
     },
     "OrdSunday23": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Isaïe 35, 4-7a",
+        "responsorial_psalm": "Psaume 145 (146)",
+        "second_reading": "Jacques 2, 1-5",
+        "gospel_acclamation": "Cf. Matthieu 4, 23",
+        "gospel": "Marc 7, 31-37"
     },
     "OrdSunday24": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Isaïe 50, 5-9a",
+        "responsorial_psalm": "Psaume 114 (116)",
+        "second_reading": "Jacques 2, 14-18",
+        "gospel_acclamation": "Galates 6, 14",
+        "gospel": "Marc 8, 27-35"
     },
     "OrdSunday25": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Sagesse 2, 12.17-20",
+        "responsorial_psalm": "Psaume 53 (54)",
+        "second_reading": "Jacques 3, 16 - 4, 3",
+        "gospel_acclamation": "Cf. 2 Thessaloniciens 2, 14",
+        "gospel": "Marc 9, 30-37"
     },
     "OrdSunday26": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Nombres 11, 25-29",
+        "responsorial_psalm": "Psaume 18 (19)",
+        "second_reading": "Jacques 5, 1-6",
+        "gospel_acclamation": "Cf. Jean 17, 17b.a",
+        "gospel": "Marc 9, 38-43.45.47-48"
     },
     "OrdSunday27": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Genèse 2, 18-24",
+        "responsorial_psalm": "Psaume 127 (128)",
+        "second_reading": "Hébreux 2, 9-11",
+        "gospel_acclamation": "1 Jean 4, 12",
+        "gospel": "Marc 10, 2-16|Marc 10, 2-12"
     },
     "OrdSunday28": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Sagesse 7, 7-11",
+        "responsorial_psalm": "Psaume 89 (90)",
+        "second_reading": "Hébreux 4, 12-13",
+        "gospel_acclamation": "Matthieu 5, 3",
+        "gospel": "Marc 10, 17-30|Marc 10, 17-27"
     },
     "OrdSunday29": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Isaïe 53, 10-11",
+        "responsorial_psalm": "Psaume 32 (33)",
+        "second_reading": "Hébreux 4, 14-16",
+        "gospel_acclamation": "Marc 10, 45",
+        "gospel": "Marc 10, 35-45|Marc 10, 42-45"
     },
     "OrdSunday30": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Jérémie 31, 7-9",
+        "responsorial_psalm": "Psaume 125 (126)",
+        "second_reading": "Hébreux 5, 1-6",
+        "gospel_acclamation": "Cf. 2 Timothée 1, 10",
+        "gospel": "Marc 10, 46-52"
     },
     "OrdSunday31": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Deutéronome 6, 2-6",
+        "responsorial_psalm": "Psaume 17 (18)",
+        "second_reading": "Hébreux 7, 23-28",
+        "gospel_acclamation": "Jean 14, 23",
+        "gospel": "Marc 12, 28b-34"
     },
     "OrdSunday32": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "1 Rois 17, 10-16",
+        "responsorial_psalm": "Psaume 145 (146)",
+        "second_reading": "Hébreux 9, 24-28",
+        "gospel_acclamation": "Matthieu 5, 3",
+        "gospel": "Marc 12, 38-44|Marc 12, 41-44"
     },
     "OrdSunday33": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Daniel 12, 1-3",
+        "responsorial_psalm": "Psaume 15 (16)",
+        "second_reading": "Hébreux 10, 11-14.18",
+        "gospel_acclamation": "Luc 21, 36",
+        "gospel": "Marc 13, 24-32"
     },
     "Lent1": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Genèse 9, 8-15",
+        "responsorial_psalm": "Psaume 24 (25)",
+        "second_reading": "1 Pierre 3, 18-22",
+        "gospel_acclamation": "Matthieu 4, 4b",
+        "gospel": "Marc 1, 12-15"
     },
     "Lent2": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
+        "first_reading": "Genèse 22, 1-2.9a.10-13.15-18",
+        "responsorial_psalm": "Psaume 115 (116)",
+        "second_reading": "Romains 8, 31b-34",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Marc 9, 2-10"
     },
     "Lent3": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Exode 20, 1-17|Exode 20, 1-3.7-8.12-17",
+        "responsorial_psalm": "Psaume 18 (19)",
+        "second_reading": "1 Corinthiens 1, 22-25",
+        "gospel_acclamation": "Jean 3, 16",
+        "gospel": "Jean 2, 13-25"
     },
     "Lent4": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "2 Chroniques 36, 14-16.19-23",
+        "responsorial_psalm": "Psaume 136 (137)",
+        "second_reading": "Éphésiens 2, 4-10",
+        "gospel_acclamation": "Jean 3, 16",
+        "gospel": "Jean 3, 14-21"
     },
     "Lent5": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Jérémie 31, 31-34",
+        "responsorial_psalm": "Psaume 50 (51)",
+        "second_reading": "Hébreux 5, 7-9",
+        "gospel_acclamation": "Jean 12, 26",
+        "gospel": "Jean 12, 20-33"
     },
     "PalmSun": {
-        "palm_gospel": "",
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "palm_gospel": "Marc 11, 1-10|Jean 12, 12-16",
+        "first_reading": "Isaïe 50, 4-7",
+        "responsorial_psalm": "Psaume 21 (22)",
+        "second_reading": "Philippiens 2, 6-11",
+        "gospel_acclamation": "Philippiens 2, 8-9",
+        "gospel": "Marc 14, 1 - 15, 47|Marc 15, 1-39"
     },
     "HolyThursChrism": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Isaïe 61, 1-3a.6a.8b-9",
+        "responsorial_psalm": "Psaume 88 (89)",
+        "second_reading": "Apocalypse 1, 5-8",
+        "gospel_acclamation": "Isaïe 61, 1",
+        "gospel": "Luc 4, 16-21"
     },
     "HolyThurs": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Exode 12, 1-8.11-14",
+        "responsorial_psalm": "Psaume 115 (116)",
+        "second_reading": "1 Corinthiens 11, 23-26",
+        "gospel_acclamation": "Jean 13, 34",
+        "gospel": "Jean 13, 1-15"
     },
     "GoodFri": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Isaïe 52, 13 - 53, 12",
+        "responsorial_psalm": "Psaume 30 (31)",
+        "second_reading": "Hébreux 4, 14-16; 5, 7-9",
+        "gospel_acclamation": "Philippiens 2, 8-9",
+        "gospel": "Jean 18, 1 - 19, 42"
     },
     "EasterVigil": {
-        "first_reading": "Genèse 1:1-2:2|Genèse 1:1,26-31a",
-        "responsorial_psalm": "Psaume 104:1-2,5-6,10,12,13-14,24,35|Psaume 33:4-5,6-7,12-13,20,22",
-        "second_reading": "Genèse 22:1-18|Genèse 22:1-2,9,10-13,15-18",
-        "responsorial_psalm_2": "Psaume 16:5,8,9-10,11",
-        "third_reading": "Exode 14:15-15:1",
-        "responsorial_psalm_3": "Exode 15:1-2,3-4,5-6,17-18",
-        "fourth_reading": "Isaïe 54:5-14",
-        "responsorial_psalm_4": "Psaume 30:2,4,5-6,11-12,13",
-        "fifth_reading": "Isaïe 55:1-11",
-        "responsorial_psalm_5": "Isaïe 12:2-3,4,5-6",
-        "sixth_reading": "Baruch 3:9-15,32;4:4",
-        "responsorial_psalm_6": "Psaume 19:8,9,10,11",
-        "seventh_reading": "Ézéchiel 36:16-17,18-28",
-        "responsorial_psalm_7": "Psaume 42:3,5;43:3,4|Isaïe 12:2-3,4,5-6|Psaume 51:12-13,14-15,18-19",
-        "epistle": "Romains 6:3-11",
-        "responsorial_psalm_epistle": "Psaume 118:1-2,16-17,22-23",
+        "first_reading": "Genèse 1, 1 - 2, 2|Genèse 1, 1.26-31a",
+        "responsorial_psalm": "Psaume 103 (104), 1-2.5-6.10.12.13-14.24.35|Psaume 32 (33), 4-5.6-7.12-13.20.22",
+        "second_reading": "Genèse 22, 1-18|Genèse 22, 1-2.9a.10-13.15-18",
+        "responsorial_psalm_2": "Psaume 15 (16), 5.8.9-10.11",
+        "third_reading": "Exode 14, 15 - 15, 1",
+        "responsorial_psalm_3": "Exode 15, 1-2.3-4.5-6.17-18",
+        "fourth_reading": "Isaïe 54, 5-14",
+        "responsorial_psalm_4": "Psaume 29 (30), 2.4.5-6.11-12.13",
+        "fifth_reading": "Isaïe 55, 1-11",
+        "responsorial_psalm_5": "Isaïe 12, 2-3.4.5-6",
+        "sixth_reading": "Baruch 3, 9-15.32 - 4, 4",
+        "responsorial_psalm_6": "Psaume 18 (19), 8.9.10.11",
+        "seventh_reading": "Ézéchiel 36, 16-17a.18-28",
+        "responsorial_psalm_7": "Psaume 41 (42), 3.5;42 (43), 3.4|Isaïe 12, 2-3.4.5-6|Psaume 50 (51), 12-13.14-15.18-19",
+        "epistle": "Romains 6, 3-11",
+        "responsorial_psalm_epistle": "Psaume 117 (118), 1-2.16-17.22-23",
         "gospel_acclamation": "",
-        "gospel": "Luc 24:1-12"
+        "gospel": "Marc 16, 1-7"
     },
     "Easter": {
         "day": {
-            "first_reading": "",
-            "responsorial_psalm": "",
-            "second_reading": "",
-            "gospel_acclamation": "",
-            "gospel": ""
+            "first_reading": "Actes 10, 34a.37-43",
+            "responsorial_psalm": "Psaume 117 (118)",
+            "second_reading": "Colossiens 3, 1-4|1 Corinthiens 5, 6b-8",
+            "gospel_acclamation": "1 Corinthiens 5, 7b-8a",
+            "gospel": "Jean 20, 1-9|Marc 16, 1-7"
         },
         "evening": {
-            "first_reading": "",
-            "responsorial_psalm": "",
-            "second_reading": "",
-            "gospel_acclamation": "",
-            "gospel": ""
+            "first_reading": "Actes 10, 34a.37-43",
+            "responsorial_psalm": "Psaume 117 (118)",
+            "second_reading": "Colossiens 3, 1-4|1 Corinthiens 5, 6b-8",
+            "gospel_acclamation": "1 Corinthiens 5, 7b-8a",
+            "gospel": "Luc 24, 13-35"
         }
     },
     "Easter2": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 4, 32-35",
+        "responsorial_psalm": "Psaume 117 (118)",
+        "second_reading": "1 Jean 5, 1-6",
+        "gospel_acclamation": "Jean 20, 29",
+        "gospel": "Jean 20, 19-31"
     },
     "Easter3": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 3, 13-15.17-19",
+        "responsorial_psalm": "Psaume 4",
+        "second_reading": "1 Jean 2, 1-5a",
+        "gospel_acclamation": "Cf. Luc 24, 32",
+        "gospel": "Luc 24, 35-48"
     },
     "Easter4": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 4, 8-12",
+        "responsorial_psalm": "Psaume 117 (118)",
+        "second_reading": "1 Jean 3, 1-2",
+        "gospel_acclamation": "Jean 10, 14",
+        "gospel": "Jean 10, 11-18"
     },
     "Easter5": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 9, 26-31",
+        "responsorial_psalm": "Psaume 21 (22)",
+        "second_reading": "1 Jean 3, 18-24",
+        "gospel_acclamation": "Jean 15, 4a.5b",
+        "gospel": "Jean 15, 1-8"
     },
     "Easter6": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 10, 25-26.34-35.44-48",
+        "responsorial_psalm": "Psaume 97 (98)",
+        "second_reading": "1 Jean 4, 7-10",
+        "gospel_acclamation": "Jean 14, 23",
+        "gospel": "Jean 15, 9-17"
     },
     "Easter7": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 1, 15-17.20a.20c-26",
+        "responsorial_psalm": "Psaume 102 (103)",
+        "second_reading": "1 Jean 4, 11-16",
+        "gospel_acclamation": "Cf. Jean 14, 18",
+        "gospel": "Jean 17, 11b-19"
     },
     "Ascension": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 1, 1-11",
+        "responsorial_psalm": "Psaume 46 (47)",
+        "second_reading": "Éphésiens 1, 17-23|Éphésiens 4, 1-13|Éphésiens 4, 1-7.11-13",
+        "gospel_acclamation": "Matthieu 28, 19a.20b",
+        "gospel": "Marc 16, 15-20"
     },
     "Pentecost": {
         "vigil": {
-            "first_reading": "",
-            "responsorial_psalm": "",
-            "second_reading": "",
+            "first_reading": "Genèse 11, 1-9|Exode 19, 3-8a.16-20b|Ézéchiel 37, 1-14|Joël 3, 1-5",
+            "responsorial_psalm": "Psaume 103 (104)",
+            "second_reading": "Romains 8, 22-27",
             "gospel_acclamation": "",
-            "gospel": ""
+            "gospel": "Jean 7, 37-39"
         },
         "day": {
-            "first_reading": "",
-            "responsorial_psalm": "",
-            "second_reading": "",
+            "first_reading": "Actes 2, 1-11",
+            "responsorial_psalm": "Psaume 103 (104)",
+            "second_reading": "1 Corinthiens 12, 3b-7.12-13|Galates 5, 16-25",
             "gospel_acclamation": "",
-            "gospel": ""
+            "gospel": "Jean 20, 19-23|Jean 15, 26-27; 16, 12-15"
         }
     },
     "Trinity": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Deutéronome 4, 32-34.39-40",
+        "responsorial_psalm": "Psaume 32 (33)",
+        "second_reading": "Romains 8, 14-17",
+        "gospel_acclamation": "Cf. Apocalypse 1, 8",
+        "gospel": "Matthieu 28, 16-20"
     },
     "JesusChristEternalHighPriest": {
-        "first_reading": "Jérémie 31:31-34",
-        "responsorial_psalm": "Psaume 109:1b-e,2,3",
-        "second_reading": "Hébreux 10:11-18",
-        "gospel_acclamation": "Hébreux 5:8-9",
-        "gospel": "Marc 14:22-25"
+        "first_reading": "Jérémie 31, 31-34",
+        "responsorial_psalm": "Psaume 109 (110), 1b-e.2.3",
+        "second_reading": "Hébreux 10, 11-18",
+        "gospel_acclamation": "Hébreux 5, 8-9",
+        "gospel": "Marc 14, 22-25"
     },
     "CorpusChristi": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Exode 24, 3-8",
+        "responsorial_psalm": "Psaume 115 (116)",
+        "second_reading": "Hébreux 9, 11-15",
+        "gospel_acclamation": "Jean 6, 51",
+        "gospel": "Marc 14, 12-16.22-26"
     },
     "SacredHeart": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Osée 11, 1.3-4.8c-9",
+        "responsorial_psalm": "Isaïe 12, 2-3.4bcd.5-6",
+        "second_reading": "Éphésiens 3, 8-12.14-19",
+        "gospel_acclamation": "Matthieu 11, 29ab|1 Jean 4, 10b",
+        "gospel": "Jean 19, 31-37"
     },
     "ChristKing": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Daniel 7, 13-14",
+        "responsorial_psalm": "Psaume 92 (93)",
+        "second_reading": "Apocalypse 1, 5-8",
+        "gospel_acclamation": "Marc 11, 9.10",
+        "gospel": "Jean 18, 33b-37"
     }
 }

@@ -193,6 +193,36 @@ final class RegionalDataHandlerTest extends AbstractHandlerTestCase
     }
 
     /**
+     * A national makePatron row with a `name_key` is named from that key, not from its event_key, so the
+     * editor shows each of Italy's two St Catherine rows its own name: without the Doctor title until 1970,
+     * with it from 1971.
+     */
+    public function testGetNationalCalendarNamesARowByItsNameKey(): void
+    {
+        $response = ( new RegionalDataHandler(['nation', 'IT']) )
+            ->handle($this->requestFor('GET', '/data/nation/IT', ['Accept-Language' => 'it-IT']));
+
+        self::assertSame(200, $response->getStatusCode());
+        $body = $this->decodeJsonBody($response);
+        self::assertIsArray($body['litcal'] ?? null);
+
+        $names = [];
+        foreach ($body['litcal'] as $row) {
+            self::assertIsArray($row);
+            self::assertIsArray($row['liturgical_event'] ?? null);
+            self::assertIsArray($row['metadata'] ?? null);
+            if ('StCatherineSiena' === ( $row['liturgical_event']['event_key'] ?? null )) {
+                $names[$row['metadata']['since_year']] = $row['liturgical_event']['name'] ?? null;
+            }
+        }
+
+        self::assertSame([
+            1939 => "Santa Caterina da Siena, vergine, patrona d'Italia",
+            1971 => "Santa Caterina da Siena, vergine e dottore della Chiesa, patrona d'Italia",
+        ], $names);
+    }
+
+    /**
      * Issue #786: /data reads the rite's own partition of the source tree. Before the
      * rite segment existed, the Ambrosian diocesan calendars were unreachable — the
      * handler could only resolve Roman-only JsonData constants, so this was a 404.
@@ -1033,32 +1063,32 @@ final class RegionalDataHandlerTest extends AbstractHandlerTestCase
      * asserts only that the failure is not the color one.
      */
     /**
-     * A diocesan calendar depends on its national calendar (#993): Agen is a real diocese, so it
-     * passes the dioceses-data checks, but France has no national calendar to inherit from.
+     * A diocesan calendar depends on its national calendar (#993): Albacete is a real diocese, so it
+     * passes the dioceses-data checks, but Spain has no national calendar to inherit from.
      */
     public function testPutDiocesanCalendarRejectsANationWithoutANationalCalendar(): void
     {
-        $franceFile = Router::$apiFilePath . strtr(JsonData::NATIONAL_CALENDAR_FILE->value, ['{nation}' => 'FR']);
-        if (file_exists($franceFile)) {
-            $this->markTestSkipped('An FR national calendar already exists; this test needs a nation without one.');
+        $spainFile = Router::$apiFilePath . strtr(JsonData::NATIONAL_CALENDAR_FILE->value, ['{nation}' => 'ES']);
+        if (file_exists($spainFile)) {
+            $this->markTestSkipped('An ES national calendar already exists; this test needs a nation without one.');
         }
 
-        $payload                         = self::diocesanPayloadWithColor('roman', 'white', 'ageneg_fr', 'Agen');
-        $payload['metadata']['nation']   = 'FR';
-        $payload['metadata']['locales']  = ['fr_FR'];
-        $payload['metadata']['timezone'] = 'Europe/Paris';
-        $payload['i18n']                 = ['fr_FR' => ['StsProtaseGervase' => 'Saints Gervais et Protais']];
+        $payload                         = self::diocesanPayloadWithColor('roman', 'white', 'albace_es', 'Albacete');
+        $payload['metadata']['nation']   = 'ES';
+        $payload['metadata']['locales']  = ['es_ES'];
+        $payload['metadata']['timezone'] = 'Europe/Madrid';
+        $payload['i18n']                 = ['es_ES' => ['StsProtaseGervase' => 'Santos Gervasio y Protasio']];
 
         try {
-            ( new RegionalDataHandler(['diocese', 'ageneg_fr']) )
-                ->handle($this->requestFor('PUT', '/data/diocese/ageneg_fr', [], $payload));
+            ( new RegionalDataHandler(['diocese', 'albace_es']) )
+                ->handle($this->requestFor('PUT', '/data/diocese/albace_es', [], $payload));
             self::fail('A diocesan calendar whose nation has no national calendar must be rejected.');
         } catch (UnprocessableContentException $e) {
-            self::assertStringContainsString('national calendar of FR', $e->getMessage());
+            self::assertStringContainsString('national calendar of ES', $e->getMessage());
         }
 
         self::assertDirectoryDoesNotExist(
-            JsonData::DIOCESAN_CALENDARS_FOLDER->path() . '/FR',
+            JsonData::DIOCESAN_CALENDARS_FOLDER->path() . '/ES',
             'Nothing is written for a rejected PUT.'
         );
     }
@@ -1188,9 +1218,8 @@ final class RegionalDataHandlerTest extends AbstractHandlerTestCase
     public function testPutNationalCalendarNamesEveryLocaleThatIsNotOfficial(): void
     {
         $franceFile = Router::$apiFilePath . strtr(JsonData::NATIONAL_CALENDAR_FILE->value, ['{nation}' => 'FR']);
-        if (file_exists($franceFile)) {
-            $this->markTestSkipped('An FR national calendar already exists; this test needs a nation without one.');
-        }
+        // France has a calendar; the shadow root is a copy, so it can be removed here to leave a nation without one.
+        self::removeTree(dirname($franceFile));
 
         $locales                        = ['br_FR', 'ca_FR', 'fr_FR', 'gsw_FR'];
         $payload                        = self::mtNationalCalendarPayload();
@@ -1235,6 +1264,24 @@ final class RegionalDataHandlerTest extends AbstractHandlerTestCase
         return $calendar;
     }
 
+    /**
+     * A row's name must be in every locale the write sends: Italy's 1970 patron row is named under its own
+     * `name_key`, and storing a payload without that name would break every later Italian calendar.
+     */
+    public function testPatchNationalCalendarRefusesARowWhoseNameKeyHasNoTranslation(): void
+    {
+        $payload = self::shippedNationalCalendarPayload('IT');
+        self::assertIsArray($payload['i18n']['it_IT']);
+        self::assertArrayHasKey('StCatherineSiena_1970', $payload['i18n']['it_IT'], 'Fixture precondition: IT names its 1970 patron row.');
+        unset($payload['i18n']['it_IT']['StCatherineSiena_1970']);
+
+        $this->expectException(UnprocessableContentException::class);
+        $this->expectExceptionMessage('StCatherineSiena_1970');
+
+        ( new RegionalDataHandler(['nation', 'IT']) )
+            ->handle($this->requestFor('PATCH', '/data/nation/IT', ['Accept-Language' => 'it-IT'], $payload));
+    }
+
     /** Croatian is not (yet) official, but HR already declared it: an update must not lose the calendar. */
     public function testPatchNationalCalendarKeepsALocaleItAlreadyDeclares(): void
     {
@@ -1246,6 +1293,37 @@ final class RegionalDataHandlerTest extends AbstractHandlerTestCase
             ->handle($this->requestFor('PATCH', '/data/nation/HR', ['Accept-Language' => 'hr-HR'], $payload));
 
         self::assertSame(200, $response->getStatusCode());
+    }
+
+    /**
+     * A client that does not know of `settings_history` must not erase it with a save; one that sends it replaces it (#1153).
+     */
+    public function testPatchNationalCalendarKeepsTheStoredSettingsHistoryUnlessItSendsOne(): void
+    {
+        $history = [['until_year' => 2004, 'ascension' => 'SUNDAY']];
+        $patch   = function (array $payload): array {
+            $response = ( new RegionalDataHandler(['nation', 'HR']) )
+                ->handle($this->requestFor('PATCH', '/data/nation/HR', ['Accept-Language' => 'hr-HR'], $payload));
+            self::assertSame(200, $response->getStatusCode());
+            $stored = json_decode((string) file_get_contents(strtr(JsonData::NATIONAL_CALENDAR_FILE->path(), ['{nation}' => 'HR'])), true);
+            self::assertIsArray($stored);
+            return $stored;
+        };
+
+        $payload = self::shippedNationalCalendarPayload('HR');
+        self::assertSame($history, $patch($payload + ['settings_history' => $history])['settings_history'] ?? null);
+        self::assertSame($history, $patch($payload)['settings_history'] ?? null);
+        self::assertSame([], $patch($payload + ['settings_history' => []])['settings_history'] ?? null);
+    }
+
+    public function testPatchNationalCalendarRefusesTwoHistoryEntriesOfTheSameYear(): void
+    {
+        $payload                     = self::shippedNationalCalendarPayload('HR');
+        $payload['settings_history'] = [['until_year' => 2004, 'ascension' => 'SUNDAY'], ['until_year' => 2004, 'epiphany' => 'JAN6']];
+
+        $this->expectException(UnprocessableContentException::class);
+        ( new RegionalDataHandler(['nation', 'HR']) )
+            ->handle($this->requestFor('PATCH', '/data/nation/HR', ['Accept-Language' => 'hr-HR'], $payload));
     }
 
     public function testPatchNationalCalendarRejectsALocaleItAddsThatIsNotOfficial(): void

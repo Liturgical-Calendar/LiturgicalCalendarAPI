@@ -37,6 +37,8 @@ class RomanMissal
     public const NETHERLANDS_EDITION_1978 = 'NL_1978';
     public const CANADA_EDITION_2011      = 'CA_2011';
     public const CANADA_EDITION_2016      = 'CA_2016';
+    public const FRANCE_EDITION_2021      = 'FR_2021';
+    public const POLAND_EDITION_1986      = 'PL_1986';
 
     /**
      * The values of the Roman Missal enumeration constants.
@@ -56,7 +58,9 @@ class RomanMissal
         'IT_2020',
         'NL_1978',
         'CA_2011',
-        'CA_2016'
+        'CA_2016',
+        'FR_2021',
+        'PL_1986'
     ];
 
     /**
@@ -77,7 +81,9 @@ class RomanMissal
         self::ITALY_EDITION_2020                 => 'Messale Romano ed. 2020 pubblicata dalla CEI',
         self::NETHERLANDS_EDITION_1978           => 'Romeins Missaal ed. 1978 goedgekeurd door de Nederlandse bisschoppenconferentie',
         self::CANADA_EDITION_2011                => '2011 Roman Missal issued by the CCCB',
-        self::CANADA_EDITION_2016                => '2016 Roman Missal issued by the CCCB'
+        self::CANADA_EDITION_2016                => '2016 Roman Missal issued by the CCCB',
+        self::FRANCE_EDITION_2021                => 'Missel romain éd. 2021 approuvé par la Conférence des évêques de France',
+        self::POLAND_EDITION_1986                => 'Mszał rzymski dla diecezji polskich, wyd. 1986'
     ];
 
     /**
@@ -98,7 +104,9 @@ class RomanMissal
         self::ITALY_EDITION_2020                 => false,
         self::NETHERLANDS_EDITION_1978           => false,
         self::CANADA_EDITION_2011                => false,
-        self::CANADA_EDITION_2016                => false
+        self::CANADA_EDITION_2016                => false,
+        self::FRANCE_EDITION_2021                => false,
+        self::POLAND_EDITION_1986                => false
     ];
 
     /**
@@ -119,7 +127,9 @@ class RomanMissal
         self::ITALY_EDITION_2020                 => false,
         self::NETHERLANDS_EDITION_1978           => false,
         self::CANADA_EDITION_2011                => false,
-        self::CANADA_EDITION_2016                => false
+        self::CANADA_EDITION_2016                => false,
+        self::FRANCE_EDITION_2021                => false,
+        self::POLAND_EDITION_1986                => false
     ];
 
     /**
@@ -140,7 +150,9 @@ class RomanMissal
         self::ITALY_EDITION_2020                 => false,
         self::NETHERLANDS_EDITION_1978           => false,
         self::CANADA_EDITION_2011                => false,
-        self::CANADA_EDITION_2016                => false
+        self::CANADA_EDITION_2016                => false,
+        self::FRANCE_EDITION_2021                => false,
+        self::POLAND_EDITION_1986                => false
     ];
 
     /**
@@ -164,7 +176,10 @@ class RomanMissal
         self::ITALY_EDITION_2020                 => [ 'since_year' => 2020 ],
         self::NETHERLANDS_EDITION_1978           => [ 'since_year' => 1979 ],
         self::CANADA_EDITION_2011                => [ 'since_year' => 2011 ],
-        self::CANADA_EDITION_2016                => [ 'since_year' => 2016 ]
+        self::CANADA_EDITION_2016                => [ 'since_year' => 2016 ],
+        //in use since Advent 2021, obligatory since Palm Sunday 2022
+        self::FRANCE_EDITION_2021                => [ 'since_year' => 2022 ],
+        self::POLAND_EDITION_1986                => [ 'since_year' => 1986 ]
     ];
 
     /**

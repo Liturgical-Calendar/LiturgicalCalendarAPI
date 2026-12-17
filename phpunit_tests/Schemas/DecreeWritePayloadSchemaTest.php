@@ -128,7 +128,8 @@ final class DecreeWritePayloadSchemaTest extends TestCase
             "liturgical_event": {
                 "event_key": "StTest",
                 "common": ["Proper"],
-                "calendar": "GENERAL ROMAN"
+                "calendar": "GENERAL ROMAN",
+                "gender": "feminine"
             },
             "metadata": {
                 "action": "makeDoctor",

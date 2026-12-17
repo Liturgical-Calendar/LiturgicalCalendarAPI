@@ -22,6 +22,7 @@ use LiturgicalCalendar\Api\Http\Negotiator;
 use LiturgicalCalendar\Api\JsonFormatter;
 use LiturgicalCalendar\Api\Models\Decrees\DecreeItemCollection;
 use LiturgicalCalendar\Api\Models\Decrees\DecreeWritePayloadGuard;
+use LiturgicalCalendar\Api\Models\Lectionary\LectionaryOverrides;
 use LiturgicalCalendar\Api\Params\DecreesParams;
 use LiturgicalCalendar\Api\Services\ChangeResource;
 use LiturgicalCalendar\Api\Utilities;
@@ -342,19 +343,32 @@ final class DecreesHandler extends AbstractHandler
             if (false === property_exists($obj, $eventKey) || false === ( $obj->{$eventKey} instanceof \stdClass )) {
                 continue;
             }
-            $readings   = $obj->{$eventKey};
-            $hasContent = false;
-            foreach (get_object_vars($readings) as $value) {
-                if (is_string($value) && $value !== '') {
-                    $hasContent = true;
-                    break;
-                }
-            }
-            if ($hasContent) {
+            $readings = $obj->{$eventKey};
+            if (self::hasReadingContent($readings)) {
                 $out->{$locale} = $readings;
             }
         }
         return $out;
+    }
+
+    /**
+     * Whether a readings entry holds at least one non-empty citation at any depth.
+     *
+     * A flat set holds its citations directly; a by-cycle set holds them one level down,
+     * under `year_a` / `year_b` / `year_c`. Looking only at direct string properties would
+     * drop a by-cycle entry from the single-decree response even though it was stored.
+     */
+    private static function hasReadingContent(\stdClass $readings): bool
+    {
+        foreach (get_object_vars($readings) as $value) {
+            if (is_string($value) && $value !== '') {
+                return true;
+            }
+            if ($value instanceof \stdClass && self::hasReadingContent($value)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private function handlePutRequest(ResponseInterface $response): ResponseInterface
@@ -835,6 +849,7 @@ final class DecreesHandler extends AbstractHandler
                 if (false === $stillReferenced) {
                     $this->removeKeyFromLocaleFiles($eventKey, JsonData::DECREES_I18N_FOLDER->path());
                     $this->removeKeyFromLocaleFiles($eventKey, JsonData::LECTIONARY_DECREES_FOLDER->path());
+                    $this->removeKeyFromLocaleFiles($eventKey, JsonData::LECTIONARY_DECREES_FOLDER->path() . DIRECTORY_SEPARATOR . LectionaryOverrides::FOLDER);
                     $gcFolders = [JsonData::DECREES_I18N_FOLDER->path(), JsonData::LECTIONARY_DECREES_FOLDER->path()];
                 }
             }
@@ -859,7 +874,8 @@ final class DecreesHandler extends AbstractHandler
             $arr = $this->loadSidecarArray($file);
             if (array_key_exists($eventKey, $arr)) {
                 unset($arr[$eventKey]);
-                $this->stageFile($file, ChangeOperation::UPDATE, JsonFormatter::encode($arr) . PHP_EOL);
+                // An emptied map must still encode as `{}`: a sparse override file may hold a single entry.
+                $this->stageFile($file, ChangeOperation::UPDATE, JsonFormatter::encode([] === $arr ? new \stdClass() : $arr) . PHP_EOL);
             }
         }
     }

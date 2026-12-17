@@ -70,4 +70,17 @@ final class ReadingsFerial extends ReadingsAbstract
             'gospel'             => $this->gospel
         ];
     }
+
+    /**
+     * Readings with no citations: what an event has when the lectionary of its language has none for it.
+     */
+    public static function blank(): self
+    {
+        return self::fromArray([
+            'first_reading'      => '',
+            'responsorial_psalm' => '',
+            'gospel_acclamation' => '',
+            'gospel'             => ''
+        ]);
+    }
 }

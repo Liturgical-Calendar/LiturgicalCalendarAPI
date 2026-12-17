@@ -1,0 +1,72 @@
+{
+    "Advent1": {
+        "first_reading": "Isaia 63, 16b-17.19b; 64, 2-7"
+    },
+    "Advent3": {
+        "first_reading": "Isaia 61, 1-2.10-11",
+        "responsorial_psalm": "Luca 1, 46-54"
+    },
+    "HolyFamily": {
+        "first_reading": "Genesi 15, 1-6; 21, 1-3",
+        "responsorial_psalm": "Salmo 104 (105)",
+        "second_reading": "Ebrei 11, 8.11-12.17-19",
+        "gospel_acclamation": "Ebrei 1, 1-2"
+    },
+    "Epiphany": {
+        "gospel_acclamation": "Cf. Matteo 2, 2"
+    },
+    "BaptismLord": {
+        "first_reading": "Isaia 55, 1-11",
+        "responsorial_psalm": "Isaia 12, 2-6",
+        "second_reading": "1 Giovanni 5, 1-9",
+        "gospel_acclamation": "Cf. Giovanni 1, 29"
+    },
+    "OrdSunday6": {
+        "first_reading": "Levitico 13, 1-2.45-46"
+    },
+    "Lent1": {
+        "gospel_acclamation": "Matteo 4, 4"
+    },
+    "Lent2": {
+        "gospel_acclamation": "Cf. Marco 9, 7"
+    },
+    "Lent3": {
+        "gospel_acclamation": "Cf. Giovanni 3, 16"
+    },
+    "Lent4": {
+        "gospel_acclamation": "Cf. Giovanni 3, 16"
+    },
+    "HolyThurs": {
+        "gospel_acclamation": "Cf. Giovanni 13, 34"
+    },
+    "GoodFri": {
+        "gospel_acclamation": "Cf. Filippesi 2, 8-9"
+    },
+    "EasterVigil": {
+        "first_reading": "Genesi 1, 1 - 2, 2|Genesi 1, 1.26-31"
+    },
+    "Easter": {
+        "day": {
+            "gospel_acclamation": "Cf. 1 Corinzi 5, 7-8"
+        },
+        "evening": {
+            "gospel_acclamation": "Cf. 1 Corinzi 5, 7-8"
+        }
+    },
+    "Easter7": {
+        "gospel_acclamation": "Cf. Giovanni 14, 18; 16, 22"
+    },
+    "Ascension": {
+        "second_reading": "Efesini 4, 1-13"
+    },
+    "Pentecost": {
+        "day": {
+            "second_reading": "Galati 5, 16-25",
+            "gospel": "Giovanni 15, 26-27; 16, 12-15"
+        }
+    },
+    "SacredHeart": {
+        "responsorial_psalm": "Isaia 12, 2-6",
+        "gospel_acclamation": "Matteo 11, 29a|1 Giovanni 4, 10b"
+    }
+}

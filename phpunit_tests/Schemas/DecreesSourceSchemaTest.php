@@ -165,7 +165,8 @@ final class DecreesSourceSchemaTest extends TestCase
             "liturgical_event": {
                 "event_key": "StTest",
                 "common": ["Proper"],
-                "calendar": "GENERAL ROMAN"
+                "calendar": "GENERAL ROMAN",
+                "gender": "feminine"
             },
             "metadata": {
                 "action": "makeDoctor",
@@ -220,6 +221,23 @@ final class DecreesSourceSchemaTest extends TestCase
     {
         $decree = self::createNewFixedDecree();
         unset($decree->metadata->since_year);
+        $this->assertInvalidDecree($decree);
+    }
+
+    /**
+     * A Doctor decree must say whether the saint is a woman or a man, so that the Doctor message agrees with it (#1109).
+     */
+    public function testMakeDoctorDecreeWithoutGenderIsRejected(): void
+    {
+        $decree = self::makeDoctorDecree();
+        unset($decree->liturgical_event->gender);
+        $this->assertInvalidDecree($decree);
+    }
+
+    public function testMakeDoctorDecreeWithAnUnknownGenderIsRejected(): void
+    {
+        $decree                           = self::makeDoctorDecree();
+        $decree->liturgical_event->gender = 'neuter';
         $this->assertInvalidDecree($decree);
     }
 

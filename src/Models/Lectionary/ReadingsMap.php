@@ -82,11 +82,18 @@ use LiturgicalCalendar\Api\Utilities;
  * }
  * Example: certain sanctorale Masses
  *
- * @implements \ArrayAccess<string,ReadingsMultipleSchemas|ReadingsChristmas|ReadingsFestiveWithVigil|ReadingsEasterVigil|ReadingsPalmSunday|ReadingsFestive|ReadingsFerial|ReadingsWithEvening|ReadingsSeasonal>
+ * @phpstan-type ReadingsByCycleArray array{
+ *     year_a:ReadingsFerialArray|ReadingsFestiveArray,
+ *     year_b:ReadingsFerialArray|ReadingsFestiveArray,
+ *     year_c:ReadingsFerialArray|ReadingsFestiveArray
+ * }
+ * Example: Transfiguration, OrdWeekday18Monday
+ *
+ * @implements \ArrayAccess<string,ReadingsMultipleSchemas|ReadingsChristmas|ReadingsFestiveWithVigil|ReadingsEasterVigil|ReadingsPalmSunday|ReadingsFestive|ReadingsFerial|ReadingsWithEvening|ReadingsSeasonal|ReadingsByCycle>
  */
 final class ReadingsMap implements \ArrayAccess
 {
-    /** @var array<string,ReadingsMultipleSchemas|ReadingsChristmas|ReadingsFestiveWithVigil|ReadingsEasterVigil|ReadingsPalmSunday|ReadingsFestive|ReadingsFerial|ReadingsWithEvening|ReadingsSeasonal> */
+    /** @var array<string,ReadingsMultipleSchemas|ReadingsChristmas|ReadingsFestiveWithVigil|ReadingsEasterVigil|ReadingsPalmSunday|ReadingsFestive|ReadingsFerial|ReadingsWithEvening|ReadingsSeasonal|ReadingsByCycle> */
     private array $readings;
 
     /**
@@ -183,6 +190,15 @@ final class ReadingsMap implements \ArrayAccess
     ];
 
     /**
+     * @var array{0:'year_a',1:'year_b',2:'year_c'}
+     */
+    public const READINGS_BY_CYCLE_KEYS = [
+        'year_a',
+        'year_b',
+        'year_c'
+    ];
+
+    /**
      * ReadingsMap constructor.
      *
      * Initializes an empty $readings array property.
@@ -207,12 +223,12 @@ final class ReadingsMap implements \ArrayAccess
     }
 
     /**
-     * @param array<string,ReadingsFerialArray|ReadingsFestiveArray|ReadingsPalmSundayArray|ReadingsEasterVigilArray|ReadingsFestiveWithVigilArray|ReadingsChristmasArray|ReadingsMultipleSchemasArray|ReadingsWithEveningArray|ReadingsSeasonalArray> $readings
+     * @param array<string,ReadingsFerialArray|ReadingsFestiveArray|ReadingsPalmSundayArray|ReadingsEasterVigilArray|ReadingsFestiveWithVigilArray|ReadingsChristmasArray|ReadingsMultipleSchemasArray|ReadingsWithEveningArray|ReadingsSeasonalArray|ReadingsByCycleArray> $readings
      */
     public function addFromArray(array $readings): void
     {
         /**
-         * @var array<string,ReadingsFerial|ReadingsFestive|ReadingsPalmSunday|ReadingsEasterVigil|ReadingsFestiveWithVigil|ReadingsChristmas|ReadingsMultipleSchemas|ReadingsWithEvening|ReadingsSeasonal> $readingsMapped
+         * @var array<string,ReadingsFerial|ReadingsFestive|ReadingsPalmSunday|ReadingsEasterVigil|ReadingsFestiveWithVigil|ReadingsChristmas|ReadingsMultipleSchemas|ReadingsWithEvening|ReadingsSeasonal|ReadingsByCycle> $readingsMapped
          */
         $readingsMapped = array_map(function ($item) {
             /** @var string[] $itemKeys */
@@ -257,6 +273,13 @@ final class ReadingsMap implements \ArrayAccess
                  * @var ReadingsSeasonalArray $item
                  */
                 return ReadingsSeasonal::fromArray($item);
+            }
+
+            if ($itemKeyCount === count(self::READINGS_BY_CYCLE_KEYS) && array_diff(self::READINGS_BY_CYCLE_KEYS, $itemKeys) === []) {
+                /**
+                 * @var ReadingsByCycleArray $item
+                 */
+                return ReadingsByCycle::fromArray($item);
             }
 
             // Then we test for the one dimensional readings instances,
@@ -305,7 +328,7 @@ final class ReadingsMap implements \ArrayAccess
         $rawContents = Utilities::rawContentsFromFile($path);
 
         /**
-         * @var array<string,ReadingsFerialArray|ReadingsFestiveArray|ReadingsPalmSundayArray|ReadingsEasterVigilArray|ReadingsFestiveWithVigilArray|ReadingsChristmasArray|ReadingsMultipleSchemasArray|ReadingsWithEveningArray|ReadingsSeasonalArray> $readings
+         * @var array<string,ReadingsFerialArray|ReadingsFestiveArray|ReadingsPalmSundayArray|ReadingsEasterVigilArray|ReadingsFestiveWithVigilArray|ReadingsChristmasArray|ReadingsMultipleSchemasArray|ReadingsWithEveningArray|ReadingsSeasonalArray|ReadingsByCycleArray> $readings
          */
         $readings = json_decode($rawContents, true, 512, JSON_THROW_ON_ERROR);
 
@@ -316,9 +339,9 @@ final class ReadingsMap implements \ArrayAccess
      * Retrieves the readings at the specified offset from the collection.
      *
      * @param string $offset The offset to retrieve the readings from.
-     * @return ReadingsMultipleSchemas|ReadingsChristmas|ReadingsFestiveWithVigil|ReadingsEasterVigil|ReadingsPalmSunday|ReadingsFestive|ReadingsFerial|ReadingsWithEvening|ReadingsSeasonal The readings associated with the given offset.
+     * @return ReadingsMultipleSchemas|ReadingsChristmas|ReadingsFestiveWithVigil|ReadingsEasterVigil|ReadingsPalmSunday|ReadingsFestive|ReadingsFerial|ReadingsWithEvening|ReadingsSeasonal|ReadingsByCycle The readings associated with the given offset.
      */
-    public function offsetGet($offset): ReadingsMultipleSchemas|ReadingsChristmas|ReadingsFestiveWithVigil|ReadingsEasterVigil|ReadingsPalmSunday|ReadingsFestive|ReadingsFerial|ReadingsWithEvening|ReadingsSeasonal
+    public function offsetGet($offset): ReadingsMultipleSchemas|ReadingsChristmas|ReadingsFestiveWithVigil|ReadingsEasterVigil|ReadingsPalmSunday|ReadingsFestive|ReadingsFerial|ReadingsWithEvening|ReadingsSeasonal|ReadingsByCycle
     {
         return $this->readings[$offset];
     }
@@ -327,7 +350,7 @@ final class ReadingsMap implements \ArrayAccess
      * Adds the given readings at the specified offset to the collection.
      *
      * @param string $offset The offset to add the readings to.
-     * @param ReadingsMultipleSchemas|ReadingsChristmas|ReadingsFestiveWithVigil|ReadingsEasterVigil|ReadingsPalmSunday|ReadingsFestive|ReadingsFerial|ReadingsWithEvening|ReadingsSeasonal $value The readings to add.
+     * @param ReadingsMultipleSchemas|ReadingsChristmas|ReadingsFestiveWithVigil|ReadingsEasterVigil|ReadingsPalmSunday|ReadingsFestive|ReadingsFerial|ReadingsWithEvening|ReadingsSeasonal|ReadingsByCycle $value The readings to add.
      */
     public function offsetSet($offset, $value): void
     {
@@ -400,10 +423,15 @@ final class ReadingsMap implements \ArrayAccess
      *  returned null and the return type did not admit null. The contract now
      *  matches the code.)
      *
+     * An entry whose readings depend on the year of the Sunday cycle ({@see ReadingsByCycle}) is resolved to
+     * the readings of `$sundayCycle`. Asking for such an entry without a cycle is a programming error, not a
+     * data gap, and throws whatever the locale.
+     *
      * @param string $offset The offset to retrieve the readings from.
+     * @param string|null $sundayCycle 'A', 'B' or 'C': the year of the Sunday cycle of the day the readings are for.
      * @return ReadingsMultipleSchemas|ReadingsChristmas|ReadingsEasterVigil|ReadingsPalmSunday|ReadingsFestive|ReadingsFerial|ReadingsWithEvening|ReadingsSeasonal The readings for the specified offset.
      */
-    public function getReadings(string $offset): ReadingsMultipleSchemas|ReadingsChristmas|ReadingsEasterVigil|ReadingsPalmSunday|ReadingsFestive|ReadingsFerial|ReadingsWithEvening|ReadingsSeasonal
+    public function getReadings(string $offset, ?string $sundayCycle = null): ReadingsMultipleSchemas|ReadingsChristmas|ReadingsEasterVigil|ReadingsPalmSunday|ReadingsFestive|ReadingsFerial|ReadingsWithEvening|ReadingsSeasonal
     {
         $readingsObject = $this->readings[$offset] ?? null;
 
@@ -412,16 +440,18 @@ final class ReadingsMap implements \ArrayAccess
                 throw new \InvalidArgumentException("No readings found for offset: $offset, available offsets: " . implode(', ', array_keys($this->readings)));
             }
 
-            return ReadingsFerial::fromArray([
-                'first_reading'      => '',
-                'responsorial_psalm' => '',
-                'gospel_acclamation' => '',
-                'gospel'             => ''
-            ]);
+            return ReadingsFerial::blank();
         }
 
         if ($readingsObject instanceof ReadingsFestiveWithVigil) {
             return $readingsObject->day;
+        }
+
+        if ($readingsObject instanceof ReadingsByCycle) {
+            if (null === $sundayCycle) {
+                throw new \LogicException("The readings for offset $offset depend on the year of the Sunday cycle, and no cycle was given");
+            }
+            return $readingsObject->forCycle($sundayCycle);
         }
 
         return $readingsObject;
@@ -431,17 +461,26 @@ final class ReadingsMap implements \ArrayAccess
      * Instantiates a ReadingsMap from a JSON file.
      *
      * @param string $file The path to the JSON file containing the readings.
+     * @param string|null $locale The locale the map is loaded for, {@see setLocale()}.
+     * @param string|null $overridesFile A sparse file of citations to lay over the readings, {@see LectionaryOverrides}.
      * @return ReadingsMap The readings loaded from the file.
      * @throws \InvalidArgumentException If the file does not exist, is not readable, or contains invalid JSON.
      */
-    public static function fromFile(string $file, ?string $locale = null): ReadingsMap
+    public static function fromFile(string $file, ?string $locale = null, ?string $overridesFile = null): ReadingsMap
     {
-        $dataRaw = Utilities::rawContentsFromFile($file);
+        $dataDecoded = json_decode(Utilities::rawContentsFromFile($file), true, 512, JSON_THROW_ON_ERROR);
+
+        if (null !== $overridesFile) {
+            $overrides = json_decode(Utilities::rawContentsFromFile($overridesFile), true, 512, JSON_THROW_ON_ERROR);
+            if (is_array($dataDecoded) && is_array($overrides)) {
+                $dataDecoded = LectionaryOverrides::merge($dataDecoded, $overrides);
+            }
+        }
 
         /**
-         * @var array<string,ReadingsFerialArray|ReadingsFestiveArray|ReadingsPalmSundayArray|ReadingsEasterVigilArray|ReadingsFestiveWithVigilArray|ReadingsChristmasArray|ReadingsMultipleSchemasArray|ReadingsWithEveningArray|ReadingsSeasonalArray> $dataJson
+         * @var array<string,ReadingsFerialArray|ReadingsFestiveArray|ReadingsPalmSundayArray|ReadingsEasterVigilArray|ReadingsFestiveWithVigilArray|ReadingsChristmasArray|ReadingsMultipleSchemasArray|ReadingsWithEveningArray|ReadingsSeasonalArray|ReadingsByCycleArray> $dataJson
          */
-        $dataJson = json_decode($dataRaw, true, 512, JSON_THROW_ON_ERROR);
+        $dataJson = $dataDecoded;
 
         $readingsMap = new self();
         $readingsMap->addFromArray($dataJson);

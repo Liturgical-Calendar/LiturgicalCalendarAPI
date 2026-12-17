@@ -4,6 +4,8 @@ namespace LiturgicalCalendar\Api\Models\RegionalData\NationalData;
 
 use LiturgicalCalendar\Api\Models\AbstractJsonSrcData;
 use LiturgicalCalendar\Api\Models\Metadata\MetadataNationalCalendarSettings;
+use LiturgicalCalendar\Api\Models\RegionalData\CalendarSettingsHistory;
+use LiturgicalCalendar\Api\Models\LitCalItem;
 use LiturgicalCalendar\Api\Models\LitCalItemCollection;
 use LiturgicalCalendar\Api\Models\RegionalData\Translations;
 
@@ -19,12 +21,14 @@ use LiturgicalCalendar\Api\Models\RegionalData\Translations;
  * @phpstan-type NationalCalendarDataObject \stdClass&object{
  *      litcal:LitCalItemObject[],
  *      settings:NationalCalendarSettingsObject,
+ *      settings_history?:\stdClass[],
  *      metadata:NationalMetadataObject,
  *      i18n?:I18nObject
  * }
  * @phpstan-type NationalCalendarDataArray array{
  *      litcal:LitCalItemArray[],
  *      settings:NationalCalendarSettingsArray,
+ *      settings_history?:array<array<string,mixed>>,
  *      metadata:NationalMetadataArray,
  *      i18n?:I18nArray
  * }
@@ -33,7 +37,10 @@ final class NationalData extends AbstractJsonSrcData
 {
     public readonly LitCalItemCollection $litcal;
 
+    /** The current settings. For those of a given year, see {@see self::settingsFor()}. */
     public readonly MetadataNationalCalendarSettings $settings;
+
+    public readonly ?CalendarSettingsHistory $settingsHistory;
 
     public readonly NationalMetadata $metadata;
 
@@ -41,16 +48,36 @@ final class NationalData extends AbstractJsonSrcData
 
     private const REQUIRED_PROPS = ['litcal', 'metadata', 'settings'];
 
-    private function __construct(LitCalItemCollection $litcal, MetadataNationalCalendarSettings $settings, NationalMetadata $metadata, ?\stdClass $i18n)
-    {
-        $this->litcal   = $litcal;
-        $this->settings = $settings;
-        $this->metadata = $metadata;
+    private function __construct(
+        LitCalItemCollection $litcal,
+        MetadataNationalCalendarSettings $settings,
+        NationalMetadata $metadata,
+        ?\stdClass $i18n,
+        ?CalendarSettingsHistory $settingsHistory
+    ) {
+        $this->litcal          = $litcal;
+        $this->settings        = $settings;
+        $this->metadata        = $metadata;
+        $this->settingsHistory = $settingsHistory;
 
         if (null !== $i18n) {
             $this->validateTranslations($i18n);
             $this->i18n = Translations::fromObject($i18n);
         }
+    }
+
+    /**
+     * The settings that applied in a liturgical year (#1153).
+     */
+    public function settingsFor(int $liturgicalYear): MetadataNationalCalendarSettings
+    {
+        $past    = $this->settingsHistory?->settingsIn($liturgicalYear) ?? [];
+        $current = $this->settings->jsonSerialize();
+        return [] === $past ? $this->settings : MetadataNationalCalendarSettings::fromArray([
+            ...$current,
+            ...$past,
+            'holydays_of_obligation' => array_replace($current['holydays_of_obligation'], $past['holydays_of_obligation'] ?? [])
+        ]);
     }
 
     /**
@@ -100,6 +127,46 @@ final class NationalData extends AbstractJsonSrcData
         if (implode(',', $i18nProps) !== implode(',', $declaredLocales)) {
             throw new \ValueError('keys of i18n parameter must be the same as the values of metadata.locales');
         }
+
+        // Every row that takes its name from the i18n files must find it in each locale: a key missing from one
+        // locale would otherwise be stored, and every later calendar in that locale would fail on it.
+        foreach (get_object_vars($i18n) as $locale => $translations) {
+            // fromArray() round-trips i18n through JSON, which turns an empty map into an empty list.
+            if ([] === $translations) {
+                $translations = new \stdClass();
+            }
+            if (false === $translations instanceof \stdClass) {
+                throw new \ValueError("translations for locale {$locale} must be an object");
+            }
+            foreach ($this->litcal as $litcalItem) {
+                $nameKey = self::nameKeyOf($litcalItem);
+                if (null !== $nameKey && false === property_exists($translations, $nameKey)) {
+                    throw new \ValueError("translation for event key {$nameKey} not found in locale {$locale}");
+                }
+            }
+        }
+    }
+
+    /**
+     * The key under which a row's name is found in the i18n files, or null for a row that takes no name from them.
+     *
+     * A makePatron row may name its event under a key of its own (`name_key`); other name-bearing rows use the
+     * event_key.
+     */
+    private static function nameKeyOf(LitCalItem $litcalItem): ?string
+    {
+        $event = $litcalItem->liturgical_event;
+        if ($event instanceof LitCalItemMakePatron) {
+            return $event->nameKey();
+        }
+        if (
+            $event instanceof LitCalItemCreateNewFixed
+            || $event instanceof LitCalItemCreateNewMobile
+            || $event instanceof LitCalItemSetPropertyName
+        ) {
+            return $litcalItem->getEventKey();
+        }
+        return null;
     }
 
     /**
@@ -137,18 +204,14 @@ final class NationalData extends AbstractJsonSrcData
     public function setNames(array $translations): void
     {
         foreach ($this->litcal as $litcalItem) {
-            if (
-                $litcalItem->liturgical_event instanceof LitCalItemCreateNewFixed
-                || $litcalItem->liturgical_event instanceof LitCalItemCreateNewMobile
-                || $litcalItem->liturgical_event instanceof LitCalItemMakePatron
-                || $litcalItem->liturgical_event instanceof LitCalItemSetPropertyName
-            ) {
-                $eventKey = $litcalItem->getEventKey();
-                if (false === array_key_exists($eventKey, $translations)) {
-                    throw new \ValueError('translation for event key ' . $eventKey . ' not found, available translations: ' . implode(',', array_keys($translations)));
-                }
-                $litcalItem->setName($translations[$eventKey]);
+            $nameKey = self::nameKeyOf($litcalItem);
+            if (null === $nameKey) {
+                continue;
             }
+            if (false === array_key_exists($nameKey, $translations)) {
+                throw new \ValueError('translation for event key ' . $nameKey . ' not found, available translations: ' . implode(',', array_keys($translations)));
+            }
+            $litcalItem->setName($translations[$nameKey]);
         }
     }
 
@@ -176,7 +239,8 @@ final class NationalData extends AbstractJsonSrcData
             LitCalItemCollection::fromArray($data['litcal']),
             MetadataNationalCalendarSettings::fromArray($data['settings']),
             NationalMetadata::fromArray($data['metadata']),
-            $i18n
+            $i18n,
+            isset($data['settings_history']) ? CalendarSettingsHistory::fromSource($data['settings_history'], CalendarSettingsHistory::NATIONAL_SETTINGS) : null
         );
     }
 
@@ -198,7 +262,8 @@ final class NationalData extends AbstractJsonSrcData
             LitCalItemCollection::fromObject($data->litcal),
             MetadataNationalCalendarSettings::fromObject($data->settings),
             NationalMetadata::fromObject($data->metadata),
-            isset($data->i18n) ? $data->i18n : null
+            isset($data->i18n) ? $data->i18n : null,
+            isset($data->settings_history) ? CalendarSettingsHistory::fromSource($data->settings_history, CalendarSettingsHistory::NATIONAL_SETTINGS) : null
         );
     }
 

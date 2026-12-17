@@ -44,7 +44,7 @@
     "EasterWeekday2Tuesday": {
         "first_reading": "Acts 4:32-37",
         "responsorial_psalm": "Psalm 93:1ab, 1cd-2, 5",
-        "gospel_acclamation": "John 3:14-15",
+        "gospel_acclamation": "John 3:15",
         "gospel": "John 3:7b-15"
     },
     "EasterWeekday2Wednesday": {
@@ -78,7 +78,7 @@
         "gospel": "John 6:22-29"
     },
     "EasterWeekday3Tuesday": {
-        "first_reading": "Acts 7:51—8:1a",
+        "first_reading": "Acts 7:51-8:1a",
         "responsorial_psalm": "Psalm 31:3cd-4, 6 and 7b and 8a, 17 and 21ab",
         "gospel_acclamation": "John 6:35ab",
         "gospel": "John 6:30-35"
@@ -108,10 +108,24 @@
         "gospel": "John 6:60-69"
     },
     "EasterWeekday4Monday": {
-        "first_reading": "Acts 11:1-18",
-        "responsorial_psalm": "Psalm 42:2-3; 43:3, 4",
-        "gospel_acclamation": "John 10:14",
-        "gospel": "John 10:11-18"
+        "year_a": {
+            "first_reading": "Acts 11:1-18",
+            "responsorial_psalm": "Psalm 42:2-3; 43:3, 4",
+            "gospel_acclamation": "John 10:14",
+            "gospel": "John 10:11-18"
+        },
+        "year_b": {
+            "first_reading": "Acts 11:1-18",
+            "responsorial_psalm": "Psalm 42:2-3; 43:3, 4",
+            "gospel_acclamation": "John 10:14",
+            "gospel": "John 10:1-10"
+        },
+        "year_c": {
+            "first_reading": "Acts 11:1-18",
+            "responsorial_psalm": "Psalm 42:2-3; 43:3, 4",
+            "gospel_acclamation": "John 10:14",
+            "gospel": "John 10:1-10"
+        }
     },
     "EasterWeekday4Tuesday": {
         "first_reading": "Acts 11:19-26",
@@ -248,7 +262,7 @@
     "EasterWeekday7Saturday": {
         "first_reading": "Acts 28:16-20, 30-31",
         "responsorial_psalm": "Psalm 11:4, 5 and 7",
-        "gospel_acclamation": "John 16:7, 13",
+        "gospel_acclamation": "Cf. John 16:7, 13",
         "gospel": "John 21:20-25"
     }
 }

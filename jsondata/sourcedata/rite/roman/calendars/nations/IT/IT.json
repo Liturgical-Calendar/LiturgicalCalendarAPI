@@ -3,11 +3,24 @@
         {
             "liturgical_event": {
                 "event_key": "StCatherineSiena",
-                "grade": 4
+                "grade": 4,
+                "name_key": "StCatherineSiena_1970"
             },
             "metadata": {
                 "action": "makePatron",
                 "since_year": 1939,
+                "until_year": 1971,
+                "url": "https:\/\/www.vatican.va\/content\/pius-xii\/it\/briefs\/documents\/hf_p-xii_brief_19390618_patroni-italia.html"
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StCatherineSiena",
+                "grade": 4
+            },
+            "metadata": {
+                "action": "makePatron",
+                "since_year": 1971,
                 "until_year": 1999,
                 "url": "https:\/\/www.vatican.va\/content\/pius-xii\/it\/briefs\/documents\/hf_p-xii_brief_19390618_patroni-italia.html"
             }

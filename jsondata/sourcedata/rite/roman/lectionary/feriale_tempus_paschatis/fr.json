@@ -1,260 +1,274 @@
 {
     "MonOctaveEaster": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Actes 2, 14.22-33",
+        "responsorial_psalm": "Psaume 15 (16)",
         "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "gospel_acclamation": "Psaume 117 (118), 24",
+        "gospel": "Matthieu 28, 8-15"
     },
     "TueOctaveEaster": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Actes 2, 36-41",
+        "responsorial_psalm": "Psaume 32 (33)",
         "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "gospel_acclamation": "Psaume 117 (118), 24",
+        "gospel": "Jean 20, 11-18"
     },
     "WedOctaveEaster": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Actes 3, 1-10",
+        "responsorial_psalm": "Psaume 104 (105)",
         "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "gospel_acclamation": "Psaume 117 (118), 24",
+        "gospel": "Luc 24, 13-35"
     },
     "ThuOctaveEaster": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Actes 3, 11-26",
+        "responsorial_psalm": "Psaume 8",
         "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "gospel_acclamation": "Psaume 117 (118), 24",
+        "gospel": "Luc 24, 35-48"
     },
     "FriOctaveEaster": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Actes 4, 1-12",
+        "responsorial_psalm": "Psaume 117 (118)",
         "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "gospel_acclamation": "Psaume 117 (118), 24",
+        "gospel": "Jean 21, 1-14"
     },
     "SatOctaveEaster": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Actes 4, 13-21",
+        "responsorial_psalm": "Psaume 117 (118)",
         "second_reading": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "gospel_acclamation": "Psaume 117 (118), 24",
+        "gospel": "Marc 16, 9-15"
     },
     "EasterWeekday2Monday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 4, 23-31",
+        "responsorial_psalm": "Psaume 2",
+        "gospel_acclamation": "Colossiens 3, 1",
+        "gospel": "Jean 3, 1-8"
     },
     "EasterWeekday2Tuesday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 4, 32-37",
+        "responsorial_psalm": "Psaume 92 (93)",
+        "gospel_acclamation": "Jean 3, 15",
+        "gospel": "Jean 3, 7b-15"
     },
     "EasterWeekday2Wednesday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 5, 17-26",
+        "responsorial_psalm": "Psaume 33 (34)",
+        "gospel_acclamation": "Jean 3, 16",
+        "gospel": "Jean 3, 16-21"
     },
     "EasterWeekday2Thursday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 5, 27-33",
+        "responsorial_psalm": "Psaume 33 (34)",
+        "gospel_acclamation": "Jean 20, 29",
+        "gospel": "Jean 3, 31-36"
     },
     "EasterWeekday2Friday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 5, 34-42",
+        "responsorial_psalm": "Psaume 26 (27)",
+        "gospel_acclamation": "Matthieu 4, 4b",
+        "gospel": "Jean 6, 1-15"
     },
     "EasterWeekday2Saturday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
+        "first_reading": "Actes 6, 1-7",
+        "responsorial_psalm": "Psaume 32 (33)",
         "gospel_acclamation": "",
-        "gospel": ""
+        "gospel": "Jean 6, 16-21"
     },
     "EasterWeekday3Monday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 6, 8-15",
+        "responsorial_psalm": "Psaume 118 (119)",
+        "gospel_acclamation": "Matthieu 4, 4b",
+        "gospel": "Jean 6, 22-29"
     },
     "EasterWeekday3Tuesday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 7, 51 - 8, 1a",
+        "responsorial_psalm": "Psaume 30 (31)",
+        "gospel_acclamation": "Jean 6, 35ab",
+        "gospel": "Jean 6, 30-35"
     },
     "EasterWeekday3Wednesday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 8, 1b-8",
+        "responsorial_psalm": "Psaume 65 (66)",
+        "gospel_acclamation": "Cf. Jean 6, 40",
+        "gospel": "Jean 6, 35-40"
     },
     "EasterWeekday3Thursday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 8, 26-40",
+        "responsorial_psalm": "Psaume 65 (66)",
+        "gospel_acclamation": "Jean 6, 51",
+        "gospel": "Jean 6, 44-51"
     },
     "EasterWeekday3Friday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 9, 1-20",
+        "responsorial_psalm": "Psaume 116 (117)",
+        "gospel_acclamation": "Jean 6, 56",
+        "gospel": "Jean 6, 52-59"
     },
     "EasterWeekday3Saturday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 9, 31-42",
+        "responsorial_psalm": "Psaume 115 (116)",
+        "gospel_acclamation": "Cf. Jean 6, 63c.68c",
+        "gospel": "Jean 6, 60-69"
     },
     "EasterWeekday4Monday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "year_a": {
+            "first_reading": "Actes 11, 1-18",
+            "responsorial_psalm": "Psaume 41 (42);42 (43)",
+            "gospel_acclamation": "Jean 10, 14",
+            "gospel": "Jean 10, 11-18"
+        },
+        "year_b": {
+            "first_reading": "Actes 11, 1-18",
+            "responsorial_psalm": "Psaume 41 (42);42 (43)",
+            "gospel_acclamation": "Jean 10, 14",
+            "gospel": "Jean 10, 1-10"
+        },
+        "year_c": {
+            "first_reading": "Actes 11, 1-18",
+            "responsorial_psalm": "Psaume 41 (42);42 (43)",
+            "gospel_acclamation": "Jean 10, 14",
+            "gospel": "Jean 10, 1-10"
+        }
     },
     "EasterWeekday4Tuesday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 11, 19-26",
+        "responsorial_psalm": "Psaume 86 (87)",
+        "gospel_acclamation": "Jean 10, 27",
+        "gospel": "Jean 10, 22-30"
     },
     "EasterWeekday4Wednesday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 12, 24 - 13, 5a",
+        "responsorial_psalm": "Psaume 66 (67)",
+        "gospel_acclamation": "Jean 8, 12",
+        "gospel": "Jean 12, 44-50"
     },
     "EasterWeekday4Thursday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 13, 13-25",
+        "responsorial_psalm": "Psaume 88 (89)",
+        "gospel_acclamation": "Cf. Apocalypse 1, 5ab",
+        "gospel": "Jean 13, 16-20"
     },
     "EasterWeekday4Friday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 13, 26-33",
+        "responsorial_psalm": "Psaume 2",
+        "gospel_acclamation": "Jean 14, 6",
+        "gospel": "Jean 14, 1-6"
     },
     "EasterWeekday4Saturday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 13, 44-52",
+        "responsorial_psalm": "Psaume 97 (98)",
+        "gospel_acclamation": "Jean 8, 31b-32",
+        "gospel": "Jean 14, 7-14"
     },
     "EasterWeekday5Monday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 14, 5-18",
+        "responsorial_psalm": "Psaume 113B (115)",
+        "gospel_acclamation": "Jean 14, 26",
+        "gospel": "Jean 14, 21-26"
     },
     "EasterWeekday5Tuesday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 14, 19-28",
+        "responsorial_psalm": "Psaume 144 (145)",
+        "gospel_acclamation": "Cf. Luc 24, 46.26",
+        "gospel": "Jean 14, 27-31a"
     },
     "EasterWeekday5Wednesday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 15, 1-6",
+        "responsorial_psalm": "Psaume 121 (122)",
+        "gospel_acclamation": "Jean 15, 4a.5b",
+        "gospel": "Jean 15, 1-8"
     },
     "EasterWeekday5Thursday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 15, 7-21",
+        "responsorial_psalm": "Psaume 95 (96)",
+        "gospel_acclamation": "Jean 10, 27",
+        "gospel": "Jean 15, 9-11"
     },
     "EasterWeekday5Friday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 15, 22-31",
+        "responsorial_psalm": "Psaume 56 (57)",
+        "gospel_acclamation": "Jean 15, 15b",
+        "gospel": "Jean 15, 12-17"
     },
     "EasterWeekday5Saturday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 16, 1-10",
+        "responsorial_psalm": "Psaume 99 (100)",
+        "gospel_acclamation": "Colossiens 3, 1",
+        "gospel": "Jean 15, 18-21"
     },
     "EasterWeekday6Monday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 16, 11-15",
+        "responsorial_psalm": "Psaume 149",
+        "gospel_acclamation": "Jean 15, 26b.27a",
+        "gospel": "Jean 15, 26 - 16, 4a"
     },
     "EasterWeekday6Tuesday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 16, 22-34",
+        "responsorial_psalm": "Psaume 137 (138)",
+        "gospel_acclamation": "Cf. Jean 16, 7.13",
+        "gospel": "Jean 16, 5-11"
     },
     "EasterWeekday6Wednesday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 17, 15.22 - 18, 1",
+        "responsorial_psalm": "Psaume 148",
+        "gospel_acclamation": "Jean 14, 16",
+        "gospel": "Jean 16, 12-15"
     },
     "EasterWeekday6Thursday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 18, 1-8",
+        "responsorial_psalm": "Psaume 97 (98)",
+        "gospel_acclamation": "Cf. Jean 14, 18",
+        "gospel": "Jean 16, 16-20"
     },
     "EasterWeekday6Friday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 18, 9-18",
+        "responsorial_psalm": "Psaume 46 (47)",
+        "gospel_acclamation": "Cf. Luc 24, 46.26",
+        "gospel": "Jean 16, 20-23a"
     },
     "EasterWeekday6Saturday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 18, 23-28",
+        "responsorial_psalm": "Psaume 46 (47)",
+        "gospel_acclamation": "Jean 16, 28",
+        "gospel": "Jean 16, 23b-28"
     },
     "EasterWeekday7Monday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 19, 1-8",
+        "responsorial_psalm": "Psaume 67 (68)",
+        "gospel_acclamation": "Colossiens 3, 1",
+        "gospel": "Jean 16, 29-33"
     },
     "EasterWeekday7Tuesday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 20, 17-27",
+        "responsorial_psalm": "Psaume 67 (68)",
+        "gospel_acclamation": "Jean 14, 16",
+        "gospel": "Jean 17, 1-11a"
     },
     "EasterWeekday7Wednesday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 20, 28-38",
+        "responsorial_psalm": "Psaume 67 (68)",
+        "gospel_acclamation": "Cf. Jean 17, 17b.a",
+        "gospel": "Jean 17, 11b-19"
     },
     "EasterWeekday7Thursday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 22, 30; 23, 6-11",
+        "responsorial_psalm": "Psaume 15 (16)",
+        "gospel_acclamation": "Jean 17, 21",
+        "gospel": "Jean 17, 20-26"
     },
     "EasterWeekday7Friday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 25, 13b-21",
+        "responsorial_psalm": "Psaume 102 (103)",
+        "gospel_acclamation": "Jean 14, 26",
+        "gospel": "Jean 21, 15-19"
     },
     "EasterWeekday7Saturday": {
-        "first_reading": "",
-        "responsorial_psalm": "",
-        "gospel_acclamation": "",
-        "gospel": ""
+        "first_reading": "Actes 28, 16-20.30-31",
+        "responsorial_psalm": "Psaume 10 (11)",
+        "gospel_acclamation": "Cf. Jean 16, 7.13",
+        "gospel": "Jean 21, 20-25"
     }
 }

@@ -3,7 +3,7 @@
         "first_reading": "Joel 2:12-18",
         "responsorial_psalm": "Psalm 51:3-4, 5-6ab, 12-13, 14 and 17",
         "second_reading": "2 Corinthians 5:20-6:2",
-        "gospel_acclamation": "Psalm 95:8",
+        "gospel_acclamation": "Cf. Psalm 95:8ab",
         "gospel": "Matthew 6:1-6, 16-18"
     },
     "ThursdayAfterAshWednesday": {
@@ -15,7 +15,7 @@
     "FridayAfterAshWednesday": {
         "first_reading": "Isaiah 58:1-9a",
         "responsorial_psalm": "Psalm 51:3-4, 5-6ab, 18-19",
-        "gospel_acclamation": "Amos 5:14",
+        "gospel_acclamation": "Cf. Amos 5:14",
         "gospel": "Matthew 9:14-15"
     },
     "SaturdayAfterAshWednesday": {
@@ -63,7 +63,7 @@
     "LentWeekday2Monday": {
         "first_reading": "Daniel 9:4b-10",
         "responsorial_psalm": "Psalm 79:8, 9, 11 and 13",
-        "gospel_acclamation": "John 6:63c, 68c",
+        "gospel_acclamation": "Cf. John 6:63c, 68c",
         "gospel": "Luke 6:36-38"
     },
     "LentWeekday2Tuesday": {
@@ -81,7 +81,7 @@
     "LentWeekday2Thursday": {
         "first_reading": "Jeremiah 17:5-10",
         "responsorial_psalm": "Psalm 1:1-2, 3, 4 and 6",
-        "gospel_acclamation": "Luke 8:15",
+        "gospel_acclamation": "Cf. Luke 8:15",
         "gospel": "Luke 16:19-31"
     },
     "LentWeekday2Friday": {
@@ -99,7 +99,7 @@
     "LentWeekday3Monday": {
         "first_reading": "2 Kings 5:1-15ab",
         "responsorial_psalm": "Psalm 42:2, 3; Psalm 43:3, 4",
-        "gospel_acclamation": "Psalm 130:5, 7",
+        "gospel_acclamation": "Cf. Psalm 130:5, 7",
         "gospel": "Luke 4:24-30"
     },
     "LentWeekday3Tuesday": {
@@ -111,7 +111,7 @@
     "LentWeekday3Wednesday": {
         "first_reading": "Deuteronomy 4:1, 5-9",
         "responsorial_psalm": "Psalm 147:12-13, 15-16, 19-20",
-        "gospel_acclamation": "John 6:63c, 68c",
+        "gospel_acclamation": "Cf. John 6:63c, 68c",
         "gospel": "Matthew 5:17-19"
     },
     "LentWeekday3Thursday": {
@@ -129,13 +129,13 @@
     "LentWeekday3Saturday": {
         "first_reading": "Hosea 6:1-6",
         "responsorial_psalm": "Psalm 51:3-4, 18-19, 20-21ab",
-        "gospel_acclamation": "Psalm 95:8",
+        "gospel_acclamation": "Cf. Psalm 95:8ab",
         "gospel": "Luke 18:9-14"
     },
     "LentWeekday4Monday": {
         "first_reading": "Isaiah 65:17-21",
         "responsorial_psalm": "Psalm 30:2 and 4, 5-6, 11-12a and 13b",
-        "gospel_acclamation": "Amos 5:14",
+        "gospel_acclamation": "Cf. Amos 5:14",
         "gospel": "John 4:43-54"
     },
     "LentWeekday4Tuesday": {
@@ -165,14 +165,28 @@
     "LentWeekday4Saturday": {
         "first_reading": "Jeremiah 11:18-20",
         "responsorial_psalm": "Psalm 7:2-3, 9bc-10, 11-12",
-        "gospel_acclamation": "Luke 8:15",
+        "gospel_acclamation": "Cf. Luke 8:15",
         "gospel": "John 7:40-53"
     },
     "LentWeekday5Monday": {
-        "first_reading": "Daniel 13:1-9, 15-17, 19-30, 33-62|Daniel 13:41c-62",
-        "responsorial_psalm": "Psalm 23:1-3a, 3b-4, 5, 6",
-        "gospel_acclamation": "Ezekiel 33:11",
-        "gospel": "John 8:1-11"
+        "year_a": {
+            "first_reading": "Daniel 13:1-9, 15-17, 19-30, 33-62|Daniel 13:41c-62",
+            "responsorial_psalm": "Psalm 23:1-3a, 3b-4, 5, 6",
+            "gospel_acclamation": "Ezekiel 33:11",
+            "gospel": "John 8:1-11"
+        },
+        "year_b": {
+            "first_reading": "Daniel 13:1-9, 15-17, 19-30, 33-62|Daniel 13:41c-62",
+            "responsorial_psalm": "Psalm 23:1-3a, 3b-4, 5, 6",
+            "gospel_acclamation": "Ezekiel 33:11",
+            "gospel": "John 8:1-11"
+        },
+        "year_c": {
+            "first_reading": "Daniel 13:1-9, 15-17, 19-30, 33-62|Daniel 13:41c-62",
+            "responsorial_psalm": "Psalm 23:1-3a, 3b-4, 5, 6",
+            "gospel_acclamation": "Ezekiel 33:11",
+            "gospel": "John 8:12-20"
+        }
     },
     "LentWeekday5Tuesday": {
         "first_reading": "Numbers 21:4-9",
@@ -183,19 +197,19 @@
     "LentWeekday5Wednesday": {
         "first_reading": "Daniel 3:14-20, 91-92, 95",
         "responsorial_psalm": "Daniel 3:52, 53, 54, 55, 56",
-        "gospel_acclamation": "Luke 8:15",
+        "gospel_acclamation": "Cf. Luke 8:15",
         "gospel": "John 8:31-42"
     },
     "LentWeekday5Thursday": {
         "first_reading": "Genesis 17:3-9",
         "responsorial_psalm": "Psalm 105:4-5, 6-7, 8-9",
-        "gospel_acclamation": "Psalm 95:8",
+        "gospel_acclamation": "Cf. Psalm 95:8ab",
         "gospel": "John 8:51-59"
     },
     "LentWeekday5Friday": {
         "first_reading": "Jeremiah 20:10-13",
         "responsorial_psalm": "Psalm 18:2-3a, 3bc-4, 5-6, 7",
-        "gospel_acclamation": "John 6:63c, 68c",
+        "gospel_acclamation": "Cf. John 6:63c, 68c",
         "gospel": "John 10:31-42"
     },
     "LentWeekday5Saturday": {

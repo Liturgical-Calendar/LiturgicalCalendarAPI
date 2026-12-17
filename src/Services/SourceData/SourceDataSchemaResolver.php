@@ -135,6 +135,11 @@ final class SourceDataSchemaResolver
             // Missal that has no lectionary folder of its own (the editiones typicae) are written.
             [JsonData::LECTIONARY_SAINTS_FILE, LitSchema::LECTIONARY],
 
+            // The sparse per-locale overrides of the rite-level and decrees lectionaries. No route
+            // edits them, but deleting an entry removes its key from them.
+            [JsonData::LECTIONARY_OVERRIDES_FILE, LitSchema::LECTIONARY_OVERRIDES],
+            [JsonData::LECTIONARY_DECREES_OVERRIDES_FILE, LitSchema::LECTIONARY_OVERRIDES],
+
             // The temporale, listed BEFORE the missal structure file below and not merely for
             // symmetry: `{missal_folder}/{missal_folder}.json` widens to `missals/[^/]+/[^/]+\.json`,
             // which also matches `missals/propriumdetempore/propriumdetempore.json`. Without this

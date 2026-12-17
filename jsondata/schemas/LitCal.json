@@ -598,6 +598,12 @@
                     "minimum": 0,
                     "maximum": 4
                 },
+                "readings_source_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "title": "Readings source URL",
+                    "description": "The page with this event's readings on the website of the bishops' conference that follows the requested calendar: the USCCB (bible.usccb.org) for the calendar of the United States and its dioceses, the CEI (chiesacattolica.it) for the calendar of Italy and its dioceses. Present only when the event's date is within the range the site publishes; absent for the General Roman Calendar, for other calendars, and for a vigil Mass whose page the site does not list."
+                },
                 "readings": {
                     "$ref": "./CommonDef.json#/definitions/Readings"
                 },
@@ -813,6 +819,12 @@
                     "minimum": 0,
                     "maximum": 4
                 },
+                "readings_source_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "title": "Readings source URL",
+                    "description": "The page with this event's readings on the website of the bishops' conference that follows the requested calendar: the USCCB (bible.usccb.org) for the calendar of the United States and its dioceses, the CEI (chiesacattolica.it) for the calendar of Italy and its dioceses. Present only when the event's date is within the range the site publishes; absent for the General Roman Calendar, for other calendars, and for a vigil Mass whose page the site does not list."
+                },
                 "readings": {
                     "$ref": "./CommonDef.json#/definitions/Readings"
                 },
@@ -943,6 +955,12 @@
                 "corpus_christi": {
                     "$ref": "./CommonDef.json#/definitions/CorpusChristi"
                 },
+                "assumption": {
+                    "$ref": "./CommonDef.json#/definitions/SundayTransfer"
+                },
+                "all_saints": {
+                    "$ref": "./CommonDef.json#/definitions/SundayTransfer"
+                },
                 "locale": {
                     "$ref": "./CommonDef.json#/definitions/Locale"
                 },
@@ -1006,6 +1024,12 @@
                 },
                 "corpus_christi": {
                     "$ref": "./CommonDef.json#/definitions/CorpusChristi"
+                },
+                "assumption": {
+                    "$ref": "./CommonDef.json#/definitions/SundayTransfer"
+                },
+                "all_saints": {
+                    "$ref": "./CommonDef.json#/definitions/SundayTransfer"
                 },
                 "locale": {
                     "$ref": "./CommonDef.json#/definitions/Locale"
@@ -1074,6 +1098,12 @@
                 },
                 "corpus_christi": {
                     "$ref": "./CommonDef.json#/definitions/CorpusChristi"
+                },
+                "assumption": {
+                    "$ref": "./CommonDef.json#/definitions/SundayTransfer"
+                },
+                "all_saints": {
+                    "$ref": "./CommonDef.json#/definitions/SundayTransfer"
                 },
                 "locale": {
                     "$ref": "./CommonDef.json#/definitions/Locale"

@@ -32,6 +32,9 @@
         "settings": {
             "$ref": "#/definitions/Settings"
         },
+        "settings_history": {
+            "$ref": "./CommonDef.json#/definitions/NationalSettingsHistory"
+        },
         "metadata": {
             "$ref": "#/definitions/NationalCalendarMetadata"
         },
@@ -123,9 +126,7 @@
                             "$ref": "./CommonDef.json#/definitions/LitCommon"
                         },
                         "strtotime": {
-                            "type": "string",
-                            "description": "supports PHP strtotime string format",
-                            "minLength": 1
+                            "$ref": "./CommonDef.json#/definitions/MobileDate"
                         },
                         "name": {
                             "type": "string",
@@ -377,6 +378,10 @@
                         },
                         "name": {
                             "type": "string"
+                        },
+                        "name_key": {
+                            "$ref": "./CommonDef.json#/definitions/EventKey",
+                            "description": "The key, in the calendar's i18n files, of the name this row gives the event, when it is not the event_key. Lets two rows for one event carry different names in different years."
                         }
                     },
                     "required": [

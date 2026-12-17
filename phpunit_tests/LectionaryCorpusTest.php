@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LiturgicalCalendar\Tests;
 
 use LiturgicalCalendar\Api\Enum\LitSchema;
+use LiturgicalCalendar\Api\Models\Lectionary\LectionaryOverrides;
 use LiturgicalCalendar\Api\Router;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\TestCase;
@@ -19,6 +20,9 @@ use Swaggest\JsonSchema\Schema;
  * It asserts *structure*, deliberately not completeness. 85% of entries carry at least one empty-string
  * reading, and `Lectionary.json` admits them on purpose — filling them in is #712. A green here means
  * the structure is in place, which is exactly what the inventory item's label says.
+ *
+ * The sparse `overrides/{locale}.json` files (#1126) are validated against their own schema, and are left out
+ * of the key comparison: carrying only some keys is what they are for.
  *
  * One cross-file invariant is asserted on top of that: within a single lectionary folder, every locale
  * file must carry the same `event_key` SET. Validating each file in isolation cannot see a key that one
@@ -64,6 +68,11 @@ final class LectionaryCorpusTest extends TestCase
         return $found;
     }
 
+    private static function isOverrides(string $file): bool
+    {
+        return LectionaryOverrides::FOLDER === basename(dirname($file));
+    }
+
     public function testTheCorpusIsFound(): void
     {
         $this->assertGreaterThan(90, count(self::lectionaryFiles()), 'expected around 95 lectionary files');
@@ -71,8 +80,9 @@ final class LectionaryCorpusTest extends TestCase
 
     public function testEveryLectionaryFileValidatesAgainstTheLectionarySchema(): void
     {
-        $schema   = Schema::import(LitSchema::LECTIONARY->path());
-        $failures = [];
+        $schema    = Schema::import(LitSchema::LECTIONARY->path());
+        $overrides = Schema::import(LitSchema::LECTIONARY_OVERRIDES->path());
+        $failures  = [];
 
         foreach (self::lectionaryFiles() as $file) {
             $contents = file_get_contents($file);
@@ -82,7 +92,7 @@ final class LectionaryCorpusTest extends TestCase
             $short = basename(dirname($file)) . '/' . basename($file);
 
             try {
-                $schema->in($data);
+                ( self::isOverrides($file) ? $overrides : $schema )->in($data);
             } catch (\Throwable $e) {
                 $failures[] = $short . ': ' . $e->getMessage();
             }
@@ -107,6 +117,9 @@ final class LectionaryCorpusTest extends TestCase
         $folders = [];
 
         foreach (self::lectionaryFiles() as $file) {
+            if (self::isOverrides($file)) {
+                continue;
+            }
             $contents = file_get_contents($file);
             $this->assertIsString($contents, "could not read {$file}");
 
@@ -287,5 +300,83 @@ final class LectionaryCorpusTest extends TestCase
             $failures,
             "Lectionary entries repeat one Mass's readings for both the vigil and the day:\n" . implode("\n", $failures)
         );
+    }
+
+    /**
+     * The English, Italian and French sanctorale must name the same gospel book for each celebration.
+     *
+     * Verse numbering can legitimately differ between translations, but the book cannot. St Justin Martyr's
+     * English gospel was `Mark 12:1-12`, the Monday of week 9, while every other locale had his proper
+     * Matthew 5:13-19 (#1098). Entries with an empty or unrecognised gospel are skipped; the comparison count
+     * is asserted so the guard cannot go green by comparing nothing.
+     */
+    public function testTheSanctoraleGospelsNameTheSameBookInEveryLocale(): void
+    {
+        $books  = [
+            'Matthew'  => 'Mt',
+            'Mark'     => 'Mk',
+            'Luke'     => 'Lk',
+            'John'     => 'Jn',
+            'Matteo'   => 'Mt',
+            'Marco'    => 'Mk',
+            'Luca'     => 'Lk',
+            'Giovanni' => 'Jn',
+            'Matthieu' => 'Mt',
+            'Marc'     => 'Mk',
+            'Luc'      => 'Lk',
+            'Jean'     => 'Jn',
+        ];
+        $bookOf = static function (mixed $gospel) use ($books): ?string {
+            if (!is_string($gospel) || 1 !== preg_match('/^\s*(\p{L}+)\s/u', $gospel, $m)) {
+                return null;
+            }
+            return $books[$m[1]] ?? null;
+        };
+
+        $folder = dirname(__DIR__) . '/jsondata/sourcedata/rite/roman/lectionary/sanctorum/';
+        /** @var array<string, array<string, mixed>> $byLocale */
+        $byLocale = [];
+        foreach (['en', 'it', 'fr'] as $locale) {
+            $contents = file_get_contents($folder . $locale . '.json');
+            $this->assertIsString($contents);
+            /** @var array<string, mixed> $data */
+            $data              = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+            $byLocale[$locale] = $data;
+        }
+
+        $failures = [];
+        $compared = 0;
+        // An entry whose gospel depends on the Sunday cycle (the Transfiguration) is compared year by year.
+        $blocks = static function (mixed $entry): array {
+            if (!is_array($entry)) {
+                return [];
+            }
+            if (isset($entry['year_a'], $entry['year_b'], $entry['year_c'])) {
+                return ['/year_a' => $entry['year_a'], '/year_b' => $entry['year_b'], '/year_c' => $entry['year_c']];
+            }
+            return ['' => $entry];
+        };
+        foreach ($byLocale['en'] as $key => $entry) {
+            foreach ($blocks($entry) as $path => $block) {
+                $english = is_array($block) ? $bookOf($block['gospel'] ?? null) : null;
+                if (null === $english) {
+                    continue;
+                }
+                foreach (['it', 'fr'] as $locale) {
+                    $other = $blocks($byLocale[$locale][$key] ?? null)[$path] ?? null;
+                    $book  = is_array($other) ? $bookOf($other['gospel'] ?? null) : null;
+                    if (null === $book) {
+                        continue;
+                    }
+                    $compared++;
+                    if ($book !== $english) {
+                        $failures[] = sprintf('%s%s: en names %s, %s names %s', $key, $path, $english, $locale, $book);
+                    }
+                }
+            }
+        }
+
+        $this->assertGreaterThan(100, $compared, 'The sanctorale gospels must actually be compared.');
+        $this->assertSame([], $failures, "Sanctorale gospels that disagree on the book:\n" . implode("\n", $failures));
     }
 }

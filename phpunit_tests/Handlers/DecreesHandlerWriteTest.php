@@ -330,10 +330,14 @@ final class DecreesHandlerWriteTest extends AbstractHandlerTestCase
         ( new DecreesHandler(['StTest_Create']) )->handle(
             $this->requestFor('PUT', '/decrees/StTest_Create', ['Accept-Language' => 'en'], self::createNewPayload())
         );
+        $overrides = JsonData::LECTIONARY_DECREES_FOLDER->path() . '/overrides';
+        mkdir($overrides);
+        file_put_contents($overrides . '/en_US.json', '{"StTest":{"gospel":"x"}}');
         $resp = ( new DecreesHandler(['StTest_Create']) )->handle(
             $this->requestFor('DELETE', '/decrees/StTest_Create', ['Accept-Language' => 'en'])
         );
         self::assertSame(200, $resp->getStatusCode());
+        self::assertSame('{}', trim((string) file_get_contents($overrides . '/en_US.json')));
 
         $db = json_decode((string) file_get_contents(JsonData::DECREES_FILE->path()), true);
         self::assertNotContains('StTest_Create', array_column($db, 'decree_id'));
@@ -366,6 +370,7 @@ final class DecreesHandlerWriteTest extends AbstractHandlerTestCase
                 'event_key' => 'StTest',
                 'common'    => ['Proper'],
                 'calendar'  => 'GENERAL ROMAN',
+                'gender'    => 'feminine',
             ],
             'metadata'         => [
                 'action'     => 'makeDoctor',
@@ -614,6 +619,58 @@ final class DecreesHandlerWriteTest extends AbstractHandlerTestCase
 
         $lectEn = json_decode((string) file_get_contents(strtr(JsonData::LECTIONARY_DECREES_FILE->path(), ['{locale}' => 'en'])), true);
         self::assertSame('Exodus 1:1', $lectEn['StTest']['first_reading'], 'Lectionary readings must be updated after PATCH');
+    }
+
+    /**
+     * A by-cycle set holds its citations one level down, under `year_a` / `year_b` / `year_c`.
+     * The single-decree GET used to look only at direct string properties, so it dropped such
+     * a locale from `readings`, and the editor could not prefill what had just been stored.
+     */
+    public function testSingleGetReturnsByCycleReadingsAfterPatch(): void
+    {
+        ( new DecreesHandler(['StTest_Create']) )->handle(
+            $this->requestFor('PUT', '/decrees/StTest_Create', ['Accept-Language' => 'en'], self::createNewPayload())
+        );
+
+        $year              = static fn (string $gospel): array => [
+            'first_reading'      => 'Genesis 1:1',
+            'responsorial_psalm' => 'Psalm 1',
+            'gospel_acclamation' => 'John 1:1',
+            'gospel'             => $gospel,
+        ];
+        $patch             = self::createNewPayload();
+        $patch['readings'] = [
+            'en' => ['year_a' => $year('Matthew 5:1-12'), 'year_b' => $year('Mark 1:1-8'), 'year_c' => $year('Luke 6:20-26')],
+        ];
+        $resp              = ( new DecreesHandler(['StTest_Create']) )->handle(
+            $this->requestFor('PATCH', '/decrees/StTest_Create', ['Accept-Language' => 'en'], $patch)
+        );
+        self::assertSame(200, $resp->getStatusCode());
+
+        $resp = ( new DecreesHandler(['StTest_Create']) )->handle(
+            $this->requestFor('GET', '/decrees/StTest_Create', ['Accept-Language' => 'en'])
+        );
+        $body = json_decode((string) $resp->getBody(), true);
+        self::assertIsArray($body);
+        self::assertArrayHasKey('en', $body['readings'], 'A by-cycle set must not be dropped from the single-decree readings');
+        self::assertSame('Mark 1:1-8', $body['readings']['en']['year_b']['gospel']);
+    }
+
+    /**
+     * The calendar resolves a decreed event's readings with getReadingsForDecreedEvent(), which builds
+     * only a ferial or festive set (per cycle, when the set is by cycle). A vigil pair would be stored and
+     * then break the calendar, so the write must refuse it.
+     */
+    public function testPutWithVigilReadingsIsRejected(): void
+    {
+        $set                 = self::createNewPayload()['readings']['en'];
+        $payload             = self::createNewPayload();
+        $payload['readings'] = ['en' => ['vigil' => $set, 'day' => $set]];
+        $this->expectException(ValidationException::class);
+        $this->expectExceptionMessageMatches('/schema validation/i');
+        ( new DecreesHandler(['StTest_Create']) )->handle(
+            $this->requestFor('PUT', '/decrees/StTest_Create', ['Accept-Language' => 'en'], $payload)
+        );
     }
 
     // -----------------------------------------------------------------------

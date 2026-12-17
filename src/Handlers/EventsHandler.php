@@ -680,19 +680,19 @@ final class EventsHandler extends AbstractHandler
                         $event = LiturgicalEventMobile::fromObject($litCalItem->liturgical_event);
                         self::$liturgicalEvents->addEvent($event);
                     } elseif ($litCalItem->liturgical_event instanceof LitCalItemSetPropertyGrade) {
-                        $existingLiturgicalEvent = self::$liturgicalEvents->getEvent($litCalItem->liturgical_event->event_key);
+                        $existingLiturgicalEvent = self::catalogEvent($litCalItem->liturgical_event->event_key);
                         if (null === $existingLiturgicalEvent) {
                             throw new \RuntimeException('“The goat that was sent away presented a type of Him who takes away the sins of men.” – Justin Martyr');
                         }
                         $existingLiturgicalEvent->applyGrade($litCalItem->liturgical_event->grade);
                     } elseif ($litCalItem->liturgical_event instanceof LitCalItemSetPropertyName) {
-                        $existingLiturgicalEvent = self::$liturgicalEvents->getEvent($litCalItem->liturgical_event->event_key);
+                        $existingLiturgicalEvent = self::catalogEvent($litCalItem->liturgical_event->event_key);
                         if (null === $existingLiturgicalEvent) {
                             throw new \RuntimeException('No dove on this ark, did Noah already set it out?');
                         }
                         $existingLiturgicalEvent->applyName($litCalItem->liturgical_event->name);
                     } elseif ($litCalItem->liturgical_event instanceof LitCalItemMakePatron) {
-                        $existingLiturgicalEvent = self::$liturgicalEvents->getEvent($litCalItem->liturgical_event->event_key);
+                        $existingLiturgicalEvent = self::catalogEvent($litCalItem->liturgical_event->event_key);
                         if (null === $existingLiturgicalEvent) {
                             throw new \RuntimeException('“Son, why have you done this to us? Your father and I have been looking for you with great anxiety.” – Luke 2:48');
                         }
@@ -726,19 +726,19 @@ final class EventsHandler extends AbstractHandler
                     $litCalItem->setName($NationalCalendarI18nData[$key]);
                     self::$liturgicalEvents->addEvent(LiturgicalEventMobile::fromObject($litCalItem->liturgical_event));
                 } elseif ($litCalItem->liturgical_event instanceof LitCalItemSetPropertyName) {
-                    $existingLiturgicalEvent = self::$liturgicalEvents->getEvent($key);
+                    $existingLiturgicalEvent = self::catalogEvent($key);
                     if (null === $existingLiturgicalEvent) {
                         throw new \RuntimeException("Unknown event key '{$key}' when setting name from National calendar");
                     }
                     $existingLiturgicalEvent->applyName($NationalCalendarI18nData[$key]);
                 } elseif ($litCalItem->liturgical_event instanceof LitCalItemSetPropertyGrade) {
-                    $existingLiturgicalEvent = self::$liturgicalEvents->getEvent($key);
+                    $existingLiturgicalEvent = self::catalogEvent($key);
                     if (null === $existingLiturgicalEvent) {
                         throw new \RuntimeException("Unknown event key '{$key}' when setting grade from National calendar");
                     }
                     $existingLiturgicalEvent->applyGrade($litCalItem->liturgical_event->grade);
                 } elseif ($litCalItem->liturgical_event instanceof LitCalItemMakePatron) {
-                    $existingLiturgicalEvent = self::$liturgicalEvents->getEvent($key);
+                    $existingLiturgicalEvent = self::catalogEvent($key);
                     if (null === $existingLiturgicalEvent) {
                         throw new \RuntimeException('Rising very early before dawn, he left and went off to a deserted place, where he prayed. Simon and those who were with him pursued him and on finding him said, “Everyone is looking for you.” - Mark 1:35-37');
                     }
@@ -751,6 +751,18 @@ final class EventsHandler extends AbstractHandler
                 }
             }
         }
+    }
+
+    /**
+     * The catalog entry of an event, whether of the sanctorale or of the temporale.
+     *
+     * A national calendar can change the rank or the name of a temporale event too: the Immaculate Heart of Mary was an
+     * obligatory memorial in Poland before it was in the General Roman Calendar.
+     */
+    private static function catalogEvent(string $eventKey): ?LiturgicalEventAbstract
+    {
+        return self::$liturgicalEvents->getEvent($eventKey)
+            ?? array_find(self::$temporaleEvents, static fn (LiturgicalEventTemporale $event): bool => $event->event_key === $eventKey);
     }
 
     /**

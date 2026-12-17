@@ -3,6 +3,7 @@
 namespace LiturgicalCalendar\Api\Models\Lectionary;
 
 use LiturgicalCalendar\Api\Enum\JsonData;
+use LiturgicalCalendar\Api\Services\SupportedLocales;
 
 /**
  * @phpstan-import-type ReadingsFerialArray from ReadingsMap
@@ -14,6 +15,7 @@ use LiturgicalCalendar\Api\Enum\JsonData;
  * @phpstan-import-type ReadingsEasterVigilArray from ReadingsMap
  * @phpstan-import-type ReadingsWithEveningArray from ReadingsMap
  * @phpstan-import-type ReadingsSeasonalArray from ReadingsMap
+ * @phpstan-import-type ReadingsByCycleArray from ReadingsMap
  */
 final class ReadingsGeneralRoman
 {
@@ -29,7 +31,12 @@ final class ReadingsGeneralRoman
     private ReadingsMap $weekdaysLent;
     private ReadingsMap $decreeReadings;
 
-    public function __construct(string $locale)
+    /**
+     * @param string $locale The language of the base lectionary files, e.g. `it`.
+     * @param string|null $overridesLocale The full locale of the calendar, e.g. `it_IT`: where a section has a sparse
+     *                                     file for it, its citations replace those of the base ({@see LectionaryOverrides}).
+     */
+    public function __construct(private readonly string $locale, private readonly ?string $overridesLocale = null)
     {
         $filesToLoad = [
             'sanctorale'               => strtr(
@@ -78,9 +85,30 @@ final class ReadingsGeneralRoman
             )
         ];
 
+        $isOfficial = SupportedLocales::isOfficial($locale);
+
         foreach ($filesToLoad as $key => $file) {
-            $this->{$key} = ReadingsMap::fromFile($file, $locale);
+            if (false === $isOfficial && false === is_file($file)) {
+                // A language still being worked on may have no lectionary yet: its calendar has blank readings,
+                // as it does for a missing entry ({@see ReadingsMap::getReadings()}).
+                $this->{$key} = new ReadingsMap();
+                $this->{$key}->setLocale($locale);
+                continue;
+            }
+            $this->{$key} = ReadingsMap::fromFile(
+                $file,
+                $locale,
+                null === $overridesLocale ? null : LectionaryOverrides::fileFor($file, $overridesLocale)
+            );
         }
+    }
+
+    /**
+     * Whether these are the readings of the given language and overrides locale.
+     */
+    public function isFor(string $locale, ?string $overridesLocale): bool
+    {
+        return $this->locale === $locale && $this->overridesLocale === $overridesLocale;
     }
 
     /**
@@ -119,11 +147,12 @@ final class ReadingsGeneralRoman
      * Retrieves the readings for the specified offset during weekdays of Advent.
      *
      * @param string $offset The offset to retrieve the readings for.
+     * @param string|null $sundayCycle 'A', 'B' or 'C': resolves an entry whose readings depend on the Sunday cycle.
      * @return ReadingsAbstract The readings associated with the specified offset.
      */
-    public function getWeekdaysAdventReadings(string $offset): ReadingsAbstract
+    public function getWeekdaysAdventReadings(string $offset, ?string $sundayCycle = null): ReadingsAbstract
     {
-        $readings = $this->weekdaysAdvent->getReadings($offset);
+        $readings = $this->weekdaysAdvent->getReadings($offset, $sundayCycle);
 
         if (false === $readings instanceof ReadingsAbstract) {
             throw new \UnexpectedValueException('The readings for weekdays of Advent are expected to be an instance that extends ReadingsAbstract');
@@ -136,11 +165,12 @@ final class ReadingsGeneralRoman
      * Retrieves the readings for the specified offset during weekdays of Christmas.
      *
      * @param string $offset The offset to retrieve the readings for.
+     * @param string|null $sundayCycle 'A', 'B' or 'C': resolves an entry whose readings depend on the Sunday cycle.
      * @return ReadingsAbstract The readings associated with the specified offset.
      */
-    public function getWeekdaysChristmasReadings(string $offset): ReadingsAbstract
+    public function getWeekdaysChristmasReadings(string $offset, ?string $sundayCycle = null): ReadingsAbstract
     {
-        $readings = $this->weekdaysChristmas->getReadings($offset);
+        $readings = $this->weekdaysChristmas->getReadings($offset, $sundayCycle);
         if (false === $readings instanceof ReadingsAbstract) {
             throw new \UnexpectedValueException('The readings for weekdays of Christmas are expected to be an instance that extends ReadingsAbstract');
         }
@@ -151,11 +181,12 @@ final class ReadingsGeneralRoman
      * Retrieves the readings for the specified offset during weekdays of Lent.
      *
      * @param string $offset The offset to retrieve the readings for.
+     * @param string|null $sundayCycle 'A', 'B' or 'C': resolves an entry whose readings depend on the Sunday cycle.
      * @return ReadingsAbstract The readings associated with the specified offset.
      */
-    public function getWeekdaysLentReadings(string $offset): ReadingsAbstract
+    public function getWeekdaysLentReadings(string $offset, ?string $sundayCycle = null): ReadingsAbstract
     {
-        $readings = $this->weekdaysLent->getReadings($offset);
+        $readings = $this->weekdaysLent->getReadings($offset, $sundayCycle);
         if (false === $readings instanceof ReadingsAbstract) {
             throw new \UnexpectedValueException('The readings for weekdays of Lent are expected to be an instance that extends ReadingsAbstract');
         }
@@ -166,11 +197,12 @@ final class ReadingsGeneralRoman
      * Retrieves the readings for the specified offset during weekdays of Easter.
      *
      * @param string $offset The offset to retrieve the readings for.
+     * @param string|null $sundayCycle 'A', 'B' or 'C': resolves an entry whose readings depend on the Sunday cycle.
      * @return ReadingsAbstract The readings associated with the specified offset.
      */
-    public function getWeekdaysEasterReadings(string $offset): ReadingsAbstract
+    public function getWeekdaysEasterReadings(string $offset, ?string $sundayCycle = null): ReadingsAbstract
     {
-        $readings = $this->weekdaysEaster->getReadings($offset);
+        $readings = $this->weekdaysEaster->getReadings($offset, $sundayCycle);
         if (false === $readings instanceof ReadingsAbstract) {
             throw new \UnexpectedValueException('The readings for weekdays of Easter are expected to be an instance that extends ReadingsAbstract');
         }
@@ -199,11 +231,12 @@ final class ReadingsGeneralRoman
      * and is of type ReadingsMultipleSchemas.
      *
      * @param string $offset The offset to retrieve the readings for.
+     * @param string|null $sundayCycle 'A', 'B' or 'C': resolves an entry whose readings depend on the Sunday cycle (the Transfiguration).
      * @return ReadingsAbstract|ReadingsSeasonal|ReadingsMultipleSchemas The readings for the specified sanctorale offset.
      */
-    public function getSanctoraleReadings(string $offset): ReadingsAbstract|ReadingsSeasonal|ReadingsMultipleSchemas
+    public function getSanctoraleReadings(string $offset, ?string $sundayCycle = null): ReadingsAbstract|ReadingsSeasonal|ReadingsMultipleSchemas
     {
-        $readings = $this->sanctorale->getReadings($offset);
+        $readings = $this->sanctorale->getReadings($offset, $sundayCycle);
 
         if (
             false === $readings instanceof ReadingsAbstract
@@ -214,6 +247,35 @@ final class ReadingsGeneralRoman
         }
 
         return $readings;
+    }
+
+    /**
+     * Retrieves the vigil Mass readings of an event whose lectionary entry has its own vigil.
+     *
+     * The getters for the Sunday cycles and the sanctorale return only the day Mass of an entry
+     * that has a vigil (Pentecost; NativityJohnBaptist, StsPeterPaulAp, Assumption), so the vigil
+     * Mass created from that event cannot recover its own readings from the event. This returns
+     * them, but only from the entry whose day Mass is the very object `$dayReadings` is: an event
+     * whose readings came from somewhere else (a national decree, the Ambrosian placeholders, a
+     * different cycle) is never paired with a vigil it does not belong to.
+     *
+     * @param string $offset The event key of the event whose vigil Mass is being created.
+     * @param object $dayReadings The readings already set on that event.
+     * @return ReadingsFestive|null The vigil readings, or null when the entry has none of its own.
+     */
+    public function getVigilReadingsFor(string $offset, object $dayReadings): ?ReadingsFestive
+    {
+        foreach ([$this->sanctorale, $this->sundaysSolemnitiesCycleA, $this->sundaysSolemnitiesCycleB, $this->sundaysSolemnitiesCycleC] as $map) {
+            if (false === $map->offsetExists($offset)) {
+                continue;
+            }
+            $entry = $map[$offset];
+            if ($entry instanceof ReadingsFestiveWithVigil && $entry->day === $dayReadings) {
+                return $entry->vigil;
+            }
+        }
+
+        return null;
     }
 
     /**
@@ -228,7 +290,7 @@ final class ReadingsGeneralRoman
     }
 
     /**
-     * @param array<string,ReadingsFerialArray|ReadingsFestiveArray|ReadingsFestiveWithVigilArray|ReadingsSeasonalArray|ReadingsMultipleSchemasArray> $readings
+     * @param array<string,ReadingsFerialArray|ReadingsFestiveArray|ReadingsFestiveWithVigilArray|ReadingsSeasonalArray|ReadingsMultipleSchemasArray|ReadingsByCycleArray> $readings
      */
     public function addSanctoraleReadings(array $readings): void
     {
@@ -246,14 +308,53 @@ final class ReadingsGeneralRoman
     }
 
     /**
+     * Whether the given readings are one year of the decrees lectionary's by-cycle entry for the event.
+     *
+     * True only when the event still carries the set the decree gave it for some year of the Sunday cycle,
+     * compared by identity: readings a national or diocesan lectionary set in its place are never matched,
+     * so a caller can re-pick the year without overriding them.
+     *
+     * @param string $offset The event key.
+     * @param object $readings The readings the event currently carries.
+     */
+    public function isDecreeCycleReadings(string $offset, object $readings): bool
+    {
+        if (false === $this->decreeReadings->offsetExists($offset)) {
+            return false;
+        }
+        $entry = $this->decreeReadings[$offset];
+        if (false === $entry instanceof ReadingsByCycle) {
+            return false;
+        }
+        return $readings === $entry->year_a || $readings === $entry->year_b || $readings === $entry->year_c;
+    }
+
+    /**
+     * Whether an event created by a decree has to do without readings of its own, so that it is referred to the Common.
+     *
+     * Only a language still being worked on may lack an entry. An official one promises complete data, so for it
+     * this is always false and {@see self::getReadingsForDecreedEvent()} reports the gap.
+     *
+     * @param string $offset The event key.
+     */
+    public function lacksDecreeReadings(string $offset): bool
+    {
+        return false === $this->decreeReadings->offsetExists($offset) && false === SupportedLocales::isOfficial($this->locale);
+    }
+
+    /**
      * Retrieves the readings for a decreed event.
      *
+     * The decrees lectionary is validated by the same `SourceReadings` as every other lectionary file, so an entry
+     * may depend on the year of the Sunday cycle (`ReadingsByCycle`); the cycle of the event's date resolves it.
+     *
      * @param string $offset The offset to retrieve the readings for.
+     * @param string|null $sundayCycle 'A', 'B' or 'C': the Sunday cycle of the liturgical year the event falls in.
      * @return ReadingsAbstract The readings for the specified decreed event.
      */
-    public function getReadingsForDecreedEvent(string $offset): ReadingsAbstract
+    public function getReadingsForDecreedEvent(string $offset, ?string $sundayCycle = null): ReadingsAbstract
     {
-        $readings = $this->decreeReadings->getReadings($offset);
+        $readings = $this->decreeReadings->getReadings($offset, $sundayCycle);
 
         if (false === $readings instanceof ReadingsAbstract) {
             throw new \UnexpectedValueException('The readings for decreed events are expected to be an instance that extends ReadingsAbstract');

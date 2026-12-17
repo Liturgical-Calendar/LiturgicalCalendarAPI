@@ -194,8 +194,10 @@ final class LiturgicalEventCollection
         $this->suppressedEvents          = new SuppressedEventsMap();
         $this->reinstatedEvents          = new ReinstatedEventsMap();
         $this->Messages                  = [];
-        if (!isset(self::$lectionary)) {
-            self::$lectionary = new ReadingsGeneralRoman(LitLocale::$PRIMARY_LANGUAGE);
+        // Kept for the process, but only while the locale is the same: another one has other citations.
+        $overridesLocale = $this->CalendarParams->lectionaryOverridesLocale();
+        if (!isset(self::$lectionary) || !self::$lectionary->isFor(LitLocale::$PRIMARY_LANGUAGE, $overridesLocale)) {
+            self::$lectionary = new ReadingsGeneralRoman(LitLocale::$PRIMARY_LANGUAGE, $overridesLocale);
         }
     }
 
@@ -287,7 +289,7 @@ final class LiturgicalEventCollection
             $this->weekdaysChristmas->addEvent($litEvent);
         } elseif (str_starts_with($key, 'DayAfterEpiphany')) {
             $this->weekdaysEpiphany->addEvent($litEvent);
-        } elseif (str_starts_with($key, 'LentWeekday')) {
+        } elseif (str_starts_with($key, 'LentWeekday') || preg_match('/^(Thursday|Friday|Saturday)AfterAshWednesday$/', $key) === 1) {
             $this->weekdaysLent->addEvent($litEvent);
         } elseif (str_starts_with($key, 'EasterWeekday')) {
             $this->weekdaysEaster->addEvent($litEvent);
@@ -772,7 +774,7 @@ final class LiturgicalEventCollection
      * solemnities collection and removed from feasts or memorials if necessary. If the new grade is
      * FEAST, it is moved to the feasts collection from solemnities or memorials. If the new grade is
      * MEMORIAL, it is added to the memorials collection and removed from solemnities or feasts if
-     * needed.
+     * needed. If the new grade is below MEMORIAL, it is removed from the memorials collection.
      *
      * @param string $key The key associated with the liturgical event.
      * @param LitGrade $newGradeValue The new grade of the liturgical event.
@@ -809,6 +811,8 @@ final class LiturgicalEventCollection
             } elseif ($oldGradeValue->value > LitGrade::MEMORIAL->value) {
                 $this->feasts->removeEvent($key);
             }
+        } elseif ($this->memorials->hasKey($key)) {
+            $this->memorials->removeEvent($key);
         }
     }
 
@@ -941,6 +945,23 @@ final class LiturgicalEventCollection
             $event = $this->liturgicalEvents->getEvent($key);
             $this->suppressedEvents->addEvent($event);
             $this->liturgicalEvents->removeEvent($key);
+        }
+    }
+
+    /**
+     * Removes a liturgical event from the solemnities, feasts and memorials, without removing it from the calendar.
+     *
+     * To be used before an event is replaced by another with the same key: {@see LiturgicalEventCollection::addLiturgicalEvent()}
+     * files the new one by its own grade, and would otherwise leave the old one on record on its old day.
+     *
+     * @param string $key The key of the liturgical event.
+     */
+    public function forgetRankOfLiturgicalEvent(string $key): void
+    {
+        foreach ([$this->solemnities, $this->feastsLord, $this->feasts, $this->memorials] as $rankedEvents) {
+            if ($rankedEvents->hasKey($key)) {
+                $rankedEvents->removeEvent($key);
+            }
         }
     }
 
@@ -1090,9 +1111,11 @@ final class LiturgicalEventCollection
      * Holy Days of Obligation are defined in Can. 1246 of the Code of Canon Law but can be adapted based on local episcopal conference decisions
      * (and even on a more local level such as diocesan concessions).
      *
+     * @param array<string,bool>|null $holyDaysFromAdvent The holy days of obligation from the First Sunday of Advent, when the next
+     *                                                    liturgical year begins, if they can differ from those of the requested year.
      * @return void
      */
-    public function setSeasonsAndHolyDaysOfObligation(): void
+    public function setSeasonsAndHolyDaysOfObligation(?array $holyDaysFromAdvent = null): void
     {
         $Advent1      = $this->liturgicalEvents->getEvent('Advent1');
         $Christmas    = $this->liturgicalEvents->getEvent('Christmas');
@@ -1108,6 +1131,7 @@ final class LiturgicalEventCollection
 
         // Since we are filtering for true values only, we can just take the keys of the resulting array
         $HolyDaysofObligation = array_keys(array_filter($this->CalendarParams->HolyDaysOfObligation));
+        $holyDaysFromAdvent   = null === $holyDaysFromAdvent ? $HolyDaysofObligation : array_keys(array_filter($holyDaysFromAdvent));
 
         // DEFINE LITURGICAL SEASONS and set HDOB markers
         foreach ($this->liturgicalEvents as $litEvent) {
@@ -1133,7 +1157,7 @@ final class LiturgicalEventCollection
                 $litEvent->liturgical_season = LitSeason::ORDINARY_TIME;
             }
 
-            if (in_array($litEvent->event_key, $HolyDaysofObligation)) {
+            if (in_array($litEvent->event_key, $litEvent->date >= $Advent1->date ? $holyDaysFromAdvent : $HolyDaysofObligation, true)) {
                 $litEvent->holy_day_of_obligation = true;
             }
         }
@@ -1226,6 +1250,27 @@ final class LiturgicalEventCollection
     }
 
     /**
+     * The year of the Sunday cycle (A, B or C) of the liturgical year a date falls in.
+     *
+     * The liturgical year begins on the First Sunday of Advent, so a date before it belongs to the cycle of the
+     * previous civil year, and a date from it onward to the next. Weekday and sanctorale readings that depend on
+     * the Sunday cycle ({@see \LiturgicalCalendar\Api\Models\Lectionary\ReadingsByCycle}) are resolved with it.
+     *
+     * @param DateTime $date The date of the liturgical event.
+     * @return string 'A', 'B' or 'C'
+     */
+    public function sundayCycleFor(DateTime $date): string
+    {
+        $firstSundayOfAdvent = $this->liturgicalEvents->getEvent('Advent1');
+        if (null === $firstSundayOfAdvent) {
+            throw new \Exception('we would not expect the first Sunday of Advent to be null');
+        }
+        return $date < $firstSundayOfAdvent->date
+            ? self::SUNDAY_CYCLE[( $this->CalendarParams->Year - 1 ) % 3]
+            : self::SUNDAY_CYCLE[$this->CalendarParams->Year % 3];
+    }
+
+    /**
      * Sets the festive and ferial year cycles, and vigil masses (where applicable) for each liturgical event in the collection.
      * Also sets the Lectionary readings for each event based on its cycle (and liturgical grade etc.).
      *
@@ -1249,7 +1294,7 @@ final class LiturgicalEventCollection
                     // weekdays of Advent, Christmas, Lent and Easter don't follow a cycle
                     $weekdayCycle              = self::WEEKDAY_CYCLE[( $this->CalendarParams->Year - 1 ) % 2];
                     $litEvent->liturgical_year = $this->T['YEAR'] . ' ' . $weekdayCycle;
-                    $readings                  = self::$lectionary->getCycle($weekdayCycle)->getReadings($litEvent->event_key);
+                    $readings                  = self::$lectionary->getCycle($weekdayCycle)->getReadings($litEvent->event_key, $this->sundayCycleFor($litEvent->date));
                     if ($readings instanceof ReadingsSeasonal) {
                         throw new \Exception('we would not expect a readings object from the Sundays and Solemnities of Ordinary Time to be of type seasonal');
                     }
@@ -1258,29 +1303,18 @@ final class LiturgicalEventCollection
                     // However we do need to set the lectionary readings for weekdays of Advent, Christmas, Lent and Easter
                     $this->inWeekdaysAdvent($litEvent->date)
                 ) {
-                    $litEvent->setReadings(self::$lectionary->getWeekdaysAdventReadings($litEvent->event_key));
+                    $litEvent->setReadings(self::$lectionary->getWeekdaysAdventReadings($litEvent->event_key, $this->sundayCycleFor($litEvent->date)));
                 } elseif ($this->inWeekdaysChristmas($litEvent->date)) {
-                    $litEvent->setReadings(self::$lectionary->getWeekdaysChristmasReadings($litEvent->event_key));
+                    $litEvent->setReadings(self::$lectionary->getWeekdaysChristmasReadings($litEvent->event_key, $this->sundayCycleFor($litEvent->date)));
                 } elseif ($this->inWeekdaysLent($litEvent->date)) {
-                    $litEvent->setReadings(self::$lectionary->getWeekdaysLentReadings($litEvent->event_key));
+                    $litEvent->setReadings(self::$lectionary->getWeekdaysLentReadings($litEvent->event_key, $this->sundayCycleFor($litEvent->date)));
                 } elseif ($this->inWeekdaysEaster($litEvent->date)) {
-                    $litEvent->setReadings(self::$lectionary->getWeekdaysEasterReadings($litEvent->event_key));
+                    $litEvent->setReadings(self::$lectionary->getWeekdaysEasterReadings($litEvent->event_key, $this->sundayCycleFor($litEvent->date)));
                 }
             } elseif (self::dateIsSunday($litEvent->date) || $litEvent->grade->value > LitGrade::FEAST->value) {
                 // STEP 2: Then we deal with Sundays and Feasts of the Lord and Solemnities
-                $firstSundayOfAdvent = $this->liturgicalEvents->getEvent('Advent1');
-                if (null === $firstSundayOfAdvent) {
-                    throw new \Exception('we would not expect the first Sunday of Advent to be null');
-                }
-                $liturgicalCycle = '';
-                $festiveCycle    = '';
-                if ($litEvent->date < $firstSundayOfAdvent->date) {
-                    $festiveCycle    = self::SUNDAY_CYCLE[( $this->CalendarParams->Year - 1 ) % 3];
-                    $liturgicalCycle = $this->T['YEAR'] . ' ' . $festiveCycle;
-                } elseif ($litEvent->date >= $firstSundayOfAdvent->date) {
-                    $festiveCycle    = self::SUNDAY_CYCLE[$this->CalendarParams->Year % 3];
-                    $liturgicalCycle = $this->T['YEAR'] . ' ' . $festiveCycle;
-                }
+                $festiveCycle    = $this->sundayCycleFor($litEvent->date);
+                $liturgicalCycle = $this->T['YEAR'] . ' ' . $festiveCycle;
 
                 // According to the Lectionary for Sundays and Solemnities, we calculate the festive liturgical cycle for:
                 //   - Sundays of Advent, Christmas, Lent, and Easter, and Ordinary Time
@@ -1311,7 +1345,7 @@ final class LiturgicalEventCollection
                     if (self::$lectionary->hasSanctoraleReadings($litEvent->event_key)) {
                         // If the event is from the Sanctorale (this includes national and diocesan created events),
                         // we get the readings from the Sanctorale
-                        $readings = self::$lectionary->getSanctoraleReadings($litEvent->event_key);
+                        $readings = self::$lectionary->getSanctoraleReadings($litEvent->event_key, $this->sundayCycleFor($litEvent->date));
                         if ($readings instanceof ReadingsSeasonal) {
                             if ($litEvent->liturgical_season === LitSeason::EASTER) {
                                 $readings = $readings->easter_season;
@@ -1344,7 +1378,7 @@ final class LiturgicalEventCollection
                             // However for Ash Wednesday, the weekdays of Holy Week, and the weekdays of the Octave of Easter,
                             // the lectionary readings are taken from the Lectionary for Weekdays of 'Tempi Forti' (Advent, Christmas, Lent, and Easter).
                             // We don't explicitly check against the Octave of Easter because it's already excluded.
-                            $litEvent->setReadings(self::$lectionary->getWeekdaysLentReadings($litEvent->event_key));
+                            $litEvent->setReadings(self::$lectionary->getWeekdaysLentReadings($litEvent->event_key, $this->sundayCycleFor($litEvent->date)));
                         } else {
                             // In all other cases we retrieve the Temporale event readings from the Lectionary for Sundays and Solemnities,
                             // using the liturgical cycle (kind of redundant, but that's where the readings are found in the lectionaries).
@@ -1361,7 +1395,7 @@ final class LiturgicalEventCollection
                                 if (preg_match('/^[a-z]{6}_[a-z]{2}_/', $litEvent->event_key)) {
                                     $event_key = substr($litEvent->event_key, 10);
                                     if (self::$lectionary->hasSanctoraleReadings($event_key)) {
-                                        $readings = self::$lectionary->getSanctoraleReadings($event_key);
+                                        $readings = self::$lectionary->getSanctoraleReadings($event_key, $this->sundayCycleFor($litEvent->date));
                                         if ($readings instanceof ReadingsSeasonal) {
                                             if ($litEvent->liturgical_season === LitSeason::EASTER) {
                                                 $readings = $readings->easter_season;
@@ -1374,7 +1408,7 @@ final class LiturgicalEventCollection
                                         throw new \InvalidArgumentException('event_key: ' . $litEvent->event_key . ' not found in Sanctorale, valid keys are: ' . implode(', ', self::$lectionary->getSanctoraleKeys()));
                                     }
                                 } else {
-                                    $readings = self::$lectionary->getCycle($festiveCycle)->getReadings($litEvent->event_key);
+                                    $readings = self::$lectionary->getCycle($festiveCycle)->getReadings($litEvent->event_key, $this->sundayCycleFor($litEvent->date));
                                     if ($readings instanceof ReadingsSeasonal) {
                                         throw new \Exception('we would not expect a readings object from the Sundays and Solemnities of Ordinary Time to be of type seasonal');
                                     }
@@ -1395,12 +1429,12 @@ final class LiturgicalEventCollection
                         // The weekdays of the Octave of Easter are not found in the Lectionaries for Sundays and Solemnities,
                         // even if they have a liturgical rank of Solemnity (they share the liturgical importance of Easter itself),
                         // so we have to retrieve their readings from the Lectionary for Weekdays of 'Tempi Forti' (Advent, Christmas, Lent, and Easter).
-                        $litEvent->setReadings(self::$lectionary->getWeekdaysEasterReadings($litEvent->event_key));
+                        $litEvent->setReadings(self::$lectionary->getWeekdaysEasterReadings($litEvent->event_key, $this->sundayCycleFor($litEvent->date)));
                     } else {
                         // The readings for the Easter Triduum, Easter Vigil and Easter Sunday are found in the Lectionary for Sundays and Solemnities,
                         // so we use the liturgical cycle to retrieve them from one of the three lectionaries.
                         // Again, the readings are the same in all three lectionaries, but we have to choose one to get the readings.
-                        $readings = self::$lectionary->getCycle($festiveCycle)->getReadings($litEvent->event_key);
+                        $readings = self::$lectionary->getCycle($festiveCycle)->getReadings($litEvent->event_key, $this->sundayCycleFor($litEvent->date));
                         if ($readings instanceof ReadingsSeasonal) {
                             throw new \Exception('we would not expect a readings object from the Sundays and Solemnities of Ordinary Time to be of type seasonal');
                         }
@@ -1411,7 +1445,7 @@ final class LiturgicalEventCollection
                 // STEP 3: If it's not a weekday or a Sunday or a Feast or the Lord or a Solemnity,
                 //         then it's probably a Sanctorale event; if so we retrieve the lectionary readings
                 //         from the Lectionary for the Sanctorale
-                $readings = self::$lectionary->getSanctoraleReadings($litEvent->event_key);
+                $readings = self::$lectionary->getSanctoraleReadings($litEvent->event_key, $this->sundayCycleFor($litEvent->date));
                 if ($readings instanceof ReadingsSeasonal) {
                     if ($litEvent->liturgical_season === LitSeason::EASTER) {
                         $readings = $readings->easter_season;
@@ -1420,6 +1454,12 @@ final class LiturgicalEventCollection
                     }
                 }
                 $litEvent->setReadings($readings);
+            } elseif (isset($litEvent->readings) && self::$lectionary->isDecreeCycleReadings($litEvent->event_key, $litEvent->readings)) {
+                // STEP 3b: An event created by a decree took its readings when it was created, picking the year of
+                //          the Sunday cycle by the date it had then. A national calendar may since have moved it
+                //          (moveEvent), possibly into another liturgical year, so pick the year again by its final
+                //          date. Only the decree's own by-cycle sets are re-picked; readings set in their place stay.
+                $litEvent->setReadings(self::$lectionary->getReadingsForDecreedEvent($litEvent->event_key, $this->sundayCycleFor($litEvent->date)));
             }
 
             // STEP 4: If the readings haven't been set from all of the above logic, and the liturgical event
@@ -1434,7 +1474,7 @@ final class LiturgicalEventCollection
                 }
 
                 if (self::$lectionary->hasSanctoraleReadings($event_key)) {
-                    $readings = self::$lectionary->getSanctoraleReadings($event_key);
+                    $readings = self::$lectionary->getSanctoraleReadings($event_key, $this->sundayCycleFor($litEvent->date));
                     if ($readings instanceof ReadingsSeasonal) {
                         if ($litEvent->liturgical_season === LitSeason::EASTER) {
                             $readings = $readings->easter_season;
@@ -1447,7 +1487,8 @@ final class LiturgicalEventCollection
                     }
                 } elseif ($litEvent->common instanceof LitCommons) {
                     $commonsReadings = new ReadingsCommons($litEvent->common);
-                    $litEvent->setReadings($commonsReadings);
+                    // With no Common to refer to either (the Immaculate Heart of Mary), the readings are blank.
+                    $litEvent->setReadings('' === $commonsReadings->jsonSerialize() ? ReadingsFerial::blank() : $commonsReadings);
                 } else {
                     throw new \InvalidArgumentException('No readings found or able to be set for liturgical event: ' . $litEvent->event_key);
                 }
@@ -1651,9 +1692,21 @@ final class LiturgicalEventCollection
         $litEvent->liturgical_season      = $eventForWhichIsVigilMass->liturgical_season;
         $litEvent->holy_day_of_obligation = $eventForWhichIsVigilMass->holy_day_of_obligation;
 
+        // An event whose lectionary entry has a vigil (Pentecost, NativityJohnBaptist, StsPeterPaulAp,
+        // Assumption) already carries only its day Mass by the time its vigil is created, so the
+        // vigil's own readings are looked up in the lectionary; falling back to the event's readings
+        // served the day Mass at the vigil (e.g. Psalm 139 instead of 71 on the eve of the Nativity
+        // of John the Baptist).
+        // A diocesan event's readings may have been found under its key without the diocese prefix
+        // (see setYearCyclesAndVigils()), so the vigil lookup tries that key as well; the identity
+        // check in getVigilReadingsFor() still pairs a vigil only with its own day Mass.
         $readings = ( $eventForWhichIsVigilMass->readings instanceof ReadingsFestiveWithVigil || $eventForWhichIsVigilMass->readings instanceof ReadingsChristmas )
                                         ? $eventForWhichIsVigilMass->readings->vigil
-                                        : $eventForWhichIsVigilMass->readings;
+                                        : ( self::$lectionary->getVigilReadingsFor($key, $eventForWhichIsVigilMass->readings)
+                                            ?? ( preg_match('/^[a-z]{6}_[a-z]{2}_/', $key)
+                                                ? self::$lectionary->getVigilReadingsFor(substr($key, 10), $eventForWhichIsVigilMass->readings)
+                                                : null )
+                                            ?? $eventForWhichIsVigilMass->readings );
         $litEvent->setReadings($readings);
         $this->liturgicalEvents->addEvent($litEvent);
 
