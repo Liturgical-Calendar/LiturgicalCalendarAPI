@@ -385,6 +385,14 @@ The admin routes are documented in the OpenAPI schema under the "Admin - Client 
 php scripts/mint-client-key.php --component=liturgy-components-js --version=1.2.0 [--test] [--notes="text"]
 ```
 
+To use one key against several databases (for example `dev` and v6), register the existing key in each of them. The environment is read from the key,
+so `--test` is refused alongside `--key`; a malformed key, or one already present (active or revoked), exits with code 1 and changes nothing. Only the key prefix
+is printed, never the key. A key passed on the command line lands in your shell history, so prefer reading it from an environment variable:
+
+```bash
+php scripts/mint-client-key.php --component=liturgy-components-js --version=1.2.0 --key="$LITCAL_CLIENT_KEY"
+```
+
 Keys have the form `litclient_live_` or `litclient_test_` followed by 64 lowercase hex characters. `test` keys are ignored when `APP_ENV=production`,
 so a key leaked from a test build cannot register production websites.
 

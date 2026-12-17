@@ -13,6 +13,7 @@ require_once dirname(__DIR__) . '/vendor/autoload.php';
 
 use Dotenv\Dotenv;
 use LiturgicalCalendar\Api\Database\Connection;
+use LiturgicalCalendar\Api\Http\Exception\ConflictException;
 use LiturgicalCalendar\Api\Repositories\ClientKeyRepository;
 
 /**
@@ -20,16 +21,19 @@ use LiturgicalCalendar\Api\Repositories\ClientKeyRepository;
  *
  * Usage:
  *   php scripts/mint-client-key.php --component=NAME --version=VER [--test] [--notes=TEXT]
+ *   php scripts/mint-client-key.php --component=NAME --version=VER --key=litclient_... [--notes=TEXT]
  *
  *   --component  Required. The component the key is built into (e.g. liturgy-components-js).
  *   --version    Required. The component version that carries the key.
  *   --test       Optional flag. Mint a test key (ignored by the API when APP_ENV=production). Default: live.
  *   --notes      Optional free text.
+ *   --key        Optional. Register this existing key instead of minting one (to use one key in several databases). The
+ *                environment comes from the key, so --test is refused alongside it. The key is never printed back.
  *
  * The plaintext key is printed ONCE and never stored.
  */
 
-$usage = "Usage: php scripts/mint-client-key.php --component=NAME --version=VER [--test] [--notes=TEXT]\n";
+$usage = "Usage: php scripts/mint-client-key.php --component=NAME --version=VER [--test | --key=KEY] [--notes=TEXT]\n";
 
 $projectRoot = dirname(__DIR__);
 Dotenv::createImmutable(
@@ -62,7 +66,34 @@ if (!Connection::isConfigured()) {
 $environment = isset($args['test']) ? 'test' : 'live';
 $notes       = isset($args['notes']) && $args['notes'] !== '' ? $args['notes'] : null;
 
-$repo   = new ClientKeyRepository(Connection::getInstance());
+$repo = new ClientKeyRepository(Connection::getInstance());
+
+if (isset($args['key'])) {
+    if (isset($args['test'])) {
+        fwrite(STDERR, "Error: --test cannot be combined with --key; the environment is read from the key.\n");
+        exit(1);
+    }
+    try {
+        $record = $repo->register($args['key'], $component, $version, $notes, 'cli');
+    } catch (\InvalidArgumentException) {
+        fwrite(STDERR, "Error: --key is not a well-formed client key (litclient_live_ or litclient_test_ plus 64 lowercase hex characters).\n");
+        exit(1);
+    } catch (ConflictException) {
+        $prefix = substr($args['key'], 0, 20);
+        fwrite(STDERR, "Error: a client key with prefix {$prefix} is already registered in this database; nothing was changed.\n");
+        exit(1);
+    }
+
+    $keyPrefix   = is_string($record['key_prefix'] ?? null) ? $record['key_prefix'] : '(unknown)';
+    $environment = is_string($record['environment'] ?? null) ? $record['environment'] : '(unknown)';
+    echo "Registered existing client key:\n";
+    echo "  component:   {$component}\n";
+    echo "  version:     {$version}\n";
+    echo "  environment: {$environment}\n";
+    echo "  key_prefix:  {$keyPrefix}\n";
+    exit(0);
+}
+
 $result = $repo->generate($component, $version, $environment, $notes, 'cli');
 
 $keyPrefix = is_string($result['record']['key_prefix'] ?? null) ? $result['record']['key_prefix'] : '(unknown)';

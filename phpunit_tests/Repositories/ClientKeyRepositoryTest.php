@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Tests\Repositories;
 
+use LiturgicalCalendar\Api\Http\Exception\ConflictException;
 use LiturgicalCalendar\Api\Repositories\ClientKeyRepository;
 use PHPUnit\Framework\Attributes\CoversClass;
 
@@ -68,5 +69,62 @@ final class ClientKeyRepositoryTest extends RepositoryTestCase
         self::assertArrayNotHasKey('key_hash', $list[0]);
         self::assertSame(0, $list[0]['website_count']);
         self::assertSame($result['record']['id'], $list[0]['id']);
+    }
+
+    public function testRegisteredKeyIsFoundAndEnvironmentComesFromTheKey(): void
+    {
+        $key    = 'litclient_test_' . str_repeat('ab', 32);
+        $record = $this->repo->register($key, 'liturgy-components-js', '2.0.0', 'second db', 'cli');
+
+        self::assertSame('test', $record['environment']);
+        self::assertSame(substr($key, 0, 20), $record['key_prefix']);
+        self::assertArrayNotHasKey('key_hash', $record);
+
+        $found = $this->repo->findActive($key);
+        self::assertNotNull($found);
+        self::assertSame('test', $found['environment']);
+        self::assertSame($record['id'], $found['id']);
+
+        $live = 'litclient_live_' . str_repeat('cd', 32);
+        self::assertSame('live', $this->repo->register($live, 'c', '1', null, 'cli')['environment']);
+    }
+
+    public function testRegisteringAMalformedKeyThrows(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->repo->register('litclient_live_abc', 'c', '1', null, 'cli');
+    }
+
+    public function testRegisteringAnExistingKeyThrowsAndLeavesTheRowAlone(): void
+    {
+        $key   = 'litclient_live_' . str_repeat('ef', 32);
+        $first = $this->repo->register($key, 'original', '1.0.0', 'first', 'cli');
+
+        try {
+            $this->repo->register($key, 'other', '9.9.9', 'second', 'someone');
+            self::fail('Expected ConflictException');
+        } catch (ConflictException $e) {
+            self::assertStringNotContainsString($key, $e->getMessage());
+        }
+
+        self::assertSame($first, $this->repo->getById((string) $first['id']));
+        self::assertCount(1, $this->repo->list());
+    }
+
+    public function testRegisteringARevokedKeyThrowsAndKeepsItRevoked(): void
+    {
+        $key   = 'litclient_live_' . str_repeat('12', 32);
+        $first = $this->repo->register($key, 'original', '1.0.0', null, 'cli');
+        $id    = (string) $first['id'];
+        self::assertTrue($this->repo->revoke($id, 'admin', 'leaked'));
+        $before = $this->repo->getById($id);
+
+        $this->expectException(ConflictException::class);
+        try {
+            $this->repo->register($key, 'other', '2', null, 'cli');
+        } finally {
+            self::assertSame($before, $this->repo->getById($id));
+            self::assertNull($this->repo->findActive($key));
+        }
     }
 }

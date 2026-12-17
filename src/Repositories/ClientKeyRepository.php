@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LiturgicalCalendar\Api\Repositories;
 
 use LiturgicalCalendar\Api\Database\Connection;
+use LiturgicalCalendar\Api\Http\Exception\ConflictException;
 use PDO;
 
 /**
@@ -42,28 +43,55 @@ class ClientKeyRepository
 
         $plainKey = sprintf('litclient_%s_%s', $environment, bin2hex(random_bytes(32)));
 
-        $stmt = $this->db->prepare(
-            'INSERT INTO client_keys (key_hash, key_prefix, environment, component, component_version, notes, created_by)
-             VALUES (:key_hash, :key_prefix, :environment, :component, :component_version, :notes, :created_by)
-             RETURNING ' . self::COLUMNS
-        );
-        $stmt->execute([
-            'key_hash'          => hash('sha256', $plainKey),
-            'key_prefix'        => substr($plainKey, 0, 20),
-            'environment'       => $environment,
-            'component'         => $component,
-            'component_version' => $componentVersion,
-            'notes'             => $notes,
-            'created_by'        => $createdBy,
-        ]);
+        return ['key' => $plainKey, 'record' => $this->register($plainKey, $component, $componentVersion, $notes, $createdBy)];
+    }
 
-        /** @var array<string, mixed>|false $record */
-        $record = $stmt->fetch();
-        if ($record === false) {
-            throw new \RuntimeException('Failed to insert client key.');
+    /**
+     * Store an existing well-formed client key (by its hash), so one key can be used against several databases.
+     * The environment is read from the key itself.
+     *
+     * @return array<string, mixed> the stored record (never the hash or the key)
+     * @throws \InvalidArgumentException when the key is malformed
+     * @throws ConflictException when a row with the same hash exists, active or revoked; that row is left untouched
+     */
+    public function register(string $plainKey, string $component, string $componentVersion, ?string $notes, string $createdBy): array
+    {
+        if (preg_match(self::PATTERN, $plainKey, $m) !== 1) {
+            throw new \InvalidArgumentException('Malformed client key.');
         }
+        $environment = $m[1];
+        $hash        = hash('sha256', $plainKey);
 
-        return ['key' => $plainKey, 'record' => $this->normalise($record)];
+        return $this->transactional(function () use ($plainKey, $environment, $hash, $component, $componentVersion, $notes, $createdBy): array {
+            $exists = $this->db->prepare('SELECT 1 FROM client_keys WHERE key_hash = :hash');
+            $exists->execute(['hash' => $hash]);
+            if ($exists->fetchColumn() !== false) {
+                throw new ConflictException('This client key is already registered.');
+            }
+
+            $stmt = $this->db->prepare(
+                'INSERT INTO client_keys (key_hash, key_prefix, environment, component, component_version, notes, created_by)
+                 VALUES (:key_hash, :key_prefix, :environment, :component, :component_version, :notes, :created_by)
+                 RETURNING ' . self::COLUMNS
+            );
+            $stmt->execute([
+                'key_hash'          => $hash,
+                'key_prefix'        => substr($plainKey, 0, 20),
+                'environment'       => $environment,
+                'component'         => $component,
+                'component_version' => $componentVersion,
+                'notes'             => $notes,
+                'created_by'        => $createdBy,
+            ]);
+
+            /** @var array<string, mixed>|false $record */
+            $record = $stmt->fetch();
+            if ($record === false) {
+                throw new \RuntimeException('Failed to insert client key.');
+            }
+
+            return $this->normalise($record);
+        });
     }
 
     /**
