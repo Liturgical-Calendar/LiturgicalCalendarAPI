@@ -50,6 +50,19 @@ logs/audit.json-YYYY-MM-DD.log
 
 Each day's logs are in a separate file in NDJSON (Newline Delimited JSON) format.
 
+## Usage Totals
+
+The API counts answered requests (responses below status 400) per UTC day, kind of caller (`project`, `system`,
+`client`, `subscription`, `anonymous`), credential and route, in the `usage_daily` table. The credential is the
+key's identifier (empty for subscriptions and anonymous requests) and the route is the first path segment only.
+
+- **No IP address** and no other detail of the request is recorded in the totals.
+- Counts are kept in Redis for at most three days until the `client-usage-flush` job adds them to `usage_daily`.
+- Totals are kept; deleting a key leaves its totals in place, because they cannot identify a person.
+- The earlier per-request `api_request` rows in `audit_log`, which carried the client IP, were deleted by the
+  migration that created `usage_daily`; they are not written any more. Rows an older release writes during a rollback are
+  removed automatically by the hourly `api-request-audit-purge` job (once the `usage_daily` migration has run) after a forward deploy.
+
 ## Privacy Considerations
 
 ### IP Addresses as Personal Data
@@ -109,6 +122,7 @@ chown www-data:www-data logs/
 
 ## Changelog
 
-| Date    | Change                                                             |
-|---------|--------------------------------------------------------------------|
-| 2025-11 | Initial documentation of audit logging and 90-day retention policy |
+| Date    | Change                                                              |
+|---------|---------------------------------------------------------------------|
+| 2025-11 | Initial documentation of audit logging and 90-day retention policy  |
+| 2026-12 | Usage totals without IP addresses; `api_request` audit rows deleted |

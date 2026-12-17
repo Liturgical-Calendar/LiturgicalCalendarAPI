@@ -31,6 +31,7 @@ class ApiKeyRateLimitMiddleware implements MiddlewareInterface
     private bool $trustProxyHeaders;
     private int $clientKeyPerIpLimit;
     private int $perSiteLimit;
+    private int $subscriptionLimit;
     private ?ClientKeyCounters $counters;
     /** @var \Closure(): \DateTimeImmutable */
     private \Closure $clock;
@@ -47,6 +48,7 @@ class ApiKeyRateLimitMiddleware implements MiddlewareInterface
      * @param int $perSiteLimit Requests per hour per website (installation) with a valid client key
      * @param ClientKeyCounters|null $counters Per-website counters; null disables the per-website ceiling
      * @param (\Closure(): \DateTimeImmutable)|null $clock Time source (default: now, UTC)
+     * @param int $subscriptionLimit Requests per hour per IP for calendar subscriptions (the `subscription` request attribute)
      */
     public function __construct(
         int $defaultLimit = 10,
@@ -55,8 +57,10 @@ class ApiKeyRateLimitMiddleware implements MiddlewareInterface
         int $clientKeyPerIpLimit = 300,
         int $perSiteLimit = 20000,
         ?ClientKeyCounters $counters = null,
-        ?\Closure $clock = null
+        ?\Closure $clock = null,
+        int $subscriptionLimit = 300
     ) {
+        $this->subscriptionLimit   = $subscriptionLimit;
         $this->clientKeyPerIpLimit = $clientKeyPerIpLimit;
         $this->perSiteLimit        = $perSiteLimit;
         $this->counters            = $counters;
@@ -110,6 +114,11 @@ class ApiKeyRateLimitMiddleware implements MiddlewareInterface
                 $useClientKey = true;
                 $identifier   = 'clientip_' . $clientIp;
                 $limit        = $this->clientKeyPerIpLimit;
+            } elseif ($request->getAttribute('subscription') === true) {
+                // Calendar apps poll a subscription from fixed addresses and cannot carry a key, so they get a bucket of
+                // their own: they must neither be starved by, nor use up, the anonymous allowance.
+                $identifier = 'ics_' . $clientIp;
+                $limit      = $this->subscriptionLimit;
             } else {
                 $identifier = 'ip_' . $clientIp;
                 $limit      = $this->defaultLimit;
@@ -181,13 +190,18 @@ class ApiKeyRateLimitMiddleware implements MiddlewareInterface
         $perSiteEnv = getenv('CLIENT_KEY_PER_SITE_LIMIT') ?: ( $_ENV['CLIENT_KEY_PER_SITE_LIMIT'] ?? '' );
         $perSite    = is_numeric($perSiteEnv) && (int) $perSiteEnv >= 1 ? (int) $perSiteEnv : 20000;
 
+        $subscriptionEnv = getenv('SUBSCRIPTION_RATE_LIMIT') ?: ( $_ENV['SUBSCRIPTION_RATE_LIMIT'] ?? '' );
+        $subscription    = is_numeric($subscriptionEnv) && (int) $subscriptionEnv >= 1 ? (int) $subscriptionEnv : 300;
+
         return new self(
             $defaultLimit,
             $storagePath,
             $trustProxy,
             $perIp,
             $perSite,
-            $store === null ? null : new RedisClientKeyCounters($store)
+            $store === null ? null : new RedisClientKeyCounters($store),
+            null,
+            $subscription
         );
     }
 

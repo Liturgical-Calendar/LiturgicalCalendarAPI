@@ -416,4 +416,41 @@ final class ApiKeyRateLimitMiddlewareTest extends TestCase
             }
         }
     }
+
+    public function testSubscriptionsHaveTheirOwnBucket(): void
+    {
+        $_ENV['APP_ENV'] = 'production';
+        putenv('APP_ENV=production');
+
+        $middleware   = new ApiKeyRateLimitMiddleware(1, $this->storagePath, false, 300, 20000, null, null, 3);
+        $subscription = $this->makeRequest('198.51.100.60', '203.0.113.60')->withAttribute('subscription', true);
+
+        for ($i = 0; $i < 3; $i++) {
+            self::assertSame(200, $middleware->process($subscription, $this->okHandler)->getStatusCode());
+        }
+
+        // An ordinary anonymous request from the same IP is untouched by the subscriptions.
+        self::assertSame(200, $middleware->process($this->makeRequest('198.51.100.60', '203.0.113.60'), $this->okHandler)->getStatusCode());
+
+        $this->expectException(TooManyRequestsException::class);
+        $middleware->process($subscription, $this->okHandler);
+    }
+
+    public function testSubscriptionWithAProjectKeyUsesTheKeysLimit(): void
+    {
+        $_ENV['APP_ENV'] = 'production';
+        putenv('APP_ENV=production');
+
+        $middleware = new ApiKeyRateLimitMiddleware(10, $this->storagePath, false, 300, 20000, null, null, 1);
+        $request    = $this->makeRequest('198.51.100.61', '203.0.113.61')
+            ->withAttribute('subscription', true)
+            ->withAttribute('api_key', ['id' => 'key-9', 'rate_limit_per_hour' => 2]);
+
+        $first = $middleware->process($request, $this->okHandler);
+        self::assertSame('2', $first->getHeaderLine('X-RateLimit-Limit'));
+        $middleware->process($request, $this->okHandler);
+
+        $this->expectException(TooManyRequestsException::class);
+        $middleware->process($request, $this->okHandler);
+    }
 }

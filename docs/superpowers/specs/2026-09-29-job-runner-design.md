@@ -133,13 +133,15 @@ supervisor itself needs only Postgres. A misconfigured job fails its own runs, v
 | `outbox-consumer`         | stream   | —        | —       | `ConsumerLoop` (as `bin/reconcile-outbox consumer` builds it)            |
 | `publish-consumer`        | stream   | —        | —       | `PublishConsumerLoop`, without its idle ticks (§4.4)                     |
 | `outbox-backstop`         | interval | 300 s    | 240 s   | `BackstopRunner::runOnce(200)`                                           |
+| `api-request-audit-purge` | interval | 3600 s   | 60 s    | `UsageRepository::purgeApiRequestAudit()` (added later)                  |
 | `publish-backstop`        | interval | 60 s     | 900 s   | `PublishRunner::runOnce(10)`                                             |
 | `merge-poll`              | interval | 60 s     | 300 s   | `MergePollRunner::runOnce()`                                             |
 | `wider-region-membership` | interval | 86400 s  | 900 s   | `WiderRegionMembershipSeeder::reconcile(..., apply: !dryRun)`            |
 | `resource-tuple-sweep`    | interval | 86400 s  | 1800 s  | `ResourceTuplePurgeReconciler::sweep()` (with #1015's guard and dry run) |
 | `engine-cache-prune`      | interval | 86400 s  | 900 s   | `EngineCachePruner::prune()` (added later; `ENGINE_CACHE_MAX_AGE_DAYS`)  |
 
-The last three are `DestructiveJob`s. `engine-cache-prune` postdates this design: its preflight refuses a symlinked
+The last three, and `api-request-audit-purge` (preflight refuses until `usage_daily` exists; a dry run counts),
+are `DestructiveJob`s. `engine-cache-prune` postdates this design: its preflight refuses a symlinked
 cache root rather than using `SourceTreeGuard`, since it touches no source data (see the runbook's "Pruning the
 engine cache").
 

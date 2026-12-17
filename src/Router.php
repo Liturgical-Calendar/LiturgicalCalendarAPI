@@ -49,6 +49,8 @@ use LiturgicalCalendar\Api\Handlers\Ops\HealthHandler;
 use LiturgicalCalendar\Api\Handlers\Ops\MigrateHandler;
 use LiturgicalCalendar\Api\Handlers\Ops\OpcacheResetHandler;
 use LiturgicalCalendar\Api\Http\Enum\StatusCode;
+use LiturgicalCalendar\Api\Http\Enum\KeyStatus;
+use LiturgicalCalendar\Api\Http\Logs\LoggerFactory;
 use LiturgicalCalendar\Api\Http\Exception\ServiceUnavailableException;
 use LiturgicalCalendar\Api\Http\Middleware\AuthorizationMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\DeployTokenMiddleware;
@@ -60,6 +62,11 @@ use LiturgicalCalendar\Api\Http\Middleware\LoggingMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\OidcAuthMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\ApiKeyMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\ApiKeyRateLimitMiddleware;
+use LiturgicalCalendar\Api\Http\Middleware\CachedBlockedWebsiteMiddleware;
+use LiturgicalCalendar\Api\Http\Middleware\UsageCountingMiddleware;
+use LiturgicalCalendar\Api\Services\ClientKeys\KeyValueStore;
+use LiturgicalCalendar\Api\Services\Usage\NullUsageCounters;
+use LiturgicalCalendar\Api\Services\Usage\RedisUsageCounters;
 use LiturgicalCalendar\Api\Http\Middleware\ClientKeyMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\OidcAvailabilityMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\OpenFgaAuthorizationMiddleware;
@@ -89,6 +96,9 @@ class Router
     private string $requestId;
     private ResponseInterface $response;
     private static bool $debug;
+
+    /** Whether the unreachable key database has been logged in this process. */
+    private static bool $keyDatabaseFailureLogged = false;
 
     public function __construct()
     {
@@ -925,6 +935,8 @@ class Router
                 $this->emitResponse();
         }
 
+        $this->request = $this->request->withAttribute('subscription', $this->isSubscription());
+
         $pipeline = new MiddlewarePipeline($this->handler);
         // Public read routes answer any origin with `*` on success, so their errors (a blocked website's 403, a 429) must
         // too, or the page cannot read them. Private routes and the origin-restricted write methods keep the strict list.
@@ -944,16 +956,9 @@ class Router
         $skipAuthRoutes = ['auth', 'admin', 'applications', '_ops', 'health'];
         if (!in_array($route, $skipAuthRoutes, true)) {
             if (Connection::isConfigured()) {
-                $pipeline->pipe(ApiKeyMiddleware::fromEnv());
-                // One store for the request, connecting on its first command: a request with no public Origin and no
-                // client key never reaches Redis, and a failed connect is not retried within the request.
-                $clientKeyStore = RedisKeyValueStore::lazyFromEnv();
-                $pipeline->pipe(ClientKeyMiddleware::fromEnv($clientKeyStore));
-                $pipeline->pipe(ApiKeyRateLimitMiddleware::fromEnv($clientKeyStore));
+                $this->pipeKeyMiddlewares($pipeline, $route);
             } else {
-                // Without a database, API key validation is unavailable.
-                // Apply IP-only rate limiting for unauthenticated requests.
-                $pipeline->pipe(ApiKeyRateLimitMiddleware::fromEnv());
+                $this->pipeDatabaseFreeKeyMiddlewares($pipeline, $route);
             }
         } elseif ($route === 'health') {
             // /health still needs IP-based throttling — see comment above.
@@ -1233,6 +1238,91 @@ class Router
         return in_array($serverAddress, $localhostAddresses) ||
                in_array($remoteAddress, $localhostAddresses) ||
                in_array($serverName, $localhostNames);
+    }
+
+    /**
+     * Whether this request is a calendar subscription: a GET answered by the calendar handler in the ICS format.
+     *
+     * The handler decides the format, so the answer cannot drift from what is served. A request whose format cannot be
+     * worked out is not a subscription.
+     */
+    private function isSubscription(): bool
+    {
+        if (!$this->handler instanceof CalendarHandler) {
+            return false;
+        }
+
+        try {
+            return $this->handler->isSubscription($this->request);
+        } catch (\Throwable) {
+            return false;
+        }
+    }
+
+    /**
+     * Pipe the secret key, client key and rate limiting middlewares.
+     *
+     * The repositories connect to the database in their constructors, which runs here, outside ErrorHandlingMiddleware.
+     * When the database cannot be reached the key middlewares are skipped and only IP rate limiting is kept: a key that
+     * cannot be checked is not an invalid key, so a request that carried one is marked `UNVERIFIABLE`, any other `NONE`. A website the Redis cache knows to be blocked is
+     * still refused.
+     */
+    private function pipeKeyMiddlewares(MiddlewarePipeline $pipeline, string $route): void
+    {
+        // One store for the request, connecting on its first command. Every public request opens it, to be
+        // counted; a failed connect is not retried within the request.
+        $clientKeyStore = RedisKeyValueStore::lazyFromEnv();
+        try {
+            $apiKeyMiddleware    = ApiKeyMiddleware::fromEnv();
+            $clientKeyMiddleware = ClientKeyMiddleware::fromEnv($clientKeyStore);
+        } catch (\Throwable $e) {
+            if (!self::$keyDatabaseFailureLogged) {
+                self::$keyDatabaseFailureLogged = true;
+                LoggerFactory::create('api_keys', null, 30, false, true, false)
+                    ->warning('API key database unreachable; requests are served without key checks', ['error' => $e->getMessage()]);
+            }
+            $this->markKeyStatusUnchecked();
+            // Websites already known to be blocked stay blocked: that list is cached in Redis.
+            $pipeline->pipe(new CachedBlockedWebsiteMiddleware($clientKeyStore, ClientKeyMiddleware::ownSiteFromEnv()));
+            $pipeline->pipe(ApiKeyRateLimitMiddleware::fromEnv());
+            $pipeline->pipe(self::usageMiddleware($clientKeyStore, $route));
+            return;
+        }
+
+        $pipeline->pipe($apiKeyMiddleware);
+        $pipeline->pipe($clientKeyMiddleware);
+        $pipeline->pipe(ApiKeyRateLimitMiddleware::fromEnv($clientKeyStore));
+        $pipeline->pipe(self::usageMiddleware($clientKeyStore, $route));
+    }
+
+    /**
+     * Without a database, API key validation is unavailable: only IP rate limiting is applied, and a request that
+     * carried a key is marked `UNVERIFIABLE`, as when the database cannot be reached. Counting needs Redis, not Postgres.
+     */
+    private function pipeDatabaseFreeKeyMiddlewares(MiddlewarePipeline $pipeline, string $route): void
+    {
+        $this->markKeyStatusUnchecked();
+        $pipeline->pipe(ApiKeyRateLimitMiddleware::fromEnv());
+        $pipeline->pipe(self::usageMiddleware(RedisKeyValueStore::lazyFromEnv(), $route));
+    }
+
+    /** Record the key verdict of a request whose key cannot be checked: `UNVERIFIABLE` when it carried one, else `NONE`. */
+    private function markKeyStatusUnchecked(): void
+    {
+        $carriesKey    = $this->request->getHeaderLine('X-Api-Key') !== '' || ( $this->request->getQueryParams()['client_key'] ?? '' ) !== '';
+        $this->request = $this->request->withAttribute(KeyStatus::ATTRIBUTE, $carriesKey ? KeyStatus::UNVERIFIABLE : KeyStatus::NONE);
+    }
+
+    /**
+     * Counts answered requests in the request's key-value store; with no Redis, counts nothing. The route name is
+     * the first path segment and nothing else of the path.
+     */
+    private static function usageMiddleware(?KeyValueStore $store, string $route): UsageCountingMiddleware
+    {
+        return new UsageCountingMiddleware(
+            $store === null ? new NullUsageCounters() : new RedisUsageCounters($store),
+            UsageCountingMiddleware::routeName($route)
+        );
     }
 
     /**

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Tests\Http;
 
+use LiturgicalCalendar\Api\Http\Enum\KeyStatus;
 use LiturgicalCalendar\Api\Http\Exception\ForbiddenException;
 use LiturgicalCalendar\Api\Http\Exception\TooManyRequestsException;
 use LiturgicalCalendar\Api\Http\Middleware\ClientKeyMiddleware;
@@ -13,6 +14,7 @@ use LiturgicalCalendar\Api\Services\ClientKeys\BlockedHostCache;
 use LiturgicalCalendar\Api\Services\ClientKeys\ClientKeyCounters;
 use LiturgicalCalendar\Api\Services\ClientKeys\KeyValueStore;
 use LiturgicalCalendar\Api\Services\ClientKeys\LazyKeyValueStore;
+use LiturgicalCalendar\Api\Services\ClientKeys\SiteOrigin;
 use LiturgicalCalendar\Tests\Support\InMemoryKeyValueStore;
 use Nyholm\Psr7\Response;
 use Nyholm\Psr7\ServerRequest;
@@ -65,7 +67,7 @@ final class ClientKeyMiddlewareTest extends TestCase
         $blocked = $this->createStub(BlockedHostCache::class);
         $blocked->method('reasonFor')->willReturnCallback(fn(string $w): ?string => $this->blockReason);
 
-        return new ClientKeyMiddleware($keys, $installs, $blocked, $this->counters, $env, 200, null, $store);
+        return new ClientKeyMiddleware($keys, $installs, $blocked, $this->counters, $env, 200, null, $store, SiteOrigin::fromHeader('https://litcal.example.org'));
     }
 
     private function capture(): RequestHandlerInterface
@@ -111,21 +113,65 @@ final class ClientKeyMiddlewareTest extends TestCase
         $this->assertSame([['inst-1', 'key-1']], $this->counters->calls);
     }
 
-    public function testUnknownKeyContinuesAnonymously(): void
+    public function testUnknownRevokedAndTestKeyInProductionAreInvalid(): void
     {
         $this->keyRow = null;
         $h            = $this->capture();
         $this->middleware()->process($this->request(), $h);
         $this->assertNotNull($h->captured);
         $this->assertNull($h->captured->getAttribute('client_key'));
-    }
+        $this->assertSame(KeyStatus::INVALID, KeyStatus::of($h->captured));
 
-    public function testTestKeyIgnoredInProduction(): void
-    {
-        $this->keyRow['environment'] = 'test';
-        $h                           = $this->capture();
+        $this->keyRow = ['id' => 'key-1', 'environment' => 'test', 'component' => 'web', 'component_version' => '1.0', 'registration_cap_per_hour' => null];
+        $h            = $this->capture();
         $this->middleware('production')->process($this->request(), $h);
         $this->assertNull($h->captured?->getAttribute('client_key'));
+        $this->assertSame(KeyStatus::INVALID, KeyStatus::of($h->captured));
+    }
+
+    public function testLookupFailureIsUnverifiable(): void
+    {
+        $keys = $this->createStub(ClientKeyRepository::class);
+        $keys->method('findActive')->willThrowException(new \PDOException('down'));
+        $blocked = $this->createStub(BlockedHostCache::class);
+        $mw      = new ClientKeyMiddleware($keys, $this->createStub(InstallationRepository::class), $blocked, $this->counters, 'development');
+        $h       = $this->capture();
+        $mw->process($this->request(), $h);
+        $this->assertNotNull($h->captured);
+        $this->assertNull($h->captured->getAttribute('client_key'));
+        $this->assertSame(KeyStatus::UNVERIFIABLE, KeyStatus::of($h->captured));
+    }
+
+    public function testSameOriginRequestWithoutOriginRecordsTheOwnSite(): void
+    {
+        $h       = $this->capture();
+        $request = $this->request('GET', null)->withHeader('Sec-Fetch-Site', 'same-origin')->withHeader('Sec-Fetch-Mode', 'cors');
+        $this->middleware()->process($request, $h);
+        $this->assertNotNull($h->captured?->getAttribute('client_key'));
+        $installation = $h->captured->getAttribute('installation');
+        $this->assertIsArray($installation);
+        $this->assertSame('litcal.example.org', $installation['host']);
+        $this->assertSame(KeyStatus::VALID, KeyStatus::of($h->captured));
+    }
+
+    public function testNavigationIsValidWithoutAnInstallation(): void
+    {
+        $h       = $this->capture();
+        $request = $this->request('GET', null)->withHeader('Sec-Fetch-Site', 'cross-site')->withHeader('Sec-Fetch-Mode', 'navigate');
+        $this->middleware()->process($request, $h);
+        $this->assertNotNull($h->captured?->getAttribute('client_key'));
+        $this->assertNull($h->captured->getAttribute('installation'));
+        $this->assertSame(KeyStatus::VALID, KeyStatus::of($h->captured));
+        $this->assertSame([], $this->counters->calls);
+    }
+
+    public function testNonBrowserRequestIsInvalid(): void
+    {
+        $h = $this->capture();
+        $this->middleware()->process($this->request('GET', null), $h);
+        $this->assertNotNull($h->captured);
+        $this->assertNull($h->captured->getAttribute('client_key'));
+        $this->assertSame(KeyStatus::INVALID, KeyStatus::of($h->captured));
     }
 
     public function testLocalhostGetsClientKeyButNoInstallation(): void
@@ -137,7 +183,7 @@ final class ClientKeyMiddlewareTest extends TestCase
         $this->assertSame([], $this->counters->calls);
     }
 
-    public function testMissingOrNullOriginContinuesAnonymously(): void
+    public function testMissingOrNullOriginIsInvalid(): void
     {
         foreach ([null, 'null'] as $origin) {
             $h = $this->capture();
@@ -145,17 +191,19 @@ final class ClientKeyMiddlewareTest extends TestCase
             $this->assertNotNull($h->captured);
             $this->assertNull($h->captured->getAttribute('client_key'));
             $this->assertNull($h->captured->getAttribute('installation'));
+            $this->assertSame(KeyStatus::INVALID, KeyStatus::of($h->captured));
         }
     }
 
-    public function testRegistrationCapContinuesAnonymously(): void
+    public function testRegistrationCapServesUnderTheKey(): void
     {
         $this->installRow = null;
         $h                = $this->capture();
         $this->middleware()->process($this->request(), $h);
         $this->assertNotNull($h->captured);
         $this->assertNull($h->captured->getAttribute('installation'));
-        $this->assertNull($h->captured->getAttribute('client_key'));
+        $this->assertNotNull($h->captured->getAttribute('client_key'));
+        $this->assertSame(KeyStatus::VALID, KeyStatus::of($h->captured));
         $this->assertSame([], $this->counters->calls);
     }
 
@@ -203,19 +251,21 @@ final class ClientKeyMiddlewareTest extends TestCase
             $this->assertNotNull($h->captured);
             $this->assertNull($h->captured->getAttribute('client_key'));
             $this->assertNull($h->captured->getAttribute('installation'));
+            $this->assertSame($withKey ? KeyStatus::UNVERIFIABLE : KeyStatus::NONE, KeyStatus::of($h->captured));
         }
         $this->assertSame([], $this->counters->calls);
     }
 
-    public function testInstallationLookupFailureFailsOpen(): void
+    public function testRegistrationFailureServesUnderTheKey(): void
     {
         $installs = $this->createStub(InstallationRepository::class);
         $installs->method('findOrRegister')->willThrowException(new \PDOException('down'));
         $h = $this->capture();
         $this->middleware('development', $installs)->process($this->request(), $h);
         $this->assertNotNull($h->captured);
-        $this->assertNull($h->captured->getAttribute('client_key'));
+        $this->assertNotNull($h->captured->getAttribute('client_key'));
         $this->assertNull($h->captured->getAttribute('installation'));
+        $this->assertSame(KeyStatus::VALID, KeyStatus::of($h->captured));
     }
 
     public function testTouchFailureKeepsAttributes(): void
@@ -245,6 +295,24 @@ final class ClientKeyMiddlewareTest extends TestCase
         $this->middleware()->process($this->request()->withAttribute('api_key', ['id' => 1]), $h);
         $this->assertNull($h->captured?->getAttribute('client_key'));
         $this->assertSame([], $this->counters->calls);
+    }
+
+    public function testSecretKeyStatusIsKept(): void
+    {
+        $h = $this->capture();
+        $this->middleware()->process(
+            $this->request()->withAttribute('api_key', ['id' => 1])->withAttribute(KeyStatus::ATTRIBUTE, KeyStatus::VALID),
+            $h
+        );
+        $this->assertNotNull($h->captured);
+        $this->assertSame(KeyStatus::VALID, KeyStatus::of($h->captured));
+
+        // A refused secret key leaves no `api_key`; a valid client key is still attached, but the status stays INVALID.
+        $h = $this->capture();
+        $this->middleware()->process($this->request()->withAttribute(KeyStatus::ATTRIBUTE, KeyStatus::INVALID), $h);
+        $this->assertNotNull($h->captured);
+        $this->assertNotNull($h->captured->getAttribute('client_key'));
+        $this->assertSame(KeyStatus::INVALID, KeyStatus::of($h->captured));
     }
 
     public function testPutIgnoresClientKey(): void

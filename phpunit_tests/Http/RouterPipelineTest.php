@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Tests\Http;
 
+use LiturgicalCalendar\Api\Database\Connection;
 use LiturgicalCalendar\Api\Enum\Rite;
+use LiturgicalCalendar\Api\Http\Enum\KeyStatus;
+use LiturgicalCalendar\Api\Http\Middleware\ApiKeyRateLimitMiddleware;
+use LiturgicalCalendar\Api\Http\Middleware\UsageCountingMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\AuthorizationMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\OpenFgaAuthorizationMiddleware;
 use LiturgicalCalendar\Api\Http\Server\MiddlewarePipeline;
@@ -463,5 +467,163 @@ final class RouterPipelineTest extends TestCase
                 'No fine-grained FGA middleware should be added when the missal id is absent'
             );
         }
+    }
+
+    // ── keys: database down while the pipeline is built ──────────────────────
+
+    /**
+     * The key repositories connect in their constructors, outside ErrorHandlingMiddleware: with the database
+     * unreachable the request must still be served (under the anonymous limit), not fail with a 500.
+     */
+    public function testUnreachableDatabaseStillServesReads(): void
+    {
+        $restoreLimits = $this->isolateRateLimits();
+        $saved         = [];
+        foreach (['DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASSWORD'] as $name) {
+            $saved[$name] = $_ENV[$name] ?? null;
+        }
+        $_ENV['DB_HOST']     = '127.0.0.1';
+        $_ENV['DB_PORT']     = '1';
+        $_ENV['DB_NAME']     = 'unreachable';
+        $_ENV['DB_USER']     = 'unreachable';
+        $_ENV['DB_PASSWORD'] = 'unreachable';
+        Connection::close();
+
+        try {
+            foreach ([['X-Api-Key', 'litcal_test_x', KeyStatus::UNVERIFIABLE], [null, null, KeyStatus::NONE]] as [$header, $value, $expected]) {
+                $request = new ServerRequest('GET', 'http://localhost/calendar', [], null, '1.1', ['REMOTE_ADDR' => '203.0.113.' . random_int(1, 250)]);
+                if ($header !== null) {
+                    $request = $request->withHeader($header, $value);
+                }
+                $router = $this->routerWithoutConstructor($request);
+
+                $captured = new class implements RequestHandlerInterface {
+                    public ?ServerRequestInterface $request = null;
+
+                    public function handle(ServerRequestInterface $request): ResponseInterface
+                    {
+                        $this->request = $request;
+                        return new Response(200);
+                    }
+                };
+                $pipeline = new MiddlewarePipeline($captured);
+                ( new ReflectionMethod(Router::class, 'pipeKeyMiddlewares') )->invoke($router, $pipeline, 'calendar');
+
+                $queue = $this->getQueue($pipeline);
+                self::assertCount(3, $queue, 'Cached website blocking, IP rate limiting and usage counting are kept');
+                self::assertInstanceOf(\LiturgicalCalendar\Api\Http\Middleware\CachedBlockedWebsiteMiddleware::class, $queue[0]);
+                self::assertInstanceOf(ApiKeyRateLimitMiddleware::class, $queue[1]);
+                self::assertInstanceOf(UsageCountingMiddleware::class, $queue[2]);
+
+                $routerRequest = ( new ReflectionClass(Router::class) )->getProperty('request')->getValue($router);
+                self::assertInstanceOf(ServerRequestInterface::class, $routerRequest);
+                $response = $pipeline->handle($routerRequest);
+                self::assertSame(200, $response->getStatusCode());
+                self::assertNotNull($captured->request);
+                self::assertSame($expected, KeyStatus::of($captured->request));
+            }
+        } finally {
+            foreach ($saved as $name => $value) {
+                if ($value === null) {
+                    unset($_ENV[$name]);
+                } else {
+                    $_ENV[$name] = $value;
+                }
+            }
+            Connection::close();
+            $restoreLimits();
+        }
+    }
+
+    /**
+     * Without a database no key can be checked: a request that carries one is `UNVERIFIABLE`, a keyless one `NONE`,
+     * and in both cases IP rate limiting and usage counting stay in the pipeline.
+     */
+    public function testDatabaseFreePathMarksACarriedKeyUnverifiable(): void
+    {
+        $restoreLimits = $this->isolateRateLimits();
+
+        try {
+            $cases = [
+                'header key' => [static fn (ServerRequest $r): ServerRequest => $r->withHeader('X-Api-Key', 'litcal_test_x'), KeyStatus::UNVERIFIABLE],
+                'client key' => [static fn (ServerRequest $r): ServerRequest => $r->withQueryParams(['client_key' => 'abc']), KeyStatus::UNVERIFIABLE],
+                'keyless'    => [static fn (ServerRequest $r): ServerRequest => $r, KeyStatus::NONE],
+            ];
+            foreach ($cases as $label => [$prepare, $expected]) {
+                $request = $prepare(new ServerRequest('GET', 'http://localhost/calendar', [], null, '1.1', ['REMOTE_ADDR' => '203.0.113.' . random_int(1, 250)]));
+                $router  = $this->routerWithoutConstructor($request);
+
+                $captured = new class implements RequestHandlerInterface {
+                    public ?ServerRequestInterface $request = null;
+
+                    public function handle(ServerRequestInterface $request): ResponseInterface
+                    {
+                        $this->request = $request;
+                        return new Response(200);
+                    }
+                };
+                $pipeline = new MiddlewarePipeline($captured);
+                ( new ReflectionMethod(Router::class, 'pipeDatabaseFreeKeyMiddlewares') )->invoke($router, $pipeline, 'calendar');
+
+                $queue = $this->getQueue($pipeline);
+                self::assertCount(2, $queue, $label);
+                self::assertInstanceOf(ApiKeyRateLimitMiddleware::class, $queue[0]);
+                self::assertInstanceOf(UsageCountingMiddleware::class, $queue[1]);
+
+                $routerRequest = ( new ReflectionClass(Router::class) )->getProperty('request')->getValue($router);
+                self::assertInstanceOf(ServerRequestInterface::class, $routerRequest);
+                self::assertSame(200, $pipeline->handle($routerRequest)->getStatusCode(), $label);
+                self::assertNotNull($captured->request);
+                self::assertSame($expected, KeyStatus::of($captured->request), $label);
+            }
+        } finally {
+            $restoreLimits();
+        }
+    }
+
+    /**
+     * Give the test its own rate-limit storage and a generous allowance, so earlier runs, other tests and a low
+     * configured limit cannot throttle it. Returns the function that restores both `getenv()` and `$_ENV` and removes
+     * the directory.
+     *
+     * @return \Closure(): void
+     */
+    private function isolateRateLimits(): \Closure
+    {
+        $dir = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'litcal-ratelimit-' . bin2hex(random_bytes(8));
+        mkdir($dir, 0700, true);
+
+        $previous = [];
+        foreach (['RATE_LIMIT_STORAGE_PATH' => $dir, 'UNAUTHENTICATED_RATE_LIMIT' => '1000'] as $name => $value) {
+            $previous[$name] = [getenv($name), $_ENV[$name] ?? null];
+            putenv("{$name}={$value}");
+            $_ENV[$name] = $value;
+        }
+
+        return static function () use ($previous, $dir): void {
+            foreach ($previous as $name => [$env, $superglobal]) {
+                if ($env === false) {
+                    putenv($name);
+                } else {
+                    putenv("{$name}={$env}");
+                }
+                if ($superglobal === null) {
+                    unset($_ENV[$name]);
+                } else {
+                    $_ENV[$name] = $superglobal;
+                }
+            }
+            // RateLimiter nests its files in a subdirectory: remove the whole generated tree, and only that.
+            if (is_dir($dir) && str_starts_with(basename($dir), 'litcal-ratelimit-')) {
+                $items = new \RecursiveIteratorIterator(
+                    new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS),
+                    \RecursiveIteratorIterator::CHILD_FIRST
+                );
+                foreach ($items as $item) {
+                    $item->isDir() && !$item->isLink() ? rmdir($item->getPathname()) : unlink($item->getPathname());
+                }
+                rmdir($dir);
+            }
+        };
     }
 }

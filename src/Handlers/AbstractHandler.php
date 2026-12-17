@@ -698,4 +698,12 @@ abstract class AbstractHandler implements RequestHandlerInterface
             StatusCode::PROCESSING->reason() // The corresponding 'reason' that accompanies the HTTP Status code
         );
     }
+
+    /**
+     * Whether the handler, as the router configured it for this path, accepts the request method.
+     */
+    public function allowsRequestMethod(string $method): bool
+    {
+        return in_array($method, array_column($this->allowedRequestMethods, 'value'), true);
+    }
 }

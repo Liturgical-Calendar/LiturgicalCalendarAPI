@@ -9,6 +9,7 @@ use LiturgicalCalendar\Api\Enum\JsonData;
 use LiturgicalCalendar\Api\Handlers\CalendarHandler;
 use LiturgicalCalendar\Api\Repositories\InstallationRepository;
 use LiturgicalCalendar\Api\Repositories\OutboxRepository;
+use LiturgicalCalendar\Api\Repositories\UsageRepository;
 use LiturgicalCalendar\Api\Router;
 use LiturgicalCalendar\Api\Services\ClientKeys\ClientUsageFlusher;
 use LiturgicalCalendar\Api\Services\ClientKeys\RedisKeyValueStore;
@@ -32,6 +33,7 @@ use LiturgicalCalendar\Api\Services\SourceData\PublishConsumerLoop;
 use LiturgicalCalendar\Api\Services\SourceData\SourceDataPublisherFactory;
 use LiturgicalCalendar\Api\Services\SourceData\SourceDataPublishNotifier;
 use LiturgicalCalendar\Api\Services\SourceTreeGuard;
+use LiturgicalCalendar\Api\Services\Usage\RedisUsageCounters;
 use LiturgicalCalendar\Api\Services\WiderRegionMembershipReconciler;
 use LiturgicalCalendar\Api\Services\WiderRegionMembershipSeeder;
 
@@ -59,6 +61,7 @@ final class JobCatalog
             new JobDefinition('publish-consumer', JobKind::STREAM, PublishConsumerJob::class, self::publishConsumer(...)),
             new JobDefinition('outbox-backstop', JobKind::INTERVAL, OutboxBackstopJob::class, self::outboxBackstop(...), 300, 240),
             new JobDefinition('client-usage-flush', JobKind::INTERVAL, ClientUsageFlushJob::class, self::clientUsageFlush(...), 300, 240),
+            new JobDefinition('api-request-audit-purge', JobKind::INTERVAL, ApiRequestAuditPurgeJob::class, self::apiRequestAuditPurge(...), 3600, 60),
             new JobDefinition('publish-backstop', JobKind::INTERVAL, PublishBackstopJob::class, self::publishBackstop(...), 60, 900),
             new JobDefinition('merge-poll', JobKind::INTERVAL, MergePollJob::class, self::mergePoll(...), 60, 300),
             new JobDefinition('wider-region-membership', JobKind::INTERVAL, WiderRegionMembershipJob::class, self::widerRegionMembership(...), 86400, 900),
@@ -156,7 +159,20 @@ final class JobCatalog
     {
         $store = RedisKeyValueStore::fromEnv();
 
-        return new ClientUsageFlushJob($store === null ? null : new ClientUsageFlusher($store, new InstallationRepository(Connection::getInstance())));
+        if ($store === null) {
+            return new ClientUsageFlushJob(null);
+        }
+        $pdo = Connection::getInstance();
+
+        return new ClientUsageFlushJob(
+            new ClientUsageFlusher($store, new InstallationRepository($pdo)),
+            RedisUsageCounters::flusher($store, new UsageRepository($pdo))
+        );
+    }
+
+    private static function apiRequestAuditPurge(): Job
+    {
+        return new ApiRequestAuditPurgeJob(new UsageRepository(Connection::getInstance()));
     }
 
     private static function publishBackstop(): Job
