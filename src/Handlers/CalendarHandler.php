@@ -223,14 +223,14 @@ final class CalendarHandler extends AbstractHandler
      * `private` because the body echoes request headers (see {@see self::VARY}) and a shared cache
      * must not hand one caller's echo to another. A browser may keep it for a day, then revalidates
      * with the ETag. A request without a year gets the current year, so its freshness stops at the
-     * next 1 January 00:00 in the PHP default timezone, the one that decides the current year.
+     * 1 January after the year the request selected (`$selectedYear`), 00:00 in the PHP default timezone, the one that decides the current year. The selected year is passed in rather than read from the clock again, so a request that selected the old year just before midnight is not given a full day after it.
      */
-    public static function cacheControl(bool $yearExplicit, ?\DateTimeImmutable $now = null): string
+    public static function cacheControl(bool $yearExplicit, int $selectedYear, ?\DateTimeImmutable $now = null): string
     {
         $maxAge = self::MAX_AGE;
         if (!$yearExplicit) {
             $now      = $now ?? new \DateTimeImmutable('now');
-            $boundary = new \DateTimeImmutable(( (int) $now->format('Y') + 1 ) . '-01-01 00:00:00', $now->getTimezone());
+            $boundary = new \DateTimeImmutable(( $selectedYear + 1 ) . '-01-01 00:00:00', $now->getTimezone());
             $maxAge   = max(0, min($maxAge, $boundary->getTimestamp() - $now->getTimestamp()));
         }
         return 'private, max-age=' . $maxAge;
@@ -5567,15 +5567,16 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
-     * Splices request_headers into a JSON body. Header values never contain a '}', so the
-     * request_headers object is matched unambiguously with `\{[^{}]*\}` (or `[]` when empty).
+     * Splices request_headers into a JSON body. Header values may contain braces, so the
+     * request_headers object (a flat map of strings) is matched string-aware: runs of non-brace,
+     * non-quote characters or whole JSON strings, inside an atomic group; or `[]` when empty.
      * The replacement is emitted via a callback so its backslashes/`$` are not reinterpreted.
      */
     private function spliceRequestHeadersJson(string $responseBody): string
     {
         $encoded = json_encode($this->requestHeaders, JSON_THROW_ON_ERROR);
         return preg_replace_callback(
-            '/"request_headers":(?:\{[^{}]*\}|\[\])/',
+            '/"request_headers":(?:\{(?>[^{}"]+|"(?:[^"\\\\]|\\\\.)*")*\}|\[\])/',
             static fn (): string => '"request_headers":' . $encoded,
             $responseBody,
             1
@@ -5891,7 +5892,7 @@ final class CalendarHandler extends AbstractHandler
                                   ->withHeader('X-LitCal-Endtime', $this->endTime . '')
                                   ->withHeader('X-LitCal-Executiontime', $executionTime . '')
                                   ->withHeader('Etag', $etag)
-                                  ->withHeader('Cache-Control', self::cacheControl($this->CalendarParams->YearExplicit))
+                                  ->withHeader('Cache-Control', self::cacheControl($this->CalendarParams->YearExplicit, $this->CalendarParams->Year))
                                   ->withHeader('Vary', self::VARY);
 
         if (self::ifNoneMatchSatisfiedBy($request->getHeaderLine('If-None-Match'), $responseHash)) {
@@ -6445,7 +6446,7 @@ final class CalendarHandler extends AbstractHandler
                 ->withHeader('X-LitCal-Endtime', $this->endTime . '')
                 ->withHeader('X-LitCal-Executiontime', $executionTime . '')
                 ->withHeader('Etag', $etag)
-                ->withHeader('Cache-Control', self::cacheControl($this->CalendarParams->YearExplicit))
+                ->withHeader('Cache-Control', self::cacheControl($this->CalendarParams->YearExplicit, $this->CalendarParams->Year))
                 ->withHeader('Vary', self::VARY);
 
             if (self::ifNoneMatchSatisfiedBy($request->getHeaderLine('If-None-Match'), $responseHash)) {

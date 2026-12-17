@@ -79,6 +79,20 @@ final class CalendarRequestHeadersSpliceTest extends TestCase
         self::assertSame('5.0', $decoded['metadata']['version'], 'Everything except request_headers must be untouched');
     }
 
+    public function testJsonSpliceHandlesBracesAndQuotesInHeaderValues(): void
+    {
+        // A header value may legally contain braces, quotes and backslashes: the cached body
+        // (written for an earlier caller) and the current request can both carry them.
+        $cachedHeaders = ['X-Requested-With' => '{old}"}\\', 'Accept' => '*/*'];
+        $body          = '{"metadata":{"request_headers":' . json_encode($cachedHeaders, JSON_THROW_ON_ERROR) . ',"version":"5.0"}}';
+        $current       = ['X-Requested-With' => 'a{b}c', 'Origin' => 'https://example.test'];
+        $out           = $this->splice('spliceRequestHeadersJson', $current, $body);
+
+        $decoded = json_decode($out, true, 512, JSON_THROW_ON_ERROR);
+        self::assertSame($current, $decoded['metadata']['request_headers']);
+        self::assertSame('5.0', $decoded['metadata']['version']);
+    }
+
     public function testJsonSpliceHandlesEmptyCachedHeaders(): void
     {
         // A caller that sent none of the useful headers serializes request_headers as [].
