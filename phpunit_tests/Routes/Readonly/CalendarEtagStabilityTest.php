@@ -142,4 +142,32 @@ final class CalendarEtagStabilityTest extends ApiTestCase
 
         self::assertNotSame($json->getHeaderLine('ETag'), $yml->getHeaderLine('ETag'));
     }
+
+    public function testASuccessfulCalendarAnswerAllowsADayOfPrivateBrowserCaching(): void
+    {
+        // The body echoes Origin and X-Requested-With in metadata.request_headers, which
+        // `Vary: Accept, Accept-Language` does not cover, so the answer must not be `public`.
+        $response = self::$http->get('/calendar/2026', []);
+
+        self::assertSame(200, $response->getStatusCode());
+        self::assertSame('private, max-age=86400', $response->getHeaderLine('Cache-Control'));
+    }
+
+    public function testANotModifiedCalendarAnswerCarriesTheSameCacheControl(): void
+    {
+        $first = self::$http->get('/calendar/2026', []);
+        usleep(self::GENERATION_STAMP_TICK_MICROSECONDS);
+        $second = self::$http->get('/calendar/2026', ['headers' => ['If-None-Match' => $first->getHeaderLine('ETag')]]);
+
+        self::assertSame(304, $second->getStatusCode());
+        self::assertSame('private, max-age=86400', $second->getHeaderLine('Cache-Control'));
+    }
+
+    public function testACalendarErrorAnswerIsNotCacheable(): void
+    {
+        $response = self::$http->get('/calendar/1', ['http_errors' => false]);
+
+        self::assertSame(400, $response->getStatusCode());
+        self::assertSame('', $response->getHeaderLine('Cache-Control'));
+    }
 }

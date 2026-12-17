@@ -119,6 +119,10 @@ Some characteristics of this API:
   is computed with those stamps neutralised, so an unchanged calendar keeps the same `ETag` across regenerations and a conditional request actually revalidates
   into a `304` instead of re-sending the whole body. It is weak precisely because two bodies sharing a validator may still differ in those stamps
   ([RFC 9110 §8.8.1](https://www.rfc-editor.org/rfc/rfc9110#name-validator-fields)).
+* **Calendar answers can be cached by the browser for a day**: a successful `200` or `304` from `/calendar` carries `Cache-Control: private, max-age=86400`, so a
+  browser reuses it without asking again for a day and then revalidates with the `ETag` (`If-None-Match`), which still counts against the rate limit. Clients
+  and websites should cache a calendar (a full year changes rarely) instead of requesting it on every page view. It is `private` rather than `public` because
+  `metadata.request_headers` echoes some request headers (`Origin`, `X-Requested-With`) that `Vary` does not cover. Error responses carry no `Cache-Control`.
 * **Ambrosian rite support is live**: `GET/POST /calendar/ambrosian` and `/calendar/ambrosian/{year}` calculate the calendar for the Ambrosian rite as
   celebrated in common (the *comune ambrosiano*), while `/calendar/ambrosian/diocese/{calendar_id}` and `/calendar/ambrosian/diocese/{calendar_id}/{year}`
   layer the proper of one of the four Ambrosian dioceses — Milano (`milano_it`), Bergamo (`bergam_it`), Novara (`novara_it`) and Lugano (`lugano_ch`) —
