@@ -638,6 +638,15 @@
                 "SUNDAY_JAN2_JAN8"
             ]
         },
+        "SundayTransfer": {
+            "type": "string",
+            "title": "Sunday Transfer",
+            "description": "when a calendar celebrates a solemnity that has a fixed date: on that date (`FIXED_DATE`), or on the Sunday after it, unless the date itself is a Sunday (`SUNDAY_AFTER`). `FIXED_DATE` when not given",
+            "enum": [
+                "FIXED_DATE",
+                "SUNDAY_AFTER"
+            ]
+        },
         "Ascension": {
             "type": "string",
             "title": "Ascension",
@@ -728,6 +737,12 @@
                     "corpus_christi": {
                         "$ref": "#/definitions/CorpusChristi"
                     },
+                    "assumption": {
+                        "$ref": "#/definitions/SundayTransfer"
+                    },
+                    "all_saints": {
+                        "$ref": "#/definitions/SundayTransfer"
+                    },
                     "eternal_high_priest": {
                         "$ref": "#/definitions/EternalHighPriest"
                     },
@@ -771,6 +786,12 @@
                     },
                     "corpus_christi": {
                         "$ref": "#/definitions/CorpusChristi"
+                    },
+                    "assumption": {
+                        "$ref": "#/definitions/SundayTransfer"
+                    },
+                    "all_saints": {
+                        "$ref": "#/definitions/SundayTransfer"
                     }
                 }
             }
@@ -789,6 +810,12 @@
                 },
                 "corpus_christi": {
                     "$ref": "#/definitions/CorpusChristi"
+                },
+                "assumption": {
+                    "$ref": "#/definitions/SundayTransfer"
+                },
+                "all_saints": {
+                    "$ref": "#/definitions/SundayTransfer"
                 },
                 "eternal_high_priest": {
                     "$ref": "#/definitions/EternalHighPriest"

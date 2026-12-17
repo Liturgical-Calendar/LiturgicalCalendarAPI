@@ -5,6 +5,7 @@ namespace LiturgicalCalendar\Api\Models\RegionalData;
 use LiturgicalCalendar\Api\Enum\Ascension;
 use LiturgicalCalendar\Api\Enum\CorpusChristi;
 use LiturgicalCalendar\Api\Enum\Epiphany;
+use LiturgicalCalendar\Api\Enum\SundayTransfer;
 
 /**
  * The settings a national or diocesan calendar had in the past (`settings_history` in its source file, #1153).
@@ -21,6 +22,8 @@ use LiturgicalCalendar\Api\Enum\Epiphany;
  *      epiphany?:string,
  *      ascension?:string,
  *      corpus_christi?:string,
+ *      assumption?:string,
+ *      all_saints?:string,
  *      eternal_high_priest?:bool,
  *      holydays_of_obligation?:array<string,bool>
  * }
@@ -28,7 +31,7 @@ use LiturgicalCalendar\Api\Enum\Epiphany;
 final class CalendarSettingsHistory
 {
     /** The settings a diocesan calendar can set for itself. */
-    public const array DIOCESAN_SETTINGS = ['epiphany', 'ascension', 'corpus_christi'];
+    public const array DIOCESAN_SETTINGS = ['epiphany', 'ascension', 'corpus_christi', 'assumption', 'all_saints'];
 
     public const array NATIONAL_SETTINGS = [...self::DIOCESAN_SETTINGS, 'eternal_high_priest', 'holydays_of_obligation'];
 
@@ -106,6 +109,8 @@ final class CalendarSettingsHistory
                 $settings['ascension'] = $value;
             } elseif ($name === 'corpus_christi' && is_string($value) && CorpusChristi::tryFrom($value) !== null) {
                 $settings['corpus_christi'] = $value;
+            } elseif (( $name === 'assumption' || $name === 'all_saints' ) && is_string($value) && SundayTransfer::tryFrom($value) !== null) {
+                $settings[$name] = $value;
             } elseif ($name === 'eternal_high_priest' && is_bool($value)) {
                 $settings['eternal_high_priest'] = $value;
             } elseif ($name === 'holydays_of_obligation' && ( is_array($value) || $value instanceof \stdClass )) {

@@ -955,6 +955,12 @@
                 "corpus_christi": {
                     "$ref": "./CommonDef.json#/definitions/CorpusChristi"
                 },
+                "assumption": {
+                    "$ref": "./CommonDef.json#/definitions/SundayTransfer"
+                },
+                "all_saints": {
+                    "$ref": "./CommonDef.json#/definitions/SundayTransfer"
+                },
                 "locale": {
                     "$ref": "./CommonDef.json#/definitions/Locale"
                 },
@@ -1018,6 +1024,12 @@
                 },
                 "corpus_christi": {
                     "$ref": "./CommonDef.json#/definitions/CorpusChristi"
+                },
+                "assumption": {
+                    "$ref": "./CommonDef.json#/definitions/SundayTransfer"
+                },
+                "all_saints": {
+                    "$ref": "./CommonDef.json#/definitions/SundayTransfer"
                 },
                 "locale": {
                     "$ref": "./CommonDef.json#/definitions/Locale"
@@ -1086,6 +1098,12 @@
                 },
                 "corpus_christi": {
                     "$ref": "./CommonDef.json#/definitions/CorpusChristi"
+                },
+                "assumption": {
+                    "$ref": "./CommonDef.json#/definitions/SundayTransfer"
+                },
+                "all_saints": {
+                    "$ref": "./CommonDef.json#/definitions/SundayTransfer"
                 },
                 "locale": {
                     "$ref": "./CommonDef.json#/definitions/Locale"

@@ -8,6 +8,7 @@ use LiturgicalCalendar\Api\Enum\Ascension;
 use LiturgicalCalendar\Api\Enum\CorpusChristi;
 use LiturgicalCalendar\Api\Enum\LitLocale;
 use LiturgicalCalendar\Api\Enum\Rite;
+use LiturgicalCalendar\Api\Enum\SundayTransfer;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
 use LiturgicalCalendar\Api\Http\Exception\ServiceUnavailableException;
 use LiturgicalCalendar\Api\Http\Exception\ValidationException;
@@ -52,6 +53,13 @@ class CalendarParams implements ParamsInterface
     public Ascension $Ascension         = Ascension::THURSDAY;
     public CorpusChristi $CorpusChristi = CorpusChristi::THURSDAY;
     public bool $EternalHighPriest      = false;
+
+    /** Set by a national or diocesan calendar, not by a request parameter. null is the fixed date. */
+    public ?SundayTransfer $Assumption = null;
+
+    /** Set by a national or diocesan calendar, not by a request parameter. null is the fixed date. */
+    public ?SundayTransfer $AllSaints = null;
+
 
     /**
      * **1983 Code of Canon Law**
