@@ -612,12 +612,17 @@ final class RouterPipelineTest extends TestCase
                     $_ENV[$name] = $superglobal;
                 }
             }
-            foreach (glob($dir . DIRECTORY_SEPARATOR . '*') ?: [] as $file) {
-                if (is_file($file)) {
-                    unlink($file);
+            // RateLimiter nests its files in a subdirectory: remove the whole generated tree, and only that.
+            if (is_dir($dir) && str_starts_with(basename($dir), 'litcal-ratelimit-')) {
+                $items = new \RecursiveIteratorIterator(
+                    new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS),
+                    \RecursiveIteratorIterator::CHILD_FIRST
+                );
+                foreach ($items as $item) {
+                    $item->isDir() && !$item->isLink() ? rmdir($item->getPathname()) : unlink($item->getPathname());
                 }
+                rmdir($dir);
             }
-            @rmdir($dir);
         };
     }
 }
