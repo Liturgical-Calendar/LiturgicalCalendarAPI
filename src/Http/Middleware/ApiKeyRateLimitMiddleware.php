@@ -68,7 +68,7 @@ class ApiKeyRateLimitMiddleware implements MiddlewareInterface
         ?string $storagePath = null,
         bool $trustProxyHeaders = false,
         int $clientKeyPerIpLimit = 300,
-        int $perSiteLimit = 20000,
+        int $perSiteLimit = 5000,
         ?ClientKeyCounters $counters = null,
         ?\Closure $clock = null,
         int $subscriptionLimit = 300,
@@ -201,7 +201,7 @@ class ApiKeyRateLimitMiddleware implements MiddlewareInterface
         // Like CLIENT_KEY_REGISTRATION_CAP: anything below 1 would refuse every keyed request, so it means the default.
         $perIp      = is_numeric($perIpEnv) && (int) $perIpEnv >= 1 ? (int) $perIpEnv : 300;
         $perSiteEnv = getenv('CLIENT_KEY_PER_SITE_LIMIT') ?: ( $_ENV['CLIENT_KEY_PER_SITE_LIMIT'] ?? '' );
-        $perSite    = is_numeric($perSiteEnv) && (int) $perSiteEnv >= 1 ? (int) $perSiteEnv : 20000;
+        $perSite    = is_numeric($perSiteEnv) && (int) $perSiteEnv >= 1 ? (int) $perSiteEnv : 5000;
 
         $subscriptionEnv = getenv('SUBSCRIPTION_RATE_LIMIT') ?: ( $_ENV['SUBSCRIPTION_RATE_LIMIT'] ?? '' );
         $subscription    = is_numeric($subscriptionEnv) && (int) $subscriptionEnv >= 1 ? (int) $subscriptionEnv : 300;

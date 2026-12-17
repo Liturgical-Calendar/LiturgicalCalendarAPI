@@ -22,7 +22,7 @@ use Psr\Http\Message\ServerRequestInterface;
  * Admin route for developer API keys:
  * - PATCH /admin/api-keys/{id}   body {"rate_limit": n}
  *
- * Developers may choose a limit up to `API_KEY_DEFAULT_RATE_LIMIT` (1000 unless set otherwise); only an administrator
+ * Developers may choose a limit up to `API_KEY_DEFAULT_RATE_LIMIT` (100 unless set otherwise); only an administrator
  * can set a higher one, here. The update commits together with its audit_log row, so the repositories must share one
  * connection, as they do by default (`Connection::getInstance()`).
  */

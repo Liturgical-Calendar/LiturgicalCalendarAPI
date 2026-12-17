@@ -209,6 +209,34 @@ final class CalendarHandler extends AbstractHandler
     private array $requestHeaders = [];
 
     /**
+     * Vary for successful calendar answers: metadata.request_headers echoes Origin and X-Requested-With
+     * as well as Accept and Accept-Language, so a cached body must not be reused across them.
+     */
+    private const VARY = 'Accept, Accept-Language, Origin, X-Requested-With';
+
+    /** The longest a browser may reuse a successful calendar answer without revalidating. */
+    private const MAX_AGE = 86400;
+
+    /**
+     * Cache-Control for successful calendar answers (200 and 304), never for errors.
+     *
+     * `private` because the body echoes request headers (see {@see self::VARY}) and a shared cache
+     * must not hand one caller's echo to another. A browser may keep it for a day, then revalidates
+     * with the ETag. A request without a year gets the current year, so its freshness stops at the
+     * 1 January after the year the request selected (`$selectedYear`), 00:00 in the PHP default timezone, the one that decides the current year. The selected year is passed in rather than read from the clock again, so a request that selected the old year just before midnight is not given a full day after it.
+     */
+    public static function cacheControl(bool $yearExplicit, int $selectedYear, ?\DateTimeImmutable $now = null): string
+    {
+        $maxAge = self::MAX_AGE;
+        if (!$yearExplicit) {
+            $now      = $now ?? new \DateTimeImmutable('now');
+            $boundary = new \DateTimeImmutable(( $selectedYear + 1 ) . '-01-01 00:00:00', $now->getTimezone());
+            $maxAge   = max(0, min($maxAge, $boundary->getTimestamp() - $now->getTimestamp()));
+        }
+        return 'private, max-age=' . $maxAge;
+    }
+
+    /**
      * The following schemas for ordinal spellouts have been taken from
      * https://www.saxonica.com/html/documentation12/localization/ICU-numbers-and-dates/ICU-numbering.html
      *
@@ -5454,7 +5482,7 @@ final class CalendarHandler extends AbstractHandler
                     // case is already logged by cacheDirectoryIsAvailable(), so we
                     // only warn here when an available directory unexpectedly
                     // rejects the write (e.g. a race or disk error).
-                    if ($cacheAvailable && false === @file_put_contents($ghReleaseCacheFile, $GitHubReleaseEncoded, LOCK_EX)) {
+                    if ($cacheAvailable && false === EngineCache::writeAtomic($ghReleaseCacheFile, $GitHubReleaseEncoded)) {
                         $logger = LoggerFactory::create('calendar', null, 30, false, true, false);
                         $logger->warning('Could not write GitHub release cache file', [
                             'cache_file' => $ghReleaseCacheFile
@@ -5521,9 +5549,10 @@ final class CalendarHandler extends AbstractHandler
      * A full decode + re-encode would be prohibitively expensive on every cache hit
      * (measured ~235 ms to round-trip a year of YAML, ~2.5 ms for JSON), so instead we do a
      * targeted textual splice of just the request_headers section (~0.04 ms). ICS output
-     * carries no request_headers and is returned unchanged.
+     * carries no request_headers and is returned unchanged. Null means the JSON splice could not be done
+     * reliably, so the cached body must not be served (the caller treats it as a cache miss).
      */
-    private function injectRequestHeaders(string $responseBody): string
+    private function injectRequestHeaders(string $responseBody): ?string
     {
         switch ($this->CalendarParams->ReturnType) {
             case ReturnTypeParam::YAML:
@@ -5539,19 +5568,40 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
-     * Splices request_headers into a JSON body. Header values never contain a '}', so the
-     * request_headers object is matched unambiguously with `\{[^{}]*\}` (or `[]` when empty).
+     * Splices request_headers into a JSON body. Header values may contain braces, so the
+     * request_headers object (a flat map of strings) is matched string-aware: runs of non-brace,
+     * non-quote characters or whole JSON strings, inside an atomic group; or `[]` when empty.
      * The replacement is emitted via a callback so its backslashes/`$` are not reinterpreted.
      */
-    private function spliceRequestHeadersJson(string $responseBody): string
+    private function spliceRequestHeadersJson(string $responseBody): ?string
     {
         $encoded = json_encode($this->requestHeaders, JSON_THROW_ON_ERROR);
-        return preg_replace_callback(
-            '/"request_headers":(?:\{[^{}]*\}|\[\])/',
+        $count   = 0;
+        // Possessive quantifiers keep the match from backtracking, which PCRE's JIT stack cannot always afford on a
+        //   long header value; the result is checked anyway, because stale headers must never be served.
+        $spliced = preg_replace_callback(
+            '/"request_headers":(?:\{(?>[^{}"]++|"(?:[^"\\\\]++|\\\\.)*+")*+\}|\[\])/',
             static fn (): string => '"request_headers":' . $encoded,
             $responseBody,
-            1
-        ) ?? $responseBody;
+            1,
+            $count
+        );
+        if (null !== $spliced && 1 === $count && PREG_NO_ERROR === preg_last_error()) {
+            return $spliced;
+        }
+
+        // The textual splice failed or found nothing: rewrite the field through a decode and re-encode instead.
+        try {
+            $data = json_decode($responseBody, false, 512, JSON_THROW_ON_ERROR);
+        } catch (\JsonException) {
+            return null;
+        }
+        if (!$data instanceof \stdClass || !isset($data->metadata) || !$data->metadata instanceof \stdClass) {
+            return null;
+        }
+        $data->metadata->request_headers = $this->requestHeaders;
+
+        return json_encode($data, JSON_THROW_ON_ERROR);
     }
 
     /**
@@ -5849,8 +5899,7 @@ final class CalendarHandler extends AbstractHandler
 
         // write the response body to the cache file
         if (false === Router::isLocalhost()) {
-            $bytes = @file_put_contents($this->CacheFile, $responseBody, LOCK_EX);
-            if (false === $bytes) {
+            if (false === EngineCache::writeAtomic($this->CacheFile, $responseBody)) {
                 throw new ServiceUnavailableException(sprintf('Could not write cache file: %s.', $this->CacheFile));
             }
         }
@@ -5863,7 +5912,8 @@ final class CalendarHandler extends AbstractHandler
                                   ->withHeader('X-LitCal-Endtime', $this->endTime . '')
                                   ->withHeader('X-LitCal-Executiontime', $executionTime . '')
                                   ->withHeader('Etag', $etag)
-                                  ->withHeader('Vary', 'Accept, Accept-Language');
+                                  ->withHeader('Cache-Control', self::cacheControl($this->CalendarParams->YearExplicit, $this->CalendarParams->Year))
+                                  ->withHeader('Vary', self::VARY);
 
         if (self::ifNoneMatchSatisfiedBy($request->getHeaderLine('If-None-Match'), $responseHash)) {
             return $response->withStatus(StatusCode::NOT_MODIFIED->value, StatusCode::NOT_MODIFIED->reason())
@@ -6398,7 +6448,10 @@ final class CalendarHandler extends AbstractHandler
         $cachedBody = false === Router::isLocalhost() && $this->cacheFileIsAvailable()
             ? EngineCache::readIfPresent($this->CacheFile)
             : null;
-        if (null !== $cachedBody) {
+        // The entry is shared across clients, so this request's headers must be spliced in before it is served; when
+        //   that cannot be done reliably the entry is treated as a miss and the answer is regenerated.
+        $responseBody = null === $cachedBody ? null : $this->injectRequestHeaders($cachedBody);
+        if (null !== $responseBody) {
             // If we already have done the calculation
             //  and stored the results in a cache file
             //  then we're done, just output this and die;
@@ -6406,7 +6459,6 @@ final class CalendarHandler extends AbstractHandler
             // The cache entry is shared across clients (keyed by calendar params, not by
             //   request headers), so re-inject THIS request's headers into
             //   metadata.request_headers before serving; see injectRequestHeaders() and #684.
-            $responseBody  = $this->injectRequestHeaders($cachedBody);
             $responseHash  = md5($this->validatorSource($responseBody));
             $etag          = 'W/"' . $responseHash . '"';
             $this->endTime = hrtime(true);
@@ -6416,7 +6468,8 @@ final class CalendarHandler extends AbstractHandler
                 ->withHeader('X-LitCal-Endtime', $this->endTime . '')
                 ->withHeader('X-LitCal-Executiontime', $executionTime . '')
                 ->withHeader('Etag', $etag)
-                ->withHeader('Vary', 'Accept, Accept-Language');
+                ->withHeader('Cache-Control', self::cacheControl($this->CalendarParams->YearExplicit, $this->CalendarParams->Year))
+                ->withHeader('Vary', self::VARY);
 
             if (self::ifNoneMatchSatisfiedBy($request->getHeaderLine('If-None-Match'), $responseHash)) {
                 return $response

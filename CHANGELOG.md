@@ -20,7 +20,17 @@
 * add `GET /statistics` (usage totals open to anyone holding a key: applications, websites, monthly requests; no names, `503` without a database) and
   `GET /admin/statistics?days=` (administrators: requests per application, per client-key component and per route)
 * **breaking:** a developer may set a key's `rate_limit` at most to `API_KEY_DEFAULT_RATE_LIMIT`; a larger value is refused with `400` "rate_limit may be at
-  most …". `API_KEY_DEFAULT_RATE_LIMIT` now defaults to 1000 (it was 100). A deployment that still sets it to 100 explicitly caps every developer at 100
+  most …". `API_KEY_DEFAULT_RATE_LIMIT` is a ceiling a deployment may raise (default 100, see below)
+* calendar answers (`200` and `304`, JSON, YAML, XML and ICS, both freshly calculated and from the server cache) now carry
+  `Cache-Control: private, max-age=86400`, so browsers reuse a calendar for a day and then revalidate with the existing `ETag`. It is `private` because
+  `metadata.request_headers` echoes `Origin` and `X-Requested-With`, so those answers now also `Vary` on both.
+  A request without a `year` is fresh only until the next 1 January. Error responses carry no `Cache-Control`
+* **behaviour change:** `API_KEY_DEFAULT_RATE_LIMIT` (a project key's default hourly limit, and the most a developer may choose) defaults to 100 requests an
+  hour, in code, `.env.example` and the docs. Servers and scripts should cache their results; administrators raise an individual key with
+  `PATCH /admin/api-keys/{id}`
+* **behaviour change:** the default per-website ceiling for client keys, `CLIENT_KEY_PER_SITE_LIMIT`, is now 5000 requests an hour (it was 20000).
+  Websites should rely on browser caching (calendar answers now carry `Cache-Control: private, max-age=86400`), and 5000 still leaves room for
+  busy sites; a deployment can set the variable higher
 * add `PATCH /admin/api-keys/{id}` (body `{"rate_limit": n}`, administrators only, up to 2147483647) to raise a key above the developer cap; the change is
   audited with the old and new limits
 * **breaking:** rotating an API key that is revoked (already rotated, say) or expired now gets `409`; it used to issue another active key.
