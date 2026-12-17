@@ -68,7 +68,9 @@ final class EngineCache
     /**
      * Publishes a cache entry atomically: the contents go to a unique temporary file in the same directory, which is
      * then renamed over the final path, so a reader sees the old entry or the whole new one, never a partial write.
-     * Returns false (leaving no temporary file) when the entry could not be written.
+     * The temporary file is created like any other, under the process umask, so the deployment's permission policy
+     * applies to published entries as it did before. Returns false (leaving no temporary file) when the entry could not
+     * be written.
      */
     public static function writeAtomic(string $file, string $contents): bool
     {
@@ -77,7 +79,6 @@ final class EngineCache
             @unlink($temp);
             return false;
         }
-        @chmod($temp, 0644);
         if (!@rename($temp, $file)) {
             @unlink($temp);
             return false;

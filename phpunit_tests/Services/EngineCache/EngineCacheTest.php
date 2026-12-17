@@ -149,6 +149,24 @@ final class EngineCacheTest extends TestCase
         }
     }
 
+    /** A published entry takes its mode from the process umask, as a direct write did, not from a fixed mode. */
+    public function testWriteAtomicRespectsTheUmask(): void
+    {
+        $dir = sys_get_temp_dir() . '/ecu' . bin2hex(random_bytes(4));
+        mkdir($dir);
+        $file     = $dir . '/entry.json';
+        $previous = umask(0o077);
+        try {
+            self::assertTrue(EngineCache::writeAtomic($file, 'x'));
+            clearstatcache(true, $file);
+            self::assertSame(0o600, fileperms($file) & 0o777);
+        } finally {
+            umask($previous);
+            array_map('unlink', glob($dir . '/*') ?: []);
+            @rmdir($dir);
+        }
+    }
+
     /** A failed write reports false and leaves nothing behind. */
     public function testWriteAtomicReportsFailureWithoutLeavingFiles(): void
     {
