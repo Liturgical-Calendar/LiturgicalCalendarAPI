@@ -48,8 +48,10 @@ cleanup() {
         fi
     done
     if [ -n "$CONTAINER" ]; then
-        docker rm -f -v "$CONTAINER" > /dev/null \
-            || echo "The test database could not be removed. Remove it with: docker rm -f -v $CONTAINER" >&2
+        # By name: it exists only if Docker got as far as creating it.
+        if docker inspect "$CONTAINER" > /dev/null 2>&1 && ! docker rm -f -v "$CONTAINER" > /dev/null; then
+            echo "The test database could not be removed. Remove it with: docker rm -f -v $CONTAINER" >&2
+        fi
     fi
     if [ -n "${KEEP_TEST_FILES:-}" ]; then
         echo "The test files are kept in $WORK"
@@ -106,11 +108,13 @@ cp -aL vendor "$WORK/vendor"
 TOKEN="$(php -r 'echo bin2hex(random_bytes(16));')"
 
 echo "Starting the test database ..."
-CONTAINER="$(docker run -d --rm --name "$(basename "$WORK")" \
+# Named before it exists, so that the cleanup can find it even if Docker's answer never arrives.
+CONTAINER="$(basename "$WORK")"
+docker run -d --rm --name "$CONTAINER" \
     -e POSTGRES_PASSWORD=postgres -e PGUSER=postgres \
     -p 127.0.0.1::5432 \
     --tmpfs /var/lib/postgresql/data \
-    postgres:17 -c fsync=off)"
+    postgres:17 -c fsync=off > /dev/null
 DB_PORT="$(docker port "$CONTAINER" 5432/tcp | head -n 1 | sed 's/.*://' || true)"
 [ -n "$DB_PORT" ] || fail "Docker did not publish the port of the test database."
 
