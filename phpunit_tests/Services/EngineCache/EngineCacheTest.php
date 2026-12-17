@@ -120,6 +120,43 @@ final class EngineCacheTest extends TestCase
         self::assertNull(EngineCache::readIfPresent($file));
     }
 
+    /** An empty entry is the trace of an interrupted or racing write: a miss, so the answer is recalculated. */
+    public function testReadIfPresentTreatsAnEmptyEntryAsAMiss(): void
+    {
+        $file = (string) tempnam(sys_get_temp_dir(), 'ecr');
+        try {
+            file_put_contents($file, '');
+            self::assertNull(EngineCache::readIfPresent($file));
+        } finally {
+            @unlink($file);
+        }
+    }
+
+    /** The entry appears whole, replaces an earlier one, and no temporary file is left behind. */
+    public function testWriteAtomicPublishesTheWholeEntryAndLeavesNoTemporaryFile(): void
+    {
+        $dir = sys_get_temp_dir() . '/ecw' . bin2hex(random_bytes(4));
+        mkdir($dir);
+        $file = $dir . '/entry.json';
+        try {
+            self::assertTrue(EngineCache::writeAtomic($file, 'old'));
+            self::assertTrue(EngineCache::writeAtomic($file, '{"new":true}'));
+            self::assertSame('{"new":true}', file_get_contents($file));
+            self::assertSame(['entry.json'], array_values(array_diff((array) scandir($dir), ['.', '..'])));
+        } finally {
+            array_map('unlink', glob($dir . '/*') ?: []);
+            @rmdir($dir);
+        }
+    }
+
+    /** A failed write reports false and leaves nothing behind. */
+    public function testWriteAtomicReportsFailureWithoutLeavingFiles(): void
+    {
+        $dir = sys_get_temp_dir() . '/ecw' . bin2hex(random_bytes(4));
+        self::assertFalse(EngineCache::writeAtomic($dir . '/missing/entry.json', 'x'));
+        self::assertDirectoryDoesNotExist($dir);
+    }
+
     /** A file that is there but cannot be read is still an error: a broken cache must not be recomputed silently. */
     public function testReadIfPresentStillFailsOnAnUnreadableEntry(): void
     {

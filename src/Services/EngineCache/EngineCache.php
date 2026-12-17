@@ -41,7 +41,7 @@ final class EngineCache
     }
 
     /**
-     * The contents of a cache entry, or null when the entry is gone.
+     * The contents of a cache entry, or null when the entry is gone or empty.
      *
      * A request checks that an entry exists and then reads it; the pruner (or CalendarHandler's own version pruning)
      * can delete it in between. Null lets the caller treat that as the cache miss it is and regenerate the response,
@@ -54,7 +54,8 @@ final class EngineCache
     {
         $contents = @file_get_contents($file);
         if ($contents !== false) {
-            return $contents;
+            // An empty entry is never a real answer: it is the trace of an interrupted or racing write, so it is a miss.
+            return $contents === '' ? null : $contents;
         }
         clearstatcache(true, $file);
         if (!file_exists($file)) {
@@ -62,6 +63,26 @@ final class EngineCache
         }
 
         throw new ServiceUnavailableException('Unable to read file ' . $file);
+    }
+
+    /**
+     * Publishes a cache entry atomically: the contents go to a unique temporary file in the same directory, which is
+     * then renamed over the final path, so a reader sees the old entry or the whole new one, never a partial write.
+     * Returns false (leaving no temporary file) when the entry could not be written.
+     */
+    public static function writeAtomic(string $file, string $contents): bool
+    {
+        $temp = $file . '.' . bin2hex(random_bytes(8)) . '.tmp';
+        if (false === @file_put_contents($temp, $contents)) {
+            @unlink($temp);
+            return false;
+        }
+        @chmod($temp, 0644);
+        if (!@rename($temp, $file)) {
+            @unlink($temp);
+            return false;
+        }
+        return true;
     }
 
     /**

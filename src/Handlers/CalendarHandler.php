@@ -5482,7 +5482,7 @@ final class CalendarHandler extends AbstractHandler
                     // case is already logged by cacheDirectoryIsAvailable(), so we
                     // only warn here when an available directory unexpectedly
                     // rejects the write (e.g. a race or disk error).
-                    if ($cacheAvailable && false === @file_put_contents($ghReleaseCacheFile, $GitHubReleaseEncoded, LOCK_EX)) {
+                    if ($cacheAvailable && false === EngineCache::writeAtomic($ghReleaseCacheFile, $GitHubReleaseEncoded)) {
                         $logger = LoggerFactory::create('calendar', null, 30, false, true, false);
                         $logger->warning('Could not write GitHub release cache file', [
                             'cache_file' => $ghReleaseCacheFile
@@ -5878,8 +5878,7 @@ final class CalendarHandler extends AbstractHandler
 
         // write the response body to the cache file
         if (false === Router::isLocalhost()) {
-            $bytes = @file_put_contents($this->CacheFile, $responseBody, LOCK_EX);
-            if (false === $bytes) {
+            if (false === EngineCache::writeAtomic($this->CacheFile, $responseBody)) {
                 throw new ServiceUnavailableException(sprintf('Could not write cache file: %s.', $this->CacheFile));
             }
         }
