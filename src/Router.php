@@ -930,6 +930,8 @@ class Router
                 $this->emitResponse();
         }
 
+        $this->request = $this->request->withAttribute('subscription', $this->isSubscription());
+
         $pipeline = new MiddlewarePipeline($this->handler);
         // Public read routes answer any origin with `*` on success, so their errors (a blocked website's 403, a 429) must
         // too, or the page cannot read them. Private routes and the origin-restricted write methods keep the strict list.
@@ -1233,6 +1235,25 @@ class Router
         return in_array($serverAddress, $localhostAddresses) ||
                in_array($remoteAddress, $localhostAddresses) ||
                in_array($serverName, $localhostNames);
+    }
+
+    /**
+     * Whether this request is a calendar subscription: a GET answered by the calendar handler in the ICS format.
+     *
+     * The handler decides the format, so the answer cannot drift from what is served. A request whose format cannot be
+     * worked out is not a subscription.
+     */
+    private function isSubscription(): bool
+    {
+        if (!$this->handler instanceof CalendarHandler || $this->request->getMethod() !== 'GET') {
+            return false;
+        }
+
+        try {
+            return $this->handler->requestedReturnType($this->request) === ReturnTypeParam::ICS;
+        } catch (\Throwable) {
+            return false;
+        }
     }
 
     /**
