@@ -1,6 +1,6 @@
 # Required API keys and usage statistics (v6.0)
 
-**Status:** draft, awaiting approval (2026-12-17).
+**Status:** approved (2026-12-17).
 **Size:** a project: full design.
 **Issues:** #707 (enforcement), #630 (usage analytics, partly), liturgy-components-js#94. Builds on #1090 (client keys) and the open pull requests #1094 and
 LiturgicalCalendarFrontend#660 (websites per component).
@@ -54,7 +54,7 @@ also wants to see how many applications have registered and how many requests th
 
 The frontend's pages call the API from the visitor's browser, where a key cannot be secret.
 
-1. **A public client key in the browser, a system key on the server (chosen here; needs confirmation).** Pages use a `frontend` client key; the frontend's own PHP calls
+1. **A public client key in the browser, a system key on the server (chosen).** Pages use a `frontend` client key; the frontend's own PHP calls
    use its system key. Client keys fail today on the production site only because the site and the API share an address, and browsers omit `Origin` on such `GET`
    requests. They do send `Sec-Fetch-Site: same-origin`, so the API can accept that instead. One small API change and nothing new to run.
 2. **A server-side relay that adds the system key.** This was proposed in the conversation before the `Sec-Fetch-Site` option was found. The key stays secret, but the
