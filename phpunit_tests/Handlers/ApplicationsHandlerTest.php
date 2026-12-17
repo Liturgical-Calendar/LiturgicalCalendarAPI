@@ -18,6 +18,29 @@ final class ApplicationsHandlerTest extends AbstractHandlerTestCase
 {
     protected static bool $requiresDatabase = true;
 
+    /** `API_KEY_DEFAULT_RATE_LIMIT` as the environment had it, so a developer's `.env` cannot move the cap under test. */
+    private mixed $savedDefaultRateLimit = null;
+
+    protected function setUp(): void
+    {
+        // Saved first: tearDown() restores it even when the parent skips the test.
+        $this->savedDefaultRateLimit = $_ENV['API_KEY_DEFAULT_RATE_LIMIT'] ?? null;
+        parent::setUp();
+        // Unset means the built-in 1000, which the cap tests below expect.
+        unset($_ENV['API_KEY_DEFAULT_RATE_LIMIT']);
+    }
+
+    protected function tearDown(): void
+    {
+        // tearDown() runs after a failed assertion too.
+        if ($this->savedDefaultRateLimit === null) {
+            unset($_ENV['API_KEY_DEFAULT_RATE_LIMIT']);
+        } else {
+            $_ENV['API_KEY_DEFAULT_RATE_LIMIT'] = $this->savedDefaultRateLimit;
+        }
+        parent::tearDown();
+    }
+
     private function devUser(string $sub = 'dev-user-1'): array
     {
         return ['sub' => $sub, 'roles' => ['developer']];
