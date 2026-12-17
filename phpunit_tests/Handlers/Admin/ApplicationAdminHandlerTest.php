@@ -144,6 +144,58 @@ final class ApplicationAdminHandlerTest extends AbstractHandlerTestCase
         self::assertSame('X', $body['name']);
     }
 
+    public function testGetApplicationListsItsKeysWithoutSecrets(): void
+    {
+        $repo = new ApplicationRepository(self::$pdo);
+        $row  = $repo->create('user-1', 'X');
+        /** @var string $id */
+        $id        = $row['id'];
+        $generated = ( new \LiturgicalCalendar\Api\Repositories\ApiKeyRepository(self::$pdo) )->generate($id, 'my key', 'read', 250);
+
+        $response = ( new ApplicationAdminHandler() )->handle(
+            $this->withOidcUser($this->requestFor('GET', '/admin/applications/' . $id))
+        );
+
+        $body = $this->decodeJsonBody($response);
+        self::assertCount(1, $body['keys']);
+        self::assertSame(['id', 'key_prefix', 'name', 'rate_limit_per_hour', 'active', 'rotated_from'], array_keys($body['keys'][0]));
+        self::assertSame('my key', $body['keys'][0]['name']);
+        self::assertSame(250, $body['keys'][0]['rate_limit_per_hour']);
+        self::assertTrue($body['keys'][0]['active']);
+        self::assertNull($body['keys'][0]['rotated_from']);
+        self::assertStringNotContainsString($generated['key'], (string) $response->getBody());
+    }
+
+    /**
+     * After a rotation the administrator can tell the retired key from its successor: the predecessor is not active,
+     * and the successor names it in rotated_from.
+     */
+    public function testGetApplicationShowsWhichKeyARotationReplaced(): void
+    {
+        $repo = new ApplicationRepository(self::$pdo);
+        $row  = $repo->create('user-1', 'X');
+        /** @var string $id */
+        $id   = $row['id'];
+        $keys = new \LiturgicalCalendar\Api\Repositories\ApiKeyRepository(self::$pdo);
+        /** @var string $oldId */
+        $oldId   = $keys->generate($id, 'k', 'read', 250)['record']['id'];
+        $rotated = $keys->rotate($oldId, 'user-1');
+        self::assertNotNull($rotated);
+        self::assertIsArray($rotated['record']);
+        $newId = $rotated['record']['id'];
+
+        $body = $this->decodeJsonBody(( new ApplicationAdminHandler() )->handle(
+            $this->withOidcUser($this->requestFor('GET', '/admin/applications/' . $id))
+        ));
+
+        $byId = array_column($body['keys'], null, 'id');
+        self::assertCount(2, $byId);
+        self::assertFalse($byId[$oldId]['active']);
+        self::assertNull($byId[$oldId]['rotated_from']);
+        self::assertTrue($byId[$newId]['active']);
+        self::assertSame($oldId, $byId[$newId]['rotated_from']);
+    }
+
     public function testGetApplicationByBadUuidIsValidationError(): void
     {
         $this->expectException(ValidationException::class);

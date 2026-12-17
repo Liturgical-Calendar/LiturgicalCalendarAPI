@@ -55,6 +55,9 @@ class ErrorHandlingMiddleware implements MiddlewareInterface
      * @param bool $publicReadRoute Whether the route is a public read route, whose successful responses answer any origin
      *                              with `*`. Its error responses then do the same for an unlisted origin (no credentials),
      *                              so a page can read a 403 (blocked website) or 429 instead of seeing an opaque failure.
+     * @param bool $installGlobalHandlers Whether to install the process-wide shutdown function, exception handler and
+     *                                    error handler. The Router always does; a test that only needs {@see self::process()}
+     *                                    passes false, since a shutdown function cannot be removed again.
      *
      * @throws \RuntimeException If unable to open php://stderr for writing.
      */
@@ -63,7 +66,8 @@ class ErrorHandlingMiddleware implements MiddlewareInterface
         bool $debug = false,
         array $allowedOrigins = ['*'],
         ?callable $originValidator = null,
-        private readonly bool $publicReadRoute = false
+        private readonly bool $publicReadRoute = false,
+        bool $installGlobalHandlers = true
     ) {
         $this->responseFactory = $responseFactory;
         $this->debug           = $debug;
@@ -79,6 +83,10 @@ class ErrorHandlingMiddleware implements MiddlewareInterface
         }
 
         $this->stderr = $stderr;
+
+        if (!$installGlobalHandlers) {
+            return;
+        }
 
         // Catch fatal errors
         register_shutdown_function([$this, 'handleShutdown']);

@@ -8,6 +8,7 @@ use LiturgicalCalendar\Api\Database\Connection;
 use LiturgicalCalendar\Api\Handlers\AbstractHandler;
 use LiturgicalCalendar\Api\Health;
 use LiturgicalCalendar\Api\Http\Enum\RequestMethod;
+use LiturgicalCalendar\Api\Http\Middleware\RequireKeyMiddleware;
 use LiturgicalCalendar\Api\Services\ClientKeys\KeyValueStore;
 use LiturgicalCalendar\Api\Services\ClientKeys\RedisKeyValueStore;
 use LiturgicalCalendar\Api\Services\Jobs\JobsHealth;
@@ -34,11 +35,14 @@ use Psr\Http\Message\ServerRequestInterface;
  * {@see \LiturgicalCalendar\Api\Health::buildWiderRegionMembershipStatus()}, and a jobs block
  * reporting whether the job runner's supervisor is running and every background job is running on
  * schedule — see {@see JobsHealth}, and an api_keys block whose `counting` says whether answered requests can be
- * counted (`unavailable` when Redis is not configured, not reachable or refuses commands).
+ * counted (`unavailable` when Redis is not configured, not reachable or refuses commands), and whose `required` and
+ * `required_from` report `REQUIRE_API_KEY` and `API_KEY_REQUIRED_FROM` (`misconfigured` for a value that cannot be read)
+ * — see {@see RequireKeyMiddleware}.
  *
  * Each of those blocks carries its own nested `status`, and a nested `warning` deliberately
  * does NOT degrade the top-level `status` or the HTTP status code: only an unreachable
- * database does that. Monitoring wanting the content-level signals must parse the nested
+ * database does that, or `REQUIRE_API_KEY` switched on with no database configured, which
+ * refuses every data request. Monitoring wanting the content-level signals must parse the nested
  * fields.
  *
  * This endpoint is unauthenticated and publicly accessible so that
@@ -78,16 +82,31 @@ final class HealthHandler extends AbstractHandler
             }
         }
 
+        // REQUIRE_API_KEY on with no database answers every data request with 503: the deploy check must see it.
+        $required = RequireKeyMiddleware::requiredSetting();
+        if ($required === true && $dbStatus === 'not_configured') {
+            $overall = 'degraded';
+        }
+        // An unreadable switch leaves the data open by accident: a release that meant to close it must be noticed.
+        if ($required === RequireKeyMiddleware::MISCONFIGURED) {
+            $overall = 'degraded';
+        }
+
+        $outbox = Health::buildOutboxStats();
         $result = [
             'status'                  => $overall,
             'database'                => $dbStatus,
-            'openfga_outbox'          => Health::buildOutboxStats(),
+            'openfga_outbox'          => $outbox,
             'source_data_writes'      => Health::buildSourceDataWriteModeStatus(),
             'source_data_publisher'   => Health::buildSourceDataPublisherStatus(),
             'locale_readiness'        => Health::buildLocaleReadinessStatus(),
             'wider_region_membership' => Health::buildWiderRegionMembershipStatus(),
             'jobs'                    => JobsHealth::build(),
-            'api_keys'                => ['counting' => self::countingStatus()],
+            'api_keys'                => [
+                'counting'      => self::countingStatus(),
+                'required'      => $required,
+                'required_from' => RequireKeyMiddleware::requiredFromSetting(),
+            ],
         ];
 
         $body = json_encode($result, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);

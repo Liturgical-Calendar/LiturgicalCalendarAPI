@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LiturgicalCalendar\Api\Repositories;
 
 use LiturgicalCalendar\Api\Database\Connection;
+use LiturgicalCalendar\Api\Http\Exception\ConflictException;
 use PDO;
 
 /**
@@ -15,7 +16,17 @@ use PDO;
  */
 class ApiKeyRepository
 {
+    use TransactionalTrait;
+
     private PDO $db;
+
+    /**
+     * The hourly limit a key gets when none is asked for, and the most a developer may choose.
+     */
+    public const DEFAULT_RATE_LIMIT = 1000;
+
+    /** The start of the `409` for a revoked or expired key: where its limit went, if it was rotated. */
+    public const RETIRED_KEY = 'This API key is revoked or expired. If it was rotated, its successor is the active key whose rotated_from is this key\'s id.';
 
     /**
      * API key prefix for identification.
@@ -33,6 +44,26 @@ class ApiKeyRepository
     }
 
     /**
+     * The `API_KEY_DEFAULT_RATE_LIMIT` setting: both the limit a new key gets and the most a developer may choose
+     * (only administrators go higher). A value that is not a number, or is below 1, means 1000. Read like
+     * `REQUIRE_API_KEY`: the process environment (`getenv()`) first, then `$_ENV`, so a worker that only exposes it to
+     * `getenv()` still enforces the operator's ceiling.
+     */
+    public static function maxDeveloperRateLimit(): int
+    {
+        $env = getenv('API_KEY_DEFAULT_RATE_LIMIT');
+        if ($env === false) {
+            $env = $_ENV['API_KEY_DEFAULT_RATE_LIMIT'] ?? null;
+        }
+        if (!is_numeric($env)) {
+            return self::DEFAULT_RATE_LIMIT;
+        }
+        $limit = (int) $env;
+
+        return $limit < 1 ? self::DEFAULT_RATE_LIMIT : $limit;
+    }
+
+    /**
      * Generate a new API key for an application.
      *
      * @param string $applicationId Application UUID
@@ -40,6 +71,7 @@ class ApiKeyRepository
      * @param string $scope Permission scope: 'read' or 'write'
      * @param int $rateLimitPerHour Rate limit per hour
      * @param \DateTimeInterface|null $expiresAt Optional expiration date
+     * @param string|null $rotatedFrom The key this one replaces, when it is issued by {@see self::rotate()}
      * @return array{key: string, record: array<string, mixed>|false} Contains 'key' (plain text, show once) and 'record' (database record)
      */
     public function generate(
@@ -47,7 +79,8 @@ class ApiKeyRepository
         ?string $name = null,
         string $scope = 'read',
         int $rateLimitPerHour = 1000,
-        ?\DateTimeInterface $expiresAt = null
+        ?\DateTimeInterface $expiresAt = null,
+        ?string $rotatedFrom = null
     ): array {
         // Generate the key
         $environment = getenv('APP_ENV') === 'production' ? 'live' : 'test';
@@ -59,19 +92,20 @@ class ApiKeyRepository
         $keyPrefix = substr($plainKey, 0, 20);
 
         $stmt = $this->db->prepare(
-            'INSERT INTO api_keys (application_id, key_hash, key_prefix, name, scope, rate_limit_per_hour, expires_at)
-             VALUES (:app_id, :key_hash, :key_prefix, :name, :scope, :rate_limit, :expires_at)
-             RETURNING id, key_prefix, name, scope, rate_limit_per_hour, is_active, expires_at, created_at'
+            'INSERT INTO api_keys (application_id, key_hash, key_prefix, name, scope, rate_limit_per_hour, expires_at, rotated_from)
+             VALUES (:app_id, :key_hash, :key_prefix, :name, :scope, :rate_limit, :expires_at, :rotated_from)
+             RETURNING id, key_prefix, name, scope, rate_limit_per_hour, is_active, expires_at, created_at, rotated_from'
         );
 
         $stmt->execute([
-            'app_id'     => $applicationId,
-            'key_hash'   => $keyHash,
-            'key_prefix' => $keyPrefix,
-            'name'       => $name,
-            'scope'      => $scope,
-            'rate_limit' => $rateLimitPerHour,
-            'expires_at' => $expiresAt?->format('Y-m-d H:i:s'),
+            'app_id'       => $applicationId,
+            'key_hash'     => $keyHash,
+            'key_prefix'   => $keyPrefix,
+            'name'         => $name,
+            'scope'        => $scope,
+            'rate_limit'   => $rateLimitPerHour,
+            'expires_at'   => $expiresAt?->format('Y-m-d H:i:s'),
+            'rotated_from' => $rotatedFrom,
         ]);
 
         /** @var array<string, mixed>|false $record */
@@ -121,13 +155,8 @@ class ApiKeyRepository
             return null;
         }
 
-        // Check expiration (using Europe/Vatican timezone for consistency)
-        if ($result['expires_at'] !== null && is_string($result['expires_at'])) {
-            $tz        = new \DateTimeZone('Europe/Vatican');
-            $expiresAt = new \DateTimeImmutable($result['expires_at'], $tz);
-            if ($expiresAt < new \DateTimeImmutable('now', $tz)) {
-                return null;
-            }
+        if (self::isExpired($result['expires_at'])) {
+            return null;
         }
 
         // Update last used timestamp
@@ -136,6 +165,29 @@ class ApiKeyRepository
         }
 
         return $result;
+    }
+
+    /**
+     * Whether a key row (from {@see self::lockById()} or {@see self::getById()}) is live: active, and not expired.
+     *
+     * @param array<string, mixed> $row
+     */
+    public static function isLive(array $row): bool
+    {
+        $active = $row['is_active'] ?? null;
+
+        return ( $active === true || $active === 't' ) && !self::isExpired($row['expires_at'] ?? null);
+    }
+
+    /** Whether an `expires_at` value is in the past (read in the Europe/Vatican time zone, for consistency). */
+    private static function isExpired(mixed $expiresAt): bool
+    {
+        if (!is_string($expiresAt)) {
+            return false;
+        }
+        $tz = new \DateTimeZone('Europe/Vatican');
+
+        return new \DateTimeImmutable($expiresAt, $tz) < new \DateTimeImmutable('now', $tz);
     }
 
     /**
@@ -165,7 +217,7 @@ class ApiKeyRepository
     {
         $stmt = $this->db->prepare(
             'SELECT id, key_prefix, name, scope, rate_limit_per_hour, is_active,
-                    last_used_at, expires_at, created_at
+                    last_used_at, expires_at, created_at, rotated_from
              FROM api_keys
              WHERE application_id = :app_id
              ORDER BY created_at DESC'
@@ -195,6 +247,53 @@ class ApiKeyRepository
         );
 
         $stmt->execute(['id' => $id]);
+        /** @var array<string, mixed>|false $result */
+        $result = $stmt->fetch();
+
+        return is_array($result) ? $result : null;
+    }
+
+    /**
+     * Get a key by ID and lock its row until the transaction ends (`SELECT … FOR UPDATE`), so that a limit read here is
+     * still the limit when the transaction writes. Call it inside {@see self::transactional()}.
+     *
+     * @param string $id Key UUID
+     * @return array<string, mixed>|null The columns of {@see self::getById()}, or null if not found
+     */
+    public function lockById(string $id): ?array
+    {
+        $stmt = $this->db->prepare(
+            'SELECT k.id, k.application_id, k.key_prefix, k.name, k.scope,
+                    k.rate_limit_per_hour, k.is_active, k.last_used_at, k.expires_at,
+                    k.created_at, a.zitadel_user_id
+             FROM api_keys k
+             JOIN applications a ON k.application_id = a.id
+             WHERE k.id = :id
+             FOR UPDATE OF k'
+        );
+
+        $stmt->execute(['id' => $id]);
+        /** @var array<string, mixed>|false $result */
+        $result = $stmt->fetch();
+
+        return is_array($result) ? $result : null;
+    }
+
+    /**
+     * Set a key's hourly limit. Administrators only: the caller checks that, and writes the audit row in the same
+     * transaction, after {@see self::lockById()}.
+     *
+     * @param string $keyId Key UUID
+     * @param int $perHour New limit per hour
+     * @return array<string, mixed>|null The key as this update left it (no owner, no hash), or null if no key was updated
+     */
+    public function setRateLimit(string $keyId, int $perHour): ?array
+    {
+        $stmt = $this->db->prepare(
+            'UPDATE api_keys SET rate_limit_per_hour = :limit WHERE id = :id
+             RETURNING id, application_id, key_prefix, name, scope, rate_limit_per_hour, is_active, last_used_at, expires_at, created_at'
+        );
+        $stmt->execute(['limit' => $perHour, 'id' => $keyId]);
         /** @var array<string, mixed>|false $result */
         $result = $stmt->fetch();
 
@@ -249,32 +348,44 @@ class ApiKeyRepository
     }
 
     /**
-     * Rotate an API key (revoke old, create new).
+     * Rotate an API key: revoke it and issue a successor with the same name (marked rotated), scope, limit and expiry.
+     *
+     * One transaction: the key is read with its row locked, must be active and not expired, and is revoked before the
+     * successor is inserted, with `rotated_from` naming the key it replaces. A rotation repeated on the same key, or run concurrently with another, therefore finds it
+     * revoked and is refused, so one key never hands its limit (which an administrator may have raised above the
+     * developer cap) to more than one successor; and the successor gets the limit as it stands under the lock, after any
+     * administrator change that committed first.
      *
      * @param string $keyId Current key UUID
      * @param string $userId Owner's Zitadel user ID (for authorization)
-     * @return array{key: string, record: array<string, mixed>|false}|null New key details or null if failed
+     * @return array{key: string, record: array<string, mixed>|false}|null New key details, or null if not found or not the owner's
+     * @throws ConflictException when the key is revoked or expired
      */
     public function rotate(string $keyId, string $userId): ?array
     {
-        $oldKey = $this->getById($keyId);
+        return $this->transactional(function () use ($keyId, $userId): ?array {
+            $oldKey = $this->lockById($keyId);
 
-        if (!$oldKey || $oldKey['zitadel_user_id'] !== $userId) {
-            return null;
-        }
+            if ($oldKey === null || $oldKey['zitadel_user_id'] !== $userId) {
+                return null;
+            }
 
-        // Validate required fields before starting transaction
-        if (!isset($oldKey['application_id']) || !is_string($oldKey['application_id'])) {
-            throw new \InvalidArgumentException(
-                'Cannot rotate API key: missing or invalid application_id'
-            );
-        }
+            if (!isset($oldKey['application_id']) || !is_string($oldKey['application_id'])) {
+                throw new \InvalidArgumentException(
+                    'Cannot rotate API key: missing or invalid application_id'
+                );
+            }
 
-        $this->db->beginTransaction();
+            if (!self::isLive($oldKey)) {
+                throw new ConflictException(self::RETIRED_KEY . ' It cannot be rotated.');
+            }
 
-        try {
-            // Revoke old key
-            $this->revoke($keyId, $userId);
+            $revoke = $this->db->prepare('UPDATE api_keys SET is_active = FALSE WHERE id = :id AND is_active = TRUE');
+            $revoke->execute(['id' => $keyId]);
+            if ($revoke->rowCount() !== 1) {
+                // Unreachable while the row is locked; refuse rather than issue a second successor.
+                throw new ConflictException(self::RETIRED_KEY . ' It cannot be rotated.');
+            }
 
             // Generate new key with same settings (using Europe/Vatican timezone for consistency)
             $expiresAtValue = $oldKey['expires_at'];
@@ -284,26 +395,19 @@ class ApiKeyRepository
                 $expiresAt = new \DateTimeImmutable($expiresAtValue, $tz);
             }
 
-            $applicationId = $oldKey['application_id'];
-            $oldName       = is_string($oldKey['name']) ? $oldKey['name'] : null;
-            $scope         = is_string($oldKey['scope']) ? $oldKey['scope'] : 'read';
-            $rateLimit     = is_int($oldKey['rate_limit_per_hour']) ? $oldKey['rate_limit_per_hour'] : 1000;
+            $oldName   = is_string($oldKey['name']) ? $oldKey['name'] : null;
+            $scope     = is_string($oldKey['scope']) ? $oldKey['scope'] : 'read';
+            $rateLimit = is_int($oldKey['rate_limit_per_hour']) ? $oldKey['rate_limit_per_hour'] : 1000;
 
-            $newKey = $this->generate(
-                $applicationId,
+            return $this->generate(
+                $oldKey['application_id'],
                 $oldName !== null ? $oldName . ' (rotated)' : null,
                 $scope,
                 $rateLimit,
-                $expiresAt
+                $expiresAt,
+                $keyId
             );
-
-            $this->db->commit();
-
-            return $newKey;
-        } catch (\Exception $e) {
-            $this->db->rollBack();
-            throw $e;
-        }
+        });
     }
 
     /**

@@ -345,7 +345,8 @@ A program can forge these headers, as it can `Origin`; the limits per IP still h
 
 **Which requests count.** The key is read on `GET`, `HEAD` and `POST` (every `POST` on these routes is a read) on every route except `auth`, `admin`, `applications`,
 `_ops` and `health`. `PUT`, `PATCH` and `DELETE` ignore it. A missing, unknown or revoked key, a request that does not look like it came from a browser, and a `test` key
-when `APP_ENV=production` are all served anonymously, exactly as before: none of these causes an error. A valid key can meet only the per-visitor
+when `APP_ENV=production` are all served anonymously while `REQUIRE_API_KEY` is off, exactly as before: none of these causes an error
+(see "Requiring a key" below). A valid key can meet only the per-visitor
 and per-website limits below (`429`), and any request from a blocked website gets `403`.
 
 **Websites are recorded by host.** For a request with a valid key and a public `Origin`, the API records the website: the `Origin` host, lowercased, converted
@@ -356,17 +357,24 @@ beyond that the request is still served under the key, with no website recorded,
 
 **Limits.** All limits are per hour, and the defaults can be changed in `.env`:
 
-| Limit                                   | Applies to                                                       | Default                                   |
-|-----------------------------------------|------------------------------------------------------------------|-------------------------------------------|
-| `UNAUTHENTICATED_RATE_LIMIT`            | each IP address, without a key                                   | 10                                        |
-| `CLIENT_KEY_PER_IP_LIMIT`               | each IP address, with a valid client key (a separate bucket)     | 300                                       |
-| `SUBSCRIPTION_RATE_LIMIT`               | each IP address, for calendar subscriptions (ICS), without a key | 300                                       |
-| `CLIENT_KEY_PER_SITE_LIMIT`             | each website, requests with a valid key only                     | 20000 (needs Redis)                       |
-| `CLIENT_KEY_REGISTRATION_CAP`           | new websites one key may register                                | 200                                       |
+| Limit                         | Applies to                                                                                                                       | Default             |
+|-------------------------------|----------------------------------------------------------------------------------------------------------------------------------|---------------------|
+| `UNAUTHENTICATED_RATE_LIMIT`  | each IP address, without a key                                                                                                   | 10                  |
+| `HEALTH_RATE_LIMIT`           | each IP address, for `GET /health` (a separate bucket)                                                                           | 600                 |
+| `CLIENT_KEY_PER_IP_LIMIT`     | each IP address, with a valid client key (a separate bucket)                                                                     | 300                 |
+| `SUBSCRIPTION_RATE_LIMIT`     | each IP address, for calendar subscriptions (ICS), without a key                                                                 | 300                 |
+| `CLIENT_KEY_PER_SITE_LIMIT`   | each website, requests with a valid key only                                                                                     | 20000 (needs Redis) |
+| `CLIENT_KEY_REGISTRATION_CAP` | new websites one key may register                                                                                                | 200                 |
+| `API_KEY_DEFAULT_RATE_LIMIT`  | each project key: the default, and the most a developer may choose; administrators raise a key with `PATCH /admin/api-keys/{id}` | 1000                |
 
 Over a limit the API answers `429` with a `Retry-After` header. The `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset` headers describe the
 per-visitor bucket and, like `Retry-After`, are listed in `Access-Control-Expose-Headers` so that browser code can read them. `OPTIONS` preflights are never counted.
 A request without a key never meets the per-website ceiling; a site that drops the key falls back to the anonymous per-IP limit.
+`GET /health` has its own per-IP allowance (`HEALTH_RATE_LIMIT`, default 600 an hour), independent of `UNAUTHENTICATED_RATE_LIMIT`, so monitors and the deploy check
+neither use up the anonymous allowance nor are refused by it. Each `/health` request queries the database, and the anonymous allowance no longer bounds that load:
+for a tighter bound, set `HEALTH_RATE_LIMIT` lower or limit `/health` upstream. Requests from a loopback address skip every rate limit, `HEALTH_RATE_LIMIT`
+included: behind a proxy on the same host with `TRUST_PROXY_HEADERS=false`, all traffic arrives from loopback, so lowering it bounds nothing. There, set
+`TRUST_PROXY_HEADERS=true` (so the client's forwarded address is used) or limit `/health` at the proxy.
 
 **Blocking.** An administrator can block a website, or bulk-block the websites a key registered in a time window (the response to a registration burst), and can
 revoke a key. A blocked website gets `403` on every request from its `Origin` on the key-checked routes, with or without a key. Apart from the `429` of the
@@ -384,6 +392,14 @@ The admin routes are documented in the OpenAPI schema under the "Admin - Client 
 php scripts/mint-client-key.php --component=liturgy-components-js --version=1.2.0 [--test] [--notes="text"]
 ```
 
+To use one key against several databases (for example `dev` and v6), register the existing key in each of them. The environment is read from the key,
+so `--test` is refused alongside `--key`; a malformed key, or one already present (active or revoked), exits with code 1 and changes nothing. Only the key prefix
+is printed, never the key. A key passed on the command line lands in your shell history, so prefer reading it from an environment variable:
+
+```bash
+php scripts/mint-client-key.php --component=liturgy-components-js --version=1.2.0 --key="$LITCAL_CLIENT_KEY"
+```
+
 Keys have the form `litclient_live_` or `litclient_test_` followed by 64 lowercase hex characters. `test` keys are ignored when `APP_ENV=production`,
 so a key leaked from a test build cannot register production websites.
 
@@ -396,6 +412,41 @@ websites (with those seen in the last 30 days), and requests per month split int
 application, website or owner and is served with `Cache-Control: private, max-age=3600`; without a database it answers `503`. `GET /admin/statistics?days=`
 (1 to 365, default 30) is for administrators: requests per application (heaviest first), per client-key component and per route, plus subscriptions, anonymous
 requests and those counted under keys that no longer exist.
+
+## Requiring a key
+
+From v6, a deployment can require a key on data requests by setting `REQUIRE_API_KEY=true` (`1`, `yes` and `on` work too).
+Unset, empty, `false`, `0`, `no` and `off` leave it off, the default.
+Get a key from the developer dashboard:
+
+* a **project key**, secret, for servers and scripts: send it in the `X-Api-Key` header. Its hourly limit defaults to `API_KEY_DEFAULT_RATE_LIMIT` (1000), which
+  is also the most a developer may choose (a larger value is refused with `400`); an administrator can set a higher one with `PATCH /admin/api-keys/{id}`
+  (body `{"rate_limit": n}`, up to 2147483647), and finds the key's id in `keys` on `GET /admin/applications/{uuid}`;
+* a **client key**, public, for code running in a web page: send it in the `client_key` query parameter (see above).
+
+With the switch on, every request on the key-checked routes needs one of them, except:
+
+| Request                                                                                      | Why it stays open                                                      |
+|----------------------------------------------------------------------------------------------|------------------------------------------------------------------------|
+| A calendar subscription: `GET` on a calendar route as ICS                                    | calendar apps cannot send a key; an invalid key sent anyway is ignored |
+| `GET` or `HEAD` on `/schemas` without a key                                                  | JSON Schema tools fetch these addresses directly                       |
+| `PUT`, `PATCH`, `DELETE` without a key on `data`, `tests`, `temporale`, `missals`, `decrees` | writes there need a signed-in user instead, as before                  |
+| `OPTIONS`, `/health`, `/auth`, `/admin`, `/applications`, `/_ops`                            | they have their own checks                                             |
+
+Anything else without a key, or with a key that is unknown, revoked or expired, or with a client key sent from outside a web page, gets `401` as
+`application/problem+json`, readable from any page. If `DEVELOPER_DASHBOARD_URL` is set, the message ends with "Get a key at" that address.
+A refused request uses up no rate limit and is not counted. Requests from the loopback address need a key like any other.
+A key that cannot be checked because the database is down is served, under the per-IP limit: an outage must not take every consumer down.
+What can be checked without the database still is: a client key that is malformed, sent from outside a web page, or a `test` key in production, is refused.
+The switch needs a database: switched on without `DB_HOST`, `DB_NAME`, `DB_USER` or `DB_PASSWORD`, every data request gets `503`, and so does `GET /health`,
+so a misconfigured deployment is noticed at once.
+
+**Announcing the date.** While the switch is off, `API_KEY_REQUIRED_FROM=YYYY-MM-DD` (midnight UTC) adds `Deprecation: @<Unix time>` and
+`Sunset: <HTTP date>` headers with that date to the answers the switch would refuse, and to no others. Both are listed in `Access-Control-Expose-Headers`.
+
+`GET /health` reports the settings in its `api_keys` block: `required` is `true` or `false`, and `required_from` the date or `null`. A value that
+cannot be read is reported as `misconfigured`, and is treated as off (for the switch) or ignored (for the date). A `misconfigured` switch also makes
+`GET /health` answer `503`, so that a release meant to require keys does not go out open unnoticed.
 
 # Translations
 

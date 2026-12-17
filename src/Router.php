@@ -32,6 +32,7 @@ use LiturgicalCalendar\Api\Handlers\Auth\AccessRequestHandler;
 use LiturgicalCalendar\Api\Handlers\Auth\EmailVerificationHandler;
 use LiturgicalCalendar\Api\Handlers\Admin\AccessRequestAdminHandler;
 use LiturgicalCalendar\Api\Handlers\Admin\ApplicationAdminHandler;
+use LiturgicalCalendar\Api\Handlers\Admin\ApiKeyAdminHandler;
 use LiturgicalCalendar\Api\Handlers\Admin\ClientKeyAdminHandler;
 use LiturgicalCalendar\Api\Handlers\Admin\InstallationAdminHandler;
 use LiturgicalCalendar\Api\Handlers\Admin\StatisticsAdminHandler;
@@ -65,7 +66,9 @@ use LiturgicalCalendar\Api\Http\Middleware\OidcAuthMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\ApiKeyMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\ApiKeyRateLimitMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\CachedBlockedWebsiteMiddleware;
+use LiturgicalCalendar\Api\Http\Middleware\RequireKeyMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\UsageCountingMiddleware;
+use LiturgicalCalendar\Api\Services\ClientKeys\BrowserSource;
 use LiturgicalCalendar\Api\Services\ClientKeys\KeyValueStore;
 use LiturgicalCalendar\Api\Services\Usage\NullUsageCounters;
 use LiturgicalCalendar\Api\Services\Usage\RedisUsageCounters;
@@ -101,6 +104,15 @@ class Router
 
     /** Whether the unreachable key database has been logged in this process. */
     private static bool $keyDatabaseFailureLogged = false;
+
+    /** The key requirement of a public route, which announces its date on the final response; null on other routes. */
+    private ?RequireKeyMiddleware $requireKey = null;
+
+    /**
+     * The routes whose `PUT`, `PATCH` and `DELETE` requests pass the sign-in gate (and authorization) instead of a key:
+     * {@see RequireKeyMiddleware} exempts exactly these keyless writes.
+     */
+    public const SIGN_IN_WRITE_ROUTES = ['data', 'tests', 'temporale', 'missals', 'decrees'];
 
     public function __construct()
     {
@@ -721,6 +733,10 @@ class Router
                         // POST /admin/client-keys/{id}/revoke      - Revoke a key
                         // GET  /admin/client-keys/{id}/usage       - Daily counts summed over its websites
                         $this->handler = new ClientKeyAdminHandler();
+                    } elseif ($adminRoute === 'api-keys') {
+                        // Developer API keys: limits above the developer cap
+                        // PATCH /admin/api-keys/{id} - Set a key's rate_limit (administrators only)
+                        $this->handler = new ApiKeyAdminHandler();
                     } elseif ($adminRoute === 'installations') {
                         // Websites recorded by client keys (#1090)
                         // GET  /admin/installations                - List websites
@@ -958,20 +974,16 @@ class Router
         $pipeline->pipe(new JsonBodyParserMiddleware());
 
         // Apply API key validation and rate limiting for public API routes.
-        // /health is an unauthenticated monitoring endpoint — exclude it from
-        // the API-key check but KEEP IP-based rate limiting, because /health
-        // touches openfga_outbox and PG on every request; without rate
-        // limiting an unauthenticated flood could exhaust DB capacity.
+        // /health is an unauthenticated monitoring endpoint: it is excluded from the API-key check but KEEPS per-IP
+        // rate limiting, because it touches openfga_outbox and Postgres on every request, and without a limit an
+        // unauthenticated flood could exhaust database capacity. Its allowance (HEALTH_RATE_LIMIT) is counted in a bucket
+        // of its own, apart from the anonymous allowance of the data routes, so uptime monitors and the post-deploy probe
+        // neither use that allowance up nor are refused when it is used up.
         $skipAuthRoutes = ['auth', 'admin', 'applications', '_ops', 'health'];
         if (!in_array($route, $skipAuthRoutes, true)) {
-            if (Connection::isConfigured()) {
-                $this->pipeKeyMiddlewares($pipeline, $route);
-            } else {
-                $this->pipeDatabaseFreeKeyMiddlewares($pipeline, $route);
-            }
+            $this->pipePublicRouteMiddlewares($pipeline, $route);
         } elseif ($route === 'health') {
-            // /health still needs IP-based throttling — see comment above.
-            $pipeline->pipe(ApiKeyRateLimitMiddleware::fromEnv());
+            $pipeline->pipe(ApiKeyRateLimitMiddleware::forHealthFromEnv());
         }
 
         // Apply HTTPS enforcement middleware for auth, admin, and applications routes in production
@@ -1005,7 +1017,7 @@ class Router
 
         // Apply authentication middleware for protected routes
         if (
-            in_array($route, ['data', 'tests', 'temporale', 'missals', 'decrees'], true)
+            in_array($route, self::SIGN_IN_WRITE_ROUTES, true)
             && in_array($this->request->getMethod(), [RequestMethod::PUT->value, RequestMethod::PATCH->value, RequestMethod::DELETE->value], true)
         ) {
             // Use OIDC (Zitadel) authentication if configured (with legacy JWT fallback),
@@ -1021,7 +1033,7 @@ class Router
             $this->configureAuthorizationPipeline($pipeline, $route, $requestPathParts, $rite, $testsRite);
         }
 
-        $this->response = $pipeline->handle($this->request)
+        $this->response = $this->withKeyAnnouncement($pipeline->handle($this->request))
             ->withHeader('X-Request-Id', $this->requestId);
 
         // A request that omitted the optional rite segment advertises the canonical explicit-rite
@@ -1051,7 +1063,7 @@ class Router
         // nor echo an `ETag` back as `If-None-Match` when driving its own conditional requests.
         // `ETag` and `Link` are only advertised on the responses that actually carry them.
         $exposedHeaders = ['X-Request-Id'];
-        foreach (['ETag', 'Link', 'Retry-After', 'X-RateLimit-Limit', 'X-RateLimit-Remaining', 'X-RateLimit-Reset'] as $conditionalHeader) {
+        foreach (['ETag', 'Link', 'Retry-After', 'X-RateLimit-Limit', 'X-RateLimit-Remaining', 'X-RateLimit-Reset', 'Deprecation', 'Sunset'] as $conditionalHeader) {
             if ($this->response->hasHeader($conditionalHeader)) {
                 $exposedHeaders[] = $conditionalHeader;
             }
@@ -1269,14 +1281,44 @@ class Router
     }
 
     /**
-     * Pipe the secret key, client key and rate limiting middlewares.
+     * Pipe the key, requirement, rate limiting and counting middlewares of a public route.
+     *
+     * Without a database configured, keys cannot be checked: the requirement answers `503` when it is switched on, and
+     * otherwise only IP rate limiting and counting (which needs Redis, not Postgres) are kept.
+     */
+    private function pipePublicRouteMiddlewares(MiddlewarePipeline $pipeline, string $route): void
+    {
+        $this->requireKey = RequireKeyMiddleware::fromEnv($route);
+        if (Connection::isConfigured()) {
+            $this->pipeKeyMiddlewares($pipeline, $route, $this->requireKey);
+            return;
+        }
+
+        $this->request = $this->request->withAttribute(KeyStatus::ATTRIBUTE, self::uncheckedKeyStatus($this->request));
+        $pipeline->pipe($this->requireKey);
+        $pipeline->pipe(ApiKeyRateLimitMiddleware::fromEnv());
+        $pipeline->pipe(self::usageMiddleware(RedisKeyValueStore::lazyFromEnv(), $route));
+    }
+
+    /**
+     * The final response, after error handling, with the announcement of the date keys will be required from when the
+     * request is one the requirement would refuse: so a 429 (or any other error) generated for such a request carries
+     * it too. Unchanged on routes without the requirement, and for exempt requests and accepted keys.
+     */
+    private function withKeyAnnouncement(ResponseInterface $response): ResponseInterface
+    {
+        return $this->requireKey === null ? $response : $this->requireKey->withAnnouncement($response);
+    }
+
+    /**
+     * Pipe the secret key, client key, requirement, rate limiting and counting middlewares.
      *
      * The repositories connect to the database in their constructors, which runs here, outside ErrorHandlingMiddleware.
-     * When the database cannot be reached the key middlewares are skipped and only IP rate limiting is kept: a key that
-     * cannot be checked is not an invalid key, so a request that carried one is marked `UNVERIFIABLE`, any other `NONE`. A website the Redis cache knows to be blocked is
-     * still refused.
+     * When the database cannot be reached the key middlewares are skipped: a key that cannot be checked is not an
+     * invalid key, so the request gets the status the middlewares would have given it without the lookup
+     * ({@see self::uncheckedKeyStatus()}), and is served under the IP rate limit. A website the Redis cache knows to be blocked is still refused.
      */
-    private function pipeKeyMiddlewares(MiddlewarePipeline $pipeline, string $route): void
+    private function pipeKeyMiddlewares(MiddlewarePipeline $pipeline, string $route, RequireKeyMiddleware $requireKey): void
     {
         // One store for the request, connecting on its first command. Every public request opens it, to be
         // counted; a failed connect is not retried within the request.
@@ -1284,15 +1326,17 @@ class Router
         try {
             $apiKeyMiddleware    = ApiKeyMiddleware::fromEnv();
             $clientKeyMiddleware = ClientKeyMiddleware::fromEnv($clientKeyStore);
-        } catch (\Throwable $e) {
+        } catch (\RuntimeException | \PDOException $e) {
+            // Connection wraps a failed connect in a RuntimeException; anything else is a bug and stays loud.
             if (!self::$keyDatabaseFailureLogged) {
                 self::$keyDatabaseFailureLogged = true;
                 LoggerFactory::create('api_keys', null, 30, false, true, false)
                     ->warning('API key database unreachable; requests are served without key checks', ['error' => $e->getMessage()]);
             }
-            $this->markKeyStatusUnchecked();
+            $this->request = $this->request->withAttribute(KeyStatus::ATTRIBUTE, self::uncheckedKeyStatus($this->request));
             // Websites already known to be blocked stay blocked: that list is cached in Redis.
             $pipeline->pipe(new CachedBlockedWebsiteMiddleware($clientKeyStore, ClientKeyMiddleware::ownSiteFromEnv()));
+            $pipeline->pipe($requireKey);
             $pipeline->pipe(ApiKeyRateLimitMiddleware::fromEnv());
             $pipeline->pipe(self::usageMiddleware($clientKeyStore, $route));
             return;
@@ -1300,26 +1344,45 @@ class Router
 
         $pipeline->pipe($apiKeyMiddleware);
         $pipeline->pipe($clientKeyMiddleware);
+        // After the key middlewares, whose verdict it reads; before the limiter, so a refusal costs no allowance.
+        $pipeline->pipe($requireKey);
         $pipeline->pipe(ApiKeyRateLimitMiddleware::fromEnv($clientKeyStore));
         $pipeline->pipe(self::usageMiddleware($clientKeyStore, $route));
     }
 
     /**
-     * Without a database, API key validation is unavailable: only IP rate limiting is applied, and a request that
-     * carried a key is marked `UNVERIFIABLE`, as when the database cannot be reached. Counting needs Redis, not Postgres.
+     * The key status {@see ApiKeyMiddleware} and {@see ClientKeyMiddleware} would set if the database could not be
+     * asked: a secret key in `X-Api-Key` is `UNVERIFIABLE`; a non-empty `client_key` on a `GET`, `HEAD` or `POST` is
+     * `INVALID` when it is not sent from a browser, or when {@see ClientKeyMiddleware::refusedWithoutLookup()} refuses it
+     * (malformed, or a test key in production; none of these checks needs the database), and `UNVERIFIABLE` otherwise;
+     * anything else is `NONE`. Secret keys have no format, nor environment rule, the normal path checks before its
+     * lookup, so any one of them is `UNVERIFIABLE`.
      */
-    private function pipeDatabaseFreeKeyMiddlewares(MiddlewarePipeline $pipeline, string $route): void
+    private static function uncheckedKeyStatus(ServerRequestInterface $request): KeyStatus
     {
-        $this->markKeyStatusUnchecked();
-        $pipeline->pipe(ApiKeyRateLimitMiddleware::fromEnv());
-        $pipeline->pipe(self::usageMiddleware(RedisKeyValueStore::lazyFromEnv(), $route));
+        if ($request->getHeaderLine('X-Api-Key') !== '') {
+            return KeyStatus::UNVERIFIABLE;
+        }
+
+        $clientKey = $request->getQueryParams()['client_key'] ?? null;
+        if (
+            !is_string($clientKey)
+            || $clientKey === ''
+            || !in_array(strtoupper($request->getMethod()), ['GET', 'HEAD', 'POST'], true)
+        ) {
+            return KeyStatus::NONE;
+        }
+
+        return BrowserSource::of($request, ClientKeyMiddleware::ownSiteFromEnv())->isBrowser
+            && !ClientKeyMiddleware::refusedWithoutLookup($clientKey, ClientKeyMiddleware::appEnvFromEnv())
+            ? KeyStatus::UNVERIFIABLE
+            : KeyStatus::INVALID;
     }
 
-    /** Record the key verdict of a request whose key cannot be checked: `UNVERIFIABLE` when it carried one, else `NONE`. */
-    private function markKeyStatusUnchecked(): void
+    /** Forget that the key database failure was logged (tests only). */
+    public static function resetKeyDatabaseFailureLogged(): void
     {
-        $carriesKey    = $this->request->getHeaderLine('X-Api-Key') !== '' || ( $this->request->getQueryParams()['client_key'] ?? '' ) !== '';
-        $this->request = $this->request->withAttribute(KeyStatus::ATTRIBUTE, $carriesKey ? KeyStatus::UNVERIFIABLE : KeyStatus::NONE);
+        self::$keyDatabaseFailureLogged = false;
     }
 
     /**

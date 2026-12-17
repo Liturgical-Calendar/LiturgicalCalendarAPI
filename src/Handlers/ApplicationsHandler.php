@@ -441,12 +441,15 @@ final class ApplicationsHandler extends AbstractHandler
             throw new ForbiddenException('This application only has read-only access. Cannot generate write-scope API keys.');
         }
 
-        $envRateLimit     = $_ENV['API_KEY_DEFAULT_RATE_LIMIT'] ?? null;
-        $defaultRateLimit = is_numeric($envRateLimit) ? max(1, (int) $envRateLimit) : 100;
-        $rateLimit        = isset($body['rate_limit']) && is_numeric($body['rate_limit'])
-            ? max(1, (int) $body['rate_limit'])
-            : $defaultRateLimit;
-        $expiresAt        = null;
+        $maxRateLimit = ApiKeyRepository::maxDeveloperRateLimit();
+        $rateLimit    = $maxRateLimit;
+        if (isset($body['rate_limit']) && is_numeric($body['rate_limit'])) {
+            $rateLimit = max(1, (int) $body['rate_limit']);
+            if ($rateLimit > $maxRateLimit) {
+                throw new ValidationException(sprintf('rate_limit may be at most %d; ask an administrator for more', $maxRateLimit));
+            }
+        }
+        $expiresAt = null;
         if (isset($body['expires_at']) && is_string($body['expires_at'])) {
             try {
                 $tz        = new \DateTimeZone('Europe/Vatican');
