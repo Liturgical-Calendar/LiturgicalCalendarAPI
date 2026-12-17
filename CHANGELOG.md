@@ -7,7 +7,7 @@
   one, or with a key that is unknown, revoked or expired, or a client key sent from outside a web page, gets `401` as
   `application/problem+json`, readable from any page. Calendar subscriptions (ICS), `GET` and `HEAD` on `/schemas` without a key
   (a keyless `POST /schemas` is refused), signed-in writes and preflights stay open, and a key that cannot be checked because
-  the database is down is served (a malformed client key is still refused). Refused
+  the database is down is served (a malformed client key, or a `test` client key in production, is still refused). Refused
   requests use up no rate limit and are not counted. Switched on without a database configured, data requests and
   `GET /health` get `503`. While it is off, `API_KEY_REQUIRED_FROM` (`YYYY-MM-DD`) adds `Deprecation` and `Sunset` headers with that date to
   the answers it would refuse (including a `429` from the rate limit), and `DEVELOPER_DASHBOARD_URL` is quoted in the refusals.

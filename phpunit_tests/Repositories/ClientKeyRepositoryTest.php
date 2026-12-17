@@ -52,6 +52,14 @@ final class ClientKeyRepositoryTest extends RepositoryTestCase
         self::assertSame('leaked', $row['revoked_reason']);
     }
 
+    public function testEnvironmentIsReadFromTheKeysForm(): void
+    {
+        self::assertSame('live', ClientKeyRepository::environmentOf('litclient_live_' . str_repeat('a', 64)));
+        self::assertSame('test', ClientKeyRepository::environmentOf('litclient_test_' . str_repeat('a', 64)));
+        self::assertNull(ClientKeyRepository::environmentOf('litclient_prod_' . str_repeat('a', 64)));
+        self::assertNull(ClientKeyRepository::environmentOf('litclient_test_abc'));
+    }
+
     public function testMalformedKeyIsNotLookedUp(): void
     {
         self::assertFalse(ClientKeyRepository::isWellFormed('litclient_live_abc'));

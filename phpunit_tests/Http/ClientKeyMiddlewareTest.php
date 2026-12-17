@@ -142,6 +142,33 @@ final class ClientKeyMiddlewareTest extends TestCase
         $this->assertSame(KeyStatus::UNVERIFIABLE, KeyStatus::of($h->captured));
     }
 
+    /**
+     * What the key's form already settles is settled without the database: a test key in production, or a malformed
+     * key, is invalid even when the lookup would fail, and is never looked up.
+     */
+    public function testTestKeyInProductionAndMalformedKeyAreInvalidWithoutALookup(): void
+    {
+        $testKey = 'litclient_test_' . str_repeat('ab', 32);
+        $cases   = [
+            'test key, production'  => [$testKey, 'production', KeyStatus::INVALID],
+            'malformed, production' => ['litclient_live_abc', 'production', KeyStatus::INVALID],
+            'malformed, dev'        => ['litclient_live_abc', 'development', KeyStatus::INVALID],
+            'live key, production'  => [self::KEY, 'production', KeyStatus::UNVERIFIABLE],
+            'test key, dev'         => [$testKey, 'development', KeyStatus::UNVERIFIABLE],
+        ];
+        foreach ($cases as $label => [$key, $appEnv, $expected]) {
+            $keys = $this->createMock(ClientKeyRepository::class);
+            $keys->expects($expected === KeyStatus::INVALID ? $this->never() : $this->once())
+                ->method('findActive')
+                ->willThrowException(new \PDOException('down'));
+            $mw = new ClientKeyMiddleware($keys, $this->createStub(InstallationRepository::class), $this->createStub(BlockedHostCache::class), $this->counters, $appEnv);
+            $h  = $this->capture();
+            $mw->process(( new ServerRequest('GET', 'http://localhost/calendar') )->withQueryParams(['client_key' => $key])->withHeader('Origin', 'https://www.example.org'), $h);
+            $this->assertNotNull($h->captured, $label);
+            $this->assertSame($expected, KeyStatus::of($h->captured), $label);
+        }
+    }
+
     public function testSameOriginRequestWithoutOriginRecordsTheOwnSite(): void
     {
         $h       = $this->capture();

@@ -433,7 +433,7 @@ Anything else without a key, or with a key that is unknown, revoked or expired, 
 `application/problem+json`, readable from any page. If `DEVELOPER_DASHBOARD_URL` is set, the message ends with "Get a key at" that address.
 A refused request uses up no rate limit and is not counted. Requests from the loopback address need a key like any other.
 A key that cannot be checked because the database is down is served, under the per-IP limit: an outage must not take every consumer down.
-What can be checked without the database still is: a client key that is malformed, or sent from outside a web page, is refused.
+What can be checked without the database still is: a client key that is malformed, sent from outside a web page, or a `test` key in production, is refused.
 The switch needs a database: switched on without `DB_HOST`, `DB_NAME`, `DB_USER` or `DB_PASSWORD`, every data request gets `503`, and so does `GET /health`,
 so a misconfigured deployment is noticed at once.
 

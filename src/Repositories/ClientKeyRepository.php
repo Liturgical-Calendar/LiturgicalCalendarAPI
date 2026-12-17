@@ -29,7 +29,16 @@ class ClientKeyRepository
 
     public static function isWellFormed(string $key): bool
     {
-        return preg_match(self::PATTERN, $key) === 1;
+        return self::environmentOf($key) !== null;
+    }
+
+    /**
+     * The environment a key belongs to, read from its form (`live` or `test`); null for a malformed key. Keys are minted
+     * and registered with the environment taken from here, so it is the environment stored with them.
+     */
+    public static function environmentOf(#[\SensitiveParameter] string $key): ?string
+    {
+        return preg_match(self::PATTERN, $key, $m) === 1 ? $m[1] : null;
     }
 
     /**
@@ -56,11 +65,11 @@ class ClientKeyRepository
      */
     public function register(#[\SensitiveParameter] string $plainKey, string $component, string $componentVersion, ?string $notes, string $createdBy): array
     {
-        if (preg_match(self::PATTERN, $plainKey, $m) !== 1) {
+        $environment = self::environmentOf($plainKey);
+        if ($environment === null) {
             throw new \InvalidArgumentException('Malformed client key.');
         }
-        $environment = $m[1];
-        $hash        = hash('sha256', $plainKey);
+        $hash = hash('sha256', $plainKey);
 
         $stmt = $this->db->prepare(
             'INSERT INTO client_keys (key_hash, key_prefix, environment, component, component_version, notes, created_by)

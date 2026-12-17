@@ -68,7 +68,6 @@ use LiturgicalCalendar\Api\Http\Middleware\ApiKeyRateLimitMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\CachedBlockedWebsiteMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\RequireKeyMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\UsageCountingMiddleware;
-use LiturgicalCalendar\Api\Repositories\ClientKeyRepository;
 use LiturgicalCalendar\Api\Services\ClientKeys\BrowserSource;
 use LiturgicalCalendar\Api\Services\ClientKeys\KeyValueStore;
 use LiturgicalCalendar\Api\Services\Usage\NullUsageCounters;
@@ -1354,9 +1353,10 @@ class Router
     /**
      * The key status {@see ApiKeyMiddleware} and {@see ClientKeyMiddleware} would set if the database could not be
      * asked: a secret key in `X-Api-Key` is `UNVERIFIABLE`; a non-empty `client_key` on a `GET`, `HEAD` or `POST` is
-     * `INVALID` when it is not sent from a browser or is not of the form {@see ClientKeyRepository::isWellFormed()}
-     * accepts (neither check needs the database), and `UNVERIFIABLE` otherwise; anything else is `NONE`. Secret keys
-     * have no format the repository checks before its lookup, so any one of them is `UNVERIFIABLE`.
+     * `INVALID` when it is not sent from a browser, or when {@see ClientKeyMiddleware::refusedWithoutLookup()} refuses it
+     * (malformed, or a test key in production; none of these checks needs the database), and `UNVERIFIABLE` otherwise;
+     * anything else is `NONE`. Secret keys have no format, nor environment rule, the normal path checks before its
+     * lookup, so any one of them is `UNVERIFIABLE`.
      */
     private static function uncheckedKeyStatus(ServerRequestInterface $request): KeyStatus
     {
@@ -1373,7 +1373,8 @@ class Router
             return KeyStatus::NONE;
         }
 
-        return BrowserSource::of($request, ClientKeyMiddleware::ownSiteFromEnv())->isBrowser && ClientKeyRepository::isWellFormed($clientKey)
+        return BrowserSource::of($request, ClientKeyMiddleware::ownSiteFromEnv())->isBrowser
+            && !ClientKeyMiddleware::refusedWithoutLookup($clientKey, ClientKeyMiddleware::appEnvFromEnv())
             ? KeyStatus::UNVERIFIABLE
             : KeyStatus::INVALID;
     }
