@@ -12,6 +12,15 @@
   the answers it would refuse, and `DEVELOPER_DASHBOARD_URL` is quoted in the refusals. `GET /health` reports both
   settings in `api_keys.required` and `api_keys.required_from` (`misconfigured` for a value it cannot read), and the
   deploy workflow now checks `/health` instead of `/calendars`
+* add `GET /statistics` (usage totals open to anyone holding a key: applications, websites, monthly requests; no names, `503` without a database) and
+  `GET /admin/statistics?days=` (administrators: requests per application, per client-key component and per route)
+* **breaking:** a developer may set a key's `rate_limit` at most to `API_KEY_DEFAULT_RATE_LIMIT`; a larger value is refused with `400` "rate_limit may be at
+  most …". `API_KEY_DEFAULT_RATE_LIMIT` now defaults to 1000 (it was 100). A deployment that still sets it to 100 explicitly caps every developer at 100
+* add `PATCH /admin/api-keys/{id}` (body `{"rate_limit": n}`, administrators only, up to 2147483647) to raise a key above the developer cap; the change is
+  audited with the old and new limits
+* `GET /admin/applications/{uuid}` now lists the application's `keys` (`id`, `key_prefix`, `name`, `rate_limit_per_hour`)
+* `scripts/mint-client-key.php --key=litclient_...` registers an existing client key in another database instead of minting one, and the script now rejects
+  unknown arguments and options given without `=value`. `GET /health` answers `503` when `REQUIRE_API_KEY` has an unrecognised value
 * **breaking:** remove the `api_key` query parameter. It put secret keys in addresses and logs; send the key in the
   `X-Api-Key` header. A request that still carries the parameter is treated as having no key. The API also no longer
   writes an `audit_log` row for each request made with a secret key.
