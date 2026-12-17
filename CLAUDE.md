@@ -181,6 +181,9 @@ composer install
 # Run all PHPUnit tests
 composer test
 
+# Run everything CI runs, database and HTTP tests included, against throwaway services (needs Docker)
+composer test:isolated
+
 # Run quick tests (excludes slow tests)
 composer test:quick
 
@@ -562,6 +565,14 @@ being tested:
 
 Rule of thumb: use the layered base whose surface you're actually exercising. A handler test that goes through `ApiTestCase` would unnecessarily require a running
 server; a route test that uses `AbstractHandlerTestCase` would bypass the Router and middleware pipeline.
+
+**Database and HTTP tests: use `composer test:isolated`.** It copies the checkout to a temporary folder, starts a migrated Postgres container, the API
+and the WebSocket server on free ports, runs PHPUnit there and removes everything again. It works in any worktree with a `vendor/`, whatever is running on
+ports 8000 and 5432, and never reads your `.env.local`. PHPUnit arguments go after `--`: `composer test:isolated -- phpunit_tests/Repositories`.
+
+The database tests empty their tables, so the bootstrap only lets them use a database marked with `ALTER DATABASE … SET litcal.test_database = 'on'`
+(`phpunit_tests/Support/TestDatabaseGuard.php`). With any other database they are skipped, and a line at the start of the run says why. Never mark your
+development database. A single test that needs a database in a class that otherwise doesn't calls `skipWithoutDatabase()` (`SkipsWithoutDatabaseTrait`).
 
 Other notable test infrastructure:
 

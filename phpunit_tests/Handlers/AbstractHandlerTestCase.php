@@ -8,6 +8,7 @@ use LiturgicalCalendar\Api\Router;
 use Nyholm\Psr7\ServerRequest;
 use Nyholm\Psr7\Stream;
 use PDO;
+use LiturgicalCalendar\Tests\Support\TestDatabaseGuard;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -81,7 +82,7 @@ abstract class AbstractHandlerTestCase extends TestCase
             if (self::$pdo === null) {
                 self::markTestSkipped(
                     'Handler test requires Postgres credentials in DB_HOST/DB_NAME/DB_USER/DB_PASSWORD. '
-                    . 'CI sets these via .env.local; locally, run scripts/init-db.sql.'
+                    . 'for a database marked as a test database. Locally, run `composer test:isolated`.'
                 );
             }
         }
@@ -103,7 +104,8 @@ abstract class AbstractHandlerTestCase extends TestCase
 
     /**
      * Open the test database connection, or return null when it is unavailable —
-     * whether because the credentials are absent or because Postgres cannot be reached.
+     * whether because the credentials are absent, because Postgres cannot be reached or because the
+     * database is not marked as a test database.
      */
     private static function connectToDatabase(): ?PDO
     {
@@ -130,7 +132,7 @@ abstract class AbstractHandlerTestCase extends TestCase
                 ]
             );
             $pdo->exec("SET timezone TO 'Europe/Vatican'");
-            return $pdo;
+            return TestDatabaseGuard::isMarked($pdo) ? $pdo : null;
         } catch (\PDOException $e) {
             return null;
         }

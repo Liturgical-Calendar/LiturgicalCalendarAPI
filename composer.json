@@ -98,6 +98,10 @@
         "parallel-lint": "parallel-lint --exclude .git --exclude vendor .",
         "test": "phpunit --testdox --display-warnings --exclude-group golden-master-generate",
         "test:quick": "phpunit --testdox --display-warnings --exclude-group slow --exclude-group golden-master-generate",
+        "test:isolated": [
+            "Composer\\Config::disableProcessTimeout",
+            "./scripts/test-isolated.sh"
+        ],
         "test:coverage": "phpunit --display-warnings --coverage-clover coverage.xml --log-junit junit.xml",
         "test:coverage:full": "./scripts/coverage-with-server.sh",
         "coverage:merge": "@php scripts/merge-pcov-coverage.php coverage.xml coverage/pcov-server coverage.merged.xml",

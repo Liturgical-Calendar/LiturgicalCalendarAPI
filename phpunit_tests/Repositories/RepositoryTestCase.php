@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LiturgicalCalendar\Tests\Repositories;
 
 use PDO;
+use LiturgicalCalendar\Tests\Support\TestDatabaseGuard;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -89,6 +90,10 @@ abstract class RepositoryTestCase extends TestCase
             );
             // Pin the session TZ so date assertions don't drift by environment.
             $pdo->exec("SET timezone TO 'Europe/Vatican'");
+            if (false === TestDatabaseGuard::isMarked($pdo)) {
+                self::$skipReason = 'The database is not marked as a test database: run `composer test:isolated`.';
+                return null;
+            }
             return $pdo;
         } catch (\PDOException $e) {
             self::$skipReason = 'Postgres unreachable: ' . $e->getMessage();

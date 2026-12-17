@@ -6,6 +6,7 @@ namespace LiturgicalCalendar\Tests\Services\SourceData;
 
 use LiturgicalCalendar\Api\Services\SourceData\MergePollRunner;
 use LiturgicalCalendar\Api\Services\SourceData\SourceDataPublisherFactory;
+use LiturgicalCalendar\Tests\Support\SkipsWithoutDatabaseTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
@@ -20,6 +21,8 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(SourceDataPublisherFactory::class)]
 final class SourceDataPublisherFactoryTest extends TestCase
 {
+    use SkipsWithoutDatabaseTrait;
+
     private const GITHUB_APP_ENV_KEYS = [
         'GITHUB_APP_ID',
         'GITHUB_APP_INSTALLATION_ID',
@@ -92,6 +95,8 @@ final class SourceDataPublisherFactoryTest extends TestCase
 
     public function testMergePollRunnerIsBuiltWhenTheGithubAppIsConfigured(): void
     {
+        self::skipWithoutDatabase();
+
         $this->withGithubAppEnv(function (): void {
             $factory = new SourceDataPublisherFactory();
             self::assertInstanceOf(
