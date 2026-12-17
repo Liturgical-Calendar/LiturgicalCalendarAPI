@@ -29,7 +29,8 @@ use Psr\Log\LoggerInterface;
  * Handles admin operations for application management:
  * - GET /admin/applications - List all applications (optional status filter)
  * - GET /admin/applications/pending - List pending applications
- * - GET /admin/applications/{uuid} - Get single application details, with its keys (id, prefix, name, limit)
+ * - GET /admin/applications/{uuid} - Get single application details, with its keys (id, prefix, name, limit, active,
+ *   rotated_from)
  * - POST /admin/applications/{uuid}/approve - Approve an application
  * - POST /admin/applications/{uuid}/reject - Reject an application
  * - POST /admin/applications/{uuid}/revoke - Revoke an approved application
@@ -324,13 +325,16 @@ final class ApplicationAdminHandler extends AbstractHandler
         // Add uuid alias
         if (isset($application['id']) && is_string($application['id'])) {
             $application['uuid'] = $application['id'];
-            // The keys' ids, so that an administrator can find the one to PATCH /admin/api-keys/{id}.
+            // The keys' ids, so that an administrator can find the one to PATCH /admin/api-keys/{id}: `active` says whether
+            // its limit governs anything, and `rotated_from` which key a rotation replaced with it.
             $application['keys'] = array_map(
                 static fn (array $key): array => [
                     'id'                  => $key['id'],
                     'key_prefix'          => $key['key_prefix'],
                     'name'                => $key['name'],
                     'rate_limit_per_hour' => $key['rate_limit_per_hour'],
+                    'active'              => ApiKeyRepository::isLive($key),
+                    'rotated_from'        => $key['rotated_from'] ?? null,
                 ],
                 $this->getKeyRepository()->getByApplication($application['id'])
             );

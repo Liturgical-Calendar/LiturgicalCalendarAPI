@@ -149,7 +149,7 @@ final class ApiKeyAdminHandlerTest extends AbstractHandlerTestCase
                 $this->patch($this->keyId, ['rate_limit' => 5000]);
                 self::fail($label . ': expected 409');
             } catch (ConflictException $e) {
-                self::assertStringContainsString('active key that replaced it', $e->getMessage(), $label);
+                self::assertStringContainsString('the active key whose rotated_from is this key', $e->getMessage(), $label);
             }
             self::assertSame(100, $this->storedLimit(), $label);
             self::assertSame(0, $this->auditCount(), $label);

@@ -232,6 +232,12 @@ final class ApiKeyRepositoryTest extends RepositoryTestCase
         // New key preserves scope/limit and tags the rotation in its name.
         self::assertIsArray($rotated['record']);
         self::assertSame('original (rotated)', $rotated['record']['name']);
+        // The successor names the key it replaced, in the record and in the application's key list.
+        self::assertSame($oldId, $rotated['record']['rotated_from']);
+        self::assertNull($record['rotated_from'], 'A key created directly replaced none');
+        $listed = array_column($this->repo->getByApplication($this->appId), 'rotated_from', 'id');
+        self::assertSame($oldId, $listed[$rotated['record']['id']]);
+        self::assertNull($listed[$oldId]);
         self::assertSame(250, $rotated['record']['rate_limit_per_hour']);
         self::assertSame('read', $rotated['record']['scope']);
     }

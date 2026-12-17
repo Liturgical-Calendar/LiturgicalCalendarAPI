@@ -25,6 +25,9 @@ class ApiKeyRepository
      */
     public const DEFAULT_RATE_LIMIT = 1000;
 
+    /** The start of the `409` for a revoked or expired key: where its limit went, if it was rotated. */
+    public const RETIRED_KEY = 'This API key is revoked or expired. If it was rotated, its successor is the active key whose rotated_from is this key\'s id.';
+
     /**
      * API key prefix for identification.
      */
@@ -68,6 +71,7 @@ class ApiKeyRepository
      * @param string $scope Permission scope: 'read' or 'write'
      * @param int $rateLimitPerHour Rate limit per hour
      * @param \DateTimeInterface|null $expiresAt Optional expiration date
+     * @param string|null $rotatedFrom The key this one replaces, when it is issued by {@see self::rotate()}
      * @return array{key: string, record: array<string, mixed>|false} Contains 'key' (plain text, show once) and 'record' (database record)
      */
     public function generate(
@@ -75,7 +79,8 @@ class ApiKeyRepository
         ?string $name = null,
         string $scope = 'read',
         int $rateLimitPerHour = 1000,
-        ?\DateTimeInterface $expiresAt = null
+        ?\DateTimeInterface $expiresAt = null,
+        ?string $rotatedFrom = null
     ): array {
         // Generate the key
         $environment = getenv('APP_ENV') === 'production' ? 'live' : 'test';
@@ -87,19 +92,20 @@ class ApiKeyRepository
         $keyPrefix = substr($plainKey, 0, 20);
 
         $stmt = $this->db->prepare(
-            'INSERT INTO api_keys (application_id, key_hash, key_prefix, name, scope, rate_limit_per_hour, expires_at)
-             VALUES (:app_id, :key_hash, :key_prefix, :name, :scope, :rate_limit, :expires_at)
-             RETURNING id, key_prefix, name, scope, rate_limit_per_hour, is_active, expires_at, created_at'
+            'INSERT INTO api_keys (application_id, key_hash, key_prefix, name, scope, rate_limit_per_hour, expires_at, rotated_from)
+             VALUES (:app_id, :key_hash, :key_prefix, :name, :scope, :rate_limit, :expires_at, :rotated_from)
+             RETURNING id, key_prefix, name, scope, rate_limit_per_hour, is_active, expires_at, created_at, rotated_from'
         );
 
         $stmt->execute([
-            'app_id'     => $applicationId,
-            'key_hash'   => $keyHash,
-            'key_prefix' => $keyPrefix,
-            'name'       => $name,
-            'scope'      => $scope,
-            'rate_limit' => $rateLimitPerHour,
-            'expires_at' => $expiresAt?->format('Y-m-d H:i:s'),
+            'app_id'       => $applicationId,
+            'key_hash'     => $keyHash,
+            'key_prefix'   => $keyPrefix,
+            'name'         => $name,
+            'scope'        => $scope,
+            'rate_limit'   => $rateLimitPerHour,
+            'expires_at'   => $expiresAt?->format('Y-m-d H:i:s'),
+            'rotated_from' => $rotatedFrom,
         ]);
 
         /** @var array<string, mixed>|false $record */
@@ -211,7 +217,7 @@ class ApiKeyRepository
     {
         $stmt = $this->db->prepare(
             'SELECT id, key_prefix, name, scope, rate_limit_per_hour, is_active,
-                    last_used_at, expires_at, created_at
+                    last_used_at, expires_at, created_at, rotated_from
              FROM api_keys
              WHERE application_id = :app_id
              ORDER BY created_at DESC'
@@ -345,7 +351,7 @@ class ApiKeyRepository
      * Rotate an API key: revoke it and issue a successor with the same name (marked rotated), scope, limit and expiry.
      *
      * One transaction: the key is read with its row locked, must be active and not expired, and is revoked before the
-     * successor is inserted. A rotation repeated on the same key, or run concurrently with another, therefore finds it
+     * successor is inserted, with `rotated_from` naming the key it replaces. A rotation repeated on the same key, or run concurrently with another, therefore finds it
      * revoked and is refused, so one key never hands its limit (which an administrator may have raised above the
      * developer cap) to more than one successor; and the successor gets the limit as it stands under the lock, after any
      * administrator change that committed first.
@@ -371,14 +377,14 @@ class ApiKeyRepository
             }
 
             if (!self::isLive($oldKey)) {
-                throw new ConflictException('This API key is revoked or expired, so it cannot be rotated.');
+                throw new ConflictException(self::RETIRED_KEY . ' It cannot be rotated.');
             }
 
             $revoke = $this->db->prepare('UPDATE api_keys SET is_active = FALSE WHERE id = :id AND is_active = TRUE');
             $revoke->execute(['id' => $keyId]);
             if ($revoke->rowCount() !== 1) {
                 // Unreachable while the row is locked; refuse rather than issue a second successor.
-                throw new ConflictException('This API key is revoked or expired, so it cannot be rotated.');
+                throw new ConflictException(self::RETIRED_KEY . ' It cannot be rotated.');
             }
 
             // Generate new key with same settings (using Europe/Vatican timezone for consistency)
@@ -398,7 +404,8 @@ class ApiKeyRepository
                 $oldName !== null ? $oldName . ' (rotated)' : null,
                 $scope,
                 $rateLimit,
-                $expiresAt
+                $expiresAt,
+                $keyId
             );
         });
     }

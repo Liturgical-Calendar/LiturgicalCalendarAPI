@@ -107,8 +107,7 @@ final class ApiKeyAdminHandler extends AbstractHandler
             // the same lock, so a rotation that commits first is seen) makes such a race visible instead of a 200.
             if (!ApiKeyRepository::isLive($old)) {
                 throw new ConflictException(
-                    'This API key is revoked or expired, so its limit governs nothing. If it was rotated, change the limit of the active key '
-                    . 'that replaced it (listed in keys on GET /admin/applications/{uuid}).'
+                    ApiKeyRepository::RETIRED_KEY . ' Its limit governs nothing: change that key\'s limit instead (keys on GET /admin/applications/{uuid}).'
                 );
             }
 
