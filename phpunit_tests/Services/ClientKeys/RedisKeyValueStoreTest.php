@@ -87,6 +87,16 @@ final class RedisKeyValueStoreTest extends TestCase
         $this->assertSame(['f' => '1', 'x' => null], $this->store->hMGet($h, ['f', 'x']));
     }
 
+    public function testGetAndSetExSetValueAndExpiry(): void
+    {
+        $k = $this->prefix . 'v';
+        $this->assertNull($this->store->get($k));
+        $this->store->setEx($k, 'abc', 60);
+        $this->assertSame('abc', $this->store->get($k));
+        $this->store->setEx($k, 'def', 60);
+        $this->assertSame('def', $this->store->get($k));
+    }
+
     public function testSetNxSetsOnlyOnce(): void
     {
         $k = $this->prefix . 'm';

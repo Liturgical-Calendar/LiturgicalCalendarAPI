@@ -106,6 +106,21 @@ final class InMemoryKeyValueStore implements KeyValueStore
         return true;
     }
 
+    public function get(string $key): ?string
+    {
+        $this->guard('get');
+
+        return $this->strings[$key] ?? null;
+    }
+
+    public function setEx(string $key, string $value, int $seconds): void
+    {
+        $this->guard('setEx');
+        unset($this->counters[$key], $this->hashes[$key]);
+        $this->strings[$key] = $value;
+        $this->ttls[$key]    = $seconds;
+    }
+
     public function hMSet(string $key, array $values): void
     {
         $this->guard('hMSet');

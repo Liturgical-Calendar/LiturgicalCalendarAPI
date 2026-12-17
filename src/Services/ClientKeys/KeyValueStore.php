@@ -52,6 +52,19 @@ interface KeyValueStore
      */
     public function setNx(string $key, string $value, int $seconds): bool;
 
+    /**
+     * @return ?string Null when the key does not exist.
+     * @throws KeyValueStoreException
+     */
+    public function get(string $key): ?string;
+
+    /**
+     * `SET key value EX seconds`: the value and its expiry in one atomic command.
+     *
+     * @throws KeyValueStoreException
+     */
+    public function setEx(string $key, string $value, int $seconds): void;
+
     /** @throws KeyValueStoreException */
     public function exists(string $key): bool;
 

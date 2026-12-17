@@ -12,6 +12,7 @@ use LiturgicalCalendar\Api\Repositories\InstallationRepository;
 use LiturgicalCalendar\Api\Services\ClientKeys\BlockedHostCache;
 use LiturgicalCalendar\Api\Services\ClientKeys\ClientKeyCounters;
 use LiturgicalCalendar\Api\Services\ClientKeys\KeyValueStore;
+use LiturgicalCalendar\Api\Services\ClientKeys\LazyKeyValueStore;
 use LiturgicalCalendar\Tests\Support\InMemoryKeyValueStore;
 use Nyholm\Psr7\Response;
 use Nyholm\Psr7\ServerRequest;
@@ -301,18 +302,19 @@ final class ClientKeyMiddlewareTest extends TestCase
         $this->assertSame(['key-A', 'key-B', 'key-A'], $touched);
     }
 
-    public function testAMarkerWithoutATtlIsDroppedWhenExpireFails(): void
+    public function testAFailingWriteThroughTheLazyStoreLeavesNoMarkerAndStillTouches(): void
     {
-        $store = new InMemoryKeyValueStore();
-        $store->failCommand('expire');
+        $inner = new InMemoryKeyValueStore();
+        $inner->failCommand('setEx');
+        $store    = new LazyKeyValueStore(static fn (): KeyValueStore => $inner);
         $installs = $this->createMock(InstallationRepository::class);
         $installs->method('findOrRegister')->willReturn($this->installRow);
         $installs->expects($this->exactly(2))->method('touch');
         $middleware = $this->middleware('development', $installs, $store);
 
         $middleware->process($this->request(), $this->capture());
-        $this->assertSame([], $store->keys(ClientKeyMiddleware::TOUCH_MARKER_PREFIX . '*'));
-        // With no marker left, the same key is recorded again instead of being throttled for good.
+        $this->assertSame([], $inner->keys('*'));
+        // Nothing was left behind to throttle the same key, so it is recorded again.
         $middleware->process($this->request(), $this->capture());
     }
 
