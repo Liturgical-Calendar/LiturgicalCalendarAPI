@@ -58,6 +58,24 @@ class BlockedHostCache
         }
     }
 
+    /**
+     * The block reason as the cache alone knows it, for when the database cannot be asked.
+     *
+     * @return ?string Null when the website is not blocked, and also when the cache is cold or cannot be read:
+     *                 without the database there is no way to tell, and reads stay served.
+     */
+    public static function cachedReason(?KeyValueStore $store, string $website): ?string
+    {
+        if ($store === null || $website === self::LOADED) {
+            return null;
+        }
+        try {
+            return $store->hMGet(self::KEY, [self::LOADED, $website])[$website] ?? null;
+        } catch (KeyValueStoreException) {
+            return null;
+        }
+    }
+
     public function invalidate(): void
     {
         if ($this->store === null) {

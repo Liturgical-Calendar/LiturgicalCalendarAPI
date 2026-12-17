@@ -30,6 +30,7 @@ use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
 use LiturgicalCalendar\Api\Http\Enum\StatusCode;
 use LiturgicalCalendar\Api\Http\Enum\RequestMethod;
 use LiturgicalCalendar\Api\Http\Exception\InternalServerErrorException;
+use LiturgicalCalendar\Api\Http\Exception\NotAcceptableException;
 use LiturgicalCalendar\Api\Http\Exception\ServiceUnavailableException;
 use LiturgicalCalendar\Api\Http\Exception\ValidationException;
 use LiturgicalCalendar\Api\Http\Exception\YamlException;
@@ -6204,6 +6205,57 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
+     * The return type that corresponds to the media type negotiated from the `Accept` header.
+     */
+    private static function returnTypeForMime(string $mime): ReturnTypeParam
+    {
+        return AcceptHeader::from(explode(';', $mime)[0])->toReturnTypeParam();
+    }
+
+    /**
+     * The format a GET request will be answered in, decided exactly as {@see self::handle()} decides it and without
+     * throwing: the `Accept` header (lax) gives the default, and a scalar `return_type` query parameter overrides it.
+     * An array `return_type` is ignored, as it is there.
+     *
+     * Used by the router to tell calendar subscriptions (ICS) from other requests.
+     *
+     * @return ReturnTypeParam|null null where the handler would refuse the request for its format
+     *                              (an unacceptable `Accept` header, or a `return_type` that is not allowed)
+     */
+    public function requestedReturnType(ServerRequestInterface $request): ?ReturnTypeParam
+    {
+        try {
+            $returnType = self::returnTypeForMime($this->validateAcceptHeader($request, AcceptabilityLevel::LAX));
+        } catch (NotAcceptableException) {
+            return null;
+        }
+
+        $queryParams = $this->getScalarQueryParams($request);
+        if (!array_key_exists('return_type', $queryParams)) {
+            return $returnType;
+        }
+
+        $value = $queryParams['return_type'];
+        if (!is_string($value)) {
+            return null;
+        }
+
+        $requested = ReturnTypeParam::tryFrom($value);
+        return $requested !== null && in_array($requested, $this->allowedReturnTypes, true) ? $requested : null;
+    }
+
+    /**
+     * Whether the request is a calendar subscription: a GET this handler accepts for the path (an invalid path is
+     * configured with no methods, and is answered 405) that it will answer in the ICS format.
+     */
+    public function isSubscription(ServerRequestInterface $request): bool
+    {
+        return $request->getMethod() === 'GET'
+            && $this->allowsRequestMethod('GET')
+            && $this->requestedReturnType($request) === ReturnTypeParam::ICS;
+    }
+
+    /**
      * @inheritDoc
      */
     public function handle(ServerRequestInterface $request): ResponseInterface
@@ -6258,8 +6310,11 @@ final class CalendarHandler extends AbstractHandler
         // In this case we don't set the Content-Type on the response just yet,
         //   because we may have a 'return_type' parameter that overrides this value,
         //   so we just use the best mime type as a default 'return_type' value
-        $mimeWithoutCharset    = explode(';', $mime)[0];
-        $params['return_type'] = AcceptHeader::from($mimeWithoutCharset)->toReturnTypeParam()->value;
+        // For GET the default is the format the request will be answered in, as decided by requestedReturnType()
+        //   (which is also what the router uses to recognise calendar subscriptions); when that is null the
+        //   `return_type` parameter is invalid, so we start from the header's pick and let CalendarParams refuse it below.
+        $returnType            = $method === RequestMethod::GET ? $this->requestedReturnType($request) : null;
+        $params['return_type'] = ( $returnType ?? self::returnTypeForMime($mime) )->value;
 
         // Second of all, we check if an Accept-Language header was set in the request.
         // The header is negotiated against the locales the requested rite actually has

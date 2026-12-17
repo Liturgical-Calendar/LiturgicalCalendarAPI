@@ -332,10 +332,19 @@ GET /calendar/nation/IT/2027?client_key=litclient_live_<64 lowercase hex charact
 
 Do not send it in a header: a custom header makes the browser preflight every distinct URL, while a query parameter keeps the request "simple".
 The browser itself adds the `Origin` header, which page scripts cannot change; the API uses it to tell which website made the request.
-`api_key` and `X-Api-Key` keep their meaning for secret keys, and a secret key always wins over a client key.
+`X-Api-Key` keeps its meaning for secret keys, and a secret key always wins over a client key. The `api_key` query parameter was removed in v6: it put secret keys
+in addresses and logs, so it is now ignored. Send secret keys in the `X-Api-Key` header.
+
+**Requests without `Origin`.** A client key is accepted only from a browser. When there is no `Origin` header, the browser's own headers say where the request came from:
+`Sec-Fetch-Site: same-origin` is the API's own website (configured with `API_PROTOCOL`, `API_HOST` and `API_PORT`), and is recorded like any other website;
+`Sec-Fetch-Mode: navigate` (somebody followed a link, such as an "Open in API" button) is accepted under the key with no website recorded; a browser that sends no
+`Sec-Fetch-*` headers at all is accepted when its `Referer` names the API's own website. Anything else, including an `Origin` of `null`, is not a browser request for this purpose,
+and its client key counts as invalid. A navigation from a page on the API's own host (`Sec-Fetch-Site: same-origin`) is recorded under that host's website, like other
+same-origin requests; only cross-site navigations are recorded with no website. The WebSocket test server's requests are counted as `system` when it has a key.
+A program can forge these headers, as it can `Origin`; the limits per IP still hold.
 
 **Which requests count.** The key is read on `GET`, `HEAD` and `POST` (every `POST` on these routes is a read) on every route except `auth`, `admin`, `applications`,
-`_ops` and `health`. `PUT`, `PATCH` and `DELETE` ignore it. A missing, unknown or revoked key, a request without an `Origin` header, and a `test` key
+`_ops` and `health`. `PUT`, `PATCH` and `DELETE` ignore it. A missing, unknown or revoked key, a request that does not look like it came from a browser, and a `test` key
 when `APP_ENV=production` are all served anonymously, exactly as before: none of these causes an error. A valid key can meet only the per-visitor
 and per-website limits below (`429`), and any request from a blocked website gets `403`.
 
@@ -343,7 +352,7 @@ and per-website limits below (`429`), and any request from a blocked website get
 to punycode, with a trailing dot and one leading `www.` removed. Scheme and port are ignored, so `https://parish.org`, `http://parish.org` and `https://www.parish.org`
 are one website, while `parish.diocese.org` and `diocese.org` are two. Non-public origins (`localhost`, single-label names, private or reserved addresses) are served
 with the client key allowance but never recorded. Each key may register at most `CLIENT_KEY_REGISTRATION_CAP` new websites an hour (default 200);
-beyond that the request is served anonymously and a warning is logged. First and last seen times are kept, updated at most once a minute.
+beyond that the request is still served under the key, with no website recorded, and a warning is logged. First and last seen times are kept, updated at most once a minute.
 
 **Limits.** All limits are per hour, and the defaults can be changed in `.env`:
 
@@ -351,6 +360,7 @@ beyond that the request is served anonymously and a warning is logged. First and
 |-----------------------------------------|------------------------------------------------------------------|-------------------------------------------|
 | `UNAUTHENTICATED_RATE_LIMIT`            | each IP address, without a key                                   | 10                                        |
 | `CLIENT_KEY_PER_IP_LIMIT`               | each IP address, with a valid client key (a separate bucket)     | 300                                       |
+| `SUBSCRIPTION_RATE_LIMIT`               | each IP address, for calendar subscriptions (ICS), without a key | 300                                       |
 | `CLIENT_KEY_PER_SITE_LIMIT`             | each website, requests with a valid key only                     | 20000 (needs Redis)                       |
 | `CLIENT_KEY_REGISTRATION_CAP`           | new websites one key may register                                | 200                                       |
 

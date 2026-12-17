@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Api\Http\Middleware;
 
+use LiturgicalCalendar\Api\Http\Enum\KeyStatus;
 use LiturgicalCalendar\Api\Http\Logs\LoggerFactory;
 use LiturgicalCalendar\Api\Repositories\ApiKeyRepository;
-use LiturgicalCalendar\Api\Repositories\AuditLogRepository;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Server\MiddlewareInterface;
@@ -17,51 +17,43 @@ use Psr\Log\LoggerInterface;
  * API Key Middleware for optional API key authentication.
  *
  * This middleware:
- * 1. Checks for API key in X-Api-Key header or api_key query parameter
+ * 1. Reads the secret key from the X-Api-Key header (the `api_key` query parameter was removed in v6 and is ignored)
  * 2. Validates the key if present
- * 3. Attaches API key info to request attributes
- * 4. Logs usage for analytics
+ * 3. Attaches the key's info (`api_key`) and what was concluded about it (`key_status`, see {@see KeyStatus}) to the request
  *
- * Does NOT require API key - just enhances requests that have one.
+ * Does NOT require API key - just enhances requests that have one. A key that cannot be checked because the database is
+ * down is `UNVERIFIABLE`, not `INVALID`, and the request is still passed on.
  * For endpoints that require authentication, use OidcAuthMiddleware instead.
  */
 class ApiKeyMiddleware implements MiddlewareInterface
 {
     private ApiKeyRepository $apiKeyRepo;
-    private ?AuditLogRepository $auditRepo;
     private ?LoggerInterface $logger;
 
-    /** Whether a failed usage audit has been logged in this process. */
-    private static bool $auditFailureLogged = false;
+    /** Whether a database failure has been logged in this process. */
+    private static bool $dbFailureLogged = false;
 
     /**
      * Create API key middleware.
      *
      * @param ApiKeyRepository $apiKeyRepo API key repository
-     * @param AuditLogRepository|null $auditRepo Optional audit log repository
-     * @param LoggerInterface|null $logger Optional logger for deprecation warnings
+     * @param LoggerInterface|null $logger Optional logger for invalid keys and database failures
      */
     public function __construct(
         ApiKeyRepository $apiKeyRepo,
-        ?AuditLogRepository $auditRepo = null,
         ?LoggerInterface $logger = null
     ) {
         $this->apiKeyRepo = $apiKeyRepo;
-        $this->auditRepo  = $auditRepo;
         $this->logger     = $logger;
     }
 
     /**
-     * The middleware as the request pipeline builds it, with the `api_keys` log channel,
-     * so a failing usage audit is reported (once per process) rather than swallowed.
+     * The middleware as the request pipeline builds it, with the `api_keys` log channel.
      */
-    public static function fromEnv(
-        ?ApiKeyRepository $apiKeyRepo = null,
-        ?AuditLogRepository $auditRepo = null
-    ): self {
+    public static function fromEnv(?ApiKeyRepository $apiKeyRepo = null): self
+    {
         return new self(
             $apiKeyRepo ?? new ApiKeyRepository(),
-            $auditRepo ?? new AuditLogRepository(),
             LoggerFactory::create('api_keys', null, 30, false, true, false)
         );
     }
@@ -75,14 +67,25 @@ class ApiKeyMiddleware implements MiddlewareInterface
      */
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
-        $apiKey = $this->extractApiKey($request);
+        $apiKey = $request->getHeaderLine('X-Api-Key');
 
-        if ($apiKey === null) {
+        if ($apiKey === '') {
             // No API key provided - continue without it
-            return $handler->handle($request);
+            return $handler->handle($request->withAttribute(KeyStatus::ATTRIBUTE, KeyStatus::NONE));
         }
 
-        $keyInfo = $this->apiKeyRepo->validate($apiKey);
+        try {
+            $keyInfo = $this->apiKeyRepo->validate($apiKey);
+        } catch (\PDOException $e) {
+            // A key that cannot be checked is not an invalid key: serve the request, saying so.
+            if (!self::$dbFailureLogged) {
+                self::$dbFailureLogged = true;
+                $this->logger?->warning('API key database lookup failed; the key could not be verified', [
+                    'error' => $e->getMessage(),
+                ]);
+            }
+            return $handler->handle($request->withAttribute(KeyStatus::ATTRIBUTE, KeyStatus::UNVERIFIABLE));
+        }
 
         if ($keyInfo === null) {
             // Invalid key - log for abuse detection and continue without authentication
@@ -91,7 +94,7 @@ class ApiKeyMiddleware implements MiddlewareInterface
                 'method'     => $request->getMethod(),
                 'ip_address' => $this->getClientIp($request),
             ]);
-            return $handler->handle($request);
+            return $handler->handle($request->withAttribute(KeyStatus::ATTRIBUTE, KeyStatus::INVALID));
         }
 
         // PostgreSQL boolean columns surface as the strings 't'/'f' (or native bool depending on the
@@ -100,130 +103,29 @@ class ApiKeyMiddleware implements MiddlewareInterface
         $isSystem = ( $keyInfo['app_is_system'] ?? null ) === true || ( $keyInfo['app_is_system'] ?? null ) === 't';
 
         // Attach API key info to request
-        $request = $request->withAttribute('api_key', [
-            'id'                  => $keyInfo['id'],
-            'application_id'      => $keyInfo['application_id'],
-            'app_uuid'            => $keyInfo['app_uuid'],
-            'app_name'            => $keyInfo['app_name'],
-            'owner_id'            => $keyInfo['zitadel_user_id'],
-            'scope'               => $keyInfo['scope'],
-            'rate_limit_per_hour' => $keyInfo['rate_limit_per_hour'],
-            // First-party "system" applications (is_system=true, set only by the
-            // mint-official-key admin script) yield trusted keys that future FGA
-            // read-authorization MUST treat as ungated. See ApiKeyMiddleware::isSystem().
-            'is_system'           => $isSystem,
-        ]);
-
-        // Log API key usage (validate required fields exist)
-        if (
-            $this->auditRepo !== null
-            && isset($keyInfo['id'], $keyInfo['application_id'], $keyInfo['app_uuid'], $keyInfo['app_name'], $keyInfo['zitadel_user_id'], $keyInfo['scope'], $keyInfo['rate_limit_per_hour'])
-            && is_string($keyInfo['id'])
-            && is_string($keyInfo['application_id'])
-            && is_string($keyInfo['app_uuid'])
-            && is_string($keyInfo['app_name'])
-            && is_string($keyInfo['zitadel_user_id'])
-            && is_string($keyInfo['scope'])
-            && is_int($keyInfo['rate_limit_per_hour'])
-        ) {
-            $this->logUsage($request, [
+        $request = $request
+            ->withAttribute(KeyStatus::ATTRIBUTE, KeyStatus::VALID)
+            ->withAttribute('api_key', [
                 'id'                  => $keyInfo['id'],
                 'application_id'      => $keyInfo['application_id'],
                 'app_uuid'            => $keyInfo['app_uuid'],
                 'app_name'            => $keyInfo['app_name'],
-                'zitadel_user_id'     => $keyInfo['zitadel_user_id'],
+                'owner_id'            => $keyInfo['zitadel_user_id'],
                 'scope'               => $keyInfo['scope'],
                 'rate_limit_per_hour' => $keyInfo['rate_limit_per_hour'],
+                // First-party "system" applications (is_system=true, set only by the
+                // mint-official-key admin script) yield trusted keys that future FGA
+                // read-authorization MUST treat as ungated. See ApiKeyMiddleware::isSystem().
+                'is_system'           => $isSystem,
             ]);
-        }
 
         return $handler->handle($request);
     }
 
     /**
-     * Extract API key from request.
-     *
-     * Checks X-Api-Key header first, then api_key query parameter.
-     *
-     * @param ServerRequestInterface $request The request
-     * @return string|null API key or null if not found
-     */
-    private function extractApiKey(ServerRequestInterface $request): ?string
-    {
-        // 1. Check X-Api-Key header (preferred)
-        $headerKey = $request->getHeaderLine('X-Api-Key');
-        if (!empty($headerKey)) {
-            return $headerKey;
-        }
-
-        // 2. Check query parameter (fallback - deprecated)
-        $queryParams = $request->getQueryParams();
-        if (isset($queryParams['api_key']) && is_string($queryParams['api_key']) && !empty($queryParams['api_key'])) {
-            // Log deprecation warning - query parameter API keys are less secure
-            // as they may appear in server logs, browser history, and referrer headers
-            if ($this->logger !== null) {
-                $this->logger->warning(
-                    'API key provided via query parameter (deprecated). ' .
-                    'Use X-Api-Key header instead for improved security.',
-                    [
-                        'path'       => $request->getUri()->getPath(),
-                        'method'     => $request->getMethod(),
-                        'ip_address' => $this->getClientIp($request),
-                    ]
-                );
-            }
-            return $queryParams['api_key'];
-        }
-
-        return null;
-    }
-
-    /**
-     * Log API key usage for analytics.
-     *
-     * @param ServerRequestInterface $request The request
-     * @param array{id: string, application_id: string, app_uuid: string, app_name: string, zitadel_user_id: string, scope: string, rate_limit_per_hour: int} $keyInfo API key info
-     */
-    private function logUsage(ServerRequestInterface $request, array $keyInfo): void
-    {
-        if ($this->auditRepo === null) {
-            return;
-        }
-
-        $ipAddress = $this->getClientIp($request);
-        $userAgent = $request->getHeaderLine('User-Agent');
-
-        // Usage auditing is analytics: it must never stop the request. A failed INSERT is logged once per process.
-        try {
-            $this->auditRepo->log(
-                $keyInfo['zitadel_user_id'],
-                'api_request',
-                'api_key',
-                (string) $keyInfo['id'],
-                [
-                    'method'   => $request->getMethod(),
-                    'path'     => $request->getUri()->getPath(),
-                    'app_name' => $keyInfo['app_name'],
-                ],
-                $ipAddress,
-                $userAgent !== '' ? $userAgent : null,
-                true
-            );
-        } catch (\Throwable $e) {
-            if (!self::$auditFailureLogged) {
-                self::$auditFailureLogged = true;
-                $this->logger?->error('API key usage audit failed; requests are served without it', [
-                    'exception' => $e->getMessage(),
-                ]);
-            }
-        }
-    }
-
-    /**
      * Get client IP address from request.
      *
-     * A value that is not an IP address (a forwarding header saying `unknown`, say) yields null: it is recorded in the
-     * INET column `audit_log.ip_address`, which would refuse it.
+     * A value that is not an IP address (a forwarding header saying `unknown`, say) yields null.
      *
      * @param ServerRequestInterface $request The request
      * @return string|null Client IP or null
@@ -255,11 +157,11 @@ class ApiKeyMiddleware implements MiddlewareInterface
     }
 
     /**
-     * Forget that a usage-audit failure was logged (tests only).
+     * Forget that a database failure was logged (tests only).
      */
     public static function resetLoggedState(): void
     {
-        self::$auditFailureLogged = false;
+        self::$dbFailureLogged = false;
     }
 
     /**
