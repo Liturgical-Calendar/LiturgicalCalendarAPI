@@ -12,15 +12,21 @@
   `GET /health` get `503`. While it is off, `API_KEY_REQUIRED_FROM` (`YYYY-MM-DD`) adds `Deprecation` and `Sunset` headers with that date to
   the answers it would refuse (including a `429` from the rate limit), and `DEVELOPER_DASHBOARD_URL` is quoted in the refusals.
   `GET /health` reports both settings in `api_keys.required` and `api_keys.required_from` (`misconfigured` for a value it
-  cannot read), and is rate limited per IP in a bucket of its own (`HEALTH_RATE_LIMIT`, default 600 an hour) instead of the
-  anonymous allowance. The deploy workflow now checks `/health` instead of `/calendars`, and prints its `api_keys` block
+  cannot read). The deploy workflow now checks `/health` instead of `/calendars`, and prints its `api_keys` block
+* **behaviour change:** `GET /health` now has its own per-IP allowance, `HEALTH_RATE_LIMIT` (default 600 requests an hour), independent of
+  `UNAUTHENTICATED_RATE_LIMIT`: monitors can no longer use up the anonymous allowance, nor be refused by it. Before, `/health` shared the
+  anonymous allowance (10 an hour by default), which also bounded the database and outbox work each `/health` request does. A deployment that
+  relied on a low `UNAUTHENTICATED_RATE_LIMIT` for that bound should set `HEALTH_RATE_LIMIT` lower, or limit `/health` upstream
 * add `GET /statistics` (usage totals open to anyone holding a key: applications, websites, monthly requests; no names, `503` without a database) and
   `GET /admin/statistics?days=` (administrators: requests per application, per client-key component and per route)
 * **breaking:** a developer may set a key's `rate_limit` at most to `API_KEY_DEFAULT_RATE_LIMIT`; a larger value is refused with `400` "rate_limit may be at
   most …". `API_KEY_DEFAULT_RATE_LIMIT` now defaults to 1000 (it was 100). A deployment that still sets it to 100 explicitly caps every developer at 100
 * add `PATCH /admin/api-keys/{id}` (body `{"rate_limit": n}`, administrators only, up to 2147483647) to raise a key above the developer cap; the change is
   audited with the old and new limits
-* **breaking:** rotating an API key that is revoked (already rotated, say) or expired now gets `409`; it used to issue another active key
+* **breaking:** rotating an API key that is revoked (already rotated, say) or expired now gets `409`; it used to issue another active key.
+  `PATCH /admin/api-keys/{id}` on such a key also gets `409`: its limit governs nothing, and a rotated key's successor holds the limit
+* with `REQUIRE_API_KEY` on, a request whose project key is refused no longer registers the website of a client key it also carries, so a
+  refused request uses none of that client key's registration allowance
 * `GET /admin/applications/{uuid}` now lists the application's `keys` (`id`, `key_prefix`, `name`, `rate_limit_per_hour`)
 * `scripts/mint-client-key.php --key=litclient_...` registers an existing client key in another database instead of minting one, and the script now rejects
   unknown arguments and options given without `=value`. `GET /health` answers `503` when `REQUIRE_API_KEY` has an unrecognised value

@@ -5783,7 +5783,7 @@
         ],
         "summary": "Set an API key's hourly limit",
         "operationId": "adminSetApiKeyRateLimit",
-        "description": "Developers may choose a limit of at most `API_KEY_DEFAULT_RATE_LIMIT` (1000 unless the setting says otherwise) for their keys; only an administrator can set a higher one, here, up to 2147483647 (the column's maximum; a larger value is refused with 422). Rotating a key keeps its limit, even one above that cap. Find the key's id in `keys` on `GET /admin/applications/{uuid}`. Requires admin role. The change is recorded in the audit log with the old and new limits (never the key itself).",
+        "description": "Developers may choose a limit of at most `API_KEY_DEFAULT_RATE_LIMIT` (1000 unless the setting says otherwise) for their keys; only an administrator can set a higher one, here, up to 2147483647 (the column's maximum; a larger value is refused with 422). Rotating a key keeps its limit, even one above that cap. Find the key's id in `keys` on `GET /admin/applications/{uuid}`. Requires admin role. The change is recorded in the audit log with the old and new limits (never the key itself). Only a live key can be changed: a revoked or expired key gets 409, because its limit governs nothing; if it was rotated, its successor took the limit, so change that key instead.",
         "parameters": [
           {
             "name": "id",
@@ -5825,6 +5825,16 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
+          },
+          "409": {
+            "description": "409 Conflict: the key is revoked or expired. If it was rotated, the active key that replaced it carries its limit; change that one.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "./Problem.json"
+                }
+              }
+            }
           },
           "422": {
             "$ref": "#/components/responses/UnprocessableEntity422"
