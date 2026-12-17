@@ -38,4 +38,16 @@ class UsageRepository
         $stmt->bindValue('count', $count, PDO::PARAM_INT);
         $stmt->execute();
     }
+
+    /**
+     * Delete `api_request` rows from `audit_log`: they carry the client IP and are no longer written. The migration
+     * that introduced the totals deleted them once; this repeats it, so rows an older release wrote during a rollback
+     * do not survive a later forward deploy (which would not rerun the migration).
+     *
+     * @return int Rows deleted.
+     */
+    public function purgeApiRequestAudit(): int
+    {
+        return $this->db->exec("DELETE FROM audit_log WHERE action = 'api_request'") ?: 0;
+    }
 }

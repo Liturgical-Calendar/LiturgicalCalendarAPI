@@ -60,7 +60,8 @@ key's identifier (empty for subscriptions and anonymous requests) and the route 
 - Counts are kept in Redis for at most three days until the `client-usage-flush` job adds them to `usage_daily`.
 - Totals are kept; deleting a key leaves its totals in place, because they cannot identify a person.
 - The earlier per-request `api_request` rows in `audit_log`, which carried the client IP, were deleted by the
-  migration that created `usage_daily`; they are not written any more.
+  migration that created `usage_daily`; they are not written any more. Rows an older release writes during a rollback are
+  removed automatically by the `client-usage-flush` job after a forward deploy.
 
 ## Privacy Considerations
 

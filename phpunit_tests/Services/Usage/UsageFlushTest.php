@@ -98,4 +98,29 @@ final class UsageFlushTest extends RepositoryTestCase
 
         self::assertSame(['client-usage-flush rows=0 skipped=0 usage_rows=1 usage_skipped=0'], $said);
     }
+
+    public function testEveryRunDeletesApiRequestAuditRows(): void
+    {
+        $insert = self::$pdo->prepare("INSERT INTO audit_log (action, resource_type, ip_address) VALUES (:action, 'api', '203.0.113.9')");
+        $insert->execute(['action' => 'api_request']);
+        $insert->execute(['action' => 'api_request']);
+        $insert->execute(['action' => 'login']);
+
+        $said = [];
+        $ctx  = new JobContext(false, static fn (): bool => false, new RecordingLogger(), function (string $line) use (&$said): void {
+            $said[] = $line;
+        });
+        $job  = new ClientUsageFlushJob(null, null, new UsageRepository(self::$pdo));
+
+        $job->run($ctx);
+        $job->run($ctx);
+
+        self::assertSame(
+            ['client-usage-flush: Redis unavailable, nothing flushed audit_purged=2', 'client-usage-flush: Redis unavailable, nothing flushed audit_purged=0'],
+            $said
+        );
+        $left = self::$pdo->query("SELECT action FROM audit_log WHERE action IN ('api_request', 'login')");
+        self::assertNotFalse($left);
+        self::assertSame(['login'], $left->fetchAll(\PDO::FETCH_COLUMN));
+    }
 }

@@ -62,6 +62,7 @@ use LiturgicalCalendar\Api\Http\Middleware\LoggingMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\OidcAuthMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\ApiKeyMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\ApiKeyRateLimitMiddleware;
+use LiturgicalCalendar\Api\Http\Middleware\CachedBlockedWebsiteMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\UsageCountingMiddleware;
 use LiturgicalCalendar\Api\Services\ClientKeys\KeyValueStore;
 use LiturgicalCalendar\Api\Services\Usage\NullUsageCounters;
@@ -1263,7 +1264,8 @@ class Router
      *
      * The repositories connect to the database in their constructors, which runs here, outside ErrorHandlingMiddleware.
      * When the database cannot be reached the key middlewares are skipped and only IP rate limiting is kept: a key that
-     * cannot be checked is not an invalid key, so a request that carried one is marked `UNVERIFIABLE`, any other `NONE`.
+     * cannot be checked is not an invalid key, so a request that carried one is marked `UNVERIFIABLE`, any other `NONE`. A website the Redis cache knows to be blocked is
+     * still refused.
      */
     private function pipeKeyMiddlewares(MiddlewarePipeline $pipeline, string $route): void
     {
@@ -1280,6 +1282,8 @@ class Router
                     ->warning('API key database unreachable; requests are served without key checks', ['error' => $e->getMessage()]);
             }
             $this->markKeyStatusUnchecked();
+            // Websites already known to be blocked stay blocked: that list is cached in Redis.
+            $pipeline->pipe(new CachedBlockedWebsiteMiddleware($clientKeyStore, ClientKeyMiddleware::ownSiteFromEnv()));
             $pipeline->pipe(ApiKeyRateLimitMiddleware::fromEnv());
             $pipeline->pipe(self::usageMiddleware($clientKeyStore, $route));
             return;

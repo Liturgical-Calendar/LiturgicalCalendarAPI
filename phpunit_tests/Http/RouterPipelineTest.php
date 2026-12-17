@@ -510,9 +510,10 @@ final class RouterPipelineTest extends TestCase
                 ( new ReflectionMethod(Router::class, 'pipeKeyMiddlewares') )->invoke($router, $pipeline, 'calendar');
 
                 $queue = $this->getQueue($pipeline);
-                self::assertCount(2, $queue, 'Only IP rate limiting and usage counting are kept');
-                self::assertInstanceOf(ApiKeyRateLimitMiddleware::class, $queue[0]);
-                self::assertInstanceOf(UsageCountingMiddleware::class, $queue[1]);
+                self::assertCount(3, $queue, 'Cached website blocking, IP rate limiting and usage counting are kept');
+                self::assertInstanceOf(\LiturgicalCalendar\Api\Http\Middleware\CachedBlockedWebsiteMiddleware::class, $queue[0]);
+                self::assertInstanceOf(ApiKeyRateLimitMiddleware::class, $queue[1]);
+                self::assertInstanceOf(UsageCountingMiddleware::class, $queue[2]);
 
                 $routerRequest = ( new ReflectionClass(Router::class) )->getProperty('request')->getValue($router);
                 self::assertInstanceOf(ServerRequestInterface::class, $routerRequest);

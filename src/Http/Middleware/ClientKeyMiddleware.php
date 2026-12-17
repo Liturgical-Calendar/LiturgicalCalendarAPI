@@ -86,7 +86,7 @@ class ClientKeyMiddleware implements MiddlewareInterface
     }
 
     /** The API's own website from `API_PROTOCOL`, `API_HOST` and `API_PORT`; null when `API_HOST` is unset. */
-    private static function ownSiteFromEnv(): ?SiteOrigin
+    public static function ownSiteFromEnv(): ?SiteOrigin
     {
         $env = static function (string $name): string {
             $value = getenv($name) ?: ( $_ENV[$name] ?? '' );

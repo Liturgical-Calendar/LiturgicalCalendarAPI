@@ -157,15 +157,17 @@ final class JobCatalog
     private static function clientUsageFlush(): Job
     {
         $store = RedisKeyValueStore::fromEnv();
+        $pdo   = Connection::getInstance();
+        $usage = new UsageRepository($pdo);
 
         if ($store === null) {
-            return new ClientUsageFlushJob(null);
+            return new ClientUsageFlushJob(null, null, $usage);
         }
-        $pdo = Connection::getInstance();
 
         return new ClientUsageFlushJob(
             new ClientUsageFlusher($store, new InstallationRepository($pdo)),
-            RedisUsageCounters::flusher($store, new UsageRepository($pdo))
+            RedisUsageCounters::flusher($store, $usage),
+            $usage
         );
     }
 
