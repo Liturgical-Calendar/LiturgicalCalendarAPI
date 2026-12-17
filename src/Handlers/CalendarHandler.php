@@ -5549,9 +5549,10 @@ final class CalendarHandler extends AbstractHandler
      * A full decode + re-encode would be prohibitively expensive on every cache hit
      * (measured ~235 ms to round-trip a year of YAML, ~2.5 ms for JSON), so instead we do a
      * targeted textual splice of just the request_headers section (~0.04 ms). ICS output
-     * carries no request_headers and is returned unchanged.
+     * carries no request_headers and is returned unchanged. Null means the JSON splice could not be done
+     * reliably, so the cached body must not be served (the caller treats it as a cache miss).
      */
-    private function injectRequestHeaders(string $responseBody): string
+    private function injectRequestHeaders(string $responseBody): ?string
     {
         switch ($this->CalendarParams->ReturnType) {
             case ReturnTypeParam::YAML:
@@ -5572,15 +5573,35 @@ final class CalendarHandler extends AbstractHandler
      * non-quote characters or whole JSON strings, inside an atomic group; or `[]` when empty.
      * The replacement is emitted via a callback so its backslashes/`$` are not reinterpreted.
      */
-    private function spliceRequestHeadersJson(string $responseBody): string
+    private function spliceRequestHeadersJson(string $responseBody): ?string
     {
         $encoded = json_encode($this->requestHeaders, JSON_THROW_ON_ERROR);
-        return preg_replace_callback(
-            '/"request_headers":(?:\{(?>[^{}"]+|"(?:[^"\\\\]|\\\\.)*")*\}|\[\])/',
+        $count   = 0;
+        // Possessive quantifiers keep the match from backtracking, which PCRE's JIT stack cannot always afford on a
+        //   long header value; the result is checked anyway, because stale headers must never be served.
+        $spliced = preg_replace_callback(
+            '/"request_headers":(?:\{(?>[^{}"]++|"(?:[^"\\\\]++|\\\\.)*+")*+\}|\[\])/',
             static fn (): string => '"request_headers":' . $encoded,
             $responseBody,
-            1
-        ) ?? $responseBody;
+            1,
+            $count
+        );
+        if (null !== $spliced && 1 === $count && PREG_NO_ERROR === preg_last_error()) {
+            return $spliced;
+        }
+
+        // The textual splice failed or found nothing: rewrite the field through a decode and re-encode instead.
+        try {
+            $data = json_decode($responseBody, false, 512, JSON_THROW_ON_ERROR);
+        } catch (\JsonException) {
+            return null;
+        }
+        if (!$data instanceof \stdClass || !isset($data->metadata) || !$data->metadata instanceof \stdClass) {
+            return null;
+        }
+        $data->metadata->request_headers = $this->requestHeaders;
+
+        return json_encode($data, JSON_THROW_ON_ERROR);
     }
 
     /**
@@ -6427,7 +6448,10 @@ final class CalendarHandler extends AbstractHandler
         $cachedBody = false === Router::isLocalhost() && $this->cacheFileIsAvailable()
             ? EngineCache::readIfPresent($this->CacheFile)
             : null;
-        if (null !== $cachedBody) {
+        // The entry is shared across clients, so this request's headers must be spliced in before it is served; when
+        //   that cannot be done reliably the entry is treated as a miss and the answer is regenerated.
+        $responseBody = null === $cachedBody ? null : $this->injectRequestHeaders($cachedBody);
+        if (null !== $responseBody) {
             // If we already have done the calculation
             //  and stored the results in a cache file
             //  then we're done, just output this and die;
@@ -6435,7 +6459,6 @@ final class CalendarHandler extends AbstractHandler
             // The cache entry is shared across clients (keyed by calendar params, not by
             //   request headers), so re-inject THIS request's headers into
             //   metadata.request_headers before serving; see injectRequestHeaders() and #684.
-            $responseBody  = $this->injectRequestHeaders($cachedBody);
             $responseHash  = md5($this->validatorSource($responseBody));
             $etag          = 'W/"' . $responseHash . '"';
             $this->endTime = hrtime(true);

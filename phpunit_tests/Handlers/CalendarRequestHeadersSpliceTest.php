@@ -93,6 +93,44 @@ final class CalendarRequestHeadersSpliceTest extends TestCase
         self::assertSame('5.0', $decoded['metadata']['version']);
     }
 
+    public function testJsonSpliceSurvivesAVeryLongHeaderValueWithPcreJit(): void
+    {
+        // Around 8,000-8,190 bytes a backtracking pattern can exhaust PCRE's JIT stack and preg returns null.
+        $previous = ini_set('pcre.jit', '1');
+        try {
+            $long    = str_repeat('x', 8190);
+            $cached  = ['X-Requested-With' => str_repeat('{y"', 2700) . 'z', 'Accept' => '*/*'];
+            $body    = '{"metadata":{"request_headers":' . json_encode($cached, JSON_THROW_ON_ERROR) . ',"version":"5.0"},"litcal":[]}';
+            $current = ['X-Requested-With' => $long];
+            $out     = $this->splice('spliceRequestHeadersJson', $current, $body);
+
+            $decoded = json_decode($out, true, 512, JSON_THROW_ON_ERROR);
+            self::assertSame($current, $decoded['metadata']['request_headers']);
+            self::assertSame('5.0', $decoded['metadata']['version']);
+        } finally {
+            ini_set('pcre.jit', (string) $previous);
+        }
+    }
+
+    public function testJsonSpliceFallsBackToARewriteWhenTheTextualSpliceFindsNothing(): void
+    {
+        // Spaces after the colon defeat the textual pattern; the decode-and-rewrite fallback must still replace the field.
+        $body = '{"metadata":{"request_headers": {"Accept":"old"},"version":"5.0"},"litcal":{}}';
+        $out  = $this->splice('spliceRequestHeadersJson', ['Accept' => 'new'], $body);
+
+        $decoded = json_decode((string) $out, true, 512, JSON_THROW_ON_ERROR);
+        self::assertSame(['Accept' => 'new'], $decoded['metadata']['request_headers']);
+        self::assertStringContainsString('"litcal":{}', (string) $out, 'empty objects must survive the rewrite');
+    }
+
+    public function testJsonSpliceOfAnUndecodableBodyIsNotServed(): void
+    {
+        $handler = ( new \ReflectionClass(CalendarHandler::class) )->newInstanceWithoutConstructor();
+        ( new \ReflectionProperty(CalendarHandler::class, 'requestHeaders') )->setValue($handler, ['Accept' => 'x']);
+
+        self::assertNull(( new \ReflectionMethod(CalendarHandler::class, 'spliceRequestHeadersJson') )->invoke($handler, '{"metadata":'));
+    }
+
     public function testJsonSpliceHandlesEmptyCachedHeaders(): void
     {
         // A caller that sent none of the useful headers serializes request_headers as [].
