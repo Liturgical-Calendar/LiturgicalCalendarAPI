@@ -140,7 +140,8 @@ supervisor itself needs only Postgres. A misconfigured job fails its own runs, v
 | `resource-tuple-sweep`    | interval | 86400 s  | 1800 s  | `ResourceTuplePurgeReconciler::sweep()` (with #1015's guard and dry run) |
 | `engine-cache-prune`      | interval | 86400 s  | 900 s   | `EngineCachePruner::prune()` (added later; `ENGINE_CACHE_MAX_AGE_DAYS`)  |
 
-The last three are `DestructiveJob`s. `engine-cache-prune` postdates this design: its preflight refuses a symlinked
+The last three, and `api-request-audit-purge` (preflight refuses until `usage_daily` exists; a dry run counts),
+are `DestructiveJob`s. `engine-cache-prune` postdates this design: its preflight refuses a symlinked
 cache root rather than using `SourceTreeGuard`, since it touches no source data (see the runbook's "Pruning the
 engine cache").
 

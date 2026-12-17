@@ -107,28 +107,54 @@ final class UsageFlushTest extends RepositoryTestCase
         });
     }
 
-    public function testTheJobDeletesApiRequestAuditRowsEveryRun(): void
+    private function seedAuditRows(): void
     {
         $insert = self::$pdo->prepare("INSERT INTO audit_log (action, resource_type, ip_address) VALUES (:action, 'api', '203.0.113.9')");
         $insert->execute(['action' => 'api_request']);
         $insert->execute(['action' => 'api_request']);
         $insert->execute(['action' => 'login']);
+    }
+
+    private function auditActions(): array
+    {
+        $left = self::$pdo->query("SELECT action FROM audit_log WHERE action IN ('api_request', 'login') ORDER BY action");
+        self::assertNotFalse($left);
+
+        return $left->fetchAll(\PDO::FETCH_COLUMN);
+    }
+
+    public function testTheJobDeletesApiRequestAuditRowsEveryRun(): void
+    {
+        $this->seedAuditRows();
 
         $said = [];
         $job  = new ApiRequestAuditPurgeJob(new UsageRepository(self::$pdo));
+        self::assertNull($job->preflight());
         $job->run($this->context($said));
         $job->run($this->context($said));
 
-        self::assertSame(['api-request-audit-purge audit_purged=2', 'api-request-audit-purge audit_purged=0'], $said);
-        $left = self::$pdo->query("SELECT action FROM audit_log WHERE action IN ('api_request', 'login')");
-        self::assertNotFalse($left);
-        self::assertSame(['login'], $left->fetchAll(\PDO::FETCH_COLUMN));
+        self::assertSame(['api-request-audit-purge deleted=2', 'api-request-audit-purge deleted=0'], $said);
+        self::assertSame(['login'], $this->auditActions());
     }
 
-    public function testAFailingPurgeIsReportedUnknownAndRethrown(): void
+    public function testADryRunCountsAndDeletesNothing(): void
+    {
+        $this->seedAuditRows();
+
+        $said = [];
+        $ctx  = new JobContext(true, static fn (): bool => false, new RecordingLogger(), function (string $line) use (&$said): void {
+            $said[] = $line;
+        });
+        ( new ApiRequestAuditPurgeJob(new UsageRepository(self::$pdo)) )->run($ctx);
+
+        self::assertSame(['api-request-audit-purge dry_run would_delete=2'], $said);
+        self::assertSame(['api_request', 'api_request', 'login'], $this->auditActions());
+    }
+
+    public function testAFailingPurgeIsRethrown(): void
     {
         $failing = new class (self::$pdo) extends UsageRepository {
-            public function purgeApiRequestAudit(int $statementTimeoutMs = 5000, int $lockTimeoutMs = 2000): ?int
+            public function purgeApiRequestAudit(bool $dryRun = false, int $statementTimeoutMs = 5000, int $lockTimeoutMs = 2000): int
             {
                 throw new \RuntimeException('purge failed');
             }
@@ -141,25 +167,20 @@ final class UsageFlushTest extends RepositoryTestCase
         } catch (\RuntimeException $e) {
             self::assertSame('purge failed', $e->getMessage());
         }
-        self::assertSame(['api-request-audit-purge audit_purged=unknown'], $said);
+        self::assertSame([], $said);
     }
 
-    public function testThePurgeWaitsForTheMigration(): void
+    public function testThePreflightRefusesUntilTheMigrationHasRun(): void
     {
-        self::$pdo->exec("INSERT INTO audit_log (action, resource_type) VALUES ('api_request', 'api')");
         self::$pdo->beginTransaction();
         try {
             self::$pdo->exec('ALTER TABLE usage_daily RENAME TO usage_daily_hidden');
-            $said = [];
-            ( new ApiRequestAuditPurgeJob(new UsageRepository(self::$pdo)) )->run($this->context($said));
+            $reason = ( new ApiRequestAuditPurgeJob(new UsageRepository(self::$pdo)) )->preflight();
         } finally {
             self::$pdo->rollBack();
         }
 
-        self::assertSame(['api-request-audit-purge audit_purged=skipped'], $said);
-        $count = self::$pdo->query("SELECT count(*) FROM audit_log WHERE action = 'api_request'");
-        self::assertNotFalse($count);
-        self::assertSame(1, (int) $count->fetchColumn(), 'nothing was deleted before the migration');
+        self::assertSame('usage_daily does not exist yet (migration not run)', $reason);
     }
 
     public function testABlockedDeleteFailsFastOnTheLockTimeout(): void
@@ -171,7 +192,7 @@ final class UsageFlushTest extends RepositoryTestCase
             $other->exec('LOCK TABLE audit_log IN ACCESS EXCLUSIVE MODE');
             $started = microtime(true);
             try {
-                ( new UsageRepository(self::$pdo) )->purgeApiRequestAudit(5000, 200);
+                ( new UsageRepository(self::$pdo) )->purgeApiRequestAudit(false, 5000, 200);
                 self::fail('the blocked DELETE should time out');
             } catch (\PDOException $e) {
                 self::assertStringContainsString('lock timeout', $e->getMessage());

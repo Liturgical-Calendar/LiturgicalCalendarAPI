@@ -66,7 +66,7 @@ and last run live in the `job_schedule` table.
 | `resource-tuple-sweep`    | interval   | 86400 s  | 1800 s  | Revokes editor/viewer tuples on resources no longer on disk           |
 | `engine-cache-prune`      | interval   | 86400 s  | 900 s   | Deletes engine-cache files older than `ENGINE_CACHE_MAX_AGE_DAYS`     |
 
-The last three are **destructive**. Before every run of the two sweeps, a guard refuses when no national calendar
+The last three, and `api-request-audit-purge`, are **destructive**. Before every run of the two sweeps, a guard refuses when no national calendar
 file exists (a missing or half-deployed data tree would read as "everything was deleted"). A refusal is recorded as
 `refused`, shows as a warning in `/health`, and the job waits a full interval before trying again.
 

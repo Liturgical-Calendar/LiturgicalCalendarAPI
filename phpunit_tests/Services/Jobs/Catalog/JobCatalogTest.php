@@ -23,7 +23,7 @@ final class JobCatalogTest extends TestCase
             'publish-consumer'        => [JobKind::STREAM, null, null, false],
             'outbox-backstop'         => [JobKind::INTERVAL, 300, 240, false],
             'client-usage-flush'      => [JobKind::INTERVAL, 300, 240, false],
-            'api-request-audit-purge' => [JobKind::INTERVAL, 3600, 60, false],
+            'api-request-audit-purge' => [JobKind::INTERVAL, 3600, 60, true],
             'publish-backstop'        => [JobKind::INTERVAL, 60, 900, false],
             'merge-poll'              => [JobKind::INTERVAL, 60, 300, false],
             'wider-region-membership' => [JobKind::INTERVAL, 86400, 900, true],

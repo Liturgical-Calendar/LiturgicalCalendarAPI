@@ -61,7 +61,7 @@ key's identifier (empty for subscriptions and anonymous requests) and the route 
 - Totals are kept; deleting a key leaves its totals in place, because they cannot identify a person.
 - The earlier per-request `api_request` rows in `audit_log`, which carried the client IP, were deleted by the
   migration that created `usage_daily`; they are not written any more. Rows an older release writes during a rollback are
-  removed automatically by the hourly `api-request-audit-purge` job after a forward deploy.
+  removed automatically by the hourly `api-request-audit-purge` job (once the `usage_daily` migration has run) after a forward deploy.
 
 ## Privacy Considerations
 
