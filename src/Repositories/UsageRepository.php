@@ -15,6 +15,12 @@ class UsageRepository
 {
     use TransactionalTrait;
 
+    /** Rows deleted per batch by {@see self::purgeApiRequestAudit()}. */
+    public const PURGE_BATCH_SIZE = 5000;
+
+    /** Seconds {@see self::purgeApiRequestAudit()} keeps starting batches; the job's timeout is 60. */
+    public const PURGE_BUDGET_SECONDS = 45.0;
+
     private PDO $db;
 
     public function __construct(?PDO $db = null)
@@ -52,26 +58,46 @@ class UsageRepository
      * that introduced the totals deleted them once; this repeats it, so rows an older release wrote during a rollback
      * do not survive a later forward deploy (which would not rerun the migration).
      *
-     * Runs in a transaction with short statement and lock timeouts, so a blocked statement fails fast. Callers that
-     * must not delete ahead of the migration check {@see self::totalsTableExists()} first.
+     * Deletes in batches of at most `$batchSize` rows, each in its own short transaction with statement and lock
+     * timeouts, so a large backlog makes progress run after run: committed batches stay deleted even if a later one
+     * times out. Stops when a batch comes up short, or when `$budgetSeconds` have passed (the rest waits for the next
+     * run). Callers that must not delete ahead of the migration check {@see self::totalsTableExists()} first.
      *
-     * @param bool $dryRun Count the rows instead of deleting them.
+     * @param bool  $dryRun  Count the rows instead of deleting them.
+     * @param int   $deleted Receives the rows committed so far, kept up to date so a caller can report them when this throws.
      * @return int Rows deleted, or, on a dry run, rows that would be.
-     * @throws \Throwable When the statement fails or times out.
+     * @throws \Throwable When a statement fails or times out; earlier batches stay deleted.
      */
-    public function purgeApiRequestAudit(bool $dryRun = false, int $statementTimeoutMs = 5000, int $lockTimeoutMs = 2000): int
-    {
-        return $this->transactional(function () use ($dryRun, $statementTimeoutMs, $lockTimeoutMs): int {
-            $this->db->exec('SET LOCAL statement_timeout = ' . max(1, $statementTimeoutMs));
-            $this->db->exec('SET LOCAL lock_timeout = ' . max(1, $lockTimeoutMs));
+    public function purgeApiRequestAudit(
+        bool $dryRun = false,
+        int &$deleted = 0,
+        int $batchSize = self::PURGE_BATCH_SIZE,
+        float $budgetSeconds = self::PURGE_BUDGET_SECONDS,
+        int $statementTimeoutMs = 5000,
+        int $lockTimeoutMs = 2000
+    ): int {
+        $deleted   = 0;
+        $batchSize = max(1, $batchSize);
+        $deadline  = microtime(true) + $budgetSeconds;
 
-            if ($dryRun) {
-                $count = $this->db->query("SELECT count(*) FROM audit_log WHERE action = 'api_request'");
+        do {
+            $rows     = $this->transactional(function () use ($dryRun, $batchSize, $statementTimeoutMs, $lockTimeoutMs): int {
+                $this->db->exec('SET LOCAL statement_timeout = ' . max(1, $statementTimeoutMs));
+                $this->db->exec('SET LOCAL lock_timeout = ' . max(1, $lockTimeoutMs));
 
-                return $count === false ? 0 : (int) $count->fetchColumn();
-            }
+                if ($dryRun) {
+                    $count = $this->db->query("SELECT count(*) FROM audit_log WHERE action = 'api_request'");
 
-            return $this->db->exec("DELETE FROM audit_log WHERE action = 'api_request'") ?: 0;
-        });
+                    return $count === false ? 0 : (int) $count->fetchColumn();
+                }
+
+                return $this->db->exec(
+                    "DELETE FROM audit_log WHERE id IN (SELECT id FROM audit_log WHERE action = 'api_request' LIMIT {$batchSize})"
+                ) ?: 0;
+            });
+            $deleted += $rows;
+        } while (!$dryRun && $rows >= $batchSize && microtime(true) < $deadline);
+
+        return $deleted;
     }
 }

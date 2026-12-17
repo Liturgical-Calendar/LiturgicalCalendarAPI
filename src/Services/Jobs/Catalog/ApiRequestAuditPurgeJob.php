@@ -15,11 +15,12 @@ use LiturgicalCalendar\Api\Services\Jobs\JobContext;
  *
  * It deletes rows, so it is a {@see DestructiveJob}: `--dry-run` counts them and deletes nothing, and the preflight
  * refuses until the migration has run (`usage_daily` exists), so code deployed ahead of it never deletes what the
- * migration has not taken over. The statement is bounded by statement and lock timeouts; a timeout fails the run.
+ * migration has not taken over. It deletes in bounded batches (see {@see UsageRepository::purgeApiRequestAudit()}), so a large backlog is cleared over
+ * several runs; a timeout fails the run but keeps the batches already committed.
  */
 final class ApiRequestAuditPurgeJob implements DestructiveJob
 {
-    public function __construct(private readonly UsageRepository $usage)
+    public function __construct(private readonly UsageRepository $usage, private readonly int $batchSize = UsageRepository::PURGE_BATCH_SIZE)
     {
     }
 
@@ -28,9 +29,17 @@ final class ApiRequestAuditPurgeJob implements DestructiveJob
         return $this->usage->totalsTableExists() ? null : 'usage_daily does not exist yet (migration not run)';
     }
 
+    /** @throws \Throwable When a batch fails or times out, after saying how many rows earlier batches deleted. */
     public function run(JobContext $context): void
     {
-        $count = $this->usage->purgeApiRequestAudit($context->dryRun);
+        $deleted = 0;
+        try {
+            $count = $this->usage->purgeApiRequestAudit($context->dryRun, $deleted, $this->batchSize);
+        } catch (\Throwable $e) {
+            $context->say(sprintf('api-request-audit-purge failed deleted=%d', $deleted));
+
+            throw $e;
+        }
 
         $context->say(
             $context->dryRun

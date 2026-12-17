@@ -154,7 +154,7 @@ final class UsageFlushTest extends RepositoryTestCase
     public function testAFailingPurgeIsRethrown(): void
     {
         $failing = new class (self::$pdo) extends UsageRepository {
-            public function purgeApiRequestAudit(bool $dryRun = false, int $statementTimeoutMs = 5000, int $lockTimeoutMs = 2000): int
+            public function purgeApiRequestAudit(bool $dryRun = false, int &$deleted = 0, int $batchSize = 5000, float $budgetSeconds = 45.0, int $statementTimeoutMs = 5000, int $lockTimeoutMs = 2000): int
             {
                 throw new \RuntimeException('purge failed');
             }
@@ -167,7 +167,64 @@ final class UsageFlushTest extends RepositoryTestCase
         } catch (\RuntimeException $e) {
             self::assertSame('purge failed', $e->getMessage());
         }
-        self::assertSame([], $said);
+        self::assertSame(['api-request-audit-purge failed deleted=0'], $said);
+    }
+
+    public function testABacklogLargerThanOneBatchIsClearedAcrossBatches(): void
+    {
+        $insert = self::$pdo->prepare("INSERT INTO audit_log (action, resource_type) VALUES ('api_request', 'api')");
+        for ($i = 0; $i < 7; ++$i) {
+            $insert->execute();
+        }
+        self::$pdo->exec("INSERT INTO audit_log (action, resource_type) VALUES ('login', 'api')");
+
+        $deleted = 0;
+        self::assertSame(7, ( new UsageRepository(self::$pdo) )->purgeApiRequestAudit(false, $deleted, 3));
+        self::assertSame(7, $deleted);
+        self::assertSame(['login'], $this->auditActions());
+    }
+
+    public function testTheBudgetStopsTheLoopAndLeavesTheRestForTheNextRun(): void
+    {
+        $insert = self::$pdo->prepare("INSERT INTO audit_log (action, resource_type) VALUES ('api_request', 'api')");
+        for ($i = 0; $i < 7; ++$i) {
+            $insert->execute();
+        }
+
+        $deleted = 0;
+        self::assertSame(3, ( new UsageRepository(self::$pdo) )->purgeApiRequestAudit(false, $deleted, 3, 0.0));
+        self::assertSame(4, (int) self::$pdo->query("SELECT count(*) FROM audit_log WHERE action = 'api_request'")->fetchColumn());
+    }
+
+    public function testAFailureOnALaterBatchKeepsTheEarlierOnesDeleted(): void
+    {
+        $insert = self::$pdo->prepare("INSERT INTO audit_log (action, resource_type) VALUES ('api_request', 'api')");
+        for ($i = 0; $i < 7; ++$i) {
+            $insert->execute();
+        }
+        // A trigger that fails once the second batch is reached: the first 3 rows are gone, the fourth deletion raises.
+        self::$pdo->exec("CREATE OR REPLACE FUNCTION litcal_test_fail_on_fourth() RETURNS trigger LANGUAGE plpgsql AS \$f\$
+            BEGIN
+                IF (SELECT count(*) FROM audit_log WHERE action = 'api_request') = 4 THEN
+                    RAISE EXCEPTION 'boom';
+                END IF;
+                RETURN OLD;
+            END \$f\$");
+        self::$pdo->exec('CREATE TRIGGER litcal_test_fail BEFORE DELETE ON audit_log FOR EACH ROW EXECUTE FUNCTION litcal_test_fail_on_fourth()');
+
+        $said = [];
+        try {
+            ( new ApiRequestAuditPurgeJob(new UsageRepository(self::$pdo), 3) )->run($this->context($said));
+            self::fail('the failing batch must be rethrown');
+        } catch (\PDOException $e) {
+            self::assertStringContainsString('boom', $e->getMessage());
+        } finally {
+            self::$pdo->exec('DROP TRIGGER IF EXISTS litcal_test_fail ON audit_log');
+            self::$pdo->exec('DROP FUNCTION IF EXISTS litcal_test_fail_on_fourth()');
+        }
+
+        self::assertSame(['api-request-audit-purge failed deleted=3'], $said);
+        self::assertSame(4, (int) self::$pdo->query("SELECT count(*) FROM audit_log WHERE action = 'api_request'")->fetchColumn());
     }
 
     public function testThePreflightRefusesUntilTheMigrationHasRun(): void
@@ -191,8 +248,9 @@ final class UsageFlushTest extends RepositoryTestCase
         try {
             $other->exec('LOCK TABLE audit_log IN ACCESS EXCLUSIVE MODE');
             $started = microtime(true);
+            $deleted = 0;
             try {
-                ( new UsageRepository(self::$pdo) )->purgeApiRequestAudit(false, 5000, 200);
+                ( new UsageRepository(self::$pdo) )->purgeApiRequestAudit(false, $deleted, 5000, 45.0, 5000, 200);
                 self::fail('the blocked DELETE should time out');
             } catch (\PDOException $e) {
                 self::assertStringContainsString('lock timeout', $e->getMessage());
