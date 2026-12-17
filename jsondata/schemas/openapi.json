@@ -144,6 +144,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events for the General Roman Calendar for each day of the current year",
@@ -190,6 +196,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -210,6 +219,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events for the General Roman Calendar for each day of the current year",
@@ -278,6 +293,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -300,6 +318,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events for the General Roman Calendar for each day of the current year",
@@ -341,6 +365,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -360,6 +387,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events for the General Roman Calendar for each day of the current year",
@@ -423,6 +456,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -444,6 +480,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events from the General Roman Calendar for each day of the given year",
@@ -493,6 +535,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -513,6 +558,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events from the General Roman Calendar for each day of the given year",
@@ -592,6 +643,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -614,6 +668,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events from the General Roman Calendar for each day of the given year",
@@ -658,6 +718,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -677,6 +740,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events from the General Roman Calendar for each day of the given year",
@@ -751,6 +820,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -772,6 +844,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events from the liturgical calendar for a given nation for each day of the current year",
@@ -809,6 +887,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -829,6 +910,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events from the liturgical calendar for a given nation for each day of the current year",
@@ -910,6 +997,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -932,6 +1022,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events from the liturgical calendar for a given nation for each day of the current year",
@@ -964,6 +1060,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -983,6 +1082,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events from the liturgical calendar for a given nation for each day of the current year",
@@ -1059,6 +1164,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -1080,6 +1188,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events from the liturgical calendar for a given nation for each day of a given year",
@@ -1120,6 +1234,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -1140,6 +1257,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events from the liturgical calendar for a given nation for each day of a given year",
@@ -1231,6 +1354,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -1253,6 +1379,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events from the liturgical calendar for a given nation for each day of a given year",
@@ -1288,6 +1420,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -1307,6 +1442,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events from the liturgical calendar for a given nation for each day of a given year",
@@ -1393,6 +1534,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -1414,6 +1558,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events from the liturgical calendar for a given diocese for each day of the current year",
@@ -1451,6 +1601,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -1471,6 +1624,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events from the liturgical calendar for a given diocese for each day of the current year",
@@ -1541,6 +1700,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -1563,6 +1725,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events from the liturgical calendar for a given diocese for each day of the current year",
@@ -1595,6 +1763,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -1614,6 +1785,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events from the liturgical calendar for a given diocese for each day of the current year",
@@ -1679,6 +1856,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -1700,6 +1880,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events from the liturgical calendar for a given diocese for each day of a given year",
@@ -1740,6 +1926,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -1760,6 +1949,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events from the liturgical calendar for a given diocese for each day of a given year",
@@ -1841,6 +2036,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -1863,6 +2061,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events from the liturgical calendar for a given diocese for each day of a given year",
@@ -1898,6 +2102,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -1917,6 +2124,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events from the liturgical calendar for a given diocese for each day of a given year",
@@ -1993,6 +2206,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -2014,6 +2230,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events for the Ambrosian calendar (comune ambrosiano) for each day of the current year",
@@ -2058,6 +2280,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -2077,6 +2302,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events for the Ambrosian calendar (comune ambrosiano) for each day of the current year",
@@ -2134,6 +2365,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -2155,6 +2389,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events from the Ambrosian calendar (comune ambrosiano) for each day of the given year",
@@ -2202,6 +2442,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -2221,6 +2464,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events from the Ambrosian calendar (comune ambrosiano) for each day of the given year",
@@ -2281,6 +2530,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -2302,6 +2554,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events from the Ambrosian calendar for a given diocese for each day of the current year",
@@ -2337,6 +2595,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -2356,6 +2617,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events from the Ambrosian calendar for a given diocese for each day of the current year",
@@ -2421,6 +2688,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -2442,6 +2712,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events from the Ambrosian calendar for a given diocese for each day of a given year",
@@ -2480,6 +2756,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -2499,6 +2778,12 @@
           "Main API endpoint"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve liturgical events from the Ambrosian calendar for a given diocese for each day of a given year",
@@ -2566,6 +2851,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
           },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
@@ -4905,7 +5193,7 @@
         ],
         "summary": "Get single application details",
         "operationId": "adminGetApplication",
-        "description": "Get details of a specific application. Requires admin role.",
+        "description": "Get details of a specific application, with its keys (id, prefix, name, hourly limit; never the key or its hash). Requires admin role.",
         "parameters": [
           {
             "name": "uuid",
@@ -4924,7 +5212,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Application"
+                  "$ref": "#/components/schemas/AdminApplicationDetail"
                 }
               }
             }
@@ -5476,6 +5764,80 @@
           },
           "409": {
             "description": "Conflict: The row is not in failed_terminal state"
+          }
+        }
+      }
+    },
+    "/admin/api-keys/{id}": {
+      "patch": {
+        "tags": [
+          "Admin - Applications"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "CookieAuth": []
+          }
+        ],
+        "summary": "Set an API key's hourly limit",
+        "operationId": "adminSetApiKeyRateLimit",
+        "description": "Developers may choose a limit of at most `API_KEY_DEFAULT_RATE_LIMIT` (1000 unless the setting says otherwise) for their keys; only an administrator can set a higher one, here, up to 2147483647 (the column's maximum; a larger value is refused with 422). Rotating a key keeps its limit, even one above that cap. Find the key's id in `keys` on `GET /admin/applications/{uuid}`. Requires admin role. The change is recorded in the audit log with the old and new limits (never the key itself). Only a live key can be changed: a revoked or expired key gets 409, because its limit governs nothing; if it was rotated, its successor took the limit (the active key whose `rotated_from` is this key's id), so change that key instead.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "API key UUID",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiKeyRateLimitRequestBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK: the key with its new limit (never its hash)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminApiKey"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden403"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound404"
+          },
+          "409": {
+            "description": "409 Conflict: the key is revoked or expired. If it was rotated, its successor carries its limit: the active key (`active: true`) whose `rotated_from` is this key's id, in `keys` on `GET /admin/applications/{uuid}`. Change that one.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "./Problem.json"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/UnprocessableEntity422"
           }
         }
       }
@@ -6109,6 +6471,12 @@
           "Statistics"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Usage totals",
@@ -6132,6 +6500,9 @@
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
           },
           "403": {
             "$ref": "#/components/responses/Forbidden403"
@@ -6679,7 +7050,7 @@
         ],
         "summary": "Rotate API key",
         "operationId": "rotateApiKey",
-        "description": "Rotate an API key (revoke old, create new with same settings). The new plain text key is only shown once. Requires developer role and ownership.",
+        "description": "Rotate an API key (revoke old, create new with same settings). The new plain text key is only shown once. Requires developer role and ownership. Only an active key can be rotated: a key that is revoked (for instance because it was already rotated) or expired gets 409. The new key's `rotated_from` is the id of the key it replaces.",
         "parameters": [
           {
             "name": "uuid",
@@ -6721,6 +7092,9 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict409"
           }
         }
       }
@@ -6731,6 +7105,12 @@
           "Calendars Index"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve an index of current supported national and diocesan calendars and relative locales, settings, etc.",
@@ -6774,6 +7154,9 @@
           "304": {
             "description": "304 Not Modified"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -6790,6 +7173,12 @@
           "Calendars Index"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve an index of current supported national and diocesan calendars and relative locales, settings, etc.",
@@ -6833,6 +7222,9 @@
           "304": {
             "description": "304 Not Modified"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -6851,6 +7243,12 @@
           "Liturgical events"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve all possible liturgical events from the General Roman Calendar even if they won't appear in the Liturgical Calendar one year or the other; useful mostly for frontend select inputs to choose an `event_key` that corresponds with an actual liturgical event",
@@ -6887,6 +7285,9 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -6905,6 +7306,12 @@
           "Liturgical events"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve all possible liturgical events from the General Roman Calendar even if they won't appear in the Liturgical Calendar one year or the other; useful mostly for frontend select inputs to choose an `event_key` that corresponds with an actual liturgical event",
@@ -6941,6 +7348,9 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -6961,6 +7371,12 @@
           "Liturgical events"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve all possible liturgical events from the General Roman Calendar even if they won't appear in the Liturgical Calendar one year or the other; useful mostly for frontend select inputs to choose an `event_key` that corresponds with an actual liturgical event",
@@ -6987,6 +7403,9 @@
           "304": {
             "description": "304 Not Modified"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -7004,6 +7423,12 @@
           "Liturgical events"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve all possible liturgical events from the General Roman Calendar even if they won't appear in the Liturgical Calendar one year or the other; useful mostly for frontend select inputs to choose an `event_key` that corresponds with an actual liturgical event",
@@ -7030,6 +7455,9 @@
           "304": {
             "description": "304 Not Modified"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -7049,6 +7477,12 @@
           "Liturgical events"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve all possible liturgical events from the Ambrosian comune calendar (Proprium de Tempore and comune sanctorale) even if they won't appear in the Liturgical Calendar one year or the other; useful mostly for frontend select inputs to choose an `event_key` that corresponds with an actual liturgical event",
@@ -7082,6 +7516,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -7098,6 +7535,12 @@
           "Liturgical events"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve all possible liturgical events from the Ambrosian comune calendar (Proprium de Tempore and comune sanctorale) even if they won't appear in the Liturgical Calendar one year or the other; useful mostly for frontend select inputs to choose an `event_key` that corresponds with an actual liturgical event",
@@ -7143,6 +7586,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -7161,6 +7607,12 @@
           "Liturgical events"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve all possible liturgical events from the given Ambrosian diocesan calendar even if they won't appear in the Liturgical Calendar one year or the other; useful mostly for frontend select inputs to choose an `event_key` that corresponds with an actual liturgical event",
@@ -7202,6 +7654,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -7218,6 +7673,12 @@
           "Liturgical events"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve all possible liturgical events from the given Ambrosian diocesan calendar even if they won't appear in the Liturgical Calendar one year or the other; useful mostly for frontend select inputs to choose an `event_key` that corresponds with an actual liturgical event",
@@ -7271,6 +7732,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -7289,6 +7753,12 @@
           "Liturgical events"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve all possible liturgical events from the given national calendar even if they won't appear in the Liturgical Calendar one year or the other; useful mostly for frontend select inputs to choose an `event_key` that corresponds with an actual liturgical event",
@@ -7345,6 +7815,9 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -7361,6 +7834,12 @@
           "Liturgical events"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve all possible liturgical events from the given national calendar even if they won't appear in the Liturgical Calendar one year or the other; useful mostly for frontend select inputs to choose an `event_key` that corresponds with an actual liturgical event",
@@ -7417,6 +7896,9 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -7435,6 +7917,12 @@
           "Liturgical events"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve all possible liturgical events from the given national calendar even if they won't appear in the Liturgical Calendar one year or the other; useful mostly for frontend select inputs to choose an `event_key` that corresponds with an actual liturgical event",
@@ -7480,6 +7968,9 @@
           "304": {
             "description": "304 Not Modified"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -7496,6 +7987,12 @@
           "Liturgical events"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve all possible liturgical events from the given national calendar even if they won't appear in the Liturgical Calendar one year or the other; useful mostly for frontend select inputs to choose an `event_key` that corresponds with an actual liturgical event",
@@ -7541,6 +8038,9 @@
           "304": {
             "description": "304 Not Modified"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -7559,6 +8059,12 @@
           "Liturgical events"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve all possible liturgical events from the given diocesan calendar even if they won't appear in the Liturgical Calendar one year or the other; useful mostly for frontend select inputs to choose an `event_key` that corresponds with an actual liturgical event",
@@ -7608,6 +8114,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -7624,6 +8133,12 @@
           "Liturgical events"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve all possible liturgical events from the given diocesan calendar even if they won't appear in the Liturgical Calendar one year or the other; useful mostly for frontend select inputs to choose an `event_key` that corresponds with an actual liturgical event",
@@ -7673,6 +8188,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -7691,6 +8209,12 @@
           "Liturgical events"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve all possible liturgical events from the given diocesan calendar even if they won't appear in the Liturgical Calendar one year or the other; useful mostly for frontend select inputs to choose an `event_key` that corresponds with an actual liturgical event",
@@ -7729,6 +8253,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -7745,6 +8272,12 @@
           "Liturgical events"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve all possible liturgical events from the given diocesan calendar even if they won't appear in the Liturgical Calendar one year or the other; useful mostly for frontend select inputs to choose an `event_key` that corresponds with an actual liturgical event",
@@ -7783,6 +8316,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -7801,6 +8337,12 @@
           "Calendar Source Data"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve a national calendar data resource",
@@ -7844,6 +8386,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
           },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
@@ -7962,6 +8507,12 @@
           "Calendar Source Data"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve a national calendar data resource",
@@ -8017,6 +8568,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
           },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
@@ -8181,6 +8735,12 @@
           "Calendar Source Data"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve a national calendar data resource",
@@ -8218,6 +8778,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
           },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
@@ -8335,6 +8898,12 @@
           "Calendar Source Data"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve a national calendar data resource",
@@ -8383,6 +8952,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
           },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
@@ -8545,6 +9117,12 @@
           "Calendar Source Data"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve a diocesan calendar data resource",
@@ -8588,6 +9166,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
           },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
@@ -8701,6 +9282,12 @@
           "Calendar Source Data"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve a diocesan calendar data resource",
@@ -8756,6 +9343,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
           },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
@@ -8916,6 +9506,12 @@
           "Calendar Source Data"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve a diocesan calendar data resource",
@@ -8953,6 +9549,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
           },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
@@ -9065,6 +9664,12 @@
           "Calendar Source Data"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve a diocesan calendar data resource",
@@ -9114,6 +9719,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
           },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
@@ -9272,6 +9880,12 @@
           "Calendar Source Data"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve a wider region calendar data resource",
@@ -9315,6 +9929,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
           },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
@@ -9428,6 +10045,12 @@
           "Calendar Source Data"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve a wider region calendar data resource",
@@ -9483,6 +10106,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
           },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
@@ -9640,6 +10266,12 @@
           "Calendar Source Data"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve a wider region calendar data resource",
@@ -9677,6 +10309,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
           },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
@@ -9789,6 +10424,12 @@
           "Calendar Source Data"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve a wider region calendar data resource",
@@ -9837,6 +10478,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
           },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
@@ -9992,6 +10636,12 @@
           "Calendar Source Data"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve an Ambrosian diocesan calendar data resource",
@@ -10029,6 +10679,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
           },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
@@ -10138,6 +10791,12 @@
           "Calendar Source Data"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve an Ambrosian diocesan calendar data resource",
@@ -10187,6 +10846,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
           },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
@@ -10342,6 +11004,12 @@
           "Calendar Source Data"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve the stored translations of a national calendar",
@@ -10371,6 +11039,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -10387,6 +11058,12 @@
           "Calendar Source Data"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve the stored translations of a national calendar",
@@ -10416,6 +11093,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -10434,6 +11114,12 @@
           "Calendar Source Data"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve the stored translations of a national calendar",
@@ -10462,6 +11148,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -10478,6 +11167,12 @@
           "Calendar Source Data"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve the stored translations of a national calendar",
@@ -10506,6 +11201,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -10524,6 +11222,12 @@
           "Calendar Source Data"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve the stored translations of a diocesan calendar",
@@ -10553,6 +11257,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -10569,6 +11276,12 @@
           "Calendar Source Data"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve the stored translations of a diocesan calendar",
@@ -10598,6 +11311,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -10616,6 +11332,12 @@
           "Calendar Source Data"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve the stored translations of a diocesan calendar",
@@ -10644,6 +11366,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -10660,6 +11385,12 @@
           "Calendar Source Data"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve the stored translations of a diocesan calendar",
@@ -10688,6 +11419,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -10706,6 +11440,12 @@
           "Calendar Source Data"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve the stored translations of a wider region calendar",
@@ -10734,6 +11474,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
           },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
@@ -10876,6 +11619,12 @@
           "Calendar Source Data"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve the stored translations of a wider region calendar",
@@ -10905,6 +11654,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -10923,6 +11675,12 @@
           "Calendar Source Data"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve the stored translations of a wider region calendar",
@@ -10950,6 +11708,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
           },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
@@ -11091,6 +11852,12 @@
           "Calendar Source Data"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve the stored translations of a wider region calendar",
@@ -11119,6 +11886,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -11137,6 +11907,12 @@
           "Calendar Source Data"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve the stored translations of an Ambrosian diocesan calendar",
@@ -11165,6 +11941,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -11181,6 +11960,12 @@
           "Calendar Source Data"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve the stored translations of an Ambrosian diocesan calendar",
@@ -11209,6 +11994,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -11227,6 +12015,12 @@
           "Easter"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve the date of Easter, both gregorian and julian, for the years 1583 to 1999",
@@ -11291,6 +12085,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           }
@@ -11303,6 +12100,12 @@
           "Missals"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve the index of defined Roman Missals",
@@ -11339,6 +12142,9 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -11357,6 +12163,12 @@
           "Missals"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve the index of defined Roman Missals",
@@ -11387,6 +12199,9 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -11405,6 +12220,12 @@
           "Missals"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve the index of defined Ambrosian Missals",
@@ -11435,6 +12256,9 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -11453,6 +12277,12 @@
           "Missals"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve a Roman Missal by its ID",
@@ -11487,6 +12317,9 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -11506,6 +12339,12 @@
           "Missals"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve a Roman Missal by its ID",
@@ -11534,6 +12373,9 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -11553,6 +12395,12 @@
           "Missals"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve an Ambrosian Missal by its ID",
@@ -11581,6 +12429,9 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -11600,6 +12451,12 @@
           "Missals"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve every locale's sanctorale names for a Roman Missal",
@@ -11635,6 +12492,9 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -11653,6 +12513,12 @@
           "Missals"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve every locale's sanctorale names for a Roman Missal",
@@ -11682,6 +12548,9 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -11700,6 +12569,12 @@
           "Missals"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve every locale's sanctorale names for an Ambrosian Missal",
@@ -11728,6 +12603,9 @@
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
           },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
@@ -12812,6 +13690,12 @@
           "Decrees"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve the index of defined Decrees of the Dicastery for Divine Worship and the Discipline of the Sacraments",
@@ -12832,6 +13716,9 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -12847,6 +13734,12 @@
           "Decrees"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve the data for a Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments",
@@ -12875,6 +13768,9 @@
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
           },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
@@ -13107,6 +14003,12 @@
           "Lectionary"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve the index of sanctorale lectionary entries (bare spelling; the canonical form names the rite)",
@@ -13133,6 +14035,9 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -13152,6 +14057,12 @@
           "Lectionary"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve the index of Roman rite sanctorale lectionary entries",
@@ -13173,6 +14084,9 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -13191,6 +14105,12 @@
           "Lectionary"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve the index of Ambrosian rite sanctorale lectionary entries",
@@ -13212,6 +14132,9 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -13230,6 +14153,12 @@
           "Lectionary"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve the sanctorale lectionary readings for an event_key (bare spelling; the canonical form names the rite)",
@@ -13265,6 +14194,9 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -13284,6 +14216,12 @@
           "Lectionary"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve the Roman rite sanctorale lectionary readings for an event_key",
@@ -13314,6 +14252,9 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -13332,6 +14273,12 @@
           "Lectionary"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve the Ambrosian rite sanctorale lectionary readings for an event_key",
@@ -13362,6 +14309,9 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -13380,6 +14330,12 @@
           "Unit Tests"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve all the unit tests defined in the API `tests` folder as an index useful for frontend processing",
@@ -13555,6 +14511,9 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -13570,6 +14529,12 @@
           "Unit Tests"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve the unit tests defined for a single rite as an index useful for frontend processing",
@@ -13628,6 +14593,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           }
@@ -13640,6 +14608,12 @@
           "Unit Tests"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve a single unit test defined in the API `tests` by its rite and name",
@@ -13716,6 +14690,9 @@
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
           },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
@@ -14005,6 +14982,12 @@
           "Schemas"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve an index of the JSON schema resources that define API request and response shapes and source data files",
@@ -14025,6 +15008,9 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -14040,6 +15026,12 @@
           "Validations"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve the source data this API can be asked to validate",
@@ -14093,6 +15085,9 @@
               }
             }
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -14108,6 +15103,12 @@
           "Temporale"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve all Proprium de Tempore (temporale) events",
@@ -14151,6 +15152,9 @@
           "400": {
             "$ref": "#/components/responses/BadRequest400"
           },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
           },
@@ -14164,6 +15168,12 @@
           "Temporale"
         ],
         "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
           {}
         ],
         "summary": "Retrieve all Proprium de Tempore (temporale) events (POST alias)",
@@ -14206,6 +15216,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest400"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
           },
           "403": {
             "$ref": "#/components/responses/ClientKeyBlocked403"
@@ -17614,7 +18627,12 @@
         "additionalProperties": false
       },
       "Application": {
+        "$ref": "#/components/schemas/ApplicationProperties",
+        "unevaluatedProperties": false
+      },
+      "ApplicationProperties": {
         "type": "object",
+        "description": "The fields of an application, open so that a response can add its own (`keys`, `key_count`) next to them; close the composed schema with `unevaluatedProperties: false`, as `Application` does.",
         "properties": {
           "id": {
             "type": "string",
@@ -17706,13 +18724,12 @@
           "is_active",
           "created_at",
           "updated_at"
-        ],
-        "unevaluatedProperties": false
+        ]
       },
       "ApplicationWithKeys": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/Application"
+            "$ref": "#/components/schemas/ApplicationProperties"
           },
           {
             "type": "object",
@@ -17779,6 +18796,14 @@
           "created_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "rotated_from": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The key a rotation replaced with this one; null when it was created directly or its predecessor was deleted"
           }
         },
         "required": [
@@ -17791,6 +18816,146 @@
           "created_at"
         ],
         "additionalProperties": false
+      },
+      "ApiKeyRateLimitRequestBody": {
+        "type": "object",
+        "properties": {
+          "rate_limit": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Requests per hour. Must be a JSON integer; a string, float or boolean is refused."
+          }
+        },
+        "required": [
+          "rate_limit"
+        ],
+        "additionalProperties": false
+      },
+      "AdminApiKey": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "application_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "key_prefix": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "read",
+              "write"
+            ]
+          },
+          "rate_limit_per_hour": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "last_used_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "application_id",
+          "key_prefix",
+          "scope",
+          "rate_limit_per_hour",
+          "is_active",
+          "created_at"
+        ],
+        "additionalProperties": false
+      },
+      "AdminApplicationKey": {
+        "type": "object",
+        "description": "A key as listed on an application: enough to find the id for PATCH /admin/api-keys/{id}",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "key_prefix": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rate_limit_per_hour": {
+            "type": "integer"
+          },
+          "active": {
+            "type": "boolean",
+            "description": "Whether the key is live (not revoked, not expired): only a live key's limit governs anything"
+          },
+          "rotated_from": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The key a rotation replaced with this one; null when it was created directly or its predecessor was deleted"
+          }
+        },
+        "required": [
+          "id",
+          "key_prefix",
+          "name",
+          "rate_limit_per_hour",
+          "active",
+          "rotated_from"
+        ],
+        "additionalProperties": false
+      },
+      "AdminApplicationDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ApplicationProperties"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "keys": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/AdminApplicationKey"
+                }
+              }
+            }
+          }
+        ],
+        "unevaluatedProperties": false
       },
       "AdminApplicationsResponse": {
         "type": "object",
@@ -17864,7 +19029,7 @@
             "items": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Application"
+                  "$ref": "#/components/schemas/ApplicationProperties"
                 },
                 {
                   "type": "object",
@@ -18022,7 +19187,8 @@
           },
           "rate_limit": {
             "type": "integer",
-            "description": "Rate limit per minute",
+            "description": "Rate limit per hour. At most API_KEY_DEFAULT_RATE_LIMIT (1000 unless set otherwise); a larger value is refused with 400 and only an administrator can raise it (PATCH /admin/api-keys/{id}).",
+            "minimum": 1,
             "default": 1000
           },
           "expires_at": {
@@ -20103,6 +21269,36 @@
           }
         }
       },
+      "ApiKeyRequired401": {
+        "description": "401 Unauthorized: an API key is required. Returned only when the deployment sets `REQUIRE_API_KEY`, for a request without a key (other than a calendar subscription, `GET` or `HEAD` on `/schemas`, a signed-in write or a preflight), or with a key that is unknown, revoked or expired, or a client key sent from outside a web page. Readable from any page (`Access-Control-Allow-Origin`), it uses up no rate limit and is not counted. The detail says which of the two it is and, when the deployment sets `DEVELOPER_DASHBOARD_URL`, ends with where to get a key. A deployment that sets the switch without a database answers `503` instead.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "./Problem.json"
+            },
+            "examples": {
+              "noKey": {
+                "summary": "No key",
+                "value": {
+                  "type": "https://datatracker.ietf.org/doc/html/rfc9110#name-401-unauthorized",
+                  "title": "Unauthorized",
+                  "status": 401,
+                  "detail": "This request needs an API key. Send a project key in the X-Api-Key header, or a client key in the client_key parameter from a web page. Calendar subscriptions (return_type=ICS) need no key. Get a key at https://example.org/developer"
+                }
+              },
+              "notAccepted": {
+                "summary": "Key not accepted",
+                "value": {
+                  "type": "https://datatracker.ietf.org/doc/html/rfc9110#name-401-unauthorized",
+                  "title": "Unauthorized",
+                  "status": 401,
+                  "detail": "This API key was not accepted: it is unknown, revoked or expired, or it is a client key used outside a web page. Get a key at https://example.org/developer"
+                }
+              }
+            }
+          }
+        }
+      },
       "Forbidden403": {
         "description": "403 Forbidden. The request was valid but the server is refusing action. The user might not have the necessary permissions for the resource.",
         "content": {
@@ -20371,6 +21567,18 @@
         "in": "cookie",
         "name": "litcal_access_token",
         "description": "HttpOnly cookie containing JWT access token, automatically set by /auth/login endpoint. This is the preferred authentication method for browser-based clients as it protects tokens from XSS attacks. Requires `credentials: 'include'` in fetch requests for cross-origin scenarios."
+      },
+      "ProjectKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Api-Key",
+        "description": "Secret project (or system) key from the developer dashboard, for servers and scripts. Never put it in a web page. Required on data requests when the deployment sets `REQUIRE_API_KEY`; otherwise optional, and it raises the hourly limit to the key's own. Calendar subscriptions (`GET` on a calendar route as ICS) and `/schemas` need no key. An unknown, revoked or expired key is refused with `401` even on routes that would otherwise be open, except on subscriptions, where it is ignored. While the switch is off and `API_KEY_REQUIRED_FROM` is set, the answers to requests the switch would refuse carry `Deprecation` and `Sunset` headers with that date."
+      },
+      "ClientKey": {
+        "type": "apiKey",
+        "in": "query",
+        "name": "client_key",
+        "description": "Public client key (`litclient_live_…`) for code running in a web page, such as the browser components. It is accepted only from a browser (`Origin`, or the `Sec-Fetch-*` headers, or a `Referer` on the API's own website) and only on `GET`, `HEAD` and `POST`; from anything else it counts as not accepted. Safe to expose: limits apply per visitor and per website."
       }
     }
   }

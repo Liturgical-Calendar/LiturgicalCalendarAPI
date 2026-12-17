@@ -18,6 +18,39 @@ final class ApplicationsHandlerTest extends AbstractHandlerTestCase
 {
     protected static bool $requiresDatabase = true;
 
+    /** `API_KEY_DEFAULT_RATE_LIMIT` as the environment had it, so a developer's `.env` cannot move the cap under test. */
+    private mixed $savedDefaultRateLimit = null;
+
+    /** The same, as getenv() had it. */
+    private string|false $savedProcessDefaultRateLimit = false;
+
+    protected function setUp(): void
+    {
+        // Saved first: tearDown() restores it even when the parent skips the test.
+        $this->savedDefaultRateLimit        = $_ENV['API_KEY_DEFAULT_RATE_LIMIT'] ?? null;
+        $this->savedProcessDefaultRateLimit = getenv('API_KEY_DEFAULT_RATE_LIMIT');
+        parent::setUp();
+        // Unset in both places means the built-in 1000, which the cap tests below expect.
+        unset($_ENV['API_KEY_DEFAULT_RATE_LIMIT']);
+        putenv('API_KEY_DEFAULT_RATE_LIMIT');
+    }
+
+    protected function tearDown(): void
+    {
+        // tearDown() runs after a failed assertion too.
+        if ($this->savedDefaultRateLimit === null) {
+            unset($_ENV['API_KEY_DEFAULT_RATE_LIMIT']);
+        } else {
+            $_ENV['API_KEY_DEFAULT_RATE_LIMIT'] = $this->savedDefaultRateLimit;
+        }
+        putenv(
+            $this->savedProcessDefaultRateLimit === false
+                ? 'API_KEY_DEFAULT_RATE_LIMIT'
+                : 'API_KEY_DEFAULT_RATE_LIMIT=' . $this->savedProcessDefaultRateLimit
+        );
+        parent::tearDown();
+    }
+
     private function devUser(string $sub = 'dev-user-1'): array
     {
         return ['sub' => $sub, 'roles' => ['developer']];
@@ -149,5 +182,60 @@ final class ApplicationsHandlerTest extends AbstractHandlerTestCase
         $body = $this->decodeJsonBody($response);
         self::assertCount(1, $body['keys']);
         self::assertSame('k1', $body['keys'][0]['name']);
+    }
+
+    private function approvedAppId(): string
+    {
+        $appRepo = new ApplicationRepository(self::$pdo);
+        $row     = $appRepo->create('dev-user-1', 'X');
+        /** @var string $appId */
+        $appId = $row['id'];
+        $appRepo->approveApplication($appId, 'admin');
+
+        return $appId;
+    }
+
+    /**
+     * @param array<string, mixed> $body
+     */
+    private function createKey(string $appId, array $body): \Psr\Http\Message\ResponseInterface
+    {
+        return ( new ApplicationsHandler() )->handle(
+            $this->requestFor('POST', '/applications/' . $appId . '/keys', [], $body)
+                ->withAttribute('oidc_user', $this->devUser())
+        );
+    }
+
+    public function testNewKeyWithoutALimitGets1000(): void
+    {
+        $response = $this->createKey($this->approvedAppId(), ['name' => 'k']);
+
+        self::assertSame(201, $response->getStatusCode());
+        self::assertSame(1000, $this->decodeJsonBody($response)['record']['rate_limit_per_hour']);
+    }
+
+    public function testDeveloperMayChooseUpToTheCap(): void
+    {
+        $response = $this->createKey($this->approvedAppId(), ['name' => 'k', 'rate_limit' => 1000]);
+
+        self::assertSame(201, $response->getStatusCode());
+        self::assertSame(1000, $this->decodeJsonBody($response)['record']['rate_limit_per_hour']);
+    }
+
+    /** The operator's ceiling holds when the worker exposes it only to getenv(). */
+    public function testCapSetOnlyInTheProcessEnvironmentIsEnforced(): void
+    {
+        putenv('API_KEY_DEFAULT_RATE_LIMIT=250');
+
+        $this->expectException(ValidationException::class);
+        $this->expectExceptionMessage('rate_limit may be at most 250; ask an administrator for more');
+        $this->createKey($this->approvedAppId(), ['name' => 'k', 'rate_limit' => 1000]);
+    }
+
+    public function testDeveloperCannotExceedTheCap(): void
+    {
+        $this->expectException(ValidationException::class);
+        $this->expectExceptionMessage('rate_limit may be at most 1000; ask an administrator for more');
+        $this->createKey($this->approvedAppId(), ['name' => 'k', 'rate_limit' => 1001]);
     }
 }

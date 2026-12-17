@@ -440,10 +440,39 @@ jobs:
         env:
           BASE: ${{ vars.VPS_APP_BASE_URL }}
           SUBDIR: ${{ steps.params.outputs.deploy_subdir }}
+        # /health needs no key (REQUIRE_API_KEY may be on), has a per-IP allowance of its own (HEALTH_RATE_LIMIT, apart
+        # from the anonymous one), and answers 503 when Postgres is unreachable. Its api_keys block is printed so the key requirement each release goes out with is in the log.
+        # It does not touch the data path, so GET /schemas (which stays keyless) is checked as well. /schemas does use
+        # the anonymous per-IP allowance: a 429 there is the API itself answering (the limiter runs inside the app),
+        # so it counts as up, with a warning, rather than failing a deploy that went through.
         run: |
           set -euo pipefail
           curl -fsS --retry 3 --retry-delay 5 --max-time 10 \
-            "${BASE%/}/${SUBDIR}/calendars" -o /dev/null
+            "${BASE%/}/${SUBDIR}/health" -o health.json
+          jq -r '"api_keys.required=\(.api_keys.required) api_keys.required_from=\(.api_keys.required_from)"' health.json \
+            || echo "::warning::Could not read api_keys from /health"
+          rm -f health.json
+          # curl writes %{http_code} even when the transfer fails, so a status counts only when curl itself succeeded.
+          up=false
+          for attempt in 1 2 3 4; do
+            rc=0
+            status=$(curl -sS --max-time 10 -o /dev/null -w '%{http_code}' "${BASE%/}/${SUBDIR}/schemas") || rc=$?
+            if [ "$rc" -eq 0 ] && [ "$status" = 200 ]; then
+              up=true
+              break
+            fi
+            if [ "$rc" -eq 0 ] && [ "$status" = 429 ]; then
+              echo "::warning::/schemas answered 429: the anonymous rate limit for this runner is used up, but the API is up"
+              up=true
+              break
+            fi
+            echo "::warning::/schemas attempt ${attempt}: curl exit ${rc}, HTTP ${status}"
+            if [ "$attempt" -lt 4 ]; then sleep 5; fi
+          done
+          if [ "$up" != true ]; then
+            echo "::error::/schemas did not answer 200 (or 429) with a complete transfer after 4 attempts"
+            exit 1
+          fi
 
       - name: Clean up SSH key
         if: always() && steps.shape.outputs.skip != 'true'

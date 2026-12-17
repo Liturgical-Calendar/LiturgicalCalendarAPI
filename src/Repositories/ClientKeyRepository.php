@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LiturgicalCalendar\Api\Repositories;
 
 use LiturgicalCalendar\Api\Database\Connection;
+use LiturgicalCalendar\Api\Http\Exception\ConflictException;
 use PDO;
 
 /**
@@ -14,7 +15,7 @@ class ClientKeyRepository
 {
     use TransactionalTrait;
 
-    public const PATTERN = '/^litclient_(live|test)_[0-9a-f]{64}$/';
+    public const PATTERN = '/^litclient_(live|test)_[0-9a-f]{64}\z/';
 
     private const COLUMNS = 'id, key_prefix, environment, component, component_version, notes, is_active,
         registration_cap_per_hour, created_at, created_by, revoked_at, revoked_by, revoked_reason';
@@ -28,7 +29,16 @@ class ClientKeyRepository
 
     public static function isWellFormed(string $key): bool
     {
-        return preg_match(self::PATTERN, $key) === 1;
+        return self::environmentOf($key) !== null;
+    }
+
+    /**
+     * The environment a key belongs to, read from its form (`live` or `test`); null for a malformed key. Keys are minted
+     * and registered with the environment taken from here, so it is the environment stored with them.
+     */
+    public static function environmentOf(#[\SensitiveParameter] string $key): ?string
+    {
+        return preg_match(self::PATTERN, $key, $m) === 1 ? $m[1] : null;
     }
 
     /**
@@ -42,13 +52,33 @@ class ClientKeyRepository
 
         $plainKey = sprintf('litclient_%s_%s', $environment, bin2hex(random_bytes(32)));
 
+        return ['key' => $plainKey, 'record' => $this->register($plainKey, $component, $componentVersion, $notes, $createdBy)];
+    }
+
+    /**
+     * Store an existing well-formed client key (by its hash), so one key can be used against several databases.
+     * The environment is read from the key itself.
+     *
+     * @return array<string, mixed> the stored record (never the hash or the key)
+     * @throws \InvalidArgumentException when the key is malformed
+     * @throws ConflictException when a row with the same hash exists, active or revoked; that row is left untouched
+     */
+    public function register(#[\SensitiveParameter] string $plainKey, string $component, string $componentVersion, ?string $notes, string $createdBy): array
+    {
+        $environment = self::environmentOf($plainKey);
+        if ($environment === null) {
+            throw new \InvalidArgumentException('Malformed client key.');
+        }
+        $hash = hash('sha256', $plainKey);
+
         $stmt = $this->db->prepare(
             'INSERT INTO client_keys (key_hash, key_prefix, environment, component, component_version, notes, created_by)
              VALUES (:key_hash, :key_prefix, :environment, :component, :component_version, :notes, :created_by)
+             ON CONFLICT (key_hash) DO NOTHING
              RETURNING ' . self::COLUMNS
         );
         $stmt->execute([
-            'key_hash'          => hash('sha256', $plainKey),
+            'key_hash'          => $hash,
             'key_prefix'        => substr($plainKey, 0, 20),
             'environment'       => $environment,
             'component'         => $component,
@@ -60,10 +90,10 @@ class ClientKeyRepository
         /** @var array<string, mixed>|false $record */
         $record = $stmt->fetch();
         if ($record === false) {
-            throw new \RuntimeException('Failed to insert client key.');
+            throw new ConflictException('This client key is already registered.');
         }
 
-        return ['key' => $plainKey, 'record' => $this->normalise($record)];
+        return $this->normalise($record);
     }
 
     /**

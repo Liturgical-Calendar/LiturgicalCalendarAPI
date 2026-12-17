@@ -44,6 +44,9 @@ class ClientKeyMiddleware implements MiddlewareInterface
 
     /**
      * @param SiteOrigin|null $ownSite The API's own website, for `same-origin` requests that carry no `Origin`
+     * @param bool $keyRequired Whether `REQUIRE_API_KEY` is on: a request whose secret key was refused will then be
+     *                          refused ({@see RequireKeyMiddleware}), so its client key is not processed (no website is
+     *                          registered, no registration allowance is used)
      */
     public function __construct(
         private readonly ClientKeyRepository $keys,
@@ -54,7 +57,8 @@ class ClientKeyMiddleware implements MiddlewareInterface
         private readonly int $registrationCap = 200,
         private readonly ?LoggerInterface $logger = null,
         private readonly ?KeyValueStore $store = null,
-        private readonly ?SiteOrigin $ownSite = null
+        private readonly ?SiteOrigin $ownSite = null,
+        private readonly bool $keyRequired = false
     ) {
     }
 
@@ -64,8 +68,7 @@ class ClientKeyMiddleware implements MiddlewareInterface
      */
     public static function fromEnv(?KeyValueStore $store = null): self
     {
-        $appEnv = getenv('APP_ENV') ?: ( $_ENV['APP_ENV'] ?? '' );
-        $appEnv = is_string($appEnv) ? $appEnv : '';
+        $appEnv = self::appEnvFromEnv();
         $capEnv = getenv('CLIENT_KEY_REGISTRATION_CAP') ?: ( $_ENV['CLIENT_KEY_REGISTRATION_CAP'] ?? '' );
         $cap    = is_numeric($capEnv) && (int) $capEnv >= 1 ? (int) $capEnv : 200;
 
@@ -81,8 +84,34 @@ class ClientKeyMiddleware implements MiddlewareInterface
             $cap,
             $logger,
             $store,
-            self::ownSiteFromEnv()
+            self::ownSiteFromEnv(),
+            RequireKeyMiddleware::requiredSetting() === true
         );
+    }
+
+    /** `APP_ENV`, or `''` when unset. */
+    public static function appEnvFromEnv(): string
+    {
+        $appEnv = getenv('APP_ENV') ?: ( $_ENV['APP_ENV'] ?? '' );
+
+        return is_string($appEnv) ? $appEnv : '';
+    }
+
+    /** Whether a key of this environment (`live` or `test`) may be used under this `APP_ENV`: test keys never in production. */
+    public static function environmentAllowed(string $keyEnvironment, string $appEnv): bool
+    {
+        return !( $keyEnvironment === 'test' && $appEnv === 'production' );
+    }
+
+    /**
+     * Whether a client key can be refused without the database: it is malformed, or it is a test key in production.
+     * Also used by the Router's fallback when the database cannot be reached.
+     */
+    public static function refusedWithoutLookup(#[\SensitiveParameter] string $plainKey, string $appEnv): bool
+    {
+        $environment = ClientKeyRepository::environmentOf($plainKey);
+
+        return $environment === null || !self::environmentAllowed($environment, $appEnv);
     }
 
     /** The API's own website from `API_PROTOCOL`, `API_HOST` and `API_PORT`; null when `API_HOST` is unset. */
@@ -140,7 +169,14 @@ class ClientKeyMiddleware implements MiddlewareInterface
 
         // A secret key that was refused or could not be checked has already set the status, and keeps it.
         $secretStatus = KeyStatus::of($request);
-        $withStatus   = static fn(ServerRequestInterface $r, KeyStatus $status): ServerRequestInterface
+
+        // With keys required, a refused secret key decides the request, which will be refused (a subscription excepted,
+        // where an invalid key is ignored): the decision comes before any write, so the client key registers no website
+        // and uses none of its registration allowance.
+        if ($this->keyRequired && $secretStatus === KeyStatus::INVALID && $request->getAttribute('subscription') !== true) {
+            return $handler->handle($request);
+        }
+        $withStatus = static fn(ServerRequestInterface $r, KeyStatus $status): ServerRequestInterface
             => $secretStatus === KeyStatus::NONE ? $r->withAttribute(KeyStatus::ATTRIBUTE, $status) : $r;
 
         // 3. A key from something that is not a browser is not accepted: the key is public, so a program could send it.
@@ -153,14 +189,25 @@ class ClientKeyMiddleware implements MiddlewareInterface
             return $handler->handle($withStatus($request, KeyStatus::INVALID));
         }
 
-        // 4. Look the key up.
+        // 4. A malformed key, or a test key in production, is refused without asking the database, so that an outage
+        //    cannot turn it into an unverifiable one.
+        if (self::refusedWithoutLookup($plainKey, $this->appEnv)) {
+            $this->logger?->info('Unknown, revoked or disallowed client key provided', [
+                'key_prefix' => substr($plainKey, 0, self::KEY_PREFIX_LENGTH),
+                'path'       => $request->getUri()->getPath(),
+                'method'     => $method,
+            ]);
+            return $handler->handle($withStatus($request, KeyStatus::INVALID));
+        }
+
+        // 5. Look the key up.
         try {
             $keyRow = $this->keys->findActive($plainKey);
         } catch (\PDOException $e) {
             $this->logDbFailure($e, $plainKey);
             return $handler->handle($withStatus($request, KeyStatus::UNVERIFIABLE));
         }
-        if ($keyRow === null || ( $keyRow['environment'] === 'test' && $this->appEnv === 'production' )) {
+        if ($keyRow === null || !self::environmentAllowed($keyRow['environment'], $this->appEnv)) {
             $this->logger?->info('Unknown, revoked or disallowed client key provided', [
                 'key_prefix' => substr($plainKey, 0, self::KEY_PREFIX_LENGTH),
                 'path'       => $request->getUri()->getPath(),
@@ -260,6 +307,12 @@ class ClientKeyMiddleware implements MiddlewareInterface
         } catch (KeyValueStoreException) {
             return true;
         }
+    }
+
+    /** Forget that a database failure was logged (tests only). */
+    public static function resetLoggedState(): void
+    {
+        self::$dbFailureLogged = false;
     }
 
     /** Database failures fail open: log once per process (key prefix only) and serve the request. */

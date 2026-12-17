@@ -1,6 +1,53 @@
 # CHANGELOG
 
 <!--
+## [v6.0](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/releases/tag/v6.0) (unreleased)
+
+* **breaking (when switched on):** `REQUIRE_API_KEY` (default off) requires a key on data requests. A request without
+  one, or with a key that is unknown, revoked or expired, or a client key sent from outside a web page, gets `401` as
+  `application/problem+json`, readable from any page. Calendar subscriptions (ICS), `GET` and `HEAD` on `/schemas` without a key
+  (a keyless `POST /schemas` is refused), signed-in writes and preflights stay open, and a key that cannot be checked because
+  the database is down is served (a malformed client key, or a `test` client key in production, is still refused). Refused
+  requests use up no rate limit and are not counted. Switched on without a database configured, data requests and
+  `GET /health` get `503`. While it is off, `API_KEY_REQUIRED_FROM` (`YYYY-MM-DD`) adds `Deprecation` and `Sunset` headers with that date to
+  the answers it would refuse (including a `429` from the rate limit), and `DEVELOPER_DASHBOARD_URL` is quoted in the refusals.
+  `GET /health` reports both settings in `api_keys.required` and `api_keys.required_from` (`misconfigured` for a value it
+  cannot read). The deploy workflow now checks `/health` instead of `/calendars`, and prints its `api_keys` block
+* **behaviour change:** `GET /health` now has its own per-IP allowance, `HEALTH_RATE_LIMIT` (default 600 requests an hour), independent of
+  `UNAUTHENTICATED_RATE_LIMIT`: monitors can no longer use up the anonymous allowance, nor be refused by it. Before, `/health` shared the
+  anonymous allowance (10 an hour by default), which also bounded the database and outbox work each `/health` request does. A deployment that
+  relied on a low `UNAUTHENTICATED_RATE_LIMIT` for that bound should set `HEALTH_RATE_LIMIT` lower, or limit `/health` upstream
+* add `GET /statistics` (usage totals open to anyone holding a key: applications, websites, monthly requests; no names, `503` without a database) and
+  `GET /admin/statistics?days=` (administrators: requests per application, per client-key component and per route)
+* **breaking:** a developer may set a key's `rate_limit` at most to `API_KEY_DEFAULT_RATE_LIMIT`; a larger value is refused with `400` "rate_limit may be at
+  most …". `API_KEY_DEFAULT_RATE_LIMIT` now defaults to 1000 (it was 100). A deployment that still sets it to 100 explicitly caps every developer at 100
+* add `PATCH /admin/api-keys/{id}` (body `{"rate_limit": n}`, administrators only, up to 2147483647) to raise a key above the developer cap; the change is
+  audited with the old and new limits
+* **breaking:** rotating an API key that is revoked (already rotated, say) or expired now gets `409`; it used to issue another active key.
+  `PATCH /admin/api-keys/{id}` on such a key also gets `409`: its limit governs nothing, and a rotated key's successor holds the limit
+* a rotated key's successor records it in the new `api_keys.rotated_from` (migration `Version20261217130000`). Each entry of `keys` on
+  `GET /admin/applications/{uuid}` now also has `active` (not revoked, not expired) and `rotated_from`, and the owner's key lists have
+  `rotated_from`; the `409` for a revoked or expired key names the successor as the active key whose `rotated_from` is its id
+* with `REQUIRE_API_KEY` on, a request whose project key is refused no longer registers the website of a client key it also carries, so a
+  refused request uses none of that client key's registration allowance
+* `GET /admin/applications/{uuid}` now lists the application's `keys` (`id`, `key_prefix`, `name`, `rate_limit_per_hour`, `active`, `rotated_from`)
+* `scripts/mint-client-key.php --key=litclient_...` registers an existing client key in another database instead of minting one, and the script now rejects
+  unknown arguments and options given without `=value`. `GET /health` answers `503` when `REQUIRE_API_KEY` has an unrecognised value
+* **breaking:** remove the `api_key` query parameter. It put secret keys in addresses and logs; send the key in the
+  `X-Api-Key` header. A request that still carries the parameter is treated as having no key. The API also no longer
+  writes an `audit_log` row for each request made with a secret key.
+* say whether a request's key is good: the key middlewares now record `valid`, `invalid`, `unverifiable` (the database
+  could not be asked) or `none` on the request. A client key is now accepted only from a browser: `Origin` decides, and
+  without one the `Sec-Fetch-*` headers do (`same-origin` is the API's own site, `navigate` is a link followed), with
+  `Referer` for browsers that send none. When a key's hourly cap for new websites is reached, or a website cannot be
+  recorded, the request is served under the key with no website recorded rather than anonymously.
+* count answered requests per day, caller kind, credential and route in `usage_daily`, with no IP address. A new hourly
+  `api-request-audit-purge` job deletes any `api_request` rows in `audit_log`, so rows written during a rollback are
+  removed automatically after a forward deploy. While the database is down, websites cached as blocked in Redis are
+  still refused.
+-->
+
+<!--
 ## [v5.8](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/releases/tag/v5.8) (unreleased)
 
 * implement `filter` parameter for limited sets of calendar events, see issue [#43](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/issues/43)
@@ -220,18 +267,6 @@
   `GET /health`'s `jobs` block like every other job. `ENGINE_CACHE_MAX_AGE_DAYS=0` disables pruning; an
   invalid value fails the run with a message naming the variable. See `docs/ops/openfga-outbox-runbook.md`,
   "Pruning the engine cache".
-* **breaking:** remove the `api_key` query parameter. It put secret keys in addresses and logs; send the key in the
-  `X-Api-Key` header. A request that still carries the parameter is treated as having no key. The API also no longer
-  writes an `audit_log` row for each request made with a secret key.
-* say whether a request's key is good: the key middlewares now record `valid`, `invalid`, `unverifiable` (the database
-  could not be asked) or `none` on the request. A client key is now accepted only from a browser: `Origin` decides, and
-  without one the `Sec-Fetch-*` headers do (`same-origin` is the API's own site, `navigate` is a link followed), with
-  `Referer` for browsers that send none. When a key's hourly cap for new websites is reached, or a website cannot be
-  recorded, the request is served under the key with no website recorded rather than anonymously.
-* count answered requests per day, caller kind, credential and route in `usage_daily`, with no IP address. A new hourly
-  `api-request-audit-purge` job deletes any `api_request` rows in `audit_log`, so rows written during a rollback are
-  removed automatically after a forward deploy. While the database is down, websites cached as blocked in Redis are
-  still refused.
 -->
 
 ## [v5.7](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/releases/tag/v5.7) (December 15th 2025)

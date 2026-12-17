@@ -38,6 +38,17 @@ class ApiKeyRateLimitMiddleware implements MiddlewareInterface
 
     private const WINDOW_SECONDS = 3600; // 1 hour
 
+    /** The bucket prefix for requests without a key. */
+    public const ANONYMOUS_BUCKET = 'ip_';
+
+    /** The bucket prefix for `/health`: its own allowance, apart from the anonymous one. */
+    public const HEALTH_BUCKET = 'health_';
+
+    /** Requests per hour per IP to `/health` when `HEALTH_RATE_LIMIT` is unset or below 1. */
+    public const DEFAULT_HEALTH_LIMIT = 600;
+
+    private string $anonymousBucket;
+
     /**
      * Create the rate limit middleware.
      *
@@ -49,6 +60,8 @@ class ApiKeyRateLimitMiddleware implements MiddlewareInterface
      * @param ClientKeyCounters|null $counters Per-website counters; null disables the per-website ceiling
      * @param (\Closure(): \DateTimeImmutable)|null $clock Time source (default: now, UTC)
      * @param int $subscriptionLimit Requests per hour per IP for calendar subscriptions (the `subscription` request attribute)
+     * @param string $anonymousBucket Prefix of the per-IP bucket of requests without a key; a route with an allowance of
+     *                                its own (see {@see self::forHealthFromEnv()}) names a bucket of its own
      */
     public function __construct(
         int $defaultLimit = 10,
@@ -58,8 +71,10 @@ class ApiKeyRateLimitMiddleware implements MiddlewareInterface
         int $perSiteLimit = 20000,
         ?ClientKeyCounters $counters = null,
         ?\Closure $clock = null,
-        int $subscriptionLimit = 300
+        int $subscriptionLimit = 300,
+        string $anonymousBucket = self::ANONYMOUS_BUCKET
     ) {
+        $this->anonymousBucket     = $anonymousBucket;
         $this->subscriptionLimit   = $subscriptionLimit;
         $this->clientKeyPerIpLimit = $clientKeyPerIpLimit;
         $this->perSiteLimit        = $perSiteLimit;
@@ -120,7 +135,7 @@ class ApiKeyRateLimitMiddleware implements MiddlewareInterface
                 $identifier = 'ics_' . $clientIp;
                 $limit      = $this->subscriptionLimit;
             } else {
-                $identifier = 'ip_' . $clientIp;
+                $identifier = $this->anonymousBucket . $clientIp;
                 $limit      = $this->defaultLimit;
             }
         }
@@ -179,10 +194,8 @@ class ApiKeyRateLimitMiddleware implements MiddlewareInterface
     {
         $defaultLimitEnv = getenv('UNAUTHENTICATED_RATE_LIMIT') ?: ( $_ENV['UNAUTHENTICATED_RATE_LIMIT'] ?? '' );
         $defaultLimit    = is_numeric($defaultLimitEnv) ? (int) $defaultLimitEnv : 10;
-        $storagePath     = getenv('RATE_LIMIT_STORAGE_PATH') ?: ( $_ENV['RATE_LIMIT_STORAGE_PATH'] ?? null );
-        $storagePath     = is_string($storagePath) && !empty($storagePath) ? $storagePath : null;
-        $trustProxy      = getenv('TRUST_PROXY_HEADERS') ?: ( $_ENV['TRUST_PROXY_HEADERS'] ?? 'false' );
-        $trustProxy      = filter_var($trustProxy, FILTER_VALIDATE_BOOLEAN);
+        $storagePath     = self::storagePathFromEnv();
+        $trustProxy      = self::trustProxyFromEnv();
 
         $perIpEnv = getenv('CLIENT_KEY_PER_IP_LIMIT') ?: ( $_ENV['CLIENT_KEY_PER_IP_LIMIT'] ?? '' );
         // Like CLIENT_KEY_REGISTRATION_CAP: anything below 1 would refuse every keyed request, so it means the default.
@@ -203,6 +216,38 @@ class ApiKeyRateLimitMiddleware implements MiddlewareInterface
             null,
             $subscription
         );
+    }
+
+    /**
+     * The limiter for `/health`: `HEALTH_RATE_LIMIT` requests per hour per IP (default 600; anything below 1 means the
+     * default), counted in a bucket of its own, so health checks neither use up the anonymous allowance of the data
+     * routes nor are refused when it is used up.
+     */
+    public static function forHealthFromEnv(): self
+    {
+        $limitEnv = getenv('HEALTH_RATE_LIMIT') ?: ( $_ENV['HEALTH_RATE_LIMIT'] ?? '' );
+        $limit    = is_numeric($limitEnv) && (int) $limitEnv >= 1 ? (int) $limitEnv : self::DEFAULT_HEALTH_LIMIT;
+
+        return new self(
+            defaultLimit: $limit,
+            storagePath: self::storagePathFromEnv(),
+            trustProxyHeaders: self::trustProxyFromEnv(),
+            anonymousBucket: self::HEALTH_BUCKET
+        );
+    }
+
+    private static function storagePathFromEnv(): ?string
+    {
+        $storagePath = getenv('RATE_LIMIT_STORAGE_PATH') ?: ( $_ENV['RATE_LIMIT_STORAGE_PATH'] ?? null );
+
+        return is_string($storagePath) && !empty($storagePath) ? $storagePath : null;
+    }
+
+    private static function trustProxyFromEnv(): bool
+    {
+        $trustProxy = getenv('TRUST_PROXY_HEADERS') ?: ( $_ENV['TRUST_PROXY_HEADERS'] ?? 'false' );
+
+        return filter_var($trustProxy, FILTER_VALIDATE_BOOLEAN);
     }
 
     /**

@@ -142,6 +142,33 @@ final class ClientKeyMiddlewareTest extends TestCase
         $this->assertSame(KeyStatus::UNVERIFIABLE, KeyStatus::of($h->captured));
     }
 
+    /**
+     * What the key's form already settles is settled without the database: a test key in production, or a malformed
+     * key, is invalid even when the lookup would fail, and is never looked up.
+     */
+    public function testTestKeyInProductionAndMalformedKeyAreInvalidWithoutALookup(): void
+    {
+        $testKey = 'litclient_test_' . str_repeat('ab', 32);
+        $cases   = [
+            'test key, production'  => [$testKey, 'production', KeyStatus::INVALID],
+            'malformed, production' => ['litclient_live_abc', 'production', KeyStatus::INVALID],
+            'malformed, dev'        => ['litclient_live_abc', 'development', KeyStatus::INVALID],
+            'live key, production'  => [self::KEY, 'production', KeyStatus::UNVERIFIABLE],
+            'test key, dev'         => [$testKey, 'development', KeyStatus::UNVERIFIABLE],
+        ];
+        foreach ($cases as $label => [$key, $appEnv, $expected]) {
+            $keys = $this->createMock(ClientKeyRepository::class);
+            $keys->expects($expected === KeyStatus::INVALID ? $this->never() : $this->once())
+                ->method('findActive')
+                ->willThrowException(new \PDOException('down'));
+            $mw = new ClientKeyMiddleware($keys, $this->createStub(InstallationRepository::class), $this->createStub(BlockedHostCache::class), $this->counters, $appEnv);
+            $h  = $this->capture();
+            $mw->process(( new ServerRequest('GET', 'http://localhost/calendar') )->withQueryParams(['client_key' => $key])->withHeader('Origin', 'https://www.example.org'), $h);
+            $this->assertNotNull($h->captured, $label);
+            $this->assertSame($expected, KeyStatus::of($h->captured), $label);
+        }
+    }
+
     public function testSameOriginRequestWithoutOriginRecordsTheOwnSite(): void
     {
         $h       = $this->capture();
@@ -313,6 +340,44 @@ final class ClientKeyMiddlewareTest extends TestCase
         $this->assertNotNull($h->captured);
         $this->assertNotNull($h->captured->getAttribute('client_key'));
         $this->assertSame(KeyStatus::INVALID, KeyStatus::of($h->captured));
+    }
+
+    /**
+     * With keys required, a refused secret key means the request will be refused: the client key is not looked up and
+     * registers no website, so the refusal uses none of its registration allowance. A subscription, where an invalid key
+     * is ignored and the request is served, still has its client key processed.
+     */
+    public function testWithKeysRequiredARefusedSecretKeyLeavesRegistrationUntouched(): void
+    {
+        $keys = $this->createMock(ClientKeyRepository::class);
+        $keys->expects($this->once())->method('findActive')->willReturn($this->keyRow);
+        $installs = $this->createMock(InstallationRepository::class);
+        $installs->expects($this->once())->method('findOrRegister')->willReturn($this->installRow);
+        $mw = new ClientKeyMiddleware(
+            $keys,
+            $installs,
+            $this->createStub(BlockedHostCache::class),
+            $this->counters,
+            'development',
+            200,
+            null,
+            null,
+            SiteOrigin::fromHeader('https://litcal.example.org'),
+            true
+        );
+
+        $refused = $this->request()->withAttribute(KeyStatus::ATTRIBUTE, KeyStatus::INVALID);
+        $h       = $this->capture();
+        $mw->process($refused, $h);
+        $this->assertNotNull($h->captured);
+        $this->assertNull($h->captured->getAttribute('client_key'));
+        $this->assertNull($h->captured->getAttribute('installation'));
+        $this->assertSame(KeyStatus::INVALID, KeyStatus::of($h->captured));
+
+        // The one lookup and registration the mocks allow are the subscription's.
+        $h = $this->capture();
+        $mw->process($refused->withAttribute('subscription', true), $h);
+        $this->assertNotNull($h->captured?->getAttribute('client_key'));
     }
 
     public function testPutIgnoresClientKey(): void
