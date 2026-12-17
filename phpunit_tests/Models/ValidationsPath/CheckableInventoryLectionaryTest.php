@@ -114,6 +114,13 @@ final class CheckableInventoryLectionaryTest extends TestCase
         $this->assertSame(['nl_NL'], CheckableInventory::byId('diocese:roman:bredad_nl:lectionary')?->expectedLocales);
     }
 
+    public function testAWiderRegionsLectionaryExpectsTheLanguagesOfItsCalendars(): void
+    {
+        // Europe names its celebrations in 33 locales, but its readings are only served to the national
+        // calendars that declare it, and only in a language that has a lectionary: not Polish, for now.
+        $this->assertSame(['fr_FR', 'hr_HR', 'it_IT', 'nl_NL'], CheckableInventory::byId('widerregion:roman:europe:lectionary')?->expectedLocales);
+    }
+
     public function testTheRiteLevelCorpusExpectsTheGeneralRomanLocales(): void
     {
         $item = CheckableInventory::byId('lectionary:roman:sanctorum');

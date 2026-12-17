@@ -117,10 +117,9 @@ final class WiderRegionLayerOrderTest extends AbstractHandlerTestCase
      * Seeds a real `StBenedict` entry into the shadow root's copy of Europe's own `lectionary/it_IT.json` —
      * the exact file `CalendarHandler` reads via `JsonData::WIDER_REGION_LECTIONARY_FILE`.
      *
-     * Every wider-region lectionary file shipped today (every region, every locale) carries only
-     * empty-string placeholder readings, and the one key Europe's `it_IT.json` does declare
-     * (`StEdithStein`) is already declared — with the same empty values — by the GENERAL sanctorale
-     * lectionary (`lectionary/sanctorum/it.json`), which loads regardless of any wider region. So a
+     * The one key Europe's `it_IT.json` declares (`StEdithStein`) is also declared, with the same
+     * readings, by the GENERAL sanctorale lectionary (`lectionary/sanctorum/it.json`), which loads
+     * regardless of any wider region. So a
      * content comparison using only shipped, unmodified data can never distinguish "the region's
      * lectionary loaded" from "it did not" for Italy today — it would pass identically either way,
      * pinning nothing. Seeding a distinguishable entry here, in the shadow copy this test class already

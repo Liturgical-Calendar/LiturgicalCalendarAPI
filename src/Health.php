@@ -2150,23 +2150,23 @@ class Health implements MessageComponentInterface
                         $expectedCount = count($expectedLocales);
                         $extraNote     = [] === $extraLocales
                             ? ''
-                            : ' (also present, though not declared: ' . implode(', ', $extraLocales) . ')';
+                            : ' (also present, though not expected: ' . implode(', ', $extraLocales) . ')';
                         $missingFiles  = array_map(static fn (string $l): string => "{$l}.json", $missingLocales);
 
                         // `$extraNote` rides on *both* outcomes. It is most worth reading on the failing
-                        // one: a folder that is missing declared locales while holding undeclared ones is
+                        // one: a folder that is missing expected locales while holding unexpected ones is
                         // the shape of a stale `locales` declaration rather than of absent data, and
                         // naming the extras only when everything already passed would withhold that
-                        // exactly when someone is looking. Europe's lectionary is the live example — 29
-                        // declared locales missing, and an `en_GB` file nothing declares.
+                        // exactly when someone is looking. "Expected", not "declared": a wider region's
+                        // lectionary is measured against fewer locales than the region declares.
                         $this->sendFolderStepResult(
                             $to,
                             $classFragment,
                             $target,
                             Step::COVERS,
                             [] === $missingFiles ? [] : ['missing locale files: ' . implode(', ', $missingFiles)],
-                            "Data folder $sourceFolder holds a file for all $expectedCount declared locales$extraNote",
-                            'Data folder ' . $sourceFolder . ' is missing files for ' . count($missingLocales) . " of $expectedCount declared locales" . $extraNote,
+                            "Data folder $sourceFolder holds a file for all $expectedCount expected locales$extraNote",
+                            'Data folder ' . $sourceFolder . ' is missing files for ' . count($missingLocales) . " of $expectedCount expected locales" . $extraNote,
                             $runToken,
                             requestId: $requestId
                         );
