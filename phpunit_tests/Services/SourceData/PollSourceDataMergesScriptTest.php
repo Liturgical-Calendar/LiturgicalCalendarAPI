@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Tests\Services\SourceData;
 
+use LiturgicalCalendar\Tests\Support\SkipsWithoutDatabaseTrait;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\TestCase;
 
@@ -17,6 +18,8 @@ use PHPUnit\Framework\TestCase;
 #[CoversNothing]
 final class PollSourceDataMergesScriptTest extends TestCase
 {
+    use SkipsWithoutDatabaseTrait;
+
     /**
      * @param array<string, string> $githubEnv Overrides for the GITHUB_* variables.
      *
@@ -103,6 +106,8 @@ final class PollSourceDataMergesScriptTest extends TestCase
 
     public function testItReportsASummaryLine(): void
     {
+        self::skipWithoutDatabase();
+
         $result = $this->runScript($this->configuredGithubEnv());
 
         self::assertMatchesRegularExpression(

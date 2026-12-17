@@ -15,6 +15,7 @@ use LiturgicalCalendar\Api\Services\Jobs\Catalog\ResourceTupleSweepJob;
 use LiturgicalCalendar\Api\Services\Jobs\Catalog\WiderRegionMembershipJob;
 use LiturgicalCalendar\Api\Services\Jobs\JobContext;
 use LiturgicalCalendar\Tests\Support\EnvIsolationTrait;
+use LiturgicalCalendar\Tests\Support\SkipsWithoutDatabaseTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -30,6 +31,7 @@ use Psr\Log\NullLogger;
 final class JobCatalogFactoriesTest extends TestCase
 {
     use EnvIsolationTrait;
+    use SkipsWithoutDatabaseTrait;
 
     private int $umask;
 
@@ -151,6 +153,8 @@ final class JobCatalogFactoriesTest extends TestCase
 
     public function testTheIntervalFactoriesBuildTheirJobsWhenTheServicesAreConfigured(): void
     {
+        self::skipWithoutDatabase();
+
         $services = $this->placeholderServices();
         try {
             $this->withEnv($services, function (): void {
@@ -183,6 +187,8 @@ final class JobCatalogFactoriesTest extends TestCase
      */
     public function testTheDestructiveJobsRefuseAnEmptyTreeInsideTheirOwnWork(): void
     {
+        self::skipWithoutDatabase();
+
         $services = $this->placeholderServices();
         $empty    = sys_get_temp_dir() . '/jcf_root_' . uniqid() . '/';
         mkdir($empty);

@@ -2,6 +2,7 @@
 
 namespace LiturgicalCalendar\Tests\Methods;
 
+use LiturgicalCalendar\Tests\Support\TestDatabaseGuard;
 use PHPUnit\Framework\TestCase;
 use LiturgicalCalendar\Api\Router;
 use Dotenv\Dotenv;
@@ -42,6 +43,7 @@ class RouterTest extends TestCase
         // Clean up environment variables after each test
         $dotenv = Dotenv::createMutable(self::getProjectRoot(), ['.env', '.env.local', '.env.development', '.env.staging', '.env.production'], false);
         $dotenv->safeLoad();
+        TestDatabaseGuard::apply();
     }
 
     private function getProjectRoot(): string

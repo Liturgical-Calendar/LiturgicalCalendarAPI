@@ -50,7 +50,10 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Initialize PostgreSQL database
-        run: psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f scripts/init-db.sql
+        # The mark lets the tests empty its tables (phpunit_tests/Support/TestDatabaseGuard.php).
+        run: |
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f scripts/init-db.sql
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -c "ALTER DATABASE litcal SET litcal.test_database = 'on'"
         env:
           PGPASSWORD: postgres
 

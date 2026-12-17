@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Tests\Services\SourceData;
 
+use LiturgicalCalendar\Tests\Support\SkipsWithoutDatabaseTrait;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -31,6 +32,8 @@ use PHPUnit\Framework\TestCase;
 #[CoversNothing]
 final class PublishSourceDataScriptTest extends TestCase
 {
+    use SkipsWithoutDatabaseTrait;
+
     /**
      * @param array<string, string> $githubEnv Overrides for the GITHUB_* variables.
      *
@@ -118,6 +121,8 @@ final class PublishSourceDataScriptTest extends TestCase
     #[DataProvider('malformedRepositoryProvider')]
     public function testAMalformedRepositoryIsReportedRatherThanFatal(string $repository): void
     {
+        self::skipWithoutDatabase();
+
         $result = $this->runScript([
             // Enough App credential to get PAST GitHubAppAuth::fromEnv() (which validates
             // presence, not the key file) so the run reaches the repository split. No network
