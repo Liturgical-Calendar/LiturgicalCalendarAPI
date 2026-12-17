@@ -21,8 +21,6 @@ use LiturgicalCalendar\Api\Http\Server\MiddlewarePipeline;
 use LiturgicalCalendar\Api\Repositories\ClientKeyRepository;
 use LiturgicalCalendar\Api\Repositories\InstallationRepository;
 use LiturgicalCalendar\Api\Router;
-use LiturgicalCalendar\Api\Services\ClientKeys\BlockedHostCache;
-use LiturgicalCalendar\Api\Services\ClientKeys\RedisKeyValueStore;
 use LiturgicalCalendar\Api\Services\ClientKeys\SiteOrigin;
 use Monolog\Handler\TestHandler;
 use Monolog\LogRecord;
@@ -91,6 +89,12 @@ final class RouterPipelineTest extends TestCase
         if (!$this->apiFilePathWasSet) {
             Router::$apiFilePath = sys_get_temp_dir() . DIRECTORY_SEPARATOR;
         }
+
+        // The pipelines built here must not touch the application's Redis: its blocked-website cache, rebuilt from the
+        // test database, and its usage counters. Without Redis the key middlewares ask Postgres directly, and nothing
+        // is counted. Restored by restoreKeyEnv().
+        $this->setKeyEnv('REDIS_HOST', null);
+        $this->setKeyEnv('REDIS_SOCKET', null);
     }
 
     protected function tearDown(): void
@@ -487,6 +491,11 @@ final class RouterPipelineTest extends TestCase
 
     // ── keys: the requirement, and the branches without a database ───────────
 
+    /** Of the form ClientKeyRepository::isWellFormed() accepts. */
+    private const WELL_FORMED_CLIENT_KEY = 'litclient_live_0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
+
+    private const MALFORMED_CLIENT_KEY = 'litclient_live_0123456789abcdef';
+
     /** @var array<string, array{env: mixed, getenv: string|false}> */
     private array $keyEnvSaved = [];
 
@@ -612,19 +621,16 @@ final class RouterPipelineTest extends TestCase
         };
 
         $pipeline = new MiddlewarePipeline($seen);
-        $pipeline->pipe(new ErrorHandlingMiddleware(new Psr17Factory(), false, ['https://listed.example'], null, true));
-        try {
-            ( new ReflectionMethod(Router::class, 'pipePublicRouteMiddlewares') )->invoke($router, $pipeline, $route);
-            $routerRequest = ( new ReflectionClass(Router::class) )->getProperty('request')->getValue($router);
-            self::assertInstanceOf(ServerRequestInterface::class, $routerRequest);
-            // Read before handling: the pipeline consumes its queue as it runs.
-            $queue    = array_slice($this->getQueue($pipeline), 1);
-            $response = $pipeline->handle($routerRequest);
-        } finally {
-            // ErrorHandlingMiddleware installs process-wide handlers in its constructor.
-            restore_error_handler();
-            restore_exception_handler();
-        }
+        // Without the process-wide handlers, which only a real request needs.
+        $pipeline->pipe(new ErrorHandlingMiddleware(new Psr17Factory(), false, ['https://listed.example'], null, true, false));
+        ( new ReflectionMethod(Router::class, 'pipePublicRouteMiddlewares') )->invoke($router, $pipeline, $route);
+        $routerRequest = ( new ReflectionClass(Router::class) )->getProperty('request')->getValue($router);
+        self::assertInstanceOf(ServerRequestInterface::class, $routerRequest);
+        // Read before handling: the pipeline consumes its queue as it runs.
+        $queue = array_slice($this->getQueue($pipeline), 1);
+        // As the Router does, the announcement goes on the final response, after error handling.
+        $response = ( new ReflectionMethod(Router::class, 'withKeyAnnouncement') )->invoke($router, $pipeline->handle($routerRequest));
+        self::assertInstanceOf(ResponseInterface::class, $response);
 
         return ['response' => $response, 'queue' => $queue, 'seen' => $seen->request];
     }
@@ -656,22 +662,26 @@ final class RouterPipelineTest extends TestCase
     {
         $this->unreachableDatabase();
         $this->rateLimit(1000);
-        $clientKey = ['client_key' => 'litclient_live_0123456789abcdef'];
+        // Off, so that every verdict reaches the handler to be read, whatever the environment sets.
+        $this->setKeyEnv('REQUIRE_API_KEY', 'false');
+        $clientKey = ['client_key' => self::WELL_FORMED_CLIENT_KEY];
         $origin    = ['Origin' => 'https://parish.example.org'];
 
         $cases = [
-            'secret key'                        => [self::publicRequest('GET', ['X-Api-Key' => 'litcal_test_x']), KeyStatus::UNVERIFIABLE],
-            'secret key, empty'                 => [self::publicRequest('GET', ['X-Api-Key' => '']), KeyStatus::NONE],
-            'client key, GET from a page'       => [self::publicRequest('GET', $origin, $clientKey), KeyStatus::UNVERIFIABLE],
-            'client key, HEAD from a page'      => [self::publicRequest('HEAD', $origin, $clientKey), KeyStatus::UNVERIFIABLE],
-            'client key, POST from a page'      => [self::publicRequest('POST', $origin, $clientKey), KeyStatus::UNVERIFIABLE],
-            'client key, navigation'            => [self::publicRequest('GET', ['Sec-Fetch-Mode' => 'navigate', 'Sec-Fetch-Site' => 'none'], $clientKey), KeyStatus::UNVERIFIABLE],
-            'client key, PUT'                   => [self::publicRequest('PUT', $origin, $clientKey), KeyStatus::NONE],
-            'client key, not a browser'         => [self::publicRequest('GET', [], $clientKey), KeyStatus::INVALID],
-            'client key, empty'                 => [self::publicRequest('GET', $origin, ['client_key' => '']), KeyStatus::NONE],
-            'client key, an array'              => [self::publicRequest('GET', $origin, ['client_key' => ['x']]), KeyStatus::NONE],
-            'secret key wins over a client key' => [self::publicRequest('GET', ['X-Api-Key' => 'litcal_test_x'], $clientKey), KeyStatus::UNVERIFIABLE],
-            'no key'                            => [self::publicRequest(), KeyStatus::NONE],
+            'secret key'                         => [self::publicRequest('GET', ['X-Api-Key' => 'litcal_test_x']), KeyStatus::UNVERIFIABLE],
+            'secret key, empty'                  => [self::publicRequest('GET', ['X-Api-Key' => '']), KeyStatus::NONE],
+            'client key, GET from a page'        => [self::publicRequest('GET', $origin, $clientKey), KeyStatus::UNVERIFIABLE],
+            'client key, HEAD from a page'       => [self::publicRequest('HEAD', $origin, $clientKey), KeyStatus::UNVERIFIABLE],
+            'client key, POST from a page'       => [self::publicRequest('POST', $origin, $clientKey), KeyStatus::UNVERIFIABLE],
+            'client key, navigation'             => [self::publicRequest('GET', ['Sec-Fetch-Mode' => 'navigate', 'Sec-Fetch-Site' => 'none'], $clientKey), KeyStatus::UNVERIFIABLE],
+            'client key, PUT'                    => [self::publicRequest('PUT', $origin, $clientKey), KeyStatus::NONE],
+            'client key, not a browser'          => [self::publicRequest('GET', [], $clientKey), KeyStatus::INVALID],
+            'client key, malformed, from a page' => [self::publicRequest('GET', $origin, ['client_key' => self::MALFORMED_CLIENT_KEY]), KeyStatus::INVALID],
+            'client key, wrong environment tag'  => [self::publicRequest('GET', $origin, ['client_key' => 'litclient_prod_' . str_repeat('ab', 32)]), KeyStatus::INVALID],
+            'client key, empty'                  => [self::publicRequest('GET', $origin, ['client_key' => '']), KeyStatus::NONE],
+            'client key, an array'               => [self::publicRequest('GET', $origin, ['client_key' => ['x']]), KeyStatus::NONE],
+            'secret key wins over a client key'  => [self::publicRequest('GET', ['X-Api-Key' => 'litcal_test_x'], $clientKey), KeyStatus::UNVERIFIABLE],
+            'no key'                             => [self::publicRequest(), KeyStatus::NONE],
         ];
 
         foreach ($cases as $label => [$request, $expected]) {
@@ -721,6 +731,7 @@ final class RouterPipelineTest extends TestCase
         $this->unreachableDatabase();
         $this->rateLimit(1000);
         $this->setKeyEnv('REQUIRE_API_KEY', 'true');
+        $origin = ['Origin' => 'https://parish.example.org'];
 
         self::assertSame(401, $this->runPublicRoute(self::publicRequest())['response']->getStatusCode());
         self::assertSame(
@@ -728,6 +739,44 @@ final class RouterPipelineTest extends TestCase
             $this->runPublicRoute(self::publicRequest('GET', ['X-Api-Key' => 'litcal_test_x']))['response']->getStatusCode(),
             'A key that cannot be checked is not an invalid key'
         );
+        self::assertSame(
+            200,
+            $this->runPublicRoute(self::publicRequest('GET', $origin, ['client_key' => self::WELL_FORMED_CLIENT_KEY]))['response']->getStatusCode(),
+            'A well-formed client key from a page cannot be checked either'
+        );
+
+        $malformed = $this->runPublicRoute(self::publicRequest('GET', $origin, ['client_key' => self::MALFORMED_CLIENT_KEY]))['response'];
+        self::assertSame(401, $malformed->getStatusCode(), 'A malformed client key is invalid without asking the database');
+        self::assertStringStartsWith('This API key was not accepted', (string) ( self::problem($malformed)['detail'] ?? '' ));
+    }
+
+    /**
+     * Switched off with a date set, a request the switch would refuse announces the date even when the answer is a
+     * 429 generated by the error handling after the limiter refused it; an accepted request does not.
+     */
+    public function testA429ForARequestTheSwitchWouldRefuseAnnouncesTheDate(): void
+    {
+        $this->unreachableDatabase();
+        $this->rateLimit(1);
+        $this->setKeyEnv('REQUIRE_API_KEY', 'false');
+        $this->setKeyEnv('API_KEY_REQUIRED_FROM', '2027-03-17');
+        $ip = '203.0.113.78';
+
+        $first = $this->runPublicRoute(self::publicRequest('GET', [], [], $ip))['response'];
+        self::assertSame(200, $first->getStatusCode());
+        self::assertSame('@1805241600', $first->getHeaderLine('Deprecation'));
+
+        $limited = $this->runPublicRoute(self::publicRequest('GET', [], [], $ip))['response'];
+        self::assertSame(429, $limited->getStatusCode());
+        self::assertSame('@1805241600', $limited->getHeaderLine('Deprecation'));
+        self::assertSame('Wed, 17 Mar 2027 00:00:00 GMT', $limited->getHeaderLine('Sunset'));
+
+        $keyed = self::publicRequest('GET', ['X-Api-Key' => 'litcal_test_x'], [], '203.0.113.79');
+        self::assertSame(200, $this->runPublicRoute($keyed)['response']->getStatusCode());
+        $keyedLimited = $this->runPublicRoute($keyed)['response'];
+        self::assertSame(429, $keyedLimited->getStatusCode());
+        self::assertFalse($keyedLimited->hasHeader('Deprecation'), 'A key the switch would accept is not told about it');
+        self::assertFalse($keyedLimited->hasHeader('Sunset'));
     }
 
     public function testWithoutADatabaseTheSwitchAnswers503NamingDbHost(): void
@@ -832,19 +881,24 @@ final class RouterPipelineTest extends TestCase
         $this->rateLimit(1000);
         $this->setKeyEnv('REQUIRE_API_KEY', 'true');
 
-        $host    = 'blocked-pipeline-test.example.com';
-        $db      = Connection::getInstance();
-        $repo    = new InstallationRepository($db);
-        $created = ( new ClientKeyRepository() )->generate('router-pipeline-test', '1.0.0', 'test', null, 'phpunit');
-        $keyId   = (string) $created['record']['id'];
-        $origin  = SiteOrigin::fromHeader('https://' . $host);
+        // Hosts of this run only: an existing row would be returned without being ours to block or to delete.
+        $run            = bin2hex(random_bytes(6));
+        $host           = 'blocked-pipeline-' . $run . '.example.com';
+        $db             = Connection::getInstance();
+        $repo           = new InstallationRepository($db);
+        $created        = ( new ClientKeyRepository() )->generate('router-pipeline-test', '1.0.0', 'test', null, 'phpunit');
+        $keyId          = (string) $created['record']['id'];
+        $origin         = SiteOrigin::fromHeader('https://' . $host);
+        $installationId = null;
         self::assertNotNull($origin);
 
         try {
             $installation = $repo->findOrRegister($origin, $keyId, 1000);
             self::assertNotNull($installation);
-            $repo->block($installation['id'], 'phpunit', 'pipeline-test-block');
-            new BlockedHostCache($repo, RedisKeyValueStore::fromEnv())->invalidate();
+            self::assertTrue($installation['created'], 'The fixture must be a website this run registered');
+            $installationId = $installation['id'];
+            // Without Redis (see setUp()) the block is read from the database: there is no cache to invalidate.
+            $repo->block($installationId, 'phpunit', 'pipeline-test-block');
 
             $subscription = static fn (string $from): ServerRequestInterface => self::publicRequest('GET', ['Origin' => $from], ['return_type' => 'ICS'])
                 ->withAttribute('subscription', true);
@@ -855,13 +909,14 @@ final class RouterPipelineTest extends TestCase
 
             self::assertSame(
                 200,
-                $this->runPublicRoute($subscription('https://unblocked-pipeline-test.example.com'))['response']->getStatusCode(),
+                $this->runPublicRoute($subscription('https://unblocked-pipeline-' . $run . '.example.com'))['response']->getStatusCode(),
                 'The same subscription from a website that is not blocked needs no key'
             );
         } finally {
-            $db->prepare('DELETE FROM installations WHERE first_client_key_id = ? OR last_client_key_id = ?')->execute([$keyId, $keyId]);
+            if ($installationId !== null) {
+                $db->prepare('DELETE FROM installations WHERE id = ?')->execute([$installationId]);
+            }
             $db->prepare('DELETE FROM client_keys WHERE id = ?')->execute([$keyId]);
-            new BlockedHostCache($repo, RedisKeyValueStore::fromEnv())->invalidate();
         }
     }
 }

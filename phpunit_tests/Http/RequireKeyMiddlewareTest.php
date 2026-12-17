@@ -6,6 +6,7 @@ namespace LiturgicalCalendar\Tests\Http;
 
 use LiturgicalCalendar\Api\Http\Enum\KeyStatus;
 use LiturgicalCalendar\Api\Http\Exception\ServiceUnavailableException;
+use LiturgicalCalendar\Api\Http\Exception\TooManyRequestsException;
 use LiturgicalCalendar\Api\Http\Exception\UnauthorizedException;
 use LiturgicalCalendar\Api\Http\Middleware\RequireKeyMiddleware;
 use Nyholm\Psr7\Response;
@@ -27,7 +28,7 @@ final class RequireKeyMiddlewareTest extends TestCase
 
     private const DASHBOARD = 'https://litcal.example.org/developer';
 
-    private const ENV_VARS = ['REQUIRE_API_KEY', 'API_KEY_REQUIRED_FROM', 'DEVELOPER_DASHBOARD_URL'];
+    private const ENV_VARS = ['REQUIRE_API_KEY', 'API_KEY_REQUIRED_FROM', 'DEVELOPER_DASHBOARD_URL', 'DB_HOST', 'DB_NAME', 'DB_USER', 'DB_PASSWORD'];
 
     /** @var array<string, array{env: mixed, getenv: string|false}> */
     private array $savedEnv = [];
@@ -326,6 +327,11 @@ final class RequireKeyMiddlewareTest extends TestCase
 
     public function testFromEnvReadsTheDashboardUrl(): void
     {
+        // fromEnv() only asks whether a database is configured, so no connection is needed; without one the switch
+        // would answer 503 before the dashboard link is ever written.
+        foreach (['DB_HOST' => 'db.invalid', 'DB_NAME' => 'litcal', 'DB_USER' => 'litcal', 'DB_PASSWORD' => 'secret'] as $name => $value) {
+            $this->setEnv($name, $value);
+        }
         $this->setEnv('REQUIRE_API_KEY', 'true');
         $this->setEnv('DEVELOPER_DASHBOARD_URL', self::DASHBOARD);
 
@@ -334,6 +340,49 @@ final class RequireKeyMiddlewareTest extends TestCase
             self::fail('Expected a 401');
         } catch (UnauthorizedException $e) {
             self::assertStringEndsWith('Get a key at ' . self::DASHBOARD, $e->getMessage());
+        }
+    }
+
+    /**
+     * A request the switch would refuse that the limiter then refuses: the 429 is generated outside this middleware, by
+     * the error handling, and must still announce the date. The Router passes the final response through
+     * withAnnouncement().
+     */
+    public function testAnErrorGeneratedLaterStillGetsTheAnnouncement(): void
+    {
+        $date    = new \DateTimeImmutable('2027-03-17T00:00:00+00:00');
+        $limiter = new class implements RequestHandlerInterface {
+            public function handle(ServerRequestInterface $request): ResponseInterface
+            {
+                throw new TooManyRequestsException('Rate limit exceeded.', 60);
+            }
+        };
+
+        $cases = [
+            'no key'          => [KeyStatus::NONE, 'calendar', true],
+            'refused key'     => [KeyStatus::INVALID, 'calendar', true],
+            'accepted key'    => [KeyStatus::VALID, 'calendar', false],
+            'unverifiable'    => [KeyStatus::UNVERIFIABLE, 'calendar', false],
+            'exempt /schemas' => [KeyStatus::NONE, 'schemas', false],
+        ];
+        foreach ($cases as $label => [$status, $route, $announced]) {
+            $mw = self::middleware(false, $route, $date);
+            try {
+                $mw->process($this->request('GET', $route, $status), $limiter);
+                self::fail('The limiter throws');
+            } catch (TooManyRequestsException) {
+                $final = $mw->withAnnouncement(new Response(429));
+            }
+            self::assertSame($announced ? '@1805241600' : '', $final->getHeaderLine('Deprecation'), $label);
+            self::assertSame($announced ? 'Wed, 17 Mar 2027 00:00:00 GMT' : '', $final->getHeaderLine('Sunset'), $label);
+        }
+
+        self::assertFalse(self::middleware(false, 'calendar', $date)->withAnnouncement(new Response(500))->hasHeader('Deprecation'), 'Nothing processed, nothing announced');
+        $noDate = self::middleware(false, 'calendar');
+        try {
+            $noDate->process($this->request('GET', 'calendar', KeyStatus::NONE), $limiter);
+        } catch (TooManyRequestsException) {
+            self::assertFalse($noDate->withAnnouncement(new Response(429))->hasHeader('Deprecation'), 'No date, nothing to announce');
         }
     }
 }

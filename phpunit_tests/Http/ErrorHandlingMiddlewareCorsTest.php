@@ -16,13 +16,13 @@ use Psr\Http\Server\RequestHandlerInterface;
 final class ErrorHandlingMiddlewareCorsTest extends TestCase
 {
     /**
-     * The middleware installs process-wide handlers in its constructor; restore them.
+     * Built without its process-wide handlers, which only the Router needs.
      *
      * @param list<string> $allowed
      */
     private function errorResponse(array $allowed, bool $publicRead, string $origin): ResponseInterface
     {
-        $middleware = new ErrorHandlingMiddleware(new Psr17Factory(), false, $allowed, null, $publicRead);
+        $middleware = new ErrorHandlingMiddleware(new Psr17Factory(), false, $allowed, null, $publicRead, false);
         $handler    = new class implements RequestHandlerInterface {
             public function handle(ServerRequestInterface $request): ResponseInterface
             {
@@ -30,12 +30,7 @@ final class ErrorHandlingMiddlewareCorsTest extends TestCase
             }
         };
 
-        try {
-            return $middleware->process(new ServerRequest('GET', '/calendar', ['Origin' => $origin]), $handler);
-        } finally {
-            restore_error_handler();
-            restore_exception_handler();
-        }
+        return $middleware->process(new ServerRequest('GET', '/calendar', ['Origin' => $origin]), $handler);
     }
 
     public function testPublicReadRouteAnswersUnlistedOriginWithWildcardAndNoCredentials(): void
