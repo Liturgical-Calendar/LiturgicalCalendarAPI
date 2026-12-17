@@ -245,7 +245,7 @@ Expected: all pass.
 Run:
 
 ```bash
-composer analyse && composer lint && composer lint:openapi && composer lint:jsondata
+composer analyse && composer lint && composer lint:openapi && composer lint:jsondata || exit 1
 LOG=$(mktemp)
 composer test:quick > "$LOG" 2>&1; status=$?; tail -5 "$LOG"; exit "$status"
 ```

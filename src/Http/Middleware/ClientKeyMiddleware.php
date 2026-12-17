@@ -196,20 +196,25 @@ class ClientKeyMiddleware implements MiddlewareInterface
     }
 
     /**
-     * Whether to record the sighting in the database: false while this minute's marker exists. Without a store, or when
-     * it errors, always true (the repository throttles to once a minute on its own).
+     * Whether to record the sighting in the database: false while this minute's marker for the website and origin names
+     * the same key. A different key, even one seen a moment ago, is always recorded and becomes the marker's key. Without a
+     * store, or when it errors, always true (the repository throttles to once a minute on its own).
      */
     private function firstSightingThisMinute(string $installationId, string $origin, string $clientKeyId): bool
     {
         if ($this->store === null) {
             return true;
         }
+        $marker = self::TOUCH_MARKER_PREFIX . $installationId . ':' . sha1($origin);
         try {
-            return $this->store->setNx(
-                self::TOUCH_MARKER_PREFIX . $installationId . ':' . sha1($origin) . ':' . $clientKeyId,
-                '1',
-                self::TOUCH_MARKER_TTL
-            );
+            if ($this->store->hMGet($marker, ['key'])['key'] === $clientKeyId) {
+                return false;
+            }
+            $this->store->hMSet($marker, ['key' => $clientKeyId]);
+            // Only a change of key restarts the minute, so repeated use of the current key touches once a minute.
+            $this->store->expire($marker, self::TOUCH_MARKER_TTL);
+
+            return true;
         } catch (KeyValueStoreException) {
             return true;
         }

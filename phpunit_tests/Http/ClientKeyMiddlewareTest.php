@@ -282,6 +282,25 @@ final class ClientKeyMiddlewareTest extends TestCase
         $this->assertSame([['inst-1', 'key-1'], ['inst-1', 'key-1']], $this->counters->calls);
     }
 
+    public function testAKeyChangeIsTouchedEvenWhenTheOldKeyIsSeenAgain(): void
+    {
+        $touched  = [];
+        $installs = $this->createMock(InstallationRepository::class);
+        $installs->method('findOrRegister')->willReturn($this->installRow);
+        $installs->method('touch')->willReturnCallback(function (string $id, $origin, string $keyId) use (&$touched): void {
+            $touched[] = $keyId;
+        });
+        $store = new InMemoryKeyValueStore();
+
+        foreach (['key-A', 'key-B', 'key-A', 'key-A'] as $keyId) {
+            $this->keyRow['id'] = $keyId;
+            $this->middleware('development', $installs, $store)->process($this->request(), $this->capture());
+        }
+
+        // A, then B, then A again (a change back) are each recorded; the repeated A is throttled.
+        $this->assertSame(['key-A', 'key-B', 'key-A'], $touched);
+    }
+
     public function testTouchMarkerIsPerOrigin(): void
     {
         $installs = $this->createMock(InstallationRepository::class);
