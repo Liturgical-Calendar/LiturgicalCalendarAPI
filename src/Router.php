@@ -22,6 +22,7 @@ use LiturgicalCalendar\Api\Handlers\MissalsHandler;
 use LiturgicalCalendar\Api\Handlers\DecreesHandler;
 use LiturgicalCalendar\Api\Handlers\SchemasHandler;
 use LiturgicalCalendar\Api\Handlers\ValidationsHandler;
+use LiturgicalCalendar\Api\Handlers\StatisticsHandler;
 use LiturgicalCalendar\Api\Handlers\TemporaleHandler;
 use LiturgicalCalendar\Api\Handlers\Auth\LoginHandler;
 use LiturgicalCalendar\Api\Handlers\Auth\LogoutHandler;
@@ -33,6 +34,7 @@ use LiturgicalCalendar\Api\Handlers\Admin\AccessRequestAdminHandler;
 use LiturgicalCalendar\Api\Handlers\Admin\ApplicationAdminHandler;
 use LiturgicalCalendar\Api\Handlers\Admin\ClientKeyAdminHandler;
 use LiturgicalCalendar\Api\Handlers\Admin\InstallationAdminHandler;
+use LiturgicalCalendar\Api\Handlers\Admin\StatisticsAdminHandler;
 use LiturgicalCalendar\Api\Handlers\Admin\ChangeRequestAdminHandler;
 use LiturgicalCalendar\Api\Handlers\Admin\NotificationsHandler as AdminNotificationsHandler;
 use LiturgicalCalendar\Api\Handlers\Admin\LocalesAdminHandler;
@@ -728,6 +730,9 @@ class Router
                         // POST /admin/installations/bulk-block     - Block a key's websites first seen in a time range
                         // GET  /admin/installations/{id}/usage     - Daily counts, per key
                         $this->handler = new InstallationAdminHandler();
+                    } elseif ($adminRoute === 'statistics') {
+                        // GET /admin/statistics?days= - Requests per application, component and route (#630)
+                        $this->handler = new StatisticsAdminHandler();
                     } elseif ($adminRoute === 'locales') {
                         // Supported-locale curation (#904, #926)
                         // GET  /admin/locales                  - Candidate locales, official flag, readiness
@@ -906,6 +911,10 @@ class Router
                     $temporaleHandler->setAllowedOrigins($allowedOrigins);
                 }
                 $this->handler = $temporaleHandler;
+                break;
+            case 'statistics':
+                // GET /statistics - Usage totals for anyone holding a key (#630)
+                $this->handler = new StatisticsHandler();
                 break;
             case 'health':
                 $healthHandler = new HealthHandler();

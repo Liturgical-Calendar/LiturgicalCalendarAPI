@@ -121,6 +121,14 @@
       "description": "Admin operations for public client keys (minting and revoking keys used by browser components) and the websites recorded from them (listing, blocking, bulk-blocking, usage counts)."
     },
     {
+      "name": "Statistics",
+      "description": "Usage totals open to anyone holding a key."
+    },
+    {
+      "name": "Admin - Statistics",
+      "description": "Per-application usage figures for administrators."
+    },
+    {
       "name": "Applications",
       "description": "Developer application management (create, update, delete applications and API keys)"
     },
@@ -6095,6 +6103,98 @@
           }
         }
       },
+    "/statistics": {
+      "get": {
+        "tags": [
+          "Statistics"
+        ],
+        "security": [
+          {}
+        ],
+        "summary": "Usage totals",
+        "operationId": "retrieveStatisticsGET",
+        "description": "Totals of what the project is used for, open to anyone who holds a key. Names no application, website or owner. `since` is the first day with counted requests (null when none). `applications` counts approved, active applications that are not the project's own. `websites.total` counts websites that registered through a client key, leaving out blocked websites and the project's own pages; `active_30_days` those seen within 30 days. `requests.monthly` runs from the month of `since` to the current month, zero-filled: `own` is what the project's own pages cause, `external` every other caller, `subscriptions` calendar subscription polling. Served with `Cache-Control: private, max-age=3600`.",
+        "responses": {
+          "200": {
+            "description": "OK: usage totals",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "`private, max-age=3600`"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatisticsResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden403"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable503"
+          }
+        }
+      }
+    },
+    "/admin/statistics": {
+      "get": {
+        "tags": [
+          "Admin - Statistics"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "CookieAuth": []
+          }
+        ],
+        "summary": "Usage per application, component and route",
+        "operationId": "adminStatisticsGET",
+        "description": "Request figures over the last `days` days (today included) for administrators: each application with its requests (heaviest first) and the latest use of its keys, requests per client-key component and per route, calendar subscriptions and anonymous requests, and `deleted_keys`, the requests counted under keys that no longer exist. Requires admin role.",
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "description": "Number of days to cover, 1 to 365 (default 30)",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 365,
+              "default": 30
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK: usage figures",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminStatisticsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden403"
+          },
+          "422": {
+            "$ref": "#/components/responses/UnprocessableEntity422"
+          }
+        }
+      }
+    },
     "/applications": {
       "get": {
         "tags": [
@@ -18872,6 +18972,192 @@
           "installation_id",
           "usage"
         ]
+      },
+      "StatisticsResponse": {
+        "type": "object",
+        "required": [
+          "since",
+          "applications",
+          "websites",
+          "requests"
+        ],
+        "properties": {
+          "since": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "applications": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "websites": {
+            "type": "object",
+            "required": [
+              "total",
+              "active_30_days"
+            ],
+            "properties": {
+              "total": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "active_30_days": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "requests": {
+            "type": "object",
+            "required": [
+              "monthly"
+            ],
+            "properties": {
+              "monthly": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "month",
+                    "external",
+                    "own",
+                    "subscriptions"
+                  ],
+                  "properties": {
+                    "month": {
+                      "type": "string",
+                      "pattern": "^[0-9]{4}-[0-9]{2}$"
+                    },
+                    "external": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "own": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "subscriptions": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "AdminStatisticsResponse": {
+        "type": "object",
+        "required": [
+          "days",
+          "applications",
+          "components",
+          "routes",
+          "subscriptions",
+          "anonymous",
+          "deleted_keys"
+        ],
+        "properties": {
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 365
+          },
+          "applications": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "name",
+                "owner_id",
+                "is_system",
+                "requests",
+                "last_used_at"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "owner_id": {
+                  "type": "string"
+                },
+                "is_system": {
+                  "type": "boolean"
+                },
+                "requests": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "last_used_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          "components": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "component",
+                "requests"
+              ],
+              "properties": {
+                "component": {
+                  "type": "string"
+                },
+                "requests": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "route",
+                "requests"
+              ],
+              "properties": {
+                "route": {
+                  "type": "string"
+                },
+                "requests": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "subscriptions": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "anonymous": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "deleted_keys": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
       },
       "ClientKeyUsageResponse": {
         "type": "object",

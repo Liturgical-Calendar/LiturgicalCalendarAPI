@@ -391,6 +391,12 @@ so a key leaked from a test build cannot register production websites.
 through `ext-redis` (phpredis 5 or later), the API also enforces the per-website ceiling and collects daily usage counts, which are flushed to the database every five
 minutes. Without Redis there is no per-website ceiling and no usage counts (each is logged once per process); everything else works.
 
+**Usage statistics.** `GET /statistics` gives anyone holding a key the project's usage totals: the first day counted, the number of applications and of
+websites (with those seen in the last 30 days), and requests per month split into `external`, `own` (the project's own pages) and `subscriptions`. It names no
+application, website or owner and is served with `Cache-Control: private, max-age=3600`; without a database it answers `503`. `GET /admin/statistics?days=`
+(1 to 365, default 30) is for administrators: requests per application (heaviest first), per client-key component and per route, plus subscriptions, anonymous
+requests and those counted under keys that no longer exist.
+
 # Translations
 
 <a href="https://translate.johnromanodorazio.com/engage/liturgical-calendar/">
