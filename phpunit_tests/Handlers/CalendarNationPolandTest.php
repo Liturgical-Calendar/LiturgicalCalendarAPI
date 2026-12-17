@@ -68,7 +68,7 @@ final class CalendarNationPolandTest extends AbstractHandlerTestCase
             'StAngelaMerici'                => [2023, '01-27', LitGrade::MEMORIAL_OPT, null],
             'StCasimir'                     => [2023, '03-04', LitGrade::FEAST, null],
             'StAdalbert'                    => [2023, '04-24', LitGrade::SOLEMNITY, 'Święty Wojciech, biskup i męczennik, główny patron Polski'],
-            'StGeorge'                      => [2023, '04-24', LitGrade::MEMORIAL_OPT, null],
+            'StGeorge'                      => [2024, '04-24', LitGrade::MEMORIAL_OPT, null],
             'StAthanasius'                  => [2023, '05-02', LitGrade::MEMORIAL, null],
             'OurLadyQueenOfPoland'          => [2023, '05-03', LitGrade::SOLEMNITY, 'Najświętsza Maryja Panna, Królowa Polski, główna patronka Polski'],
             'StFlorian'                     => [2023, '05-04', LitGrade::MEMORIAL, 'Święty Florian, męczennik'],
@@ -141,6 +141,16 @@ final class CalendarNationPolandTest extends AbstractHandlerTestCase
         if (null !== $name) {
             self::assertSame($name, $events[$key]['name']);
         }
+    }
+
+    /** St Adalbert, transferred from Sunday 23 April 2023, takes the place of the memorials of the 24th. */
+    public function testATransferredSolemnityImpedesTheMemorialsOfItsNewDay(): void
+    {
+        $events = $this->eventsOf(2023);
+
+        self::assertSame('2023-04-24T00:00:00+00:00', $events['StAdalbert']['date']);
+        self::assertArrayNotHasKey('StGeorge', $events);
+        self::assertArrayNotHasKey('StFidelisSigmaringen', $events);
     }
 
     /**
