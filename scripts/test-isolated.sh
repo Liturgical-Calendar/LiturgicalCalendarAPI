@@ -153,7 +153,8 @@ DB_NAME=litcal
 DB_USER=litcal
 DB_PASSWORD=litcal_secure_password
 # No Redis: without settings the WebSocket server would try 127.0.0.1:6379, and a Redis running there isn't ours.
-REDIS_SOCKET=$WORK/no-redis.sock
+# A socket that can't exist: only root can create a folder at the top of the filesystem.
+REDIS_SOCKET=/nonexistent/litcal-test-no-redis.sock
 EOF
 
 cd "$WORK"
