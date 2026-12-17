@@ -31,9 +31,14 @@ final class ApiKeyAdminHandlerTest extends AbstractHandlerTestCase
     /**
      * @param array<string, mixed>|string|null $body
      */
-    private function patch(string $id, array|string|null $body, string $sub = 'admin-user-1', string $role = 'admin'): \Psr\Http\Message\ResponseInterface
-    {
-        return ( new ApiKeyAdminHandler() )->handle(
+    private function patch(
+        string $id,
+        array|string|null $body,
+        string $sub = 'admin-user-1',
+        string $role = 'admin',
+        ?ApiKeyRepository $keys = null
+    ): \Psr\Http\Message\ResponseInterface {
+        return ( new ApiKeyAdminHandler($keys) )->handle(
             $this->withOidcUser($this->requestFor('PATCH', '/admin/api-keys/' . $id, [], $body), $sub, [$role])
         );
     }
@@ -73,6 +78,59 @@ final class ApiKeyAdminHandlerTest extends AbstractHandlerTestCase
         self::assertSame($this->keyId, $details['key_id']);
     }
 
+    private function auditCount(): int
+    {
+        return (int) self::$pdo->query("SELECT COUNT(*) FROM audit_log WHERE action = 'api_key.set_rate_limit'")->fetchColumn();
+    }
+
+    /**
+     * The owner deletes the key between the read and the update: nothing is audited, the administrator gets 404.
+     */
+    public function testKeyGoneBeforeTheUpdateIs404AndAuditsNothing(): void
+    {
+        $keys = new class (self::$pdo) extends ApiKeyRepository {
+            public function setRateLimit(string $keyId, int $perHour): ?array
+            {
+                return null;
+            }
+        };
+
+        try {
+            $this->patch($this->keyId, ['rate_limit' => 5000], 'admin-user-1', 'admin', $keys);
+            self::fail('expected 404');
+        } catch (NotFoundException) {
+            self::assertSame(0, $this->auditCount(), 'No success is recorded for an update that changed nothing');
+            self::assertSame(100, $this->storedLimit());
+        }
+    }
+
+    /**
+     * The response is the row this update wrote, not a later read that could show another administrator's change; and
+     * the audited old limit is the one read under the lock.
+     */
+    public function testResponseAndAuditComeFromTheLockedReadAndTheUpdate(): void
+    {
+        $keys = new class (self::$pdo) extends ApiKeyRepository {
+            public function getById(string $id): ?array
+            {
+                throw new \LogicException('The handler must not read the key outside its transaction');
+            }
+        };
+
+        $response = $this->patch($this->keyId, ['rate_limit' => 5000], 'admin-user-1', 'admin', $keys);
+
+        self::assertSame(200, $response->getStatusCode());
+        $body = $this->decodeJsonBody($response);
+        self::assertSame(5000, $body['rate_limit_per_hour']);
+        self::assertSame($this->keyId, $body['id']);
+        self::assertArrayNotHasKey('zitadel_user_id', $body);
+        self::assertArrayNotHasKey('key_hash', $body);
+        $details = json_decode((string) self::$pdo->query("SELECT details FROM audit_log WHERE action = 'api_key.set_rate_limit'")->fetchColumn(), true);
+        self::assertIsArray($details);
+        self::assertSame(100, $details['old']);
+        self::assertSame(5000, $details['new']);
+    }
+
     public function testNonAdminIsForbidden(): void
     {
         $this->expectException(ForbiddenException::class);
@@ -81,8 +139,12 @@ final class ApiKeyAdminHandlerTest extends AbstractHandlerTestCase
 
     public function testUnknownKeyIs404(): void
     {
-        $this->expectException(NotFoundException::class);
-        $this->patch('00000000-0000-0000-0000-000000000000', ['rate_limit' => 5000]);
+        try {
+            $this->patch('00000000-0000-0000-0000-000000000000', ['rate_limit' => 5000]);
+            self::fail('expected 404');
+        } catch (NotFoundException) {
+            self::assertSame(0, $this->auditCount());
+        }
     }
 
     /**

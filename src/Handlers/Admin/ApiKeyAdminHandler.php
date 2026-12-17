@@ -81,13 +81,13 @@ final class ApiKeyAdminHandler extends AbstractHandler
         return $this->setRateLimit($request, $response, $adminId, $this->requireUuid($sub[0], 'API key'));
     }
 
+    /**
+     * One transaction: the key is read with its row locked, so the audited old limit is the one this update replaces;
+     * the update returns the row it wrote, which is what the response shows (a later read could show another
+     * administrator's change); and when no row was updated nothing is audited.
+     */
     private function setRateLimit(ServerRequestInterface $request, ResponseInterface $response, string $adminId, string $id): ResponseInterface
     {
-        $old = $this->keys()->getById($id);
-        if ($old === null) {
-            throw new NotFoundException('API key not found');
-        }
-
         $limit = $this->bodyOf($request)['rate_limit'] ?? null;
         if (!is_int($limit) || $limit < 1) {
             throw new UnprocessableContentException('"rate_limit" must be an integer of at least 1');
@@ -96,22 +96,25 @@ final class ApiKeyAdminHandler extends AbstractHandler
             throw new UnprocessableContentException('"rate_limit" may be at most 2147483647');
         }
 
-        $oldLimit = $old['rate_limit_per_hour'] ?? null;
-        $this->keys()->transactional(function () use ($id, $limit, $oldLimit, $adminId): void {
-            $this->keys()->setRateLimit($id, $limit);
+        $key = $this->keys()->transactional(function () use ($id, $limit, $adminId): array {
+            $old = $this->keys()->lockById($id);
+            if ($old === null) {
+                throw new NotFoundException('API key not found');
+            }
+
+            $updated = $this->keys()->setRateLimit($id, $limit);
+            if ($updated === null) {
+                throw new NotFoundException('API key not found');
+            }
+
             $this->audit()->log($adminId, 'api_key.set_rate_limit', 'api_key', $id, [
                 'key_id' => $id,
-                'old'    => $oldLimit,
-                'new'    => $limit,
+                'old'    => $old['rate_limit_per_hour'] ?? null,
+                'new'    => $updated['rate_limit_per_hour'] ?? $limit,
             ]);
-        });
 
-        $key = $this->keys()->getById($id);
-        if ($key === null) {
-            throw new NotFoundException('API key not found');
-        }
-        // The owner's id is not part of the key row the applications endpoints return.
-        unset($key['zitadel_user_id']);
+            return $updated;
+        });
 
         return $this->encodeResponseBody($response, $key);
     }

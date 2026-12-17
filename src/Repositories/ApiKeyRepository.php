@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LiturgicalCalendar\Api\Repositories;
 
 use LiturgicalCalendar\Api\Database\Connection;
+use LiturgicalCalendar\Api\Http\Exception\ConflictException;
 use PDO;
 
 /**
@@ -143,13 +144,8 @@ class ApiKeyRepository
             return null;
         }
 
-        // Check expiration (using Europe/Vatican timezone for consistency)
-        if ($result['expires_at'] !== null && is_string($result['expires_at'])) {
-            $tz        = new \DateTimeZone('Europe/Vatican');
-            $expiresAt = new \DateTimeImmutable($result['expires_at'], $tz);
-            if ($expiresAt < new \DateTimeImmutable('now', $tz)) {
-                return null;
-            }
+        if (self::isExpired($result['expires_at'])) {
+            return null;
         }
 
         // Update last used timestamp
@@ -158,6 +154,17 @@ class ApiKeyRepository
         }
 
         return $result;
+    }
+
+    /** Whether an `expires_at` value is in the past (read in the Europe/Vatican time zone, for consistency). */
+    private static function isExpired(mixed $expiresAt): bool
+    {
+        if (!is_string($expiresAt)) {
+            return false;
+        }
+        $tz = new \DateTimeZone('Europe/Vatican');
+
+        return new \DateTimeImmutable($expiresAt, $tz) < new \DateTimeImmutable('now', $tz);
     }
 
     /**
@@ -224,19 +231,50 @@ class ApiKeyRepository
     }
 
     /**
+     * Get a key by ID and lock its row until the transaction ends (`SELECT … FOR UPDATE`), so that a limit read here is
+     * still the limit when the transaction writes. Call it inside {@see self::transactional()}.
+     *
+     * @param string $id Key UUID
+     * @return array<string, mixed>|null The columns of {@see self::getById()}, or null if not found
+     */
+    public function lockById(string $id): ?array
+    {
+        $stmt = $this->db->prepare(
+            'SELECT k.id, k.application_id, k.key_prefix, k.name, k.scope,
+                    k.rate_limit_per_hour, k.is_active, k.last_used_at, k.expires_at,
+                    k.created_at, a.zitadel_user_id
+             FROM api_keys k
+             JOIN applications a ON k.application_id = a.id
+             WHERE k.id = :id
+             FOR UPDATE OF k'
+        );
+
+        $stmt->execute(['id' => $id]);
+        /** @var array<string, mixed>|false $result */
+        $result = $stmt->fetch();
+
+        return is_array($result) ? $result : null;
+    }
+
+    /**
      * Set a key's hourly limit. Administrators only: the caller checks that, and writes the audit row in the same
-     * transaction.
+     * transaction, after {@see self::lockById()}.
      *
      * @param string $keyId Key UUID
      * @param int $perHour New limit per hour
-     * @return bool True if the key exists
+     * @return array<string, mixed>|null The key as this update left it (no owner, no hash), or null if no key was updated
      */
-    public function setRateLimit(string $keyId, int $perHour): bool
+    public function setRateLimit(string $keyId, int $perHour): ?array
     {
-        $stmt = $this->db->prepare('UPDATE api_keys SET rate_limit_per_hour = :limit WHERE id = :id');
+        $stmt = $this->db->prepare(
+            'UPDATE api_keys SET rate_limit_per_hour = :limit WHERE id = :id
+             RETURNING id, application_id, key_prefix, name, scope, rate_limit_per_hour, is_active, last_used_at, expires_at, created_at'
+        );
         $stmt->execute(['limit' => $perHour, 'id' => $keyId]);
+        /** @var array<string, mixed>|false $result */
+        $result = $stmt->fetch();
 
-        return $stmt->rowCount() > 0;
+        return is_array($result) ? $result : null;
     }
 
     /**
@@ -287,32 +325,44 @@ class ApiKeyRepository
     }
 
     /**
-     * Rotate an API key (revoke old, create new).
+     * Rotate an API key: revoke it and issue a successor with the same name (marked rotated), scope, limit and expiry.
+     *
+     * One transaction: the key is read with its row locked, must be active and not expired, and is revoked before the
+     * successor is inserted. A rotation repeated on the same key, or run concurrently with another, therefore finds it
+     * revoked and is refused, so one key never hands its limit (which an administrator may have raised above the
+     * developer cap) to more than one successor; and the successor gets the limit as it stands under the lock, after any
+     * administrator change that committed first.
      *
      * @param string $keyId Current key UUID
      * @param string $userId Owner's Zitadel user ID (for authorization)
-     * @return array{key: string, record: array<string, mixed>|false}|null New key details or null if failed
+     * @return array{key: string, record: array<string, mixed>|false}|null New key details, or null if not found or not the owner's
+     * @throws ConflictException when the key is revoked or expired
      */
     public function rotate(string $keyId, string $userId): ?array
     {
-        $oldKey = $this->getById($keyId);
+        return $this->transactional(function () use ($keyId, $userId): ?array {
+            $oldKey = $this->lockById($keyId);
 
-        if (!$oldKey || $oldKey['zitadel_user_id'] !== $userId) {
-            return null;
-        }
+            if ($oldKey === null || $oldKey['zitadel_user_id'] !== $userId) {
+                return null;
+            }
 
-        // Validate required fields before starting transaction
-        if (!isset($oldKey['application_id']) || !is_string($oldKey['application_id'])) {
-            throw new \InvalidArgumentException(
-                'Cannot rotate API key: missing or invalid application_id'
-            );
-        }
+            if (!isset($oldKey['application_id']) || !is_string($oldKey['application_id'])) {
+                throw new \InvalidArgumentException(
+                    'Cannot rotate API key: missing or invalid application_id'
+                );
+            }
 
-        $this->db->beginTransaction();
+            if (( $oldKey['is_active'] !== true && $oldKey['is_active'] !== 't' ) || self::isExpired($oldKey['expires_at'])) {
+                throw new ConflictException('This API key is revoked or expired, so it cannot be rotated.');
+            }
 
-        try {
-            // Revoke old key
-            $this->revoke($keyId, $userId);
+            $revoke = $this->db->prepare('UPDATE api_keys SET is_active = FALSE WHERE id = :id AND is_active = TRUE');
+            $revoke->execute(['id' => $keyId]);
+            if ($revoke->rowCount() !== 1) {
+                // Unreachable while the row is locked; refuse rather than issue a second successor.
+                throw new ConflictException('This API key is revoked or expired, so it cannot be rotated.');
+            }
 
             // Generate new key with same settings (using Europe/Vatican timezone for consistency)
             $expiresAtValue = $oldKey['expires_at'];
@@ -322,26 +372,18 @@ class ApiKeyRepository
                 $expiresAt = new \DateTimeImmutable($expiresAtValue, $tz);
             }
 
-            $applicationId = $oldKey['application_id'];
-            $oldName       = is_string($oldKey['name']) ? $oldKey['name'] : null;
-            $scope         = is_string($oldKey['scope']) ? $oldKey['scope'] : 'read';
-            $rateLimit     = is_int($oldKey['rate_limit_per_hour']) ? $oldKey['rate_limit_per_hour'] : 1000;
+            $oldName   = is_string($oldKey['name']) ? $oldKey['name'] : null;
+            $scope     = is_string($oldKey['scope']) ? $oldKey['scope'] : 'read';
+            $rateLimit = is_int($oldKey['rate_limit_per_hour']) ? $oldKey['rate_limit_per_hour'] : 1000;
 
-            $newKey = $this->generate(
-                $applicationId,
+            return $this->generate(
+                $oldKey['application_id'],
                 $oldName !== null ? $oldName . ' (rotated)' : null,
                 $scope,
                 $rateLimit,
                 $expiresAt
             );
-
-            $this->db->commit();
-
-            return $newKey;
-        } catch (\Exception $e) {
-            $this->db->rollBack();
-            throw $e;
-        }
+        });
     }
 
     /**

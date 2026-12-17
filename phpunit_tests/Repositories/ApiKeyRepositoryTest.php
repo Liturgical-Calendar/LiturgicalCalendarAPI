@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Tests\Repositories;
 
+use LiturgicalCalendar\Api\Http\Exception\ConflictException;
 use LiturgicalCalendar\Api\Repositories\ApiKeyRepository;
 use PHPUnit\Framework\Attributes\CoversClass;
 
@@ -299,11 +300,92 @@ final class ApiKeyRepositoryTest extends RepositoryTestCase
         /** @var string $id */
         $id = $generated['record']['id'];
 
-        self::assertTrue($this->repo->setRateLimit($id, 5000));
+        $updated = $this->repo->setRateLimit($id, 5000);
+        self::assertNotNull($updated, 'The update returns the row it wrote');
+        self::assertSame($id, $updated['id']);
+        self::assertSame(5000, $updated['rate_limit_per_hour']);
+        self::assertArrayNotHasKey('key_hash', $updated);
+        self::assertArrayNotHasKey('zitadel_user_id', $updated);
         $row = $this->repo->getById($id);
         self::assertNotNull($row);
         self::assertSame(5000, $row['rate_limit_per_hour']);
-        self::assertFalse($this->repo->setRateLimit('00000000-0000-0000-0000-000000000000', 5000));
+        self::assertNull($this->repo->setRateLimit('00000000-0000-0000-0000-000000000000', 5000));
+    }
+
+    public function testLockByIdReadsTheKeyInsideATransaction(): void
+    {
+        $generated = $this->repo->generate($this->appId, 'k', 'read', 100);
+        /** @var string $id */
+        $id = $generated['record']['id'];
+
+        $row = $this->repo->transactional(fn (): ?array => $this->repo->lockById($id));
+        self::assertNotNull($row);
+        self::assertSame(100, $row['rate_limit_per_hour']);
+        self::assertSame($this->ownerUserId, $row['zitadel_user_id']);
+        self::assertNull($this->repo->transactional(fn (): ?array => $this->repo->lockById('00000000-0000-0000-0000-000000000000')));
+    }
+
+    /**
+     * Rotating a key retires it: rotating it again is refused, so one raised limit is never handed to two active keys.
+     */
+    public function testRotatingTheSameKeyTwiceIsRefusedAndLeavesOneActiveKey(): void
+    {
+        $generated = $this->repo->generate($this->appId, 'k', 'read', 100);
+        /** @var string $id */
+        $id = $generated['record']['id'];
+        $this->repo->setRateLimit($id, 5000);
+
+        $first = $this->repo->rotate($id, $this->ownerUserId);
+        self::assertNotNull($first);
+
+        try {
+            $this->repo->rotate($id, $this->ownerUserId);
+            self::fail('A revoked key must not be rotated again');
+        } catch (ConflictException $e) {
+            self::assertSame(409, $e->getCode());
+        }
+
+        self::assertSame(1, $this->repo->countActiveByApplication($this->appId), 'Only the first successor is active');
+        $stmt = self::$pdo->prepare('SELECT COUNT(*) FROM api_keys WHERE application_id = :app AND rate_limit_per_hour = 5000');
+        $stmt->execute(['app' => $this->appId]);
+        self::assertSame(2, (int) $stmt->fetchColumn(), 'The retired key and its one successor; no second successor');
+
+        // The successor itself can be rotated in turn.
+        self::assertIsArray($first['record']);
+        /** @var string $successorId */
+        $successorId = $first['record']['id'];
+        self::assertNotNull($this->repo->rotate($successorId, $this->ownerUserId));
+        self::assertSame(1, $this->repo->countActiveByApplication($this->appId));
+    }
+
+    public function testRotatingARevokedKeyIsRefused(): void
+    {
+        $generated = $this->repo->generate($this->appId, 'k');
+        /** @var string $id */
+        $id = $generated['record']['id'];
+        $this->repo->revoke($id, $this->ownerUserId);
+
+        $this->expectException(ConflictException::class);
+        $this->repo->rotate($id, $this->ownerUserId);
+    }
+
+    public function testRotatingAnExpiredKeyIsRefusedAndIssuesNothing(): void
+    {
+        $generated = $this->repo->generate($this->appId, 'k', 'read', 1000, new \DateTimeImmutable('-1 day', new \DateTimeZone('Europe/Vatican')));
+        /** @var string $id */
+        $id = $generated['record']['id'];
+
+        try {
+            $this->repo->rotate($id, $this->ownerUserId);
+            self::fail('An expired key must not be rotated');
+        } catch (ConflictException) {
+            $stmt = self::$pdo->prepare('SELECT COUNT(*) FROM api_keys WHERE application_id = :app');
+            $stmt->execute(['app' => $this->appId]);
+            self::assertSame(1, (int) $stmt->fetchColumn(), 'No successor was inserted');
+            $row = $this->repo->getById($id);
+            self::assertNotNull($row);
+            self::assertTrue((bool) $row['is_active'], 'The refused rotation changed nothing');
+        }
     }
 
     public function testRotateKeepsALimitAdministratorsRaisedAboveTheCap(): void
