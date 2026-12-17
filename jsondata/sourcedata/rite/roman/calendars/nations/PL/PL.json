@@ -484,6 +484,14 @@
                         "then": {
                             "move": "-P1D"
                         }
+                    },
+                    {
+                        "condition": {
+                            "if_grade": 6
+                        },
+                        "then": {
+                            "move": "P1D"
+                        }
                     }
                 ]
             }
@@ -504,6 +512,14 @@
                     {
                         "condition": {
                             "if_weekday": "sunday"
+                        },
+                        "then": {
+                            "move": "P1D"
+                        }
+                    },
+                    {
+                        "condition": {
+                            "if_grade": 6
                         },
                         "then": {
                             "move": "P1D"
@@ -1602,6 +1618,18 @@
             "AllSaints": true
         }
     },
+    "settings_history": [
+        {
+            "until_year": 2004,
+            "ascension": "THURSDAY",
+            "holydays_of_obligation": {
+                "Ascension": true,
+                "ImmaculateConception": true,
+                "StJoseph": true,
+                "StsPeterPaulAp": true
+            }
+        }
+    ],
     "metadata": {
         "nation": "PL",
         "wider_regions": [ "europe" ],
