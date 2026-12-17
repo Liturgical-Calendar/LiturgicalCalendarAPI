@@ -21,13 +21,18 @@ final class ApplicationsHandlerTest extends AbstractHandlerTestCase
     /** `API_KEY_DEFAULT_RATE_LIMIT` as the environment had it, so a developer's `.env` cannot move the cap under test. */
     private mixed $savedDefaultRateLimit = null;
 
+    /** The same, as getenv() had it. */
+    private string|false $savedProcessDefaultRateLimit = false;
+
     protected function setUp(): void
     {
         // Saved first: tearDown() restores it even when the parent skips the test.
-        $this->savedDefaultRateLimit = $_ENV['API_KEY_DEFAULT_RATE_LIMIT'] ?? null;
+        $this->savedDefaultRateLimit        = $_ENV['API_KEY_DEFAULT_RATE_LIMIT'] ?? null;
+        $this->savedProcessDefaultRateLimit = getenv('API_KEY_DEFAULT_RATE_LIMIT');
         parent::setUp();
-        // Unset means the built-in 1000, which the cap tests below expect.
+        // Unset in both places means the built-in 1000, which the cap tests below expect.
         unset($_ENV['API_KEY_DEFAULT_RATE_LIMIT']);
+        putenv('API_KEY_DEFAULT_RATE_LIMIT');
     }
 
     protected function tearDown(): void
@@ -38,6 +43,11 @@ final class ApplicationsHandlerTest extends AbstractHandlerTestCase
         } else {
             $_ENV['API_KEY_DEFAULT_RATE_LIMIT'] = $this->savedDefaultRateLimit;
         }
+        putenv(
+            $this->savedProcessDefaultRateLimit === false
+                ? 'API_KEY_DEFAULT_RATE_LIMIT'
+                : 'API_KEY_DEFAULT_RATE_LIMIT=' . $this->savedProcessDefaultRateLimit
+        );
         parent::tearDown();
     }
 
@@ -210,6 +220,16 @@ final class ApplicationsHandlerTest extends AbstractHandlerTestCase
 
         self::assertSame(201, $response->getStatusCode());
         self::assertSame(1000, $this->decodeJsonBody($response)['record']['rate_limit_per_hour']);
+    }
+
+    /** The operator's ceiling holds when the worker exposes it only to getenv(). */
+    public function testCapSetOnlyInTheProcessEnvironmentIsEnforced(): void
+    {
+        putenv('API_KEY_DEFAULT_RATE_LIMIT=250');
+
+        $this->expectException(ValidationException::class);
+        $this->expectExceptionMessage('rate_limit may be at most 250; ask an administrator for more');
+        $this->createKey($this->approvedAppId(), ['name' => 'k', 'rate_limit' => 1000]);
     }
 
     public function testDeveloperCannotExceedTheCap(): void

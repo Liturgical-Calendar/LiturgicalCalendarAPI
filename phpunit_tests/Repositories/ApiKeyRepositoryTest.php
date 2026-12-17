@@ -404,8 +404,10 @@ final class ApiKeyRepositoryTest extends RepositoryTestCase
 
     public function testMaxDeveloperRateLimitReadsTheSettingAndFallsBackTo1000(): void
     {
-        $saved = $_ENV['API_KEY_DEFAULT_RATE_LIMIT'] ?? null;
+        $savedEnv     = $_ENV['API_KEY_DEFAULT_RATE_LIMIT'] ?? null;
+        $savedProcess = getenv('API_KEY_DEFAULT_RATE_LIMIT');
         try {
+            putenv('API_KEY_DEFAULT_RATE_LIMIT');
             unset($_ENV['API_KEY_DEFAULT_RATE_LIMIT']);
             self::assertSame(1000, ApiKeyRepository::maxDeveloperRateLimit());
             $_ENV['API_KEY_DEFAULT_RATE_LIMIT'] = '250';
@@ -414,12 +416,20 @@ final class ApiKeyRepositoryTest extends RepositoryTestCase
             self::assertSame(1000, ApiKeyRepository::maxDeveloperRateLimit());
             $_ENV['API_KEY_DEFAULT_RATE_LIMIT'] = 'lots';
             self::assertSame(1000, ApiKeyRepository::maxDeveloperRateLimit());
+
+            // A worker that exposes the setting only to getenv() still enforces it, and getenv() wins, as for REQUIRE_API_KEY.
+            unset($_ENV['API_KEY_DEFAULT_RATE_LIMIT']);
+            putenv('API_KEY_DEFAULT_RATE_LIMIT=300');
+            self::assertSame(300, ApiKeyRepository::maxDeveloperRateLimit());
+            $_ENV['API_KEY_DEFAULT_RATE_LIMIT'] = '250';
+            self::assertSame(300, ApiKeyRepository::maxDeveloperRateLimit());
         } finally {
-            if ($saved === null) {
+            if ($savedEnv === null) {
                 unset($_ENV['API_KEY_DEFAULT_RATE_LIMIT']);
             } else {
-                $_ENV['API_KEY_DEFAULT_RATE_LIMIT'] = $saved;
+                $_ENV['API_KEY_DEFAULT_RATE_LIMIT'] = $savedEnv;
             }
+            putenv($savedProcess === false ? 'API_KEY_DEFAULT_RATE_LIMIT' : 'API_KEY_DEFAULT_RATE_LIMIT=' . $savedProcess);
         }
     }
 }

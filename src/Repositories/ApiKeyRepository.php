@@ -42,11 +42,16 @@ class ApiKeyRepository
 
     /**
      * The `API_KEY_DEFAULT_RATE_LIMIT` setting: both the limit a new key gets and the most a developer may choose
-     * (only administrators go higher). A value that is not a number, or is below 1, means 1000.
+     * (only administrators go higher). A value that is not a number, or is below 1, means 1000. Read like
+     * `REQUIRE_API_KEY`: the process environment (`getenv()`) first, then `$_ENV`, so a worker that only exposes it to
+     * `getenv()` still enforces the operator's ceiling.
      */
     public static function maxDeveloperRateLimit(): int
     {
-        $env = $_ENV['API_KEY_DEFAULT_RATE_LIMIT'] ?? null;
+        $env = getenv('API_KEY_DEFAULT_RATE_LIMIT');
+        if ($env === false) {
+            $env = $_ENV['API_KEY_DEFAULT_RATE_LIMIT'] ?? null;
+        }
         if (!is_numeric($env)) {
             return self::DEFAULT_RATE_LIMIT;
         }
