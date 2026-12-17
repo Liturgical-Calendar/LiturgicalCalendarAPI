@@ -7,6 +7,7 @@ namespace LiturgicalCalendar\Tests\Handlers\Admin;
 use LiturgicalCalendar\Api\Handlers\Admin\InstallationAdminHandler;
 use LiturgicalCalendar\Api\Http\Exception\ConflictException;
 use LiturgicalCalendar\Api\Http\Exception\ForbiddenException;
+use LiturgicalCalendar\Api\Http\Exception\MethodNotAllowedException;
 use LiturgicalCalendar\Api\Http\Exception\NotFoundException;
 use LiturgicalCalendar\Api\Http\Exception\UnprocessableContentException;
 use LiturgicalCalendar\Api\Repositories\AuditLogRepository;
@@ -16,6 +17,7 @@ use LiturgicalCalendar\Api\Services\ClientKeys\BlockedHostCache;
 use LiturgicalCalendar\Tests\Handlers\AbstractHandlerTestCase;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 
 #[CoversClass(InstallationAdminHandler::class)]
@@ -248,5 +250,54 @@ final class InstallationAdminHandlerTest extends AbstractHandlerTestCase
             'until'         => '2026-12-01T00:00:00.700Z',
             'reason'        => 'burst',
         ]));
+    }
+
+    /** @return array<string, mixed> */
+    private function summaryFixture(int $days): array
+    {
+        return ['days' => $days, 'since' => '2026-09-07', 'totals' => ['websites' => 4], 'components' => []];
+    }
+
+    public function testSummaryPassesDaysAndReturnsTheRepositoryResult(): void
+    {
+        $this->installations->expects(self::once())->method('summary')->with(90)->willReturn($this->summaryFixture(90));
+        $this->installations->expects(self::never())->method('getById');
+        $response = $this->handler()->handle($this->withOidcUser($this->requestFor('GET', '/admin/installations/summary?days=90')));
+        $body     = $this->decodeJsonBody($response);
+        self::assertSame(4, $body['totals']['websites']);
+        self::assertSame(90, $body['days']);
+    }
+
+    public function testSummaryDefaultsToThirtyDays(): void
+    {
+        $this->installations->expects(self::once())->method('summary')->with(30)->willReturn($this->summaryFixture(30));
+        $this->handler()->handle($this->withOidcUser($this->requestFor('GET', '/admin/installations/summary')));
+    }
+
+    /** @return array<string, array{string}> */
+    public static function badDays(): array
+    {
+        return ['zero' => ['0'], 'too many' => ['366'], 'word' => ['abc'], 'negative' => ['-1']];
+    }
+
+    #[DataProvider('badDays')]
+    public function testSummaryRejectsBadDays(string $days): void
+    {
+        $this->installations->expects(self::never())->method('summary');
+        $this->expectException(UnprocessableContentException::class);
+        $this->handler()->handle($this->withOidcUser($this->requestFor('GET', '/admin/installations/summary?days=' . $days)));
+    }
+
+    public function testPostToSummaryIs405(): void
+    {
+        $this->expectException(MethodNotAllowedException::class);
+        $this->handler()->handle($this->post('/admin/installations/summary'));
+    }
+
+    public function testSummaryNeedsAdmin(): void
+    {
+        $this->installations->expects(self::never())->method('summary');
+        $this->expectException(ForbiddenException::class);
+        $this->handler()->handle($this->withOidcUser($this->requestFor('GET', '/admin/installations/summary'), 'v', ['viewer']));
     }
 }

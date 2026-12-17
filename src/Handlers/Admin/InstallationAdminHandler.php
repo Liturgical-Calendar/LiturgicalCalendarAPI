@@ -29,6 +29,7 @@ use Psr\Http\Message\ServerRequestInterface;
  * - POST /admin/installations/{id}/unblock
  * - POST /admin/installations/bulk-block
  * - GET  /admin/installations/{id}/usage?days=
+ * - GET  /admin/installations/summary?days=    (totals, and counts per component: every component a website was seen with)
  *
  * Each mutation commits together with its audit_log row (the repositories share one connection, as they do by
  * default); the block-list cache is invalidated only after that commit.
@@ -106,6 +107,9 @@ final class InstallationAdminHandler extends AbstractHandler
             if ($sub === []) {
                 return $this->list($request, $response);
             }
+            if ($sub === ['summary']) {
+                return $this->encodeResponseBody($response, $this->installations()->summary($this->parseDays($request)));
+            }
             if (count($sub) === 2 && $sub[1] === 'usage') {
                 $id = $this->requireInstallation($sub[0]);
 
@@ -128,7 +132,7 @@ final class InstallationAdminHandler extends AbstractHandler
             }
         }
 
-        if ($sub === [] || count($sub) === 2 || $sub === ['bulk-block']) {
+        if ($sub === [] || count($sub) === 2 || $sub === ['bulk-block'] || $sub === ['summary']) {
             throw new MethodNotAllowedException();
         }
         throw new NotFoundException('Not found');

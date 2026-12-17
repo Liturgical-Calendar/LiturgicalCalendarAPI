@@ -55,6 +55,16 @@ final class LazyKeyValueStore implements KeyValueStore
         return $this->call(static fn (KeyValueStore $s): bool => $s->setNx($key, $value, $seconds));
     }
 
+    public function get(string $key): ?string
+    {
+        return $this->call(static fn (KeyValueStore $s): ?string => $s->get($key));
+    }
+
+    public function setEx(string $key, string $value, int $seconds): void
+    {
+        $this->call(static fn (KeyValueStore $s): null => $s->setEx($key, $value, $seconds));
+    }
+
     public function exists(string $key): bool
     {
         return $this->call(static fn (KeyValueStore $s): bool => $s->exists($key));

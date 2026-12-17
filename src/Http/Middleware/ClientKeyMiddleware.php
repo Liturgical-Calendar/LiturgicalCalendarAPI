@@ -172,7 +172,7 @@ class ClientKeyMiddleware implements MiddlewareInterface
             );
         }
 
-        if ($this->firstSightingThisMinute($installation['id'], $originInfo->origin)) {
+        if ($this->firstSightingThisMinute($installation['id'], $originInfo->origin, $keyRow['id'])) {
             try {
                 $this->installations->touch($installation['id'], $originInfo, $keyRow['id']);
             } catch (\PDOException $e) {
@@ -196,20 +196,27 @@ class ClientKeyMiddleware implements MiddlewareInterface
     }
 
     /**
-     * Whether to record the sighting in the database: false while this minute's marker exists. Without a store, or when
-     * it errors, always true (the repository throttles to once a minute on its own).
+     * Whether to record the sighting in the database: false only while this minute's markers for both the website and the
+     * origin hold the same key. The installation marker catches a key change made from another origin of the same website;
+     * the origin marker makes sure each origin is recorded. A different key, even one seen a moment ago, is always recorded
+     * and becomes both markers' value. Each value and its expiry are written in one command, so a marker never exists
+     * without a TTL. Without a store, or when it errors, always true (the repository throttles to once a minute on its own).
      */
-    private function firstSightingThisMinute(string $installationId, string $origin): bool
+    private function firstSightingThisMinute(string $installationId, string $origin, string $clientKeyId): bool
     {
         if ($this->store === null) {
             return true;
         }
+        $installationMarker = self::TOUCH_MARKER_PREFIX . $installationId;
+        $originMarker       = $installationMarker . ':' . sha1($origin);
         try {
-            return $this->store->setNx(
-                self::TOUCH_MARKER_PREFIX . $installationId . ':' . sha1($origin),
-                '1',
-                self::TOUCH_MARKER_TTL
-            );
+            if ($this->store->get($installationMarker) === $clientKeyId && $this->store->get($originMarker) === $clientKeyId) {
+                return false;
+            }
+            $this->store->setEx($installationMarker, $clientKeyId, self::TOUCH_MARKER_TTL);
+            $this->store->setEx($originMarker, $clientKeyId, self::TOUCH_MARKER_TTL);
+
+            return true;
         } catch (KeyValueStoreException) {
             return true;
         }
