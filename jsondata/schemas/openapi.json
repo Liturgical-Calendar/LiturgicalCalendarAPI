@@ -5783,7 +5783,7 @@
         ],
         "summary": "Set an API key's hourly limit",
         "operationId": "adminSetApiKeyRateLimit",
-        "description": "Developers may choose a limit of at most `API_KEY_DEFAULT_RATE_LIMIT` (1000 unless the setting says otherwise) for their keys; only an administrator can set a higher one, here, up to 2147483647 (the column's maximum; a larger value is refused with 422). Rotating a key keeps its limit, even one above that cap. Find the key's id in `keys` on `GET /admin/applications/{uuid}`. Requires admin role. The change is recorded in the audit log with the old and new limits (never the key itself). Only a live key can be changed: a revoked or expired key gets 409, because its limit governs nothing; if it was rotated, its successor took the limit (the active key whose `rotated_from` is this key's id), so change that key instead.",
+        "description": "Developers may choose a limit of at most `API_KEY_DEFAULT_RATE_LIMIT` (100 unless the setting says otherwise) for their keys; only an administrator can set a higher one, here, up to 2147483647 (the column's maximum; a larger value is refused with 422). Rotating a key keeps its limit, even one above that cap. Find the key's id in `keys` on `GET /admin/applications/{uuid}`. Requires admin role. The change is recorded in the audit log with the old and new limits (never the key itself). Only a live key can be changed: a revoked or expired key gets 409, because its limit governs nothing; if it was rotated, its successor took the limit (the active key whose `rotated_from` is this key's id), so change that key instead.",
         "parameters": [
           {
             "name": "id",
@@ -19187,9 +19187,8 @@
           },
           "rate_limit": {
             "type": "integer",
-            "description": "Rate limit per hour. At most API_KEY_DEFAULT_RATE_LIMIT (1000 unless set otherwise); a larger value is refused with 400 and only an administrator can raise it (PATCH /admin/api-keys/{id}).",
-            "minimum": 1,
-            "default": 1000
+            "description": "Rate limit per hour. At most API_KEY_DEFAULT_RATE_LIMIT (100 unless set otherwise); a larger value is refused with 400 and only an administrator can raise it (PATCH /admin/api-keys/{id}). When omitted, the key gets the deployment's configured API_KEY_DEFAULT_RATE_LIMIT (100 unless configured), which is also the most a developer may choose.",
+            "minimum": 1
           },
           "expires_at": {
             "type": "string",
@@ -20696,7 +20695,7 @@
         "in": "query",
         "name": "client_key",
         "required": false,
-        "description": "Public client key (`litclient_live_` or `litclient_test_` followed by 64 lowercase hex characters) built into a browser component. It identifies the component and version, not a person, and is safe to expose in page source and URLs. The website is identified by the `Origin` header that the browser sets itself; requests without `Origin`, or with a missing, unknown or revoked key, are served anonymously. Counted on `GET`, `HEAD` and `POST`. A valid key from a browser gives the visitor a higher per-IP allowance (`CLIENT_KEY_PER_IP_LIMIT`, default 300 an hour) than anonymous requests, and the website a per-website ceiling (`CLIENT_KEY_PER_SITE_LIMIT`, default 20000 an hour, enforced only when Redis is available). Ignored when a secret API key is sent. `test` keys are ignored when the API runs with `APP_ENV=production`.",
+        "description": "Public client key (`litclient_live_` or `litclient_test_` followed by 64 lowercase hex characters) built into a browser component. It identifies the component and version, not a person, and is safe to expose in page source and URLs. The website is identified by the `Origin` header that the browser sets itself; requests without `Origin`, or with a missing, unknown or revoked key, are served anonymously. Counted on `GET`, `HEAD` and `POST`. A valid key from a browser gives the visitor a higher per-IP allowance (`CLIENT_KEY_PER_IP_LIMIT`, default 300 an hour) than anonymous requests, and the website a per-website ceiling (`CLIENT_KEY_PER_SITE_LIMIT`, default 5000 an hour, enforced only when Redis is available). Ignored when a secret API key is sent. `test` keys are ignored when the API runs with `APP_ENV=production`.",
         "schema": {
           "type": "string",
           "pattern": "^litclient_(live|test)_[0-9a-f]{64}$"

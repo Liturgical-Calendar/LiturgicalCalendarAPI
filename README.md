@@ -119,6 +119,11 @@ Some characteristics of this API:
   is computed with those stamps neutralised, so an unchanged calendar keeps the same `ETag` across regenerations and a conditional request actually revalidates
   into a `304` instead of re-sending the whole body. It is weak precisely because two bodies sharing a validator may still differ in those stamps
   ([RFC 9110 §8.8.1](https://www.rfc-editor.org/rfc/rfc9110#name-validator-fields)).
+* **Calendar answers can be cached by the browser for a day**: a successful `200` or `304` from `/calendar` carries `Cache-Control: private, max-age=86400`, so a
+  browser reuses it without asking again for a day and then revalidates with the `ETag` (`If-None-Match`), which still counts against the rate limit. Clients
+  and websites should cache a calendar (a full year changes rarely) instead of requesting it on every page view. It is `private` rather than `public` because
+  `metadata.request_headers` echoes some request headers, so the answer also varies on `Origin` and `X-Requested-With`.
+  A request without a `year` gets the current year, so its `max-age` stops at the next 1 January. Error responses carry no `Cache-Control`.
 * **Ambrosian rite support is live**: `GET/POST /calendar/ambrosian` and `/calendar/ambrosian/{year}` calculate the calendar for the Ambrosian rite as
   celebrated in common (the *comune ambrosiano*), while `/calendar/ambrosian/diocese/{calendar_id}` and `/calendar/ambrosian/diocese/{calendar_id}/{year}`
   layer the proper of one of the four Ambrosian dioceses — Milano (`milano_it`), Bergamo (`bergam_it`), Novara (`novara_it`) and Lugano (`lugano_ch`) —
@@ -363,9 +368,9 @@ beyond that the request is still served under the key, with no website recorded,
 | `HEALTH_RATE_LIMIT`           | each IP address, for `GET /health` (a separate bucket)                                                                           | 600                 |
 | `CLIENT_KEY_PER_IP_LIMIT`     | each IP address, with a valid client key (a separate bucket)                                                                     | 300                 |
 | `SUBSCRIPTION_RATE_LIMIT`     | each IP address, for calendar subscriptions (ICS), without a key                                                                 | 300                 |
-| `CLIENT_KEY_PER_SITE_LIMIT`   | each website, requests with a valid key only                                                                                     | 20000 (needs Redis) |
+| `CLIENT_KEY_PER_SITE_LIMIT`   | each website, requests with a valid key only                                                                                     | 5000 (needs Redis)  |
 | `CLIENT_KEY_REGISTRATION_CAP` | new websites one key may register                                                                                                | 200                 |
-| `API_KEY_DEFAULT_RATE_LIMIT`  | each project key: the default, and the most a developer may choose; administrators raise a key with `PATCH /admin/api-keys/{id}` | 1000                |
+| `API_KEY_DEFAULT_RATE_LIMIT`  | each project key: the default, and the most a developer may choose; administrators raise a key with `PATCH /admin/api-keys/{id}` | 100                 |
 
 Over a limit the API answers `429` with a `Retry-After` header. The `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset` headers describe the
 per-visitor bucket and, like `Retry-After`, are listed in `Access-Control-Expose-Headers` so that browser code can read them. `OPTIONS` preflights are never counted.
@@ -419,7 +424,7 @@ From v6, a deployment can require a key on data requests by setting `REQUIRE_API
 Unset, empty, `false`, `0`, `no` and `off` leave it off, the default.
 Get a key from the developer dashboard:
 
-* a **project key**, secret, for servers and scripts: send it in the `X-Api-Key` header. Its hourly limit defaults to `API_KEY_DEFAULT_RATE_LIMIT` (1000), which
+* a **project key**, secret, for servers and scripts: send it in the `X-Api-Key` header. Its hourly limit defaults to `API_KEY_DEFAULT_RATE_LIMIT` (100), which
   is also the most a developer may choose (a larger value is refused with `400`); an administrator can set a higher one with `PATCH /admin/api-keys/{id}`
   (body `{"rate_limit": n}`, up to 2147483647), and finds the key's id in `keys` on `GET /admin/applications/{uuid}`;
 * a **client key**, public, for code running in a web page: send it in the `client_key` query parameter (see above).

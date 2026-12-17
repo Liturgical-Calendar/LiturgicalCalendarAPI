@@ -420,20 +420,20 @@ final class ApiKeyRepositoryTest extends RepositoryTestCase
         self::assertSame(5000, $rotated['record']['rate_limit_per_hour']);
     }
 
-    public function testMaxDeveloperRateLimitReadsTheSettingAndFallsBackTo1000(): void
+    public function testMaxDeveloperRateLimitReadsTheSettingAndFallsBackTo100(): void
     {
         $savedEnv     = $_ENV['API_KEY_DEFAULT_RATE_LIMIT'] ?? null;
         $savedProcess = getenv('API_KEY_DEFAULT_RATE_LIMIT');
         try {
             putenv('API_KEY_DEFAULT_RATE_LIMIT');
             unset($_ENV['API_KEY_DEFAULT_RATE_LIMIT']);
-            self::assertSame(1000, ApiKeyRepository::maxDeveloperRateLimit());
+            self::assertSame(100, ApiKeyRepository::maxDeveloperRateLimit());
             $_ENV['API_KEY_DEFAULT_RATE_LIMIT'] = '250';
             self::assertSame(250, ApiKeyRepository::maxDeveloperRateLimit());
             $_ENV['API_KEY_DEFAULT_RATE_LIMIT'] = '0';
-            self::assertSame(1000, ApiKeyRepository::maxDeveloperRateLimit());
+            self::assertSame(100, ApiKeyRepository::maxDeveloperRateLimit());
             $_ENV['API_KEY_DEFAULT_RATE_LIMIT'] = 'lots';
-            self::assertSame(1000, ApiKeyRepository::maxDeveloperRateLimit());
+            self::assertSame(100, ApiKeyRepository::maxDeveloperRateLimit());
 
             // A worker that exposes the setting only to getenv() still enforces it, and getenv() wins, as for REQUIRE_API_KEY.
             unset($_ENV['API_KEY_DEFAULT_RATE_LIMIT']);
