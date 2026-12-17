@@ -359,6 +359,9 @@ class InstallationRepository
      * registration and on every touch, with or without Redis; the daily request counts need Redis, so without it
      * `requests` is 0 and only the latest key's component counts as active, while the website counts stay right.
      *
+     * When called inside a caller's open transaction, the snapshot guarantee holds only if that transaction's isolation level gives it;
+     * REPEATABLE READ is set only when this method opens the transaction itself.
+     *
      * The window starts `days` days before today's UTC date, the same bound as the daily usage routes, and at UTC midnight
      * for the timestamps compared against it.
      *
@@ -375,11 +378,12 @@ class InstallationRepository
 
         // One snapshot for both reads, so the totals and the components agree; join the caller's transaction if it has one.
         $own = !$this->db->inTransaction();
-        if ($own) {
-            $this->db->beginTransaction();
-            $this->db->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
-        }
         try {
+            if ($own) {
+                $this->db->beginTransaction();
+                $this->db->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
+            }
+
             return $this->summaryWithin($days);
         } finally {
             if ($own && $this->db->inTransaction()) {
