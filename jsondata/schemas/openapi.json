@@ -841,6 +841,7 @@
               "type": "string",
               "enum": [
                 "CA",
+                "FR",
                 "HR",
                 "IT",
                 "NL",
@@ -993,6 +994,7 @@
               "type": "string",
               "enum": [
                 "CA",
+                "FR",
                 "HR",
                 "IT",
                 "NL",
@@ -1148,6 +1150,7 @@
               "type": "string",
               "enum": [
                 "CA",
+                "FR",
                 "HR",
                 "IT",
                 "NL",
@@ -1313,6 +1316,7 @@
               "type": "string",
               "enum": [
                 "CA",
+                "FR",
                 "HR",
                 "IT",
                 "NL",
@@ -7146,6 +7150,7 @@
               "type": "string",
               "enum": [
                 "CA",
+                "FR",
                 "HR",
                 "IT",
                 "NL",
@@ -7216,6 +7221,7 @@
               "type": "string",
               "enum": [
                 "CA",
+                "FR",
                 "HR",
                 "IT",
                 "NL",
@@ -7287,6 +7293,7 @@
               "type": "string",
               "enum": [
                 "CA",
+                "FR",
                 "HR",
                 "IT",
                 "NL",
@@ -7346,6 +7353,7 @@
               "type": "string",
               "enum": [
                 "CA",
+                "FR",
                 "HR",
                 "IT",
                 "NL",
@@ -18986,6 +18994,7 @@
           "type": "string",
           "enum": [
             "CA",
+            "FR",
             "HR",
             "IT",
             "NL",
