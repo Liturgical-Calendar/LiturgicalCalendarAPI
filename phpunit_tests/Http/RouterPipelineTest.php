@@ -8,6 +8,7 @@ use LiturgicalCalendar\Api\Database\Connection;
 use LiturgicalCalendar\Api\Enum\Rite;
 use LiturgicalCalendar\Api\Http\Enum\KeyStatus;
 use LiturgicalCalendar\Api\Http\Middleware\ApiKeyRateLimitMiddleware;
+use LiturgicalCalendar\Api\Http\Middleware\UsageCountingMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\AuthorizationMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\OpenFgaAuthorizationMiddleware;
 use LiturgicalCalendar\Api\Http\Server\MiddlewarePipeline;
@@ -505,11 +506,12 @@ final class RouterPipelineTest extends TestCase
                     }
                 };
                 $pipeline = new MiddlewarePipeline($captured);
-                ( new ReflectionMethod(Router::class, 'pipeKeyMiddlewares') )->invoke($router, $pipeline);
+                ( new ReflectionMethod(Router::class, 'pipeKeyMiddlewares') )->invoke($router, $pipeline, 'calendar');
 
                 $queue = $this->getQueue($pipeline);
-                self::assertCount(1, $queue, 'Only IP rate limiting is kept');
+                self::assertCount(2, $queue, 'Only IP rate limiting and usage counting are kept');
                 self::assertInstanceOf(ApiKeyRateLimitMiddleware::class, $queue[0]);
+                self::assertInstanceOf(UsageCountingMiddleware::class, $queue[1]);
 
                 $routerRequest = ( new ReflectionClass(Router::class) )->getProperty('request')->getValue($router);
                 self::assertInstanceOf(ServerRequestInterface::class, $routerRequest);

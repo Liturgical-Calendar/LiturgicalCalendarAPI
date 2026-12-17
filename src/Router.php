@@ -62,6 +62,10 @@ use LiturgicalCalendar\Api\Http\Middleware\LoggingMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\OidcAuthMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\ApiKeyMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\ApiKeyRateLimitMiddleware;
+use LiturgicalCalendar\Api\Http\Middleware\UsageCountingMiddleware;
+use LiturgicalCalendar\Api\Services\ClientKeys\KeyValueStore;
+use LiturgicalCalendar\Api\Services\Usage\NullUsageCounters;
+use LiturgicalCalendar\Api\Services\Usage\RedisUsageCounters;
 use LiturgicalCalendar\Api\Http\Middleware\ClientKeyMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\OidcAvailabilityMiddleware;
 use LiturgicalCalendar\Api\Http\Middleware\OpenFgaAuthorizationMiddleware;
@@ -951,11 +955,13 @@ class Router
         $skipAuthRoutes = ['auth', 'admin', 'applications', '_ops', 'health'];
         if (!in_array($route, $skipAuthRoutes, true)) {
             if (Connection::isConfigured()) {
-                $this->pipeKeyMiddlewares($pipeline);
+                $this->pipeKeyMiddlewares($pipeline, $route);
             } else {
                 // Without a database, API key validation is unavailable.
                 // Apply IP-only rate limiting for unauthenticated requests.
                 $pipeline->pipe(ApiKeyRateLimitMiddleware::fromEnv());
+                // Counting needs Redis, not Postgres.
+                $pipeline->pipe(self::usageMiddleware(RedisKeyValueStore::lazyFromEnv(), $route));
             }
         } elseif ($route === 'health') {
             // /health still needs IP-based throttling — see comment above.
@@ -1263,13 +1269,13 @@ class Router
      * When the database cannot be reached the key middlewares are skipped and only IP rate limiting is kept: a key that
      * cannot be checked is not an invalid key, so a request that carried one is marked `UNVERIFIABLE`, any other `NONE`.
      */
-    private function pipeKeyMiddlewares(MiddlewarePipeline $pipeline): void
+    private function pipeKeyMiddlewares(MiddlewarePipeline $pipeline, string $route): void
     {
+        // One store for the request, connecting on its first command: a request with no public Origin and no
+        // client key never reaches Redis, and a failed connect is not retried within the request.
+        $clientKeyStore = RedisKeyValueStore::lazyFromEnv();
         try {
-            $apiKeyMiddleware = ApiKeyMiddleware::fromEnv();
-            // One store for the request, connecting on its first command: a request with no public Origin and no
-            // client key never reaches Redis, and a failed connect is not retried within the request.
-            $clientKeyStore      = RedisKeyValueStore::lazyFromEnv();
+            $apiKeyMiddleware    = ApiKeyMiddleware::fromEnv();
             $clientKeyMiddleware = ClientKeyMiddleware::fromEnv($clientKeyStore);
         } catch (\Throwable $e) {
             if (!self::$keyDatabaseFailureLogged) {
@@ -1280,12 +1286,26 @@ class Router
             $carriesKey    = $this->request->getHeaderLine('X-Api-Key') !== '' || ( $this->request->getQueryParams()['client_key'] ?? '' ) !== '';
             $this->request = $this->request->withAttribute(KeyStatus::ATTRIBUTE, $carriesKey ? KeyStatus::UNVERIFIABLE : KeyStatus::NONE);
             $pipeline->pipe(ApiKeyRateLimitMiddleware::fromEnv());
+            $pipeline->pipe(self::usageMiddleware($clientKeyStore, $route));
             return;
         }
 
         $pipeline->pipe($apiKeyMiddleware);
         $pipeline->pipe($clientKeyMiddleware);
         $pipeline->pipe(ApiKeyRateLimitMiddleware::fromEnv($clientKeyStore));
+        $pipeline->pipe(self::usageMiddleware($clientKeyStore, $route));
+    }
+
+    /**
+     * Counts answered requests in the request's key-value store; with no Redis, counts nothing. The route name is
+     * the first path segment and nothing else of the path.
+     */
+    private static function usageMiddleware(?KeyValueStore $store, string $route): UsageCountingMiddleware
+    {
+        return new UsageCountingMiddleware(
+            $store === null ? new NullUsageCounters() : new RedisUsageCounters($store),
+            UsageCountingMiddleware::routeName($route)
+        );
     }
 
     /**

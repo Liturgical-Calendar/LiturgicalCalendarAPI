@@ -9,6 +9,7 @@ use LiturgicalCalendar\Api\Enum\JsonData;
 use LiturgicalCalendar\Api\Handlers\CalendarHandler;
 use LiturgicalCalendar\Api\Repositories\InstallationRepository;
 use LiturgicalCalendar\Api\Repositories\OutboxRepository;
+use LiturgicalCalendar\Api\Repositories\UsageRepository;
 use LiturgicalCalendar\Api\Router;
 use LiturgicalCalendar\Api\Services\ClientKeys\ClientUsageFlusher;
 use LiturgicalCalendar\Api\Services\ClientKeys\RedisKeyValueStore;
@@ -32,6 +33,7 @@ use LiturgicalCalendar\Api\Services\SourceData\PublishConsumerLoop;
 use LiturgicalCalendar\Api\Services\SourceData\SourceDataPublisherFactory;
 use LiturgicalCalendar\Api\Services\SourceData\SourceDataPublishNotifier;
 use LiturgicalCalendar\Api\Services\SourceTreeGuard;
+use LiturgicalCalendar\Api\Services\Usage\RedisUsageCounters;
 use LiturgicalCalendar\Api\Services\WiderRegionMembershipReconciler;
 use LiturgicalCalendar\Api\Services\WiderRegionMembershipSeeder;
 
@@ -156,7 +158,15 @@ final class JobCatalog
     {
         $store = RedisKeyValueStore::fromEnv();
 
-        return new ClientUsageFlushJob($store === null ? null : new ClientUsageFlusher($store, new InstallationRepository(Connection::getInstance())));
+        if ($store === null) {
+            return new ClientUsageFlushJob(null);
+        }
+        $pdo = Connection::getInstance();
+
+        return new ClientUsageFlushJob(
+            new ClientUsageFlusher($store, new InstallationRepository($pdo)),
+            RedisUsageCounters::flusher($store, new UsageRepository($pdo))
+        );
     }
 
     private static function publishBackstop(): Job

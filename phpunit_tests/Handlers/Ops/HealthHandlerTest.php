@@ -52,6 +52,16 @@ final class HealthHandlerTest extends AbstractHandlerTestCase
         self::assertIsInt($consumer['oldest_pel_idle_seconds']);
     }
 
+    public function testGetReportsWhetherRequestsCanBeCounted(): void
+    {
+        $body = $this->decodeJsonBody(( new HealthHandler() )->handle($this->requestFor('GET', '/health', [], [])));
+
+        self::assertArrayHasKey('api_keys', $body);
+        self::assertIsArray($body['api_keys']);
+        self::assertContains($body['api_keys']['counting'] ?? null, ['ok', 'unavailable']);
+        self::assertSame('ok', $body['status'], 'counting never changes the top-level status');
+    }
+
     /**
      * Both source-data blocks must actually reach the HTTP response.
      *
