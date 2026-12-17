@@ -7,6 +7,9 @@
     "applies_to": {
         "rite": "roman"
     },
+    "excludes": {
+        "national_calendar": "PL"
+    },
     "assertions": [
         {
             "year": 2015,
