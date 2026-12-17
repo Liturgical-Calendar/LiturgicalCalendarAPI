@@ -318,6 +318,35 @@ final class RegionalDataQueueModeTest extends AbstractHandlerTestCase
         self::assertNotSame([], $this->pendingRows());
     }
 
+    /**
+     * A settings history that is still awaiting review is not on disk yet, and the same editor's next save, from a
+     * client that doesn't know of it, must not drop it (#1153).
+     */
+    public function testAPendingSettingsHistorySurvivesTheSameEditorsNextSave(): void
+    {
+        $history = [['until_year' => 2004, 'ascension' => 'SUNDAY']];
+        $patch   = function (array $payload): mixed {
+            $response = ( new RegionalDataHandler(['diocese', 'novara_it'], Rite::AMBROSIAN) )
+                ->handle($this->withOidcUser($this->requestFor('PATCH', '/data/diocese/novara_it', ['Accept-Language' => 'it-IT'], $payload), 'editor-1'));
+            self::assertSame(200, $response->getStatusCode());
+
+            $stmt = Connection::getInstance()->query(
+                "SELECT content FROM sourcedata_change_requests WHERE path NOT LIKE '%/i18n/%' AND review_status = 'submitted'"
+            );
+            self::assertNotFalse($stmt);
+            $contents = $stmt->fetchAll(\PDO::FETCH_COLUMN);
+            self::assertCount(1, $contents);
+            $queued = json_decode((string) $contents[0], true);
+            self::assertIsArray($queued);
+            return $queued['settings_history'] ?? null;
+        };
+
+        self::assertSame($history, $patch(self::diocesanPayload() + ['settings_history' => $history]));
+        self::assertSame($history, $patch(self::diocesanPayload()));
+        self::assertSame([], $patch(self::diocesanPayload() + ['settings_history' => []]));
+        self::assertSame([], $patch(self::diocesanPayload()), 'a pending removal must hold too');
+    }
+
     public function testCreatingAWiderRegionCalendarIsQueued(): void
     {
         // Americas, Asia and Europe are in the tree; Africa is a valid name with no resource.
