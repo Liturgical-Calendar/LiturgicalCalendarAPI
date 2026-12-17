@@ -25,9 +25,12 @@
   audited with the old and new limits
 * **breaking:** rotating an API key that is revoked (already rotated, say) or expired now gets `409`; it used to issue another active key.
   `PATCH /admin/api-keys/{id}` on such a key also gets `409`: its limit governs nothing, and a rotated key's successor holds the limit
+* a rotated key's successor records it in the new `api_keys.rotated_from` (migration `Version20261217130000`). Each entry of `keys` on
+  `GET /admin/applications/{uuid}` now also has `active` (not revoked, not expired) and `rotated_from`, and the owner's key lists have
+  `rotated_from`; the `409` for a revoked or expired key names the successor as the active key whose `rotated_from` is its id
 * with `REQUIRE_API_KEY` on, a request whose project key is refused no longer registers the website of a client key it also carries, so a
   refused request uses none of that client key's registration allowance
-* `GET /admin/applications/{uuid}` now lists the application's `keys` (`id`, `key_prefix`, `name`, `rate_limit_per_hour`)
+* `GET /admin/applications/{uuid}` now lists the application's `keys` (`id`, `key_prefix`, `name`, `rate_limit_per_hour`, `active`, `rotated_from`)
 * `scripts/mint-client-key.php --key=litclient_...` registers an existing client key in another database instead of minting one, and the script now rejects
   unknown arguments and options given without `=value`. `GET /health` answers `503` when `REQUIRE_API_KEY` has an unrecognised value
 * **breaking:** remove the `api_key` query parameter. It put secret keys in addresses and logs; send the key in the

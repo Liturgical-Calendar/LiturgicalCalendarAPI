@@ -372,7 +372,9 @@ per-visitor bucket and, like `Retry-After`, are listed in `Access-Control-Expose
 A request without a key never meets the per-website ceiling; a site that drops the key falls back to the anonymous per-IP limit.
 `GET /health` has its own per-IP allowance (`HEALTH_RATE_LIMIT`, default 600 an hour), independent of `UNAUTHENTICATED_RATE_LIMIT`, so monitors and the deploy check
 neither use up the anonymous allowance nor are refused by it. Each `/health` request queries the database, and the anonymous allowance no longer bounds that load:
-for a tighter bound, set `HEALTH_RATE_LIMIT` lower or limit `/health` upstream.
+for a tighter bound, set `HEALTH_RATE_LIMIT` lower or limit `/health` upstream. Requests from a loopback address skip every rate limit, `HEALTH_RATE_LIMIT`
+included: behind a proxy on the same host with `TRUST_PROXY_HEADERS=false`, all traffic arrives from loopback, so lowering it bounds nothing. There, set
+`TRUST_PROXY_HEADERS=true` (so the client's forwarded address is used) or limit `/health` at the proxy.
 
 **Blocking.** An administrator can block a website, or bulk-block the websites a key registered in a time window (the response to a registration burst), and can
 revoke a key. A blocked website gets `403` on every request from its `Origin` on the key-checked routes, with or without a key. Apart from the `429` of the
