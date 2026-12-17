@@ -1,6 +1,32 @@
 # CHANGELOG
 
 <!--
+## [v6.0](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/releases/tag/v6.0) (unreleased)
+
+* **breaking (when switched on):** `REQUIRE_API_KEY` (default off) requires a key on data requests. A request without
+  one, or with a key that is unknown, revoked or expired, or a client key sent from outside a web page, gets `401` as
+  `application/problem+json`, readable from any page. Calendar subscriptions (ICS), `/schemas` without a key, signed-in
+  writes and preflights stay open, and a key that cannot be checked because the database is down is served. Refused
+  requests use up no rate limit and are not counted. Switched on without a database configured, data requests and
+  `GET /health` get `503`. While it is off, `API_KEY_REQUIRED_FROM` (`YYYY-MM-DD`) adds `Deprecation` and `Sunset` headers with that date to
+  the answers it would refuse, and `DEVELOPER_DASHBOARD_URL` is quoted in the refusals. `GET /health` reports both
+  settings in `api_keys.required` and `api_keys.required_from` (`misconfigured` for a value it cannot read), and the
+  deploy workflow now checks `/health` instead of `/calendars`
+* **breaking:** remove the `api_key` query parameter. It put secret keys in addresses and logs; send the key in the
+  `X-Api-Key` header. A request that still carries the parameter is treated as having no key. The API also no longer
+  writes an `audit_log` row for each request made with a secret key.
+* say whether a request's key is good: the key middlewares now record `valid`, `invalid`, `unverifiable` (the database
+  could not be asked) or `none` on the request. A client key is now accepted only from a browser: `Origin` decides, and
+  without one the `Sec-Fetch-*` headers do (`same-origin` is the API's own site, `navigate` is a link followed), with
+  `Referer` for browsers that send none. When a key's hourly cap for new websites is reached, or a website cannot be
+  recorded, the request is served under the key with no website recorded rather than anonymously.
+* count answered requests per day, caller kind, credential and route in `usage_daily`, with no IP address. A new hourly
+  `api-request-audit-purge` job deletes any `api_request` rows in `audit_log`, so rows written during a rollback are
+  removed automatically after a forward deploy. While the database is down, websites cached as blocked in Redis are
+  still refused.
+-->
+
+<!--
 ## [v5.8](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/releases/tag/v5.8) (unreleased)
 
 * implement `filter` parameter for limited sets of calendar events, see issue [#43](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/issues/43)
@@ -220,18 +246,6 @@
   `GET /health`'s `jobs` block like every other job. `ENGINE_CACHE_MAX_AGE_DAYS=0` disables pruning; an
   invalid value fails the run with a message naming the variable. See `docs/ops/openfga-outbox-runbook.md`,
   "Pruning the engine cache".
-* **breaking:** remove the `api_key` query parameter. It put secret keys in addresses and logs; send the key in the
-  `X-Api-Key` header. A request that still carries the parameter is treated as having no key. The API also no longer
-  writes an `audit_log` row for each request made with a secret key.
-* say whether a request's key is good: the key middlewares now record `valid`, `invalid`, `unverifiable` (the database
-  could not be asked) or `none` on the request. A client key is now accepted only from a browser: `Origin` decides, and
-  without one the `Sec-Fetch-*` headers do (`same-origin` is the API's own site, `navigate` is a link followed), with
-  `Referer` for browsers that send none. When a key's hourly cap for new websites is reached, or a website cannot be
-  recorded, the request is served under the key with no website recorded rather than anonymously.
-* count answered requests per day, caller kind, credential and route in `usage_daily`, with no IP address. A new hourly
-  `api-request-audit-purge` job deletes any `api_request` rows in `audit_log`, so rows written during a rollback are
-  removed automatically after a forward deploy. While the database is down, websites cached as blocked in Redis are
-  still refused.
 -->
 
 ## [v5.7](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/releases/tag/v5.7) (December 15th 2025)

@@ -345,7 +345,8 @@ A program can forge these headers, as it can `Origin`; the limits per IP still h
 
 **Which requests count.** The key is read on `GET`, `HEAD` and `POST` (every `POST` on these routes is a read) on every route except `auth`, `admin`, `applications`,
 `_ops` and `health`. `PUT`, `PATCH` and `DELETE` ignore it. A missing, unknown or revoked key, a request that does not look like it came from a browser, and a `test` key
-when `APP_ENV=production` are all served anonymously, exactly as before: none of these causes an error. A valid key can meet only the per-visitor
+when `APP_ENV=production` are all served anonymously while `REQUIRE_API_KEY` is off, exactly as before: none of these causes an error
+(see "Requiring a key" below). A valid key can meet only the per-visitor
 and per-website limits below (`429`), and any request from a blocked website gets `403`.
 
 **Websites are recorded by host.** For a request with a valid key and a public `Origin`, the API records the website: the `Origin` host, lowercased, converted
@@ -396,6 +397,35 @@ websites (with those seen in the last 30 days), and requests per month split int
 application, website or owner and is served with `Cache-Control: private, max-age=3600`; without a database it answers `503`. `GET /admin/statistics?days=`
 (1 to 365, default 30) is for administrators: requests per application (heaviest first), per client-key component and per route, plus subscriptions, anonymous
 requests and those counted under keys that no longer exist.
+
+## Requiring a key
+
+From v6, a deployment can require a key on data requests by setting `REQUIRE_API_KEY=true` (`1`, `yes` and `on` work too; the default is off).
+Get a key from the developer dashboard:
+
+* a **project key**, secret, for servers and scripts: send it in the `X-Api-Key` header;
+* a **client key**, public, for code running in a web page: send it in the `client_key` query parameter (see above).
+
+With the switch on, every request on the key-checked routes needs one of them, except:
+
+| Request                                                           | Why it stays open                                                      |
+|-------------------------------------------------------------------|------------------------------------------------------------------------|
+| A calendar subscription: `GET` on a calendar route as ICS         | calendar apps cannot send a key; an invalid key sent anyway is ignored |
+| `GET /schemas` without a key                                      | JSON Schema tools fetch these addresses directly                       |
+| `PUT`, `PATCH` and `DELETE` without a key                         | writes need a signed-in user instead, as before                        |
+| `OPTIONS`, `/health`, `/auth`, `/admin`, `/applications`, `/_ops` | they have their own checks                                             |
+
+Anything else without a key, or with a key that is unknown, revoked or expired, or with a client key sent from outside a web page, gets `401` as
+`application/problem+json`, readable from any page. If `DEVELOPER_DASHBOARD_URL` is set, the message ends with "Get a key at" that address.
+A refused request uses up no rate limit and is not counted. Requests from the loopback address need a key like any other.
+A key that cannot be checked because the database is down is served, under the per-IP limit: an outage must not take every consumer down.
+The switch needs a database: switched on without `DB_HOST`, every data request gets `503`, and so does `GET /health`, so a misconfigured deployment is noticed at once.
+
+**Announcing the date.** While the switch is off, `API_KEY_REQUIRED_FROM=YYYY-MM-DD` (midnight UTC) adds `Deprecation: @<Unix time>` and
+`Sunset: <HTTP date>` headers with that date to the answers the switch would refuse, and to no others. Both are listed in `Access-Control-Expose-Headers`.
+
+`GET /health` reports the settings in its `api_keys` block: `required` is `true` or `false`, and `required_from` the date or `null`. A value that
+cannot be read is reported as `misconfigured`, and is treated as off (for the switch) or ignored (for the date).
 
 # Translations
 

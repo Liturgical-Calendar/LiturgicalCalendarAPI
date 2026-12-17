@@ -73,6 +73,98 @@ final class HealthHandlerTest extends AbstractHandlerTestCase
     }
 
     /**
+     * `api_keys.required` and `required_from` say how the switch is configured, `misconfigured` for an unreadable value
+     * (which leaves the switch off and the date ignored), and never change the top-level status.
+     */
+    public function testGetReportsTheKeyRequirement(): void
+    {
+        $cases = [
+            [null, null, false, null],
+            ['true', '2027-03-17', true, '2027-03-17'],
+            [' Yes ', '', true, null],
+            ['0', null, false, null],
+            ['maybe', 'soon', 'misconfigured', 'misconfigured'],
+            ['false', '2027-02-30', false, 'misconfigured'],
+        ];
+
+        foreach ($cases as [$switch, $date, $required, $requiredFrom]) {
+            $body = $this->withKeyEnv(
+                ['REQUIRE_API_KEY' => $switch, 'API_KEY_REQUIRED_FROM' => $date],
+                fn (): array => $this->decodeJsonBody(( new HealthHandler() )->handle($this->requestFor('GET', '/health', [], [])))
+            );
+
+            $label = var_export([$switch, $date], true);
+            self::assertIsArray($body['api_keys'] ?? null, $label);
+            self::assertArrayHasKey('required', $body['api_keys'], $label);
+            self::assertArrayHasKey('required_from', $body['api_keys'], $label);
+            self::assertSame($required, $body['api_keys']['required'], $label);
+            self::assertSame($requiredFrom, $body['api_keys']['required_from'], $label);
+            self::assertSame('ok', $body['status'], 'the switch never changes the top-level status');
+        }
+    }
+
+    /**
+     * The switch on with no database configured refuses every data request with 503, so /health, the deploy check, must
+     * fail too rather than report a deployment that serves nothing as healthy. Off, no database stays a healthy state.
+     */
+    public function testSwitchOnWithoutADatabaseIsDegraded(): void
+    {
+        $dbVars = ['DB_HOST' => null, 'DB_PORT' => null, 'DB_NAME' => null, 'DB_USER' => null, 'DB_PASSWORD' => null];
+
+        $on = $this->withKeyEnv(
+            ['REQUIRE_API_KEY' => 'true'] + $dbVars,
+            fn () => ( new HealthHandler() )->handle($this->requestFor('GET', '/health', [], []))
+        );
+        self::assertSame(503, $on->getStatusCode());
+        $body = $this->decodeJsonBody($on);
+        self::assertSame('degraded', $body['status']);
+        self::assertSame('not_configured', $body['database']);
+        self::assertTrue($body['api_keys']['required']);
+
+        $off = $this->withKeyEnv(
+            ['REQUIRE_API_KEY' => 'false'] + $dbVars,
+            fn () => ( new HealthHandler() )->handle($this->requestFor('GET', '/health', [], []))
+        );
+        self::assertSame(200, $off->getStatusCode());
+        self::assertSame('ok', $this->decodeJsonBody($off)['status']);
+    }
+
+    /**
+     * Run `$fn` with the given variables set (null: unset) in `$_ENV` and the process environment, restoring both after.
+     *
+     * @template T
+     * @param array<string, ?string> $vars
+     * @param callable(): T          $fn
+     * @return T
+     */
+    private function withKeyEnv(array $vars, callable $fn): mixed
+    {
+        $saved = [];
+        foreach ($vars as $name => $value) {
+            $saved[$name] = ['env' => $_ENV[$name] ?? null, 'getenv' => getenv($name)];
+            if ($value === null) {
+                unset($_ENV[$name]);
+                putenv($name);
+            } else {
+                $_ENV[$name] = $value;
+                putenv($name . '=' . $value);
+            }
+        }
+        try {
+            return $fn();
+        } finally {
+            foreach ($saved as $name => $previous) {
+                if ($previous['env'] === null) {
+                    unset($_ENV[$name]);
+                } else {
+                    $_ENV[$name] = $previous['env'];
+                }
+                putenv($previous['getenv'] === false ? $name : $name . '=' . $previous['getenv']);
+            }
+        }
+    }
+
+    /**
      * Both source-data blocks must actually reach the HTTP response.
      *
      * `Health::buildSourceDataWriteModeStatus()` and `buildSourceDataPublisherStatus()` have

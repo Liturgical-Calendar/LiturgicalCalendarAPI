@@ -262,6 +262,12 @@ class ClientKeyMiddleware implements MiddlewareInterface
         }
     }
 
+    /** Forget that a database failure was logged (tests only). */
+    public static function resetLoggedState(): void
+    {
+        self::$dbFailureLogged = false;
+    }
+
     /** Database failures fail open: log once per process (key prefix only) and serve the request. */
     private function logDbFailure(\PDOException $e, ?string $plainKey): void
     {

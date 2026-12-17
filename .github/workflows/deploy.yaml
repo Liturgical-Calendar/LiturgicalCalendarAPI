@@ -440,10 +440,11 @@ jobs:
         env:
           BASE: ${{ vars.VPS_APP_BASE_URL }}
           SUBDIR: ${{ steps.params.outputs.deploy_subdir }}
+        # /health needs no key (REQUIRE_API_KEY may be on) and answers 503 when Postgres is unreachable.
         run: |
           set -euo pipefail
           curl -fsS --retry 3 --retry-delay 5 --max-time 10 \
-            "${BASE%/}/${SUBDIR}/calendars" -o /dev/null
+            "${BASE%/}/${SUBDIR}/health" -o /dev/null
 
       - name: Clean up SSH key
         if: always() && steps.shape.outputs.skip != 'true'
