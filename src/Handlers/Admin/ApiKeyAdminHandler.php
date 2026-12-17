@@ -92,6 +92,9 @@ final class ApiKeyAdminHandler extends AbstractHandler
         if (!is_int($limit) || $limit < 1) {
             throw new UnprocessableContentException('"rate_limit" must be an integer of at least 1');
         }
+        if ($limit > 2147483647) {
+            throw new UnprocessableContentException('"rate_limit" may be at most 2147483647');
+        }
 
         $oldLimit = $old['rate_limit_per_hour'] ?? null;
         $this->keys()->transactional(function () use ($id, $limit, $oldLimit, $adminId): void {

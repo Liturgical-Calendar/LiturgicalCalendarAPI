@@ -74,7 +74,7 @@ final class HealthHandlerTest extends AbstractHandlerTestCase
 
     /**
      * `api_keys.required` and `required_from` say how the switch is configured, `misconfigured` for an unreadable value
-     * (which leaves the switch off and the date ignored), and never change the top-level status.
+     * (which leaves the switch off and the date ignored); an unreadable switch makes the status degraded, nothing else changes it.
      */
     public function testGetReportsTheKeyRequirement(): void
     {
@@ -99,7 +99,7 @@ final class HealthHandlerTest extends AbstractHandlerTestCase
             self::assertArrayHasKey('required_from', $body['api_keys'], $label);
             self::assertSame($required, $body['api_keys']['required'], $label);
             self::assertSame($requiredFrom, $body['api_keys']['required_from'], $label);
-            self::assertSame('ok', $body['status'], 'the switch never changes the top-level status');
+            self::assertSame($required === 'misconfigured' ? 'degraded' : 'ok', $body['status'], 'only an unreadable switch changes the top-level status');
         }
     }
 
@@ -127,6 +127,18 @@ final class HealthHandlerTest extends AbstractHandlerTestCase
         );
         self::assertSame(200, $off->getStatusCode());
         self::assertSame('ok', $this->decodeJsonBody($off)['status']);
+    }
+
+    public function testMisconfiguredSwitchIsDegraded(): void
+    {
+        $response = $this->withKeyEnv(
+            ['REQUIRE_API_KEY' => 'maybe'],
+            fn () => ( new HealthHandler() )->handle($this->requestFor('GET', '/health', [], []))
+        );
+        self::assertSame(503, $response->getStatusCode());
+        $body = $this->decodeJsonBody($response);
+        self::assertSame('degraded', $body['status']);
+        self::assertSame('misconfigured', $body['api_keys']['required']);
     }
 
     /**

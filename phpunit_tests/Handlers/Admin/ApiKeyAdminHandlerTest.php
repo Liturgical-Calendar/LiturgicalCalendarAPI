@@ -111,6 +111,16 @@ final class ApiKeyAdminHandlerTest extends AbstractHandlerTestCase
         }
     }
 
+    public function testLimitBeyondTheColumnMaximumIs422(): void
+    {
+        try {
+            $this->patch($this->keyId, ['rate_limit' => 2147483648]);
+            self::fail('expected 422');
+        } catch (UnprocessableContentException) {
+            self::assertSame(100, $this->storedLimit());
+        }
+    }
+
     public function testMissingLimitIs422(): void
     {
         $this->expectException(UnprocessableContentException::class);

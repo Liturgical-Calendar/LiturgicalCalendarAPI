@@ -87,6 +87,10 @@ final class HealthHandler extends AbstractHandler
         if ($required === true && $dbStatus === 'not_configured') {
             $overall = 'degraded';
         }
+        // An unreadable switch leaves the data open by accident: a release that meant to close it must be noticed.
+        if ($required === RequireKeyMiddleware::MISCONFIGURED) {
+            $overall = 'degraded';
+        }
 
         $outbox = Health::buildOutboxStats();
         $result = [

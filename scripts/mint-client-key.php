@@ -42,12 +42,23 @@ Dotenv::createImmutable(
     false
 )->safeLoad();
 
-$args = [];
+// Strict parsing, before anything else runs: an ignored `--key VALUE` would silently mint a new key. Only the option
+// name is ever echoed, never its argument (which might be the key).
+$valueOptions = ['component', 'version', 'notes', 'key'];
+$flagOptions  = ['test'];
+$args         = [];
 foreach (array_slice($argv, 1) as $arg) {
-    if (preg_match('/^--([a-z-]+)=(.*)$/', $arg, $m)) {
+    if (preg_match('/^--([a-z-]+)=(.*)$/s', $arg, $m) && in_array($m[1], $valueOptions, true)) {
         $args[$m[1]] = $m[2];
+    } elseif (in_array($arg, $flagOptions, true) === false && preg_match('/^--([a-z-]+)$/', $arg, $m) && in_array($m[1], $valueOptions, true)) {
+        fwrite(STDERR, "Error: --{$m[1]} needs a value, written --{$m[1]}=VALUE.\n" . $usage);
+        exit(1);
     } elseif ($arg === '--test') {
         $args['test'] = '1';
+    } else {
+        $name = preg_match('/^(--[a-z-]+)/', $arg, $m) === 1 ? $m[1] : null;
+        fwrite(STDERR, 'Error: unknown or malformed argument' . ( $name !== null ? " (option {$name})" : '' ) . ".\n" . $usage);
+        exit(1);
     }
 }
 
