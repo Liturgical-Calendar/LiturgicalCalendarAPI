@@ -339,7 +339,9 @@ in addresses and logs, so it is now ignored. Send secret keys in the `X-Api-Key`
 `Sec-Fetch-Site: same-origin` is the API's own website (configured with `API_PROTOCOL`, `API_HOST` and `API_PORT`), and is recorded like any other website;
 `Sec-Fetch-Mode: navigate` (somebody followed a link, such as an "Open in API" button) is accepted under the key with no website recorded; a browser that sends no
 `Sec-Fetch-*` headers at all is accepted when its `Referer` names the API's own website. Anything else, including an `Origin` of `null`, is not a browser request for this purpose,
-and its client key counts as invalid. A program can forge these headers, as it can `Origin`; the limits per IP still hold.
+and its client key counts as invalid. A navigation from a page on the API's own host (`Sec-Fetch-Site: same-origin`) is recorded under that host's website, like other
+same-origin requests; only cross-site navigations are recorded with no website. The WebSocket test server's requests are counted as `system` when it has a key.
+A program can forge these headers, as it can `Origin`; the limits per IP still hold.
 
 **Which requests count.** The key is read on `GET`, `HEAD` and `POST` (every `POST` on these routes is a read) on every route except `auth`, `admin`, `applications`,
 `_ops` and `health`. `PUT`, `PATCH` and `DELETE` ignore it. A missing, unknown or revoked key, a request that does not look like it came from a browser, and a `test` key

@@ -1271,8 +1271,8 @@ class Router
      */
     private function pipeKeyMiddlewares(MiddlewarePipeline $pipeline, string $route): void
     {
-        // One store for the request, connecting on its first command: a request with no public Origin and no
-        // client key never reaches Redis, and a failed connect is not retried within the request.
+        // One store for the request, connecting on its first command. Every public request opens it, to be
+        // counted; a failed connect is not retried within the request.
         $clientKeyStore = RedisKeyValueStore::lazyFromEnv();
         try {
             $apiKeyMiddleware    = ApiKeyMiddleware::fromEnv();
