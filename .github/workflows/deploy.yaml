@@ -452,17 +452,25 @@ jobs:
           jq -r '"api_keys.required=\(.api_keys.required) api_keys.required_from=\(.api_keys.required_from)"' health.json \
             || echo "::warning::Could not read api_keys from /health"
           rm -f health.json
-          status=000
+          # curl writes %{http_code} even when the transfer fails, so a status counts only when curl itself succeeded.
+          up=false
           for attempt in 1 2 3 4; do
-            status=$(curl -sS --max-time 10 -o /dev/null -w '%{http_code}' "${BASE%/}/${SUBDIR}/schemas" || true)
-            case "$status" in
-              200) break ;;
-              429) echo "::warning::/schemas answered 429: the anonymous rate limit for this runner is used up, but the API is up"; break ;;
-            esac
+            rc=0
+            status=$(curl -sS --max-time 10 -o /dev/null -w '%{http_code}' "${BASE%/}/${SUBDIR}/schemas") || rc=$?
+            if [ "$rc" -eq 0 ] && [ "$status" = 200 ]; then
+              up=true
+              break
+            fi
+            if [ "$rc" -eq 0 ] && [ "$status" = 429 ]; then
+              echo "::warning::/schemas answered 429: the anonymous rate limit for this runner is used up, but the API is up"
+              up=true
+              break
+            fi
+            echo "::warning::/schemas attempt ${attempt}: curl exit ${rc}, HTTP ${status}"
             if [ "$attempt" -lt 4 ]; then sleep 5; fi
           done
-          if [ "$status" != 200 ] && [ "$status" != 429 ]; then
-            echo "::error::/schemas answered ${status}"
+          if [ "$up" != true ]; then
+            echo "::error::/schemas did not answer 200 (or 429) with a complete transfer after 4 attempts"
             exit 1
           fi
 
