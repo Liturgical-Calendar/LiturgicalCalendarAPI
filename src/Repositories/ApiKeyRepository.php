@@ -15,7 +15,14 @@ use PDO;
  */
 class ApiKeyRepository
 {
+    use TransactionalTrait;
+
     private PDO $db;
+
+    /**
+     * The hourly limit a key gets when none is asked for, and the most a developer may choose.
+     */
+    public const DEFAULT_RATE_LIMIT = 1000;
 
     /**
      * API key prefix for identification.
@@ -30,6 +37,21 @@ class ApiKeyRepository
     public function __construct(?PDO $db = null)
     {
         $this->db = $db ?? Connection::getInstance();
+    }
+
+    /**
+     * The `API_KEY_DEFAULT_RATE_LIMIT` setting: both the limit a new key gets and the most a developer may choose
+     * (only administrators go higher). A value that is not a number, or is below 1, means 1000.
+     */
+    public static function maxDeveloperRateLimit(): int
+    {
+        $env = $_ENV['API_KEY_DEFAULT_RATE_LIMIT'] ?? null;
+        if (!is_numeric($env)) {
+            return self::DEFAULT_RATE_LIMIT;
+        }
+        $limit = (int) $env;
+
+        return $limit < 1 ? self::DEFAULT_RATE_LIMIT : $limit;
     }
 
     /**
@@ -199,6 +221,22 @@ class ApiKeyRepository
         $result = $stmt->fetch();
 
         return is_array($result) ? $result : null;
+    }
+
+    /**
+     * Set a key's hourly limit. Administrators only: the caller checks that, and writes the audit row in the same
+     * transaction.
+     *
+     * @param string $keyId Key UUID
+     * @param int $perHour New limit per hour
+     * @return bool True if the key exists
+     */
+    public function setRateLimit(string $keyId, int $perHour): bool
+    {
+        $stmt = $this->db->prepare('UPDATE api_keys SET rate_limit_per_hour = :limit WHERE id = :id');
+        $stmt->execute(['limit' => $perHour, 'id' => $keyId]);
+
+        return $stmt->rowCount() > 0;
     }
 
     /**

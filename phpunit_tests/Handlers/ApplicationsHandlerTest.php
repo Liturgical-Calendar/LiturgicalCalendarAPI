@@ -150,4 +150,49 @@ final class ApplicationsHandlerTest extends AbstractHandlerTestCase
         self::assertCount(1, $body['keys']);
         self::assertSame('k1', $body['keys'][0]['name']);
     }
+
+    private function approvedAppId(): string
+    {
+        $appRepo = new ApplicationRepository(self::$pdo);
+        $row     = $appRepo->create('dev-user-1', 'X');
+        /** @var string $appId */
+        $appId = $row['id'];
+        $appRepo->approveApplication($appId, 'admin');
+
+        return $appId;
+    }
+
+    /**
+     * @param array<string, mixed> $body
+     */
+    private function createKey(string $appId, array $body): \Psr\Http\Message\ResponseInterface
+    {
+        return ( new ApplicationsHandler() )->handle(
+            $this->requestFor('POST', '/applications/' . $appId . '/keys', [], $body)
+                ->withAttribute('oidc_user', $this->devUser())
+        );
+    }
+
+    public function testNewKeyWithoutALimitGets1000(): void
+    {
+        $response = $this->createKey($this->approvedAppId(), ['name' => 'k']);
+
+        self::assertSame(201, $response->getStatusCode());
+        self::assertSame(1000, $this->decodeJsonBody($response)['record']['rate_limit_per_hour']);
+    }
+
+    public function testDeveloperMayChooseUpToTheCap(): void
+    {
+        $response = $this->createKey($this->approvedAppId(), ['name' => 'k', 'rate_limit' => 1000]);
+
+        self::assertSame(201, $response->getStatusCode());
+        self::assertSame(1000, $this->decodeJsonBody($response)['record']['rate_limit_per_hour']);
+    }
+
+    public function testDeveloperCannotExceedTheCap(): void
+    {
+        $this->expectException(ValidationException::class);
+        $this->expectExceptionMessage('rate_limit may be at most 1000; ask an administrator for more');
+        $this->createKey($this->approvedAppId(), ['name' => 'k', 'rate_limit' => 1001]);
+    }
 }

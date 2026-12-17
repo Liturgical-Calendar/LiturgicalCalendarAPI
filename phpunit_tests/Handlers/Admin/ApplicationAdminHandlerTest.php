@@ -144,6 +144,26 @@ final class ApplicationAdminHandlerTest extends AbstractHandlerTestCase
         self::assertSame('X', $body['name']);
     }
 
+    public function testGetApplicationListsItsKeysWithoutSecrets(): void
+    {
+        $repo = new ApplicationRepository(self::$pdo);
+        $row  = $repo->create('user-1', 'X');
+        /** @var string $id */
+        $id        = $row['id'];
+        $generated = ( new \LiturgicalCalendar\Api\Repositories\ApiKeyRepository(self::$pdo) )->generate($id, 'my key', 'read', 250);
+
+        $response = ( new ApplicationAdminHandler() )->handle(
+            $this->withOidcUser($this->requestFor('GET', '/admin/applications/' . $id))
+        );
+
+        $body = $this->decodeJsonBody($response);
+        self::assertCount(1, $body['keys']);
+        self::assertSame(['id', 'key_prefix', 'name', 'rate_limit_per_hour'], array_keys($body['keys'][0]));
+        self::assertSame('my key', $body['keys'][0]['name']);
+        self::assertSame(250, $body['keys'][0]['rate_limit_per_hour']);
+        self::assertStringNotContainsString($generated['key'], (string) $response->getBody());
+    }
+
     public function testGetApplicationByBadUuidIsValidationError(): void
     {
         $this->expectException(ValidationException::class);

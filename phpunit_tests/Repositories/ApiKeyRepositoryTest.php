@@ -292,4 +292,52 @@ final class ApiKeyRepositoryTest extends RepositoryTestCase
 
         self::assertSame([], $this->repo->getUsageStats('00000000-0000-0000-0000-000000000000'));
     }
+
+    public function testSetRateLimitUpdatesTheKey(): void
+    {
+        $generated = $this->repo->generate($this->appId, 'k', 'read', 100);
+        /** @var string $id */
+        $id = $generated['record']['id'];
+
+        self::assertTrue($this->repo->setRateLimit($id, 5000));
+        $row = $this->repo->getById($id);
+        self::assertNotNull($row);
+        self::assertSame(5000, $row['rate_limit_per_hour']);
+        self::assertFalse($this->repo->setRateLimit('00000000-0000-0000-0000-000000000000', 5000));
+    }
+
+    public function testRotateKeepsALimitAdministratorsRaisedAboveTheCap(): void
+    {
+        $generated = $this->repo->generate($this->appId, 'k', 'read', 100);
+        /** @var string $id */
+        $id = $generated['record']['id'];
+        $this->repo->setRateLimit($id, 5000);
+
+        $rotated = $this->repo->rotate($id, $this->ownerUserId);
+
+        self::assertNotNull($rotated);
+        self::assertIsArray($rotated['record']);
+        self::assertSame(5000, $rotated['record']['rate_limit_per_hour']);
+    }
+
+    public function testMaxDeveloperRateLimitReadsTheSettingAndFallsBackTo1000(): void
+    {
+        $saved = $_ENV['API_KEY_DEFAULT_RATE_LIMIT'] ?? null;
+        try {
+            unset($_ENV['API_KEY_DEFAULT_RATE_LIMIT']);
+            self::assertSame(1000, ApiKeyRepository::maxDeveloperRateLimit());
+            $_ENV['API_KEY_DEFAULT_RATE_LIMIT'] = '250';
+            self::assertSame(250, ApiKeyRepository::maxDeveloperRateLimit());
+            $_ENV['API_KEY_DEFAULT_RATE_LIMIT'] = '0';
+            self::assertSame(1000, ApiKeyRepository::maxDeveloperRateLimit());
+            $_ENV['API_KEY_DEFAULT_RATE_LIMIT'] = 'lots';
+            self::assertSame(1000, ApiKeyRepository::maxDeveloperRateLimit());
+        } finally {
+            if ($saved === null) {
+                unset($_ENV['API_KEY_DEFAULT_RATE_LIMIT']);
+            } else {
+                $_ENV['API_KEY_DEFAULT_RATE_LIMIT'] = $saved;
+            }
+        }
+    }
 }

@@ -16,6 +16,7 @@ use LiturgicalCalendar\Api\Http\Exception\NotFoundException;
 use LiturgicalCalendar\Api\Http\Exception\UnauthorizedException;
 use LiturgicalCalendar\Api\Http\Logs\LoggerFactory;
 use LiturgicalCalendar\Api\Http\Middleware\OidcAuthMiddleware;
+use LiturgicalCalendar\Api\Repositories\ApiKeyRepository;
 use LiturgicalCalendar\Api\Repositories\ApplicationRepository;
 use LiturgicalCalendar\Api\Services\ZitadelService;
 use Psr\Http\Message\ResponseInterface;
@@ -28,7 +29,7 @@ use Psr\Log\LoggerInterface;
  * Handles admin operations for application management:
  * - GET /admin/applications - List all applications (optional status filter)
  * - GET /admin/applications/pending - List pending applications
- * - GET /admin/applications/{uuid} - Get single application details
+ * - GET /admin/applications/{uuid} - Get single application details, with its keys (id, prefix, name, limit)
  * - POST /admin/applications/{uuid}/approve - Approve an application
  * - POST /admin/applications/{uuid}/reject - Reject an application
  * - POST /admin/applications/{uuid}/revoke - Revoke an approved application
@@ -38,6 +39,7 @@ use Psr\Log\LoggerInterface;
 final class ApplicationAdminHandler extends AbstractHandler
 {
     private ?ApplicationRepository $repository = null;
+    private ?ApiKeyRepository $keyRepository   = null;
     private LoggerInterface $logger;
 
     public function __construct()
@@ -50,6 +52,11 @@ final class ApplicationAdminHandler extends AbstractHandler
         $this->allowCredentials           = true;
 
         $this->logger = LoggerFactory::create('admin', null, 30, false, true, false);
+    }
+
+    private function getKeyRepository(): ApiKeyRepository
+    {
+        return $this->keyRepository ??= new ApiKeyRepository();
     }
 
     private function getRepository(): ApplicationRepository
@@ -317,6 +324,16 @@ final class ApplicationAdminHandler extends AbstractHandler
         // Add uuid alias
         if (isset($application['id']) && is_string($application['id'])) {
             $application['uuid'] = $application['id'];
+            // The keys' ids, so that an administrator can find the one to PATCH /admin/api-keys/{id}.
+            $application['keys'] = array_map(
+                static fn (array $key): array => [
+                    'id'                  => $key['id'],
+                    'key_prefix'          => $key['key_prefix'],
+                    'name'                => $key['name'],
+                    'rate_limit_per_hour' => $key['rate_limit_per_hour'],
+                ],
+                $this->getKeyRepository()->getByApplication($application['id'])
+            );
         }
 
         return $this->encodeResponseBody($response, $application);

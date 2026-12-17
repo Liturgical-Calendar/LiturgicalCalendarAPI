@@ -32,6 +32,7 @@ use LiturgicalCalendar\Api\Handlers\Auth\AccessRequestHandler;
 use LiturgicalCalendar\Api\Handlers\Auth\EmailVerificationHandler;
 use LiturgicalCalendar\Api\Handlers\Admin\AccessRequestAdminHandler;
 use LiturgicalCalendar\Api\Handlers\Admin\ApplicationAdminHandler;
+use LiturgicalCalendar\Api\Handlers\Admin\ApiKeyAdminHandler;
 use LiturgicalCalendar\Api\Handlers\Admin\ClientKeyAdminHandler;
 use LiturgicalCalendar\Api\Handlers\Admin\InstallationAdminHandler;
 use LiturgicalCalendar\Api\Handlers\Admin\StatisticsAdminHandler;
@@ -729,6 +730,10 @@ class Router
                         // POST /admin/client-keys/{id}/revoke      - Revoke a key
                         // GET  /admin/client-keys/{id}/usage       - Daily counts summed over its websites
                         $this->handler = new ClientKeyAdminHandler();
+                    } elseif ($adminRoute === 'api-keys') {
+                        // Developer API keys: limits above the developer cap
+                        // PATCH /admin/api-keys/{id} - Set a key's rate_limit (administrators only)
+                        $this->handler = new ApiKeyAdminHandler();
                     } elseif ($adminRoute === 'installations') {
                         // Websites recorded by client keys (#1090)
                         // GET  /admin/installations                - List websites

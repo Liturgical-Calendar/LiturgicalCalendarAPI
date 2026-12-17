@@ -5193,7 +5193,7 @@
         ],
         "summary": "Get single application details",
         "operationId": "adminGetApplication",
-        "description": "Get details of a specific application. Requires admin role.",
+        "description": "Get details of a specific application, with its keys (id, prefix, name, hourly limit; never the key or its hash). Requires admin role.",
         "parameters": [
           {
             "name": "uuid",
@@ -5212,7 +5212,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Application"
+                  "$ref": "#/components/schemas/AdminApplicationDetail"
                 }
               }
             }
@@ -5764,6 +5764,70 @@
           },
           "409": {
             "description": "Conflict: The row is not in failed_terminal state"
+          }
+        }
+      }
+    },
+    "/admin/api-keys/{id}": {
+      "patch": {
+        "tags": [
+          "Admin - Applications"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "CookieAuth": []
+          }
+        ],
+        "summary": "Set an API key's hourly limit",
+        "operationId": "adminSetApiKeyRateLimit",
+        "description": "Developers may choose a limit of at most `API_KEY_DEFAULT_RATE_LIMIT` (1000 unless the setting says otherwise) for their keys; only an administrator can set a higher one, here, with no upper bound. Rotating a key keeps its limit, even one above that cap. Find the key's id in `keys` on `GET /admin/applications/{uuid}`. Requires admin role. The change is recorded in the audit log with the old and new limits (never the key itself).",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "API key UUID",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiKeyRateLimitRequestBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK: the key with its new limit (never its hash)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminApiKey"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden403"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound404"
+          },
+          "422": {
+            "$ref": "#/components/responses/UnprocessableEntity422"
           }
         }
       }
@@ -18728,6 +18792,132 @@
         ],
         "additionalProperties": false
       },
+      "ApiKeyRateLimitRequestBody": {
+        "type": "object",
+        "properties": {
+          "rate_limit": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Requests per hour. Must be a JSON integer; a string, float or boolean is refused."
+          }
+        },
+        "required": [
+          "rate_limit"
+        ],
+        "additionalProperties": false
+      },
+      "AdminApiKey": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "application_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "key_prefix": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "read",
+              "write"
+            ]
+          },
+          "rate_limit_per_hour": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "last_used_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "application_id",
+          "key_prefix",
+          "scope",
+          "rate_limit_per_hour",
+          "is_active",
+          "created_at"
+        ],
+        "additionalProperties": false
+      },
+      "AdminApplicationKey": {
+        "type": "object",
+        "description": "A key as listed on an application: enough to find the id for PATCH /admin/api-keys/{id}",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "key_prefix": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rate_limit_per_hour": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "key_prefix",
+          "name",
+          "rate_limit_per_hour"
+        ],
+        "additionalProperties": false
+      },
+      "AdminApplicationDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Application"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "keys": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/AdminApplicationKey"
+                }
+              }
+            }
+          }
+        ],
+        "unevaluatedProperties": false
+      },
       "AdminApplicationsResponse": {
         "type": "object",
         "properties": {
@@ -18958,7 +19148,8 @@
           },
           "rate_limit": {
             "type": "integer",
-            "description": "Rate limit per minute",
+            "description": "Rate limit per hour. At most API_KEY_DEFAULT_RATE_LIMIT (1000 unless set otherwise); a larger value is refused with 400 and only an administrator can raise it (PATCH /admin/api-keys/{id}).",
+            "minimum": 1,
             "default": 1000
           },
           "expires_at": {
