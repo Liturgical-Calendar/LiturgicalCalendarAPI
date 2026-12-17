@@ -700,7 +700,7 @@ final class CheckableInventory
 
             // No expectation on the i18n folder: a wider region's declared `locales` are scanned from that
             // very folder (see CalendarMetadataProvider::buildWiderRegionData()), so the comparison could
-            // only ever pass. The lectionary folder is a different matter — it is measured against them.
+            // only ever pass. The lectionary folder is a different matter: see widerRegionLectionaryLocales().
             $items[] = new CheckableItem(
                 "widerregion:roman:{$name}:i18n",
                 'folder',
@@ -719,7 +719,7 @@ final class CheckableInventory
                 "Wider region lectionary structure: {$name}",
                 LitSchema::LECTIONARY,
                 strtr(JsonData::WIDER_REGION_LECTIONARY_FOLDER->path(), ['{wider_region}' => $name]),
-                $region->locales
+                self::widerRegionLectionaryLocales($region->id, $region->locales)
             );
 
             if (null !== $lectionary) {
@@ -728,6 +728,35 @@ final class CheckableInventory
         }
 
         return $items;
+    }
+
+    /**
+     * The locales a wider region's lectionary folder should have a file for.
+     *
+     * Not every locale the region declares: its i18n folder names the region's celebrations in the language of
+     * any nation that may join it, while its readings are only ever served to the national calendars that do.
+     * So a locale is expected when one of those calendars declares it, and when its language has a lectionary
+     * at all: without one, none of the calendar's other readings can be given either (Polish, for now).
+     *
+     * @param string[] $regionLocales
+     * @return list<string>
+     */
+    private static function widerRegionLectionaryLocales(string $regionId, array $regionLocales): array
+    {
+        $served = [];
+        foreach (self::metadata()->national_calendars as $nation) {
+            if (in_array($regionId, $nation->wider_regions, true)) {
+                $served = [...$served, ...$nation->locales];
+            }
+        }
+
+        $lectionaryFolder = JsonData::LECTIONARY_SAINTS_FOLDER->path();
+
+        return array_values(array_filter(
+            $regionLocales,
+            static fn (string $locale): bool => in_array($locale, $served, true)
+                && is_file("{$lectionaryFolder}/" . strtok($locale, '_') . '.json')
+        ));
     }
 
     /**

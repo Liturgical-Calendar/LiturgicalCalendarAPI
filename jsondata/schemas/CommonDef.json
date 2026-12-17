@@ -8244,9 +8244,13 @@
             "minLength": 2,
             "maxLength": 2,
             "enum": [
+                "CA",
+                "FR",
+                "HR",
                 "IT",
-                "US",
                 "NL",
+                "PL",
+                "US",
                 "VA"
             ]
         },
