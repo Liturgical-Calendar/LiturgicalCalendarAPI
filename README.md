@@ -363,7 +363,7 @@ beyond that the request is still served under the key, with no website recorded,
 | `HEALTH_RATE_LIMIT`           | each IP address, for `GET /health` (a separate bucket)                                                                           | 600                 |
 | `CLIENT_KEY_PER_IP_LIMIT`     | each IP address, with a valid client key (a separate bucket)                                                                     | 300                 |
 | `SUBSCRIPTION_RATE_LIMIT`     | each IP address, for calendar subscriptions (ICS), without a key                                                                 | 300                 |
-| `CLIENT_KEY_PER_SITE_LIMIT`   | each website, requests with a valid key only                                                                                     | 20000 (needs Redis) |
+| `CLIENT_KEY_PER_SITE_LIMIT`   | each website, requests with a valid key only                                                                                     | 5000 (needs Redis)  |
 | `CLIENT_KEY_REGISTRATION_CAP` | new websites one key may register                                                                                                | 200                 |
 | `API_KEY_DEFAULT_RATE_LIMIT`  | each project key: the default, and the most a developer may choose; administrators raise a key with `PATCH /admin/api-keys/{id}` | 1000                |
 

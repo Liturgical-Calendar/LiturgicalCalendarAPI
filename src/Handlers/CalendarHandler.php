@@ -209,6 +209,15 @@ final class CalendarHandler extends AbstractHandler
     private array $requestHeaders = [];
 
     /**
+     * Cache-Control for successful calendar answers (200 and 304), never for errors.
+     *
+     * `private` because metadata.request_headers echoes Origin and X-Requested-With, which
+     * `Vary: Accept, Accept-Language` does not cover: a shared cache must not hand one caller's
+     * echoed headers to another. A browser may keep it for a day, then revalidates with the ETag.
+     */
+    private const CACHE_CONTROL = 'private, max-age=86400';
+
+    /**
      * The following schemas for ordinal spellouts have been taken from
      * https://www.saxonica.com/html/documentation12/localization/ICU-numbers-and-dates/ICU-numbering.html
      *
@@ -5863,6 +5872,7 @@ final class CalendarHandler extends AbstractHandler
                                   ->withHeader('X-LitCal-Endtime', $this->endTime . '')
                                   ->withHeader('X-LitCal-Executiontime', $executionTime . '')
                                   ->withHeader('Etag', $etag)
+                                  ->withHeader('Cache-Control', self::CACHE_CONTROL)
                                   ->withHeader('Vary', 'Accept, Accept-Language');
 
         if (self::ifNoneMatchSatisfiedBy($request->getHeaderLine('If-None-Match'), $responseHash)) {
@@ -6416,6 +6426,7 @@ final class CalendarHandler extends AbstractHandler
                 ->withHeader('X-LitCal-Endtime', $this->endTime . '')
                 ->withHeader('X-LitCal-Executiontime', $executionTime . '')
                 ->withHeader('Etag', $etag)
+                ->withHeader('Cache-Control', self::CACHE_CONTROL)
                 ->withHeader('Vary', 'Accept, Accept-Language');
 
             if (self::ifNoneMatchSatisfiedBy($request->getHeaderLine('If-None-Match'), $responseHash)) {

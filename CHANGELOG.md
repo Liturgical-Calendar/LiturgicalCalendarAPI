@@ -21,6 +21,9 @@
   `GET /admin/statistics?days=` (administrators: requests per application, per client-key component and per route)
 * **breaking:** a developer may set a key's `rate_limit` at most to `API_KEY_DEFAULT_RATE_LIMIT`; a larger value is refused with `400` "rate_limit may be at
   most …". `API_KEY_DEFAULT_RATE_LIMIT` now defaults to 1000 (it was 100). A deployment that still sets it to 100 explicitly caps every developer at 100
+* **behaviour change:** the default per-website ceiling for client keys, `CLIENT_KEY_PER_SITE_LIMIT`, is now 5000 requests an hour (it was 20000).
+  Websites should rely on browser caching (calendar answers now carry `Cache-Control: private, max-age=86400`), and 5000 still leaves room for
+  busy sites; a deployment can set the variable higher
 * add `PATCH /admin/api-keys/{id}` (body `{"rate_limit": n}`, administrators only, up to 2147483647) to raise a key above the developer cap; the change is
   audited with the old and new limits
 * **breaking:** rotating an API key that is revoked (already rotated, say) or expired now gets `409`; it used to issue another active key.
