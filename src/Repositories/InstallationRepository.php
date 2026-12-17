@@ -95,7 +95,8 @@ class InstallationRepository
         $stmt = $this->db->prepare(
             "WITH touched AS (
                  UPDATE installations SET last_seen_at = now(), last_client_key_id = CAST(:key_id AS uuid)
-                 WHERE id = CAST(:id AS uuid) AND last_seen_at < now() - interval '1 minute'
+                 WHERE id = CAST(:id AS uuid)
+                   AND (last_seen_at < now() - interval '1 minute' OR last_client_key_id IS DISTINCT FROM CAST(:key_id AS uuid))
                  RETURNING id
              )
              INSERT INTO installation_client_keys (installation_id, client_key_id)
@@ -372,6 +373,31 @@ class InstallationRepository
     {
         $days = max(1, min(365, $days));
 
+        // One snapshot for both reads, so the totals and the components agree; join the caller's transaction if it has one.
+        $own = !$this->db->inTransaction();
+        if ($own) {
+            $this->db->beginTransaction();
+            $this->db->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
+        }
+        try {
+            return $this->summaryWithin($days);
+        } finally {
+            if ($own && $this->db->inTransaction()) {
+                $this->db->rollBack();
+            }
+        }
+    }
+
+    /**
+     * @return array{
+     *     days: int,
+     *     since: string,
+     *     totals: array{websites: int, blocked_websites: int, new_websites: int, active_websites: int, requests: int},
+     *     components: list<array{component: string, active_keys: int, versions: list<string>, websites: int, active_websites: int, new_websites: int, requests: int}>
+     * }
+     */
+    private function summaryWithin(int $days): array
+    {
         $totals = $this->db->prepare(
             'WITH day0 AS (SELECT ' . self::WINDOW_START . ' AS since),
              win AS (SELECT since, since::timestamp AT TIME ZONE \'UTC\' AS since_at FROM day0)

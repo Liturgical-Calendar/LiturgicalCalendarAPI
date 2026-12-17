@@ -82,6 +82,36 @@ final class InstallationRepositoryTest extends RepositoryTestCase
         self::assertSame($pinned, $this->lastSeen($r['id']));
     }
 
+    public function testTouchRecordsAKeyChangeWithinTheSameMinute(): void
+    {
+        $o    = $this->origin('https://a.example.org');
+        $r    = $this->repo->findOrRegister($o, $this->keyId, 10);
+        $keyB = $this->mintKey('other');
+        self::assertNotNull($r);
+
+        self::$pdo->exec("UPDATE installations SET last_seen_at = now() - interval '10 seconds'");
+        $this->repo->touch($r['id'], $o, $keyB);
+
+        $stmt = self::$pdo->prepare('SELECT last_client_key_id FROM installations WHERE id = :id');
+        $stmt->execute(['id' => $r['id']]);
+        self::assertSame($keyB, $stmt->fetchColumn());
+        $seen = self::$pdo->prepare('SELECT COUNT(*) FROM installation_client_keys WHERE installation_id = :id AND client_key_id = :k');
+        $seen->execute(['id' => $r['id'], 'k' => $keyB]);
+        self::assertSame(1, (int) $seen->fetchColumn());
+    }
+
+    public function testTouchWithTheSameKeyStaysThrottled(): void
+    {
+        $o = $this->origin('https://a.example.org');
+        $r = $this->repo->findOrRegister($o, $this->keyId, 10);
+        self::assertNotNull($r);
+
+        self::$pdo->exec("UPDATE installations SET last_seen_at = now() - interval '10 seconds'");
+        $pinned = $this->lastSeen($r['id']);
+        $this->repo->touch($r['id'], $o, $this->keyId);
+        self::assertSame($pinned, $this->lastSeen($r['id']));
+    }
+
     public function testSecondTouchWithinTheMinuteWritesNothing(): void
     {
         $o = $this->origin('https://a.example.org');

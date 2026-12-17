@@ -246,8 +246,8 @@ Run:
 
 ```bash
 composer analyse && composer lint && composer lint:openapi && composer lint:jsondata
-LOG=/tmp/claude-1000/s/692085466917/scratchpad/api-quick.log
-composer test:quick > "$LOG" 2>&1; tail -5 "$LOG"
+LOG=$(mktemp)
+composer test:quick > "$LOG" 2>&1; status=$?; tail -5 "$LOG"; exit "$status"
 ```
 
 Expected: no errors; Redocly reports the file valid; PHPUnit `OK` (skips allowed where the live API is not running).
