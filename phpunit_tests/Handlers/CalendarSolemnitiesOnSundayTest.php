@@ -51,8 +51,9 @@ final class CalendarSolemnitiesOnSundayTest extends AbstractHandlerTestCase
 
         $itFile   = strtr(JsonData::NATIONAL_CALENDAR_FILE->path(), ['{nation}' => 'IT']);
         $calendar = json_decode((string) file_get_contents($itFile), true, 512, JSON_THROW_ON_ERROR);
-        self::assertIsArray($calendar);
-        self::assertIsArray($calendar['settings']);
+        if (!is_array($calendar) || !is_array($calendar['settings'] ?? null)) {
+            throw new \RuntimeException("No calendar settings in {$itFile}");
+        }
         $calendar['settings']        += ['assumption' => 'SUNDAY_AFTER', 'all_saints' => 'SUNDAY_AFTER'];
         $calendar['settings_history'] = [['until_year' => 2016, 'assumption' => 'FIXED_DATE', 'all_saints' => 'FIXED_DATE']];
         file_put_contents($itFile, json_encode($calendar, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
@@ -64,7 +65,9 @@ final class CalendarSolemnitiesOnSundayTest extends AbstractHandlerTestCase
             '{diocese_name}' => 'Archdiocese of Boston (Massachusetts)'
         ]);
         $calendar   = json_decode((string) file_get_contents($bostonFile), true, 512, JSON_THROW_ON_ERROR);
-        self::assertIsArray($calendar);
+        if (!is_array($calendar)) {
+            throw new \RuntimeException("No calendar in {$bostonFile}");
+        }
         $calendar['settings']         = ['assumption' => 'SUNDAY_AFTER', 'all_saints' => 'SUNDAY_AFTER'] + ( $calendar['settings'] ?? [] );
         $calendar['settings_history'] = [['until_year' => 2016, 'all_saints' => 'FIXED_DATE']];
         file_put_contents($bostonFile, json_encode($calendar, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));

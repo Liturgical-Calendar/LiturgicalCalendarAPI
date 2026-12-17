@@ -62,7 +62,9 @@ final class CalendarSettingsHistoryTest extends AbstractHandlerTestCase
     private static function addHistory(string $file, array $history): void
     {
         $calendar = json_decode((string) file_get_contents($file), true, 512, JSON_THROW_ON_ERROR);
-        self::assertIsArray($calendar);
+        if (!is_array($calendar)) {
+            throw new \RuntimeException("No calendar in {$file}");
+        }
         $calendar['settings_history'] = $history;
         file_put_contents($file, json_encode($calendar, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
     }
