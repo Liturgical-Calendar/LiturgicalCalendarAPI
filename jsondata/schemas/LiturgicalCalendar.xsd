@@ -195,6 +195,22 @@
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
+              <xs:element name="Assumption" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:enumeration value="FIXED_DATE" />
+                    <xs:enumeration value="SUNDAY_AFTER" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="AllSaints" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:enumeration value="FIXED_DATE" />
+                    <xs:enumeration value="SUNDAY_AFTER" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
               <xs:element name="Locale" type="xs:string" />
               <xs:element name="ReturnType">
                 <xs:simpleType>

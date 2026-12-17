@@ -74,10 +74,8 @@ final class NationalData extends AbstractJsonSrcData
         $past    = $this->settingsHistory?->settingsIn($liturgicalYear) ?? [];
         $current = $this->settings->jsonSerialize();
         return [] === $past ? $this->settings : MetadataNationalCalendarSettings::fromArray([
-            'epiphany'               => $past['epiphany'] ?? $current['epiphany'],
-            'ascension'              => $past['ascension'] ?? $current['ascension'],
-            'corpus_christi'         => $past['corpus_christi'] ?? $current['corpus_christi'],
-            'eternal_high_priest'    => $past['eternal_high_priest'] ?? $current['eternal_high_priest'],
+            ...$current,
+            ...$past,
             'holydays_of_obligation' => array_replace($current['holydays_of_obligation'], $past['holydays_of_obligation'] ?? [])
         ]);
     }
