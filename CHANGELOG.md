@@ -228,8 +228,8 @@
   without one the `Sec-Fetch-*` headers do (`same-origin` is the API's own site, `navigate` is a link followed), with
   `Referer` for browsers that send none. When a key's hourly cap for new websites is reached, or a website cannot be
   recorded, the request is served under the key with no website recorded rather than anonymously.
-* count answered requests per day, caller kind, credential and route in `usage_daily`, with no IP address. The
-  `client-usage-flush` job also deletes any `api_request` rows in `audit_log`, so rows written during a rollback are
+* count answered requests per day, caller kind, credential and route in `usage_daily`, with no IP address. A new hourly
+  `api-request-audit-purge` job deletes any `api_request` rows in `audit_log`, so rows written during a rollback are
   removed automatically after a forward deploy. While the database is down, websites cached as blocked in Redis are
   still refused.
 -->

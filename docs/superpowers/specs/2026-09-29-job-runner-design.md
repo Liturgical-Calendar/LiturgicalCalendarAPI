@@ -133,6 +133,7 @@ supervisor itself needs only Postgres. A misconfigured job fails its own runs, v
 | `outbox-consumer`         | stream   | —        | —       | `ConsumerLoop` (as `bin/reconcile-outbox consumer` builds it)            |
 | `publish-consumer`        | stream   | —        | —       | `PublishConsumerLoop`, without its idle ticks (§4.4)                     |
 | `outbox-backstop`         | interval | 300 s    | 240 s   | `BackstopRunner::runOnce(200)`                                           |
+| `api-request-audit-purge` | interval | 3600 s   | 60 s    | `UsageRepository::purgeApiRequestAudit()` (added later)                  |
 | `publish-backstop`        | interval | 60 s     | 900 s   | `PublishRunner::runOnce(10)`                                             |
 | `merge-poll`              | interval | 60 s     | 300 s   | `MergePollRunner::runOnce()`                                             |
 | `wider-region-membership` | interval | 86400 s  | 900 s   | `WiderRegionMembershipSeeder::reconcile(..., apply: !dryRun)`            |

@@ -61,6 +61,7 @@ final class JobCatalog
             new JobDefinition('publish-consumer', JobKind::STREAM, PublishConsumerJob::class, self::publishConsumer(...)),
             new JobDefinition('outbox-backstop', JobKind::INTERVAL, OutboxBackstopJob::class, self::outboxBackstop(...), 300, 240),
             new JobDefinition('client-usage-flush', JobKind::INTERVAL, ClientUsageFlushJob::class, self::clientUsageFlush(...), 300, 240),
+            new JobDefinition('api-request-audit-purge', JobKind::INTERVAL, ApiRequestAuditPurgeJob::class, self::apiRequestAuditPurge(...), 3600, 60),
             new JobDefinition('publish-backstop', JobKind::INTERVAL, PublishBackstopJob::class, self::publishBackstop(...), 60, 900),
             new JobDefinition('merge-poll', JobKind::INTERVAL, MergePollJob::class, self::mergePoll(...), 60, 300),
             new JobDefinition('wider-region-membership', JobKind::INTERVAL, WiderRegionMembershipJob::class, self::widerRegionMembership(...), 86400, 900),
@@ -157,18 +158,21 @@ final class JobCatalog
     private static function clientUsageFlush(): Job
     {
         $store = RedisKeyValueStore::fromEnv();
-        $pdo   = Connection::getInstance();
-        $usage = new UsageRepository($pdo);
 
         if ($store === null) {
-            return new ClientUsageFlushJob(null, null, $usage);
+            return new ClientUsageFlushJob(null);
         }
+        $pdo = Connection::getInstance();
 
         return new ClientUsageFlushJob(
             new ClientUsageFlusher($store, new InstallationRepository($pdo)),
-            RedisUsageCounters::flusher($store, $usage),
-            $usage
+            RedisUsageCounters::flusher($store, new UsageRepository($pdo))
         );
+    }
+
+    private static function apiRequestAuditPurge(): Job
+    {
+        return new ApiRequestAuditPurgeJob(new UsageRepository(Connection::getInstance()));
     }
 
     private static function publishBackstop(): Job

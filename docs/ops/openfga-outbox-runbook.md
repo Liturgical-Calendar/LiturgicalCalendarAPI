@@ -59,6 +59,7 @@ and last run live in the `job_schedule` table.
 | `publish-consumer`        | stream     | —        | —       | Publishes an approved change request as soon as it is approved        |
 | `outbox-backstop`         | interval   | 300 s    | 240 s   | Applies outbox rows the consumer missed or could not retry            |
 | `client-usage-flush`      | interval   | 300 s    | 240 s   | Flushes per-website client-key usage counts from Redis to Postgres    |
+| `api-request-audit-purge` | interval   | 3600 s   | 60 s    | Deletes `api_request` rows from `audit_log` once `usage_daily` exists |
 | `publish-backstop`        | interval   | 60 s     | 900 s   | Publishes stranded or due change requests with no message             |
 | `merge-poll`              | interval   | 60 s     | 300 s   | Settles open change-request pull requests to merged or closed         |
 | `wider-region-membership` | interval   | 86400 s  | 900 s   | Reconciles `member_nation` tuples with the national calendar files    |
