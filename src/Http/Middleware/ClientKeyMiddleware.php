@@ -44,6 +44,9 @@ class ClientKeyMiddleware implements MiddlewareInterface
 
     /**
      * @param SiteOrigin|null $ownSite The API's own website, for `same-origin` requests that carry no `Origin`
+     * @param bool $keyRequired Whether `REQUIRE_API_KEY` is on: a request whose secret key was refused will then be
+     *                          refused ({@see RequireKeyMiddleware}), so its client key is not processed (no website is
+     *                          registered, no registration allowance is used)
      */
     public function __construct(
         private readonly ClientKeyRepository $keys,
@@ -54,7 +57,8 @@ class ClientKeyMiddleware implements MiddlewareInterface
         private readonly int $registrationCap = 200,
         private readonly ?LoggerInterface $logger = null,
         private readonly ?KeyValueStore $store = null,
-        private readonly ?SiteOrigin $ownSite = null
+        private readonly ?SiteOrigin $ownSite = null,
+        private readonly bool $keyRequired = false
     ) {
     }
 
@@ -80,7 +84,8 @@ class ClientKeyMiddleware implements MiddlewareInterface
             $cap,
             $logger,
             $store,
-            self::ownSiteFromEnv()
+            self::ownSiteFromEnv(),
+            RequireKeyMiddleware::requiredSetting() === true
         );
     }
 
@@ -164,7 +169,14 @@ class ClientKeyMiddleware implements MiddlewareInterface
 
         // A secret key that was refused or could not be checked has already set the status, and keeps it.
         $secretStatus = KeyStatus::of($request);
-        $withStatus   = static fn(ServerRequestInterface $r, KeyStatus $status): ServerRequestInterface
+
+        // With keys required, a refused secret key decides the request, which will be refused (a subscription excepted,
+        // where an invalid key is ignored): the decision comes before any write, so the client key registers no website
+        // and uses none of its registration allowance.
+        if ($this->keyRequired && $secretStatus === KeyStatus::INVALID && $request->getAttribute('subscription') !== true) {
+            return $handler->handle($request);
+        }
+        $withStatus = static fn(ServerRequestInterface $r, KeyStatus $status): ServerRequestInterface
             => $secretStatus === KeyStatus::NONE ? $r->withAttribute(KeyStatus::ATTRIBUTE, $status) : $r;
 
         // 3. A key from something that is not a browser is not accepted: the key is public, so a program could send it.

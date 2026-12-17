@@ -342,6 +342,44 @@ final class ClientKeyMiddlewareTest extends TestCase
         $this->assertSame(KeyStatus::INVALID, KeyStatus::of($h->captured));
     }
 
+    /**
+     * With keys required, a refused secret key means the request will be refused: the client key is not looked up and
+     * registers no website, so the refusal uses none of its registration allowance. A subscription, where an invalid key
+     * is ignored and the request is served, still has its client key processed.
+     */
+    public function testWithKeysRequiredARefusedSecretKeyLeavesRegistrationUntouched(): void
+    {
+        $keys = $this->createMock(ClientKeyRepository::class);
+        $keys->expects($this->once())->method('findActive')->willReturn($this->keyRow);
+        $installs = $this->createMock(InstallationRepository::class);
+        $installs->expects($this->once())->method('findOrRegister')->willReturn($this->installRow);
+        $mw = new ClientKeyMiddleware(
+            $keys,
+            $installs,
+            $this->createStub(BlockedHostCache::class),
+            $this->counters,
+            'development',
+            200,
+            null,
+            null,
+            SiteOrigin::fromHeader('https://litcal.example.org'),
+            true
+        );
+
+        $refused = $this->request()->withAttribute(KeyStatus::ATTRIBUTE, KeyStatus::INVALID);
+        $h       = $this->capture();
+        $mw->process($refused, $h);
+        $this->assertNotNull($h->captured);
+        $this->assertNull($h->captured->getAttribute('client_key'));
+        $this->assertNull($h->captured->getAttribute('installation'));
+        $this->assertSame(KeyStatus::INVALID, KeyStatus::of($h->captured));
+
+        // The one lookup and registration the mocks allow are the subscription's.
+        $h = $this->capture();
+        $mw->process($refused->withAttribute('subscription', true), $h);
+        $this->assertNotNull($h->captured?->getAttribute('client_key'));
+    }
+
     public function testPutIgnoresClientKey(): void
     {
         $h = $this->capture();

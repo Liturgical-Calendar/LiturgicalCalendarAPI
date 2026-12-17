@@ -906,6 +906,47 @@ final class RouterPipelineTest extends TestCase
         self::assertSame(401, $this->runPublicRoute($loopback)['response']->getStatusCode());
     }
 
+    /**
+     * With keys required, a public read carrying a valid client key and an invalid project key is refused, and the
+     * refusal is decided before the client key could register the website: no installation, no allowance used.
+     */
+    public function testARefusedRequestRegistersNoWebsite(): void
+    {
+        $this->requireDatabase();
+        $this->rateLimit(1000);
+        $this->setKeyEnv('REQUIRE_API_KEY', 'true');
+
+        $host    = 'refused-pipeline-' . bin2hex(random_bytes(6)) . '.example.com';
+        $db      = Connection::getInstance();
+        $created = ( new ClientKeyRepository() )->generate('router-pipeline-test', '1.0.0', 'test', null, 'phpunit');
+        $keyId   = (string) $created['record']['id'];
+        $count   = static function () use ($db, $keyId): int {
+            $stmt = $db->prepare('SELECT COUNT(*) FROM installations WHERE first_client_key_id = ?');
+            $stmt->execute([$keyId]);
+            return (int) $stmt->fetchColumn();
+        };
+
+        try {
+            $request  = self::publicRequest('GET', ['Origin' => 'https://' . $host, 'X-Api-Key' => 'litcal_test_not-a-key'], ['client_key' => $created['key']]);
+            $response = $this->runPublicRoute($request)['response'];
+
+            self::assertSame(401, $response->getStatusCode());
+            self::assertStringStartsWith('This API key was not accepted', (string) ( self::problem($response)['detail'] ?? '' ));
+            self::assertSame(0, $count(), 'No website registered, so none of the hourly registration allowance is used');
+            $stmt = $db->prepare('SELECT COUNT(*) FROM installations WHERE host = ?');
+            $stmt->execute([$host]);
+            self::assertSame(0, (int) $stmt->fetchColumn());
+
+            // The same client key without the bad project key is served and registers the website.
+            $served = self::publicRequest('GET', ['Origin' => 'https://' . $host], ['client_key' => $created['key']]);
+            self::assertSame(200, $this->runPublicRoute($served)['response']->getStatusCode());
+            self::assertSame(1, $count());
+        } finally {
+            $db->prepare('DELETE FROM installations WHERE first_client_key_id = ?')->execute([$keyId]);
+            $db->prepare('DELETE FROM client_keys WHERE id = ?')->execute([$keyId]);
+        }
+    }
+
     public function testBlockedWebsiteStillGets403OnASubscription(): void
     {
         $this->requireDatabase();
