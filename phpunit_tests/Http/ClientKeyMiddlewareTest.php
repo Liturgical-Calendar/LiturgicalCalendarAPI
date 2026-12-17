@@ -286,7 +286,7 @@ final class ClientKeyMiddlewareTest extends TestCase
     public function testAKeyChangeIsTouchedEvenWhenTheOldKeyIsSeenAgain(): void
     {
         $touched  = [];
-        $installs = $this->createMock(InstallationRepository::class);
+        $installs = $this->createStub(InstallationRepository::class);
         $installs->method('findOrRegister')->willReturn($this->installRow);
         $installs->method('touch')->willReturnCallback(function (string $id, $origin, string $keyId) use (&$touched): void {
             $touched[] = $keyId;
@@ -300,6 +300,37 @@ final class ClientKeyMiddlewareTest extends TestCase
 
         // A, then B, then A again (a change back) are each recorded; the repeated A is throttled.
         $this->assertSame(['key-A', 'key-B', 'key-A'], $touched);
+    }
+
+    public function testAKeyChangeFromAnotherOriginIsNotHiddenByTheFirstOriginsMarker(): void
+    {
+        $touched  = [];
+        $installs = $this->createStub(InstallationRepository::class);
+        $installs->method('findOrRegister')->willReturn($this->installRow);
+        $installs->method('touch')->willReturnCallback(function (string $id, $origin, string $keyId) use (&$touched): void {
+            $touched[] = $keyId;
+        });
+        $store = new InMemoryKeyValueStore();
+
+        $steps = [['key-A', 'https://www.example.org'], ['key-B', 'https://example.org'], ['key-A', 'https://www.example.org']];
+        foreach ($steps as [$keyId, $origin]) {
+            $this->keyRow['id'] = $keyId;
+            $this->middleware('development', $installs, $store)->process($this->request('GET', $origin), $this->capture());
+        }
+
+        $this->assertSame(['key-A', 'key-B', 'key-A'], $touched);
+    }
+
+    public function testRepeatedUseOfOneKeyFromTwoOriginsTouchesOncePerOrigin(): void
+    {
+        $installs = $this->createMock(InstallationRepository::class);
+        $installs->method('findOrRegister')->willReturn($this->installRow);
+        $installs->expects($this->exactly(2))->method('touch');
+        $middleware = $this->middleware('development', $installs, new InMemoryKeyValueStore());
+
+        foreach (['https://www.example.org', 'https://example.org', 'https://www.example.org', 'https://example.org'] as $origin) {
+            $middleware->process($this->request('GET', $origin), $this->capture());
+        }
     }
 
     public function testAFailingWriteThroughTheLazyStoreLeavesNoMarkerAndStillTouches(): void
