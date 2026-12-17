@@ -65,6 +65,20 @@ final class StatisticsHandlerTest extends AbstractHandlerTestCase
         new StatisticsHandler($this->usage)->handle($this->requestFor('POST', '/statistics'));
     }
 
+    public function testHeadIsAllowed(): void
+    {
+        $this->usage->method('publicSummary')->willReturn([
+            'since'        => null,
+            'applications' => 0,
+            'websites'     => ['total' => 0, 'active_30_days' => 0],
+            'requests'     => ['monthly' => []],
+        ]);
+
+        $response = new StatisticsHandler($this->usage)->handle($this->requestFor('HEAD', '/statistics'));
+
+        self::assertSame(200, $response->getStatusCode());
+    }
+
     public function testWithoutDatabaseAnswers503(): void
     {
         $this->usage->method('publicSummary')->willThrowException(new \RuntimeException('no database'));

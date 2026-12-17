@@ -6,6 +6,7 @@ namespace LiturgicalCalendar\Tests\Handlers\Admin;
 
 use LiturgicalCalendar\Api\Handlers\Admin\StatisticsAdminHandler;
 use LiturgicalCalendar\Api\Http\Exception\ForbiddenException;
+use LiturgicalCalendar\Api\Http\Exception\MethodNotAllowedException;
 use LiturgicalCalendar\Api\Http\Exception\UnauthorizedException;
 use LiturgicalCalendar\Api\Http\Exception\UnprocessableContentException;
 use LiturgicalCalendar\Api\Repositories\UsageRepository;
@@ -66,6 +67,18 @@ final class StatisticsAdminHandlerTest extends AbstractHandlerTestCase
 
         self::assertSame(200, $response->getStatusCode());
         self::assertSame(30, $this->decodeJsonBody($response)['days']);
+    }
+
+    public function testHeadIsAllowedAndPostIsNot(): void
+    {
+        $this->usage->method('adminSummary')->willReturn($this->summary(30));
+        $handler = new StatisticsAdminHandler($this->usage);
+
+        $response = $handler->handle($this->withOidcUser($this->requestFor('HEAD', '/admin/statistics')));
+        self::assertSame(200, $response->getStatusCode());
+
+        $this->expectException(MethodNotAllowedException::class);
+        $handler->handle($this->withOidcUser($this->requestFor('POST', '/admin/statistics')));
     }
 
     public function testDaysAreForwarded(): void

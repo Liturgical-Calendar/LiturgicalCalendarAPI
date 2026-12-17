@@ -194,7 +194,8 @@ class UsageRepository
                 "SELECT COUNT(*) FROM applications WHERE status = 'approved' AND is_active AND NOT is_system"
             );
 
-            // A website is ours when it has used a `frontend` client key as its first or last key, or on any day.
+            // A website is ours when it has used a `frontend` client key as its first or last key, on any day,
+            // or at any time according to the durable key history (which survives when no daily counters were written).
             $stmt = $this->db->prepare(
                 "SELECT COUNT(*) AS total,
                         COUNT(*) FILTER (WHERE i.last_seen_at >= CAST(:now AS timestamptz) - INTERVAL '30 days') AS active
@@ -205,7 +206,8 @@ class UsageRepository
                        WHERE ck.component = 'frontend'
                          AND (ck.id = i.first_client_key_id
                               OR ck.id = i.last_client_key_id
-                              OR EXISTS (SELECT 1 FROM installation_usage_daily d WHERE d.installation_id = i.id AND d.client_key_id = ck.id))
+                              OR EXISTS (SELECT 1 FROM installation_usage_daily d WHERE d.installation_id = i.id AND d.client_key_id = ck.id)
+                              OR EXISTS (SELECT 1 FROM installation_client_keys h WHERE h.installation_id = i.id AND h.client_key_id = ck.id))
                    )"
             );
             $stmt->bindValue('now', $nowUtc->format('Y-m-d\\TH:i:sP'));

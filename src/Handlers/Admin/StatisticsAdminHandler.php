@@ -28,7 +28,7 @@ final class StatisticsAdminHandler extends AbstractHandler
         parent::__construct();
         $this->usage = $usage;
 
-        $this->allowedRequestMethods      = [RequestMethod::GET];
+        $this->allowedRequestMethods      = [RequestMethod::GET, RequestMethod::HEAD];
         $this->allowedAcceptHeaders       = [AcceptHeader::JSON];
         $this->allowedRequestContentTypes = [RequestContentType::JSON];
         $this->allowCredentials           = true;

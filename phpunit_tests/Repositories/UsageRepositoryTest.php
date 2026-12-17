@@ -159,6 +159,20 @@ final class UsageRepositoryTest extends RepositoryTestCase
         self::assertSame(['total' => 2, 'active_30_days' => 1], $this->repo->publicSummary($this->now())['websites']);
     }
 
+    public function testWebsiteWithFrontendKeyOnlyInKeyHistoryIsOwn(): void
+    {
+        $widget   = $this->insertClientKey('widget');
+        $frontend = $this->insertClientKey('frontend');
+
+        // First and last keys are widget keys; the frontend key survives only in installation_client_keys.
+        $site = $this->insertInstallation('history.test', $widget);
+        $stmt = self::$pdo->prepare('INSERT INTO installation_client_keys (installation_id, client_key_id) VALUES (:i, :k)');
+        $stmt->execute(['i' => $site, 'k' => $widget]);
+        $stmt->execute(['i' => $site, 'k' => $frontend]);
+
+        self::assertSame(['total' => 0, 'active_30_days' => 0], $this->repo->publicSummary($this->now())['websites']);
+    }
+
     public function testDeletedKeysStayInTheTotals(): void
     {
         $gone = '99999999-9999-4999-8999-999999999999';
