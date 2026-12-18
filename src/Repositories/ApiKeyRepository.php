@@ -162,6 +162,7 @@ class ApiKeyRepository
      * @throws \InvalidArgumentException when the key is malformed
      * @throws ConflictException when a row with the same hash exists; that row is left untouched
      * @throws \DomainException when the application does not exist or is not approved and active; nothing is stored
+     * @throws ConcurrentKeyChangeException when nothing was stored although the key is absent and the application usable
      */
     public function register(#[\SensitiveParameter] string $plainKey, string $applicationId, ?string $name, string $scope, int $rateLimitPerHour): array
     {
@@ -189,12 +190,18 @@ class ApiKeyRepository
         /** @var array<string, mixed>|false $record */
         $record = $stmt->fetch();
         if ($record === false) {
-            // No row: either the hash is taken (the stored row wins, whatever its application), or the application is not
-            // usable. The first takes precedence, so a repeated run reports the key rather than the application.
+            // No row: the hash is taken (the stored row wins, whatever its application, so a repeated run reports the
+            // key rather than the application), or the application is not usable, or another process changed things
+            // between the insert and these look-ups.
             if ($this->findByKey($plainKey) !== null) {
                 throw new ConflictException('This API key is already registered.');
             }
-            throw new \DomainException('The application is not approved and active.');
+            $usable = $this->db->prepare("SELECT 1 FROM applications WHERE id = :app_id AND is_active AND status = 'approved'");
+            $usable->execute(['app_id' => $applicationId]);
+            if ($usable->fetchColumn() === false) {
+                throw new \DomainException('The application is not approved and active.');
+            }
+            throw new ConcurrentKeyChangeException('The key changed while it was being registered.');
         }
 
         return $record;

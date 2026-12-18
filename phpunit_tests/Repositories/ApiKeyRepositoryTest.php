@@ -526,4 +526,32 @@ final class ApiKeyRepositoryTest extends RepositoryTestCase
         $this->expectException(ConflictException::class);
         $this->repo->register(self::GIVEN_KEY, $this->appId, null, 'read', 1);
     }
+
+    /**
+     * The insert returns no row although the key is absent and the application usable: only a concurrent change explains
+     * it, which a real database cannot be made to do on demand, so the statements are stubbed in the order they run.
+     */
+    public function testRegisterReportsAConcurrentChangeWhenNothingExplainsTheMissingRow(): void
+    {
+        $statement = function (mixed $fetch, mixed $fetchColumn): \PDOStatement {
+            $stmt = $this->createStub(\PDOStatement::class);
+            $stmt->method('execute')->willReturn(true);
+            $stmt->method('fetch')->willReturn($fetch);
+            $stmt->method('fetchColumn')->willReturn($fetchColumn);
+
+            return $stmt;
+        };
+        // insert (no row), findByKey (no row), application usable.
+        $queue = [$statement(false, false), $statement(false, false), $statement(false, 1)];
+        $pdo   = $this->createStub(\PDO::class);
+        $pdo->method('prepare')->willReturnCallback(static function () use (&$queue): \PDOStatement {
+            $next = array_shift($queue);
+            self::assertNotNull($next, 'more statements than expected');
+
+            return $next;
+        });
+
+        $this->expectException(\LiturgicalCalendar\Api\Repositories\ConcurrentKeyChangeException::class);
+        new ApiKeyRepository($pdo)->register(self::GIVEN_KEY, $this->appId, null, 'read', 1);
+    }
 }

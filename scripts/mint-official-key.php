@@ -27,6 +27,7 @@ use Dotenv\Dotenv;
 use LiturgicalCalendar\Api\Database\Connection;
 use LiturgicalCalendar\Api\Http\Exception\ConflictException;
 use LiturgicalCalendar\Api\Repositories\ApiKeyRepository;
+use LiturgicalCalendar\Api\Repositories\ConcurrentKeyChangeException;
 
 /**
  * Mint a first-party "official UI" API key.
@@ -135,7 +136,21 @@ $findOfficialApp = static function () use ($pdo): array|false {
     return $app;
 };
 
-$app = $findOfficialApp();
+/**
+ * {@see $findOfficialApp}, with no trace out: the script promises none.
+ *
+ * @return array{id: string, zitadel_user_id: string, status: string, is_active: bool|string}|false
+ */
+$lookUpOfficialApp = static function () use ($findOfficialApp): array|false {
+    try {
+        return $findOfficialApp();
+    } catch (\Throwable $e) {
+        fwrite(STDERR, 'Could not look the official application up: ' . get_class($e) . "\n");
+        exit(1);
+    }
+};
+
+$app = $lookUpOfficialApp();
 
 /**
  * Whether the official application can authenticate keys: approved and active. validate() refuses every key under an
@@ -198,7 +213,7 @@ if ($givenKey !== null) {
     }
     // Read the application again, after the key look-up: a run that created it, or an administrator who disabled it, in
     // between would otherwise be judged on the earlier snapshot.
-    $app = $findOfficialApp();
+    $app = $lookUpOfficialApp();
     if ($present) {
         $reportExistingKey(new ApiKeyRepository($pdo), $givenKey, isset($args['if-absent']), $app);
     }
@@ -261,7 +276,10 @@ if ($givenKey !== null) {
         $record = $repo->register($givenKey, $appId, $name, 'read', $rateLimitPerHour);
     } catch (ConflictException) {
         // Registered by a concurrent run between the look-up above and now.
-        $reportExistingKey($repo, $givenKey, isset($args['if-absent']), $findOfficialApp());
+        $reportExistingKey($repo, $givenKey, isset($args['if-absent']), $lookUpOfficialApp());
+    } catch (ConcurrentKeyChangeException) {
+        fwrite(STDERR, "Error: the key changed while it was being registered; run the script again. Nothing was changed.\n");
+        exit(1);
     } catch (\DomainException) {
         // The application was disabled or unapproved after it was read: the insert refused it.
         fwrite(STDERR, $appProblem);
