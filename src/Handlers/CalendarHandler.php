@@ -217,10 +217,12 @@ final class CalendarHandler extends AbstractHandler
     private array $properOrigins = [];
 
     /**
-     * Where, in the messages, each celebration created by a wider region or national row is said to have been added:
-     * the message is dropped if settling its day leaves the celebration out of the calendar ({@see self::settleTouchedDays()}).
+     * The messages that say a celebration created by a wider region or national row has been added: by their index in
+     * the messages, the key of the celebration and the day it was added on. A message is dropped if the celebration is
+     * not in the calendar on that day once its day is settled ({@see self::settleTouchedDays()}), or once the two civil
+     * years of a liturgical year are cropped ({@see self::dropAddedMessagesNotInCalendar()}).
      *
-     * @var array<string,list<int>>
+     * @var array<int,array{key:string,date:DateTime}>
      */
     private array $addedMessages = [];
 
@@ -4223,6 +4225,10 @@ final class CalendarHandler extends AbstractHandler
      */
     private function liturgicalEventCanBeCreated(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent): bool
     {
+        // A celebration kept only where it applies takes no part in precedence, at any grade: it is shown, never refused
+        if ($liturgicalEvent->only_where_applicable) {
+            return true;
+        }
         switch ($liturgicalEvent->grade) {
             case LitGrade::MEMORIAL_OPT:
                 return !$this->Cal->hasRankAtLeast($liturgicalEvent->date, LitGrade::MEMORIAL);
@@ -4247,6 +4253,10 @@ final class CalendarHandler extends AbstractHandler
      */
     private function liturgicalEventDoesNotCoincide(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent): bool
     {
+        // A celebration kept only where it applies takes no part in precedence, at any grade: it is added beside what it meets
+        if ($liturgicalEvent->only_where_applicable) {
+            return true;
+        }
         switch ($liturgicalEvent->grade) {
             case LitGrade::MEMORIAL_OPT:
                 return true;
@@ -4258,8 +4268,7 @@ final class CalendarHandler extends AbstractHandler
             case LitGrade::FEAST_LORD:
                 return $this->Cal->notInFeastsLord($liturgicalEvent->date);
             case LitGrade::SOLEMNITY:
-                // A Solemnity kept only where it applies takes no part in precedence, and is added beside what it meets
-                return $liturgicalEvent->only_where_applicable || !$this->Cal->hasRankAtLeast($liturgicalEvent->date, LitGrade::SOLEMNITY);
+                return !$this->Cal->hasRankAtLeast($liturgicalEvent->date, LitGrade::SOLEMNITY);
         }
         return true;
     }
@@ -4402,9 +4411,12 @@ final class CalendarHandler extends AbstractHandler
      * The nearest day before or after a given day that is free of the celebrations listed in nn. 1–8 of the Table of
      * Liturgical Days (General Norms for the Liturgical Year and the Calendar, n. 60).
      *
+     * The search stops at the boundary of the civil year being calculated: a day beyond it is not in the collection,
+     * so whether it is free cannot be checked, and it is never offered.
+     *
      * @param DateTime $date The impeded day.
      * @param bool $after true for the nearest free day after, false for the nearest free day before.
-     * @return DateTime|null null if there is none within thirty days, which the calendar never gives.
+     * @return DateTime|null null if the boundary of the civil year comes first, or there is none within thirty days.
      */
     private function nearestDayFreeOfTableNn1To8(DateTime $date, bool $after): ?DateTime
     {
@@ -4412,6 +4424,9 @@ final class CalendarHandler extends AbstractHandler
         $interval = new \DateInterval('P1D');
         for ($i = 0; $i < 30; $i++) {
             $after ? $day->add($interval) : $day->sub($interval);
+            if ((int) $day->format('Y') !== $this->CalendarParams->Year) {
+                return null;
+            }
             if ($this->isFreeOfTableNn1To8($day)) {
                 return $day;
             }
@@ -4423,7 +4438,8 @@ final class CalendarHandler extends AbstractHandler
      * Removes the Feasts that fall on the date of a Feast of the Lord or a Solemnity that is about to be created.
      *
      * These take precedence over the other Feasts, as they do when the engine itself places one
-     * ({@see CalendarHandler::calculateFeastsMarySaints()}).
+     * ({@see CalendarHandler::calculateFeastsMarySaints()}). A Feast kept only where it applies is left: it takes no
+     * part in precedence.
      *
      * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $celebration
      * @return void
@@ -4431,7 +4447,8 @@ final class CalendarHandler extends AbstractHandler
     private function suppressFeastsImpededByHigherRankingCelebration(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $celebration): void
     {
         foreach ($this->Cal->getCalEventsFromDate($celebration->date) as $key => $impededEvent) {
-            if ($impededEvent->grade !== LitGrade::FEAST) {
+            // A Feast kept only where it applies takes no part in precedence, and is never removed
+            if ($impededEvent->grade !== LitGrade::FEAST || $impededEvent->only_where_applicable) {
                 continue;
             }
             $this->Messages[] = sprintf(
@@ -4580,7 +4597,7 @@ final class CalendarHandler extends AbstractHandler
             ];
 
             // Dropped again if the day, once settled, leaves the celebration out (#1155)
-            $this->addedMessages[$liturgicalEvent->event_key][] = count($this->Messages);
+            $this->addedMessages[count($this->Messages)] = ['key' => $liturgicalEvent->event_key, 'date' => clone $liturgicalEvent->date];
 
             $this->Messages[] = sprintf(
                 /**translators:
@@ -5168,18 +5185,36 @@ final class CalendarHandler extends AbstractHandler
         }
 
         // "Has been added" is said only of a celebration that is still in the calendar once its day is settled (#1155)
-        $dropped = false;
-        foreach ($this->addedMessages as $eventKey => $indexes) {
-            if (null === $this->Cal->getLiturgicalEvent($eventKey)) {
-                foreach ($indexes as $index) {
-                    unset($this->Messages[$index]);
+        [$this->Messages, $this->addedMessages] = self::dropAddedMessagesNotInCalendar($this->Cal, $this->Messages, $this->addedMessages);
+    }
+
+    /**
+     * Drops the messages that say a celebration has been added, when the celebration is not in a calendar on the day
+     * the message was written for: it was left out when its day was settled, a later row moved it, or it falls outside
+     * the liturgical year that two civil years are cropped to.
+     *
+     * @param LiturgicalEventCollection $cal The calendar the messages are about.
+     * @param string[] $messages The messages.
+     * @param array<int,array{key:string,date:DateTime}> $added The messages that say a celebration has been added, by index.
+     * @return array{0:string[],1:array<int,array{key:string,date:DateTime}>} The messages that are kept, and the
+     *         messages among them that say a celebration has been added, by their new index.
+     */
+    private static function dropAddedMessagesNotInCalendar(LiturgicalEventCollection $cal, array $messages, array $added): array
+    {
+        $keptMessages = [];
+        $keptAdded    = [];
+        foreach (array_values($messages) as $index => $message) {
+            if (isset($added[$index])) {
+                $litEvent = $cal->getLiturgicalEvent($added[$index]['key']);
+                // DateTime objects cannot use strict comparison
+                if (null === $litEvent || $litEvent->date != $added[$index]['date']) {
+                    continue;
                 }
-                $dropped = true;
+                $keptAdded[count($keptMessages)] = $added[$index];
             }
+            $keptMessages[] = $message;
         }
-        if ($dropped) {
-            $this->Messages = array_values($this->Messages);
-        }
+        return [$keptMessages, $keptAdded];
     }
 
     /**
@@ -6872,6 +6907,7 @@ final class CalendarHandler extends AbstractHandler
                     $this->Cal->sortLiturgicalEvents();
                     $CalBackup      = clone( $this->Cal );
                     $Messages       = $this->Messages;
+                    $AddedMessages  = $this->addedMessages;
                     $this->Messages = [];
 
                     // Calculate the calendar for the previous year
@@ -6898,6 +6934,10 @@ final class CalendarHandler extends AbstractHandler
 
                     $this->Cal->purgeDataBeforeAdvent();
                     $CalBackup->purgeDataAdventChristmas();
+
+                    // A celebration said to have been added in either civil year must be in the liturgical year
+                    [$this->Messages] = self::dropAddedMessagesNotInCalendar($this->Cal, $this->Messages, $this->addedMessages);
+                    [$Messages]       = self::dropAddedMessagesNotInCalendar($CalBackup, $Messages, $AddedMessages);
 
                     // Now we have to combine the two.
                     // The backup (which represents the main portion) should be appended to the calendar that was just generated

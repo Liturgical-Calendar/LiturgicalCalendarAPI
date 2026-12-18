@@ -1530,8 +1530,15 @@ final class LiturgicalEventCollection
         }
 
         if ($litEvent->date >= $HolyThurs->date && $litEvent->date < $Easter2->date) {
-            // Here we deal with anything that falls within the Easter Triduum, Easter Sunday, and Easter Octave
-            $this->setEasterTriduumOrOctaveReadings($litEvent, $festiveCycle);
+            // Here we deal with anything that falls within the Easter Triduum, Easter Sunday, and Easter Octave:
+            // no Vigil Mass is calculated for any of it
+            if ($litEvent->only_where_applicable) {
+                // A celebration kept only where it applies stands beside the day, and has its own readings or those
+                // of its Commons: the Temporale has none for it
+                $this->setSanctoraleOrCommonsReadings($litEvent);
+            } else {
+                $this->setEasterTriduumOrOctaveReadings($litEvent, $festiveCycle);
+            }
             return;
         }
 
