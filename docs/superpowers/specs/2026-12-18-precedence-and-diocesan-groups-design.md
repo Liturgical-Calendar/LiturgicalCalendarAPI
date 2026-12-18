@@ -109,6 +109,9 @@ omits anything, is never omitted by rule 1, and is never refused at creation. Se
 `VerjaardagWijdingKerken` (NL), `ThanksgivingDay` (US), and `LabourDay` and `RemembranceDay` (CA); the civic
 observances are optional memorials, which the USCCB and CCCB calendars print beside the memorial of the day.
 Schemas (`NationalCalendar.json`, `WiderRegionCalendar.json`, `DiocesanCalendar.json`) admit it; the output event carries it when true (`LitCal.json`, XSD, OpenAPI).
+For diocesan data the property is accepted by the schema but honoured only from PR 3: until then a flagged diocesan
+celebration can still be refused at creation (on a Sunday, say), and the created diocesan event does not carry the flag
+in the output.
 
 Fixtures change on purpose. The PR lists every changed case with the rule that changed it, for the user to check.
 
