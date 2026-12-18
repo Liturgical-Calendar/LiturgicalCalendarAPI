@@ -118,10 +118,46 @@ if (!Connection::isConfigured()) {
 $pdo = Connection::getInstance();
 
 /**
- * What to do about a key that is already stored. Without --if-absent that is an error, as ever. With it, it is success only
- * for the key the caller meant: usable (active, not expired) and registered under a system application. Never prints the key.
+ * The single first-party "official" application, or false when it does not exist yet (it is created below).
+ *
+ * @return array{id: string, zitadel_user_id: string, status: string, is_active: bool|string}|false
  */
-$reportExistingKey = static function (ApiKeyRepository $repo, string $key, bool $ifAbsent): never {
+$findOfficialApp = static function () use ($pdo): array|false {
+    $stmt = $pdo->prepare(
+        'SELECT id, zitadel_user_id, status, is_active FROM applications
+         WHERE name = :name AND is_system = TRUE
+         LIMIT 1'
+    );
+    $stmt->execute(['name' => OFFICIAL_APP_NAME]);
+    /** @var array{id: string, zitadel_user_id: string, status: string, is_active: bool|string}|false $app */
+    $app = $stmt->fetch();
+
+    return $app;
+};
+
+$app = $findOfficialApp();
+
+/**
+ * Whether the official application can authenticate keys: approved and active. validate() refuses every key under an
+ * application that is not, so a key must neither be registered under it nor reported as registered. An administrator's
+ * revocation is never undone here.
+ *
+ * @param array{id: string, zitadel_user_id: string, status: string, is_active: bool|string}|false $app
+ */
+$officialAppIsUsable = static fn (array|false $app): bool => $app !== false
+    && $app['status'] === 'approved'
+    && ( $app['is_active'] === true || $app['is_active'] === 't' );
+
+$appProblem = 'Error: the official application "' . OFFICIAL_APP_NAME . "\" is not approved and active, so none of its keys is accepted; it was not reactivated and nothing was changed.\n";
+
+/**
+ * What to do about a key that is already stored. Without --if-absent that is an error, as ever. With it, it is success only
+ * for the key the caller meant: usable (active, not expired), registered under the official application itself, which must
+ * itself be approved and active. Never prints the key.
+ *
+ * @param array{id: string, zitadel_user_id: string, status: string, is_active: bool|string}|false $app
+ */
+$reportExistingKey = static function (ApiKeyRepository $repo, string $key, bool $ifAbsent, array|false $app) use ($officialAppIsUsable, $appProblem): never {
     $prefix = substr($key, 0, 20);
     if (!$ifAbsent) {
         fwrite(STDERR, "Error: API key with prefix {$prefix} is already registered in this database; nothing was changed.\n");
@@ -139,8 +175,12 @@ $reportExistingKey = static function (ApiKeyRepository $repo, string $key, bool 
         fwrite(STDERR, "Error: API key with prefix {$prefix} is registered but revoked or expired; nothing was changed.\n");
         exit(1);
     }
-    if (!$existing['is_system']) {
+    if ($app === false || !$existing['is_system'] || $existing['application_id'] !== $app['id']) {
         fwrite(STDERR, "Error: API key with prefix {$prefix} is registered under another application, not the official one; nothing was changed.\n");
+        exit(1);
+    }
+    if (!$officialAppIsUsable($app)) {
+        fwrite(STDERR, $appProblem);
         exit(1);
     }
     echo "API key with prefix {$prefix} is already registered under the official application; nothing was changed.\n";
@@ -157,21 +197,15 @@ if ($givenKey !== null) {
         exit(1);
     }
     if ($present) {
-        $reportExistingKey(new ApiKeyRepository($pdo), $givenKey, isset($args['if-absent']));
+        $reportExistingKey(new ApiKeyRepository($pdo), $givenKey, isset($args['if-absent']), $app);
     }
 }
 
-// Find or create the single first-party "official" application.
-$stmt = $pdo->prepare(
-    'SELECT id, zitadel_user_id FROM applications
-     WHERE name = :name AND is_system = TRUE
-     LIMIT 1'
-);
-$stmt->execute(['name' => OFFICIAL_APP_NAME]);
-/** @var array{id: string, zitadel_user_id: string}|false $app */
-$app = $stmt->fetch();
-
 if ($app !== false) {
+    if (!$officialAppIsUsable($app)) {
+        fwrite(STDERR, $appProblem);
+        exit(1);
+    }
     $appId = $app['id'];
     echo 'Reusing official application "' . OFFICIAL_APP_NAME . "\" ({$appId}).\n";
 } else {
@@ -224,7 +258,7 @@ if ($givenKey !== null) {
         $record = $repo->register($givenKey, $appId, $name, 'read', $rateLimitPerHour);
     } catch (ConflictException) {
         // Registered by a concurrent run between the look-up above and now.
-        $reportExistingKey($repo, $givenKey, isset($args['if-absent']));
+        $reportExistingKey($repo, $givenKey, isset($args['if-absent']), $findOfficialApp());
     } catch (\Throwable $e) {
         fwrite(STDERR, 'Could not register the key: ' . get_class($e) . "\n");
         exit(1);

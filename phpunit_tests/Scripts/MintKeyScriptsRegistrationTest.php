@@ -211,4 +211,59 @@ final class MintKeyScriptsRegistrationTest extends RepositoryTestCase
         self::assertStringContainsString('registered with version 0.9.0, not 1.0.0', $second['stdout']);
         self::assertSame(1, $this->countRows('client_keys'));
     }
+
+    /** @return array<string, array{string, string}> */
+    public static function unusableOfficialApplications(): array
+    {
+        return [
+            'inactive'     => ['is_active = FALSE', 'not approved and active'],
+            'not approved' => ["status = 'rejected'", 'not approved and active'],
+        ];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('unusableOfficialApplications')]
+    public function testOfficialIfAbsentFailsWhenTheOfficialApplicationIsUnusable(string $set, string $message): void
+    {
+        self::assertSame(0, $this->official(['--key=' . self::OFFICIAL_KEY])['exitCode']);
+        self::$pdo->exec('UPDATE applications SET ' . $set);
+
+        $second = $this->official(['--key=' . self::OFFICIAL_KEY, '--if-absent']);
+
+        self::assertSame(1, $second['exitCode'], "STDOUT: {$second['stdout']}\nSTDERR: {$second['stderr']}");
+        self::assertStringContainsString($message, $second['stderr']);
+        self::assertSame(1, $this->countRows('api_keys'));
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('unusableOfficialApplications')]
+    public function testOfficialFirstRegistrationRefusesAnUnusableOfficialApplication(string $set, string $message): void
+    {
+        self::assertSame(0, $this->official(['--key=' . self::OFFICIAL_KEY])['exitCode']);
+        self::$pdo->exec('UPDATE applications SET ' . $set);
+        $other = 'litcal_test_fedcba9876543210fedcba9876543210';
+
+        $result = $this->official(['--key=' . $other, '--if-absent']);
+
+        self::assertSame(1, $result['exitCode'], "STDOUT: {$result['stdout']}\nSTDERR: {$result['stderr']}");
+        self::assertStringContainsString($message, $result['stderr']);
+        self::assertSame(1, $this->countRows('api_keys'), 'no key was inserted');
+        self::assertSame(1, (int) self::$pdo->query('SELECT COUNT(*) FROM applications WHERE ' . $set)->fetchColumn(), 'not reactivated');
+    }
+
+    public function testOfficialIfAbsentFailsForAKeyUnderADifferentSystemApplication(): void
+    {
+        self::assertSame(0, $this->official(['--key=' . self::OFFICIAL_KEY])['exitCode']);
+        $stmt     = self::$pdo->query(
+            "INSERT INTO applications (zitadel_user_id, name, status, requested_scope, is_active, is_system)
+             VALUES ('someone', 'Another System App', 'approved', 'read', TRUE, TRUE) RETURNING id"
+        );
+        $otherApp = (string) $stmt->fetchColumn();
+        $foreign  = 'litcal_test_fedcba9876543210fedcba9876543210';
+        new ApiKeyRepository(self::$pdo)->register($foreign, $otherApp, null, 'read', 1);
+
+        $result = $this->official(['--key=' . $foreign, '--if-absent']);
+
+        self::assertSame(1, $result['exitCode'], "STDOUT: {$result['stdout']}\nSTDERR: {$result['stderr']}");
+        self::assertStringContainsString('another application', $result['stderr']);
+        self::assertSame(2, $this->countRows('api_keys'));
+    }
 }

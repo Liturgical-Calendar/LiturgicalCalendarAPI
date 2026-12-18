@@ -34,6 +34,15 @@ trait RunsMintScript
     }
 
     /**
+     * A value as phpdotenv reads it back unchanged: double-quoted, with the characters it treats specially (backslash,
+     * double quote, and `$` which starts a variable reference) escaped by a backslash.
+     */
+    private static function dotenvValue(string $value): string
+    {
+        return '"' . addcslashes($value, '\\"$') . '"';
+    }
+
+    /**
      * @param list<string>          $args the script's arguments, one per element (no shell is involved)
      * @param array<string, string> $settings written to the sandbox's .env.local, for example DB_* settings
      * @return array{stdout: string, stderr: string, exitCode: int}
@@ -58,7 +67,7 @@ trait RunsMintScript
         if ($settings !== []) {
             $lines = [];
             foreach ($settings as $name => $value) {
-                $lines[] = $name . "='" . $value . "'";
+                $lines[] = $name . '=' . self::dotenvValue($value);
             }
             self::assertNotFalse(file_put_contents($this->sandbox . '/.env.local', implode("\n", $lines) . "\n"));
         }

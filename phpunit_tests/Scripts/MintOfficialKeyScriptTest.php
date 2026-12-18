@@ -95,4 +95,12 @@ final class MintOfficialKeyScriptTest extends TestCase
         self::assertSame(1, $result['exitCode'], "STDOUT: {$result['stdout']}\nSTDERR: {$result['stderr']}");
         self::assertStringContainsString('unknown or malformed argument', $result['stderr']);
     }
+
+    public function testDotenvValuesSurviveAnApostropheQuoteBackslashAndDollar(): void
+    {
+        $value  = "pa'ss\"w\\ord\$HOME\${X} #end";
+        $parsed = \Dotenv\Dotenv::parse('K=' . self::dotenvValue($value) . "\n");
+
+        self::assertSame(['K' => $value], $parsed);
+    }
 }
