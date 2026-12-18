@@ -39,8 +39,8 @@ composite checks it replaces. PR 2 (separate plan) then changes the call sites w
    solemnity — pinned in Task 2.
 3. A day with only an optional memorial or a weekday has no rank (`null`), so "at least MEMORIAL" is false — pinned in
    Task 2.
-4. An event whose grade was changed after it was added (setProperty grade) keeps the rank of its bag, exactly as the
-   old checks did — pinned in Task 2, documented on the method.
+4. An event whose grade was changed after it was added (setProperty grade) takes the rank of its new grade, because
+   `setProperty` moves it to that grade's bag (`recategorizeByGrade`), exactly as the old checks saw it — pinned in Task 2.
 5. A call site whose old check cannot be written as "rank at least X" (single-bag checks used for equal-rank
    coincidence) is left untouched, not approximated — enforced by the zero-diff golden master in Task 3.
 
@@ -104,8 +104,8 @@ composite checks it replaces. PR 2 (separate plan) then changes the call sites w
     `SOLEMNITY` on another date → `SOLEMNITY`.
   - `testTwoBagsOnOneDayGiveTheHighest`: a `MEMORIAL` and a `SOLEMNITY` on the same date → `SOLEMNITY`, whatever the
     order they were added in (assert both orders).
-  - `testRegradedEventKeepsItsBagRank`: add a `FEAST`, then `setProperty($key, 'grade', LitGrade::MEMORIAL)` → still
-    `FEAST` (documents equivalence with the old checks).
+  - `testRegradedEventTakesItsNewRank`: add a `FEAST`, then `setProperty($key, 'grade', LitGrade::MEMORIAL)` →
+    `MEMORIAL` (the collection moves a regraded event to its new grade's bag).
   - `testEquivalentToCompositeChecks`: on a fixture of the five kinds above, for every date assert
     `hasRankAtLeast(d, SOLEMNITY) === inSolemnities(d)`, `(d, FEAST) === inSolemnitiesOrFeasts(d)`,
     `(d, MEMORIAL) === inSolemnitiesFeastsOrMemorials(d)`,
