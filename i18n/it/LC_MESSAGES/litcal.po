@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 21:02+0000\n"
+"POT-Creation-Date: 2026-12-18 19:37+0000\n"
 "PO-Revision-Date: 2026-12-17 08:46+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Italian <https://translate.johnromanodorazio.com/projects/"
@@ -865,7 +865,7 @@ msgstr "sabato che precede la Domenica delle Palme"
 #: src/Handlers/CalendarHandler.php:2818 src/Handlers/CalendarHandler.php:3166
 #: src/Handlers/CalendarHandler.php:3708 src/Handlers/CalendarHandler.php:3724
 #: src/Handlers/CalendarHandler.php:3742 src/Handlers/CalendarHandler.php:3781
-#: src/Models/Calendar/LiturgicalEventCollection.php:1787
+#: src/Models/Calendar/LiturgicalEventCollection.php:1843
 #: src/Models/Decrees/DecreeEventMetadata.php:75
 #: src/Models/RegionalData/NationalData/LitCalItemMakePatronMetadata.php:54
 msgid ""
@@ -1670,7 +1670,7 @@ msgstr "ANNO"
 msgid "Vigil Mass"
 msgstr "Messa della vigilia"
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1781
+#: src/Models/Calendar/LiturgicalEventCollection.php:1837
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1681,7 +1681,7 @@ msgstr ""
 "nell'anno %5$d. Secondo il %6$s, la prima ha la precedenza, pertanto la "
 "Messa nella Vigilia è confermata come anche i Primi Vespri."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1796
+#: src/Models/Calendar/LiturgicalEventCollection.php:1852
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1694,7 +1694,7 @@ msgstr ""
 "Vespri e una Messa di Vigilia, mentre l'ultima Solennità non avrà né i "
 "Secondi Vespri né una Messa serale."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1806
+#: src/Models/Calendar/LiturgicalEventCollection.php:1862
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1707,7 +1707,7 @@ msgstr ""
 "Secondi Vespri e una Messa serale, mentre la prima Solennità non avrà né una "
 "Messa di Vigilia né i Primi Vespri."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1891
+#: src/Models/Calendar/LiturgicalEventCollection.php:1947
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "

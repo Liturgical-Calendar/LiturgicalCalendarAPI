@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 21:02+0000\n"
+"POT-Creation-Date: 2026-12-18 19:37+0000\n"
 "PO-Revision-Date: 2026-12-17 08:46+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Indonesian <https://translate.johnromanodorazio.com/projects/"
@@ -859,7 +859,7 @@ msgstr "Sabtu sebelum Minggu Palma"
 #: src/Handlers/CalendarHandler.php:2818 src/Handlers/CalendarHandler.php:3166
 #: src/Handlers/CalendarHandler.php:3708 src/Handlers/CalendarHandler.php:3724
 #: src/Handlers/CalendarHandler.php:3742 src/Handlers/CalendarHandler.php:3781
-#: src/Models/Calendar/LiturgicalEventCollection.php:1787
+#: src/Models/Calendar/LiturgicalEventCollection.php:1843
 #: src/Models/Decrees/DecreeEventMetadata.php:75
 #: src/Models/RegionalData/NationalData/LitCalItemMakePatronMetadata.php:54
 msgid ""
@@ -1661,7 +1661,7 @@ msgstr "TAHUN"
 msgid "Vigil Mass"
 msgstr "Misa Vigili"
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1781
+#: src/Models/Calendar/LiturgicalEventCollection.php:1837
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1672,7 +1672,7 @@ msgstr ""
 "Sesuai dengan %6$s, yang pertama memiliki prioritas, oleh karena itu Misa "
 "Vigili dikonfirmasi demikian juga Vesper I."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1796
+#: src/Models/Calendar/LiturgicalEventCollection.php:1852
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1685,7 +1685,7 @@ msgstr ""
 "Misa vigili, sementara Hari Raya terakhir tidak akan memiliki Vesper II atau "
 "Misa malam."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1806
+#: src/Models/Calendar/LiturgicalEventCollection.php:1862
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1698,7 +1698,7 @@ msgstr ""
 "mempertahankan Vesper II dan Misa malam, sementara Hari Raya pertama tidak "
 "akan memiliki Misa Vigili atau Vesper I."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1891
+#: src/Models/Calendar/LiturgicalEventCollection.php:1947
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "

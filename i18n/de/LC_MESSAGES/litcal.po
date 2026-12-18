@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 21:02+0000\n"
+"POT-Creation-Date: 2026-12-18 19:37+0000\n"
 "PO-Revision-Date: 2026-12-17 08:46+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: German <https://translate.johnromanodorazio.com/projects/"
@@ -865,7 +865,7 @@ msgstr "Samstag vor dem Palmsonntag"
 #: src/Handlers/CalendarHandler.php:2818 src/Handlers/CalendarHandler.php:3166
 #: src/Handlers/CalendarHandler.php:3708 src/Handlers/CalendarHandler.php:3724
 #: src/Handlers/CalendarHandler.php:3742 src/Handlers/CalendarHandler.php:3781
-#: src/Models/Calendar/LiturgicalEventCollection.php:1787
+#: src/Models/Calendar/LiturgicalEventCollection.php:1843
 #: src/Models/Decrees/DecreeEventMetadata.php:75
 #: src/Models/RegionalData/NationalData/LitCalItemMakePatronMetadata.php:54
 msgid ""
@@ -1679,7 +1679,7 @@ msgstr "JAHR"
 msgid "Vigil Mass"
 msgstr "Vigilmesse"
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1781
+#: src/Models/Calendar/LiturgicalEventCollection.php:1837
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1690,7 +1690,7 @@ msgstr ""
 "zusammen. Gemäß %6$s hat der erste Vorrang, daher wird die Vigilmesse sowie "
 "die I. Vesper bestätigt."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1796
+#: src/Models/Calendar/LiturgicalEventCollection.php:1852
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1703,7 +1703,7 @@ msgstr ""
 "Vigilmesse haben, während die letzte Feierlichkeit weder Vesper II noch eine "
 "Abendmesse haben wird."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1806
+#: src/Models/Calendar/LiturgicalEventCollection.php:1862
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1716,7 +1716,7 @@ msgstr ""
 "und eine Abendmesse beibehalten, während die erste Feierlichkeit keine "
 "Vigilmesse oder Vesper I haben wird."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1891
+#: src/Models/Calendar/LiturgicalEventCollection.php:1947
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
