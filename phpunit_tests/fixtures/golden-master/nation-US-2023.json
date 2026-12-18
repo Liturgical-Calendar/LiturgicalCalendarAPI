@@ -10196,6 +10196,37 @@
             "liturgical_season_lcl": "Ordinary Time"
         },
         {
+            "event_key": "OrdWeekday13Tuesday",
+            "name": "Tuesday of the 13th Week of Ordinary Time",
+            "color": [
+                "green"
+            ],
+            "color_lcl": [
+                "green"
+            ],
+            "grade": 0,
+            "grade_lcl": "weekday",
+            "grade_abbr": "w",
+            "grade_display": null,
+            "common": [],
+            "common_lcl": "",
+            "type": "mobile",
+            "date": "2023-07-04T00:00:00+00:00",
+            "year": 2023,
+            "month": 7,
+            "month_short": "Jul",
+            "month_long": "July",
+            "day": 4,
+            "day_of_the_week_iso8601": 2,
+            "day_of_the_week_short": "Tue",
+            "day_of_the_week_long": "Tuesday",
+            "readings_source_url": "https://bible.usccb.org/bible/readings/070423.cfm",
+            "liturgical_year": "YEAR I",
+            "psalter_week": 1,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Ordinary Time"
+        },
+        {
             "event_key": "IndependenceDay",
             "name": "[ US ] Independence Day",
             "color": [
@@ -10204,9 +10235,9 @@
             "color_lcl": [
                 "white"
             ],
-            "grade": 3,
-            "grade_lcl": "Memorial",
-            "grade_abbr": "M",
+            "grade": 2,
+            "grade_lcl": "optional memorial",
+            "grade_abbr": "m",
             "grade_display": "National Holiday",
             "common": [
                 "Proper"
@@ -10223,7 +10254,7 @@
             "day_of_the_week_short": "Tue",
             "day_of_the_week_long": "Tuesday",
             "readings_source_url": "https://bible.usccb.org/bible/readings/070423.cfm",
-            "psalter_week": 0,
+            "psalter_week": 1,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Ordinary Time"
         },
@@ -17163,17 +17194,17 @@
             "liturgical_season_lcl": "Ordinary Time"
         },
         {
-            "event_key": "ThanksgivingDay",
-            "name": "[ USA ] Thanksgiving",
+            "event_key": "OrdWeekday33Thursday",
+            "name": "Thursday of the 33rd Week of Ordinary Time",
             "color": [
-                "white"
+                "green"
             ],
             "color_lcl": [
-                "white"
+                "green"
             ],
-            "grade": 3,
-            "grade_lcl": "Memorial",
-            "grade_abbr": "M",
+            "grade": 0,
+            "grade_lcl": "weekday",
+            "grade_abbr": "w",
             "grade_display": null,
             "common": [],
             "common_lcl": "",
@@ -17188,9 +17219,144 @@
             "day_of_the_week_short": "Thu",
             "day_of_the_week_long": "Thursday",
             "readings_source_url": "https://bible.usccb.org/bible/readings/112323.cfm",
-            "psalter_week": 0,
+            "liturgical_year": "YEAR I",
+            "psalter_week": 1,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Ordinary Time"
+        },
+        {
+            "event_key": "StClementIPope",
+            "name": "Saint Clement I, Pope and Martyr",
+            "color": [
+                "white",
+                "red"
+            ],
+            "color_lcl": [
+                "white",
+                "red"
+            ],
+            "grade": 2,
+            "grade_lcl": "optional memorial",
+            "grade_abbr": "m",
+            "grade_display": null,
+            "common": [
+                "Martyrs:For One Martyr",
+                "Pastors:For a Pope"
+            ],
+            "common_lcl": "From the Common of Martyrs: For One Martyr; or From the Common of Pastors: For a Pope",
+            "type": "fixed",
+            "date": "2023-11-23T00:00:00+00:00",
+            "year": 2023,
+            "month": 11,
+            "month_short": "Nov",
+            "month_long": "November",
+            "day": 23,
+            "day_of_the_week_iso8601": 4,
+            "day_of_the_week_short": "Thu",
+            "day_of_the_week_long": "Thursday",
+            "readings_source_url": "https://bible.usccb.org/bible/readings/112323.cfm",
+            "psalter_week": 1,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Ordinary Time"
+        },
+        {
+            "event_key": "StColumban",
+            "name": "Saint Columban, Religious",
+            "color": [
+                "white"
+            ],
+            "color_lcl": [
+                "white"
+            ],
+            "grade": 2,
+            "grade_lcl": "optional memorial",
+            "grade_abbr": "m",
+            "grade_display": null,
+            "common": [
+                "Pastors:For Missionaries",
+                "Holy Men and Women:For an Abbot"
+            ],
+            "common_lcl": "From the Common of Pastors: For Missionaries; or From the Common of Holy Men and Women: For an Abbot",
+            "type": "fixed",
+            "date": "2023-11-23T00:00:00+00:00",
+            "year": 2023,
+            "month": 11,
+            "month_short": "Nov",
+            "month_long": "November",
+            "day": 23,
+            "day_of_the_week_iso8601": 4,
+            "day_of_the_week_short": "Thu",
+            "day_of_the_week_long": "Thursday",
+            "readings_source_url": "https://bible.usccb.org/bible/readings/112323.cfm",
+            "psalter_week": 1,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Ordinary Time"
+        },
+        {
+            "event_key": "MiguelPro",
+            "name": "[ US ] Blessed Miguel Agustín Pro, Priest and Martyr",
+            "color": [
+                "white",
+                "red"
+            ],
+            "color_lcl": [
+                "white",
+                "red"
+            ],
+            "grade": 2,
+            "grade_lcl": "optional memorial",
+            "grade_abbr": "m",
+            "grade_display": null,
+            "common": [
+                "Martyrs:For One Martyr",
+                "Pastors:For One Pastor"
+            ],
+            "common_lcl": "From the Common of Martyrs: For One Martyr; or From the Common of Pastors: For One Pastor",
+            "type": "fixed",
+            "date": "2023-11-23T00:00:00+00:00",
+            "year": 2023,
+            "month": 11,
+            "month_short": "Nov",
+            "month_long": "November",
+            "day": 23,
+            "day_of_the_week_iso8601": 4,
+            "day_of_the_week_short": "Thu",
+            "day_of_the_week_long": "Thursday",
+            "readings_source_url": "https://bible.usccb.org/bible/readings/112323.cfm",
+            "psalter_week": 1,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Ordinary Time"
+        },
+        {
+            "event_key": "ThanksgivingDay",
+            "name": "[ USA ] Thanksgiving",
+            "color": [
+                "white"
+            ],
+            "color_lcl": [
+                "white"
+            ],
+            "grade": 2,
+            "grade_lcl": "optional memorial",
+            "grade_abbr": "m",
+            "grade_display": null,
+            "common": [],
+            "common_lcl": "",
+            "type": "mobile",
+            "date": "2023-11-23T00:00:00+00:00",
+            "year": 2023,
+            "month": 11,
+            "month_short": "Nov",
+            "month_long": "November",
+            "day": 23,
+            "day_of_the_week_iso8601": 4,
+            "day_of_the_week_short": "Thu",
+            "day_of_the_week_long": "Thursday",
+            "readings_source_url": "https://bible.usccb.org/bible/readings/112323.cfm",
+            "psalter_week": 1,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Ordinary Time",
+            "only_where_applicable": true
         },
         {
             "event_key": "StAndrewDungLac",
@@ -18804,12 +18970,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "IndependenceDay",
-                "date": "2023-07-04T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "KateriTekakwitha",
                 "date": "2023-07-14T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18830,12 +18990,6 @@
             {
                 "event_key": "StsJeanBrebeuf",
                 "date": "2023-10-19T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "ThanksgivingDay",
-                "date": "2023-11-23T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -18906,12 +19060,10 @@
             "MaryMotherChurch",
             "StElizabethSeton",
             "StJohnNeumann",
-            "IndependenceDay",
             "KateriTekakwitha",
             "StPeterClaver",
             "StFrancesXCabrini",
             "StsJeanBrebeuf",
-            "ThanksgivingDay",
             "PrayerUnborn"
         ],
         "suppressed_events": [
@@ -19138,12 +19290,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "OrdWeekday13Tuesday",
-                "date": "2023-07-04T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "OrdWeekday14Friday",
                 "date": "2023-07-14T00:00:00+00:00",
                 "timezone_type": 3,
@@ -19164,30 +19310,6 @@
             {
                 "event_key": "OrdWeekday32Monday",
                 "date": "2023-11-13T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StClementIPope",
-                "date": "2023-11-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StColumban",
-                "date": "2023-11-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "MiguelPro",
-                "date": "2023-11-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "OrdWeekday33Thursday",
-                "date": "2023-11-23T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             }
@@ -19230,15 +19352,10 @@
             "ChristmasWeekdayJan5",
             "StVincentDeacon",
             "OrdWeekday3Monday",
-            "OrdWeekday13Tuesday",
             "OrdWeekday14Friday",
             "OrdWeekday22Saturday",
             "OrdWeekday28Thursday",
-            "OrdWeekday32Monday",
-            "StClementIPope",
-            "StColumban",
-            "MiguelPro",
-            "OrdWeekday33Thursday"
+            "OrdWeekday32Monday"
         ],
         "reinstated_events": [
             {
@@ -19346,13 +19463,11 @@
         "The liturgical event 'StVincentDeacon' has been moved to January 23rd since the year 2011 in the national calendar 'US', but this could not take place in the year 2022 since the new date January 23rd seems to be a Sunday or a liturgical event of greater rank.",
         "The optional memorial '<i>Saint Paul of the Cross, Priest</i>' is transferred from October 19th to October 20th as per the 2011 Roman Missal issued by the USCCB, to make room for '<i>Saint John Brebeuf (elevated to memorial)</i>': applicable to the year 2022.",
         "The grade of the optional memorial 'Saints John de Brébeuf and Isaac Jogues, Priests, and Companions, Martyrs' has been changed to 'Memorial' in the national calendar 'US' since the year 1970 (source unknown #handleNationalCalendarEvents), applicable to the year 2022.",
-        "The Memorial '[ USA ] Thanksgiving' coincides with another Memorial 'Saint Andrew Dũng-Lạc, Priest, and Companions, Martyrs' in the year 2022. They are both reduced in rank to optional memorials.",
         "The optional memorial '<i>Saint Camillus de Lellis, Priest</i>' is transferred from July 14th to July 18th as per the 2011 Roman Missal issued by the USCCB, to make room for '<i>Blessed Kateri Tekakwitha</i>': applicable to the year 2022.",
         "The optional memorial '<i>Saint Elizabeth of Portugal</i>' is transferred from July 4th to July 5th as per the 2011 Roman Missal issued by the USCCB, to make room for '<i>Independence Day</i>': applicable to the year 2022.",
         "The weekday '<i>Tuesday - Christmas Weekday</i>' is superseded by the Memorial '<i>[ US ] Saint Elizabeth Ann Seton, Religious</i>' in the year 2022.",
         "The weekday '<i>Wednesday - Christmas Weekday</i>' is superseded by the Memorial '<i>[ US ] Saint John Neumann, Bishop</i>' in the year 2022.",
         "The weekday '<i>Saturday of the 2nd Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ USA ] Day of Prayer for the Legal Protection of Unborn Children</i>' in the year 2022.",
-        "The weekday '<i>Monday of the 14th Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Independence Day</i>' in the year 2022.",
         "The weekday '<i>Thursday of the 15th Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Blessed Kateri Tekakwitha, Virgin</i>' in the year 2022.",
         "The weekday '<i>Friday of the 23rd Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Saint Peter Claver, Priest</i>' in the year 2022.",
         "The weekday '<i>Wednesday of the 29th Week of Ordinary Time</i>' is superseded by the Memorial '<i>Saints John de Brébeuf and Isaac Jogues, Priests, and Companions, Martyrs</i>' in the year 2022.",
@@ -19442,7 +19557,7 @@
         "The optional memorial 'Saint Vincent, Deacon and Martyr' has been moved from January 22nd to January 23rd since the year 2011 in the national calendar 'US', applicable to the year 2023.",
         "The optional memorial '<i>Saint Paul of the Cross, Priest</i>' is transferred from October 19th to October 20th as per the 2011 Roman Missal issued by the USCCB, to make room for '<i>Saint John Brebeuf (elevated to memorial)</i>': applicable to the year 2023.",
         "The grade of the optional memorial 'Saints John de Brébeuf and Isaac Jogues, Priests, and Companions, Martyrs' has been changed to 'Memorial' in the national calendar 'US' since the year 1970 (source unknown #handleNationalCalendarEvents), applicable to the year 2023.",
-        "The Memorial '[ USA ] Thanksgiving' has been added on <i>fourth thursday of november</i> since the year 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2023.",
+        "The optional memorial '[ USA ] Thanksgiving' has been added on <i>fourth thursday of november</i> since the year 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2023.",
         "The optional memorial '<i>Saint Camillus de Lellis, Priest</i>' is transferred from July 14th to July 18th as per the 2011 Roman Missal issued by the USCCB, to make room for '<i>Blessed Kateri Tekakwitha</i>': applicable to the year 2023.",
         "The optional memorial '<i>Saint Elizabeth of Portugal</i>' is transferred from July 4th to July 5th as per the 2011 Roman Missal issued by the USCCB, to make room for '<i>Independence Day</i>': applicable to the year 2023.",
         "The liturgical event 'PrayerUnborn' has been moved from January 22nd to January 23rd due to conditional rules in the year 2023.",
@@ -19451,15 +19566,10 @@
         "The weekday '<i>Thursday - Christmas Weekday</i>' is superseded by the Memorial '<i>[ US ] Saint John Neumann, Bishop</i>' in the year 2023.",
         "In the year 2023, the optional memorial '<i>Saint Vincent, Deacon and Martyr</i>' has been suppressed by the Memorial '<i>[ USA ] Day of Prayer for the Legal Protection of Unborn Children</i>', added on January 23rd since the year 2011 (unknown #createNewRegionalOrNationalLiturgicalEvent).",
         "The weekday '<i>Monday of the 3rd Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ USA ] Day of Prayer for the Legal Protection of Unborn Children</i>' in the year 2023.",
-        "The weekday '<i>Tuesday of the 13th Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Independence Day</i>' in the year 2023.",
         "The weekday '<i>Friday of the 14th Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Blessed Kateri Tekakwitha, Virgin</i>' in the year 2023.",
         "The weekday '<i>Saturday of the 22nd Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Saint Peter Claver, Priest</i>' in the year 2023.",
         "The weekday '<i>Thursday of the 28th Week of Ordinary Time</i>' is superseded by the Memorial '<i>Saints John de Brébeuf and Isaac Jogues, Priests, and Companions, Martyrs</i>' in the year 2023.",
         "The weekday '<i>Monday of the 32nd Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Saint Frances Xavier Cabrini, Virgin</i>' in the year 2023.",
-        "In the year 2023, the optional memorial '<i>Saint Clement I, Pope and Martyr</i>' has been suppressed by the Memorial '<i>[ USA ] Thanksgiving</i>', added on <i>fourth thursday of november</i> since the year 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent).",
-        "In the year 2023, the optional memorial '<i>Saint Columban, Religious</i>' has been suppressed by the Memorial '<i>[ USA ] Thanksgiving</i>', added on <i>fourth thursday of november</i> since the year 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent).",
-        "In the year 2023, the optional memorial '<i>[ US ] Blessed Miguel Agustín Pro, Priest and Martyr</i>' has been suppressed by the Memorial '<i>[ USA ] Thanksgiving</i>', added on <i>fourth thursday of november</i> since the year 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent).",
-        "The weekday '<i>Thursday of the 33rd Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ USA ] Thanksgiving</i>' in the year 2023.",
         "The weekday '<i>Tuesday of the 2nd Week of Advent</i>' is superseded by the FEAST '<i>[ USA ] Our Lady of Guadalupe</i>' in the year 2023."
     ]
 }

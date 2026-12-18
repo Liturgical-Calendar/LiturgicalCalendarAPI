@@ -288,11 +288,12 @@ final class CalendarHandlerTest extends AbstractHandlerTestCase
      * Prayer for the Unborn moves forward to January 23 (GIRM 373 US
      * adaptation). The optional memorial of St Vincent Deacon, suppressed by
      * the Sunday on January 22, is recreated on January 23, and is then
-     * suppressed again by the Day of Prayer, an obligatory memorial: by the
-     * user's ruling, an obligatory memorial suppresses the optional memorials
-     * of its day (the USCCB ordo for 2023 printed St Vincent beside it).
+     * suppressed again by the Day of Prayer, an obligatory memorial. The USCCB
+     * Liturgical Calendar for 2023 prints the Day of Prayer as the celebration
+     * of the day, with the footnote: "One of the Optional Memorials for this
+     * day may be celebrated only within the Liturgy of the Hours."
      */
-    public function testMovedEventIsRecreatedAlongsideTransferredDayOfPrayer(): void
+    public function testStVincentIsSuppressedBesideTheTransferredDayOfPrayer(): void
     {
         $this->purgeEngineCache('json');
 

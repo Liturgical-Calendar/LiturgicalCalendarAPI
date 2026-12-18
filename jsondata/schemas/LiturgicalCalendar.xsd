@@ -128,7 +128,8 @@
                     <xs:element name="Name" type="xs:string" />
                     <!--
                       Serialized only when true by LiturgicalEvent::jsonSerialize():
-                      a celebration kept only in the churches it concerns.
+                      a celebration kept only in the churches it concerns, or an observance
+                      offered beside the celebration of the day (a civic holiday's Mass).
                     -->
                     <xs:element name="OnlyWhereApplicable" minOccurs="0" type="xs:boolean" />
                     <xs:element name="PsalterWeek" minOccurs="0">

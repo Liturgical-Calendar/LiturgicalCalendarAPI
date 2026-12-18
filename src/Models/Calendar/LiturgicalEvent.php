@@ -86,7 +86,8 @@ final class LiturgicalEvent implements \JsonSerializable
 
     /**
      * Whether the celebration is kept only in the churches it concerns, such as the anniversary of the dedication of
-     * churches whose date is unknown: it is shown in the calendar, but takes no part in precedence, so
+     * churches whose date is unknown, or an observance offered beside the celebration of the day, such as the Mass of a
+     * civic holiday (Thanksgiving Day, Remembrance Day): it is shown in the calendar, but takes no part in precedence, so
      * {@see LiturgicalEventCollection::addLiturgicalEvent()} files it in no ranked, Sunday or weekday bag.
      * Serialized only when true.
      */

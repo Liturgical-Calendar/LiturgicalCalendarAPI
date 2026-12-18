@@ -101,9 +101,11 @@ once, then does the same after a single diocese's rows:
    celebration really was added.
 
 **The data property.** A `createNew` liturgical event may carry `"only_where_applicable": true`, meaning it is
-celebrated only in the churches it concerns. Such a celebration is added as today but takes no part in settling: it
-never removes or omits anything and is never omitted by rule 1. Set on `DedicationUnknown` (FR, CA, PL) and
-`VerjaardagWijdingKerken` (NL). Schemas (`NationalCalendar.json`, `WiderRegionCalendar.json`, `DiocesanCalendar.json`)
+celebrated only in the churches it concerns, or that it is an observance offered beside the celebration of the day,
+such as a civic holiday's Mass. Such a celebration is added as today but takes no part in settling: it never removes or
+omits anything, is never omitted by rule 1, and is never refused at creation. Set on `DedicationUnknown` (FR, CA, PL),
+`VerjaardagWijdingKerken` (NL), `ThanksgivingDay` (US), and `LabourDay` and `RemembranceDay` (CA); the civic
+observances are optional memorials, which the USCCB and CCCB calendars print beside the memorial of the day. Schemas (`NationalCalendar.json`, `WiderRegionCalendar.json`, `DiocesanCalendar.json`)
 admit it; the output event carries it when true (`LitCal.json`, XSD, OpenAPI).
 
 Fixtures change on purpose. The PR lists every changed case with the rule that changed it, for the user to check.

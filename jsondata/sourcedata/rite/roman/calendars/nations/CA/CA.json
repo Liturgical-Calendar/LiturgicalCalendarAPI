@@ -340,8 +340,9 @@
                 "event_key": "LabourDay",
                 "strtotime": "first monday of september",
                 "color": [ "white" ],
-                "grade": 3,
-                "common": []
+                "grade": 2,
+                "common": [],
+                "only_where_applicable": true
             },
             "metadata": {
                 "action": "createNew",
@@ -439,8 +440,9 @@
                 "day": 11,
                 "month": 11,
                 "color": [ "white" ],
-                "grade": 3,
-                "common": []
+                "grade": 2,
+                "common": [],
+                "only_where_applicable": true
             },
             "metadata": {
                 "action": "createNew",

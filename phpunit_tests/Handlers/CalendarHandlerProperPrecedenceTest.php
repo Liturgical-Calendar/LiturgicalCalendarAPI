@@ -228,8 +228,23 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
 
         self::assertSame(['KateriTekakwitha'], $calendar['days']['2025-07-14']);
         self::assertArrayNotHasKey('OrdWeekday15Monday', $calendar['events']);
-        // Thanksgiving Day is created by a row, St Kateri comes from the Missal of the United States
-        self::assertSame(['ThanksgivingDay'], $calendar['days']['2025-11-27']);
+        // The Day of Prayer is created by a row, St Kateri comes from the Missal of the United States
+        self::assertSame(['PrayerUnborn'], $calendar['days']['2025-01-22']);
+    }
+
+    /**
+     * Thanksgiving Day is an optional memorial (USCCB Liturgical Calendar: "When the rank of the celebration is not
+     * indicated, it is an Optional Memorial"): in 2023 the weekday and the optional memorials of 23 November stay
+     * beside it.
+     */
+    public function testThanksgivingDayKeepsTheWeekdayAndTheOptionalMemorials(): void
+    {
+        $calendar = $this->calendar('US', 2023);
+
+        self::assertSame(LitGrade::MEMORIAL_OPT->value, $calendar['events']['ThanksgivingDay']['grade']);
+        foreach (['ThanksgivingDay', 'OrdWeekday33Thursday', 'StClementIPope', 'StColumban', 'MiguelPro'] as $key) {
+            self::assertContains($key, $calendar['days']['2023-11-23']);
+        }
     }
 
     /**
@@ -279,7 +294,6 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         return [
             'Croatia, St Leopold Mandić'       => ['HR', 2023, '2023-05-12', 'StLeopoldMandic', ['StsNereusAchilleus', 'StPancras']],
             'United States, the Day of Prayer' => ['US', 2023, '2023-01-23', 'PrayerUnborn', ['StVincentDeacon']],
-            'United States, Thanksgiving Day'  => ['US', 2023, '2023-11-23', 'ThanksgivingDay', ['StClementIPope', 'StColumban', 'MiguelPro']]
         ];
     }
 
@@ -298,6 +312,20 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         foreach ($optionalMemorials as $key) {
             self::assertContains($key, $calendar['suppressed']);
         }
+    }
+
+    /**
+     * Remembrance Day is offered beside the celebration of the day (CCCB calendar): on 11 November it stands beside
+     * St Martin of Tours, who stays an obligatory memorial, and is never refused.
+     */
+    public function testRemembranceDayStandsBesideStMartinOfTours(): void
+    {
+        $calendar = $this->calendar('CA', 2025);
+
+        self::assertContains('RemembranceDay', $calendar['days']['2025-11-11']);
+        self::assertContains('StMartinTours', $calendar['days']['2025-11-11']);
+        self::assertSame(LitGrade::MEMORIAL->value, $calendar['events']['StMartinTours']['grade']);
+        self::assertNoMessageContains($calendar['messages'], 'Remembrance Day', 'was not added');
     }
 
     /** #1174: the weekday stays beside a national optional memorial. */

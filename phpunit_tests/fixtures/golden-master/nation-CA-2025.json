@@ -12821,17 +12821,17 @@
             "liturgical_season_lcl": "Ordinary Time"
         },
         {
-            "event_key": "LabourDay",
-            "name": "Labour Day",
+            "event_key": "OrdWeekday22Monday",
+            "name": "Monday of the 22nd Week of Ordinary Time",
             "color": [
-                "white"
+                "green"
             ],
             "color_lcl": [
-                "white"
+                "green"
             ],
-            "grade": 3,
-            "grade_lcl": "Memorial",
-            "grade_abbr": "M",
+            "grade": 0,
+            "grade_lcl": "weekday",
+            "grade_abbr": "w",
             "grade_display": null,
             "common": [],
             "common_lcl": "",
@@ -12845,9 +12845,40 @@
             "day_of_the_week_iso8601": 1,
             "day_of_the_week_short": "Mon",
             "day_of_the_week_long": "Monday",
-            "psalter_week": 0,
+            "liturgical_year": "YEAR I",
+            "psalter_week": 2,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Ordinary Time"
+        },
+        {
+            "event_key": "LabourDay",
+            "name": "Labour Day",
+            "color": [
+                "white"
+            ],
+            "color_lcl": [
+                "white"
+            ],
+            "grade": 2,
+            "grade_lcl": "optional memorial",
+            "grade_abbr": "m",
+            "grade_display": null,
+            "common": [],
+            "common_lcl": "",
+            "type": "mobile",
+            "date": "2025-09-01T00:00:00+00:00",
+            "year": 2025,
+            "month": 9,
+            "month_short": "Sep",
+            "month_long": "September",
+            "day": 1,
+            "day_of_the_week_iso8601": 1,
+            "day_of_the_week_short": "Mon",
+            "day_of_the_week_long": "Monday",
+            "psalter_week": 2,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Ordinary Time",
+            "only_where_applicable": true
         },
         {
             "event_key": "OrdWeekday22Tuesday",
@@ -16213,67 +16244,6 @@
             "liturgical_season_lcl": "Ordinary Time"
         },
         {
-            "event_key": "OrdWeekday32Tuesday",
-            "name": "Tuesday of the 32nd Week of Ordinary Time",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "green"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-11-11T00:00:00+00:00",
-            "year": 2025,
-            "month": 11,
-            "month_short": "Nov",
-            "month_long": "November",
-            "day": 11,
-            "day_of_the_week_iso8601": 2,
-            "day_of_the_week_short": "Tue",
-            "day_of_the_week_long": "Tuesday",
-            "liturgical_year": "YEAR I",
-            "psalter_week": 4,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Ordinary Time"
-        },
-        {
-            "event_key": "StMartinTours",
-            "name": "Saint Martin of Tours, Bishop",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "white"
-            ],
-            "grade": 2,
-            "grade_lcl": "optional memorial",
-            "grade_abbr": "m",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Proper",
-            "type": "fixed",
-            "date": "2025-11-11T00:00:00+00:00",
-            "year": 2025,
-            "month": 11,
-            "month_short": "Nov",
-            "month_long": "November",
-            "day": 11,
-            "day_of_the_week_iso8601": 2,
-            "day_of_the_week_short": "Tue",
-            "day_of_the_week_long": "Tuesday",
-            "psalter_week": 4,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Ordinary Time"
-        },
-        {
             "event_key": "RemembranceDay",
             "name": "Remembrance Day",
             "color": [
@@ -16298,7 +16268,39 @@
             "day_of_the_week_iso8601": 2,
             "day_of_the_week_short": "Tue",
             "day_of_the_week_long": "Tuesday",
-            "psalter_week": 4,
+            "psalter_week": 0,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Ordinary Time",
+            "only_where_applicable": true
+        },
+        {
+            "event_key": "StMartinTours",
+            "name": "Saint Martin of Tours, Bishop",
+            "color": [
+                "white"
+            ],
+            "color_lcl": [
+                "white"
+            ],
+            "grade": 3,
+            "grade_lcl": "Memorial",
+            "grade_abbr": "M",
+            "grade_display": null,
+            "common": [
+                "Proper"
+            ],
+            "common_lcl": "Proper",
+            "type": "fixed",
+            "date": "2025-11-11T00:00:00+00:00",
+            "year": 2025,
+            "month": 11,
+            "month_short": "Nov",
+            "month_long": "November",
+            "day": 11,
+            "day_of_the_week_iso8601": 2,
+            "day_of_the_week_short": "Tue",
+            "day_of_the_week_long": "Tuesday",
+            "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Ordinary Time"
         },
@@ -18181,6 +18183,12 @@
                 "timezone": "UTC"
             },
             {
+                "event_key": "StMartinTours",
+                "date": "2025-11-11T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "StJosaphat",
                 "date": "2025-11-12T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18253,12 +18261,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "LabourDay",
-                "date": "2025-09-01T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StMargueritedYouville",
                 "date": "2025-10-16T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18316,6 +18318,7 @@
             "StIgnatiusAntioch",
             "StCharlesBorromeo",
             "StLeoGreat",
+            "StMartinTours",
             "StJosaphat",
             "StElizabethHungary",
             "PresentationMary",
@@ -18328,7 +18331,6 @@
             "StAndreBessette",
             "StMariedelIncarnation",
             "StFrancoisdeLaval",
-            "LabourDay",
             "StMargueritedYouville"
         ],
         "suppressed_events": [
@@ -18585,12 +18587,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "OrdWeekday22Monday",
-                "date": "2025-09-01T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "OrdWeekday25Friday",
                 "date": "2025-09-26T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18646,7 +18642,6 @@
             "DayAfterEpiphanyTuesday",
             "EasterWeekday2Wednesday",
             "EasterWeekday3Tuesday",
-            "OrdWeekday22Monday",
             "OrdWeekday25Friday",
             "OrdWeekday28Thursday"
         ],
@@ -18763,13 +18758,10 @@
         "The optional memorial 'Blessed Marie-Rose Durocher, Virgin' was not added to the calendar on October 6th because it conflicts with an existing liturgical event in the year 2024.",
         "The liturgical event 'StHedwig' has been moved to October 20th since the year 2016 in the national calendar 'CA', but this could not take place in the year 2024 since the new date October 20th seems to be a Sunday or a liturgical event of greater rank.",
         "The liturgical event 'StMargaretAlacoque' has been moved to October 20th since the year 2016 in the national calendar 'CA', but this could not take place in the year 2024 since the new date October 20th seems to be a Sunday or a liturgical event of greater rank.",
-        "The optional memorial 'Remembrance Day' was not added to the calendar on November 11th because it conflicts with an existing liturgical event in the year 2024.",
         "The weekday '<i>Friday of the 1st Week of Ordinary Time</i>' is superseded by the Memorial '<i>Saint Marguerite Bourgeoys, Virgin</i>' in the year 2024.",
         "The weekday '<i>Wednesday of the 3rd Week of Easter</i>' is superseded by the Memorial '<i>Saint Kateri Tekakwitha, Virgin</i>' in the year 2024.",
         "The weekday '<i>Tuesday of the 5th Week of Easter</i>' is superseded by the Memorial '<i>Saint Marie de l'Incarnation, Religious</i>' in the year 2024.",
         "The weekday '<i>Monday of the 6th Week of Easter</i>' is superseded by the Memorial '<i>Saint François de Laval, Bishop</i>' in the year 2024.",
-        "In the year 2024, the optional memorial '<i>Blessed André Grasset, Priest and Martyr</i>' has been suppressed by the Memorial '<i>Labour Day</i>', added on <i>first monday of september</i> since the year 2016 (unknown #createNewRegionalOrNationalLiturgicalEvent).",
-        "The weekday '<i>Monday of the 22nd Week of Ordinary Time</i>' is superseded by the Memorial '<i>Labour Day</i>' in the year 2024.",
         "The weekday '<i>Thursday of the 25th Week of Ordinary Time</i>' is superseded by the FEAST '<i>Saints Jean de Brebeuf, Isaac Jogues, Priests, and Companions, Martrys, Secondary Patrons of Canada</i>' in the year 2024.",
         "The weekday '<i>Wednesday of the 28th Week of Ordinary Time</i>' is superseded by the Memorial '<i>Saint Marguerite d'Youville, Religious</i>' in the year 2024.",
         "The weekday '<i>Thursday of the 2nd Week of Advent</i>' is superseded by the FEAST '<i>Our Lady of Guadalupe, Patroness of the Americas</i>' in the year 2024.",
@@ -18891,18 +18883,16 @@
         "The optional memorial 'Blessed Émilie Tavernier-Gamelin, Religious' has been added on September 24th since the year 2002 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
         "The optional memorial '<i>Saints Cosmas and Damian, Martyrs</i>' is transferred from September 26th to September 25th as per the 2016 Roman Missal issued by the CCCB, to make room for '<i>make way for StsJeanBrebeuf on September 26</i>': applicable to the year 2025.",
         "The optional memorial 'Saints John de Brébeuf and Isaac Jogues, Priests, and Companions, Martyrs' has been moved from October 19th to September 26th since the year 2016 in the national calendar 'CA', applicable to the year 2025.",
-        "The Memorial 'Labour Day' has been added on <i>first monday of september</i> since the year 2016 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
+        "The optional memorial 'Labour Day' has been added on <i>first monday of september</i> since the year 2016 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
         "The optional memorial 'Blessed Marie-Rose Durocher, Virgin' has been added on October 6th since the year 1982 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
         "The Memorial 'Saint Marguerite d'Youville, Religious' has been added on October 16th since the year 1991 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
         "The optional memorial '<i>Saint Hedwig, Religious</i>' is transferred from October 16th to October 20th as per the 2016 Roman Missal issued by the CCCB, to make room for '<i>make way for Saint Marguerite d'Youville on October 16</i>': applicable to the year 2025.",
         "The optional memorial '<i>Saint Margaret Mary Alacoque, Virgin</i>' is transferred from October 16th to October 20th as per the 2016 Roman Missal issued by the CCCB, to make room for '<i>make way for Saint Marguerite d'Youville on October 16</i>': applicable to the year 2025.",
         "The SOLEMNITY 'Dedication of Consecrated Churches whose date of Consecration is unknown' has been added on October 25th since the year 2025 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
-        "The Memorial 'Remembrance Day' coincides with another Memorial 'Saint Martin of Tours, Bishop' in the year 2025. They are both reduced in rank to optional memorials.",
         "The optional memorial 'Remembrance Day' has been added on November 11th since the year 2016 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
         "The weekday '<i>Tuesday - Christmas Weekday</i>' is superseded by the Memorial '<i>Saint André Bessette, Religious</i>' in the year 2025.",
         "The weekday '<i>Wednesday of the 2nd Week of Easter</i>' is superseded by the Memorial '<i>Saint Marie de l'Incarnation, Religious</i>' in the year 2025.",
         "The weekday '<i>Tuesday of the 3rd Week of Easter</i>' is superseded by the Memorial '<i>Saint François de Laval, Bishop</i>' in the year 2025.",
-        "The weekday '<i>Monday of the 22nd Week of Ordinary Time</i>' is superseded by the Memorial '<i>Labour Day</i>' in the year 2025.",
         "The weekday '<i>Friday of the 25th Week of Ordinary Time</i>' is superseded by the FEAST '<i>Saints Jean de Brebeuf, Isaac Jogues, Priests, and Companions, Martrys, Secondary Patrons of Canada</i>' in the year 2025.",
         "The weekday '<i>Thursday of the 28th Week of Ordinary Time</i>' is superseded by the Memorial '<i>Saint Marguerite d'Youville, Religious</i>' in the year 2025.",
         "The weekday '<i>Friday of the 2nd Week of Advent</i>' is superseded by the FEAST '<i>Our Lady of Guadalupe, Patroness of the Americas</i>' in the year 2025."

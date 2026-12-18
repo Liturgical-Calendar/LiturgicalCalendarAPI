@@ -283,6 +283,20 @@ final class RomanDaySettlerTest extends TestCase
         self::assertSame([], self::settle($cal, '2025-03-04', ['ProperMemorial']));
     }
 
+    /**
+     * Rule 3 acts only from an obligatory memorial up: on a privileged weekday a proper memorial is a commemoration, which
+     * has no rank, so a day topped by commemorations suppresses nothing (18 December 2025, a Thursday of Advent).
+     */
+    public function testADayToppedByCommemorationsSuppressesNothing(): void
+    {
+        $cal = $this->makeCollection();
+        $this->add($cal, 'AdventWeekday3Thursday', '2025-12-18', LitGrade::WEEKDAY);
+        $this->add($cal, 'GeneralCommemoration', '2025-12-18', LitGrade::COMMEMORATION);
+        $this->add($cal, 'ProperMemorial', '2025-12-18', LitGrade::COMMEMORATION);
+
+        self::assertSame([], self::settle($cal, '2025-12-18', ['ProperMemorial']));
+    }
+
     /** A proper optional memorial suppresses nothing: optional memorials stand beside one another. */
     public function testProperOptionalMemorialBesideOptionalMemorialNoActions(): void
     {

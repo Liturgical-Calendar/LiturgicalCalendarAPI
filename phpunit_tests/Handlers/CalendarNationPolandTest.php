@@ -308,16 +308,32 @@ final class CalendarNationPolandTest extends AbstractHandlerTestCase
     }
 
     /**
-     * When two memorials on the same day become optional, the weekday can be celebrated too: in the United States
-     * in 2018, St Cecilia and Thanksgiving Day.
+     * When two memorials on the same day become optional, the weekday can be celebrated too: on 17 June 2023, St Brother
+     * Albert Chmielowski and the Immaculate Heart of the Blessed Virgin Mary.
      */
     public function testTwoMemorialsThatBecomeOptionalLeaveRoomForTheWeekday(): void
+    {
+        $events = $this->eventsOf(2023);
+
+        foreach (['StAlbertChmielowski', 'ImmaculateHeart'] as $key) {
+            self::assertSame('2023-06-17T00:00:00+00:00', $events[$key]['date']);
+            self::assertSame(LitGrade::MEMORIAL_OPT->value, $events[$key]['grade']);
+        }
+        self::assertSame('2023-06-17T00:00:00+00:00', $events['OrdWeekday10Saturday']['date'] ?? null);
+    }
+
+    /**
+     * Thanksgiving Day is offered beside the celebration of the day: in 2018 the USCCB calendar prints it in brackets
+     * under St Cecilia, who stays an obligatory memorial.
+     */
+    public function testThanksgivingDayStandsBesideStCecilia(): void
     {
         $events = $this->eventsOf(2018, 'US');
 
         self::assertSame('2018-11-22T00:00:00+00:00', $events['StCecilia']['date']);
-        self::assertSame(LitGrade::MEMORIAL_OPT->value, $events['StCecilia']['grade']);
-        self::assertArrayHasKey('OrdWeekday33Thursday', $events);
+        self::assertSame(LitGrade::MEMORIAL->value, $events['StCecilia']['grade']);
+        self::assertSame('2018-11-22T00:00:00+00:00', $events['ThanksgivingDay']['date'] ?? null);
+        self::assertTrue($events['ThanksgivingDay']['only_where_applicable'] ?? false);
     }
 
     /**
