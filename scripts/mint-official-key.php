@@ -116,7 +116,12 @@ if (!Connection::isConfigured()) {
     exit(1);
 }
 
-$pdo = Connection::getInstance();
+try {
+    $pdo = Connection::getInstance();
+} catch (\Throwable $e) {
+    fwrite(STDERR, 'Could not connect to the database: ' . get_class($e) . "\n");
+    exit(1);
+}
 
 /**
  * The single first-party "official" application, or false when it does not exist yet (it is created below).
@@ -237,18 +242,23 @@ if ($app !== false) {
 
     // Atomic create-or-reuse: the partial unique index uq_applications_system_name guarantees a
     // single first-party system application per name, so concurrent runs converge on one row.
-    $insert = $pdo->prepare(
-        "INSERT INTO applications (zitadel_user_id, name, description, status, requested_scope, is_active, is_system)
-         VALUES (:owner, :name, :description, 'approved', 'read', TRUE, TRUE)
-         ON CONFLICT (name) WHERE is_system DO NOTHING
-         RETURNING id"
-    );
-    $insert->execute([
-        'owner'       => $owner,
-        'name'        => OFFICIAL_APP_NAME,
-        'description' => 'First-party application for official LitCal project UIs (read-only, rate-limit-exempt). Managed via scripts/mint-official-key.php.',
-    ]);
-    $appId   = $insert->fetchColumn();
+    try {
+        $insert = $pdo->prepare(
+            "INSERT INTO applications (zitadel_user_id, name, description, status, requested_scope, is_active, is_system)
+             VALUES (:owner, :name, :description, 'approved', 'read', TRUE, TRUE)
+             ON CONFLICT (name) WHERE is_system DO NOTHING
+             RETURNING id"
+        );
+        $insert->execute([
+            'owner'       => $owner,
+            'name'        => OFFICIAL_APP_NAME,
+            'description' => 'First-party application for official LitCal project UIs (read-only, rate-limit-exempt). Managed via scripts/mint-official-key.php.',
+        ]);
+        $appId = $insert->fetchColumn();
+    } catch (\Throwable $e) {
+        fwrite(STDERR, 'Could not create the official application: ' . get_class($e) . "\n");
+        exit(1);
+    }
     $created = is_string($appId);
 
     if (!$created) {
@@ -304,7 +314,12 @@ if ($givenKey !== null) {
     exit(0);
 }
 
-$result = $repo->generate($appId, $name, 'read', $rateLimitPerHour);
+try {
+    $result = $repo->generate($appId, $name, 'read', $rateLimitPerHour);
+} catch (\Throwable $e) {
+    fwrite(STDERR, 'Could not mint the key: ' . get_class($e) . "\n");
+    exit(1);
+}
 
 $record    = $result['record'];
 $keyPrefix = is_array($record) && isset($record['key_prefix']) && is_string($record['key_prefix'])
