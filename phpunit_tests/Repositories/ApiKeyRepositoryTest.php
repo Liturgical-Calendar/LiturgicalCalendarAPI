@@ -492,4 +492,38 @@ final class ApiKeyRepositoryTest extends RepositoryTestCase
         self::assertNotNull($revoked);
         self::assertFalse($revoked['live']);
     }
+
+    /** @return array<string, array{string}> */
+    public static function unusableApplications(): array
+    {
+        return ['inactive' => ['is_active = FALSE'], 'not approved' => ["status = 'rejected'"]];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('unusableApplications')]
+    public function testRegisterRefusesAnApplicationThatIsNotApprovedAndActive(string $set): void
+    {
+        self::$pdo->exec('UPDATE applications SET ' . $set);
+
+        try {
+            $this->repo->register(self::GIVEN_KEY, $this->appId, null, 'read', 1);
+            self::fail('A key was registered under an unusable application.');
+        } catch (\DomainException) {
+            self::assertNull($this->repo->findByKey(self::GIVEN_KEY));
+        }
+    }
+
+    public function testRegisterRefusesAnUnknownApplication(): void
+    {
+        $this->expectException(\DomainException::class);
+        $this->repo->register(self::GIVEN_KEY, '00000000-0000-0000-0000-000000000000', null, 'read', 1);
+    }
+
+    public function testAnExistingKeyIsAConflictEvenWhenItsApplicationIsNowUnusable(): void
+    {
+        $this->repo->register(self::GIVEN_KEY, $this->appId, null, 'read', 1);
+        self::$pdo->exec('UPDATE applications SET is_active = FALSE');
+
+        $this->expectException(ConflictException::class);
+        $this->repo->register(self::GIVEN_KEY, $this->appId, null, 'read', 1);
+    }
 }

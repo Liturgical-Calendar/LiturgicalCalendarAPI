@@ -196,6 +196,9 @@ if ($givenKey !== null) {
         fwrite(STDERR, 'Could not look the key up: ' . get_class($e) . "\n");
         exit(1);
     }
+    // Read the application again, after the key look-up: a run that created it, or an administrator who disabled it, in
+    // between would otherwise be judged on the earlier snapshot.
+    $app = $findOfficialApp();
     if ($present) {
         $reportExistingKey(new ApiKeyRepository($pdo), $givenKey, isset($args['if-absent']), $app);
     }
@@ -259,6 +262,10 @@ if ($givenKey !== null) {
     } catch (ConflictException) {
         // Registered by a concurrent run between the look-up above and now.
         $reportExistingKey($repo, $givenKey, isset($args['if-absent']), $findOfficialApp());
+    } catch (\DomainException) {
+        // The application was disabled or unapproved after it was read: the insert refused it.
+        fwrite(STDERR, $appProblem);
+        exit(1);
     } catch (\Throwable $e) {
         fwrite(STDERR, 'Could not register the key: ' . get_class($e) . "\n");
         exit(1);

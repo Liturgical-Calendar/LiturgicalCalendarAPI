@@ -155,10 +155,13 @@ class ApiKeyRepository
 
     /**
      * Store an existing well-formed key (by its hash) under an application, so a key generated elsewhere can be used.
+     * The insert itself requires the application to be approved and active, so an application disabled a moment ago
+     * cannot receive a key that {@see self::validate()} would refuse.
      *
      * @return array<string, mixed> the stored record (never the hash or the key)
      * @throws \InvalidArgumentException when the key is malformed
      * @throws ConflictException when a row with the same hash exists; that row is left untouched
+     * @throws \DomainException when the application does not exist or is not approved and active; nothing is stored
      */
     public function register(#[\SensitiveParameter] string $plainKey, string $applicationId, ?string $name, string $scope, int $rateLimitPerHour): array
     {
@@ -167,10 +170,12 @@ class ApiKeyRepository
         }
 
         $stmt = $this->db->prepare(
-            'INSERT INTO api_keys (application_id, key_hash, key_prefix, name, scope, rate_limit_per_hour)
-             VALUES (:app_id, :key_hash, :key_prefix, :name, :scope, :rate_limit)
+            "INSERT INTO api_keys (application_id, key_hash, key_prefix, name, scope, rate_limit_per_hour)
+             SELECT a.id, :key_hash, :key_prefix, :name, :scope, :rate_limit
+             FROM applications a
+             WHERE a.id = :app_id AND a.is_active AND a.status = 'approved'
              ON CONFLICT (key_hash) DO NOTHING
-             RETURNING id, key_prefix, name, scope, rate_limit_per_hour, is_active, expires_at, created_at, rotated_from'
+             RETURNING id, key_prefix, name, scope, rate_limit_per_hour, is_active, expires_at, created_at, rotated_from"
         );
         $stmt->execute([
             'app_id'     => $applicationId,
@@ -184,7 +189,12 @@ class ApiKeyRepository
         /** @var array<string, mixed>|false $record */
         $record = $stmt->fetch();
         if ($record === false) {
-            throw new ConflictException('This API key is already registered.');
+            // No row: either the hash is taken (the stored row wins, whatever its application), or the application is not
+            // usable. The first takes precedence, so a repeated run reports the key rather than the application.
+            if ($this->findByKey($plainKey) !== null) {
+                throw new ConflictException('This API key is already registered.');
+            }
+            throw new \DomainException('The application is not approved and active.');
         }
 
         return $record;
