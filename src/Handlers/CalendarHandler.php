@@ -3922,13 +3922,14 @@ final class CalendarHandler extends AbstractHandler
      */
     private function calculateWeekdaysOrdinaryTime(): void
     {
-        $BaptismLord  = $this->Cal->getLiturgicalEvent('BaptismLord');
+        // A proper Solemnity may have replaced the Baptism of the Lord on its day: its date still ends Christmas Time
+        $BaptismLord  = $this->Cal->getBaptismLordDate();
         $AshWednesday = $this->Cal->getLiturgicalEvent('AshWednesday');
         if (null === $BaptismLord || null === $AshWednesday) {
             throw new ServiceUnavailableException('The Lord was baptized, not to be cleansed Himself, but to cleanse the waters, so that those waters, cleansed by the flesh of Christ who knew no sin, might have the power of baptism. (St. Ambrose of Milan - On the Mysteries, 4.20)');
         }
         // In the first part of the year, weekdays of ordinary time begin the day after the Baptism of the Lord
-        $FirstWeekdaysLowerLimit = $BaptismLord->date;
+        $FirstWeekdaysLowerLimit = $BaptismLord;
         // and end with Ash Wednesday
         $FirstWeekdaysUpperLimit = $AshWednesday->date;
 

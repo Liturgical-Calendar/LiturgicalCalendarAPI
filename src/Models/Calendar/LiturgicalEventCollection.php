@@ -102,6 +102,12 @@ final class LiturgicalEventCollection
     /** @var ReinstatedEventsMap<string, LiturgicalEvent> */
     private ReinstatedEventsMap $reinstatedEvents;
 
+    /**
+     * The date of the Baptism of the Lord, kept when the celebration is added. It ends Christmas Time and begins
+     * Ordinary Time, so the engine still needs it when a proper Solemnity has replaced the celebration on its day.
+     */
+    private ?DateTime $baptismLordDate = null;
+
     /** @var array<string,string> Translation map */
     private readonly array $T;
 
@@ -244,6 +250,9 @@ final class LiturgicalEventCollection
     public function addLiturgicalEvent(string $key, LiturgicalEvent $litEvent): void
     {
         $litEvent->event_key = $key;
+        if ($key === 'BaptismLord') {
+            $this->baptismLordDate = clone $litEvent->date;
+        }
         if ($litEvent->grade === LitGrade::HIGHER_SOLEMNITY) {
             $litEvent->grade_display = '';
         }
@@ -1159,6 +1168,17 @@ final class LiturgicalEventCollection
     }
 
     /**
+     * The date of the Baptism of the Lord, whether or not the celebration is still in the calendar: a proper Solemnity
+     * may have replaced it on its day ({@see self::$baptismLordDate}).
+     *
+     * @return DateTime|null Null if the Baptism of the Lord was never added (the Ambrosian rite has none).
+     */
+    public function getBaptismLordDate(): ?DateTime
+    {
+        return null === $this->baptismLordDate ? null : clone $this->baptismLordDate;
+    }
+
+    /**
      * Determines if a given date falls within Ordinary Time.
      *
      * Ordinary Time is defined as the period after the Baptism of the Lord
@@ -1169,7 +1189,7 @@ final class LiturgicalEventCollection
      */
     public function inOrdinaryTime(DateTime $date): bool
     {
-        $BaptismLord  = $this->liturgicalEvents->getEvent('BaptismLord');
+        $BaptismLord  = $this->baptismLordDate;
         $AshWednesday = $this->liturgicalEvents->getEvent('AshWednesday');
         $Pentecost    = $this->liturgicalEvents->getEvent('Pentecost');
         $Advent1      = $this->liturgicalEvents->getEvent('Advent1');
@@ -1179,7 +1199,7 @@ final class LiturgicalEventCollection
         }
 
         return (
-            ( $date > $BaptismLord->date && $date < $AshWednesday->date )
+            ( $date > $BaptismLord && $date < $AshWednesday->date )
             ||
             ( $date > $Pentecost->date && $date < $Advent1->date )
         );
@@ -1211,7 +1231,7 @@ final class LiturgicalEventCollection
     {
         $Advent1      = $this->liturgicalEvents->getEvent('Advent1');
         $Christmas    = $this->liturgicalEvents->getEvent('Christmas');
-        $BaptismLord  = $this->liturgicalEvents->getEvent('BaptismLord');
+        $BaptismLord  = $this->baptismLordDate;
         $AshWednesday = $this->liturgicalEvents->getEvent('AshWednesday');
         $HolyThurs    = $this->liturgicalEvents->getEvent('HolyThurs');
         $Easter       = $this->liturgicalEvents->getEvent('Easter');
@@ -1228,7 +1248,7 @@ final class LiturgicalEventCollection
         $anchors = [
             'Advent1'      => $Advent1->date,
             'Christmas'    => $Christmas->date,
-            'BaptismLord'  => $BaptismLord->date,
+            'BaptismLord'  => $BaptismLord,
             'AshWednesday' => $AshWednesday->date,
             'HolyThurs'    => $HolyThurs->date,
             'Easter'       => $Easter->date,

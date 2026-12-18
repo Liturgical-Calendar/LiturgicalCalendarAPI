@@ -53,7 +53,9 @@ final class CalendarHandlerProperCelebrationEdgeCasesTest extends AbstractHandle
         // Celebrations below a Solemnity kept only where they apply, on Sundays of Ordinary Time (16 and 23 August 2026):
         // one with readings, one with a Common only
         'TestFlaggedSundayMemorial'   => [16, 8, LitGrade::MEMORIAL, true, ['Proper'], 'Test flagged memorial on a Sunday', true],
-        'TestFlaggedSundayCommon'     => [23, 8, LitGrade::MEMORIAL_OPT, true, ['Martyrs'], 'Test flagged optional memorial of martyrs on a Sunday', false]
+        'TestFlaggedSundayCommon'     => [23, 8, LitGrade::MEMORIAL_OPT, true, ['Martyrs'], 'Test flagged optional memorial of martyrs on a Sunday', false],
+        // A Solemnity on the Baptism of the Lord (Sunday 11 January 2026), which ends Christmas Time
+        'TestBaptismSolemnity'        => [11, 1, LitGrade::SOLEMNITY, false, ['Proper'], 'Test Solemnity on the Baptism of the Lord', true]
     ];
 
     public static function setUpBeforeClass(): void
@@ -313,6 +315,23 @@ final class CalendarHandlerProperCelebrationEdgeCasesTest extends AbstractHandle
         if ($sunday === 'OrdSunday21') {
             self::assertArrayHasKey($sunday . '_vigil', $calendar['events']);
         }
+    }
+
+    /**
+     * A proper Solemnity on the Baptism of the Lord (Sunday 11 January 2026) replaces it, and the Baptism's date still
+     * ends Christmas Time: Tuesday 13 January is a weekday of the First Week of Ordinary Time (Monday is St Marguerite
+     * Bourgeoys in Canada).
+     */
+    public function testASolemnityReplacesTheBaptismOfTheLordWhichStillEndsChristmasTime(): void
+    {
+        $calendar = $this->calendar('CA', 2026);
+
+        self::assertArrayNotHasKey('BaptismLord', $calendar['events']);
+        self::assertContains('TestBaptismSolemnity', $calendar['days']['2026-01-11']);
+        self::assertSame('CHRISTMAS', $calendar['events']['TestBaptismSolemnity']['liturgical_season'] ?? null);
+        self::assertContains('OrdWeekday1Tuesday', $calendar['days']['2026-01-13']);
+        self::assertSame('ORDINARY_TIME', $calendar['events']['OrdWeekday1Tuesday']['liturgical_season'] ?? null);
+        self::assertSame('II', substr((string) ( $calendar['events']['OrdWeekday1Tuesday']['liturgical_year'] ?? '' ), -2));
     }
 
     /**
