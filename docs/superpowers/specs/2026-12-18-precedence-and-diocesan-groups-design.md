@@ -117,15 +117,29 @@ The user's ruling, which binds both PRs:
   solemnity rows whose date coincides with a universal or national solemnity of the same mystery, and lists them in the
   PR. On a single-diocese request `makePatron` renames (and if asked, regrades) the existing event; on a group request
   it is shown beside, labelled, like every other member row, because a group displaces nothing.
+- **What the sources say** (searched 2026-12-18 in the local *Notitiae* corpus and the General Norms):
+  GNLY 60 sends an impeded solemnity to the nearest day free of Table nn. 1–8, before or after; in practice the
+  Conference or the bishop picks that day (*Notitiae* 19 (1983) 143–144); a proper solemnity yields to a General
+  Calendar solemnity on the same day (*Calendaria particularia* 23a and commentary); GNLY 5 sends a solemnity that falls
+  on a Sunday of Advent, Lent or Easter to the following Monday, except on Palm Sunday and Easter Sunday (before a change
+  reported in *Notitiae* 25 (1989) 504, it was anticipated to the Saturday: to be read before any history is encoded).
+  No norm found treats solemnities of the Lord or of the Blessed Virgin differently from other solemnities, and nothing
+  found describes an English practice.
+- **A proper solemnity on a Sunday of Advent, Lent or Easter moves to the Monday automatically** (GNLY 5), with a
+  message. A national setting may choose anticipating to the Saturday instead (default: Monday), with
+  `settings_history` support; England's practice must be verified before it is used. On Palm Sunday, Easter Sunday,
+  in Holy Week or the Easter Octave the engine moves nothing and gives the message below.
 - **Different solemnities that meet are decided case by case**, by a decree of the Dicastery for Divine Worship when
   one exists. The engine does not transfer them on its own: it adds a message noting the conflict, so the case can be
-  referred. This covers a proper solemnity on a Sunday of Advent, Lent or Easter, in Holy Week or the Easter Octave, or
-  on a different universal or national solemnity. A national one is not added (as today, with the "has been added" text
+  referred. The message cites GNLY 60 and names the nearest free day before and after, which is the choice the sources
+  leave to the Conference or the bishop. A patronal solemnity is treated the same way (the 2020 responsum that let St
+  John the Baptist as patron keep 24 June over the Sacred Heart concerned one year). This covers a proper solemnity on Palm Sunday, Easter Sunday, in Holy Week
+  or the Easter Octave, or on a different universal or national solemnity. A national one is not added (as today, with the "has been added" text
   fixed); a single diocese's is kept beside with today's IMPORTANT note (*my call*: dropping a diocese's principal
   patron is worse than showing it beside with a warning). The transfers the engine already makes for the General Roman
   Calendar, and those a decree already encodes, are unchanged.
-- **England is out of scope.** Its practice differs from the general rule that a solemnity impeded by a solemnity of
-  the Lord or of the Blessed Virgin goes to the first free day. Before an England calendar is created, how England
+- **England is out of scope.** The user recalls that its practice differs (romcal followed English rules); the
+  *Notitiae* search found nothing on it. Before an England calendar is created, how England
   handles these cases must be verified from authoritative sources.
 
 **A saint celebrated by a diocese on a different day from the General Calendar** (Agrigento's St Agatha and St Lucy
@@ -167,6 +181,16 @@ validation.
 group's label (resolved from Accept-Language), so clients that show it are unaffected, and a new `group_id` carries the
 id (*my call*: the source field changes meaning, the output field does not). OpenAPI, `LitCalMetadata.json` and the output schemas gain the group path and a
 `diocesan_group` setting in the response.
+
+## Follow-up design: decrees that settle conflicts
+
+Out of this project, designed next (the user's ruling): conflicts are settled by decrees of the Dicastery **or of a
+bishops' conference**, defined in data the way Dicastery decrees are today, never hard-coded in the engine. Today
+`decrees.json` already carries a `calendar` field (enum includes IT, US, NL, CA) but all 17 decrees target the General
+Roman Calendar, and no decree action settles a coincidence. Italy's Immaculate Conception on the Second Sunday of
+Advent (since 2024, `CalendarHandler.php` around line 2110) is the hard-coded case that design would move into data,
+with the golden master proving no change. The national setting for the Sunday of Advent/Lent/Easter rule above may
+belong there too; the builder of this project implements it as a plain national setting.
 
 ## Testing
 
