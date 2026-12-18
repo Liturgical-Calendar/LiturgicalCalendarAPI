@@ -21,7 +21,7 @@ use LiturgicalCalendar\Api\Repositories\ClientKeyRepository;
  *
  * Usage:
  *   php scripts/mint-client-key.php --component=NAME --version=VER [--test] [--notes=TEXT]
- *   php scripts/mint-client-key.php --component=NAME --version=VER --key=litclient_... [--notes=TEXT]
+ *   php scripts/mint-client-key.php --component=NAME --version=VER --key=litclient_... [--if-absent] [--notes=TEXT]
  *
  *   --component  Required. The component the key is built into (e.g. liturgy-components-js).
  *   --version    Required. The component version that carries the key.
@@ -29,11 +29,13 @@ use LiturgicalCalendar\Api\Repositories\ClientKeyRepository;
  *   --notes      Optional free text.
  *   --key        Optional. Register this existing key instead of minting one (to use one key in several databases). The
  *                environment comes from the key, so --test is refused alongside it. The key is never printed back.
+ *   --if-absent  Optional flag, only with --key. When the key is already registered, say so and exit 0 without changing
+ *                anything, instead of failing: for a setup that runs on every start.
  *
  * The plaintext key is printed ONCE and never stored.
  */
 
-$usage = "Usage: php scripts/mint-client-key.php --component=NAME --version=VER [--test | --key=KEY] [--notes=TEXT]\n";
+$usage = "Usage: php scripts/mint-client-key.php --component=NAME --version=VER [--test | --key=KEY [--if-absent]] [--notes=TEXT]\n";
 
 $projectRoot = dirname(__DIR__);
 Dotenv::createImmutable(
@@ -45,7 +47,7 @@ Dotenv::createImmutable(
 // Strict parsing, before anything else runs: an ignored `--key VALUE` would silently mint a new key. Only the option
 // name is ever echoed, never its argument (which might be the key).
 $valueOptions = ['component', 'version', 'notes', 'key'];
-$flagOptions  = ['test'];
+$flagOptions  = ['test', 'if-absent'];
 $args         = [];
 foreach (array_slice($argv, 1) as $arg) {
     if (preg_match('/^--([a-z-]+)=(.*)$/s', $arg, $m) && in_array($m[1], $valueOptions, true)) {
@@ -53,8 +55,8 @@ foreach (array_slice($argv, 1) as $arg) {
     } elseif (in_array($arg, $flagOptions, true) === false && preg_match('/^--([a-z-]+)$/', $arg, $m) && in_array($m[1], $valueOptions, true)) {
         fwrite(STDERR, "Error: --{$m[1]} needs a value, written --{$m[1]}=VALUE.\n" . $usage);
         exit(1);
-    } elseif ($arg === '--test') {
-        $args['test'] = '1';
+    } elseif ($arg === '--test' || $arg === '--if-absent') {
+        $args[substr($arg, 2)] = '1';
     } else {
         $name = preg_match('/^(--[a-z-]+)/', $arg, $m) === 1 ? $m[1] : null;
         fwrite(STDERR, 'Error: unknown or malformed argument' . ( $name !== null ? " (option {$name})" : '' ) . ".\n" . $usage);
@@ -66,6 +68,11 @@ $component = $args['component'] ?? '';
 $version   = $args['version'] ?? '';
 if ($component === '' || $version === '') {
     fwrite(STDERR, "Error: --component and --version are required.\n" . $usage);
+    exit(1);
+}
+
+if (isset($args['if-absent']) && !isset($args['key'])) {
+    fwrite(STDERR, "Error: --if-absent needs --key; a minted key is always new.\n" . $usage);
     exit(1);
 }
 
@@ -95,6 +102,10 @@ if (isset($args['key'])) {
         $record = $repo->register($args['key'], $component, $version, $notes, 'cli');
     } catch (ConflictException) {
         $prefix = substr($args['key'], 0, 20);
+        if (isset($args['if-absent'])) {
+            echo "Client key with prefix {$prefix} is already registered in this database; nothing was changed.\n";
+            exit(0);
+        }
         fwrite(STDERR, "Error: a client key with prefix {$prefix} is already registered in this database; nothing was changed.\n");
         exit(1);
     } catch (\Throwable $e) {

@@ -38,6 +38,9 @@ class ApiKeyRepository
      */
     private const KEY_RANDOM_LENGTH = 32;
 
+    /** The form of a key {@see self::generate()} issues: `litcal_{live|test}_` plus 32 lowercase hex characters. */
+    public const PATTERN = '/^litcal_(live|test)_[0-9a-f]{32}\z/';
+
     public function __construct(?PDO $db = null)
     {
         $this->db = $db ?? Connection::getInstance();
@@ -115,6 +118,59 @@ class ApiKeyRepository
             'key'    => $plainKey,  // Only returned once, never stored
             'record' => $record,
         ];
+    }
+
+    public static function isWellFormed(#[\SensitiveParameter] string $key): bool
+    {
+        return preg_match(self::PATTERN, $key) === 1;
+    }
+
+    /**
+     * Whether a key with this plaintext is already stored (by its hash), active or not, whatever its application.
+     */
+    public function exists(#[\SensitiveParameter] string $plainKey): bool
+    {
+        $stmt = $this->db->prepare('SELECT 1 FROM api_keys WHERE key_hash = :key_hash');
+        $stmt->execute(['key_hash' => hash('sha256', $plainKey)]);
+
+        return $stmt->fetchColumn() !== false;
+    }
+
+    /**
+     * Store an existing well-formed key (by its hash) under an application, so a key generated elsewhere can be used.
+     *
+     * @return array<string, mixed> the stored record (never the hash or the key)
+     * @throws \InvalidArgumentException when the key is malformed
+     * @throws ConflictException when a row with the same hash exists; that row is left untouched
+     */
+    public function register(#[\SensitiveParameter] string $plainKey, string $applicationId, ?string $name, string $scope, int $rateLimitPerHour): array
+    {
+        if (!self::isWellFormed($plainKey)) {
+            throw new \InvalidArgumentException('Malformed API key.');
+        }
+
+        $stmt = $this->db->prepare(
+            'INSERT INTO api_keys (application_id, key_hash, key_prefix, name, scope, rate_limit_per_hour)
+             VALUES (:app_id, :key_hash, :key_prefix, :name, :scope, :rate_limit)
+             ON CONFLICT (key_hash) DO NOTHING
+             RETURNING id, key_prefix, name, scope, rate_limit_per_hour, is_active, expires_at, created_at, rotated_from'
+        );
+        $stmt->execute([
+            'app_id'     => $applicationId,
+            'key_hash'   => hash('sha256', $plainKey),
+            'key_prefix' => substr($plainKey, 0, 20),
+            'name'       => $name,
+            'scope'      => $scope,
+            'rate_limit' => $rateLimitPerHour,
+        ]);
+
+        /** @var array<string, mixed>|false $record */
+        $record = $stmt->fetch();
+        if ($record === false) {
+            throw new ConflictException('This API key is already registered.');
+        }
+
+        return $record;
     }
 
     /**

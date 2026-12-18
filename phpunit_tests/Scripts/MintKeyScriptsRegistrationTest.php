@@ -1,0 +1,136 @@
+<?php
+
+declare(strict_types=1);
+
+namespace LiturgicalCalendar\Tests\Scripts;
+
+use LiturgicalCalendar\Api\Repositories\ApiKeyRepository;
+use LiturgicalCalendar\Tests\Repositories\RepositoryTestCase;
+
+/**
+ * Registering a given key with the mint scripts, against the test database: the key is stored by its hash, never printed,
+ * and a second run either changes nothing and succeeds (`--if-absent`) or fails, as it always has.
+ */
+final class MintKeyScriptsRegistrationTest extends RepositoryTestCase
+{
+    use RunsMintScript;
+
+    private const OFFICIAL_KEY = 'litcal_test_0123456789abcdef0123456789abcdef';
+    private const CLIENT_KEY   = 'litclient_test_0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
+
+    /** @return array<string, string> */
+    private static function databaseEnv(): array
+    {
+        $env = [];
+        foreach (['DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASSWORD'] as $name) {
+            $value = self::env($name);
+            if ($value !== null) {
+                $env[$name] = $value;
+            }
+        }
+
+        return $env;
+    }
+
+    /**
+     * @param list<string> $args
+     * @return array{stdout: string, stderr: string, exitCode: int}
+     */
+    private function official(array $args): array
+    {
+        return $this->runMintScript('mint-official-key.php', ['--name=phpunit', '--owner=local-stack', ...$args], self::databaseEnv());
+    }
+
+    /**
+     * @param list<string> $args
+     * @return array{stdout: string, stderr: string, exitCode: int}
+     */
+    private function client(array $args): array
+    {
+        return $this->runMintScript('mint-client-key.php', ['--component=phpunit', '--version=1.0.0', ...$args], self::databaseEnv());
+    }
+
+    private function countRows(string $table): int
+    {
+        return (int) self::$pdo->query('SELECT COUNT(*) FROM ' . $table)->fetchColumn();
+    }
+
+    public function testOfficialScriptRegistersAGivenKeyUnderTheSystemApplication(): void
+    {
+        $result = $this->official(['--key=' . self::OFFICIAL_KEY, '--rate-limit=777']);
+
+        self::assertSame(0, $result['exitCode'], "STDOUT: {$result['stdout']}\nSTDERR: {$result['stderr']}");
+        self::assertStringNotContainsString(self::OFFICIAL_KEY, $result['stdout'] . $result['stderr'], 'The key is never printed');
+        self::assertStringContainsString(substr(self::OFFICIAL_KEY, 0, 20), $result['stdout']);
+
+        $row = self::$pdo->query('SELECT k.key_hash, k.key_prefix, k.scope, k.rate_limit_per_hour, k.is_active, a.is_system, a.zitadel_user_id FROM api_keys k JOIN applications a ON a.id = k.application_id')->fetch();
+        self::assertIsArray($row);
+        self::assertSame(hash('sha256', self::OFFICIAL_KEY), $row['key_hash']);
+        self::assertSame(substr(self::OFFICIAL_KEY, 0, 20), $row['key_prefix']);
+        self::assertSame('read', $row['scope']);
+        self::assertSame(777, $row['rate_limit_per_hour']);
+        self::assertTrue($row['is_active']);
+        self::assertTrue($row['is_system']);
+        self::assertSame('local-stack', $row['zitadel_user_id']);
+
+        // The stored key validates like any other.
+        self::assertNotNull(new ApiKeyRepository(self::$pdo)->validate(self::OFFICIAL_KEY));
+    }
+
+    public function testOfficialScriptIfAbsentSucceedsAndChangesNothingOnASecondRun(): void
+    {
+        self::assertSame(0, $this->official(['--key=' . self::OFFICIAL_KEY, '--if-absent'])['exitCode']);
+
+        $second = $this->official(['--key=' . self::OFFICIAL_KEY, '--if-absent']);
+
+        self::assertSame(0, $second['exitCode'], "STDOUT: {$second['stdout']}\nSTDERR: {$second['stderr']}");
+        self::assertStringContainsString('already registered', $second['stdout']);
+        self::assertStringNotContainsString(self::OFFICIAL_KEY, $second['stdout'] . $second['stderr']);
+        self::assertSame(1, $this->countRows('api_keys'));
+        self::assertSame(1, $this->countRows('applications'));
+    }
+
+    public function testOfficialScriptWithoutIfAbsentFailsOnASecondRun(): void
+    {
+        self::assertSame(0, $this->official(['--key=' . self::OFFICIAL_KEY])['exitCode']);
+
+        $second = $this->official(['--key=' . self::OFFICIAL_KEY]);
+
+        self::assertSame(1, $second['exitCode'], "STDOUT: {$second['stdout']}\nSTDERR: {$second['stderr']}");
+        self::assertStringContainsString('already registered', $second['stderr']);
+        self::assertStringNotContainsString(self::OFFICIAL_KEY, $second['stdout'] . $second['stderr']);
+        self::assertSame(1, $this->countRows('api_keys'));
+    }
+
+    public function testClientScriptRegistersAGivenKeyAndNeverPrintsIt(): void
+    {
+        $result = $this->client(['--key=' . self::CLIENT_KEY]);
+
+        self::assertSame(0, $result['exitCode'], "STDOUT: {$result['stdout']}\nSTDERR: {$result['stderr']}");
+        self::assertStringNotContainsString(self::CLIENT_KEY, $result['stdout'] . $result['stderr']);
+        self::assertSame(hash('sha256', self::CLIENT_KEY), self::$pdo->query('SELECT key_hash FROM client_keys')->fetchColumn());
+    }
+
+    public function testClientScriptIfAbsentSucceedsAndChangesNothingOnASecondRun(): void
+    {
+        self::assertSame(0, $this->client(['--key=' . self::CLIENT_KEY, '--if-absent'])['exitCode']);
+
+        $second = $this->client(['--key=' . self::CLIENT_KEY, '--if-absent']);
+
+        self::assertSame(0, $second['exitCode'], "STDOUT: {$second['stdout']}\nSTDERR: {$second['stderr']}");
+        self::assertStringContainsString('already registered', $second['stdout']);
+        self::assertStringNotContainsString(self::CLIENT_KEY, $second['stdout'] . $second['stderr']);
+        self::assertSame(1, $this->countRows('client_keys'));
+    }
+
+    public function testClientScriptWithoutIfAbsentFailsOnASecondRun(): void
+    {
+        self::assertSame(0, $this->client(['--key=' . self::CLIENT_KEY])['exitCode']);
+
+        $second = $this->client(['--key=' . self::CLIENT_KEY]);
+
+        self::assertSame(1, $second['exitCode'], "STDOUT: {$second['stdout']}\nSTDERR: {$second['stderr']}");
+        self::assertStringContainsString('already registered', $second['stderr']);
+        self::assertSame(1, $this->countRows('client_keys'));
+    }
+}

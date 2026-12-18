@@ -43,6 +43,9 @@
 * `GET /admin/applications/{uuid}` now lists the application's `keys` (`id`, `key_prefix`, `name`, `rate_limit_per_hour`, `active`, `rotated_from`)
 * `scripts/mint-client-key.php --key=litclient_...` registers an existing client key in another database instead of minting one, and the script now rejects
   unknown arguments and options given without `=value`. `GET /health` answers `503` when `REQUIRE_API_KEY` has an unrecognised value
+* `scripts/mint-official-key.php --key=litcal_...` registers an existing project key under the official application instead of minting one (never printed
+  back), and both mint scripts take `--if-absent` with `--key`: a key already registered is reported and the script exits 0, changing nothing, so a setup can
+  run them on every start. `mint-official-key.php` now also rejects unknown arguments and options given without `=value`
 * **breaking:** remove the `api_key` query parameter. It put secret keys in addresses and logs; send the key in the
   `X-Api-Key` header. A request that still carries the parameter is treated as having no key. The API also no longer
   writes an `audit_log` row for each request made with a secret key.

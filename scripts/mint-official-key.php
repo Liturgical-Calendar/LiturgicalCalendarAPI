@@ -25,6 +25,7 @@ require_once dirname(__DIR__) . '/vendor/autoload.php';
 
 use Dotenv\Dotenv;
 use LiturgicalCalendar\Api\Database\Connection;
+use LiturgicalCalendar\Api\Http\Exception\ConflictException;
 use LiturgicalCalendar\Api\Repositories\ApiKeyRepository;
 
 /**
@@ -38,6 +39,7 @@ use LiturgicalCalendar\Api\Repositories\ApiKeyRepository;
  *
  * Usage:
  *   php scripts/mint-official-key.php --name=<label> [--rate-limit=<int>] [--owner=<zitadel_user_id>]
+ *   php scripts/mint-official-key.php --name=<label> --key=litcal_(live|test)_<32 hex> [--if-absent] [--rate-limit=<int>] [--owner=<id>]
  *
  *   --name        Required. Human-readable label for the key (e.g. "test-runner").
  *   --rate-limit  Optional. Requests/hour for the key. Default 1000000 (effectively unlimited;
@@ -59,11 +61,25 @@ Dotenv::createImmutable(
     false
 )->safeLoad();
 
-// Parse "--flag=value" arguments.
-$args = [];
+$usage = "Usage: php scripts/mint-official-key.php --name=LABEL [--key=KEY [--if-absent]] [--rate-limit=N] [--owner=ID]\n";
+
+// Strict parsing, before anything else runs: an ignored `--key VALUE` would silently mint a new key. Only the option
+// name is ever echoed, never its argument (which might be the key).
+$valueOptions = ['name', 'rate-limit', 'owner', 'key'];
+$flagOptions  = ['if-absent'];
+$args         = [];
 foreach (array_slice($argv, 1) as $arg) {
-    if (preg_match('/^--([a-z-]+)=(.*)$/', $arg, $m)) {
+    if (preg_match('/^--([a-z-]+)=(.*)$/s', $arg, $m) && in_array($m[1], $valueOptions, true)) {
         $args[$m[1]] = $m[2];
+    } elseif (preg_match('/^--([a-z-]+)$/', $arg, $m) && in_array($m[1], $valueOptions, true)) {
+        fwrite(STDERR, "Error: --{$m[1]} needs a value, written --{$m[1]}=VALUE.\n" . $usage);
+        exit(1);
+    } elseif (in_array(substr($arg, 2), $flagOptions, true) && str_starts_with($arg, '--')) {
+        $args[substr($arg, 2)] = '1';
+    } else {
+        $optionName = preg_match('/^(--[a-z-]+)/', $arg, $m) === 1 ? $m[1] : null;
+        fwrite(STDERR, 'Error: unknown or malformed argument' . ( $optionName !== null ? " (option {$optionName})" : '' ) . ".\n" . $usage);
+        exit(1);
     }
 }
 
@@ -72,6 +88,16 @@ $owner = $args['owner'] ?? null;
 
 if (!is_string($name) || $name === '') {
     fwrite(STDERR, "Error: --name=<label> is required (e.g. --name=test-runner).\n");
+    exit(1);
+}
+
+$givenKey = $args['key'] ?? null;
+if (isset($args['if-absent']) && $givenKey === null) {
+    fwrite(STDERR, "Error: --if-absent needs --key; a minted key is always new.\n" . $usage);
+    exit(1);
+}
+if ($givenKey !== null && !ApiKeyRepository::isWellFormed($givenKey)) {
+    fwrite(STDERR, "Error: --key is not a well-formed API key (litcal_live_ or litcal_test_ plus 32 lowercase hex characters).\n");
     exit(1);
 }
 
@@ -90,6 +116,26 @@ if (!Connection::isConfigured()) {
 }
 
 $pdo = Connection::getInstance();
+
+if ($givenKey !== null) {
+    $keyPrefix = substr($givenKey, 0, 20);
+    $notice    = "API key with prefix {$keyPrefix} is already registered in this database; nothing was changed.\n";
+    try {
+        $present = new ApiKeyRepository($pdo)->exists($givenKey);
+    } catch (\Throwable $e) {
+        // Never let an exception message or trace out: they could carry the key.
+        fwrite(STDERR, 'Could not look the key up: ' . get_class($e) . "\n");
+        exit(1);
+    }
+    if ($present) {
+        if (isset($args['if-absent'])) {
+            echo $notice;
+            exit(0);
+        }
+        fwrite(STDERR, 'Error: ' . $notice);
+        exit(1);
+    }
+}
 
 // Find or create the single first-party "official" application.
 $stmt = $pdo->prepare(
@@ -146,7 +192,36 @@ if ($app !== false) {
         : 'Reusing official application "' . OFFICIAL_APP_NAME . "\" ({$appId}) (created concurrently).\n";
 }
 
-$repo   = new ApiKeyRepository($pdo);
+$repo = new ApiKeyRepository($pdo);
+
+if ($givenKey !== null) {
+    // Never let an exception message or trace out: they could carry the key.
+    try {
+        $record = $repo->register($givenKey, $appId, $name, 'read', $rateLimitPerHour);
+    } catch (ConflictException) {
+        // Registered by a concurrent run between the look-up above and now.
+        $conflict = "API key with prefix {$keyPrefix} is already registered in this database; nothing was changed.\n";
+        if (isset($args['if-absent'])) {
+            echo $conflict;
+            exit(0);
+        }
+        fwrite(STDERR, 'Error: ' . $conflict);
+        exit(1);
+    } catch (\Throwable $e) {
+        fwrite(STDERR, 'Could not register the key: ' . get_class($e) . "\n");
+        exit(1);
+    }
+
+    $registeredPrefix = is_string($record['key_prefix'] ?? null) ? $record['key_prefix'] : '(unknown)';
+    echo PHP_EOL;
+    echo "Registered existing official API key:\n";
+    echo "  name:        {$name}\n";
+    echo "  scope:       read\n";
+    echo "  rate_limit:  {$rateLimitPerHour}/hour\n";
+    echo "  key_prefix:  {$registeredPrefix}\n";
+    exit(0);
+}
+
 $result = $repo->generate($appId, $name, 'read', $rateLimitPerHour);
 
 $record    = $result['record'];
