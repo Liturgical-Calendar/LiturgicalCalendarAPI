@@ -27,6 +27,12 @@ final class DiocesanLitCalItemCreateNewFixed extends LiturgicalEventData
     public private(set) DateTime $date;
 
     /**
+     * Whether the celebration is kept only in the churches it concerns. Read from the source row so that it is not lost,
+     * but the diocesan calendar does not act on it yet: see LiturgicalEvent::fromObject().
+     */
+    public readonly bool $only_where_applicable;
+
+    /**
      * Creates a new DiocesanLitCalItemCreateNewFixed object.
      *
      * The provided arguments must be valid. The object will be created with the provided values.
@@ -37,10 +43,11 @@ final class DiocesanLitCalItemCreateNewFixed extends LiturgicalEventData
      * @param LitColor[] $color The liturgical color(s) of the event.
      * @param LitGrade $grade The liturgical grade of the event.
      * @param LitCommons $common The liturgical common of the event.
+     * @param bool $only_where_applicable Whether the celebration is kept only in the churches it concerns.
      *
      * @throws \ValueError If the provided arguments are invalid.
      */
-    private function __construct(string $event_key, int $day, int $month, array $color, LitGrade $grade, LitCommons $common)
+    private function __construct(string $event_key, int $day, int $month, array $color, LitGrade $grade, LitCommons $common, bool $only_where_applicable = false)
     {
         if (false === static::isValidMonthValue($month)) {
             throw new \ValueError('`$month` must be an integer between 1 and 12');
@@ -67,6 +74,8 @@ final class DiocesanLitCalItemCreateNewFixed extends LiturgicalEventData
         $this->grade  = $grade;
         $this->common = $common;
         $this->type   = LitEventType::FIXED;
+
+        $this->only_where_applicable = $only_where_applicable;
     }
 
     /**
@@ -116,7 +125,7 @@ final class DiocesanLitCalItemCreateNewFixed extends LiturgicalEventData
      * - grade (int): the liturgical grade of the event
      * - common (string[]): the liturgical common of the event, as an array of strings
      *
-     * @param \stdClass&object{event_key:string,day:int,month:int,color:string[],grade:int,common:string[]} $data The stdClass object containing the properties of the class.
+     * @param \stdClass&object{event_key:string,day:int,month:int,color:string[],grade:int,common:string[],only_where_applicable?:bool} $data The stdClass object containing the properties of the class.
      * @return static The newly created instance.
      * @throws \ValueError if the required properties are not present in the stdClass object or if the properties have invalid types.
      */
@@ -144,7 +153,8 @@ final class DiocesanLitCalItemCreateNewFixed extends LiturgicalEventData
                 $data->color
             ),
             $grade,
-            $commons
+            $commons,
+            static::onlyWhereApplicableFrom($data->only_where_applicable ?? null)
         );
     }
 
@@ -159,7 +169,7 @@ final class DiocesanLitCalItemCreateNewFixed extends LiturgicalEventData
      * - grade (int): the liturgical grade of the event
      * - common (string[]): the liturgical common of the event, as an array of strings
      *
-     * @param array{event_key:string,day:int,month:int,color:string[],grade:int,common:string[]} $data The associative array containing the properties of the class.
+     * @param array{event_key:string,day:int,month:int,color:string[],grade:int,common:string[],only_where_applicable?:bool} $data The associative array containing the properties of the class.
      * @return static The newly created instance.
      * @throws \ValueError if the keys of the data parameter do not match the expected keys.
      */
@@ -187,7 +197,8 @@ final class DiocesanLitCalItemCreateNewFixed extends LiturgicalEventData
                 $data['color']
             ),
             $grade,
-            $commons
+            $commons,
+            static::onlyWhereApplicableFrom($data['only_where_applicable'] ?? null)
         );
     }
 }

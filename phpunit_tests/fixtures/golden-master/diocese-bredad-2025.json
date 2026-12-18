@@ -15497,7 +15497,8 @@
             "is_vigil_for": "VerjaardagWijdingKerken",
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
+            "liturgical_season_lcl": "Gewone tijd",
+            "only_where_applicable": true
         },
         {
             "event_key": "OrdWeekday29Saturday",
@@ -15525,6 +15526,37 @@
             "day_of_the_week_short": "za",
             "day_of_the_week_long": "zaterdag",
             "liturgical_year": "JAAR I",
+            "psalter_week": 1,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Gewone tijd"
+        },
+        {
+            "event_key": "SatMemBVM17",
+            "name": "Maria op zaterdag",
+            "color": [
+                "white"
+            ],
+            "color_lcl": [
+                "wit"
+            ],
+            "grade": 2,
+            "grade_lcl": "vrije gedachtenis",
+            "grade_abbr": "m",
+            "grade_display": null,
+            "common": [
+                "Blessed Virgin Mary"
+            ],
+            "common_lcl": "Gemeenschappelijke voor de H. Maagd Maria",
+            "type": "mobile",
+            "date": "2025-10-25T00:00:00+00:00",
+            "year": 2025,
+            "month": 10,
+            "month_short": "okt",
+            "month_long": "oktober",
+            "day": 25,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "za",
+            "day_of_the_week_long": "zaterdag",
             "psalter_week": 1,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Gewone tijd"
@@ -15561,7 +15593,8 @@
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
+            "liturgical_season_lcl": "Gewone tijd",
+            "only_where_applicable": true
         },
         {
             "event_key": "OrdSunday30_vigil",
@@ -16223,7 +16256,7 @@
             "liturgical_season_lcl": "Gewone tijd"
         },
         {
-            "event_key": "SatMemBVM17",
+            "event_key": "SatMemBVM18",
             "name": "Maria op zaterdag",
             "color": [
                 "white"
@@ -16538,7 +16571,7 @@
             "liturgical_season_lcl": "Gewone tijd"
         },
         {
-            "event_key": "SatMemBVM18",
+            "event_key": "SatMemBVM19",
             "name": "Maria op zaterdag",
             "color": [
                 "white"
@@ -17131,7 +17164,7 @@
             "liturgical_season_lcl": "Gewone tijd"
         },
         {
-            "event_key": "SatMemBVM19",
+            "event_key": "SatMemBVM20",
             "name": "Maria op zaterdag",
             "color": [
                 "white"
@@ -17580,12 +17613,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "VerjaardagWijdingKerken",
-                "date": "2025-10-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "Willibrord",
                 "date": "2025-11-07T00:00:00+00:00",
                 "timezone_type": 3,
@@ -17647,7 +17674,6 @@
             "Assumption",
             "AllSaints",
             "AllSouls",
-            "VerjaardagWijdingKerken",
             "Willibrord",
             "bredad_nl_MariaTenhemelopnemingPatroonsfeestvanhetbisdom"
         ],

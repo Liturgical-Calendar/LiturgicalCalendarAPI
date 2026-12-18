@@ -409,7 +409,8 @@
                 "month": 10,
                 "color": [ "white" ],
                 "grade": 6,
-                "common": []
+                "common": [],
+                "only_where_applicable": true
             },
             "metadata": {
                 "action": "createNew",
@@ -424,7 +425,8 @@
                 "month": 10,
                 "color": [ "white" ],
                 "grade": 6,
-                "common": []
+                "common": [],
+                "only_where_applicable": true
             },
             "metadata": {
                 "action": "createNew",

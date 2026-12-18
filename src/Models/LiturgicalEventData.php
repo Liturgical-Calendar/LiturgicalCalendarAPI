@@ -66,6 +66,25 @@ abstract class LiturgicalEventData extends AbstractJsonSrcData
     }
 
     /**
+     * Reads the optional `only_where_applicable` property of a createNew row: true for a celebration kept only in the
+     * churches it concerns, such as the anniversary of the dedication of churches whose date is unknown.
+     *
+     * @param mixed $value The value of the property, or null when the row does not have it.
+     * @return bool Whether the celebration is kept only where it applies; false when the property is absent.
+     * @throws \ValueError If the property is present and is not a boolean.
+     */
+    protected static function onlyWhereApplicableFrom(mixed $value): bool
+    {
+        if (null === $value) {
+            return false;
+        }
+        if (false === is_bool($value)) {
+            throw new \ValueError('invalid only_where_applicable: expected a boolean');
+        }
+        return $value;
+    }
+
+    /**
      * @param \stdClass $data
      * @return static
      */

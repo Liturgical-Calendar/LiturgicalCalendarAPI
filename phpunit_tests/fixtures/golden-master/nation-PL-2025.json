@@ -16190,7 +16190,8 @@
             "is_vigil_for": "DedicationUnknown",
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Okres zwykły"
+            "liturgical_season_lcl": "Okres zwykły",
+            "only_where_applicable": true
         },
         {
             "event_key": "OrdSunday30_vigil",
@@ -16290,7 +16291,8 @@
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Okres zwykły"
+            "liturgical_season_lcl": "Okres zwykły",
+            "only_where_applicable": true
         },
         {
             "event_key": "OrdWeekday30Monday",
@@ -18191,12 +18193,6 @@
                 "date": "2025-08-26T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
-            },
-            {
-                "event_key": "DedicationUnknown",
-                "date": "2025-10-26T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
             }
         ],
         "solemnities_keys": [
@@ -18250,8 +18246,7 @@
             "OurLadyQueenOfPoland",
             "StAdalbert",
             "StStanislaus",
-            "OurLadyOfCzestochowa",
-            "DedicationUnknown"
+            "OurLadyOfCzestochowa"
         ],
         "feasts_lord": [
             {

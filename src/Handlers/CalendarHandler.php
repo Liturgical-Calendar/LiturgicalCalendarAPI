@@ -4456,7 +4456,8 @@ final class CalendarHandler extends AbstractHandler
 
         if ($this->liturgicalEventCanBeCreated($liturgicalEvent)) {
             if ($this->liturgicalEventDoesNotCoincide($liturgicalEvent)) {
-                if ($liturgicalEvent->grade->value >= LitGrade::FEAST_LORD->value) {
+                // A celebration kept only where it applies never removes anything from the calendar
+                if ($liturgicalEvent->grade->value >= LitGrade::FEAST_LORD->value && false === $liturgicalEvent->only_where_applicable) {
                     $this->suppressFeastsImpededByHigherRankingCelebration($liturgicalEvent);
                 }
                 $newLitEvent = LiturgicalEvent::fromObject($liturgicalEvent);
@@ -4485,13 +4486,16 @@ final class CalendarHandler extends AbstractHandler
                 $infoSource = RomanMissal::getName($litEvent->metadata->missal) . ' #createNewRegionalOrNationalLiturgicalEvent';
             }
 
-            // A Feast or Solemnity created by a national or wider-region calendar impedes the memorials of the same day
-            $this->suppressMemorialsImpededByRegionalOrNationalLiturgicalEvent(
-                $liturgicalEvent->event_key,
-                $dateStr,
-                $litEvent->metadata->since_year,
-                $infoSource
-            );
+            // A Feast or Solemnity created by a national or wider-region calendar impedes the memorials of the same day,
+            // unless it is kept only where it applies
+            if (false === $liturgicalEvent->only_where_applicable) {
+                $this->suppressMemorialsImpededByRegionalOrNationalLiturgicalEvent(
+                    $liturgicalEvent->event_key,
+                    $dateStr,
+                    $litEvent->metadata->since_year,
+                    $infoSource
+                );
+            }
 
             $this->Messages[] = sprintf(
                 /**translators:

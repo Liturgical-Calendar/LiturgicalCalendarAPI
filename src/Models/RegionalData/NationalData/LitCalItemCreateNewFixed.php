@@ -18,7 +18,8 @@ use LiturgicalCalendar\Api\Models\LiturgicalEventData;
  *      color:string[],
  *      grade:int,
  *      grade_display?:string|null,
- *      common:string[]
+ *      common:string[],
+ *      only_where_applicable?:bool
  * }
  * @phpstan-type LitCalItemCreateNewFixedArray array{
  *      event_key:string,
@@ -27,7 +28,8 @@ use LiturgicalCalendar\Api\Models\LiturgicalEventData;
  *      color:string[],
  *      grade:int,
  *      grade_display?:string|null,
- *      common:string[]
+ *      common:string[],
+ *      only_where_applicable?:bool
  * }
  * N.B. `common` is a string array input, but will be converted to a LitCommons object or to an array of LitMassVariousNeeds enum cases upon deserialization;
  *      similarly `color` is a string array input, but will be converted to an array of LitColor enum cases upon deserialization.
@@ -52,6 +54,8 @@ final class LitCalItemCreateNewFixed extends LiturgicalEventData
 
     public private(set) DateTime $date;
 
+    /** Whether the celebration is kept only in the churches it concerns, taking no part in precedence. */
+    public readonly bool $only_where_applicable;
 
     /**
      * Creates a new LitCalItemCreateNewFixed object.
@@ -65,10 +69,11 @@ final class LitCalItemCreateNewFixed extends LiturgicalEventData
      * @param LitGrade $grade The liturgical grade of the event.
      * @param string|null $grade_display The display string for the liturgical grade, if any.
      * @param LitCommons|LitMassVariousNeeds[] $common The liturgical common for the event.
+     * @param bool $only_where_applicable Whether the celebration is kept only in the churches it concerns.
      *
      * @throws \ValueError If the provided arguments are invalid.
      */
-    private function __construct(string $event_key, int $day, int $month, array $color, LitGrade $grade, ?string $grade_display, LitCommons|array $common)
+    private function __construct(string $event_key, int $day, int $month, array $color, LitGrade $grade, ?string $grade_display, LitCommons|array $common, bool $only_where_applicable = false)
     {
         if (false === static::isValidMonthValue($month)) {
             throw new \ValueError('`$month` must be an integer between 1 and 12');
@@ -96,6 +101,8 @@ final class LitCalItemCreateNewFixed extends LiturgicalEventData
         $this->grade_display = $grade_display;
         $this->common        = $common;
         $this->type          = LitEventType::FIXED;
+
+        $this->only_where_applicable = $only_where_applicable;
     }
 
     /**
@@ -169,6 +176,7 @@ final class LitCalItemCreateNewFixed extends LiturgicalEventData
             LitGrade::from($data->grade),
             $grade_display,
             $commons,
+            static::onlyWhereApplicableFrom($data->only_where_applicable ?? null)
         );
     }
 
@@ -216,7 +224,8 @@ final class LitCalItemCreateNewFixed extends LiturgicalEventData
             )),
             LitGrade::from($data['grade']),
             $grade_display,
-            $commons
+            $commons,
+            static::onlyWhereApplicableFrom($data['only_where_applicable'] ?? null)
         );
     }
 }

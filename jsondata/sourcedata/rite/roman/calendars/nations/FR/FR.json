@@ -192,7 +192,8 @@
                 "month": 11,
                 "color": [ "white" ],
                 "grade": 6,
-                "common": [ "Dedication of a Church" ]
+                "common": [ "Dedication of a Church" ],
+                "only_where_applicable": true
             },
             "metadata": {
                 "action": "createNew",
@@ -206,7 +207,8 @@
                 "strtotime": "last sunday of october",
                 "color": [ "white" ],
                 "grade": 6,
-                "common": [ "Dedication of a Church" ]
+                "common": [ "Dedication of a Church" ],
+                "only_where_applicable": true
             },
             "metadata": {
                 "action": "createNew",

@@ -83,6 +83,10 @@
                         "name": {
                             "type": "string",
                             "description": "should only be present on /events path, not in original resource where it will be present in the i18n file"
+                        },
+                        "only_where_applicable": {
+                            "type": "boolean",
+                            "description": "Celebrated only in the churches it concerns, such as the anniversary of the dedication of churches whose date is unknown: shown in the calendar but takes no part in precedence."
                         }
                     },
                     "required": [
@@ -131,6 +135,10 @@
                         "name": {
                             "type": "string",
                             "description": "should only be present on /events path, not in original resource where it will be present in the i18n file"
+                        },
+                        "only_where_applicable": {
+                            "type": "boolean",
+                            "description": "Celebrated only in the churches it concerns, such as the anniversary of the dedication of churches whose date is unknown: shown in the calendar but takes no part in precedence."
                         }
                     },
                     "required": [

@@ -15715,7 +15715,8 @@
             "is_vigil_for": "DedicationUnknown",
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Temps ordinaire"
+            "liturgical_season_lcl": "Temps ordinaire",
+            "only_where_applicable": true
         },
         {
             "event_key": "OrdSunday30_vigil",
@@ -15815,7 +15816,8 @@
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Temps ordinaire"
+            "liturgical_season_lcl": "Temps ordinaire",
+            "only_where_applicable": true
         },
         {
             "event_key": "OrdWeekday30Monday",
@@ -17797,12 +17799,6 @@
                 "date": "2023-11-02T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
-            },
-            {
-                "event_key": "DedicationUnknown",
-                "date": "2023-10-29T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
             }
         ],
         "solemnities_keys": [
@@ -17853,8 +17849,7 @@
             "StsPeterPaulAp",
             "Assumption",
             "AllSaints",
-            "AllSouls",
-            "DedicationUnknown"
+            "AllSouls"
         ],
         "feasts_lord": [
             {

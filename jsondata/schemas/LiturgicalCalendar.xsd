@@ -126,6 +126,11 @@
                     <xs:element name="MonthLong" type="xs:string" />
                     <xs:element name="MonthShort" type="xs:string" />
                     <xs:element name="Name" type="xs:string" />
+                    <!--
+                      Serialized only when true by LiturgicalEvent::jsonSerialize():
+                      a celebration kept only in the churches it concerns.
+                    -->
+                    <xs:element name="OnlyWhereApplicable" minOccurs="0" type="xs:boolean" />
                     <xs:element name="PsalterWeek" minOccurs="0">
                       <xs:simpleType>
                         <xs:restriction base="xs:byte">

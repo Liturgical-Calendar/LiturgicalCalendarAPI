@@ -12,8 +12,8 @@ use LiturgicalCalendar\Api\Models\RelativeLiturgicalDate;
 
 /**
  * @phpstan-import-type StrToTime from \LiturgicalCalendar\Api\Models\RelativeLiturgicalDate
- * @phpstan-type LitCalItemCreateNewMobileObject \stdClass&object{event_key:string,strtotime:string|StrToTime,color:string[],grade:int,common:string[]}
- * @phpstan-type LitCalItemCreateNewMobileArray array{event_key:string,strtotime:string|array{day_of_the_week:string,relative_time:string,event_key:string},color:string[],grade:int,common:string[]}
+ * @phpstan-type LitCalItemCreateNewMobileObject \stdClass&object{event_key:string,strtotime:string|StrToTime,color:string[],grade:int,common:string[],only_where_applicable?:bool}
+ * @phpstan-type LitCalItemCreateNewMobileArray array{event_key:string,strtotime:string|array{day_of_the_week:string,relative_time:string,event_key:string},color:string[],grade:int,common:string[],only_where_applicable?:bool}
  */
 final class LitCalItemCreateNewMobile extends LiturgicalEventData
 {
@@ -30,16 +30,20 @@ final class LitCalItemCreateNewMobile extends LiturgicalEventData
 
     public private(set) DateTime $date;
 
+    /** Whether the celebration is kept only in the churches it concerns, taking no part in precedence. */
+    public readonly bool $only_where_applicable;
+
     /**
      * @param string $event_key The key of the liturgical event.
      * @param string|RelativeLiturgicalDate $strtotime A strtotime string or an object representing a RelativeLiturgicalDate.
      * @param LitColor[] $color An array of LitColor enum cases.
      * @param LitGrade $grade The liturgical grade of the event.
      * @param LitCommons $common The liturgical commons of the event.
+     * @param bool $only_where_applicable Whether the celebration is kept only in the churches it concerns.
      *
      * @throws \ValueError if the required properties are not present in the stdClass object or if the properties have invalid types.
      */
-    private function __construct(string $event_key, string|RelativeLiturgicalDate $strtotime, array $color, LitGrade $grade, LitCommons $common)
+    private function __construct(string $event_key, string|RelativeLiturgicalDate $strtotime, array $color, LitGrade $grade, LitCommons $common, bool $only_where_applicable = false)
     {
 
         if (0 === count($color)) {
@@ -58,6 +62,8 @@ final class LitCalItemCreateNewMobile extends LiturgicalEventData
         $this->grade     = $grade;
         $this->common    = $common;
         $this->type      = LitEventType::MOBILE;
+
+        $this->only_where_applicable = $only_where_applicable;
     }
 
     /**
@@ -129,7 +135,8 @@ final class LitCalItemCreateNewMobile extends LiturgicalEventData
                 $data->color
             ),
             LitGrade::from($data->grade),
-            $commons
+            $commons,
+            static::onlyWhereApplicableFrom($data->only_where_applicable ?? null)
         );
     }
 
@@ -176,7 +183,8 @@ final class LitCalItemCreateNewMobile extends LiturgicalEventData
                 $data['color']
             ),
             LitGrade::from($data['grade']),
-            $commons
+            $commons,
+            static::onlyWhereApplicableFrom($data['only_where_applicable'] ?? null)
         );
     }
 }

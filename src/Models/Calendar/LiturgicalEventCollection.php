@@ -231,6 +231,9 @@ final class LiturgicalEventCollection
      * Sundays of Advent, Lent, and Easter. It updates the liturgical event's display grade and
      * psalter week as necessary.
      *
+     * A celebration kept only where it applies ({@see LiturgicalEvent::$only_where_applicable}) is added to the calendar
+     * and to no other category, so it never counts in the rank of its day and no precedence check sees it.
+     *
      * @param string $key The key associated with the liturgical event.
      * @param LiturgicalEvent $litEvent The LiturgicalEvent object to be added.
      * @return void
@@ -240,6 +243,11 @@ final class LiturgicalEventCollection
         $litEvent->event_key = $key;
         if ($litEvent->grade === LitGrade::HIGHER_SOLEMNITY) {
             $litEvent->grade_display = '';
+        }
+
+        if ($litEvent->only_where_applicable) {
+            $this->liturgicalEvents->addEvent($litEvent);
+            return;
         }
 
         if (in_array($key, self::SOLEMNITIES_LORD_BVM, true)) {
@@ -254,12 +262,17 @@ final class LiturgicalEventCollection
 
     /**
      * Files a liturgical event in the ranked bag of its grade: `solemnities` (SOLEMNITY and HIGHER_SOLEMNITY),
-     * `feastsLord`, `feasts` or `memorials`. Grades below MEMORIAL carry no rank and are filed in none.
+     * `feastsLord`, `feasts` or `memorials`. Grades below MEMORIAL carry no rank and are filed in none, and neither is a
+     * celebration kept only where it applies, whatever its grade.
      *
      * @param LiturgicalEvent $litEvent The liturgical event to file.
      */
     private function addToRankedBag(LiturgicalEvent $litEvent): void
     {
+        if ($litEvent->only_where_applicable) {
+            return;
+        }
+
         if ($litEvent->grade->value >= LitGrade::SOLEMNITY->value) {
             $this->solemnities->addEvent($litEvent);
         } elseif ($litEvent->grade === LitGrade::FEAST_LORD) {
@@ -1760,6 +1773,7 @@ final class LiturgicalEventCollection
         $litEvent->liturgical_year        = $eventForWhichIsVigilMass->liturgical_year;
         $litEvent->liturgical_season      = $eventForWhichIsVigilMass->liturgical_season;
         $litEvent->holy_day_of_obligation = $eventForWhichIsVigilMass->holy_day_of_obligation;
+        $litEvent->only_where_applicable  = $eventForWhichIsVigilMass->only_where_applicable;
 
         // An event whose lectionary entry has a vigil (Pentecost, NativityJohnBaptist, StsPeterPaulAp,
         // Assumption) already carries only its day Mass by the time its vigil is created, so the

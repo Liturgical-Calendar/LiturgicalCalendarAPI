@@ -15462,7 +15462,8 @@
             "is_vigil_for": "VerjaardagWijdingKerken",
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
+            "liturgical_season_lcl": "Gewone tijd",
+            "only_where_applicable": true
         },
         {
             "event_key": "OrdWeekday29Wednesday",
@@ -15526,7 +15527,8 @@
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
+            "liturgical_season_lcl": "Gewone tijd",
+            "only_where_applicable": true
         },
         {
             "event_key": "OrdWeekday29Thursday",
@@ -17764,12 +17766,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "VerjaardagWijdingKerken",
-                "date": "2023-10-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "Willibrord",
                 "date": "2023-11-07T00:00:00+00:00",
                 "timezone_type": 3,
@@ -17825,7 +17821,6 @@
             "Assumption",
             "AllSaints",
             "AllSouls",
-            "VerjaardagWijdingKerken",
             "Willibrord"
         ],
         "feasts_lord": [

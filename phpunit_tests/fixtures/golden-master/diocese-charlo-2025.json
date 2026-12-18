@@ -15726,7 +15726,8 @@
             "is_vigil_for": "DedicationUnknown",
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Ordinary Time"
+            "liturgical_season_lcl": "Ordinary Time",
+            "only_where_applicable": true
         },
         {
             "event_key": "OrdWeekday29Saturday",
@@ -15754,6 +15755,37 @@
             "day_of_the_week_short": "Sat",
             "day_of_the_week_long": "Saturday",
             "liturgical_year": "YEAR I",
+            "psalter_week": 1,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Ordinary Time"
+        },
+        {
+            "event_key": "SatMemBVM18",
+            "name": "Saturday Memorial of the Blessed Virgin Mary",
+            "color": [
+                "white"
+            ],
+            "color_lcl": [
+                "white"
+            ],
+            "grade": 2,
+            "grade_lcl": "optional memorial",
+            "grade_abbr": "m",
+            "grade_display": null,
+            "common": [
+                "Blessed Virgin Mary"
+            ],
+            "common_lcl": "From the Common of the Blessed Virgin Mary",
+            "type": "mobile",
+            "date": "2025-10-25T00:00:00+00:00",
+            "year": 2025,
+            "month": 10,
+            "month_short": "Oct",
+            "month_long": "October",
+            "day": 25,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "Sat",
+            "day_of_the_week_long": "Saturday",
             "psalter_week": 1,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Ordinary Time"
@@ -15788,7 +15820,8 @@
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Ordinary Time"
+            "liturgical_season_lcl": "Ordinary Time",
+            "only_where_applicable": true
         },
         {
             "event_key": "OrdSunday30_vigil",
@@ -16319,7 +16352,7 @@
             "liturgical_season_lcl": "Ordinary Time"
         },
         {
-            "event_key": "SatMemBVM18",
+            "event_key": "SatMemBVM19",
             "name": "Saturday Memorial of the Blessed Virgin Mary",
             "color": [
                 "white"
@@ -16693,7 +16726,7 @@
             "liturgical_season_lcl": "Ordinary Time"
         },
         {
-            "event_key": "SatMemBVM19",
+            "event_key": "SatMemBVM20",
             "name": "Saturday Memorial of the Blessed Virgin Mary",
             "color": [
                 "white"
@@ -17286,7 +17319,7 @@
             "liturgical_season_lcl": "Ordinary Time"
         },
         {
-            "event_key": "SatMemBVM20",
+            "event_key": "SatMemBVM21",
             "name": "Saturday Memorial of the Blessed Virgin Mary",
             "color": [
                 "white"
@@ -17727,12 +17760,6 @@
                 "date": "2025-11-02T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
-            },
-            {
-                "event_key": "DedicationUnknown",
-                "date": "2025-10-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
             }
         ],
         "solemnities_keys": [
@@ -17782,8 +17809,7 @@
             "StsPeterPaulAp",
             "Assumption",
             "AllSaints",
-            "AllSouls",
-            "DedicationUnknown"
+            "AllSouls"
         ],
         "feasts_lord": [
             {
@@ -18842,12 +18868,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StJohnPaulII",
-                "date": "2024-10-22T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StMarkEvangelist",
                 "date": "2025-04-25T00:00:00+00:00",
                 "timezone_type": 3,
@@ -19107,7 +19127,6 @@
             "JuanDiego",
             "StHedwig",
             "StMargaretAlacoque",
-            "StJohnPaulII",
             "StMarkEvangelist",
             "StLawrenceDeacon",
             "StBartholomewAp",
@@ -19277,7 +19296,6 @@
         "The Memorial 'Saint Marguerite d'Youville, Religious' has been added on October 16th since the year 1991 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2024.",
         "The liturgical event 'StHedwig' has been moved to October 20th since the year 2016 in the national calendar 'CA', but this could not take place in the year 2024 since the new date October 20th seems to be a Sunday or a liturgical event of greater rank.",
         "The liturgical event 'StMargaretAlacoque' has been moved to October 20th since the year 2016 in the national calendar 'CA', but this could not take place in the year 2024 since the new date October 20th seems to be a Sunday or a liturgical event of greater rank.",
-        "In the year 2024, the optional memorial '<i>Saint John Paul II, Pope</i>' has been suppressed by the SOLEMNITY '<i>Dedication of Consecrated Churches whose date of Consecration is unknown</i>', added on October 22nd since the year 2016 (unknown #createNewRegionalOrNationalLiturgicalEvent).",
         "The SOLEMNITY 'Dedication of Consecrated Churches whose date of Consecration is unknown' has been added on October 22nd since the year 2016 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2024.",
         "The optional memorial 'Remembrance Day' was not added to the calendar on November 11th because it conflicts with an existing liturgical event in the year 2024.",
         "charlo_ca: The FEAST '<i>[ Charlottetown ] St. Dunstan, patron of the Diocese</i>', proper to the calendar of the Charlottetown and usually celebrated on <b>May 19th</b>, is suppressed by the <i>celebration with precedence over solemnities</i> <i>Pentecost</i> in the year 2024.",

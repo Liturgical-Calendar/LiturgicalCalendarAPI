@@ -85,6 +85,10 @@
                         },
                         "name": {
                             "type": "string"
+                        },
+                        "only_where_applicable": {
+                            "type": "boolean",
+                            "description": "Celebrated only in the churches it concerns, such as the anniversary of the dedication of churches whose date is unknown: shown in the calendar but takes no part in precedence."
                         }
                     },
                     "required": [
@@ -162,6 +166,10 @@
                         },
                         "strtotime": {
                             "$ref": "./CommonDef.json#/definitions/MobileDate"
+                        },
+                        "only_where_applicable": {
+                            "type": "boolean",
+                            "description": "Celebrated only in the churches it concerns, such as the anniversary of the dedication of churches whose date is unknown: shown in the calendar but takes no part in precedence."
                         }
                     },
                     "required": [
