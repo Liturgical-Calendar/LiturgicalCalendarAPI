@@ -18,9 +18,11 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * every day such a layer touches is settled once, at the end (#1155, #1168, #1174).
  *
  * The calendars are built from a shadow copy of the project root. Its data is the real data, except that the
- * Netherlands gain two rows for the Martyrs of Gorcum (a Feast on 9 July): in 2025 a later row lowers the Feast to a
- * memorial, and from 2026 another moves it to 8 July. Both leave 9 July to St Augustine Zhao Rong and companions,
- * which the Feast used to remove as soon as it was created (#1168).
+ * Netherlands gain four rows. Two are for the Martyrs of Gorcum (a Feast on 9 July): in 2025 a later row lowers the
+ * Feast to a memorial, and from 2026 another moves it to 8 July. Both leave 9 July to St Augustine Zhao Rong and
+ * companions, which the Feast used to remove as soon as it was created (#1168). From 2027 Titus Brandsma is also created
+ * as a Feast on 8 July, where it meets the Martyrs of Gorcum. From 2028 the Proclaimers of the faith become a Solemnity
+ * on 9 November, the Dedication of the Lateran Basilica, a Feast of the Lord of the General Roman Calendar.
  */
 #[CoversClass(CalendarHandler::class)]
 final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
@@ -65,6 +67,11 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             'liturgical_event' => ['event_key' => 'Brandsma', 'color' => ['red'], 'grade' => LitGrade::FEAST->value, 'day' => 8, 'month' => 7, 'common' => ['Proper']],
             'metadata'         => ['action' => 'createNew', 'since_year' => 2027],
         ];
+        // From 2028 the Proclaimers of the faith are a Solemnity on 9 November, the Dedication of the Lateran Basilica
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'Verkondigers', 'color' => ['white'], 'grade' => LitGrade::SOLEMNITY->value, 'day' => 9, 'month' => 11, 'common' => ['Proper']],
+            'metadata'         => ['action' => 'createNew', 'since_year' => 2028],
+        ];
         file_put_contents($nlFile, json_encode($calendar, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
     }
 
@@ -91,7 +98,7 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         parent::tearDown();
     }
 
-    /** @return array{days:array<string,list<string>>,events:array<string,array<string,mixed>>,messages:list<string>} */
+    /** @return array{days:array<string,list<string>>,events:array<string,array<string,mixed>>,messages:list<string>,suppressed:list<string>} */
     private function calendar(string $nation, int $year): array
     {
         $handler = new CalendarHandler(['nation', $nation, (string) $year]);
@@ -114,7 +121,12 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         }
         /** @var list<string> $messages */
         $messages = array_values(array_filter($body['messages'], 'is_string'));
-        return ['days' => $days, 'events' => $events, 'messages' => $messages];
+        $metadata = $body['metadata'] ?? null;
+        self::assertIsArray($metadata);
+        self::assertIsArray($metadata['suppressed_events_keys'] ?? null);
+        /** @var list<string> $suppressed */
+        $suppressed = array_values(array_filter($metadata['suppressed_events_keys'], 'is_string'));
+        return ['days' => $days, 'events' => $events, 'messages' => $messages, 'suppressed' => $suppressed];
     }
 
     /**
@@ -238,5 +250,53 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         );
         self::assertCount(1, $added, 'Only the memorial of 27 July is added: ' . implode(' | ', $added));
         self::assertSomeMessageContains($calendar['messages'], 'Brandsma', 'is niet toegevoegd aan de kalender op 8 juli');
+    }
+
+    /** Rule 2 (#1155): a national Solemnity on a Sunday in Ordinary Time replaces the Sunday. */
+    public function testANationalSolemnityReplacesAnOrdinarySunday(): void
+    {
+        // 7 November 2027, St Willibrord, is the 32nd Sunday in Ordinary Time
+        $calendar = $this->calendar('NL', 2027);
+
+        self::assertSame(['Willibrord'], array_values(array_filter(
+            $calendar['days']['2027-11-07'],
+            static fn (string $key): bool => !str_ends_with($key, '_vigil')
+        )));
+        self::assertSame(LitGrade::SOLEMNITY->value, $calendar['events']['Willibrord']['grade']);
+        self::assertArrayNotHasKey('OrdSunday32', $calendar['events']);
+        self::assertContains('OrdSunday32', $calendar['suppressed']);
+        self::assertSomeMessageContains($calendar['messages'], 'The Sunday', 'is replaced by the', 'Willibrord', '2027');
+    }
+
+    /** Rule 2 (#1155): a national Solemnity on a Feast of the Lord of the General Roman Calendar replaces it. */
+    public function testANationalSolemnityReplacesAFeastOfTheLord(): void
+    {
+        // 9 November 2028, the Dedication of the Lateran Basilica, is a Thursday
+        $calendar = $this->calendar('NL', 2028);
+
+        self::assertSame(['Verkondigers'], array_values(array_filter(
+            $calendar['days']['2028-11-09'],
+            static fn (string $key): bool => !str_ends_with($key, '_vigil')
+        )));
+        self::assertSame(LitGrade::SOLEMNITY->value, $calendar['events']['Verkondigers']['grade']);
+        self::assertArrayNotHasKey('DedicationLateran', $calendar['events']);
+        self::assertContains('DedicationLateran', $calendar['suppressed']);
+        // The calendar of the Netherlands speaks Dutch: "is superseded by the Solemnity ..."
+        $name = $calendar['events']['Verkondigers']['name'];
+        self::assertIsString($name);
+        self::assertSomeMessageContains($calendar['messages'], 'vervangen door', $name, '2028');
+    }
+
+    /**
+     * Rule 3: a national Feast suppresses the memorials of its day. No memorial can stand on a Sunday or on a Feast of
+     * the Lord, so this is shown on a weekday: 9 July 2024, the Martyrs of Gorcum and St Augustine Zhao Rong.
+     */
+    public function testANationalFeastSuppressesTheMemorialsOfItsDay(): void
+    {
+        $calendar = $this->calendar('NL', 2024);
+
+        self::assertSame(['MartelarenGorcum'], $calendar['days']['2024-07-09']);
+        self::assertContains('StAugustineZhaoRong', $calendar['suppressed']);
+        self::assertSomeMessageContains($calendar['messages'], 'In het jaar 2024', 'Augustinus Zhao Rong', 'Martelaren van Gorcum');
     }
 }
