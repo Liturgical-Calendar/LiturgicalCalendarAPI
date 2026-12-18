@@ -553,6 +553,51 @@ final class LiturgicalEventCollection
     }
 
     /**
+     * Returns the highest liturgical rank among the events held on a given date.
+     *
+     * The rank comes from bag membership, so it matches the composite `in…()` checks exactly. Sundays of Ordinary Time
+     * and Christmas Time rank as `FEAST_LORD`; Sundays of Advent, Lent and Easter rank as `HIGHER_SOLEMNITY`.
+     * Optional memorials, commemorations and weekdays are not held in any ranked bag and give no rank.
+     *
+     * @param DateTime $date The date to check.
+     * @return LitGrade|null `HIGHER_SOLEMNITY`, `SOLEMNITY`, `FEAST_LORD`, `FEAST` or `MEMORIAL`; null if no ranked event falls on the date.
+     */
+    public function highestRankOn(DateTime $date): ?LitGrade
+    {
+        $solemnity = $this->solemnities->getEventByDate($date);
+        if (null !== $solemnity) {
+            return $solemnity->grade === LitGrade::HIGHER_SOLEMNITY ? LitGrade::HIGHER_SOLEMNITY : LitGrade::SOLEMNITY;
+        }
+
+        if ($this->feastsLord->hasDate($date)) {
+            return LitGrade::FEAST_LORD;
+        }
+
+        if ($this->feasts->hasDate($date)) {
+            return LitGrade::FEAST;
+        }
+
+        if ($this->memorials->hasDate($date)) {
+            return LitGrade::MEMORIAL;
+        }
+
+        return null;
+    }
+
+    /**
+     * Checks whether the highest rank on a given date is at least the given grade.
+     *
+     * @param DateTime $date The date to check.
+     * @param LitGrade $grade The minimum rank.
+     * @return bool True if a ranked event falls on the date and its rank is not lower than `$grade`.
+     */
+    public function hasRankAtLeast(DateTime $date, LitGrade $grade): bool
+    {
+        $rank = $this->highestRankOn($date);
+        return null !== $rank && $rank->value >= $grade->value;
+    }
+
+    /**
      * Checks if a given date is in the map of weekdays in the season of Advent before December 17th.
      *
      * @param DateTime $date The date to check.
