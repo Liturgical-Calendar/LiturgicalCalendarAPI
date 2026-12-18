@@ -91,7 +91,10 @@ once, then does the same after a single diocese's rows:
    omitted that year with a message. Patrons that are feasts are no longer reinstated there.
 2. A proper **solemnity** on such a Sunday replaces the Sunday.
 3. **Memorials** are removed only if the day ends with a feast or solemnity (#1168); removal at creation time
-   (`suppressMemorialsImpededByRegionalOrNationalLiturgicalEvent`, #1157) goes away.
+   (`suppressMemorialsImpededByRegionalOrNationalLiturgicalEvent`, #1157) goes away. When the day ends with an
+   obligatory memorial, its **optional memorials and commemorations** are removed: only optional memorials allow other
+   optional memorials and the weekday beside them. Two obligatory memorials that meet are both reduced to optional
+   memorials when the second is created, and both stay.
 4. A **weekday** is removed when the day ends with an obligatory memorial, a feast or a solemnity (#1174); it stays
    beside optional memorials and commemorations, which keeps the privileged weekdays of Advent and Lent.
 5. Smaller fixes from #1155: removing a celebration also clears `feastsLord`; "has been added" is said only when the

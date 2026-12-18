@@ -7322,68 +7322,6 @@
             "liturgical_season_lcl": "Uskrs"
         },
         {
-            "event_key": "StsNereusAchilleus",
-            "name": "Sveti Nerej i Ahil, mučenici",
-            "color": [
-                "red"
-            ],
-            "color_lcl": [
-                "crvena"
-            ],
-            "grade": 2,
-            "grade_lcl": "neobvezatni spomendan",
-            "grade_abbr": "sp",
-            "grade_display": null,
-            "common": [
-                "Martyrs:For Several Martyrs"
-            ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za više mučenika",
-            "type": "fixed",
-            "date": "2023-05-12T00:00:00+00:00",
-            "year": 2023,
-            "month": 5,
-            "month_short": "svi",
-            "month_long": "svibnja",
-            "day": 12,
-            "day_of_the_week_iso8601": 5,
-            "day_of_the_week_short": "pet",
-            "day_of_the_week_long": "petak",
-            "psalter_week": 0,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Uskrs"
-        },
-        {
-            "event_key": "StPancras",
-            "name": "Sveti Pankracije, mučenik",
-            "color": [
-                "red"
-            ],
-            "color_lcl": [
-                "crvena"
-            ],
-            "grade": 2,
-            "grade_lcl": "neobvezatni spomendan",
-            "grade_abbr": "sp",
-            "grade_display": null,
-            "common": [
-                "Martyrs:For One Martyr"
-            ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za jednog mučenika",
-            "type": "fixed",
-            "date": "2023-05-12T00:00:00+00:00",
-            "year": 2023,
-            "month": 5,
-            "month_short": "svi",
-            "month_long": "svibnja",
-            "day": 12,
-            "day_of_the_week_iso8601": 5,
-            "day_of_the_week_short": "pet",
-            "day_of_the_week_long": "petak",
-            "psalter_week": 0,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Uskrs"
-        },
-        {
             "event_key": "StLeopoldMandic",
             "name": "sveti Leopold Mandić, prezbiter",
             "color": [
@@ -18761,6 +18699,18 @@
                 "timezone": "UTC"
             },
             {
+                "event_key": "StsNereusAchilleus",
+                "date": "2023-05-12T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StPancras",
+                "date": "2023-05-12T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "EasterWeekday5Friday",
                 "date": "2023-05-12T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18820,6 +18770,8 @@
             "StAdalbert",
             "StChristopherMagallanes",
             "StAugustineZhaoRong",
+            "StsNereusAchilleus",
+            "StPancras",
             "EasterWeekday5Friday",
             "OrdWeekday18Wednesday",
             "OrdWeekday22Thursday",
@@ -18918,6 +18870,8 @@
         "neobvezatni spomendan 'blaženi Alojzije Stepinac, biskup i mučenik' nije dodan u kalendar na 10 veljače jer se sukobljava s postojećim liturgijskim događajem u godini 2022.",
         "neobvezatni spomendan 'blaženi Miroslav Bulešić, prezbiter i mučenik' nije dodan u kalendar na 24 kolovoza jer se sukobljava s postojećim liturgijskim događajem u godini 2022.",
         "Stupanj Spomendan 'Sveti Jeronim, prezbiter i crkveni naučitelj' promijenjen je u 'Spomendan' u nacionalnom kalendaru 'HR' od godine 1970 (source unknown #handleNationalCalendarEvents), primjenjivo na godinu 2022.",
+        "Godine 2022, neobvezatni spomendan '<i>Sveti Nerej i Ahil, mučenici</i>' je ukinut od strane Spomendan '<i>sveti Leopold Mandić, prezbiter</i>', dodan 12 svibnja godine 1983 (unknown #createNewRegionalOrNationalLiturgicalEvent).",
+        "Godine 2022, neobvezatni spomendan '<i>Sveti Pankracije, mučenik</i>' je ukinut od strane Spomendan '<i>sveti Leopold Mandić, prezbiter</i>', dodan 12 svibnja godine 1983 (unknown #createNewRegionalOrNationalLiturgicalEvent).",
         "svagdan '<i>četvrtak četvrta vazmenog tjedna</i>' je zamijenjen s Spomendan '<i>sveti Leopold Mandić, prezbiter</i>' u godini 2022.",
         "svagdan '<i>Subota šesnaesta tjedna kroz godinu</i>' je zamijenjen s BLAGDAN '<i>sveta Brigita, redovnica, zaštitnica Europe</i>' u godini 2022.",
         "svagdan '<i>Utorak Devetnaesta tjedna kroz godinu</i>' je zamijenjen s BLAGDAN '<i>sveta Terezija Benedikta od Križa, djevica i mučenica, zaštitnica Europe</i>' u godini 2022.",
@@ -19017,6 +18971,8 @@
         "Stupanj Spomendan 'Sveti Jeronim, prezbiter i crkveni naučitelj' promijenjen je u 'Spomendan' u nacionalnom kalendaru 'HR' od godine 1970 (source unknown #handleNationalCalendarEvents), primjenjivo na godinu 2023.",
         "neobvezatni spomendan 'blaženi Gracija Kotorski, redovnik' dodan je 8 studenoga od godine 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), primjenjivo na godinu 2023.",
         "Spomendan 'sveti Nikola Tavelić, prezbiter i mučenik' dodan je 14 studenoga od godine 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), primjenjivo na godinu 2023.",
+        "Godine 2023, neobvezatni spomendan '<i>Sveti Nerej i Ahil, mučenici</i>' je ukinut od strane Spomendan '<i>sveti Leopold Mandić, prezbiter</i>', dodan 12 svibnja godine 1983 (unknown #createNewRegionalOrNationalLiturgicalEvent).",
+        "Godine 2023, neobvezatni spomendan '<i>Sveti Pankracije, mučenik</i>' je ukinut od strane Spomendan '<i>sveti Leopold Mandić, prezbiter</i>', dodan 12 svibnja godine 1983 (unknown #createNewRegionalOrNationalLiturgicalEvent).",
         "svagdan '<i>Petak Peta vazmenog tjedna</i>' je zamijenjen s Spomendan '<i>sveti Leopold Mandić, prezbiter</i>' u godini 2023.",
         "svagdan '<i>Srijeda Osamnaesta tjedna kroz godinu</i>' je zamijenjen s BLAGDAN '<i>sveta Terezija Benedikta od Križa, djevica i mučenica, zaštitnica Europe</i>' u godini 2023.",
         "svagdan '<i>četvrtak Dvadeset druga tjedna kroz godinu</i>' je zamijenjen s Spomendan '<i>sveti Marko Križevčanin, prezbiter i mučenik</i>' u godini 2023.",

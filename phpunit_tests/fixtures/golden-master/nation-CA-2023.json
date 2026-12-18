@@ -13031,35 +13031,6 @@
             "liturgical_season_lcl": "Ordinary Time"
         },
         {
-            "event_key": "BlDinaBelanger",
-            "name": "Blessed Dina Bélanger, Virgin",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "white"
-            ],
-            "grade": 2,
-            "grade_lcl": "optional memorial",
-            "grade_abbr": "m",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "fixed",
-            "date": "2023-09-04T00:00:00+00:00",
-            "year": 2023,
-            "month": 9,
-            "month_short": "Sep",
-            "month_long": "September",
-            "day": 4,
-            "day_of_the_week_iso8601": 1,
-            "day_of_the_week_short": "Mon",
-            "day_of_the_week_long": "Monday",
-            "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Ordinary Time"
-        },
-        {
             "event_key": "LabourDay",
             "name": "Labour Day",
             "color": [
@@ -18934,6 +18905,12 @@
                 "timezone": "UTC"
             },
             {
+                "event_key": "BlDinaBelanger",
+                "date": "2023-09-04T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "OrdWeekday22Monday",
                 "date": "2023-09-04T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18991,6 +18968,7 @@
             "OrdWeekday1Thursday",
             "EasterWeekday2Monday",
             "EasterWeekday4Saturday",
+            "BlDinaBelanger",
             "OrdWeekday22Monday",
             "OrdWeekday25Tuesday",
             "OrdWeekday28Monday"
@@ -19214,7 +19192,6 @@
         "The optional memorial 'Canada Day' has been added on July 1st since the year 2016 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2023.",
         "The optional memorial 'Blessed Frédéric Janssoone, Priest' has been added on August 5th since the year 1989 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2023.",
         "The optional memorial 'Blessed André Grasset, Priest and Martyr' has been added on September 2nd since the year 1927 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2023.",
-        "The optional memorial 'Blessed Dina Bélanger, Virgin' has been added on September 4th since the year 1992 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2023.",
         "The optional memorial 'Blessed Émilie Tavernier-Gamelin, Religious' was not added to the calendar on September 24th because it conflicts with an existing liturgical event in the year 2023.",
         "The optional memorial '<i>Saints Cosmas and Damian, Martyrs</i>' is transferred from September 26th to September 25th as per the 2016 Roman Missal issued by the CCCB, to make room for '<i>make way for StsJeanBrebeuf on September 26</i>': applicable to the year 2023.",
         "The optional memorial '<i>Saints John de Brébeuf and Isaac Jogues, Priests, and Companions, Martyrs</i>' is transferred from October 19th to September 26th as per the 2016 Roman Missal issued by the CCCB, to make room for '<i>Canada celebrates on September 26 instead of October 19</i>': applicable to the year 2023.",
@@ -19230,6 +19207,7 @@
         "The weekday '<i>Thursday of the 1st Week of Ordinary Time</i>' is superseded by the Memorial '<i>Saint Marguerite Bourgeoys, Virgin</i>' in the year 2023.",
         "The weekday '<i>Monday of the 2nd Week of Easter</i>' is superseded by the Memorial '<i>Saint Kateri Tekakwitha, Virgin</i>' in the year 2023.",
         "The weekday '<i>Saturday of the 4th Week of Easter</i>' is superseded by the Memorial '<i>Saint François de Laval, Bishop</i>' in the year 2023.",
+        "In the year 2023, the optional memorial '<i>Blessed Dina Bélanger, Virgin</i>' has been suppressed by the Memorial '<i>Labour Day</i>', added on <i>first monday of september</i> since the year 2016 (unknown #createNewRegionalOrNationalLiturgicalEvent).",
         "The weekday '<i>Monday of the 22nd Week of Ordinary Time</i>' is superseded by the Memorial '<i>Labour Day</i>' in the year 2023.",
         "The weekday '<i>Tuesday of the 25th Week of Ordinary Time</i>' is superseded by the FEAST '<i>Saints Jean de Brebeuf, Isaac Jogues, Priests, and Companions, Martrys, Secondary Patrons of Canada</i>' in the year 2023.",
         "The weekday '<i>Monday of the 28th Week of Ordinary Time</i>' is superseded by the Memorial '<i>Saint Marguerite d'Youville, Religious</i>' in the year 2023.",

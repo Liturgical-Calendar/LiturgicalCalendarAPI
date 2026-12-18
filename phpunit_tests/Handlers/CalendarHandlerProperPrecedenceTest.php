@@ -19,7 +19,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
  *
  * The calendars are built from a shadow copy of the project root. Its data is the real data, except that the
  * Netherlands gain four rows. Two are for the Martyrs of Gorcum (a Feast on 9 July): in 2025 a later row lowers the
- * Feast to a memorial, and from 2026 another moves it to 8 July. Both leave 9 July to St Augustine Zhao Rong and
+ * Feast to an optional memorial, and from 2026 another moves it to 8 July. Both leave 9 July to St Augustine Zhao Rong and
  * companions, which the Feast used to remove as soon as it was created (#1168). From 2027 Titus Brandsma is also created
  * as a Feast on 8 July, where it meets the Martyrs of Gorcum. From 2028 the Proclaimers of the faith become a Solemnity
  * on 9 November, the Dedication of the Lateran Basilica, a Feast of the Lord of the General Roman Calendar. From 2029
@@ -57,7 +57,7 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             throw new \RuntimeException("No litcal in {$nlFile}");
         }
         $calendar['litcal'][] = [
-            'liturgical_event' => ['event_key' => 'MartelarenGorcum', 'grade' => LitGrade::MEMORIAL->value],
+            'liturgical_event' => ['event_key' => 'MartelarenGorcum', 'grade' => LitGrade::MEMORIAL_OPT->value],
             'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 2025, 'until_year' => 2026],
         ];
         $calendar['litcal'][] = [
@@ -273,6 +273,33 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         self::assertContains('FridayAfterAshWednesday', $calendar2022['days']['2022-03-04']);
     }
 
+    /** @return array<string,array{string,int,string,string,list<string>}> */
+    public static function obligatoryNationalMemorialsBesideOptionalMemorials(): array
+    {
+        return [
+            'Croatia, St Leopold Mandić'       => ['HR', 2023, '2023-05-12', 'StLeopoldMandic', ['StsNereusAchilleus', 'StPancras']],
+            'United States, the Day of Prayer' => ['US', 2023, '2023-01-23', 'PrayerUnborn', ['StVincentDeacon']],
+            'United States, Thanksgiving Day'  => ['US', 2023, '2023-11-23', 'ThanksgivingDay', ['StClementIPope', 'StColumban', 'MiguelPro']]
+        ];
+    }
+
+    /**
+     * An obligatory national memorial suppresses the optional memorials of its day: only optional memorials allow
+     * other optional memorials, and the weekday, beside them.
+     *
+     * @param list<string> $optionalMemorials
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('obligatoryNationalMemorialsBesideOptionalMemorials')]
+    public function testAnObligatoryNationalMemorialSuppressesTheOptionalMemorials(string $nation, int $year, string $date, string $memorial, array $optionalMemorials): void
+    {
+        $calendar = $this->calendar($nation, $year);
+
+        self::assertSame([$memorial], $calendar['days'][$date]);
+        foreach ($optionalMemorials as $key) {
+            self::assertContains($key, $calendar['suppressed']);
+        }
+    }
+
     /** #1174: the weekday stays beside a national optional memorial. */
     public function testTheWeekdayStaysBesideANationalOptionalMemorial(): void
     {
@@ -297,9 +324,11 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         $calendar = $this->calendar('NL', 2025);
 
         self::assertContains('MartelarenGorcum', $calendar['days']['2025-07-09']);
-        self::assertSame(LitGrade::MEMORIAL->value, $calendar['events']['MartelarenGorcum']['grade']);
+        self::assertSame(LitGrade::MEMORIAL_OPT->value, $calendar['events']['MartelarenGorcum']['grade']);
+        // Lowered to an optional memorial, it stands beside the other optional memorial and the weekday; an obligatory
+        // memorial would suppress both
         self::assertContains('StAugustineZhaoRong', $calendar['days']['2025-07-09']);
-        self::assertNotContains('OrdWeekday14Wednesday', $calendar['days']['2025-07-09']);
+        self::assertContains('OrdWeekday14Wednesday', $calendar['days']['2025-07-09']);
     }
 
     /** Review Focus 2, #1168: a memorial impeded by a national Feast that a later row moves away is there at the end. */

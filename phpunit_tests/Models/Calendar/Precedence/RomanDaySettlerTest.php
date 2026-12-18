@@ -247,17 +247,51 @@ final class RomanDaySettlerTest extends TestCase
 
     // Rule 4
 
-    public function testProperMemorialOnOrdinaryWeekdayRemovesOnlyTheWeekday(): void
+    /**
+     * Rule 3 for an obligatory memorial: only optional memorials allow other optional memorials and the weekday beside
+     * them, so a proper obligatory memorial suppresses the optional memorials of its day, and rule 4 removes the weekday.
+     */
+    public function testProperMemorialSuppressesOptionalMemorialsAndRemovesTheWeekday(): void
     {
         $cal = $this->makeCollection();
         $this->add($cal, 'OrdWeekday8Tuesday', '2025-03-04', LitGrade::WEEKDAY);
         $this->add($cal, 'GeneralOptionalMemorial', '2025-03-04', LitGrade::MEMORIAL_OPT);
+        $this->add($cal, 'OtherOptionalMemorial', '2025-03-04', LitGrade::MEMORIAL_OPT);
         $this->add($cal, 'ProperMemorial', '2025-03-04', LitGrade::MEMORIAL);
 
         self::assertSame(
-            [['WEEKDAY_REMOVED', 'OrdWeekday8Tuesday', 'ProperMemorial']],
+            [
+                ['MEMORIAL_SUPPRESSED', 'GeneralOptionalMemorial', 'ProperMemorial'],
+                ['MEMORIAL_SUPPRESSED', 'OtherOptionalMemorial', 'ProperMemorial'],
+                ['WEEKDAY_REMOVED', 'OrdWeekday8Tuesday', 'ProperMemorial']
+            ],
             self::settle($cal, '2025-03-04', ['ProperMemorial'])
         );
+    }
+
+    /**
+     * Two obligatory memorials that coincide are both reduced to optional memorials when the second is created: the
+     * settler then leaves both, and the weekday beside them.
+     */
+    public function testTwoMemorialsReducedToOptionalMemorialsAreBothLeft(): void
+    {
+        $cal = $this->makeCollection();
+        $this->add($cal, 'OrdWeekday8Tuesday', '2025-03-04', LitGrade::WEEKDAY);
+        $this->add($cal, 'GeneralMemorial', '2025-03-04', LitGrade::MEMORIAL_OPT);
+        $this->add($cal, 'ProperMemorial', '2025-03-04', LitGrade::MEMORIAL_OPT);
+
+        self::assertSame([], self::settle($cal, '2025-03-04', ['ProperMemorial']));
+    }
+
+    /** A proper optional memorial suppresses nothing: optional memorials stand beside one another. */
+    public function testProperOptionalMemorialBesideOptionalMemorialNoActions(): void
+    {
+        $cal = $this->makeCollection();
+        $this->add($cal, 'OrdWeekday8Tuesday', '2025-03-04', LitGrade::WEEKDAY);
+        $this->add($cal, 'GeneralOptionalMemorial', '2025-03-04', LitGrade::MEMORIAL_OPT);
+        $this->add($cal, 'ProperOptionalMemorial', '2025-03-04', LitGrade::MEMORIAL_OPT);
+
+        self::assertSame([], self::settle($cal, '2025-03-04', ['ProperOptionalMemorial']));
     }
 
     // Rule 4 on the privileged weekdays: as the General Roman Calendar does in each period

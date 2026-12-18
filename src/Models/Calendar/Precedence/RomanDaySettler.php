@@ -20,7 +20,10 @@ use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEventCollection;
  *    the Lord that is not proper, is omitted: all proper feasts rank at n. 8 of the Table, below n. 5 and n. 6;
  * 2. a proper solemnity replaces a Sunday of Ordinary Time or Christmas Time, or a feast of the Lord that is not proper;
  * 3. when the highest remaining rank is a feast or above, every memorial, optional memorial and commemoration is
- *    suppressed by the highest-ranking celebration;
+ *    suppressed by the highest-ranking celebration; when it is an obligatory memorial, every optional memorial and
+ *    commemoration is suppressed by it: only optional memorials allow other optional memorials and the weekday beside
+ *    them. Two obligatory memorials that meet have already been reduced to optional memorials when the second was
+ *    created, so both stay;
  * 4. when the highest remaining rank is a memorial or above, every weekday gives way to the highest-ranking
  *    celebration, except a weekday of Lent, which gives way only to a solemnity (see below).
  *
@@ -133,11 +136,18 @@ final class RomanDaySettler
             }
         }
 
-        // Rule 3: a feast or higher suppresses memorials, optional memorials and commemorations
-        $highest = self::highestRanking($remaining);
-        if (null !== $highest && $remaining[$highest]->grade->value >= LitGrade::FEAST->value) {
+        // Rule 3: a feast or higher suppresses memorials, optional memorials and commemorations; an obligatory memorial
+        // suppresses optional memorials and commemorations
+        $highest    = self::highestRanking($remaining);
+        $suppressed = match (true) {
+            null === $highest                                             => [],
+            $remaining[$highest]->grade->value >= LitGrade::FEAST->value => [LitGrade::MEMORIAL, LitGrade::MEMORIAL_OPT, LitGrade::COMMEMORATION],
+            $remaining[$highest]->grade === LitGrade::MEMORIAL           => [LitGrade::MEMORIAL_OPT, LitGrade::COMMEMORATION],
+            default                                                       => []
+        };
+        if (null !== $highest) {
             foreach ($remaining as $key => $event) {
-                if (in_array($event->grade, [LitGrade::MEMORIAL, LitGrade::MEMORIAL_OPT, LitGrade::COMMEMORATION], true)) {
+                if ($key !== $highest && in_array($event->grade, $suppressed, true)) {
                     $actions[] = new SettleAction(SettleOutcome::MEMORIAL_SUPPRESSED, $key, $highest);
                     unset($remaining[$key]);
                 }
