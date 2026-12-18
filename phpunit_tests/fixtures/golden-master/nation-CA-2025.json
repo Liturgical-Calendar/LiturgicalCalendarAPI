@@ -18751,19 +18751,11 @@
         "Found Missals for region Canada: CA_2011, CA_2016.",
         "Could not find a sanctorale data file for 2011 Roman Missal issued by the CCCB",
         "Could not find a sanctorale data file for 2016 Roman Missal issued by the CCCB",
-        "The Memorial 'Saint André Bessette, Religious' was not added to the calendar on January 7th because it conflicts with an existing liturgical event in the year 2024.",
         "The optional memorial '<i>Saint Pius V, Pope</i>' is transferred from April 30th to May 1st as per the 2016 Roman Missal issued by the CCCB, to make room for '<i>make way for Saint Marie de l'Incarnation on April 30</i>': applicable to the year 2024.",
         "The optional memorial '<i>Saints Cosmas and Damian, Martyrs</i>' is transferred from September 26th to September 25th as per the 2016 Roman Missal issued by the CCCB, to make room for '<i>make way for StsJeanBrebeuf on September 26</i>': applicable to the year 2024.",
         "The optional memorial '<i>Saints John de Brébeuf and Isaac Jogues, Priests, and Companions, Martyrs</i>' is transferred from October 19th to September 26th as per the 2016 Roman Missal issued by the CCCB, to make room for '<i>Canada celebrates on September 26 instead of October 19</i>': applicable to the year 2024.",
-        "The optional memorial 'Blessed Marie-Rose Durocher, Virgin' was not added to the calendar on October 6th because it conflicts with an existing liturgical event in the year 2024.",
         "The liturgical event 'StHedwig' has been moved to October 20th since the year 2016 in the national calendar 'CA', but this could not take place in the year 2024 since the new date October 20th seems to be a Sunday or a liturgical event of greater rank.",
         "The liturgical event 'StMargaretAlacoque' has been moved to October 20th since the year 2016 in the national calendar 'CA', but this could not take place in the year 2024 since the new date October 20th seems to be a Sunday or a liturgical event of greater rank.",
-        "The weekday '<i>Friday of the 1st Week of Ordinary Time</i>' is superseded by the Memorial '<i>Saint Marguerite Bourgeoys, Virgin</i>' in the year 2024.",
-        "The weekday '<i>Wednesday of the 3rd Week of Easter</i>' is superseded by the Memorial '<i>Saint Kateri Tekakwitha, Virgin</i>' in the year 2024.",
-        "The weekday '<i>Tuesday of the 5th Week of Easter</i>' is superseded by the Memorial '<i>Saint Marie de l'Incarnation, Religious</i>' in the year 2024.",
-        "The weekday '<i>Monday of the 6th Week of Easter</i>' is superseded by the Memorial '<i>Saint François de Laval, Bishop</i>' in the year 2024.",
-        "The weekday '<i>Thursday of the 25th Week of Ordinary Time</i>' is superseded by the FEAST '<i>Saints Jean de Brebeuf, Isaac Jogues, Priests, and Companions, Martrys, Secondary Patrons of Canada</i>' in the year 2024.",
-        "The weekday '<i>Wednesday of the 28th Week of Ordinary Time</i>' is superseded by the Memorial '<i>Saint Marguerite d'Youville, Religious</i>' in the year 2024.",
         "The weekday '<i>Thursday of the 2nd Week of Advent</i>' is superseded by the FEAST '<i>Our Lady of Guadalupe, Patroness of the Americas</i>' in the year 2024.",
         "'4th Sunday of Ordinary Time' is superseded by the FEAST OF THE LORD 'Presentation of the Lord' in the year 2025.",
         "'32nd Sunday of Ordinary Time' is superseded by the FEAST OF THE LORD 'The Dedication of the Lateran Basilica' in the year 2025.",
@@ -18894,7 +18886,6 @@
         "The weekday '<i>Wednesday of the 2nd Week of Easter</i>' is superseded by the Memorial '<i>Saint Marie de l'Incarnation, Religious</i>' in the year 2025.",
         "The weekday '<i>Tuesday of the 3rd Week of Easter</i>' is superseded by the Memorial '<i>Saint François de Laval, Bishop</i>' in the year 2025.",
         "The weekday '<i>Friday of the 25th Week of Ordinary Time</i>' is superseded by the FEAST '<i>Saints Jean de Brebeuf, Isaac Jogues, Priests, and Companions, Martrys, Secondary Patrons of Canada</i>' in the year 2025.",
-        "The weekday '<i>Thursday of the 28th Week of Ordinary Time</i>' is superseded by the Memorial '<i>Saint Marguerite d'Youville, Religious</i>' in the year 2025.",
-        "The weekday '<i>Friday of the 2nd Week of Advent</i>' is superseded by the FEAST '<i>Our Lady of Guadalupe, Patroness of the Americas</i>' in the year 2025."
+        "The weekday '<i>Thursday of the 28th Week of Ordinary Time</i>' is superseded by the Memorial '<i>Saint Marguerite d'Youville, Religious</i>' in the year 2025."
     ]
 }

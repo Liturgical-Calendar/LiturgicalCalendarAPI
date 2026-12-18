@@ -327,4 +327,23 @@ final class CalendarHandlerProperCelebrationEdgeCasesTest extends AbstractHandle
         self::assertSomeMessageContains($calendar['messages'], 'Thanksgiving', 'has been added', 'applicable to the year 2025');
         self::assertNoMessageContains($calendar['messages'], 'Thanksgiving', 'has been added', 'applicable to the year 2024');
     }
+
+    /**
+     * The notices of settling a day are kept only for the days of the liturgical year, whichever civil year they were
+     * written in, even though the celebration they remove is gone: in the liturgical year 2025 (1 December 2024 to
+     * 29 November 2025), Our Lady of Guadalupe supersedes the weekday on 12 December 2024, while St Elizabeth Ann Seton
+     * on 4 January 2024 is outside it; in Italy St Nicholas supersedes the weekday on 6 December 2024, and the notice for
+     * 6 December 2025 belongs to the next liturgical year.
+     */
+    public function testSettlementNoticesOfALiturgicalYearNameOnlyItsDays(): void
+    {
+        $us = $this->calendar('US', 2025);
+        self::assertSomeMessageContains($us['messages'], 'is superseded by', 'Our Lady of Guadalupe', 'in the year 2024');
+        self::assertNoMessageContains($us['messages'], 'is superseded by', 'Saint Elizabeth Ann Seton', 'in the year 2024');
+        self::assertSomeMessageContains($us['messages'], 'is superseded by', 'Saint Elizabeth Ann Seton', 'in the year 2025');
+
+        $it = $this->calendar('IT', 2025);
+        self::assertSomeMessageContains($it['messages'], 'soppiantata', 'San Nicola', "nell'anno 2024");
+        self::assertNoMessageContains($it['messages'], 'soppiantata', 'San Nicola', "nell'anno 2025");
+    }
 }

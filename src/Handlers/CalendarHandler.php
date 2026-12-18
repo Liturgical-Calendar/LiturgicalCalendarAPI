@@ -217,14 +217,19 @@ final class CalendarHandler extends AbstractHandler
     private array $properOrigins = [];
 
     /**
-     * The messages that say a celebration created by a wider region or national row has been added: by their index in
-     * the messages, the key of the celebration and the day it was added on. A message is dropped if the celebration is
-     * not in the calendar on that day once its day is settled ({@see self::settleTouchedDays()}), or once the two civil
-     * years of a liturgical year are cropped ({@see self::dropAddedMessagesNotInCalendar()}).
+     * The messages of the wider region and national rows that are about one day, by their index in the messages: the
+     * day, and for a message that says a celebration has been added, the key of the celebration. They are the messages
+     * that a celebration has been added, or was not added, and the notices of settling a day (omitted, replaced,
+     * superseded, suppressed).
      *
-     * @var array<int,array{key:string,date:DateTime}>
+     * A message that says a celebration has been added is dropped if the celebration is not in the calendar on that day
+     * once its day is settled ({@see self::settleTouchedDays()}). When the two civil years of a liturgical year are
+     * cropped, every one of these messages whose day is outside the liturgical year is dropped
+     * ({@see self::cropDatedMessages()}).
+     *
+     * @var array<int,array{date:DateTime,key:?string}>
      */
-    private array $addedMessages = [];
+    private array $datedMessages = [];
 
     /**
      * The year from which the Immaculate Heart of Mary is an obligatory memorial.
@@ -4452,7 +4457,7 @@ final class CalendarHandler extends AbstractHandler
             if ($impededEvent->grade !== LitGrade::FEAST || $impededEvent->only_where_applicable) {
                 continue;
             }
-            $this->Messages[] = sprintf(
+            $this->addDatedMessage($celebration->date, null, sprintf(
                 /**translators: 1. Grade of the superseded event, 2. Name of the superseded event, 3. Grade of the superseding event, 4. Name of the superseding event, 5. Requested calendar year */
                 _('The %1$s \'%2$s\' is superseded by the %3$s \'%4$s\' in the year %5$d.'),
                 $impededEvent->grade->i18n($this->CalendarParams->Locale, false),
@@ -4460,7 +4465,7 @@ final class CalendarHandler extends AbstractHandler
                 $celebration->grade->i18n($this->CalendarParams->Locale, false),
                 '<i>' . $celebration->name . '</i>',
                 $this->CalendarParams->Year
-            );
+            ));
             $this->Cal->removeLiturgicalEvent($key);
         }
     }
@@ -4598,9 +4603,7 @@ final class CalendarHandler extends AbstractHandler
             ];
 
             // Dropped again if the day, once settled, leaves the celebration out (#1155)
-            $this->addedMessages[count($this->Messages)] = ['key' => $liturgicalEvent->event_key, 'date' => clone $liturgicalEvent->date];
-
-            $this->Messages[] = sprintf(
+            $this->addDatedMessage($liturgicalEvent->date, $liturgicalEvent->event_key, sprintf(
                 /**translators:
                  * 1. Grade or rank of the liturgical event
                  * 2. Name of the liturgical event
@@ -4616,7 +4619,7 @@ final class CalendarHandler extends AbstractHandler
                 $litEvent->metadata->since_year,
                 $infoSource,
                 $this->CalendarParams->Year
-            );
+            ));
 
             // Once the liturgical event has been created, a memorial that falls on a privileged weekday is reduced to a commemoration
             $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($liturgicalEvent->event_key);
@@ -4640,7 +4643,7 @@ final class CalendarHandler extends AbstractHandler
      */
     private function reportLiturgicalEventNotAdded(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent, string $dateStr): void
     {
-        $this->Messages[] = sprintf(
+        $this->addDatedMessage($liturgicalEvent->date, null, sprintf(
             /**translators:
              * 1. Grade or rank of the liturgical event
              * 2. Name of the liturgical event
@@ -4652,7 +4655,7 @@ final class CalendarHandler extends AbstractHandler
             $liturgicalEvent->name,
             $dateStr,
             $this->CalendarParams->Year
-        );
+        ));
     }
 
     /**
@@ -4919,7 +4922,7 @@ final class CalendarHandler extends AbstractHandler
         $this->touchedDays   = [];
         $this->properKeys    = [];
         $this->properOrigins = [];
-        $this->addedMessages = [];
+        $this->datedMessages = [];
 
         // Apply any new celebrations that the National Calendar introduces via it's Missals
         $requiredProps = ['calendar', 'day', 'month', 'name', 'color', 'grade', 'common', 'grade_display', 'event_key'];
@@ -5090,7 +5093,7 @@ final class CalendarHandler extends AbstractHandler
                 switch ($action->outcome) {
                     case SettleOutcome::OMITTED_BY_SUNDAY_OR_FEAST_OF_THE_LORD:
                         if (LiturgicalEventCollection::dateIsSunday($date)) {
-                            $this->Messages[] = sprintf(
+                            $this->addDatedMessage($date, null, sprintf(
                                 /**translators:
                                  * 1. Grade or rank of the omitted liturgical event
                                  * 2. Name of the omitted liturgical event
@@ -5102,9 +5105,9 @@ final class CalendarHandler extends AbstractHandler
                                 '<i>' . $litEvent->name . '</i>',
                                 $this->CalendarParams->Year,
                                 '<i>' . $byEvent->name . '</i>'
-                            );
+                            ));
                         } else {
-                            $this->Messages[] = sprintf(
+                            $this->addDatedMessage($date, null, sprintf(
                                 /**translators:
                                  * 1. Grade or rank of the omitted liturgical event
                                  * 2. Name of the omitted liturgical event
@@ -5118,11 +5121,11 @@ final class CalendarHandler extends AbstractHandler
                                 $this->CalendarParams->Year,
                                 $byEvent->grade->i18n($this->CalendarParams->Locale, false),
                                 '<i>' . $byEvent->name . '</i>'
-                            );
+                            ));
                         }
                         break;
                     case SettleOutcome::SUNDAY_REPLACED_BY_SOLEMNITY:
-                        $this->Messages[] = sprintf(
+                        $this->addDatedMessage($date, null, sprintf(
                             /**translators:
                              * 1. Name of the Sunday
                              * 2. Grade or rank of the liturgical event that replaces it
@@ -5134,12 +5137,12 @@ final class CalendarHandler extends AbstractHandler
                             $byEvent->grade->i18n($this->CalendarParams->Locale, false),
                             '<i>' . $byEvent->name . '</i>',
                             $this->CalendarParams->Year
-                        );
+                        ));
                         break;
                     case SettleOutcome::MEMORIAL_SUPPRESSED:
                         $origin = $this->properOrigins[$action->byEventKey] ?? null;
                         if (null !== $origin) {
-                            $this->Messages[] = sprintf(
+                            $this->addDatedMessage($date, null, sprintf(
                                 /**translators:
                                  * 1. Requested calendar year
                                  * 2. Grade or rank of suppressed liturgical event
@@ -5159,10 +5162,10 @@ final class CalendarHandler extends AbstractHandler
                                 $origin['dateStr'],
                                 $origin['sinceYear'],
                                 $origin['infoSource']
-                            );
+                            ));
                             break;
                         }
-                        $this->addSupersededMessage($litEvent, $byEvent);
+                        $this->addSupersededMessage($litEvent, $byEvent, $date);
                         break;
                     case SettleOutcome::WEEKDAY_REMOVED:
                         // As in the General Roman Calendar (removeWeekdaysAdventOverridenByMemorials()), an obligatory
@@ -5174,10 +5177,10 @@ final class CalendarHandler extends AbstractHandler
                         ) {
                             $this->Cal->setProperty($action->byEventKey, 'psalter_week', $litEvent->psalter_week);
                         }
-                        $this->addSupersededMessage($litEvent, $byEvent);
+                        $this->addSupersededMessage($litEvent, $byEvent, $date);
                         break;
                     case SettleOutcome::FEAST_OF_THE_LORD_REPLACED_BY_SOLEMNITY:
-                        $this->addSupersededMessage($litEvent, $byEvent);
+                        $this->addSupersededMessage($litEvent, $byEvent, $date);
                         break;
                 }
 
@@ -5186,36 +5189,59 @@ final class CalendarHandler extends AbstractHandler
         }
 
         // "Has been added" is said only of a celebration that is still in the calendar once its day is settled (#1155)
-        [$this->Messages, $this->addedMessages] = self::dropAddedMessagesNotInCalendar($this->Cal, $this->Messages, $this->addedMessages);
+        [$this->Messages, $this->datedMessages] = self::cropDatedMessages($this->Cal, $this->Messages, $this->datedMessages);
     }
 
     /**
-     * Drops the messages that say a celebration has been added, when the celebration is not in a calendar on the day
-     * the message was written for: it was left out when its day was settled, a later row moved it, or it falls outside
-     * the liturgical year that two civil years are cropped to.
+     * Adds a message of a wider region or national row that is about one day ({@see self::$datedMessages}).
+     *
+     * @param DateTime $date The day the message is about.
+     * @param ?string $addedKey For a message that says a celebration has been added, the key of the celebration.
+     * @param string $message The message.
+     */
+    private function addDatedMessage(DateTime $date, ?string $addedKey, string $message): void
+    {
+        $this->datedMessages[count($this->Messages)] = ['date' => clone $date, 'key' => $addedKey];
+        $this->Messages[]                            = $message;
+    }
+
+    /**
+     * Drops the messages about one day ({@see self::$datedMessages}) that no longer apply to a calendar: a message that
+     * says a celebration has been added, when the celebration is not in the calendar on that day (it was left out when
+     * its day was settled, or a later row moved it); and, when a liturgical year is cropped from two civil years, every
+     * message whose day is outside the part of the liturgical year this calendar gives. A notice of settling a day is
+     * kept even though the celebration it removes is gone.
      *
      * @param LiturgicalEventCollection $cal The calendar the messages are about.
      * @param string[] $messages The messages.
-     * @param array<int,array{key:string,date:DateTime}> $added The messages that say a celebration has been added, by index.
-     * @return array{0:string[],1:array<int,array{key:string,date:DateTime}>} The messages that are kept, and the
-     *         messages among them that say a celebration has been added, by their new index.
+     * @param array<int,array{date:DateTime,key:?string}> $dated The messages about one day, by index.
+     * @param ?DateTime $from The first day kept, or null.
+     * @param ?DateTime $until The day after the last day kept, or null.
+     * @return array{0:string[],1:array<int,array{date:DateTime,key:?string}>} The messages that are kept, and the
+     *         messages among them about one day, by their new index.
      */
-    private static function dropAddedMessagesNotInCalendar(LiturgicalEventCollection $cal, array $messages, array $added): array
+    private static function cropDatedMessages(LiturgicalEventCollection $cal, array $messages, array $dated, ?DateTime $from = null, ?DateTime $until = null): array
     {
         $keptMessages = [];
-        $keptAdded    = [];
+        $keptDated    = [];
         foreach (array_values($messages) as $index => $message) {
-            if (isset($added[$index])) {
-                $litEvent = $cal->getLiturgicalEvent($added[$index]['key']);
-                // DateTime objects cannot use strict comparison
-                if (null === $litEvent || $litEvent->date != $added[$index]['date']) {
+            if (isset($dated[$index])) {
+                $date = $dated[$index]['date'];
+                if (( null !== $from && $date < $from ) || ( null !== $until && $date >= $until )) {
                     continue;
                 }
-                $keptAdded[count($keptMessages)] = $added[$index];
+                if (null !== $dated[$index]['key']) {
+                    $litEvent = $cal->getLiturgicalEvent($dated[$index]['key']);
+                    // DateTime objects cannot use strict comparison
+                    if (null === $litEvent || $litEvent->date != $date) {
+                        continue;
+                    }
+                }
+                $keptDated[count($keptMessages)] = $dated[$index];
             }
             $keptMessages[] = $message;
         }
-        return [$keptMessages, $keptAdded];
+        return [$keptMessages, $keptDated];
     }
 
     /**
@@ -5223,10 +5249,11 @@ final class CalendarHandler extends AbstractHandler
      *
      * @param LiturgicalEvent $litEvent The superseded liturgical event.
      * @param LiturgicalEvent $byEvent  The superseding liturgical event.
+     * @param DateTime        $date     The day it is superseded on.
      */
-    private function addSupersededMessage(LiturgicalEvent $litEvent, LiturgicalEvent $byEvent): void
+    private function addSupersededMessage(LiturgicalEvent $litEvent, LiturgicalEvent $byEvent, DateTime $date): void
     {
-        $this->Messages[] = sprintf(
+        $this->addDatedMessage($date, null, sprintf(
             /**translators:
              * 1. Grade or rank of the liturgical event that has been superseded
              * 2. Name of the liturgical event that has been superseded
@@ -5240,7 +5267,7 @@ final class CalendarHandler extends AbstractHandler
             $byEvent->grade->i18n($this->CalendarParams->Locale, false),
             '<i>' . $byEvent->name . '</i>',
             $this->CalendarParams->Year
-        );
+        ));
     }
 
     /**
@@ -6906,10 +6933,11 @@ final class CalendarHandler extends AbstractHandler
                 if ($this->CalendarParams->YearType === YearType::LITURGICAL) {
                     // Save the state of the current Calendar calculation
                     $this->Cal->sortLiturgicalEvents();
-                    $CalBackup      = clone( $this->Cal );
-                    $Messages       = $this->Messages;
-                    $AddedMessages  = $this->addedMessages;
-                    $this->Messages = [];
+                    $CalBackup           = clone( $this->Cal );
+                    $Messages            = $this->Messages;
+                    $DatedMessages       = $this->datedMessages;
+                    $this->Messages      = [];
+                    $this->datedMessages = [];
 
                     // Calculate the calendar for the previous year
                     $this->CalendarParams->Year--;
@@ -6933,12 +6961,23 @@ final class CalendarHandler extends AbstractHandler
                     $this->Cal->calculatePsalterWeek();
                     $this->Cal->sortLiturgicalEvents();
 
+                    // The liturgical year runs from the First Sunday of Advent of the previous civil year
+                    // to the day before the First Sunday of Advent of the requested one
+                    $firstDay     = $this->Cal->getLiturgicalEvent('Advent1')?->date;
+                    $dayAfterLast = $CalBackup->getLiturgicalEvent('Advent1')?->date;
+                    if (null === $firstDay || null === $dayAfterLast) {
+                        throw new \RuntimeException('Missing liturgical event: Advent1.');
+                    }
+                    $firstDay     = clone $firstDay;
+                    $dayAfterLast = clone $dayAfterLast;
+
                     $this->Cal->purgeDataBeforeAdvent();
                     $CalBackup->purgeDataAdventChristmas();
 
-                    // A celebration said to have been added in either civil year must be in the liturgical year
-                    [$this->Messages] = self::dropAddedMessagesNotInCalendar($this->Cal, $this->Messages, $this->addedMessages);
-                    [$Messages]       = self::dropAddedMessagesNotInCalendar($CalBackup, $Messages, $AddedMessages);
+                    // The messages of either civil year about one day must be about a day of the liturgical year, and
+                    // a celebration said to have been added must be in it
+                    [$this->Messages] = self::cropDatedMessages($this->Cal, $this->Messages, $this->datedMessages, $firstDay);
+                    [$Messages]       = self::cropDatedMessages($CalBackup, $Messages, $DatedMessages, null, $dayAfterLast);
 
                     // Now we have to combine the two.
                     // The backup (which represents the main portion) should be appended to the calendar that was just generated
@@ -6947,9 +6986,9 @@ final class CalendarHandler extends AbstractHandler
                     // Reset the year back to the original request before outputting results
                     $this->CalendarParams->Year++;
 
-                    // Append the messages from the backup calendar (current year) to the current messages (previous year)
-                    // Unfortunately, we don't have a way of purging messages that regard events from the civil year calculations
-                    //   that fall outside of the range of the current liturgical year.
+                    // Append the messages from the backup calendar (current year) to the current messages (previous year).
+                    // Only the messages of the wider region and national rows about one day are cropped to the liturgical
+                    //   year (see cropDatedMessages()); the other messages of either civil year are all kept.
                     array_push($this->Messages, ...$Messages);
 
                     $response = $this->prepareResponseBody($request, $response);
