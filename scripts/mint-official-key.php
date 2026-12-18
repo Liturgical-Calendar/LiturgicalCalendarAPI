@@ -25,7 +25,9 @@ require_once dirname(__DIR__) . '/vendor/autoload.php';
 
 use Dotenv\Dotenv;
 use LiturgicalCalendar\Api\Database\Connection;
+use LiturgicalCalendar\Api\Http\Exception\ConflictException;
 use LiturgicalCalendar\Api\Repositories\ApiKeyRepository;
+use LiturgicalCalendar\Api\Repositories\ConcurrentKeyChangeException;
 
 /**
  * Mint a first-party "official UI" API key.
@@ -38,6 +40,7 @@ use LiturgicalCalendar\Api\Repositories\ApiKeyRepository;
  *
  * Usage:
  *   php scripts/mint-official-key.php --name=<label> [--rate-limit=<int>] [--owner=<zitadel_user_id>]
+ *   php scripts/mint-official-key.php --name=<label> --key=litcal_(live|test)_<32 hex> [--if-absent] [--rate-limit=<int>] [--owner=<id>]
  *
  *   --name        Required. Human-readable label for the key (e.g. "test-runner").
  *   --rate-limit  Optional. Requests/hour for the key. Default 1000000 (effectively unlimited;
@@ -59,11 +62,25 @@ Dotenv::createImmutable(
     false
 )->safeLoad();
 
-// Parse "--flag=value" arguments.
-$args = [];
+$usage = "Usage: php scripts/mint-official-key.php --name=LABEL [--key=KEY [--if-absent]] [--rate-limit=N] [--owner=ID]\n";
+
+// Strict parsing, before anything else runs: an ignored `--key VALUE` would silently mint a new key. Only the option
+// name is ever echoed, never its argument (which might be the key).
+$valueOptions = ['name', 'rate-limit', 'owner', 'key'];
+$flagOptions  = ['if-absent'];
+$args         = [];
 foreach (array_slice($argv, 1) as $arg) {
-    if (preg_match('/^--([a-z-]+)=(.*)$/', $arg, $m)) {
+    if (preg_match('/^--([a-z-]+)=(.*)$/s', $arg, $m) && in_array($m[1], $valueOptions, true)) {
         $args[$m[1]] = $m[2];
+    } elseif (preg_match('/^--([a-z-]+)$/', $arg, $m) && in_array($m[1], $valueOptions, true)) {
+        fwrite(STDERR, "Error: --{$m[1]} needs a value, written --{$m[1]}=VALUE.\n" . $usage);
+        exit(1);
+    } elseif (in_array(substr($arg, 2), $flagOptions, true) && str_starts_with($arg, '--')) {
+        $args[substr($arg, 2)] = '1';
+    } else {
+        $optionName = preg_match('/^(--[a-z-]+)/', $arg, $m) === 1 ? $m[1] : null;
+        fwrite(STDERR, 'Error: unknown or malformed argument' . ( $optionName !== null ? " (option {$optionName})" : '' ) . ".\n" . $usage);
+        exit(1);
     }
 }
 
@@ -72,6 +89,16 @@ $owner = $args['owner'] ?? null;
 
 if (!is_string($name) || $name === '') {
     fwrite(STDERR, "Error: --name=<label> is required (e.g. --name=test-runner).\n");
+    exit(1);
+}
+
+$givenKey = $args['key'] ?? null;
+if (isset($args['if-absent']) && $givenKey === null) {
+    fwrite(STDERR, "Error: --if-absent needs --key; a minted key is always new.\n" . $usage);
+    exit(1);
+}
+if ($givenKey !== null && !ApiKeyRepository::isWellFormed($givenKey)) {
+    fwrite(STDERR, "Error: --key is not a well-formed API key (litcal_live_ or litcal_test_ plus 32 lowercase hex characters).\n");
     exit(1);
 }
 
@@ -89,19 +116,119 @@ if (!Connection::isConfigured()) {
     exit(1);
 }
 
-$pdo = Connection::getInstance();
+try {
+    $pdo = Connection::getInstance();
+} catch (\Throwable $e) {
+    fwrite(STDERR, 'Could not connect to the database: ' . get_class($e) . "\n");
+    exit(1);
+}
 
-// Find or create the single first-party "official" application.
-$stmt = $pdo->prepare(
-    'SELECT id, zitadel_user_id FROM applications
-     WHERE name = :name AND is_system = TRUE
-     LIMIT 1'
-);
-$stmt->execute(['name' => OFFICIAL_APP_NAME]);
-/** @var array{id: string, zitadel_user_id: string}|false $app */
-$app = $stmt->fetch();
+/**
+ * The single first-party "official" application, or false when it does not exist yet (it is created below).
+ *
+ * @return array{id: string, zitadel_user_id: string, status: string, is_active: bool|string}|false
+ */
+$findOfficialApp = static function () use ($pdo): array|false {
+    $stmt = $pdo->prepare(
+        'SELECT id, zitadel_user_id, status, is_active FROM applications
+         WHERE name = :name AND is_system = TRUE
+         LIMIT 1'
+    );
+    $stmt->execute(['name' => OFFICIAL_APP_NAME]);
+    /** @var array{id: string, zitadel_user_id: string, status: string, is_active: bool|string}|false $app */
+    $app = $stmt->fetch();
+
+    return $app;
+};
+
+/**
+ * {@see $findOfficialApp}, with no trace out: the script promises none.
+ *
+ * @return array{id: string, zitadel_user_id: string, status: string, is_active: bool|string}|false
+ */
+$lookUpOfficialApp = static function () use ($findOfficialApp): array|false {
+    try {
+        return $findOfficialApp();
+    } catch (\Throwable $e) {
+        fwrite(STDERR, 'Could not look the official application up: ' . get_class($e) . "\n");
+        exit(1);
+    }
+};
+
+$app = $lookUpOfficialApp();
+
+/**
+ * Whether the official application can authenticate keys: approved and active. validate() refuses every key under an
+ * application that is not, so a key must neither be registered under it nor reported as registered. An administrator's
+ * revocation is never undone here.
+ *
+ * @param array{id: string, zitadel_user_id: string, status: string, is_active: bool|string}|false $app
+ */
+$officialAppIsUsable = static fn (array|false $app): bool => $app !== false
+    && $app['status'] === 'approved'
+    && ( $app['is_active'] === true || $app['is_active'] === 't' );
+
+$appProblem = 'Error: the official application "' . OFFICIAL_APP_NAME . "\" is not approved and active, so none of its keys is accepted; it was not reactivated and no key was registered.\n";
+
+/**
+ * What to do about a key that is already stored. Without --if-absent that is an error, as ever. With it, it is success only
+ * for the key the caller meant: usable (active, not expired), registered under the official application itself, which must
+ * itself be approved and active. Never prints the key.
+ *
+ * @param array{id: string, zitadel_user_id: string, status: string, is_active: bool|string}|false $app
+ */
+$reportExistingKey = static function (ApiKeyRepository $repo, string $key, bool $ifAbsent, array|false $app) use ($officialAppIsUsable, $appProblem): never {
+    $prefix = substr($key, 0, 20);
+    if (!$ifAbsent) {
+        fwrite(STDERR, "Error: API key with prefix {$prefix} is already registered in this database; no key was registered.\n");
+        exit(1);
+    }
+
+    try {
+        $existing = $repo->findByKey($key);
+    } catch (\Throwable $e) {
+        // Never let an exception message or trace out: they could carry the key.
+        fwrite(STDERR, 'Could not look the key up: ' . get_class($e) . "\n");
+        exit(1);
+    }
+    if ($existing === null || !$existing['live']) {
+        fwrite(STDERR, "Error: API key with prefix {$prefix} is registered but revoked or expired; no key was registered.\n");
+        exit(1);
+    }
+    if ($app === false || !$existing['is_system'] || $existing['application_id'] !== $app['id']) {
+        fwrite(STDERR, "Error: API key with prefix {$prefix} is registered under another application, not the official one; no key was registered.\n");
+        exit(1);
+    }
+    if (!$officialAppIsUsable($app)) {
+        fwrite(STDERR, $appProblem);
+        exit(1);
+    }
+    echo "API key with prefix {$prefix} is already registered under the official application; no key was registered.\n";
+    exit(0);
+};
+
+if ($givenKey !== null) {
+    $keyPrefix = substr($givenKey, 0, 20);
+    try {
+        $present = new ApiKeyRepository($pdo)->findByKey($givenKey) !== null;
+    } catch (\Throwable $e) {
+        // Never let an exception message or trace out: they could carry the key.
+        fwrite(STDERR, 'Could not look the key up: ' . get_class($e) . "\n");
+        exit(1);
+    }
+    // Read the application again, after the key look-up: a run that created it, or an administrator who disabled it, in
+    // between would otherwise be judged on the earlier snapshot.
+    $app = $lookUpOfficialApp();
+    if ($present) {
+        $reportExistingKey(new ApiKeyRepository($pdo), $givenKey, isset($args['if-absent']), $app);
+    }
+}
 
 if ($app !== false) {
+    if (!$officialAppIsUsable($app)) {
+        fwrite(STDERR, $appProblem);
+        exit(1);
+    }
     $appId = $app['id'];
     echo 'Reusing official application "' . OFFICIAL_APP_NAME . "\" ({$appId}).\n";
 } else {
@@ -115,25 +242,35 @@ if ($app !== false) {
 
     // Atomic create-or-reuse: the partial unique index uq_applications_system_name guarantees a
     // single first-party system application per name, so concurrent runs converge on one row.
-    $insert = $pdo->prepare(
-        "INSERT INTO applications (zitadel_user_id, name, description, status, requested_scope, is_active, is_system)
-         VALUES (:owner, :name, :description, 'approved', 'read', TRUE, TRUE)
-         ON CONFLICT (name) WHERE is_system DO NOTHING
-         RETURNING id"
-    );
-    $insert->execute([
-        'owner'       => $owner,
-        'name'        => OFFICIAL_APP_NAME,
-        'description' => 'First-party application for official LitCal project UIs (read-only, rate-limit-exempt). Managed via scripts/mint-official-key.php.',
-    ]);
-    $appId   = $insert->fetchColumn();
+    try {
+        $insert = $pdo->prepare(
+            "INSERT INTO applications (zitadel_user_id, name, description, status, requested_scope, is_active, is_system)
+             VALUES (:owner, :name, :description, 'approved', 'read', TRUE, TRUE)
+             ON CONFLICT (name) WHERE is_system DO NOTHING
+             RETURNING id"
+        );
+        $insert->execute([
+            'owner'       => $owner,
+            'name'        => OFFICIAL_APP_NAME,
+            'description' => 'First-party application for official LitCal project UIs (read-only, rate-limit-exempt). Managed via scripts/mint-official-key.php.',
+        ]);
+        $appId = $insert->fetchColumn();
+    } catch (\Throwable $e) {
+        fwrite(STDERR, 'Could not create the official application: ' . get_class($e) . "\n");
+        exit(1);
+    }
     $created = is_string($appId);
 
     if (!$created) {
         // A concurrent run inserted it first (ON CONFLICT DO NOTHING returned no row) — re-select.
-        $reselect = $pdo->prepare('SELECT id FROM applications WHERE name = :name AND is_system = TRUE LIMIT 1');
-        $reselect->execute(['name' => OFFICIAL_APP_NAME]);
-        $appId = $reselect->fetchColumn();
+        try {
+            $reselect = $pdo->prepare('SELECT id FROM applications WHERE name = :name AND is_system = TRUE LIMIT 1');
+            $reselect->execute(['name' => OFFICIAL_APP_NAME]);
+            $appId = $reselect->fetchColumn();
+        } catch (\Throwable $e) {
+            fwrite(STDERR, 'Could not look the official application up: ' . get_class($e) . "\n");
+            exit(1);
+        }
     }
 
     if (!is_string($appId)) {
@@ -146,8 +283,43 @@ if ($app !== false) {
         : 'Reusing official application "' . OFFICIAL_APP_NAME . "\" ({$appId}) (created concurrently).\n";
 }
 
-$repo   = new ApiKeyRepository($pdo);
-$result = $repo->generate($appId, $name, 'read', $rateLimitPerHour);
+$repo = new ApiKeyRepository($pdo);
+
+if ($givenKey !== null) {
+    // Never let an exception message or trace out: they could carry the key.
+    try {
+        $record = $repo->register($givenKey, $appId, $name, 'read', $rateLimitPerHour);
+    } catch (ConflictException) {
+        // Registered by a concurrent run between the look-up above and now.
+        $reportExistingKey($repo, $givenKey, isset($args['if-absent']), $lookUpOfficialApp());
+    } catch (ConcurrentKeyChangeException) {
+        fwrite(STDERR, "Error: the key changed while it was being registered; no key was registered; run the script again.\n");
+        exit(1);
+    } catch (\DomainException) {
+        // The application was disabled or unapproved after it was read: the insert refused it.
+        fwrite(STDERR, $appProblem);
+        exit(1);
+    } catch (\Throwable $e) {
+        fwrite(STDERR, 'Could not register the key: ' . get_class($e) . "\n");
+        exit(1);
+    }
+
+    $registeredPrefix = is_string($record['key_prefix'] ?? null) ? $record['key_prefix'] : '(unknown)';
+    echo PHP_EOL;
+    echo "Registered existing official API key:\n";
+    echo "  name:        {$name}\n";
+    echo "  scope:       read\n";
+    echo "  rate_limit:  {$rateLimitPerHour}/hour\n";
+    echo "  key_prefix:  {$registeredPrefix}\n";
+    exit(0);
+}
+
+try {
+    $result = $repo->generate($appId, $name, 'read', $rateLimitPerHour);
+} catch (\Throwable $e) {
+    fwrite(STDERR, 'Could not mint the key: ' . get_class($e) . "\n");
+    exit(1);
+}
 
 $record    = $result['record'];
 $keyPrefix = is_array($record) && isset($record['key_prefix']) && is_string($record['key_prefix'])

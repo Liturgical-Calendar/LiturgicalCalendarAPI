@@ -408,6 +408,19 @@ php scripts/mint-client-key.php --component=liturgy-components-js --version=1.2.
 Keys have the form `litclient_live_` or `litclient_test_` followed by 64 lowercase hex characters. `test` keys are ignored when `APP_ENV=production`,
 so a key leaked from a test build cannot register production websites.
 
+**Project keys.** The project's own UIs use a secret key (`litcal_live_` or `litcal_test_` plus 32 lowercase hex characters) held by the system application
+"LitCal Official UIs". `scripts/mint-official-key.php --name=LABEL` mints one (printed once). Like the client script, `--key` registers an existing key instead
+(never printed back; `--owner` is stored as the application's owner, needed only when the application does not exist yet), and `--if-absent` lets a setup run it on
+every start: when the key is already registered and usable (active, not revoked, not expired) and is the one meant, it says so and exits 0, changing nothing. "The one
+meant" is a key under the official application, or for the client script a key registered for the same `--component` (a different `--version` is noted, not an error).
+A key that is revoked or expired, under another application, or for another component exits 1 with the reason; so does any key already present without `--if-absent`.
+`--if-absent` is accepted with `--key` only, on both scripts:
+
+```bash
+php scripts/mint-official-key.php --name=local-stack --owner=local-stack --key="$LITCAL_API_KEY" --if-absent
+php scripts/mint-client-key.php --component=local-stack --version=dev --key="$LITCAL_CLIENT_KEY" --if-absent
+```
+
 **Redis is optional.** Recording websites, blocking and the per-visitor limit need only the database (and the file-based rate limiter). With Redis available
 through `ext-redis` (phpredis 5 or later), the API also enforces the per-website ceiling and collects daily usage counts, which are flushed to the database every five
 minutes. Without Redis there is no per-website ceiling and no usage counts (each is logged once per process); everything else works.

@@ -38,6 +38,9 @@ class ApiKeyRepository
      */
     private const KEY_RANDOM_LENGTH = 32;
 
+    /** The form of a key {@see self::generate()} issues: `litcal_{live|test}_` plus 32 lowercase hex characters. */
+    public const PATTERN = '/^litcal_(live|test)_[0-9a-f]{32}\z/';
+
     public function __construct(?PDO $db = null)
     {
         $this->db = $db ?? Connection::getInstance();
@@ -115,6 +118,93 @@ class ApiKeyRepository
             'key'    => $plainKey,  // Only returned once, never stored
             'record' => $record,
         ];
+    }
+
+    public static function isWellFormed(#[\SensitiveParameter] string $key): bool
+    {
+        return preg_match(self::PATTERN, $key) === 1;
+    }
+
+    /**
+     * The stored key with this plaintext (by its hash), whether or not it is usable, or null when none is stored.
+     *
+     * @return array{id: string, application_id: string, is_system: bool, live: bool}|null `live` is {@see self::isLive()}
+     */
+    public function findByKey(#[\SensitiveParameter] string $plainKey): ?array
+    {
+        $stmt = $this->db->prepare(
+            'SELECT k.id, k.application_id, k.is_active, k.expires_at, a.is_system
+             FROM api_keys k
+             JOIN applications a ON k.application_id = a.id
+             WHERE k.key_hash = :key_hash'
+        );
+        $stmt->execute(['key_hash' => hash('sha256', $plainKey)]);
+        /** @var array<string, mixed>|false $row */
+        $row = $stmt->fetch();
+        if ($row === false || !is_string($row['id'] ?? null) || !is_string($row['application_id'] ?? null)) {
+            return null;
+        }
+
+        return [
+            'id'             => $row['id'],
+            'application_id' => $row['application_id'],
+            'is_system'      => ( $row['is_system'] ?? null ) === true || ( $row['is_system'] ?? null ) === 't',
+            'live'           => self::isLive($row),
+        ];
+    }
+
+    /**
+     * Store an existing well-formed key (by its hash) under an application, so a key generated elsewhere can be used.
+     * The insert itself requires the application to be approved and active, so an application disabled a moment ago
+     * cannot receive a key that {@see self::validate()} would refuse.
+     *
+     * @return array<string, mixed> the stored record (never the hash or the key)
+     * @throws \InvalidArgumentException when the key is malformed
+     * @throws ConflictException when a row with the same hash exists; that row is left untouched
+     * @throws \DomainException when the application does not exist or is not approved and active; nothing is stored
+     * @throws ConcurrentKeyChangeException when nothing was stored although the key is absent and the application usable
+     */
+    public function register(#[\SensitiveParameter] string $plainKey, string $applicationId, ?string $name, string $scope, int $rateLimitPerHour): array
+    {
+        if (!self::isWellFormed($plainKey)) {
+            throw new \InvalidArgumentException('Malformed API key.');
+        }
+
+        $stmt = $this->db->prepare(
+            "INSERT INTO api_keys (application_id, key_hash, key_prefix, name, scope, rate_limit_per_hour)
+             SELECT a.id, :key_hash, :key_prefix, :name, :scope, :rate_limit
+             FROM applications a
+             WHERE a.id = :app_id AND a.is_active AND a.status = 'approved'
+             ON CONFLICT (key_hash) DO NOTHING
+             RETURNING id, key_prefix, name, scope, rate_limit_per_hour, is_active, expires_at, created_at, rotated_from"
+        );
+        $stmt->execute([
+            'app_id'     => $applicationId,
+            'key_hash'   => hash('sha256', $plainKey),
+            'key_prefix' => substr($plainKey, 0, 20),
+            'name'       => $name,
+            'scope'      => $scope,
+            'rate_limit' => $rateLimitPerHour,
+        ]);
+
+        /** @var array<string, mixed>|false $record */
+        $record = $stmt->fetch();
+        if ($record === false) {
+            // No row: the hash is taken (the stored row wins, whatever its application, so a repeated run reports the
+            // key rather than the application), or the application is not usable, or another process changed things
+            // between the insert and these look-ups.
+            if ($this->findByKey($plainKey) !== null) {
+                throw new ConflictException('This API key is already registered.');
+            }
+            $usable = $this->db->prepare("SELECT 1 FROM applications WHERE id = :app_id AND is_active AND status = 'approved'");
+            $usable->execute(['app_id' => $applicationId]);
+            if ($usable->fetchColumn() === false) {
+                throw new \DomainException('The application is not approved and active.');
+            }
+            throw new ConcurrentKeyChangeException('The key changed while it was being registered.');
+        }
+
+        return $record;
     }
 
     /**
