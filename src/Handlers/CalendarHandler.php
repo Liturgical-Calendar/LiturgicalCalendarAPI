@@ -20,6 +20,7 @@ use LiturgicalCalendar\Api\Enum\LitGrade;
 use LiturgicalCalendar\Api\Enum\LitLocale;
 use LiturgicalCalendar\Api\Enum\Rite;
 use LiturgicalCalendar\Api\Enum\SundayTransfer;
+use LiturgicalCalendar\Api\Enum\ImpededSolemnityTransfer;
 use LiturgicalCalendar\Api\Enum\RomanMissal;
 use LiturgicalCalendar\Api\Enum\YearType;
 use LiturgicalCalendar\Api\Enum\GrammaticalGender;
@@ -447,12 +448,13 @@ final class CalendarHandler extends AbstractHandler
         }
 
         if ($this->CalendarParams->NationalCalendar === 'VA') {
-            $this->CalendarParams->Epiphany             = Epiphany::JAN6;
-            $this->CalendarParams->Ascension            = Ascension::THURSDAY;
-            $this->CalendarParams->CorpusChristi        = CorpusChristi::THURSDAY;
-            $this->CalendarParams->Locale               = LitLocale::LATIN;
-            $this->CalendarParams->EternalHighPriest    = false;
-            $this->CalendarParams->HolyDaysOfObligation = [
+            $this->CalendarParams->Epiphany                 = Epiphany::JAN6;
+            $this->CalendarParams->Ascension                = Ascension::THURSDAY;
+            $this->CalendarParams->CorpusChristi            = CorpusChristi::THURSDAY;
+            $this->CalendarParams->Locale                   = LitLocale::LATIN;
+            $this->CalendarParams->EternalHighPriest        = false;
+            $this->CalendarParams->ImpededSolemnityTransfer = null;
+            $this->CalendarParams->HolyDaysOfObligation     = [
                 'Christmas'            => true,
                 'Epiphany'             => true,
                 'Ascension'            => true,
@@ -471,14 +473,15 @@ final class CalendarHandler extends AbstractHandler
                     . ' — Pseudo-Dionysius the Areopagite, Mystical Theology, Chapter 1'
                 );
             }
-            $settings                                   = $this->NationalData->settingsFor($this->CalendarParams->Year);
-            $this->CalendarParams->Epiphany             = $settings->epiphany;
-            $this->CalendarParams->Ascension            = $settings->ascension;
-            $this->CalendarParams->CorpusChristi        = $settings->corpus_christi;
-            $this->CalendarParams->Assumption           = $settings->assumption;
-            $this->CalendarParams->AllSaints            = $settings->all_saints;
-            $this->CalendarParams->EternalHighPriest    = $settings->eternal_high_priest;
-            $this->CalendarParams->HolyDaysOfObligation = $settings->holydays_of_obligation;
+            $settings                                       = $this->NationalData->settingsFor($this->CalendarParams->Year);
+            $this->CalendarParams->Epiphany                 = $settings->epiphany;
+            $this->CalendarParams->Ascension                = $settings->ascension;
+            $this->CalendarParams->CorpusChristi            = $settings->corpus_christi;
+            $this->CalendarParams->Assumption               = $settings->assumption;
+            $this->CalendarParams->AllSaints                = $settings->all_saints;
+            $this->CalendarParams->ImpededSolemnityTransfer = $settings->impeded_solemnity_transfer;
+            $this->CalendarParams->EternalHighPriest        = $settings->eternal_high_priest;
+            $this->CalendarParams->HolyDaysOfObligation     = $settings->holydays_of_obligation;
         }
     }
 
@@ -529,13 +532,14 @@ final class CalendarHandler extends AbstractHandler
             return;
         }
 
-        $this->CalendarParams->Epiphany             = $fixedSettings->epiphany;
-        $this->CalendarParams->Ascension            = $fixedSettings->ascension;
-        $this->CalendarParams->CorpusChristi        = $fixedSettings->corpus_christi;
-        $this->CalendarParams->Assumption           = null;
-        $this->CalendarParams->AllSaints            = null;
-        $this->CalendarParams->EternalHighPriest    = $fixedSettings->eternal_high_priest;
-        $this->CalendarParams->HolyDaysOfObligation = $fixedSettings->holydays_of_obligation;
+        $this->CalendarParams->Epiphany                 = $fixedSettings->epiphany;
+        $this->CalendarParams->Ascension                = $fixedSettings->ascension;
+        $this->CalendarParams->CorpusChristi            = $fixedSettings->corpus_christi;
+        $this->CalendarParams->Assumption               = null;
+        $this->CalendarParams->AllSaints                = null;
+        $this->CalendarParams->ImpededSolemnityTransfer = null;
+        $this->CalendarParams->EternalHighPriest        = $fixedSettings->eternal_high_priest;
+        $this->CalendarParams->HolyDaysOfObligation     = $fixedSettings->holydays_of_obligation;
     }
 
     /**
@@ -4244,7 +4248,8 @@ final class CalendarHandler extends AbstractHandler
             case LitGrade::FEAST_LORD:
                 return $this->Cal->notInFeastsLord($liturgicalEvent->date);
             case LitGrade::SOLEMNITY:
-                return !$this->Cal->hasRankAtLeast($liturgicalEvent->date, LitGrade::SOLEMNITY);
+                // A Solemnity kept only where it applies takes no part in precedence, and is added beside what it meets
+                return $liturgicalEvent->only_where_applicable || !$this->Cal->hasRankAtLeast($liturgicalEvent->date, LitGrade::SOLEMNITY);
         }
         return true;
     }
@@ -4252,7 +4257,8 @@ final class CalendarHandler extends AbstractHandler
     /**
      * Handles a liturgical event that coincides with another liturgical event of equal or higher rank in the calendar.
      * If the coinciding liturgical event is a Memorial, both are reduced in rank to optional memorials.
-     * If the coinciding liturgical event is a Feast or a Solemnity, a message is added to the Messages array.
+     * If the coinciding liturgical event is a Feast, a message is added to the Messages array.
+     * A Solemnity is handled by {@see self::transferImpededProperSolemnity()}.
      * @param LitCalItemCreateNewMobile|LitCalItemCreateNewFixed $liturgicalEvent the row of data from the JSON file containing the information about the liturgical event
      * @return void
      */
@@ -4306,26 +4312,101 @@ final class CalendarHandler extends AbstractHandler
                         );
                 }
                 break;
-            case LitGrade::SOLEMNITY:
-                //there seems to be a coincidence with a different Solemnity on the same day!
-                //should we attempt to move to the next open slot?
-                $coincidingEvent = $this->Cal->solemnityFromDate($liturgicalEvent->date);
-                if (null === $coincidingEvent) {
-                    throw new ServiceUnavailableException('No Solemnity found for ' . $liturgicalEvent->date->format('Y-m-d') . '; this was not expected, where did it go?');
-                }
-
-                $this->Messages[] = '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> '
-                    . $this->CalendarParams->NationalCalendar . ': '
-                    . sprintf(
-                        /**translators: 1. LiturgicalEvent name, 2. LiturgicalEvent date, 3. Coinciding liturgical event name, 4. Requested calendar year */
-                        _('The Solemnity \'%1$s\', usually celebrated on %2$s, coincides with the Sunday or Solemnity \'%3$s\' in the year %4$d! Does something need to be done about this?'),
-                        '<i>' . $liturgicalEvent->name . '</i>',
-                        '<b>' . $this->localeDateFormatter->formatLocalizedDate($liturgicalEvent->date) . '</b>',
-                        '<i>' . $coincidingEvent->name . '</i>',
-                        $this->CalendarParams->Year
-                    );
-                break;
         }
+    }
+
+    /**
+     * Decides what becomes of a proper Solemnity of a wider region or a nation whose day already ranks as a Solemnity
+     * or higher.
+     *
+     * On a Sunday of Advent, Lent or Easter, other than Palm Sunday and Easter Sunday, it is transferred to the Monday
+     * after, or where the national calendar says so to the Saturday before (General Norms for the Liturgical Year and
+     * the Calendar, n. 5), when that day is free of the celebrations of nn. 1–8 of the Table of Liturgical Days.
+     * Otherwise nothing moves: by n. 60 an impeded Solemnity goes to the nearest free day, before or after, and since
+     * the Bishops' Conference or the diocesan Bishop determines which, a message names both and the Solemnity is not
+     * added. The same Solemnity meeting itself is not a conflict, and is handled by the `makePatron` action.
+     *
+     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $solemnity The Solemnity, on the day it would have.
+     * @return bool true if the Solemnity has been transferred, and its date changed: it can then be added there.
+     */
+    private function transferImpededProperSolemnity(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $solemnity): bool
+    {
+        $impededOn     = $solemnity->date;
+        $impedingEvent = $this->Cal->solemnityFromDate($impededOn);
+        if (null === $impedingEvent) {
+            throw new ServiceUnavailableException('No Solemnity found for ' . $impededOn->format('Y-m-d') . '; this was not expected, where did it go?');
+        }
+
+        // The Sunday bags hold neither Palm Sunday nor Easter Sunday
+        if ($this->Cal->isSundayAdventLentEaster($impededOn)) {
+            $transfer = $this->CalendarParams->ImpededSolemnityTransfer ?? ImpededSolemnityTransfer::MONDAY_AFTER;
+            $newDate  = $transfer->dateFor($impededOn);
+            if ($this->isFreeOfTableNn1To8($newDate)) {
+                $this->Messages[] = sprintf(
+                    /**translators: 1: Solemnity name, 2: Coinciding Solemnity name, 3: Requested calendar year, 4: Explicatory string for the transferral, 5: actual date for the transferral, 6: Reference to the norm that governs the transferral */
+                    _('The Solemnity \'%1$s\' falls on %2$s in the year %3$d, the celebration has been transferred to %4$s (%5$s) as per the %6$s.'),
+                    $solemnity->name,
+                    $impedingEvent->name,
+                    $this->CalendarParams->Year,
+                    $transfer === ImpededSolemnityTransfer::MONDAY_AFTER ? _('the following Monday') : _('the preceding Saturday'),
+                    $this->localeDateFormatter->formatLocalizedDate($newDate),
+                    _('General Norms for the Liturgical Year and the Calendar') . ', n. 5'
+                );
+                $solemnity->setDate($newDate);
+                return true;
+            }
+        }
+
+        $dayBefore        = $this->nearestDayFreeOfTableNn1To8($impededOn, false);
+        $dayAfter         = $this->nearestDayFreeOfTableNn1To8($impededOn, true);
+        $this->Messages[] = '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> '
+            . $this->CalendarParams->NationalCalendar . ': '
+            . sprintf(
+                /**translators:
+                 * 1. Name of the impeded Solemnity
+                 * 2. Name of the Sunday or Solemnity that impedes it
+                 * 3. Requested calendar year
+                 * 4. The nearest free day before (localized date)
+                 * 5. The nearest free day after (localized date)
+                 */
+                _('The Solemnity \'%1$s\' falls on \'%2$s\' in the year %3$d. By the General Norms for the Liturgical Year and the Calendar, n. 60, an impeded solemnity is transferred to the nearest day free of the celebrations listed in nn. 1–8 of the Table of Liturgical Days (%4$s or %5$s); the Bishops\' Conference or the diocesan Bishop determines which.'),
+                '<i>' . $solemnity->name . '</i>',
+                '<i>' . $impedingEvent->name . '</i>',
+                $this->CalendarParams->Year,
+                null === $dayBefore ? '—' : '<b>' . $this->localeDateFormatter->formatLocalizedDate($dayBefore) . '</b>',
+                null === $dayAfter ? '—' : '<b>' . $this->localeDateFormatter->formatLocalizedDate($dayAfter) . '</b>'
+            );
+        return false;
+    }
+
+    /**
+     * Whether a day is free of the celebrations listed in nn. 1–8 of the Table of Liturgical Days: it is not a Sunday,
+     * and nothing on it ranks as a Feast or higher. Memorials and privileged weekdays (n. 9 and below) do not impede it.
+     */
+    private function isFreeOfTableNn1To8(DateTime $date): bool
+    {
+        return false === LiturgicalEventCollection::dateIsSunday($date) && false === $this->Cal->hasRankAtLeast($date, LitGrade::FEAST);
+    }
+
+    /**
+     * The nearest day before or after a given day that is free of the celebrations listed in nn. 1–8 of the Table of
+     * Liturgical Days (General Norms for the Liturgical Year and the Calendar, n. 60).
+     *
+     * @param DateTime $date The impeded day.
+     * @param bool $after true for the nearest free day after, false for the nearest free day before.
+     * @return DateTime|null null if there is none within thirty days, which the calendar never gives.
+     */
+    private function nearestDayFreeOfTableNn1To8(DateTime $date, bool $after): ?DateTime
+    {
+        $day      = clone $date;
+        $interval = new \DateInterval('P1D');
+        for ($i = 0; $i < 30; $i++) {
+            $after ? $day->add($interval) : $day->sub($interval);
+            if ($this->isFreeOfTableNn1To8($day)) {
+                return $day;
+            }
+        }
+        return null;
     }
 
     /**
@@ -4435,7 +4516,19 @@ final class CalendarHandler extends AbstractHandler
             : $formattedDateStr;
 
         if ($this->liturgicalEventCanBeCreated($liturgicalEvent)) {
-            if ($this->liturgicalEventDoesNotCoincide($liturgicalEvent)) {
+            $doesNotCoincide = $this->liturgicalEventDoesNotCoincide($liturgicalEvent);
+            if (false === $doesNotCoincide && $liturgicalEvent->grade === LitGrade::SOLEMNITY) {
+                // A Solemnity that meets a Sunday or a Solemnity is either transferred to a free day, or not added
+                if (false === $this->transferImpededProperSolemnity($liturgicalEvent)) {
+                    $this->reportLiturgicalEventNotAdded($liturgicalEvent, $dateStr);
+                    return;
+                }
+                // The day it is transferred to is settled like any other day a row touches
+                $this->touchDay($liturgicalEvent->date);
+                $doesNotCoincide = true;
+            }
+
+            if ($doesNotCoincide) {
                 // A celebration kept only where it applies never removes anything from the calendar
                 if ($liturgicalEvent->grade->value >= LitGrade::FEAST_LORD->value && false === $liturgicalEvent->only_where_applicable) {
                     $this->suppressFeastsImpededByHigherRankingCelebration($liturgicalEvent);
@@ -4448,8 +4541,8 @@ final class CalendarHandler extends AbstractHandler
             } else {
                 $grade = $liturgicalEvent->grade;
                 $this->handleLiturgicalEventCreationWithCoincidence($liturgicalEvent);
-                // Only two coinciding memorials are both kept, as optional memorials: a Feast or a Solemnity that meets
-                // another one is not added, and the message about the coincidence does not say which of the two was left out
+                // Only two coinciding memorials are both kept, as optional memorials: a Feast that meets another one is
+                // not added, and the message about the coincidence does not say which of the two was left out
                 if ($grade !== LitGrade::MEMORIAL) {
                     $this->reportLiturgicalEventNotAdded($liturgicalEvent, $dateStr);
                     return;
@@ -5976,6 +6069,9 @@ final class CalendarHandler extends AbstractHandler
         }
         if (null !== $this->CalendarParams->AllSaints) {
             $SerializeableLitCal->settings->all_saints = $this->CalendarParams->AllSaints;
+        }
+        if (null !== $this->CalendarParams->ImpededSolemnityTransfer) {
+            $SerializeableLitCal->settings->impeded_solemnity_transfer = $this->CalendarParams->ImpededSolemnityTransfer;
         }
         $SerializeableLitCal->settings->locale                 = LitLocale::$RUNTIME_LOCALE;
         $SerializeableLitCal->settings->return_type            = $this->CalendarParams->ReturnType;

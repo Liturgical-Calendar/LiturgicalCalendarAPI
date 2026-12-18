@@ -60,4 +60,33 @@ final class CalendarSettingsHistoryTest extends TestCase
             CalendarSettingsHistory::DIOCESAN_SETTINGS
         );
     }
+
+    public function testANationCanHaveHadAnotherTransferOfImpededSolemnities(): void
+    {
+        $history = CalendarSettingsHistory::fromSource(
+            [['until_year' => 2030, 'impeded_solemnity_transfer' => 'MONDAY_AFTER']],
+            CalendarSettingsHistory::NATIONAL_SETTINGS
+        );
+
+        self::assertSame(['impeded_solemnity_transfer' => 'MONDAY_AFTER'], $history->settingsIn(2029));
+        self::assertSame([], $history->settingsIn(2030));
+    }
+
+    public function testAnUnknownTransferOfImpededSolemnitiesIsRefused(): void
+    {
+        $this->expectException(\ValueError::class);
+        CalendarSettingsHistory::fromSource(
+            [['until_year' => 2030, 'impeded_solemnity_transfer' => 'TUESDAY_AFTER']],
+            CalendarSettingsHistory::NATIONAL_SETTINGS
+        );
+    }
+
+    public function testADioceseCannotSetTheTransferOfImpededSolemnities(): void
+    {
+        $this->expectException(\ValueError::class);
+        CalendarSettingsHistory::fromSource(
+            [['until_year' => 2030, 'impeded_solemnity_transfer' => 'SATURDAY_BEFORE']],
+            CalendarSettingsHistory::DIOCESAN_SETTINGS
+        );
+    }
 }

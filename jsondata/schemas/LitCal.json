@@ -971,6 +971,9 @@
                 "all_saints": {
                     "$ref": "./CommonDef.json#/definitions/SundayTransfer"
                 },
+                "impeded_solemnity_transfer": {
+                    "$ref": "./CommonDef.json#/definitions/ImpededSolemnityTransfer"
+                },
                 "locale": {
                     "$ref": "./CommonDef.json#/definitions/Locale"
                 },
@@ -1040,6 +1043,9 @@
                 },
                 "all_saints": {
                     "$ref": "./CommonDef.json#/definitions/SundayTransfer"
+                },
+                "impeded_solemnity_transfer": {
+                    "$ref": "./CommonDef.json#/definitions/ImpededSolemnityTransfer"
                 },
                 "locale": {
                     "$ref": "./CommonDef.json#/definitions/Locale"
@@ -1114,6 +1120,9 @@
                 },
                 "all_saints": {
                     "$ref": "./CommonDef.json#/definitions/SundayTransfer"
+                },
+                "impeded_solemnity_transfer": {
+                    "$ref": "./CommonDef.json#/definitions/ImpededSolemnityTransfer"
                 },
                 "locale": {
                     "$ref": "./CommonDef.json#/definitions/Locale"
