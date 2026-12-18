@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Tests\Handlers;
 
+use LiturgicalCalendar\Api\Enum\Rite;
 use LiturgicalCalendar\Api\Handlers\CalendarHandler;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
 use LiturgicalCalendar\Tests\Support\GoldenMaster;
@@ -37,7 +38,7 @@ final class CalendarGoldenMasterGenerateTest extends AbstractHandlerTestCase
         }
 
         foreach (GoldenMaster::MATRIX as $case) {
-            $handler = new CalendarHandler($case['pathParams']);
+            $handler = new CalendarHandler($case['pathParams'], $case['rite'] ?? Rite::ROMAN);
             $handler->setAllowedReturnTypes([
                 ReturnTypeParam::JSON,
                 ReturnTypeParam::YAML,

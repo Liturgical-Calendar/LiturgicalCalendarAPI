@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Tests\Support;
 
+use LiturgicalCalendar\Api\Enum\Rite;
+
 /**
  * Shared helpers for the Roman-calendar golden-master regression suite.
  * The MATRIX straddles the missal-edition year gates (years on either
@@ -19,7 +21,7 @@ namespace LiturgicalCalendar\Tests\Support;
  * the handler's constructor argument, not from the request URI — so each
  * case carries both the `uri` (for query-string parsing, e.g. `year_type`)
  * and the explicit `pathParams` that must be passed to
- * `new CalendarHandler($pathParams)`, mirroring
+ * `new CalendarHandler($pathParams, $rite)` (the optional `rite` defaults to Rite::ROMAN), mirroring
  * `CalendarHandlerTest::makeHandler()`.
  */
 final class GoldenMaster
@@ -30,7 +32,8 @@ final class GoldenMaster
      *     method: string,
      *     uri: string,
      *     headers: array<string,string>,
-     *     pathParams: array<int,string>
+     *     pathParams: array<int,string>,
+     *     rite?: Rite
      * }>
      */
     public const MATRIX = [
@@ -229,6 +232,22 @@ final class GoldenMaster
             'uri'        => '/calendar/diocese/charlo_ca/2025',
             'headers'    => ['Accept' => 'application/json'],
             'pathParams' => ['diocese', 'charlo_ca', '2025'],
+        ],
+        [
+            'label'      => 'ambrosian-2025',
+            'method'     => 'GET',
+            'uri'        => '/calendar/ambrosian/2025',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['2025'],
+            'rite'       => Rite::AMBROSIAN,
+        ],
+        [
+            'label'      => 'diocese-milano-ambrosian-2025',
+            'method'     => 'GET',
+            'uri'        => '/calendar/ambrosian/diocese/milano_it/2025',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['diocese', 'milano_it', '2025'],
+            'rite'       => Rite::AMBROSIAN,
         ],
     ];
 
