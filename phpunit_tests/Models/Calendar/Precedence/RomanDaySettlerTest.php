@@ -426,6 +426,61 @@ final class RomanDaySettlerTest extends TestCase
         self::assertSame([], self::settle($cal, '2025-12-07', ['ProperFeast', 'ProperSolemnity']));
     }
 
+    // A celebration never omits or replaces itself
+
+    /** A row that regrades a Sunday of Ordinary Time makes it proper: rule 1 must not omit it for meeting itself. */
+    public function testAProperSundayIsNotOmittedByItself(): void
+    {
+        $cal = $this->makeCollection();
+        $this->add($cal, 'OrdSunday5', '2025-02-09', LitGrade::FEAST_LORD);
+
+        self::assertSame([], self::settle($cal, '2025-02-09', ['OrdSunday5']));
+    }
+
+    /** The same, when the Sunday is regraded to a Feast. */
+    public function testAProperSundayGradedAsAFeastIsNotOmittedByItself(): void
+    {
+        $cal = $this->makeCollection();
+        $this->add($cal, 'OrdSunday5', '2025-02-09', LitGrade::FEAST);
+
+        self::assertSame([], self::settle($cal, '2025-02-09', ['OrdSunday5']));
+    }
+
+    /** A Sunday regraded to a Solemnity is the proper Solemnity of rule 2, and does not replace itself. */
+    public function testASundayRegradedToASolemnityDoesNotReplaceItself(): void
+    {
+        $cal = $this->makeCollection();
+        $this->add($cal, 'OrdSunday5', '2025-02-09', LitGrade::SOLEMNITY);
+
+        self::assertSame([], self::settle($cal, '2025-02-09', ['OrdSunday5']));
+    }
+
+    /** A distinct proper Feast still gives way to the Sunday, even when the Sunday is proper too. */
+    public function testADistinctProperFeastStillGivesWayToAProperSunday(): void
+    {
+        $cal = $this->makeCollection();
+        $this->add($cal, 'OrdSunday5', '2025-02-09', LitGrade::FEAST_LORD);
+        $this->add($cal, 'ProperFeast', '2025-02-09', LitGrade::FEAST);
+
+        self::assertSame(
+            [['OMITTED_BY_SUNDAY_OR_FEAST_OF_THE_LORD', 'ProperFeast', 'OrdSunday5']],
+            self::settle($cal, '2025-02-09', ['OrdSunday5', 'ProperFeast'])
+        );
+    }
+
+    /** A distinct proper Solemnity still replaces the Sunday, even when the Sunday is proper too. */
+    public function testADistinctProperSolemnityStillReplacesAProperSunday(): void
+    {
+        $cal = $this->makeCollection();
+        $this->add($cal, 'OrdSunday5', '2025-02-09', LitGrade::FEAST_LORD);
+        $this->add($cal, 'ProperSolemnity', '2025-02-09', LitGrade::SOLEMNITY);
+
+        self::assertSame(
+            [['SUNDAY_REPLACED_BY_SOLEMNITY', 'OrdSunday5', 'ProperSolemnity']],
+            self::settle($cal, '2025-02-09', ['OrdSunday5', 'ProperSolemnity'])
+        );
+    }
+
     public function testSettleDoesNotChangeTheCollection(): void
     {
         $cal = $this->makeCollection();

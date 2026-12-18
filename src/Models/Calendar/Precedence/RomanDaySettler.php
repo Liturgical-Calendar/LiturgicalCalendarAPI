@@ -24,6 +24,9 @@ use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEventCollection;
  * 4. when the highest remaining rank is a memorial or above, every weekday gives way to the highest-ranking
  *    celebration, except a weekday of Lent, which gives way only to a solemnity (see below).
  *
+ * A celebration never omits or replaces itself: a Sunday that a row regrades is proper, and is the Sunday of rule 1 or the
+ * Solemnity of rule 2, never also what that rule acts on.
+ *
  * A day that holds no proper celebration is left alone. A celebration kept only where it applies
  * ({@see LiturgicalEvent::$only_where_applicable}) is ignored entirely: it is never acted on and never acts on anything.
  * A Sunday of Advent, Lent or Easter is never touched: it is graded higher than a feast of the Lord, so rules 1 and 2
@@ -96,6 +99,10 @@ final class RomanDaySettler
         $impeding = array_key_first($sundays) ?? array_key_first($feastsOfTheLord);
         if (null !== $impeding) {
             foreach ($proper as $key => $event) {
+                // A Sunday that a row regraded is proper itself, and never omitted for meeting itself
+                if ($key === $impeding) {
+                    continue;
+                }
                 if ($event->grade === LitGrade::FEAST || $event->grade === LitGrade::FEAST_LORD) {
                     $actions[] = new SettleAction(SettleOutcome::OMITTED_BY_SUNDAY_OR_FEAST_OF_THE_LORD, $key, $impeding);
                     unset($remaining[$key]);
@@ -113,6 +120,10 @@ final class RomanDaySettler
         }
         if (null !== $solemnity) {
             foreach (array_keys($sundays) as $key) {
+                // A Sunday regraded to a Solemnity is that Solemnity, and does not replace itself
+                if ($key === $solemnity) {
+                    continue;
+                }
                 $actions[] = new SettleAction(SettleOutcome::SUNDAY_REPLACED_BY_SOLEMNITY, $key, $solemnity);
                 unset($remaining[$key]);
             }
