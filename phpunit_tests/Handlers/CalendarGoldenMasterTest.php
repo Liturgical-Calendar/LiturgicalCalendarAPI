@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Tests\Handlers;
 
+use LiturgicalCalendar\Api\Enum\Rite;
 use LiturgicalCalendar\Api\Handlers\CalendarHandler;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
 use LiturgicalCalendar\Tests\Support\GoldenMaster;
@@ -26,7 +27,8 @@ final class CalendarGoldenMasterTest extends AbstractHandlerTestCase
      *     method: string,
      *     uri: string,
      *     headers: array<string,string>,
-     *     pathParams: array<int,string>
+     *     pathParams: array<int,string>,
+     *     rite?: Rite
      * }}>
      */
     public static function caseProvider(): iterable
@@ -42,7 +44,8 @@ final class CalendarGoldenMasterTest extends AbstractHandlerTestCase
      *     method: string,
      *     uri: string,
      *     headers: array<string,string>,
-     *     pathParams: array<int,string>
+     *     pathParams: array<int,string>,
+     *     rite?: Rite
      * } $case
      */
     #[DataProvider('caseProvider')]
@@ -51,7 +54,7 @@ final class CalendarGoldenMasterTest extends AbstractHandlerTestCase
         $fixture = GoldenMaster::fixturePath($case['label']);
         self::assertFileExists($fixture, "Missing fixture for {$case['label']}; run the generate test first.");
 
-        $handler = new CalendarHandler($case['pathParams']);
+        $handler = new CalendarHandler($case['pathParams'], $case['rite'] ?? Rite::ROMAN);
         $handler->setAllowedReturnTypes([
             ReturnTypeParam::JSON,
             ReturnTypeParam::YAML,
