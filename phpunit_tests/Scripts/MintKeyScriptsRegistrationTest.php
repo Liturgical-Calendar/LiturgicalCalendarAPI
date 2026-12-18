@@ -133,4 +133,82 @@ final class MintKeyScriptsRegistrationTest extends RepositoryTestCase
         self::assertStringContainsString('already registered', $second['stderr']);
         self::assertSame(1, $this->countRows('client_keys'));
     }
+
+    private function ordinaryApplicationId(): string
+    {
+        $stmt = self::$pdo->query(
+            "INSERT INTO applications (zitadel_user_id, name, status, requested_scope, is_active, is_system)
+             VALUES ('someone', 'Someone''s app', 'approved', 'read', TRUE, FALSE) RETURNING id"
+        );
+
+        return (string) $stmt->fetchColumn();
+    }
+
+    public function testOfficialIfAbsentFailsForARevokedKey(): void
+    {
+        self::assertSame(0, $this->official(['--key=' . self::OFFICIAL_KEY])['exitCode']);
+        self::$pdo->exec('UPDATE api_keys SET is_active = FALSE');
+
+        $second = $this->official(['--key=' . self::OFFICIAL_KEY, '--if-absent']);
+
+        self::assertSame(1, $second['exitCode'], "STDOUT: {$second['stdout']}\nSTDERR: {$second['stderr']}");
+        self::assertStringContainsString('revoked or expired', $second['stderr']);
+        self::assertStringNotContainsString(self::OFFICIAL_KEY, $second['stdout'] . $second['stderr']);
+    }
+
+    public function testOfficialIfAbsentFailsForAnExpiredKey(): void
+    {
+        self::assertSame(0, $this->official(['--key=' . self::OFFICIAL_KEY])['exitCode']);
+        self::$pdo->exec("UPDATE api_keys SET expires_at = now() - interval '1 day'");
+
+        $second = $this->official(['--key=' . self::OFFICIAL_KEY, '--if-absent']);
+
+        self::assertSame(1, $second['exitCode'], "STDOUT: {$second['stdout']}\nSTDERR: {$second['stderr']}");
+        self::assertStringContainsString('revoked or expired', $second['stderr']);
+    }
+
+    public function testOfficialIfAbsentFailsForAKeyUnderAnotherApplication(): void
+    {
+        $app = $this->ordinaryApplicationId();
+        new ApiKeyRepository(self::$pdo)->register(self::OFFICIAL_KEY, $app, null, 'read', 1);
+
+        $result = $this->official(['--key=' . self::OFFICIAL_KEY, '--if-absent']);
+
+        self::assertSame(1, $result['exitCode'], "STDOUT: {$result['stdout']}\nSTDERR: {$result['stderr']}");
+        self::assertStringContainsString('another application', $result['stderr']);
+        self::assertSame(1, $this->countRows('api_keys'));
+    }
+
+    public function testClientIfAbsentFailsForARevokedKey(): void
+    {
+        self::assertSame(0, $this->client(['--key=' . self::CLIENT_KEY])['exitCode']);
+        self::$pdo->exec("UPDATE client_keys SET is_active = FALSE, revoked_at = now(), revoked_by = 'x', revoked_reason = 'x'");
+
+        $second = $this->client(['--key=' . self::CLIENT_KEY, '--if-absent']);
+
+        self::assertSame(1, $second['exitCode'], "STDOUT: {$second['stdout']}\nSTDERR: {$second['stderr']}");
+        self::assertStringContainsString('revoked', $second['stderr']);
+        self::assertStringNotContainsString(self::CLIENT_KEY, $second['stdout'] . $second['stderr']);
+    }
+
+    public function testClientIfAbsentFailsForAnotherComponent(): void
+    {
+        self::assertSame(0, $this->runMintScript('mint-client-key.php', ['--component=other', '--version=1.0.0', '--key=' . self::CLIENT_KEY], self::databaseEnv())['exitCode']);
+
+        $second = $this->client(['--key=' . self::CLIENT_KEY, '--if-absent']);
+
+        self::assertSame(1, $second['exitCode'], "STDOUT: {$second['stdout']}\nSTDERR: {$second['stderr']}");
+        self::assertStringContainsString('registered for component other', $second['stderr']);
+    }
+
+    public function testClientIfAbsentSucceedsForTheSameComponentWithAnotherVersion(): void
+    {
+        self::assertSame(0, $this->runMintScript('mint-client-key.php', ['--component=phpunit', '--version=0.9.0', '--key=' . self::CLIENT_KEY], self::databaseEnv())['exitCode']);
+
+        $second = $this->client(['--key=' . self::CLIENT_KEY, '--if-absent']);
+
+        self::assertSame(0, $second['exitCode'], "STDOUT: {$second['stdout']}\nSTDERR: {$second['stderr']}");
+        self::assertStringContainsString('registered with version 0.9.0, not 1.0.0', $second['stdout']);
+        self::assertSame(1, $this->countRows('client_keys'));
+    }
 }

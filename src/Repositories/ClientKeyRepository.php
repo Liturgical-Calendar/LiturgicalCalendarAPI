@@ -97,6 +97,29 @@ class ClientKeyRepository
     }
 
     /**
+     * The stored key with this plaintext (by its hash), revoked or not, or null when none is stored.
+     *
+     * @return array{component: string, component_version: string, live: bool}|null `live`: active and not revoked
+     */
+    public function findByKey(#[\SensitiveParameter] string $plainKey): ?array
+    {
+        $stmt = $this->db->prepare('SELECT component, component_version, is_active, revoked_at FROM client_keys WHERE key_hash = :hash');
+        $stmt->execute(['hash' => hash('sha256', $plainKey)]);
+        /** @var array<string, mixed>|false $row */
+        $row = $stmt->fetch();
+        if ($row === false || !is_string($row['component'] ?? null) || !is_string($row['component_version'] ?? null)) {
+            return null;
+        }
+        $active = $row['is_active'] ?? null;
+
+        return [
+            'component'         => $row['component'],
+            'component_version' => $row['component_version'],
+            'live'              => ( $active === true || $active === 't' ) && ( $row['revoked_at'] ?? null ) === null,
+        ];
+    }
+
+    /**
      * @return array{id: string, environment: string, component: string, component_version: string, registration_cap_per_hour: ?int}|null
      */
     public function findActive(string $plainKey): ?array

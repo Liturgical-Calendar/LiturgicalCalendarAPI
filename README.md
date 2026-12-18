@@ -410,8 +410,10 @@ so a key leaked from a test build cannot register production websites.
 
 **Project keys.** The project's own UIs use a secret key (`litcal_live_` or `litcal_test_` plus 32 lowercase hex characters) held by the system application
 "LitCal Official UIs". `scripts/mint-official-key.php --name=LABEL` mints one (printed once). Like the client script, `--key` registers an existing key instead
-(never printed back; `--owner` is stored as the application's owner, needed only when the application does not exist yet), and `--if-absent` makes a second run
-report that the key is registered and exit 0, changing nothing, so a setup can run it on every start. Without `--if-absent` a key already present exits with code 1.
+(never printed back; `--owner` is stored as the application's owner, needed only when the application does not exist yet), and `--if-absent` lets a setup run it on
+every start: when the key is already registered and usable (active, not revoked, not expired) and is the one meant, it says so and exits 0, changing nothing. "The one
+meant" is a key under the official application, or for the client script a key registered for the same `--component` (a different `--version` is noted, not an error).
+A key that is revoked or expired, under another application, or for another component exits 1 with the reason; so does any key already present without `--if-absent`.
 `--if-absent` is accepted with `--key` only, on both scripts:
 
 ```bash

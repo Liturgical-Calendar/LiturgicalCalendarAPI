@@ -450,4 +450,46 @@ final class ApiKeyRepositoryTest extends RepositoryTestCase
             putenv($savedProcess === false ? 'API_KEY_DEFAULT_RATE_LIMIT' : 'API_KEY_DEFAULT_RATE_LIMIT=' . $savedProcess);
         }
     }
+
+    private const GIVEN_KEY = 'litcal_test_0123456789abcdef0123456789abcdef';
+
+    public function testRegisterStoresAGivenKeyByItsHash(): void
+    {
+        $record = $this->repo->register(self::GIVEN_KEY, $this->appId, 'given', 'read', 42);
+
+        self::assertSame(substr(self::GIVEN_KEY, 0, 20), $record['key_prefix']);
+        self::assertSame(42, $record['rate_limit_per_hour']);
+        self::assertNotNull($this->repo->validate(self::GIVEN_KEY));
+    }
+
+    public function testRegisterThrowsConflictWhenTheHashExists(): void
+    {
+        $this->repo->register(self::GIVEN_KEY, $this->appId, 'given', 'read', 42);
+
+        $this->expectException(ConflictException::class);
+        $this->repo->register(self::GIVEN_KEY, $this->appId, 'again', 'read', 99);
+    }
+
+    public function testRegisterRefusesAMalformedKey(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->repo->register('litcal_test_nothex', $this->appId, null, 'read', 1);
+    }
+
+    public function testFindByKeyReportsLivenessAndWhetherTheApplicationIsSystem(): void
+    {
+        self::assertNull($this->repo->findByKey(self::GIVEN_KEY));
+
+        $record = $this->repo->register(self::GIVEN_KEY, $this->appId, null, 'read', 1);
+        $found  = $this->repo->findByKey(self::GIVEN_KEY);
+        self::assertNotNull($found);
+        self::assertTrue($found['live']);
+        self::assertFalse($found['is_system']);
+        self::assertSame($this->appId, $found['application_id']);
+
+        self::$pdo->prepare('UPDATE api_keys SET is_active = FALSE WHERE id = ?')->execute([$record['id']]);
+        $revoked = $this->repo->findByKey(self::GIVEN_KEY);
+        self::assertNotNull($revoked);
+        self::assertFalse($revoked['live']);
+    }
 }

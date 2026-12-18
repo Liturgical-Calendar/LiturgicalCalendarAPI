@@ -117,23 +117,47 @@ if (!Connection::isConfigured()) {
 
 $pdo = Connection::getInstance();
 
+/**
+ * What to do about a key that is already stored. Without --if-absent that is an error, as ever. With it, it is success only
+ * for the key the caller meant: usable (active, not expired) and registered under a system application. Never prints the key.
+ */
+$reportExistingKey = static function (ApiKeyRepository $repo, string $key, bool $ifAbsent): never {
+    $prefix = substr($key, 0, 20);
+    if (!$ifAbsent) {
+        fwrite(STDERR, "Error: API key with prefix {$prefix} is already registered in this database; nothing was changed.\n");
+        exit(1);
+    }
+
+    try {
+        $existing = $repo->findByKey($key);
+    } catch (\Throwable $e) {
+        // Never let an exception message or trace out: they could carry the key.
+        fwrite(STDERR, 'Could not look the key up: ' . get_class($e) . "\n");
+        exit(1);
+    }
+    if ($existing === null || !$existing['live']) {
+        fwrite(STDERR, "Error: API key with prefix {$prefix} is registered but revoked or expired; nothing was changed.\n");
+        exit(1);
+    }
+    if (!$existing['is_system']) {
+        fwrite(STDERR, "Error: API key with prefix {$prefix} is registered under another application, not the official one; nothing was changed.\n");
+        exit(1);
+    }
+    echo "API key with prefix {$prefix} is already registered under the official application; nothing was changed.\n";
+    exit(0);
+};
+
 if ($givenKey !== null) {
     $keyPrefix = substr($givenKey, 0, 20);
-    $notice    = "API key with prefix {$keyPrefix} is already registered in this database; nothing was changed.\n";
     try {
-        $present = new ApiKeyRepository($pdo)->exists($givenKey);
+        $present = new ApiKeyRepository($pdo)->findByKey($givenKey) !== null;
     } catch (\Throwable $e) {
         // Never let an exception message or trace out: they could carry the key.
         fwrite(STDERR, 'Could not look the key up: ' . get_class($e) . "\n");
         exit(1);
     }
     if ($present) {
-        if (isset($args['if-absent'])) {
-            echo $notice;
-            exit(0);
-        }
-        fwrite(STDERR, 'Error: ' . $notice);
-        exit(1);
+        $reportExistingKey(new ApiKeyRepository($pdo), $givenKey, isset($args['if-absent']));
     }
 }
 
@@ -200,13 +224,7 @@ if ($givenKey !== null) {
         $record = $repo->register($givenKey, $appId, $name, 'read', $rateLimitPerHour);
     } catch (ConflictException) {
         // Registered by a concurrent run between the look-up above and now.
-        $conflict = "API key with prefix {$keyPrefix} is already registered in this database; nothing was changed.\n";
-        if (isset($args['if-absent'])) {
-            echo $conflict;
-            exit(0);
-        }
-        fwrite(STDERR, 'Error: ' . $conflict);
-        exit(1);
+        $reportExistingKey($repo, $givenKey, isset($args['if-absent']));
     } catch (\Throwable $e) {
         fwrite(STDERR, 'Could not register the key: ' . get_class($e) . "\n");
         exit(1);

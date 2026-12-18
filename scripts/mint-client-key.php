@@ -102,12 +102,30 @@ if (isset($args['key'])) {
         $record = $repo->register($args['key'], $component, $version, $notes, 'cli');
     } catch (ConflictException) {
         $prefix = substr($args['key'], 0, 20);
-        if (isset($args['if-absent'])) {
-            echo "Client key with prefix {$prefix} is already registered in this database; nothing was changed.\n";
-            exit(0);
+        $plain  = "a client key with prefix {$prefix} is already registered in this database; nothing was changed.\n";
+        if (!isset($args['if-absent'])) {
+            fwrite(STDERR, 'Error: ' . $plain);
+            exit(1);
         }
-        fwrite(STDERR, "Error: a client key with prefix {$prefix} is already registered in this database; nothing was changed.\n");
-        exit(1);
+
+        // --if-absent succeeds only for the key the caller meant: usable, and registered for this component.
+        try {
+            $existing = $repo->findByKey($args['key']);
+        } catch (\Throwable $e) {
+            fwrite(STDERR, 'Could not look the key up: ' . get_class($e) . "\n");
+            exit(1);
+        }
+        if ($existing === null || !$existing['live']) {
+            fwrite(STDERR, "Error: a client key with prefix {$prefix} is registered but revoked; nothing was changed.\n");
+            exit(1);
+        }
+        if ($existing['component'] !== $component) {
+            fwrite(STDERR, "Error: a client key with prefix {$prefix} is registered for component {$existing['component']}, not {$component}; nothing was changed.\n");
+            exit(1);
+        }
+        $versionNote = $existing['component_version'] !== $version ? " (registered with version {$existing['component_version']}, not {$version})" : '';
+        echo "Client key with prefix {$prefix} is already registered for {$component}{$versionNote}; nothing was changed.\n";
+        exit(0);
     } catch (\Throwable $e) {
         fwrite(STDERR, 'Could not register the key: ' . get_class($e) . "\n");
         exit(1);

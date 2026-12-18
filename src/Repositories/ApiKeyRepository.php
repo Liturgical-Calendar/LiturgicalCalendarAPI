@@ -126,14 +126,31 @@ class ApiKeyRepository
     }
 
     /**
-     * Whether a key with this plaintext is already stored (by its hash), active or not, whatever its application.
+     * The stored key with this plaintext (by its hash), whether or not it is usable, or null when none is stored.
+     *
+     * @return array{id: string, application_id: string, is_system: bool, live: bool}|null `live` is {@see self::isLive()}
      */
-    public function exists(#[\SensitiveParameter] string $plainKey): bool
+    public function findByKey(#[\SensitiveParameter] string $plainKey): ?array
     {
-        $stmt = $this->db->prepare('SELECT 1 FROM api_keys WHERE key_hash = :key_hash');
+        $stmt = $this->db->prepare(
+            'SELECT k.id, k.application_id, k.is_active, k.expires_at, a.is_system
+             FROM api_keys k
+             JOIN applications a ON k.application_id = a.id
+             WHERE k.key_hash = :key_hash'
+        );
         $stmt->execute(['key_hash' => hash('sha256', $plainKey)]);
+        /** @var array<string, mixed>|false $row */
+        $row = $stmt->fetch();
+        if ($row === false || !is_string($row['id'] ?? null) || !is_string($row['application_id'] ?? null)) {
+            return null;
+        }
 
-        return $stmt->fetchColumn() !== false;
+        return [
+            'id'             => $row['id'],
+            'application_id' => $row['application_id'],
+            'is_system'      => ( $row['is_system'] ?? null ) === true || ( $row['is_system'] ?? null ) === 't',
+            'live'           => self::isLive($row),
+        ];
     }
 
     /**
