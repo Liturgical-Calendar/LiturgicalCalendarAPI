@@ -450,4 +450,108 @@ final class ApiKeyRepositoryTest extends RepositoryTestCase
             putenv($savedProcess === false ? 'API_KEY_DEFAULT_RATE_LIMIT' : 'API_KEY_DEFAULT_RATE_LIMIT=' . $savedProcess);
         }
     }
+
+    private const GIVEN_KEY = 'litcal_test_0123456789abcdef0123456789abcdef';
+
+    public function testRegisterStoresAGivenKeyByItsHash(): void
+    {
+        $record = $this->repo->register(self::GIVEN_KEY, $this->appId, 'given', 'read', 42);
+
+        self::assertSame(substr(self::GIVEN_KEY, 0, 20), $record['key_prefix']);
+        self::assertSame(42, $record['rate_limit_per_hour']);
+        self::assertNotNull($this->repo->validate(self::GIVEN_KEY));
+    }
+
+    public function testRegisterThrowsConflictWhenTheHashExists(): void
+    {
+        $this->repo->register(self::GIVEN_KEY, $this->appId, 'given', 'read', 42);
+
+        $this->expectException(ConflictException::class);
+        $this->repo->register(self::GIVEN_KEY, $this->appId, 'again', 'read', 99);
+    }
+
+    public function testRegisterRefusesAMalformedKey(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->repo->register('litcal_test_nothex', $this->appId, null, 'read', 1);
+    }
+
+    public function testFindByKeyReportsLivenessAndWhetherTheApplicationIsSystem(): void
+    {
+        self::assertNull($this->repo->findByKey(self::GIVEN_KEY));
+
+        $record = $this->repo->register(self::GIVEN_KEY, $this->appId, null, 'read', 1);
+        $found  = $this->repo->findByKey(self::GIVEN_KEY);
+        self::assertNotNull($found);
+        self::assertTrue($found['live']);
+        self::assertFalse($found['is_system']);
+        self::assertSame($this->appId, $found['application_id']);
+
+        self::$pdo->prepare('UPDATE api_keys SET is_active = FALSE WHERE id = ?')->execute([$record['id']]);
+        $revoked = $this->repo->findByKey(self::GIVEN_KEY);
+        self::assertNotNull($revoked);
+        self::assertFalse($revoked['live']);
+    }
+
+    /** @return array<string, array{string}> */
+    public static function unusableApplications(): array
+    {
+        return ['inactive' => ['is_active = FALSE'], 'not approved' => ["status = 'rejected'"]];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('unusableApplications')]
+    public function testRegisterRefusesAnApplicationThatIsNotApprovedAndActive(string $set): void
+    {
+        self::$pdo->exec('UPDATE applications SET ' . $set);
+
+        try {
+            $this->repo->register(self::GIVEN_KEY, $this->appId, null, 'read', 1);
+            self::fail('A key was registered under an unusable application.');
+        } catch (\DomainException) {
+            self::assertNull($this->repo->findByKey(self::GIVEN_KEY));
+        }
+    }
+
+    public function testRegisterRefusesAnUnknownApplication(): void
+    {
+        $this->expectException(\DomainException::class);
+        $this->repo->register(self::GIVEN_KEY, '00000000-0000-0000-0000-000000000000', null, 'read', 1);
+    }
+
+    public function testAnExistingKeyIsAConflictEvenWhenItsApplicationIsNowUnusable(): void
+    {
+        $this->repo->register(self::GIVEN_KEY, $this->appId, null, 'read', 1);
+        self::$pdo->exec('UPDATE applications SET is_active = FALSE');
+
+        $this->expectException(ConflictException::class);
+        $this->repo->register(self::GIVEN_KEY, $this->appId, null, 'read', 1);
+    }
+
+    /**
+     * The insert returns no row although the key is absent and the application usable: only a concurrent change explains
+     * it, which a real database cannot be made to do on demand, so the statements are stubbed in the order they run.
+     */
+    public function testRegisterReportsAConcurrentChangeWhenNothingExplainsTheMissingRow(): void
+    {
+        $statement = function (mixed $fetch, mixed $fetchColumn): \PDOStatement {
+            $stmt = $this->createStub(\PDOStatement::class);
+            $stmt->method('execute')->willReturn(true);
+            $stmt->method('fetch')->willReturn($fetch);
+            $stmt->method('fetchColumn')->willReturn($fetchColumn);
+
+            return $stmt;
+        };
+        // insert (no row), findByKey (no row), application usable.
+        $queue = [$statement(false, false), $statement(false, false), $statement(false, 1)];
+        $pdo   = $this->createStub(\PDO::class);
+        $pdo->method('prepare')->willReturnCallback(static function () use (&$queue): \PDOStatement {
+            $next = array_shift($queue);
+            self::assertNotNull($next, 'more statements than expected');
+
+            return $next;
+        });
+
+        $this->expectException(\LiturgicalCalendar\Api\Repositories\ConcurrentKeyChangeException::class);
+        new ApiKeyRepository($pdo)->register(self::GIVEN_KEY, $this->appId, null, 'read', 1);
+    }
 }
