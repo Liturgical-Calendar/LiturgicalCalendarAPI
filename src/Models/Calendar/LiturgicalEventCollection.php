@@ -392,10 +392,11 @@ final class LiturgicalEventCollection
      *
      * @param DateTime $date The date to check.
      * @return bool True if the date is a solemnity, otherwise false.
+     * @deprecated Use hasRankAtLeast()
      */
     public function inSolemnities(DateTime $date): bool
     {
-        return $this->solemnities->hasDate($date);
+        return $this->hasRankAtLeast($date, LitGrade::SOLEMNITY);
     }
 
     /**
@@ -405,10 +406,11 @@ final class LiturgicalEventCollection
      *
      * @param DateTime $date The date to check.
      * @return bool True if the date is not a solemnity, otherwise false.
+     * @deprecated Use hasRankAtLeast()
      */
     public function notInSolemnities(DateTime $date): bool
     {
-        return !$this->solemnities->hasDate($date);
+        return !$this->hasRankAtLeast($date, LitGrade::SOLEMNITY);
     }
 
     /**
@@ -463,10 +465,11 @@ final class LiturgicalEventCollection
      *
      * @param DateTime $date The date to check.
      * @return bool True if the a solemnity or a feast falls on the given date, otherwise false.
+     * @deprecated Use hasRankAtLeast()
      */
     public function inSolemnitiesOrFeasts(DateTime $date): bool
     {
-        return $this->inSolemnities($date) || $this->inFeastsLord($date) || $this->inFeasts($date);
+        return $this->hasRankAtLeast($date, LitGrade::FEAST);
     }
 
     /**
@@ -477,10 +480,11 @@ final class LiturgicalEventCollection
      *
      * @param DateTime $date The date to check.
      * @return bool True if no solemnity or feast falls on the given date, otherwise false.
+     * @deprecated Use hasRankAtLeast()
      */
     public function notInSolemnitiesOrFeasts(DateTime $date): bool
     {
-        return !$this->inSolemnitiesOrFeasts($date);
+        return !$this->hasRankAtLeast($date, LitGrade::FEAST);
     }
 
     /**
@@ -535,10 +539,11 @@ final class LiturgicalEventCollection
      *
      * @param DateTime $date The date to check.
      * @return bool True if a solemnity, feast, or memorial falls on the given date, otherwise false.
+     * @deprecated Use hasRankAtLeast()
      */
     public function inSolemnitiesFeastsOrMemorials(DateTime $date): bool
     {
-        return $this->inSolemnities($date) || $this->inFeastsOrMemorials($date);
+        return $this->hasRankAtLeast($date, LitGrade::MEMORIAL);
     }
 
     /**
@@ -546,10 +551,11 @@ final class LiturgicalEventCollection
      *
      * @param DateTime $date The date to check.
      * @return bool True if no solemnity, feast, or memorial falls on the given date, otherwise false.
+     * @deprecated Use hasRankAtLeast()
      */
     public function notInSolemnitiesFeastsOrMemorials(DateTime $date): bool
     {
-        return !$this->inSolemnitiesFeastsOrMemorials($date);
+        return !$this->hasRankAtLeast($date, LitGrade::MEMORIAL);
     }
 
     /**

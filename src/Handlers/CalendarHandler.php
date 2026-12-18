@@ -1871,7 +1871,7 @@ final class CalendarHandler extends AbstractHandler
         $DayOfEpiphany = (int) $Epiphany->date->format('j');
         for ($i = 2; $i < $DayOfEpiphany; $i++) {
             $dateTime = DateTime::fromFormat($i . '-1-' . $this->CalendarParams->Year);
-            if (false === LiturgicalEventCollection::dateIsSunday($dateTime) && $this->Cal->notInSolemnitiesFeastsOrMemorials($dateTime)) {
+            if (false === LiturgicalEventCollection::dateIsSunday($dateTime) && !$this->Cal->hasRankAtLeast($dateTime, LitGrade::MEMORIAL)) {
                 $dayOfTheWeek  = $this->localeDateFormatter->getChristmasWeekdayIdentifier($dateTime);
                 $name          = $this->localeDateFormatter->formatChristmasWeekdayName($dayOfTheWeek);
                 $dayOfTheMonth = $dateTime->format('j');
@@ -1911,7 +1911,7 @@ final class CalendarHandler extends AbstractHandler
         $DayOfBaptismLord = (int) $BaptismLord->date->format('j');
         for ($i = $DayOfEpiphany + 1; $i < $DayOfBaptismLord; $i++) {
             $dateTime = DateTime::fromFormat($i . '-1-' . $this->CalendarParams->Year);
-            if ($this->Cal->notInSolemnitiesFeastsOrMemorials($dateTime)) {
+            if (!$this->Cal->hasRankAtLeast($dateTime, LitGrade::MEMORIAL)) {
                 $dayOfTheWeek   = $this->localeDateFormatter->getChristmasWeekdayIdentifier($dateTime);
                 $dayOfTheWeekEn = $this->dayOfTheWeekEnglish->format($dateTime->format('U'));
                 $name           = $this->localeDateFormatter->formatChristmasWeekdayName($dayOfTheWeek);
@@ -2032,7 +2032,7 @@ final class CalendarHandler extends AbstractHandler
              * https://liturgico.chiesacattolica.it/solennita-dellimmacolata-concezione-2024/
              */
 
-            if ($this->Cal->inSolemnities($currentLitEventDate)) {
+            if ($this->Cal->hasRankAtLeast($currentLitEventDate, LitGrade::SOLEMNITY)) {
                 /**
                  * If Joseph, Husband of Mary ( Mar 19 ) falls on Palm Sunday or during Holy Week, it is moved to the Saturday preceding Palm Sunday
                  * This is correct and the reason for this is that, in this case, Annunciation will also fall during Holy Week,
@@ -2180,7 +2180,7 @@ final class CalendarHandler extends AbstractHandler
 
                     $StsPeterPaulNewDate = clone( $currentLitEventDate );
                     $StsPeterPaulNewDate->add(new \DateInterval('P1D'));
-                    if (false === $this->Cal->inSolemnities($StsPeterPaulNewDate)) {
+                    if (false === $this->Cal->hasRankAtLeast($StsPeterPaulNewDate, LitGrade::SOLEMNITY)) {
                         $tempLiturgicalEvent->date = $StsPeterPaulNewDate;
                         $this->Messages[]          = sprintf(
                             /**translators: 1: Solemnity name, 2: Coinciding Solemnity name, 3: Requested calendar year, 4: Explicatory string for the transferral, 5: actual date for the transferral, 6: Reference to the norm that governs the transferral */
@@ -2231,7 +2231,7 @@ final class CalendarHandler extends AbstractHandler
                     }
 
                     $NativityJohnBaptistNewDate = clone( $SacredHeart->date );
-                    if (!$this->Cal->inSolemnities($NativityJohnBaptistNewDate->sub(new \DateInterval('P1D')))) {
+                    if (!$this->Cal->hasRankAtLeast($NativityJohnBaptistNewDate->sub(new \DateInterval('P1D')), LitGrade::SOLEMNITY)) {
                         $tempLiturgicalEvent->date->sub(new \DateInterval('P1D'));
                         $decree = '<a href="'
                             . 'https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/2020/notitiae-56-(2020)/Notitiae-597-NS-005-2020.pdf'
@@ -2407,7 +2407,7 @@ final class CalendarHandler extends AbstractHandler
         while ($firstOrdinaryDate >= $BaptismLord->date && $firstOrdinaryDate < $firstOrdinaryLimit) {
             $firstOrdinaryDate = DateTime::fromFormat($this->BaptismLordFmt)->modify($this->BaptismLordMod)->modify('next Sunday')->add(new \DateInterval('P' . ( ( $ordSun - 1 ) * 7 ) . 'D'));
             $ordSun++;
-            if (!$this->Cal->inSolemnities($firstOrdinaryDate) && !$this->Cal->inFeastsLord($firstOrdinaryDate)) {
+            if (!$this->Cal->hasRankAtLeast($firstOrdinaryDate, LitGrade::FEAST_LORD)) {
                 $this->Cal->addLiturgicalEvent('OrdSunday' . $ordSun, new LiturgicalEvent(
                     $this->PropriumDeTempore['OrdSunday' . $ordSun]->name,
                     $firstOrdinaryDate,
@@ -2453,7 +2453,7 @@ final class CalendarHandler extends AbstractHandler
         while ($lastOrdinaryDate <= $ChristKing->date && $lastOrdinaryDate > $lastOrdinaryLowerLimit) {
             $lastOrdinaryDate = DateTime::fromFormat('25-12-' . $this->CalendarParams->Year)->modify('last Sunday')->sub(new \DateInterval('P' . ( ++$ordSunCycle * 7 ) . 'D'));
             $ordSun--;
-            if (!$this->Cal->inSolemnities($lastOrdinaryDate) && !$this->Cal->inFeastsLord($lastOrdinaryDate)) {
+            if (!$this->Cal->hasRankAtLeast($lastOrdinaryDate, LitGrade::FEAST_LORD)) {
                 $this->Cal->addLiturgicalEvent('OrdSunday' . $ordSun, new LiturgicalEvent(
                     $this->PropriumDeTempore['OrdSunday' . $ordSun]->name,
                     $lastOrdinaryDate,
@@ -2512,7 +2512,7 @@ final class CalendarHandler extends AbstractHandler
             //    under Iesus Christus D. N., the Dedicatio Basilicae Lateranensis is also listed
             //  so we give it a grade of 5 === FEAST_LORD but a displayGrade of FEAST
             //  It should therefore have already been handled in $this->calculateFeastsOfTheLord(), see :DedicationLateran
-            if (self::dateIsNotSunday($propriumDeSanctisEvent->date) && !$this->Cal->inSolemnitiesOrFeasts($propriumDeSanctisEvent->date)) {
+            if (self::dateIsNotSunday($propriumDeSanctisEvent->date) && !$this->Cal->hasRankAtLeast($propriumDeSanctisEvent->date, LitGrade::FEAST)) {
                 //$propriumDeSanctisEvent->type = LitEventType::FIXED;
                 $litEvent = LiturgicalEvent::fromObject($propriumDeSanctisEvent);
                 $this->Cal->addLiturgicalEvent($propriumDeSanctisEvent->event_key, $litEvent);
@@ -2561,7 +2561,7 @@ final class CalendarHandler extends AbstractHandler
             }
 
             //if we're not dealing with a sunday or a solemnity or an obligatory memorial, then create the weekday
-            if ($this->Cal->notInSolemnitiesFeastsOrMemorials($weekdayAdvent) && self::dateIsNotSunday($weekdayAdvent)) {
+            if (!$this->Cal->hasRankAtLeast($weekdayAdvent, LitGrade::MEMORIAL) && self::dateIsNotSunday($weekdayAdvent)) {
                 $upper          = (int) $weekdayAdvent->format('z');
                 $diff           = $upper - (int) $Advent1->date->format('z'); //day count between current day and First Sunday of Advent
                 $currentAdvWeek = ( ( $diff - $diff % 7 ) / 7 ) + 1; //week count between current day and First Sunday of Advent
@@ -2630,7 +2630,7 @@ final class CalendarHandler extends AbstractHandler
             && $weekdayChristmas < DateTime::fromFormat('31-12-' . $this->CalendarParams->Year)
         ) {
             $weekdayChristmas = DateTime::fromFormat('25-12-' . $this->CalendarParams->Year)->add(new \DateInterval('P' . $weekdayChristmasCnt . 'D'));
-            if ($this->Cal->notInSolemnitiesFeastsOrMemorials($weekdayChristmas) && self::dateIsNotSunday($weekdayChristmas)) {
+            if (!$this->Cal->hasRankAtLeast($weekdayChristmas, LitGrade::MEMORIAL) && self::dateIsNotSunday($weekdayChristmas)) {
                 $ordinal = ucfirst(Utilities::getOrdinal(( $weekdayChristmasCnt + 1 ), $this->CalendarParams->Locale, $this->formatter, LatinUtils::LATIN_ORDINAL));
                 $name    = LitLocale::$PRIMARY_LANGUAGE === LitLocale::LATIN_PRIMARY_LANGUAGE
                     ? sprintf('Dies %s Octavæ Nativitatis', $ordinal)
@@ -2680,7 +2680,7 @@ final class CalendarHandler extends AbstractHandler
         $weekdayLentCnt    = 1;
         while ($weekdayLent >= $AshWednesday->date && $weekdayLent < $PalmSun->date) {
             $weekdayLent = DateTime::fromFormat($DoMAshWednesday . '-' . $MonthAshWednesday . '-' . $this->CalendarParams->Year)->add(new \DateInterval('P' . $weekdayLentCnt . 'D'));
-            if (!$this->Cal->inSolemnities($weekdayLent) && self::dateIsNotSunday($weekdayLent)) {
+            if (!$this->Cal->hasRankAtLeast($weekdayLent, LitGrade::SOLEMNITY) && self::dateIsNotSunday($weekdayLent)) {
                 if ($weekdayLent > $Lent1->date) {
                     $upper           =  (int) $weekdayLent->format('z');
                     $diff            = $upper -  (int) $Lent1->date->format('z'); //day count between current day and First Sunday of Lent
@@ -2785,7 +2785,7 @@ final class CalendarHandler extends AbstractHandler
         foreach ($propriumDeSanctisEvents as $propriumDeSanctisEvent) {
             //If it doesn't occur on a Sunday or a Solemnity or a Feast of the Lord or a Feast, then go ahead and create the memorial
             $propriumDeSanctisEvent->setDate(DateTime::fromFormat($propriumDeSanctisEvent->day . '-' . $propriumDeSanctisEvent->month . '-' . $this->CalendarParams->Year));
-            if (self::dateIsNotSunday($propriumDeSanctisEvent->date) && $this->Cal->notInSolemnitiesFeastsOrMemorials($propriumDeSanctisEvent->date)) {
+            if (self::dateIsNotSunday($propriumDeSanctisEvent->date) && !$this->Cal->hasRankAtLeast($propriumDeSanctisEvent->date, LitGrade::MEMORIAL)) {
                 //$propriumDeSanctisEvent->type          = LitEventType::FIXED;
                 $newLiturgicalEvent = LiturgicalEvent::fromObject($propriumDeSanctisEvent);
 
@@ -3257,7 +3257,7 @@ final class CalendarHandler extends AbstractHandler
         $liturgicalEvent->setDate($date);
 
         if ($liturgicalEvent->grade === LitGrade::MEMORIAL_OPT) {
-            if ($this->Cal->notInSolemnitiesFeastsOrMemorials($date)) {
+            if (!$this->Cal->hasRankAtLeast($date, LitGrade::MEMORIAL)) {
                 $litEvent = LiturgicalEvent::fromObject($liturgicalEvent);
                 $this->setDecreeReadings($liturgicalEvent->event_key, $litEvent);
                 $this->Cal->addLiturgicalEvent($liturgicalEvent->event_key, $litEvent);
@@ -3558,8 +3558,8 @@ final class CalendarHandler extends AbstractHandler
         $decreeItemLiturgicalEvent = $decreeItem->liturgical_event;
         if ($decreeItemLiturgicalEvent->grade === LitGrade::MEMORIAL) {
             // A Memorial is superseded by Solemnities and Feasts, but not by Memorials of Saints
-            if ($this->Cal->inSolemnitiesOrFeasts($decreeItemLiturgicalEvent->date)) {
-                if ($this->Cal->inSolemnities($decreeItemLiturgicalEvent->date)) {
+            if ($this->Cal->hasRankAtLeast($decreeItemLiturgicalEvent->date, LitGrade::FEAST)) {
+                if ($this->Cal->hasRankAtLeast($decreeItemLiturgicalEvent->date, LitGrade::SOLEMNITY)) {
                     $coincidingLiturgicalEvent = $this->Cal->solemnityFromDate($decreeItemLiturgicalEvent->date);
                 } elseif ($this->Cal->inFeastsLord($decreeItemLiturgicalEvent->date)) {
                     $coincidingLiturgicalEvent = $this->Cal->feastLordFromDate($decreeItemLiturgicalEvent->date);
@@ -3666,7 +3666,7 @@ final class CalendarHandler extends AbstractHandler
             $immaculateHeart = $immaculateHeart->withGrade($this->immaculateHeartGrade());
         }
 
-        if ($this->Cal->notInSolemnitiesFeastsOrMemorials($immaculateHeart->date)) {
+        if (!$this->Cal->hasRankAtLeast($immaculateHeart->date, LitGrade::MEMORIAL)) {
             $this->Cal->addLiturgicalEvent(
                 'ImmaculateHeart',
                 LiturgicalEvent::fromObject($immaculateHeart)
@@ -3696,7 +3696,7 @@ final class CalendarHandler extends AbstractHandler
         $langs = ['la' => 'lt', 'es' => 'es'];
         $lang  = in_array(LitLocale::$PRIMARY_LANGUAGE, array_keys($langs)) ? $langs[LitLocale::$PRIMARY_LANGUAGE] : 'lt';
 
-        if (self::dateIsNotSunday($StJaneFrancesNewDate) && $this->Cal->notInSolemnitiesFeastsOrMemorials($StJaneFrancesNewDate)) {
+        if (self::dateIsNotSunday($StJaneFrancesNewDate) && !$this->Cal->hasRankAtLeast($StJaneFrancesNewDate, LitGrade::MEMORIAL)) {
             $litEvent = $this->Cal->getLiturgicalEvent('StJaneFrancesDeChantal');
             if ($litEvent !== null) {
                 $this->Cal->moveLiturgicalEventDate('StJaneFrancesDeChantal', $StJaneFrancesNewDate);
@@ -3819,7 +3819,7 @@ final class CalendarHandler extends AbstractHandler
         $weekdayEasterCnt  = 1;
         while ($weekdayEasterDate >= $Easter->date && $weekdayEasterDate < $Pentecost->date) {
             $weekdayEasterDate = DateTime::fromFormat($DoMEaster . '-' . $MonthEaster . '-' . $this->CalendarParams->Year)->add(new \DateInterval('P' . $weekdayEasterCnt . 'D'));
-            if ($this->Cal->notInSolemnitiesFeastsOrMemorials($weekdayEasterDate) && self::dateIsNotSunday($weekdayEasterDate)) {
+            if (!$this->Cal->hasRankAtLeast($weekdayEasterDate, LitGrade::MEMORIAL) && self::dateIsNotSunday($weekdayEasterDate)) {
                 $upper                  = (int) $weekdayEasterDate->format('z');
                 $diff                   = $upper - (int) $Easter->date->format('z'); //day count between current day and Easter Sunday
                 $currentEasterWeek      = ( ( $diff - $diff % 7 ) / 7 ) + 1; //week count between current day and Easter Sunday
@@ -3892,7 +3892,7 @@ final class CalendarHandler extends AbstractHandler
 
         while ($firstOrdinaryDate >= $FirstWeekdaysLowerLimit && $firstOrdinaryDate < $FirstWeekdaysUpperLimit) {
             $firstOrdinaryDate = DateTime::fromFormat($this->BaptismLordFmt)->modify($this->BaptismLordMod)->add(new \DateInterval('P' . $ordWeekday . 'D'));
-            if ($this->Cal->notInSolemnitiesFeastsOrMemorials($firstOrdinaryDate)) {
+            if (!$this->Cal->hasRankAtLeast($firstOrdinaryDate, LitGrade::MEMORIAL)) {
                 // The Baptism of the Lord is the First Sunday, so the weekdays following are of the First Week of Ordinary Time
                 // After the Second Sunday, let's calculate which week of Ordinary Time we're in
                 if ($firstOrdinaryDate > $firstSundayDate) {
@@ -3945,7 +3945,7 @@ final class CalendarHandler extends AbstractHandler
 
         while ($lastOrdinaryDate >= $secondWeekdaysLowerLimit && $lastOrdinaryDate < $secondWeekdaysUpperLimit) {
             $lastOrdinaryDate = Utilities::calcGregEaster($this->CalendarParams->Year)->add(new \DateInterval('P' . ( 7 * 7 + $ordWeekday ) . 'D'));
-            if ($this->Cal->notInSolemnitiesFeastsOrMemorials($lastOrdinaryDate)) {
+            if (!$this->Cal->hasRankAtLeast($lastOrdinaryDate, LitGrade::MEMORIAL)) {
                 $lower               = (int) $lastOrdinaryDate->format('z');
                 $diff                = $dayLastSunday - $lower; //day count between current day and Christ the King Sunday
                 $weekDiff            = ( ( $diff - $diff % 7 ) / 7 ); //week count between current day and Christ the King Sunday;
@@ -3997,7 +3997,7 @@ final class CalendarHandler extends AbstractHandler
         $SatMemBVM_cnt       = 0;
         while ($currentSaturdayDate <= $lastSaturdayDate) {
             $currentSaturdayDate = DateTime::fromFormat($currentSaturdayDate->format('j-n-Y'))->modify('next Saturday');
-            if ($this->Cal->inOrdinaryTime($currentSaturdayDate) && $this->Cal->notInSolemnitiesFeastsOrMemorials($currentSaturdayDate)) {
+            if ($this->Cal->inOrdinaryTime($currentSaturdayDate) && !$this->Cal->hasRankAtLeast($currentSaturdayDate, LitGrade::MEMORIAL)) {
                 $memID    = 'SatMemBVM' . ++$SatMemBVM_cnt;
                 $locale   = LitLocale::$PRIMARY_LANGUAGE;
                 $name     = $locale === LitLocale::LATIN_PRIMARY_LANGUAGE
@@ -4109,7 +4109,7 @@ final class CalendarHandler extends AbstractHandler
 
             // Let's check if it was suppressed by a Solemnity, Feast, Memorial or Sunday,
             // so we can give some feedback and maybe even recreate the liturgical event if applicable
-            if ($this->Cal->inSolemnitiesFeastsOrMemorials($suppressedEvent->date) || LiturgicalEventCollection::dateIsSunday($suppressedEvent->date)) {
+            if ($this->Cal->hasRankAtLeast($suppressedEvent->date, LitGrade::MEMORIAL) || LiturgicalEventCollection::dateIsSunday($suppressedEvent->date)) {
                 /** @var LitCalItemMakePatron $liturgicalEvent  */
                 $liturgicalEvent           = $litCalItem->liturgical_event;
                 $coincidingLiturgicalEvent = $this->Cal->determineSundaySolemnityOrFeast($suppressedEvent->date, $liturgicalEvent->event_key);
@@ -4181,13 +4181,13 @@ final class CalendarHandler extends AbstractHandler
     {
         switch ($liturgicalEvent->grade) {
             case LitGrade::MEMORIAL_OPT:
-                return $this->Cal->notInSolemnitiesFeastsOrMemorials($liturgicalEvent->date);
+                return !$this->Cal->hasRankAtLeast($liturgicalEvent->date, LitGrade::MEMORIAL);
             case LitGrade::MEMORIAL:
-                return $this->Cal->notInSolemnitiesOrFeasts($liturgicalEvent->date);
+                return !$this->Cal->hasRankAtLeast($liturgicalEvent->date, LitGrade::FEAST);
                 //however we still have to handle possible coincidences with another memorial
             case LitGrade::FEAST:
             case LitGrade::FEAST_LORD:
-                return $this->Cal->notInSolemnities($liturgicalEvent->date);
+                return !$this->Cal->hasRankAtLeast($liturgicalEvent->date, LitGrade::SOLEMNITY);
                 //however we still have to handle possible coincidences with another feast
             case LitGrade::SOLEMNITY:
                 return true;
@@ -4214,7 +4214,7 @@ final class CalendarHandler extends AbstractHandler
             case LitGrade::FEAST_LORD:
                 return $this->Cal->notInFeastsLord($liturgicalEvent->date);
             case LitGrade::SOLEMNITY:
-                return $this->Cal->notInSolemnities($liturgicalEvent->date);
+                return !$this->Cal->hasRankAtLeast($liturgicalEvent->date, LitGrade::SOLEMNITY);
         }
         return true;
     }
@@ -4695,7 +4695,7 @@ final class CalendarHandler extends AbstractHandler
                         /** @var LitCalItemMoveEventMetadata $litEventItemMetadata */
                         $existingLitEvent = $this->Cal->getLiturgicalEvent($liturgicalEvent->event_key);
                         $litEventNewDate  = DateTime::fromFormat($liturgicalEvent->day . '-' . $liturgicalEvent->month . '-' . $this->CalendarParams->Year);
-                        if (self::dateIsNotSunday($litEventNewDate) && $this->Cal->notInSolemnitiesFeastsOrMemorials($litEventNewDate)) {
+                        if (self::dateIsNotSunday($litEventNewDate) && !$this->Cal->hasRankAtLeast($litEventNewDate, LitGrade::MEMORIAL)) {
                             if (null === $existingLitEvent) {
                                 if ($this->Cal->isSuppressed($liturgicalEvent->event_key)) {
                                     $existingLitEvent = $this->Cal->getSuppressedEventByKey($liturgicalEvent->event_key);
@@ -4843,7 +4843,7 @@ final class CalendarHandler extends AbstractHandler
                                 ));
                             }
                             $currentLitEventDate = DateTime::fromFormat($propriumDeSanctisEvent->day . '-' . $propriumDeSanctisEvent->month . '-' . $this->CalendarParams->Year);
-                            if (false === $this->Cal->inSolemnitiesOrFeasts($currentLitEventDate)) {
+                            if (false === $this->Cal->hasRankAtLeast($currentLitEventDate, LitGrade::FEAST)) {
                                 $propriumDeSanctisEvent->setName("[ {$Nation} ] " . $propriumDeSanctisEvent->name);
                                 $propriumDeSanctisEvent->setDate($currentLitEventDate);
                                 //$propriumDeSanctisEvent->type = LitEventType::FIXED;
@@ -4916,7 +4916,7 @@ final class CalendarHandler extends AbstractHandler
         $litEvent   = $this->Cal->getLiturgicalEvent($event_key);
         $newDateStr = $this->localeDateFormatter->formatLocalizedDate($newDate);
 
-        if (!$this->Cal->inSolemnitiesFeastsOrMemorials($newDate)) {
+        if (!$this->Cal->hasRankAtLeast($newDate, LitGrade::MEMORIAL)) {
             $oldDateStr = '';
             // If the liturgical event exists, we can simply move it to the new date
             // If it does not exist, we should recreate it on the new date
@@ -5347,7 +5347,7 @@ final class CalendarHandler extends AbstractHandler
                 if ($currentLitEventDate !== false) {
                     $liturgicalEvent->setDate($currentLitEventDate);
                     if ($liturgicalEvent->grade->value > LitGrade::FEAST->value) {
-                        if ($this->Cal->inSolemnities($currentLitEventDate) && $liturgicalEvent->event_key !== $this->Cal->solemnityKeyFromDate($currentLitEventDate)) {
+                        if ($this->Cal->hasRankAtLeast($currentLitEventDate, LitGrade::SOLEMNITY) && $liturgicalEvent->event_key !== $this->Cal->solemnityKeyFromDate($currentLitEventDate)) {
                             // There seems to be a coincidence with a different Solemnity on the same day!
                             // Should we attempt to move to the next open slot?
                             $coincidingSolemnity = $this->Cal->solemnityFromDate($currentLitEventDate);
@@ -5372,7 +5372,7 @@ final class CalendarHandler extends AbstractHandler
                             $this->CalendarParams->DiocesanCalendar . '_' . $liturgicalEvent->event_key,
                             LiturgicalEvent::fromObject($liturgicalEvent)
                         );
-                    } elseif ($liturgicalEvent->grade->value <= LitGrade::FEAST->value && $this->Cal->notInSolemnities($currentLitEventDate) && $this->Cal->dateIsNotSunday($currentLitEventDate)) {
+                    } elseif ($liturgicalEvent->grade->value <= LitGrade::FEAST->value && !$this->Cal->hasRankAtLeast($currentLitEventDate, LitGrade::SOLEMNITY) && $this->Cal->dateIsNotSunday($currentLitEventDate)) {
                         $liturgicalEvent->name = '[ ' . $this->DioceseName . ' ] ' . $liturgicalEvent->name;
                         //$liturgicalEvent->type = LitEventType::FIXED;
                         $this->Cal->addLiturgicalEvent(
