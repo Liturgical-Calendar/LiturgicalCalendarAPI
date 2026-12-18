@@ -18779,78 +18779,6 @@
         ],
         "suppressed_events": [
             {
-                "event_key": "NativityVirginMary",
-                "date": "2024-09-08T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsArchangels",
-                "date": "2024-09-29T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAgnes",
-                "date": "2024-01-21T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StThomasAquinas",
-                "date": "2024-01-28T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsCyrilMethodius",
-                "date": "2024-02-14T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJohnBaptistDeLaSalle",
-                "date": "2024-04-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StPhilipNeri",
-                "date": "2024-05-26T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJeanVianney",
-                "date": "2024-08-04T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StClare",
-                "date": "2024-08-11T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "OurLadyOfSorrows",
-                "date": "2024-09-15T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StLeoGreat",
-                "date": "2024-11-10T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StElizabethHungary",
-                "date": "2024-11-17T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "AdventWeekday1Tuesday",
                 "date": "2024-12-03T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18864,133 +18792,13 @@
             },
             {
                 "event_key": "AdventWeekday2Friday",
-                "date": "2025-12-12T00:00:00+00:00",
+                "date": "2024-12-13T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
             {
                 "event_key": "AdventWeekday2Saturday",
-                "date": "2025-12-13T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAndrewDungLac",
-                "date": "2024-11-24T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StRayPenyafort",
-                "date": "2024-01-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "OurLadyOfLourdes",
-                "date": "2024-02-11T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StPatrick",
-                "date": "2024-03-17T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StFrancisPaola",
-                "date": "2024-04-02T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StIsidore",
-                "date": "2024-04-04T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StVincentFerrer",
-                "date": "2024-04-05T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAnselm",
-                "date": "2025-04-21T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StPeterChanel",
-                "date": "2024-04-28T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsNereusAchilleus",
-                "date": "2024-05-12T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StPancras",
-                "date": "2024-05-12T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StBernardineSiena",
-                "date": "2024-05-20T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsMarcellinusPeter",
-                "date": "2024-06-02T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StEphrem",
-                "date": "2025-06-09T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "FirstMartyrsRome",
-                "date": "2024-06-30T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StLawrenceBrindisi",
-                "date": "2024-07-21T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StLouis",
-                "date": "2024-08-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJosephCalasanz",
-                "date": "2024-08-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StBruno",
-                "date": "2024-10-06T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StMartinPorres",
-                "date": "2024-11-03T00:00:00+00:00",
+                "date": "2024-12-14T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -19001,68 +18809,8 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StLouisGrignionMontfort",
-                "date": "2024-04-28T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "JuanDiego",
                 "date": "2024-12-09T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StPaulCross",
-                "date": "2024-10-19T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "ChristmasWeekdayJan4",
-                "date": "2025-01-04T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "ChristmasWeekdayJan5",
-                "date": "2024-01-05T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "OrdWeekday3Monday",
-                "date": "2024-01-22T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "OrdWeekday13Thursday",
-                "date": "2024-07-04T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "OrdWeekday23Monday",
-                "date": "2024-09-09T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "OrdWeekday28Saturday",
-                "date": "2024-10-19T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "OrdWeekday32Wednesday",
-                "date": "2024-11-13T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "OrdWeekday34Thursday",
-                "date": "2025-11-27T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -19097,18 +18845,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StAndrewAp",
-                "date": "2025-11-30T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "HolyInnocents",
-                "date": "2025-12-28T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StsTimothyTitus",
                 "date": "2025-01-26T00:00:00+00:00",
                 "timezone_type": 3,
@@ -19127,24 +18863,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "AdventWeekday1Wednesday",
-                "date": "2025-12-03T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAmbrose",
-                "date": "2025-12-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJohnCross",
-                "date": "2025-12-14T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StFrancesRome",
                 "date": "2025-03-09T00:00:00+00:00",
                 "timezone_type": 3,
@@ -19159,6 +18877,12 @@
             {
                 "event_key": "StMartinPope",
                 "date": "2025-04-13T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StAnselm",
+                "date": "2025-04-21T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -19195,6 +18919,12 @@
             {
                 "event_key": "StMaryMagdalenePazzi",
                 "date": "2025-05-25T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StEphrem",
+                "date": "2025-06-09T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -19271,12 +19001,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StPeterCanisius",
-                "date": "2025-12-21T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StAdalbert",
                 "date": "2025-04-23T00:00:00+00:00",
                 "timezone_type": 3,
@@ -19291,6 +19015,12 @@
             {
                 "event_key": "StsLawrenceRuiz",
                 "date": "2025-09-28T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "ChristmasWeekdayJan4",
+                "date": "2025-01-04T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -19323,79 +19053,40 @@
                 "date": "2025-11-13T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday34Thursday",
+                "date": "2025-11-27T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "suppressed_events_keys": [
-            "NativityVirginMary",
-            "StsArchangels",
-            "StAgnes",
-            "StThomasAquinas",
-            "StsCyrilMethodius",
-            "StJohnBaptistDeLaSalle",
-            "StPhilipNeri",
-            "StJeanVianney",
-            "StClare",
-            "OurLadyOfSorrows",
-            "StLeoGreat",
-            "StElizabethHungary",
             "AdventWeekday1Tuesday",
             "AdventWeekday1Saturday",
             "AdventWeekday2Friday",
             "AdventWeekday2Saturday",
-            "StAndrewDungLac",
-            "StRayPenyafort",
-            "OurLadyOfLourdes",
-            "StPatrick",
-            "StFrancisPaola",
-            "StIsidore",
-            "StVincentFerrer",
-            "StAnselm",
-            "StPeterChanel",
-            "StsNereusAchilleus",
-            "StPancras",
-            "StBernardineSiena",
-            "StsMarcellinusPeter",
-            "StEphrem",
-            "FirstMartyrsRome",
-            "StLawrenceBrindisi",
-            "StLouis",
-            "StJosephCalasanz",
-            "StBruno",
-            "StMartinPorres",
             "StThomasBecket",
-            "StLouisGrignionMontfort",
             "JuanDiego",
-            "StPaulCross",
-            "ChristmasWeekdayJan4",
-            "ChristmasWeekdayJan5",
-            "OrdWeekday3Monday",
-            "OrdWeekday13Thursday",
-            "OrdWeekday23Monday",
-            "OrdWeekday28Saturday",
-            "OrdWeekday32Wednesday",
-            "OrdWeekday34Thursday",
             "AdventWeekday2Thursday",
             "StMarkEvangelist",
             "StLawrenceDeacon",
             "StBartholomewAp",
             "StMatthewEvangelist",
-            "StAndrewAp",
-            "HolyInnocents",
             "StsTimothyTitus",
             "StPolycarp",
             "StJustinMartyr",
-            "AdventWeekday1Wednesday",
-            "StAmbrose",
-            "StJohnCross",
             "StFrancesRome",
             "StTuribius",
             "StMartinPope",
+            "StAnselm",
             "StGeorge",
             "StFidelisSigmaringen",
             "StJohnIPope",
             "StBedeVenerable",
             "StGregoryVII",
             "StMaryMagdalenePazzi",
+            "StEphrem",
             "StRomuald",
             "StPaulinusNola",
             "StsJohnFisherThomasMore",
@@ -19408,15 +19099,16 @@
             "StGertrudeGreat",
             "StClementIPope",
             "StColumban",
-            "StPeterCanisius",
             "StAdalbert",
             "StApollinaris",
             "StsLawrenceRuiz",
+            "ChristmasWeekdayJan4",
             "OrdWeekday2Wednesday",
             "OrdWeekday13Friday",
             "OrdWeekday15Monday",
             "OrdWeekday23Tuesday",
-            "OrdWeekday32Thursday"
+            "OrdWeekday32Thursday",
+            "OrdWeekday34Thursday"
         ],
         "reinstated_events": [
             {

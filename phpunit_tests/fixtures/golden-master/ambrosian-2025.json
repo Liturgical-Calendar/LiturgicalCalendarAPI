@@ -15004,1165 +15004,31 @@
             },
             {
                 "event_key": "StPeterCanisius",
-                "date": "2025-12-15T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StRaymondOfPenyafort",
-                "date": "2024-01-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StPatritius",
-                "date": "2024-02-18T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StTuribiusMogrovejo",
-                "date": "2024-02-19T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StFrancisOfPaola",
-                "date": "2025-04-02T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StIsidoreOfSeville",
-                "date": "2025-04-04T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StVincentFerrer",
-                "date": "2025-04-05T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJohnBaptistDeLaSalle",
-                "date": "2025-04-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAnselm",
-                "date": "2025-04-21T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StGiannaBerettaMolla",
-                "date": "2024-04-28T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsNereusAchilleus",
-                "date": "2024-05-12T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StPancras",
-                "date": "2025-05-12T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StMaddalenaOfCanossa",
-                "date": "2024-05-09T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StLeoTheGreat",
-                "date": "2024-11-10T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StBernardineOfSiena",
-                "date": "2024-05-20T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StPhilipNeri",
-                "date": "2024-05-26T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StPaulVIPope",
-                "date": "2024-05-30T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAgnes",
-                "date": "2024-01-21T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StThomasAquinas",
-                "date": "2024-01-28T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "OurLadyOfLourdes",
-                "date": "2024-02-11T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterEpiphanyWeekday2Saturday",
-                "date": "2025-01-18T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterEpiphanyWeekday3Wednesday",
-                "date": "2025-01-22T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterEpiphanyWeekday3Thursday",
-                "date": "2025-01-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StBassianoLodi",
-                "date": "2025-01-19T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterEpiphanyWeekday3Friday",
-                "date": "2025-01-24T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterEpiphanyWeekday3Saturday",
-                "date": "2025-01-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterEpiphanyWeekday4Monday",
-                "date": "2025-01-27T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterEpiphanyWeekday4Tuesday",
-                "date": "2025-01-28T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterEpiphanyWeekday4Wednesday",
-                "date": "2024-01-24T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterEpiphanyWeekday4Thursday",
-                "date": "2024-01-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterEpiphanyWeekday4Friday",
-                "date": "2025-01-31T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterEpiphanyWeekday4Saturday",
-                "date": "2025-02-01T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterEpiphanyWeekday5Wednesday",
-                "date": "2025-02-05T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterEpiphanyWeekday5Thursday",
-                "date": "2025-02-06T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterEpiphanyWeekday5Friday",
-                "date": "2025-02-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StOscar",
-                "date": "2025-02-03T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterEpiphanyWeekday5Saturday",
-                "date": "2025-02-08T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterEpiphanyWeekday6Monday",
-                "date": "2025-02-10T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterEpiphanyWeekday6Tuesday",
-                "date": "2025-02-11T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterEpiphanyWeekday6Wednesday",
-                "date": "2024-02-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterEpiphanyWeekday6Thursday",
-                "date": "2024-02-08T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterEpiphanyWeekday6Friday",
-                "date": "2025-02-14T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterEpiphanyWeekday6Saturday",
-                "date": "2024-02-10T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterEpiphanyWeekday7Wednesday",
-                "date": "2025-02-19T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterEpiphanyWeekday7Saturday",
-                "date": "2024-02-17T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsMarcellinusPeter",
-                "date": "2024-06-02T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StEphremDeacon",
-                "date": "2025-06-09T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "FirstMartyrsRomanChurch",
-                "date": "2025-06-30T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StCamillusDeLellis",
-                "date": "2024-07-14T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StLawrenceOfBrindisi",
-                "date": "2024-07-21T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsNazariusCelsus",
-                "date": "2024-07-28T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJohnVianney",
-                "date": "2024-08-04T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StClare",
-                "date": "2024-08-11T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StLouisIX",
-                "date": "2024-08-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJosephCalasanz",
-                "date": "2025-08-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "NativityBVM",
-                "date": "2024-09-08T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "OurLadyOfSorrows",
-                "date": "2024-09-15T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsMauriceCompanions",
-                "date": "2024-09-22T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsMichaelGabrielRaphaelArchangels",
-                "date": "2024-09-29T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StBruno",
-                "date": "2024-10-06T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StMargaretMaryAlacoque",
-                "date": "2024-10-13T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StMartinDePorres",
-                "date": "2024-11-03T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday1Tuesday",
-                "date": "2024-05-21T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday1Wednesday",
-                "date": "2025-06-11T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StMariaMaddalenaDePazzi",
-                "date": "2025-05-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday1Thursday",
-                "date": "2024-05-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday1Friday",
-                "date": "2025-06-13T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday1Saturday",
-                "date": "2024-05-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday2Monday",
-                "date": "2024-05-27T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday2Wednesday",
-                "date": "2025-06-18T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday2Friday",
-                "date": "2024-05-31T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday2Saturday",
-                "date": "2025-06-21T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday3Monday",
-                "date": "2024-06-03T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday3Wednesday",
-                "date": "2024-06-05T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday3Thursday",
-                "date": "2025-06-26T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday4Tuesday",
-                "date": "2024-06-11T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday4Thursday",
-                "date": "2025-07-03T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday5Tuesday",
-                "date": "2024-06-18T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday5Wednesday",
-                "date": "2025-07-09T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday5Friday",
-                "date": "2025-07-11T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsJohnFisherThomasMore",
-                "date": "2025-06-22T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday5Saturday",
-                "date": "2025-07-12T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday6Monday",
-                "date": "2025-07-14T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday6Wednesday",
-                "date": "2025-07-16T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday6Friday",
-                "date": "2024-06-28T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday6Saturday",
-                "date": "2024-06-29T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday7Wednesday",
-                "date": "2025-07-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday7Thursday",
-                "date": "2025-07-24T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday7Friday",
-                "date": "2025-07-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday7Saturday",
-                "date": "2025-07-26T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday8Tuesday",
-                "date": "2025-07-29T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday8Thursday",
-                "date": "2025-07-31T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday8Friday",
-                "date": "2025-08-01T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday8Saturday",
-                "date": "2025-08-02T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday9Monday",
-                "date": "2025-08-04T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday9Tuesday",
-                "date": "2025-08-05T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday9Wednesday",
-                "date": "2025-08-06T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday9Saturday",
-                "date": "2025-08-09T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday10Monday",
-                "date": "2025-08-11T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday10Tuesday",
-                "date": "2025-08-12T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday10Wednesday",
-                "date": "2025-08-13T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday10Thursday",
-                "date": "2025-08-14T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday10Friday",
-                "date": "2025-08-15T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday11Monday",
-                "date": "2024-07-29T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday11Tuesday",
-                "date": "2025-08-19T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday11Wednesday",
-                "date": "2025-08-20T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday11Thursday",
-                "date": "2025-08-21T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday11Friday",
-                "date": "2025-08-22T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday11Saturday",
-                "date": "2025-08-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday12Monday",
-                "date": "2025-08-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday12Tuesday",
-                "date": "2025-08-26T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StCajetan",
-                "date": "2025-08-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday12Wednesday",
-                "date": "2025-08-27T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday12Thursday",
-                "date": "2025-08-28T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday12Friday",
-                "date": "2025-08-29T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday12Saturday",
-                "date": "2025-08-30T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday13Monday",
-                "date": "2024-08-12T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday13Tuesday",
-                "date": "2024-08-13T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday13Wednesday",
-                "date": "2024-08-14T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday13Thursday",
-                "date": "2024-08-15T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StRoch",
-                "date": "2025-08-16T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday13Friday",
-                "date": "2024-08-16T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday13Saturday",
-                "date": "2024-08-17T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday14Monday",
-                "date": "2024-08-19T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday14Tuesday",
-                "date": "2024-08-20T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday14Wednesday",
-                "date": "2024-08-21T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday14Thursday",
-                "date": "2024-08-22T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday14Friday",
-                "date": "2024-08-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday14Saturday",
-                "date": "2024-08-24T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday15Monday",
-                "date": "2024-08-26T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday15Tuesday",
-                "date": "2024-08-27T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday15Wednesday",
-                "date": "2024-08-28T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday15Thursday",
-                "date": "2024-08-29T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday15Friday",
-                "date": "2024-08-30T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostWeekday15Saturday",
-                "date": "2024-08-31T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday1Tuesday",
-                "date": "2024-09-03T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday2Monday",
-                "date": "2025-09-08T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday2Thursday",
-                "date": "2024-09-12T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday2Friday",
-                "date": "2025-09-12T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday2Saturday",
-                "date": "2025-09-13T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday3Monday",
-                "date": "2025-09-15T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday3Tuesday",
-                "date": "2025-09-16T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday3Wednesday",
-                "date": "2025-09-17T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StHildegardOfBingen",
-                "date": "2025-09-19T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StRobertBellarmine",
-                "date": "2025-09-19T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday3Thursday",
-                "date": "2025-09-18T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday3Friday",
-                "date": "2025-09-19T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday3Saturday",
-                "date": "2025-09-20T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday4Monday",
-                "date": "2025-09-22T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday4Wednesday",
-                "date": "2024-09-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday4Thursday",
-                "date": "2025-09-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday4Friday",
-                "date": "2025-09-26T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsLorenzoRuizCompanions",
-                "date": "2025-09-28T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday4Saturday",
-                "date": "2025-09-27T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday5Monday",
-                "date": "2025-09-29T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday5Tuesday",
-                "date": "2025-09-30T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday5Wednesday",
-                "date": "2025-10-01T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday5Friday",
-                "date": "2024-10-04T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday5Saturday",
-                "date": "2025-10-04T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday6Monday",
-                "date": "2025-10-06T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJohnCalabria",
-                "date": "2025-10-08T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday6Tuesday",
-                "date": "2025-10-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJohnLeonardi",
-                "date": "2025-10-09T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday6Wednesday",
-                "date": "2025-10-08T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday6Thursday",
-                "date": "2025-10-09T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday6Friday",
-                "date": "2025-10-10T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday6Saturday",
-                "date": "2025-10-11T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday7Monday",
-                "date": "2025-10-13T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday7Tuesday",
-                "date": "2025-10-14T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday7Wednesday",
-                "date": "2025-10-15T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday7Thursday",
-                "date": "2025-10-16T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday7Friday",
-                "date": "2025-10-17T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StPaulOfTheCross",
-                "date": "2025-10-19T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostMartyrdomWeekday7Saturday",
-                "date": "2025-10-18T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostDedicationWeekday1Tuesday",
-                "date": "2024-10-22T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostDedicationWeekday1Wednesday",
-                "date": "2025-10-22T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostDedicationWeekday1Thursday",
-                "date": "2025-10-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostDedicationWeekday2Monday",
-                "date": "2024-10-28T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostDedicationWeekday2Tuesday",
-                "date": "2025-10-28T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostDedicationWeekday2Friday",
-                "date": "2024-11-01T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostDedicationWeekday2Saturday",
-                "date": "2025-11-01T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostDedicationWeekday3Monday",
-                "date": "2025-11-03T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostDedicationWeekday3Saturday",
-                "date": "2024-11-09T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostDedicationWeekday4Monday",
-                "date": "2025-11-10T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostDedicationWeekday4Tuesday",
-                "date": "2025-11-11T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StFrancesXavierCabrini",
-                "date": "2025-11-13T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostDedicationWeekday4Wednesday",
-                "date": "2025-11-12T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostDedicationWeekday4Friday",
-                "date": "2024-11-15T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StGertrudeTheGreat",
-                "date": "2025-11-16T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AfterPentecostDedicationWeekday4Saturday",
-                "date": "2025-11-15T00:00:00+00:00",
+                "date": "2024-12-15T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
             {
                 "event_key": "AdventWeekday1118",
-                "date": "2025-11-18T00:00:00+00:00",
+                "date": "2024-11-18T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
             {
                 "event_key": "AdventWeekday1121",
-                "date": "2025-11-21T00:00:00+00:00",
+                "date": "2024-11-21T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
             {
                 "event_key": "AdventWeekday1122",
-                "date": "2025-11-22T00:00:00+00:00",
+                "date": "2024-11-22T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
             {
                 "event_key": "StColumban",
-                "date": "2025-11-23T00:00:00+00:00",
+                "date": "2024-11-23T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -16174,13 +15040,13 @@
             },
             {
                 "event_key": "AdventWeekday1125",
-                "date": "2025-11-25T00:00:00+00:00",
+                "date": "2024-11-25T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
             {
                 "event_key": "AdventWeekday1128",
-                "date": "2025-11-28T00:00:00+00:00",
+                "date": "2024-11-28T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -16192,19 +15058,19 @@
             },
             {
                 "event_key": "AdventWeekday1203",
-                "date": "2025-12-03T00:00:00+00:00",
+                "date": "2024-12-03T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
             {
                 "event_key": "AdventWeekday1204",
-                "date": "2025-12-04T00:00:00+00:00",
+                "date": "2024-12-04T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
             {
                 "event_key": "AdventWeekday1206",
-                "date": "2025-12-06T00:00:00+00:00",
+                "date": "2024-12-06T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -16216,31 +15082,31 @@
             },
             {
                 "event_key": "AdventWeekday1209",
-                "date": "2025-12-09T00:00:00+00:00",
+                "date": "2024-12-09T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
             {
                 "event_key": "AdventWeekday1210",
-                "date": "2025-12-10T00:00:00+00:00",
+                "date": "2024-12-10T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
             {
                 "event_key": "AdventWeekday1211",
-                "date": "2025-12-11T00:00:00+00:00",
+                "date": "2024-12-11T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
             {
                 "event_key": "AdventWeekday1212",
-                "date": "2025-12-12T00:00:00+00:00",
+                "date": "2024-12-12T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
             {
                 "event_key": "AdventWeekday1213",
-                "date": "2025-12-13T00:00:00+00:00",
+                "date": "2024-12-13T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -16252,19 +15118,19 @@
             },
             {
                 "event_key": "AdventWeekday1216",
-                "date": "2025-12-16T00:00:00+00:00",
+                "date": "2024-12-16T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
             {
                 "event_key": "ChristmasWeekday1226",
-                "date": "2025-12-26T00:00:00+00:00",
+                "date": "2024-12-26T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
             {
                 "event_key": "ChristmasWeekday1227",
-                "date": "2025-12-27T00:00:00+00:00",
+                "date": "2024-12-27T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -16276,235 +15142,13 @@
             },
             {
                 "event_key": "ChristmasWeekday1231",
-                "date": "2025-12-31T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "ChristmasWeekday0102",
-                "date": "2025-01-02T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StPeterDamian",
-                "date": "2024-02-21T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StPolycarp",
-                "date": "2025-02-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StGregoryOfNarek",
-                "date": "2024-02-27T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "LentWeekday5Tuesday",
-                "date": "2024-03-19T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "LentWeekday6Monday",
-                "date": "2024-03-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "EasterWeekday2Monday",
-                "date": "2025-04-28T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "EasterWeekday2Tuesday",
-                "date": "2025-04-29T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "EasterWeekday2Thursday",
-                "date": "2025-05-01T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "EasterWeekday2Friday",
-                "date": "2025-05-02T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "EasterWeekday2Saturday",
-                "date": "2025-05-03T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "EasterWeekday3Thursday",
-                "date": "2025-05-08T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAdalbert",
-                "date": "2025-04-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "EasterWeekday4Tuesday",
-                "date": "2025-05-13T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "EasterWeekday4Wednesday",
-                "date": "2025-05-14T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "EasterWeekday4Thursday",
-                "date": "2024-04-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StPeterChanel",
-                "date": "2025-04-26T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "EasterWeekday4Friday",
-                "date": "2025-05-16T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "EasterWeekday4Saturday",
-                "date": "2024-04-27T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "EasterWeekday5Monday",
-                "date": "2024-04-29T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJosephCottolengo",
-                "date": "2025-04-30T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StRichardPampuri",
-                "date": "2025-04-30T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "EasterWeekday5Tuesday",
-                "date": "2025-05-20T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "EasterWeekday5Wednesday",
-                "date": "2025-05-21T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "EasterWeekday5Thursday",
-                "date": "2025-05-22T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "EasterWeekday5Friday",
-                "date": "2025-05-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "EasterWeekday6Wednesday",
-                "date": "2024-05-08T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "EasterWeekday6Friday",
-                "date": "2025-05-30T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "EasterWeekday7Monday",
-                "date": "2025-06-02T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "EasterWeekday7Tuesday",
-                "date": "2025-06-03T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "EasterWeekday7Thursday",
-                "date": "2025-06-05T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsBartolomeaVincenza",
-                "date": "2025-05-18T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "EasterWeekday7Saturday",
-                "date": "2024-05-18T00:00:00+00:00",
+                "date": "2024-12-31T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
             {
                 "event_key": "StJuanDiego",
                 "date": "2024-12-09T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StMargaretOfScotland",
-                "date": "2025-11-16T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StClementI",
-                "date": "2025-11-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAndrewApostle",
-                "date": "2025-11-30T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJohnOfTheCross",
-                "date": "2025-12-14T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -16527,7 +15171,19 @@
                 "timezone": "UTC"
             },
             {
+                "event_key": "StAnselm",
+                "date": "2025-04-21T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "StGeorge",
+                "date": "2025-04-23T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StAdalbert",
                 "date": "2025-04-23T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
@@ -16551,6 +15207,12 @@
                 "timezone": "UTC"
             },
             {
+                "event_key": "StPeterChanel",
+                "date": "2025-04-26T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "BlsCaterinaGiulianaVarese",
                 "date": "2025-04-27T00:00:00+00:00",
                 "timezone_type": 3,
@@ -16558,6 +15220,12 @@
             },
             {
                 "event_key": "StJohnIPope",
+                "date": "2025-05-18T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StsBartolomeaVincenza",
                 "date": "2025-05-18T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
@@ -16587,8 +15255,20 @@
                 "timezone": "UTC"
             },
             {
+                "event_key": "StPaulOfTheCross",
+                "date": "2025-10-19T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "DedicationLateran",
                 "date": "2025-11-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StEphremDeacon",
+                "date": "2025-06-09T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -16606,6 +15286,12 @@
             },
             {
                 "event_key": "StFabianPope",
+                "date": "2025-01-19T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StBassianoLodi",
                 "date": "2025-01-19T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
@@ -16629,6 +15315,12 @@
                 "timezone": "UTC"
             },
             {
+                "event_key": "StPolycarp",
+                "date": "2025-02-23T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "AfterEpiphanyWeekday2Monday",
                 "date": "2025-01-13T00:00:00+00:00",
                 "timezone_type": 3,
@@ -16637,6 +15329,12 @@
             {
                 "event_key": "AfterEpiphanyWeekday2Friday",
                 "date": "2025-01-17T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterEpiphanyWeekday2Saturday",
+                "date": "2025-01-18T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -16653,8 +15351,104 @@
                 "timezone": "UTC"
             },
             {
+                "event_key": "AfterEpiphanyWeekday3Wednesday",
+                "date": "2025-01-22T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterEpiphanyWeekday3Thursday",
+                "date": "2025-01-23T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterEpiphanyWeekday3Friday",
+                "date": "2025-01-24T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterEpiphanyWeekday3Saturday",
+                "date": "2025-01-25T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterEpiphanyWeekday4Monday",
+                "date": "2025-01-27T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterEpiphanyWeekday4Tuesday",
+                "date": "2025-01-28T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterEpiphanyWeekday4Friday",
+                "date": "2025-01-31T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterEpiphanyWeekday4Saturday",
+                "date": "2025-02-01T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StOscar",
+                "date": "2025-02-03T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "AfterEpiphanyWeekday5Monday",
                 "date": "2025-02-03T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterEpiphanyWeekday5Wednesday",
+                "date": "2025-02-05T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterEpiphanyWeekday5Thursday",
+                "date": "2025-02-06T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterEpiphanyWeekday5Friday",
+                "date": "2025-02-07T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterEpiphanyWeekday5Saturday",
+                "date": "2025-02-08T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterEpiphanyWeekday6Monday",
+                "date": "2025-02-10T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterEpiphanyWeekday6Tuesday",
+                "date": "2025-02-11T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterEpiphanyWeekday6Friday",
+                "date": "2025-02-14T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -16667,6 +15461,12 @@
             {
                 "event_key": "AfterEpiphanyWeekday7Tuesday",
                 "date": "2025-02-18T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterEpiphanyWeekday7Wednesday",
+                "date": "2025-02-19T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -16684,6 +15484,12 @@
             },
             {
                 "event_key": "StPaulinusOfNola",
+                "date": "2025-06-22T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StsJohnFisherThomasMore",
                 "date": "2025-06-22T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
@@ -16755,6 +15561,12 @@
                 "timezone": "UTC"
             },
             {
+                "event_key": "StsLorenzoRuizCompanions",
+                "date": "2025-09-28T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "StFaustinaKowalska",
                 "date": "2025-10-05T00:00:00+00:00",
                 "timezone_type": 3,
@@ -16773,14 +15585,50 @@
                 "timezone": "UTC"
             },
             {
+                "event_key": "AfterPentecostWeekday1Wednesday",
+                "date": "2025-06-11T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday1Friday",
+                "date": "2025-06-13T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday2Wednesday",
+                "date": "2025-06-18T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday2Saturday",
+                "date": "2025-06-21T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "AfterPentecostWeekday3Tuesday",
                 "date": "2025-06-24T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
             {
+                "event_key": "AfterPentecostWeekday3Thursday",
+                "date": "2025-06-26T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "AfterPentecostWeekday4Monday",
                 "date": "2025-06-30T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday4Thursday",
+                "date": "2025-07-03T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -16797,8 +15645,38 @@
                 "timezone": "UTC"
             },
             {
+                "event_key": "AfterPentecostWeekday5Wednesday",
+                "date": "2025-07-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday5Friday",
+                "date": "2025-07-11T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday5Saturday",
+                "date": "2025-07-12T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday6Monday",
+                "date": "2025-07-14T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "AfterPentecostWeekday6Tuesday",
                 "date": "2025-07-15T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday6Wednesday",
+                "date": "2025-07-16T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -16821,14 +15699,86 @@
                 "timezone": "UTC"
             },
             {
+                "event_key": "AfterPentecostWeekday7Wednesday",
+                "date": "2025-07-23T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday7Thursday",
+                "date": "2025-07-24T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday7Friday",
+                "date": "2025-07-25T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday7Saturday",
+                "date": "2025-07-26T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "AfterPentecostWeekday8Monday",
                 "date": "2025-07-28T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
             {
+                "event_key": "AfterPentecostWeekday8Tuesday",
+                "date": "2025-07-29T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "AfterPentecostWeekday8Wednesday",
                 "date": "2025-07-30T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday8Thursday",
+                "date": "2025-07-31T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday8Friday",
+                "date": "2025-08-01T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday8Saturday",
+                "date": "2025-08-02T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday9Monday",
+                "date": "2025-08-04T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday9Tuesday",
+                "date": "2025-08-05T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday9Wednesday",
+                "date": "2025-08-06T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StCajetan",
+                "date": "2025-08-07T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -16845,8 +15795,122 @@
                 "timezone": "UTC"
             },
             {
+                "event_key": "AfterPentecostWeekday9Saturday",
+                "date": "2025-08-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday10Monday",
+                "date": "2025-08-11T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday10Tuesday",
+                "date": "2025-08-12T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday10Wednesday",
+                "date": "2025-08-13T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday10Thursday",
+                "date": "2025-08-14T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday10Friday",
+                "date": "2025-08-15T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StRoch",
+                "date": "2025-08-16T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "AfterPentecostWeekday10Saturday",
                 "date": "2025-08-16T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday11Tuesday",
+                "date": "2025-08-19T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday11Wednesday",
+                "date": "2025-08-20T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday11Thursday",
+                "date": "2025-08-21T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday11Friday",
+                "date": "2025-08-22T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday11Saturday",
+                "date": "2025-08-23T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StJosephCalasanz",
+                "date": "2025-08-25T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday12Monday",
+                "date": "2025-08-25T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday12Tuesday",
+                "date": "2025-08-26T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday12Wednesday",
+                "date": "2025-08-27T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday12Thursday",
+                "date": "2025-08-28T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday12Friday",
+                "date": "2025-08-29T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostWeekday12Saturday",
+                "date": "2025-08-30T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -16857,8 +15921,80 @@
                 "timezone": "UTC"
             },
             {
+                "event_key": "AfterPentecostMartyrdomWeekday2Monday",
+                "date": "2025-09-08T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "AfterPentecostMartyrdomWeekday2Tuesday",
                 "date": "2025-09-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostMartyrdomWeekday2Friday",
+                "date": "2025-09-12T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostMartyrdomWeekday2Saturday",
+                "date": "2025-09-13T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostMartyrdomWeekday3Monday",
+                "date": "2025-09-15T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostMartyrdomWeekday3Tuesday",
+                "date": "2025-09-16T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostMartyrdomWeekday3Wednesday",
+                "date": "2025-09-17T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostMartyrdomWeekday3Thursday",
+                "date": "2025-09-18T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StHildegardOfBingen",
+                "date": "2025-09-19T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StRobertBellarmine",
+                "date": "2025-09-19T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostMartyrdomWeekday3Friday",
+                "date": "2025-09-19T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostMartyrdomWeekday3Saturday",
+                "date": "2025-09-20T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostMartyrdomWeekday4Monday",
+                "date": "2025-09-22T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -16869,8 +16005,146 @@
                 "timezone": "UTC"
             },
             {
+                "event_key": "AfterPentecostMartyrdomWeekday4Thursday",
+                "date": "2025-09-25T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostMartyrdomWeekday4Friday",
+                "date": "2025-09-26T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostMartyrdomWeekday4Saturday",
+                "date": "2025-09-27T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostMartyrdomWeekday5Monday",
+                "date": "2025-09-29T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostMartyrdomWeekday5Tuesday",
+                "date": "2025-09-30T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostMartyrdomWeekday5Wednesday",
+                "date": "2025-10-01T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "AfterPentecostMartyrdomWeekday5Thursday",
                 "date": "2025-10-02T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostMartyrdomWeekday5Saturday",
+                "date": "2025-10-04T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostMartyrdomWeekday6Monday",
+                "date": "2025-10-06T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostMartyrdomWeekday6Tuesday",
+                "date": "2025-10-07T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StJohnCalabria",
+                "date": "2025-10-08T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostMartyrdomWeekday6Wednesday",
+                "date": "2025-10-08T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StJohnLeonardi",
+                "date": "2025-10-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostMartyrdomWeekday6Thursday",
+                "date": "2025-10-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostMartyrdomWeekday6Friday",
+                "date": "2025-10-10T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostMartyrdomWeekday6Saturday",
+                "date": "2025-10-11T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostMartyrdomWeekday7Monday",
+                "date": "2025-10-13T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostMartyrdomWeekday7Tuesday",
+                "date": "2025-10-14T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostMartyrdomWeekday7Wednesday",
+                "date": "2025-10-15T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostMartyrdomWeekday7Thursday",
+                "date": "2025-10-16T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostMartyrdomWeekday7Friday",
+                "date": "2025-10-17T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostMartyrdomWeekday7Saturday",
+                "date": "2025-10-18T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostDedicationWeekday1Wednesday",
+                "date": "2025-10-22T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostDedicationWeekday1Thursday",
+                "date": "2025-10-23T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -16881,8 +16155,26 @@
                 "timezone": "UTC"
             },
             {
+                "event_key": "AfterPentecostDedicationWeekday2Tuesday",
+                "date": "2025-10-28T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "AfterPentecostDedicationWeekday2Wednesday",
                 "date": "2025-10-29T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostDedicationWeekday2Saturday",
+                "date": "2025-11-01T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostDedicationWeekday3Monday",
+                "date": "2025-11-03T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -16893,38 +16185,44 @@
                 "timezone": "UTC"
             },
             {
+                "event_key": "AfterPentecostDedicationWeekday4Monday",
+                "date": "2025-11-10T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostDedicationWeekday4Tuesday",
+                "date": "2025-11-11T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AfterPentecostDedicationWeekday4Wednesday",
+                "date": "2025-11-12T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StFrancesXavierCabrini",
+                "date": "2025-11-13T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "AfterPentecostDedicationWeekday4Thursday",
                 "date": "2025-11-13T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
             {
-                "event_key": "AdventWeekday1117",
-                "date": "2025-11-17T00:00:00+00:00",
+                "event_key": "AfterPentecostDedicationWeekday4Saturday",
+                "date": "2025-11-15T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
             {
-                "event_key": "AdventWeekday1124",
-                "date": "2025-11-24T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AdventWeekday1208",
-                "date": "2025-12-08T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AdventWeekday1215",
-                "date": "2025-12-15T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "ChristmasWeekday1229",
-                "date": "2025-12-29T00:00:00+00:00",
+                "event_key": "ChristmasWeekday0102",
+                "date": "2025-01-02T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -16947,6 +16245,30 @@
                 "timezone": "UTC"
             },
             {
+                "event_key": "StFrancisOfPaola",
+                "date": "2025-04-02T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StIsidoreOfSeville",
+                "date": "2025-04-04T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StVincentFerrer",
+                "date": "2025-04-05T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StJohnBaptistDeLaSalle",
+                "date": "2025-04-07T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "StFrancesOfRome",
                 "date": "2025-04-08T00:00:00+00:00",
                 "timezone_type": 3,
@@ -16965,8 +16287,56 @@
                 "timezone": "UTC"
             },
             {
+                "event_key": "EasterWeekday2Monday",
+                "date": "2025-04-28T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday2Tuesday",
+                "date": "2025-04-29T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StJosephCottolengo",
+                "date": "2025-04-30T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StRichardPampuri",
+                "date": "2025-04-30T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "EasterWeekday2Wednesday",
                 "date": "2025-04-30T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday2Thursday",
+                "date": "2025-05-01T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday2Friday",
+                "date": "2025-05-02T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday2Saturday",
+                "date": "2025-05-03T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday3Thursday",
+                "date": "2025-05-08T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -16983,8 +16353,62 @@
                 "timezone": "UTC"
             },
             {
+                "event_key": "StPancras",
+                "date": "2025-05-12T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "EasterWeekday4Monday",
                 "date": "2025-05-12T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday4Tuesday",
+                "date": "2025-05-13T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday4Wednesday",
+                "date": "2025-05-14T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday4Friday",
+                "date": "2025-05-16T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday5Tuesday",
+                "date": "2025-05-20T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday5Wednesday",
+                "date": "2025-05-21T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday5Thursday",
+                "date": "2025-05-22T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StMariaMaddalenaDePazzi",
+                "date": "2025-05-23T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday5Friday",
+                "date": "2025-05-23T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -17007,8 +16431,32 @@
                 "timezone": "UTC"
             },
             {
+                "event_key": "EasterWeekday6Friday",
+                "date": "2025-05-30T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "EasterWeekday6Saturday",
                 "date": "2025-05-31T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday7Monday",
+                "date": "2025-06-02T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday7Tuesday",
+                "date": "2025-06-03T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday7Thursday",
+                "date": "2025-06-05T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -17019,8 +16467,8 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StNicholas",
-                "date": "2025-12-06T00:00:00+00:00",
+                "event_key": "FirstMartyrsRomanChurch",
+                "date": "2025-06-30T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             }
@@ -17030,195 +16478,6 @@
             "StsAndrewDungLacCompanions",
             "StJohnOfKety",
             "StPeterCanisius",
-            "StRaymondOfPenyafort",
-            "StPatritius",
-            "StTuribiusMogrovejo",
-            "StFrancisOfPaola",
-            "StIsidoreOfSeville",
-            "StVincentFerrer",
-            "StJohnBaptistDeLaSalle",
-            "StAnselm",
-            "StGiannaBerettaMolla",
-            "StsNereusAchilleus",
-            "StPancras",
-            "StMaddalenaOfCanossa",
-            "StLeoTheGreat",
-            "StBernardineOfSiena",
-            "StPhilipNeri",
-            "StPaulVIPope",
-            "StAgnes",
-            "StThomasAquinas",
-            "OurLadyOfLourdes",
-            "AfterEpiphanyWeekday2Saturday",
-            "AfterEpiphanyWeekday3Wednesday",
-            "AfterEpiphanyWeekday3Thursday",
-            "StBassianoLodi",
-            "AfterEpiphanyWeekday3Friday",
-            "AfterEpiphanyWeekday3Saturday",
-            "AfterEpiphanyWeekday4Monday",
-            "AfterEpiphanyWeekday4Tuesday",
-            "AfterEpiphanyWeekday4Wednesday",
-            "AfterEpiphanyWeekday4Thursday",
-            "AfterEpiphanyWeekday4Friday",
-            "AfterEpiphanyWeekday4Saturday",
-            "AfterEpiphanyWeekday5Wednesday",
-            "AfterEpiphanyWeekday5Thursday",
-            "AfterEpiphanyWeekday5Friday",
-            "StOscar",
-            "AfterEpiphanyWeekday5Saturday",
-            "AfterEpiphanyWeekday6Monday",
-            "AfterEpiphanyWeekday6Tuesday",
-            "AfterEpiphanyWeekday6Wednesday",
-            "AfterEpiphanyWeekday6Thursday",
-            "AfterEpiphanyWeekday6Friday",
-            "AfterEpiphanyWeekday6Saturday",
-            "AfterEpiphanyWeekday7Wednesday",
-            "AfterEpiphanyWeekday7Saturday",
-            "StsMarcellinusPeter",
-            "StEphremDeacon",
-            "FirstMartyrsRomanChurch",
-            "StCamillusDeLellis",
-            "StLawrenceOfBrindisi",
-            "StsNazariusCelsus",
-            "StJohnVianney",
-            "StClare",
-            "StLouisIX",
-            "StJosephCalasanz",
-            "NativityBVM",
-            "OurLadyOfSorrows",
-            "StsMauriceCompanions",
-            "StsMichaelGabrielRaphaelArchangels",
-            "StBruno",
-            "StMargaretMaryAlacoque",
-            "StMartinDePorres",
-            "AfterPentecostWeekday1Tuesday",
-            "AfterPentecostWeekday1Wednesday",
-            "StMariaMaddalenaDePazzi",
-            "AfterPentecostWeekday1Thursday",
-            "AfterPentecostWeekday1Friday",
-            "AfterPentecostWeekday1Saturday",
-            "AfterPentecostWeekday2Monday",
-            "AfterPentecostWeekday2Wednesday",
-            "AfterPentecostWeekday2Friday",
-            "AfterPentecostWeekday2Saturday",
-            "AfterPentecostWeekday3Monday",
-            "AfterPentecostWeekday3Wednesday",
-            "AfterPentecostWeekday3Thursday",
-            "AfterPentecostWeekday4Tuesday",
-            "AfterPentecostWeekday4Thursday",
-            "AfterPentecostWeekday5Tuesday",
-            "AfterPentecostWeekday5Wednesday",
-            "AfterPentecostWeekday5Friday",
-            "StsJohnFisherThomasMore",
-            "AfterPentecostWeekday5Saturday",
-            "AfterPentecostWeekday6Monday",
-            "AfterPentecostWeekday6Wednesday",
-            "AfterPentecostWeekday6Friday",
-            "AfterPentecostWeekday6Saturday",
-            "AfterPentecostWeekday7Wednesday",
-            "AfterPentecostWeekday7Thursday",
-            "AfterPentecostWeekday7Friday",
-            "AfterPentecostWeekday7Saturday",
-            "AfterPentecostWeekday8Tuesday",
-            "AfterPentecostWeekday8Thursday",
-            "AfterPentecostWeekday8Friday",
-            "AfterPentecostWeekday8Saturday",
-            "AfterPentecostWeekday9Monday",
-            "AfterPentecostWeekday9Tuesday",
-            "AfterPentecostWeekday9Wednesday",
-            "AfterPentecostWeekday9Saturday",
-            "AfterPentecostWeekday10Monday",
-            "AfterPentecostWeekday10Tuesday",
-            "AfterPentecostWeekday10Wednesday",
-            "AfterPentecostWeekday10Thursday",
-            "AfterPentecostWeekday10Friday",
-            "AfterPentecostWeekday11Monday",
-            "AfterPentecostWeekday11Tuesday",
-            "AfterPentecostWeekday11Wednesday",
-            "AfterPentecostWeekday11Thursday",
-            "AfterPentecostWeekday11Friday",
-            "AfterPentecostWeekday11Saturday",
-            "AfterPentecostWeekday12Monday",
-            "AfterPentecostWeekday12Tuesday",
-            "StCajetan",
-            "AfterPentecostWeekday12Wednesday",
-            "AfterPentecostWeekday12Thursday",
-            "AfterPentecostWeekday12Friday",
-            "AfterPentecostWeekday12Saturday",
-            "AfterPentecostWeekday13Monday",
-            "AfterPentecostWeekday13Tuesday",
-            "AfterPentecostWeekday13Wednesday",
-            "AfterPentecostWeekday13Thursday",
-            "StRoch",
-            "AfterPentecostWeekday13Friday",
-            "AfterPentecostWeekday13Saturday",
-            "AfterPentecostWeekday14Monday",
-            "AfterPentecostWeekday14Tuesday",
-            "AfterPentecostWeekday14Wednesday",
-            "AfterPentecostWeekday14Thursday",
-            "AfterPentecostWeekday14Friday",
-            "AfterPentecostWeekday14Saturday",
-            "AfterPentecostWeekday15Monday",
-            "AfterPentecostWeekday15Tuesday",
-            "AfterPentecostWeekday15Wednesday",
-            "AfterPentecostWeekday15Thursday",
-            "AfterPentecostWeekday15Friday",
-            "AfterPentecostWeekday15Saturday",
-            "AfterPentecostMartyrdomWeekday1Tuesday",
-            "AfterPentecostMartyrdomWeekday2Monday",
-            "AfterPentecostMartyrdomWeekday2Thursday",
-            "AfterPentecostMartyrdomWeekday2Friday",
-            "AfterPentecostMartyrdomWeekday2Saturday",
-            "AfterPentecostMartyrdomWeekday3Monday",
-            "AfterPentecostMartyrdomWeekday3Tuesday",
-            "AfterPentecostMartyrdomWeekday3Wednesday",
-            "StHildegardOfBingen",
-            "StRobertBellarmine",
-            "AfterPentecostMartyrdomWeekday3Thursday",
-            "AfterPentecostMartyrdomWeekday3Friday",
-            "AfterPentecostMartyrdomWeekday3Saturday",
-            "AfterPentecostMartyrdomWeekday4Monday",
-            "AfterPentecostMartyrdomWeekday4Wednesday",
-            "AfterPentecostMartyrdomWeekday4Thursday",
-            "AfterPentecostMartyrdomWeekday4Friday",
-            "StsLorenzoRuizCompanions",
-            "AfterPentecostMartyrdomWeekday4Saturday",
-            "AfterPentecostMartyrdomWeekday5Monday",
-            "AfterPentecostMartyrdomWeekday5Tuesday",
-            "AfterPentecostMartyrdomWeekday5Wednesday",
-            "AfterPentecostMartyrdomWeekday5Friday",
-            "AfterPentecostMartyrdomWeekday5Saturday",
-            "AfterPentecostMartyrdomWeekday6Monday",
-            "StJohnCalabria",
-            "AfterPentecostMartyrdomWeekday6Tuesday",
-            "StJohnLeonardi",
-            "AfterPentecostMartyrdomWeekday6Wednesday",
-            "AfterPentecostMartyrdomWeekday6Thursday",
-            "AfterPentecostMartyrdomWeekday6Friday",
-            "AfterPentecostMartyrdomWeekday6Saturday",
-            "AfterPentecostMartyrdomWeekday7Monday",
-            "AfterPentecostMartyrdomWeekday7Tuesday",
-            "AfterPentecostMartyrdomWeekday7Wednesday",
-            "AfterPentecostMartyrdomWeekday7Thursday",
-            "AfterPentecostMartyrdomWeekday7Friday",
-            "StPaulOfTheCross",
-            "AfterPentecostMartyrdomWeekday7Saturday",
-            "AfterPentecostDedicationWeekday1Tuesday",
-            "AfterPentecostDedicationWeekday1Wednesday",
-            "AfterPentecostDedicationWeekday1Thursday",
-            "AfterPentecostDedicationWeekday2Monday",
-            "AfterPentecostDedicationWeekday2Tuesday",
-            "AfterPentecostDedicationWeekday2Friday",
-            "AfterPentecostDedicationWeekday2Saturday",
-            "AfterPentecostDedicationWeekday3Monday",
-            "AfterPentecostDedicationWeekday3Saturday",
-            "AfterPentecostDedicationWeekday4Monday",
-            "AfterPentecostDedicationWeekday4Tuesday",
-            "StFrancesXavierCabrini",
-            "AfterPentecostDedicationWeekday4Wednesday",
-            "AfterPentecostDedicationWeekday4Friday",
-            "StGertrudeTheGreat",
-            "AfterPentecostDedicationWeekday4Saturday",
             "AdventWeekday1118",
             "AdventWeekday1121",
             "AdventWeekday1122",
@@ -17242,74 +16501,64 @@
             "ChristmasWeekday1227",
             "ChristmasWeekday1228",
             "ChristmasWeekday1231",
-            "ChristmasWeekday0102",
-            "StPeterDamian",
-            "StPolycarp",
-            "StGregoryOfNarek",
-            "LentWeekday5Tuesday",
-            "LentWeekday6Monday",
-            "EasterWeekday2Monday",
-            "EasterWeekday2Tuesday",
-            "EasterWeekday2Thursday",
-            "EasterWeekday2Friday",
-            "EasterWeekday2Saturday",
-            "EasterWeekday3Thursday",
-            "StAdalbert",
-            "EasterWeekday4Tuesday",
-            "EasterWeekday4Wednesday",
-            "EasterWeekday4Thursday",
-            "StPeterChanel",
-            "EasterWeekday4Friday",
-            "EasterWeekday4Saturday",
-            "EasterWeekday5Monday",
-            "StJosephCottolengo",
-            "StRichardPampuri",
-            "EasterWeekday5Tuesday",
-            "EasterWeekday5Wednesday",
-            "EasterWeekday5Thursday",
-            "EasterWeekday5Friday",
-            "EasterWeekday6Wednesday",
-            "EasterWeekday6Friday",
-            "EasterWeekday7Monday",
-            "EasterWeekday7Tuesday",
-            "EasterWeekday7Thursday",
-            "StsBartolomeaVincenza",
-            "EasterWeekday7Saturday",
             "StJuanDiego",
-            "StMargaretOfScotland",
-            "StClementI",
-            "StAndrewApostle",
-            "StJohnOfTheCross",
             "StMartinIPope",
             "StZenoOfVerona",
             "StGaldino",
+            "StAnselm",
             "StGeorge",
+            "StAdalbert",
             "StFidelisOfSigmaringen",
             "StMarkEvangelist",
             "StLouisMarieDeMontfort",
+            "StPeterChanel",
             "BlsCaterinaGiulianaVarese",
             "StJohnIPope",
+            "StsBartolomeaVincenza",
             "StDionysius",
             "StJustinMartyr",
             "StsSisiniusMartiriusAlexanderVigilius",
             "StsJeanDeBrebeufIsaacJoguesCompanions",
+            "StPaulOfTheCross",
             "DedicationLateran",
+            "StEphremDeacon",
             "StsProtaseGervase",
             "StIrenaeus",
             "StFabianPope",
+            "StBassianoLodi",
             "StsTimothyTitus",
             "PresentationOfTheLord",
             "StJosephineBakhita",
+            "StPolycarp",
             "AfterEpiphanyWeekday2Monday",
             "AfterEpiphanyWeekday2Friday",
+            "AfterEpiphanyWeekday2Saturday",
             "AfterEpiphanyWeekday3Monday",
             "AfterEpiphanyWeekday3Tuesday",
+            "AfterEpiphanyWeekday3Wednesday",
+            "AfterEpiphanyWeekday3Thursday",
+            "AfterEpiphanyWeekday3Friday",
+            "AfterEpiphanyWeekday3Saturday",
+            "AfterEpiphanyWeekday4Monday",
+            "AfterEpiphanyWeekday4Tuesday",
+            "AfterEpiphanyWeekday4Friday",
+            "AfterEpiphanyWeekday4Saturday",
+            "StOscar",
             "AfterEpiphanyWeekday5Monday",
+            "AfterEpiphanyWeekday5Wednesday",
+            "AfterEpiphanyWeekday5Thursday",
+            "AfterEpiphanyWeekday5Friday",
+            "AfterEpiphanyWeekday5Saturday",
+            "AfterEpiphanyWeekday6Monday",
+            "AfterEpiphanyWeekday6Tuesday",
+            "AfterEpiphanyWeekday6Friday",
             "AfterEpiphanyWeekday7Monday",
             "AfterEpiphanyWeekday7Tuesday",
+            "AfterEpiphanyWeekday7Wednesday",
             "AfterEpiphanyWeekday7Friday",
             "AfterEpiphanyWeekday8Thursday",
             "StPaulinusOfNola",
+            "StsJohnFisherThomasMore",
             "StMariaGoretti",
             "StHenry",
             "StApollinare",
@@ -17321,51 +16570,158 @@
             "ExaltationHolyCross",
             "StMatthewApostleEvangelist",
             "StWenceslaus",
+            "StsLorenzoRuizCompanions",
             "StFaustinaKowalska",
             "StHedwig",
             "AfterPentecostDedication2",
+            "AfterPentecostWeekday1Wednesday",
+            "AfterPentecostWeekday1Friday",
+            "AfterPentecostWeekday2Wednesday",
+            "AfterPentecostWeekday2Saturday",
             "AfterPentecostWeekday3Tuesday",
+            "AfterPentecostWeekday3Thursday",
             "AfterPentecostWeekday4Monday",
+            "AfterPentecostWeekday4Thursday",
             "AfterPentecostWeekday4Friday",
             "AfterPentecostWeekday4Saturday",
+            "AfterPentecostWeekday5Wednesday",
+            "AfterPentecostWeekday5Friday",
+            "AfterPentecostWeekday5Saturday",
+            "AfterPentecostWeekday6Monday",
             "AfterPentecostWeekday6Tuesday",
+            "AfterPentecostWeekday6Wednesday",
             "AfterPentecostWeekday6Thursday",
             "AfterPentecostWeekday7Monday",
             "AfterPentecostWeekday7Tuesday",
+            "AfterPentecostWeekday7Wednesday",
+            "AfterPentecostWeekday7Thursday",
+            "AfterPentecostWeekday7Friday",
+            "AfterPentecostWeekday7Saturday",
             "AfterPentecostWeekday8Monday",
+            "AfterPentecostWeekday8Tuesday",
             "AfterPentecostWeekday8Wednesday",
+            "AfterPentecostWeekday8Thursday",
+            "AfterPentecostWeekday8Friday",
+            "AfterPentecostWeekday8Saturday",
+            "AfterPentecostWeekday9Monday",
+            "AfterPentecostWeekday9Tuesday",
+            "AfterPentecostWeekday9Wednesday",
+            "StCajetan",
             "AfterPentecostWeekday9Thursday",
             "AfterPentecostWeekday9Friday",
+            "AfterPentecostWeekday9Saturday",
+            "AfterPentecostWeekday10Monday",
+            "AfterPentecostWeekday10Tuesday",
+            "AfterPentecostWeekday10Wednesday",
+            "AfterPentecostWeekday10Thursday",
+            "AfterPentecostWeekday10Friday",
+            "StRoch",
             "AfterPentecostWeekday10Saturday",
+            "AfterPentecostWeekday11Tuesday",
+            "AfterPentecostWeekday11Wednesday",
+            "AfterPentecostWeekday11Thursday",
+            "AfterPentecostWeekday11Friday",
+            "AfterPentecostWeekday11Saturday",
+            "StJosephCalasanz",
+            "AfterPentecostWeekday12Monday",
+            "AfterPentecostWeekday12Tuesday",
+            "AfterPentecostWeekday12Wednesday",
+            "AfterPentecostWeekday12Thursday",
+            "AfterPentecostWeekday12Friday",
+            "AfterPentecostWeekday12Saturday",
             "AfterPentecostMartyrdomWeekday1Wednesday",
+            "AfterPentecostMartyrdomWeekday2Monday",
             "AfterPentecostMartyrdomWeekday2Tuesday",
+            "AfterPentecostMartyrdomWeekday2Friday",
+            "AfterPentecostMartyrdomWeekday2Saturday",
+            "AfterPentecostMartyrdomWeekday3Monday",
+            "AfterPentecostMartyrdomWeekday3Tuesday",
+            "AfterPentecostMartyrdomWeekday3Wednesday",
+            "AfterPentecostMartyrdomWeekday3Thursday",
+            "StHildegardOfBingen",
+            "StRobertBellarmine",
+            "AfterPentecostMartyrdomWeekday3Friday",
+            "AfterPentecostMartyrdomWeekday3Saturday",
+            "AfterPentecostMartyrdomWeekday4Monday",
             "AfterPentecostMartyrdomWeekday4Tuesday",
+            "AfterPentecostMartyrdomWeekday4Thursday",
+            "AfterPentecostMartyrdomWeekday4Friday",
+            "AfterPentecostMartyrdomWeekday4Saturday",
+            "AfterPentecostMartyrdomWeekday5Monday",
+            "AfterPentecostMartyrdomWeekday5Tuesday",
+            "AfterPentecostMartyrdomWeekday5Wednesday",
             "AfterPentecostMartyrdomWeekday5Thursday",
+            "AfterPentecostMartyrdomWeekday5Saturday",
+            "AfterPentecostMartyrdomWeekday6Monday",
+            "AfterPentecostMartyrdomWeekday6Tuesday",
+            "StJohnCalabria",
+            "AfterPentecostMartyrdomWeekday6Wednesday",
+            "StJohnLeonardi",
+            "AfterPentecostMartyrdomWeekday6Thursday",
+            "AfterPentecostMartyrdomWeekday6Friday",
+            "AfterPentecostMartyrdomWeekday6Saturday",
+            "AfterPentecostMartyrdomWeekday7Monday",
+            "AfterPentecostMartyrdomWeekday7Tuesday",
+            "AfterPentecostMartyrdomWeekday7Wednesday",
+            "AfterPentecostMartyrdomWeekday7Thursday",
+            "AfterPentecostMartyrdomWeekday7Friday",
+            "AfterPentecostMartyrdomWeekday7Saturday",
+            "AfterPentecostDedicationWeekday1Wednesday",
+            "AfterPentecostDedicationWeekday1Thursday",
             "AfterPentecostDedicationWeekday1Friday",
+            "AfterPentecostDedicationWeekday2Tuesday",
             "AfterPentecostDedicationWeekday2Wednesday",
+            "AfterPentecostDedicationWeekday2Saturday",
+            "AfterPentecostDedicationWeekday3Monday",
             "AfterPentecostDedicationWeekday3Tuesday",
+            "AfterPentecostDedicationWeekday4Monday",
+            "AfterPentecostDedicationWeekday4Tuesday",
+            "AfterPentecostDedicationWeekday4Wednesday",
+            "StFrancesXavierCabrini",
             "AfterPentecostDedicationWeekday4Thursday",
-            "AdventWeekday1117",
-            "AdventWeekday1124",
-            "AdventWeekday1208",
-            "AdventWeekday1215",
-            "ChristmasWeekday1229",
+            "AfterPentecostDedicationWeekday4Saturday",
+            "ChristmasWeekday0102",
             "ChristmasWeekday0107",
             "LentWeekday2Wednesday",
             "LentWeekday3Tuesday",
+            "StFrancisOfPaola",
+            "StIsidoreOfSeville",
+            "StVincentFerrer",
+            "StJohnBaptistDeLaSalle",
             "StFrancesOfRome",
             "StCyrilOfJerusalem",
             "StStanislaus",
+            "EasterWeekday2Monday",
+            "EasterWeekday2Tuesday",
+            "StJosephCottolengo",
+            "StRichardPampuri",
             "EasterWeekday2Wednesday",
+            "EasterWeekday2Thursday",
+            "EasterWeekday2Friday",
+            "EasterWeekday2Saturday",
+            "EasterWeekday3Thursday",
             "EasterWeekday3Friday",
             "EasterWeekday3Saturday",
+            "StPancras",
             "EasterWeekday4Monday",
+            "EasterWeekday4Tuesday",
+            "EasterWeekday4Wednesday",
+            "EasterWeekday4Friday",
+            "EasterWeekday5Tuesday",
+            "EasterWeekday5Wednesday",
+            "EasterWeekday5Thursday",
+            "StMariaMaddalenaDePazzi",
+            "EasterWeekday5Friday",
             "EasterWeekday5Saturday",
             "EasterWeekday6Monday",
             "EasterWeekday6Tuesday",
+            "EasterWeekday6Friday",
             "EasterWeekday6Saturday",
+            "EasterWeekday7Monday",
+            "EasterWeekday7Tuesday",
+            "EasterWeekday7Thursday",
             "EasterWeekday7Friday",
-            "StNicholas"
+            "FirstMartyrsRomanChurch"
         ],
         "reinstated_events": [],
         "reinstated_events_keys": []

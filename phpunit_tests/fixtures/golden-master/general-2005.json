@@ -18214,104 +18214,8 @@
         ],
         "suppressed_events": [
             {
-                "event_key": "ConversionStPaul",
-                "date": "2004-01-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "ChairStPeter",
-                "date": "2004-02-22T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StMarkEvangelist",
-                "date": "2004-04-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJamesAp",
-                "date": "2004-07-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StStephenProtomartyr",
                 "date": "2004-12-26T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsPerpetuaFelicity",
-                "date": "2004-03-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJohnBaptistDeLaSalle",
-                "date": "2004-04-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StStanislaus",
-                "date": "2004-04-11T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAthanasius",
-                "date": "2004-05-02T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAnthonyPadua",
-                "date": "2004-06-13T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StBenedict",
-                "date": "2004-07-11T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAlphonsusMariaDeLiguori",
-                "date": "2004-08-01T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StDominic",
-                "date": "2004-08-08T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "QueenshipMary",
-                "date": "2004-08-22T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "BeheadingJohnBaptist",
-                "date": "2004-08-29T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StIgnatiusAntioch",
-                "date": "2004-10-17T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "PresentationMary",
-                "date": "2004-11-21T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -18335,91 +18239,13 @@
             },
             {
                 "event_key": "AdventWeekday3Tuesday",
-                "date": "2005-12-13T00:00:00+00:00",
+                "date": "2004-12-14T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
             {
-                "event_key": "StJeromeEmiliani",
-                "date": "2004-02-08T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StIsidore",
-                "date": "2005-04-04T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StVincentFerrer",
-                "date": "2004-04-05T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StMartinPope",
-                "date": "2004-04-13T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StBernardineSiena",
-                "date": "2004-05-20T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StNorbert",
-                "date": "2004-06-06T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StRomuald",
-                "date": "2005-06-19T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StCyrilAlexandria",
-                "date": "2004-06-27T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StElizabethPortugal",
-                "date": "2004-07-04T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJanuarius",
-                "date": "2004-09-19T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsCosmasDamian",
-                "date": "2004-09-26T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAnthonyMaryClaret",
-                "date": "2004-10-24T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJosephineBakhita",
-                "date": "2004-02-08T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "HolyNameMary",
-                "date": "2004-09-12T00:00:00+00:00",
+                "event_key": "StJaneFrancesDeChantal",
+                "date": "2004-12-12T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -18484,24 +18310,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "AdventWeekday1Saturday",
-                "date": "2005-12-03T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AdventWeekday2Wednesday",
-                "date": "2005-12-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AdventWeekday3Wednesday",
-                "date": "2005-12-14T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StMaximilianKolbe",
                 "date": "2005-08-14T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18520,6 +18328,12 @@
                 "timezone": "UTC"
             },
             {
+                "event_key": "StIsidore",
+                "date": "2005-04-04T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "StFidelisSigmaringen",
                 "date": "2005-04-24T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18528,6 +18342,12 @@
             {
                 "event_key": "StJosephWorker",
                 "date": "2005-05-01T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StRomuald",
+                "date": "2005-06-19T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -18574,18 +18394,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StJohnDamascene",
-                "date": "2005-12-04T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StDamasusIPope",
-                "date": "2005-12-11T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StRitaCascia",
                 "date": "2005-05-22T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18599,41 +18407,12 @@
             }
         ],
         "suppressed_events_keys": [
-            "ConversionStPaul",
-            "ChairStPeter",
-            "StMarkEvangelist",
-            "StJamesAp",
             "StStephenProtomartyr",
-            "StsPerpetuaFelicity",
-            "StJohnBaptistDeLaSalle",
-            "StStanislaus",
-            "StAthanasius",
-            "StAnthonyPadua",
-            "StBenedict",
-            "StAlphonsusMariaDeLiguori",
-            "StDominic",
-            "QueenshipMary",
-            "BeheadingJohnBaptist",
-            "StIgnatiusAntioch",
-            "PresentationMary",
             "AdventWeekday1Friday",
             "AdventWeekday2Tuesday",
             "AdventWeekday3Monday",
             "AdventWeekday3Tuesday",
-            "StJeromeEmiliani",
-            "StIsidore",
-            "StVincentFerrer",
-            "StMartinPope",
-            "StBernardineSiena",
-            "StNorbert",
-            "StRomuald",
-            "StCyrilAlexandria",
-            "StElizabethPortugal",
-            "StJanuarius",
-            "StsCosmasDamian",
-            "StAnthonyMaryClaret",
-            "StJosephineBakhita",
-            "HolyNameMary",
+            "StJaneFrancesDeChantal",
             "StThomasAp",
             "StsBasilGreg",
             "StsPaulMiki",
@@ -18644,14 +18423,13 @@
             "StPiusX",
             "StAugustineHippo",
             "GuardianAngels",
-            "AdventWeekday1Saturday",
-            "AdventWeekday2Wednesday",
-            "AdventWeekday3Wednesday",
             "StMaximilianKolbe",
             "StTuribius",
             "StFrancisPaola",
+            "StIsidore",
             "StFidelisSigmaringen",
             "StJosephWorker",
+            "StRomuald",
             "StSixtusIIPope",
             "StCajetan",
             "StDenis",
@@ -18659,8 +18437,6 @@
             "StHedwig",
             "StMargaretAlacoque",
             "StJohnCapistrano",
-            "StJohnDamascene",
-            "StDamasusIPope",
             "StRitaCascia",
             "StSharbelMakhluf"
         ],

@@ -2473,9 +2473,18 @@ final class LiturgicalEventCollection
                     $this->weekdaysChristmas->removeEvent($key);
                     $this->weekdaysEpiphany->removeEvent($key);
                     $this->weekdaysOrdinary->removeEvent($key);
-                    $this->reinstatedEvents->removeEvent($key);
-                    $this->suppressedEvents->removeEvent($key);
                     // No need to remove anything related to Advent.
+                }
+            }
+        }
+
+        // The suppressed and reinstated celebrations are cropped by their own dates, not by the keys of the
+        // celebrations removed above: a record inside the liturgical year stays, even when its key is also used
+        // outside it, and a record outside it never reaches the merge, where it could overwrite one inside it
+        foreach ([$this->suppressedEvents, $this->reinstatedEvents] as $map) {
+            foreach ($map->getEvents() as $key => $litEvent) {
+                if ($litEvent->date < $Advent1->date) {
+                    $map->removeEvent($key);
                 }
             }
         }
@@ -2511,8 +2520,6 @@ final class LiturgicalEventCollection
                 $this->weekdaysAdventAfterDec17->removeEvent($key);
                 $this->weekdaysChristmas->removeEvent($key);
                 $this->weekdaysOrdinary->removeEvent($key);
-                $this->reinstatedEvents->removeEvent($key);
-                $this->suppressedEvents->removeEvent($key);
                 // No need to remove anything related to Lent or Easter.
             }
             // also remove the Vigil Mass for the first Sunday of Advent
@@ -2529,6 +2536,16 @@ final class LiturgicalEventCollection
         $this->liturgicalEvents->removeEvent('Advent1');
         $this->sundaysAdvent->removeEvent('Advent1');
         $this->solemnities->removeEvent('Advent1');
+
+        // The suppressed and reinstated celebrations are cropped by their own dates (see purgeDataBeforeAdvent()):
+        // from the First Sunday of Advent on, they belong to the next liturgical year
+        foreach ([$this->suppressedEvents, $this->reinstatedEvents] as $map) {
+            foreach ($map->getEvents() as $key => $litEvent) {
+                if ($litEvent->date >= $Advent1->date) {
+                    $map->removeEvent($key);
+                }
+            }
+        }
     }
 
     /**
