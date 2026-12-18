@@ -915,7 +915,8 @@ final class LiturgicalEventCollection
      * the model DERIVES from that property is re-derived — see {@see \LiturgicalCalendar\Api\Models\DerivedField} for the mapping —
      * so a serialized event can never describe itself with a label belonging to a value it no longer
      * carries. Writing `grade` additionally refiles the event in the ranked bag of its new grade
-     * (solemnities, feasts of the Lord, feasts or memorials, or none).
+     * (solemnities, feasts of the Lord, feasts or memorials, or none). `only_where_applicable` is refused: it decides,
+     * when the event is added, whether the event ranks its day at all.
      *
      * @param string $key The key of the liturgical event to modify.
      * @param string $property The property name to be set.
@@ -939,6 +940,12 @@ final class LiturgicalEventCollection
 
                 if (false === $reflectProperty->isPublic()) {
                     throw new \InvalidArgumentException(__METHOD__ . ": property `{$property}` is not public.");
+                }
+
+                // Whether a celebration ranks its day at all is decided when it is added (addToRankedBag()): a later
+                // write would leave the ranked bags describing the other value
+                if ($property === 'only_where_applicable') {
+                    throw new \InvalidArgumentException(__METHOD__ . ': property `only_where_applicable` cannot change once the liturgical event is in the collection.');
                 }
 
                 $namedTypeCondition = (

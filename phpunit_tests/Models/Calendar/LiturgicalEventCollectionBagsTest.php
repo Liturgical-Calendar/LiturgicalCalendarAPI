@@ -181,4 +181,24 @@ final class LiturgicalEventCollectionBagsTest extends TestCase
         self::assertContains('SomeFeastLord', $cal->getSolemnitiesKeys());
         self::assertNotContains('SomeFeastLord', $cal->getFeastsLordKeys());
     }
+
+    /**
+     * Whether a celebration is kept only where it applies decides, when it is added, whether it ranks its day at all:
+     * a later write would leave the bags describing the other value, so the collection refuses it.
+     */
+    public function testTheApplicabilityFlagCannotBeChangedAfterInsertion(): void
+    {
+        $cal = $this->makeCollection();
+        $this->add($cal, 'SomeSolemnity', '2025-03-04', LitGrade::SOLEMNITY);
+
+        try {
+            $cal->setProperty('SomeSolemnity', 'only_where_applicable', true);
+            self::fail('The applicability flag was written after insertion');
+        } catch (\InvalidArgumentException $e) {
+            self::assertStringContainsString('only_where_applicable', $e->getMessage());
+        }
+
+        self::assertFalse($cal->getLiturgicalEvent('SomeSolemnity')?->only_where_applicable);
+        self::assertSame(LitGrade::SOLEMNITY, $cal->highestRankOn(new DateTime('2025-03-04')));
+    }
 }
