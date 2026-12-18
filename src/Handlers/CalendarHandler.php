@@ -2709,10 +2709,15 @@ final class CalendarHandler extends AbstractHandler
      * The same will be true of the Octave of Christmas and weekdays of Advent from 17 Dec. to 24 Dec.
      *
      * II. 9. ***Weekdays of Lent***
-     * @return void
+     *
+     * Called again once the rows of the wider regions and of the nation are applied, it creates only the weekdays that
+     * are missing: the weekday of a day whose feast a row lowered, or moved away.
+     *
+     * @return list<DateTime> The days whose weekday of Lent was created.
      */
-    private function calculateWeekdaysLent(): void
+    private function calculateWeekdaysLent(): array
     {
+        $created      = [];
         $AshWednesday = $this->Cal->getLiturgicalEvent('AshWednesday');
         $Lent1        = $this->Cal->getLiturgicalEvent('Lent1');
         $PalmSun      = $this->Cal->getLiturgicalEvent('PalmSun');
@@ -2728,7 +2733,11 @@ final class CalendarHandler extends AbstractHandler
         while ($weekdayLent >= $AshWednesday->date && $weekdayLent < $PalmSun->date) {
             $weekdayLent = DateTime::fromFormat($DoMAshWednesday . '-' . $MonthAshWednesday . '-' . $this->CalendarParams->Year)->add(new \DateInterval('P' . $weekdayLentCnt . 'D'));
             // A feast precedes a weekday of Lent (Table of Liturgical Days, nn. 5, 7, 8 and 9): the Chair of St Peter
-            if (!$this->Cal->hasRankAtLeast($weekdayLent, LitGrade::FEAST) && self::dateIsNotSunday($weekdayLent)) {
+            if (
+                !$this->Cal->hasRankAtLeast($weekdayLent, LitGrade::FEAST)
+                && self::dateIsNotSunday($weekdayLent)
+                && false === $this->Cal->inWeekdaysLent($weekdayLent)
+            ) {
                 if ($weekdayLent > $Lent1->date) {
                     $upper           =  (int) $weekdayLent->format('z');
                     $diff            = $upper -  (int) $Lent1->date->format('z'); //day count between current day and First Sunday of Lent
@@ -2778,9 +2787,11 @@ final class CalendarHandler extends AbstractHandler
                     );
                 }
                 $this->Cal->addLiturgicalEvent($event_key, $litEvent);
+                $created[] = clone $weekdayLent;
             }
             $weekdayLentCnt++;
         }
+        return $created;
     }
 
     /**
@@ -5041,6 +5052,14 @@ final class CalendarHandler extends AbstractHandler
         // A day whose memorial was moved away or lowered in rank is a weekday again
         $this->calculateWeekdaysEaster();
         $this->calculateWeekdaysOrdinaryTime();
+
+        // So is a day of Lent whose feast was moved away or lowered in rank: a memorial on it is then reduced to a
+        // Commemoration, as it would have been had it been a memorial when the rows were applied
+        foreach ($this->calculateWeekdaysLent() as $date) {
+            foreach (array_keys($this->Cal->getCalEventsFromDate($date)) as $key) {
+                $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration((string) $key);
+            }
+        }
     }
 
     /**
