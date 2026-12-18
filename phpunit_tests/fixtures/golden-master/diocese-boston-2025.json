@@ -606,7 +606,7 @@
             "day_of_the_week_short": "Thu",
             "day_of_the_week_long": "Thursday",
             "readings_source_url": "https://bible.usccb.org/bible/readings/121224.cfm",
-            "psalter_week": 2,
+            "psalter_week": 0,
             "liturgical_season": "ADVENT",
             "liturgical_season_lcl": "Advent"
         },

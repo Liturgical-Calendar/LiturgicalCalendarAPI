@@ -217,6 +217,14 @@ final class CalendarHandler extends AbstractHandler
     private array $properOrigins = [];
 
     /**
+     * Where, in the messages, each celebration created by a wider region or national row is said to have been added:
+     * the message is dropped if settling its day leaves the celebration out of the calendar ({@see self::settleTouchedDays()}).
+     *
+     * @var array<string,list<int>>
+     */
+    private array $addedMessages = [];
+
+    /**
      * The year from which the Immaculate Heart of Mary is an obligatory memorial.
      *
      * The decree of the Congregation for Divine Worship of 1 January 1996 (Prot. 2376/95/L, Notitiae 32 [1996] 654-656)
@@ -489,7 +497,9 @@ final class CalendarHandler extends AbstractHandler
      * The holy days of obligation from the First Sunday of Advent of the year being calculated, when the next liturgical
      * year begins: a national calendar's settings belong to liturgical years (#1153).
      *
-     * The other settings need no such distinction, since they only concern celebrations between January and June.
+     * The other settings are read for the civil year being calculated. For the days of Advent that open a liturgical
+     * year, which are calculated with the civil year before, `impeded_solemnity_transfer` is therefore the setting of
+     * that civil year; the others concern celebrations between January and November, never Advent.
      *
      * @return array<string,bool>|null null when no national calendar is applied, and the requested holy days are kept.
      */
@@ -4523,8 +4533,9 @@ final class CalendarHandler extends AbstractHandler
                     $this->reportLiturgicalEventNotAdded($liturgicalEvent, $dateStr);
                     return;
                 }
-                // The day it is transferred to is settled like any other day a row touches
+                // The day it is transferred to is settled like any other day a row touches, and named in its messages
                 $this->touchDay($liturgicalEvent->date);
+                $dateStr         = $this->localeDateFormatter->formatLocalizedDate($liturgicalEvent->date);
                 $doesNotCoincide = true;
             }
 
@@ -4567,6 +4578,9 @@ final class CalendarHandler extends AbstractHandler
                 'sinceYear'  => $litEvent->metadata->since_year,
                 'infoSource' => $infoSource
             ];
+
+            // Dropped again if the day, once settled, leaves the celebration out (#1155)
+            $this->addedMessages[$liturgicalEvent->event_key][] = count($this->Messages);
 
             $this->Messages[] = sprintf(
                 /**translators:
@@ -4887,6 +4901,7 @@ final class CalendarHandler extends AbstractHandler
         $this->touchedDays   = [];
         $this->properKeys    = [];
         $this->properOrigins = [];
+        $this->addedMessages = [];
 
         // Apply any new celebrations that the National Calendar introduces via it's Missals
         $requiredProps = ['calendar', 'day', 'month', 'name', 'color', 'grade', 'common', 'grade_display', 'event_key'];
@@ -5132,9 +5147,13 @@ final class CalendarHandler extends AbstractHandler
                         $this->addSupersededMessage($litEvent, $byEvent);
                         break;
                     case SettleOutcome::WEEKDAY_REMOVED:
-                        // As for the memorials of the General Roman Calendar, a celebration on a weekday of Advent
-                        // before 17 December takes the psalter week of the weekday
-                        if ($this->Cal->inWeekdaysAdventBeforeDec17($date) && null !== $litEvent->psalter_week) {
+                        // As in the General Roman Calendar (removeWeekdaysAdventOverridenByMemorials()), an obligatory
+                        // memorial on a weekday of Advent before 17 December takes the psalter week of the weekday
+                        if (
+                            $byEvent->grade === LitGrade::MEMORIAL
+                            && $this->Cal->inWeekdaysAdventBeforeDec17($date)
+                            && null !== $litEvent->psalter_week
+                        ) {
                             $this->Cal->setProperty($action->byEventKey, 'psalter_week', $litEvent->psalter_week);
                         }
                         $this->addSupersededMessage($litEvent, $byEvent);
@@ -5146,6 +5165,20 @@ final class CalendarHandler extends AbstractHandler
 
                 $this->Cal->removeLiturgicalEvent($action->eventKey);
             }
+        }
+
+        // "Has been added" is said only of a celebration that is still in the calendar once its day is settled (#1155)
+        $dropped = false;
+        foreach ($this->addedMessages as $eventKey => $indexes) {
+            if (null === $this->Cal->getLiturgicalEvent($eventKey)) {
+                foreach ($indexes as $index) {
+                    unset($this->Messages[$index]);
+                }
+                $dropped = true;
+            }
+        }
+        if ($dropped) {
+            $this->Messages = array_values($this->Messages);
         }
     }
 

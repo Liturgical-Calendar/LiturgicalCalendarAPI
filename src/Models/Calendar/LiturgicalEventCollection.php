@@ -1579,8 +1579,6 @@ final class LiturgicalEventCollection
             // We don't explicitly check against the Octave of Easter because it's already excluded.
             $litEvent->setReadings(self::$lectionary->getWeekdaysLentReadings($litEvent->event_key, $this->sundayCycleFor($litEvent->date)));
         } elseif ($litEvent->common instanceof LitCommons && $litEvent->common->has(LitCommon::DEDICATIONIS_ECCLESIAE)) {
-            // In all other cases we retrieve the Temporale event readings from the Lectionary for Sundays and Solemnities,
-            // using the liturgical cycle (kind of redundant, but that's where the readings are found in the lectionaries).
             // Some national or diocesan celebrations might fall into this section of logic, if they have a rank of Solemnity,
             // and they don't have specific lectionary readings (e.g. the anniversary of the Dedication of the Church).
             $commonsReadings = new ReadingsCommons($litEvent->common);
@@ -1596,6 +1594,8 @@ final class LiturgicalEventCollection
             }
             $litEvent->setReadings($this->sanctoraleReadingsFor($event_key, $litEvent));
         } else {
+            // In all other cases we retrieve the Temporale event readings from the Lectionary for Sundays and Solemnities,
+            // using the liturgical cycle (kind of redundant, but that's where the readings are found in the lectionaries).
             $litEvent->setReadings($this->cycleReadingsFor($festiveCycle, $litEvent));
         }
     }

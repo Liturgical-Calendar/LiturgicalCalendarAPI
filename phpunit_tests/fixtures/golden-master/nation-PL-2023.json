@@ -4300,6 +4300,35 @@
             "liturgical_season_lcl": "Wielki Post"
         },
         {
+            "event_key": "LentWeekday1Saturday",
+            "name": "Sobota 1. Tygodnia Wielkiego Postu",
+            "color": [
+                "purple"
+            ],
+            "color_lcl": [
+                "fioletowy"
+            ],
+            "grade": 0,
+            "grade_lcl": "dzień powszedni",
+            "grade_abbr": "t",
+            "grade_display": null,
+            "common": [],
+            "common_lcl": "",
+            "type": "mobile",
+            "date": "2023-03-04T00:00:00+00:00",
+            "year": 2023,
+            "month": 3,
+            "month_short": "mar",
+            "month_long": "marca",
+            "day": 4,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "sob.",
+            "day_of_the_week_long": "sobota",
+            "psalter_week": 1,
+            "liturgical_season": "LENT",
+            "liturgical_season_lcl": "Wielki Post"
+        },
+        {
             "event_key": "StCasimir",
             "name": "Święty Kazimierz, królewicz",
             "color": [
@@ -19083,12 +19112,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "FridayAfterAshWednesday",
-                "date": "2022-03-04T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "EasterWeekday3Wednesday",
                 "date": "2022-05-04T00:00:00+00:00",
                 "timezone_type": 3,
@@ -19413,12 +19436,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "LentWeekday1Saturday",
-                "date": "2023-03-04T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "EasterWeekday3Monday",
                 "date": "2023-04-24T00:00:00+00:00",
                 "timezone_type": 3,
@@ -19572,7 +19589,6 @@
             "StRitaCascia",
             "StMarkEvangelist",
             "OrdWeekday2Wednesday",
-            "FridayAfterAshWednesday",
             "EasterWeekday3Wednesday",
             "EasterWeekday3Friday",
             "EasterWeekday4Monday",
@@ -19627,7 +19643,6 @@
             "StChristopherMagallanes",
             "StAugustineZhaoRong",
             "OrdWeekday2Thursday",
-            "LentWeekday1Saturday",
             "EasterWeekday3Monday",
             "EasterWeekday4Thursday",
             "EasterWeekday4Saturday",
@@ -19794,7 +19809,6 @@
         "wspomnienie dowolne 'Błogosławione Maria Stella i Towarzyszki, dziewice i męczennice' nie został dodany do kalendarza 4 września, ponieważ koliduje z istniejącym wydarzeniem liturgicznym w roku 2022.",
         "wspomnienie dowolne 'Święty Melchior Grodziecki, prezbiter i męczennik' zostało dodane 7 września od roku 1975 (unknown #createNewRegionalOrNationalLiturgicalEvent), dotyczy roku 2022.",
         "wspomnienie dowolne 'Święty Zygmunt Szczęsny Feliński, biskup' zostało dodane 17 września od roku 2011 (unknown #createNewRegionalOrNationalLiturgicalEvent), dotyczy roku 2022.",
-        "ŚWIĘTO 'Święty Stanisław Kostka, zakonnik, patron Polski' zostało dodane 18 września od roku 1975 (unknown #createNewRegionalOrNationalLiturgicalEvent), dotyczy roku 2022.",
         "Przeniesienie wspomnienie dowolne '<i>Święci męczennicy Wawrzyniec Ruiz i Towarzysze</i>' z 28 września do 26 września zgodnie z Mszał rzymski dla diecezji polskich, wyd. 1986, by zrobić miejsce dla '<i>Święty Wacław, męczennik</i>': dotyczy roku 2022.",
         "Stopień wspomnienie dowolne 'Święty Wacław, męczennik' został zmieniony na 'Wspomnienie' w kalendarzu narodowym 'PL' od roku 1975 (source unknown #handleNationalCalendarEvents), dotyczy roku 2022.",
         "Stopień wspomnienie dowolne 'Święta Faustyna Kowalska, dziewica' został zmieniony na 'Wspomnienie' w kalendarzu narodowym 'PL' od roku 2020 (source unknown #handleNationalCalendarEvents), dotyczy roku 2022.",
@@ -19813,7 +19827,6 @@
         "Wspomnienie 'Święty Rafał Kalinowski, prezbiter' nie został dodany do kalendarza 20 listopada, ponieważ koliduje z istniejącym wydarzeniem liturgicznym w roku 2022.",
         "wspomnienie dowolne 'Święta Barbara, dziewica i męczennica' nie został dodany do kalendarza 4 grudnia, ponieważ koliduje z istniejącym wydarzeniem liturgicznym w roku 2022.",
         "dzień powszedni '<i>środa 2. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Święty Józef Sebastian Pelczar, biskup</i>' w roku 2022.",
-        "dzień powszedni '<i>Piątek po Środzie Popielcowej</i>' jest zastąpione przez ŚWIĘTO '<i>Święty Kazimierz, królewicz</i>' w roku 2022.",
         "dzień powszedni '<i>środa 3. Tygodnia Wielkanocnego</i>' jest zastąpione przez Wspomnienie '<i>Święty Florian, męczennik</i>' w roku 2022.",
         "dzień powszedni '<i>Piątek 3. Tygodnia Wielkanocnego</i>' jest zastąpione przez ŚWIĘTO '<i>Święci Apostołowie Filip i Jakub</i>' w roku 2022.",
         "dzień powszedni '<i>Poniedziałek 4. Tygodnia Wielkanocnego</i>' jest zastąpione przez UROCZYSTOŚĆ '<i>Święty Stanisław, biskup i męczennik, główny patron Polski</i>' w roku 2022.",
@@ -19982,7 +19995,6 @@
         "Wspomnienie 'Święty Rafał Kalinowski, prezbiter' zostało dodane 20 listopada od roku 1984 (unknown #createNewRegionalOrNationalLiturgicalEvent), dotyczy roku 2023.",
         "wspomnienie dowolne 'Święta Barbara, dziewica i męczennica' zostało dodane 4 grudnia od roku 1975 (unknown #createNewRegionalOrNationalLiturgicalEvent), dotyczy roku 2023.",
         "dzień powszedni '<i>Czwartek 2. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Święty Józef Sebastian Pelczar, biskup</i>' w roku 2023.",
-        "dzień powszedni '<i>Sobota 1. Tygodnia Wielkiego Postu</i>' jest zastąpione przez ŚWIĘTO '<i>Święty Kazimierz, królewicz</i>' w roku 2023.",
         "W roku 2023, wspomnienie dowolne '<i>Święty Fidelis z Sigmaringen, prezbiter i męczennik</i>' został zniesiony przez UROCZYSTOŚĆ '<i>Święty Wojciech, biskup i męczennik, główny patron Polski</i>', dodany dnia 24 kwietnia od roku 1991 (unknown #createNewRegionalOrNationalLiturgicalEvent).",
         "W roku 2023, wspomnienie dowolne '<i>Święty Jerzy, męczennik</i>' został zniesiony przez UROCZYSTOŚĆ '<i>Święty Wojciech, biskup i męczennik, główny patron Polski</i>', dodany dnia 24 kwietnia od roku 1991 (unknown #createNewRegionalOrNationalLiturgicalEvent).",
         "dzień powszedni '<i>Poniedziałek 3. Tygodnia Wielkanocnego</i>' jest zastąpione przez UROCZYSTOŚĆ '<i>Święty Wojciech, biskup i męczennik, główny patron Polski</i>' w roku 2023.",

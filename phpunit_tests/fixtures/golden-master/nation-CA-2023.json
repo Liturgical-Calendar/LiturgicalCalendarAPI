@@ -711,7 +711,7 @@
             "day_of_the_week_iso8601": 1,
             "day_of_the_week_short": "Mon",
             "day_of_the_week_long": "Monday",
-            "psalter_week": 3,
+            "psalter_week": 0,
             "liturgical_season": "ADVENT",
             "liturgical_season_lcl": "Advent"
         },

@@ -22,7 +22,9 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * Feast to a memorial, and from 2026 another moves it to 8 July. Both leave 9 July to St Augustine Zhao Rong and
  * companions, which the Feast used to remove as soon as it was created (#1168). From 2027 Titus Brandsma is also created
  * as a Feast on 8 July, where it meets the Martyrs of Gorcum. From 2028 the Proclaimers of the faith become a Solemnity
- * on 9 November, the Dedication of the Lateran Basilica, a Feast of the Lord of the General Roman Calendar.
+ * on 9 November, the Dedication of the Lateran Basilica, a Feast of the Lord of the General Roman Calendar. From 2029
+ * the Netherlands rename the Transfiguration, and create a Feast on its day, 6 August, and an obligatory memorial on
+ * 5 December, a weekday of Advent before 17 December.
  */
 #[CoversClass(CalendarHandler::class)]
 final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
@@ -72,7 +74,42 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             'liturgical_event' => ['event_key' => 'Verkondigers', 'color' => ['white'], 'grade' => LitGrade::SOLEMNITY->value, 'day' => 9, 'month' => 11, 'common' => ['Proper']],
             'metadata'         => ['action' => 'createNew', 'since_year' => 2028],
         ];
+        // From 2029 a row only renames the Transfiguration, and a Feast is created on its day
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'Transfiguration', 'name' => 'Gedaanteverandering van de Heer (test)'],
+            'metadata'         => ['action' => 'setProperty', 'property' => 'name', 'since_year' => 2029],
+        ];
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'TestFeastAug6', 'color' => ['white'], 'grade' => LitGrade::FEAST->value, 'day' => 6, 'month' => 8, 'common' => ['Proper']],
+            'metadata'         => ['action' => 'createNew', 'since_year' => 2029],
+        ];
+        // From 2029 an obligatory memorial on 5 December, a weekday of Advent before 17 December
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'TestAdventMemorial', 'color' => ['white'], 'grade' => LitGrade::MEMORIAL->value, 'day' => 5, 'month' => 12, 'common' => ['Proper']],
+            'metadata'         => ['action' => 'createNew', 'since_year' => 2029],
+        ];
         file_put_contents($nlFile, json_encode($calendar, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
+
+        $names    = [
+            'Transfiguration'    => 'Gedaanteverandering van de Heer (test)',
+            'TestFeastAug6'      => 'Testfeest op 6 augustus',
+            'TestAdventMemorial' => 'Testgedachtenis op 5 december'
+        ];
+        $i18nFile = strtr(JsonData::NATIONAL_CALENDAR_I18N_FILE->path(), ['{nation}' => 'NL', '{locale}' => 'nl_NL']);
+        $i18n     = json_decode((string) file_get_contents($i18nFile), true, 512, JSON_THROW_ON_ERROR);
+        if (!is_array($i18n)) {
+            throw new \RuntimeException("No translations in {$i18nFile}");
+        }
+        file_put_contents($i18nFile, json_encode($i18n + $names, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
+
+        $lectionaryFile = strtr(JsonData::NATIONAL_CALENDAR_LECTIONARY_FILE->path(), ['{nation}' => 'NL', '{locale}' => 'nl_NL']);
+        $lectionary     = json_decode((string) file_get_contents($lectionaryFile), true, 512, JSON_THROW_ON_ERROR);
+        if (!is_array($lectionary)) {
+            throw new \RuntimeException("No readings in {$lectionaryFile}");
+        }
+        $readings    = ['first_reading' => '', 'responsorial_psalm' => '', 'second_reading' => '', 'gospel_acclamation' => '', 'gospel' => ''];
+        $lectionary += ['TestFeastAug6' => $readings, 'TestAdventMemorial' => $readings];
+        file_put_contents($lectionaryFile, json_encode($lectionary, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
     }
 
     public static function tearDownAfterClass(): void
@@ -144,6 +181,20 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         self::fail('No message contains all of: ' . implode(' | ', $needles));
     }
 
+    /**
+     * @param list<string> $messages
+     */
+    private static function assertNoMessageContains(array $messages, string ...$needles): void
+    {
+        foreach ($messages as $message) {
+            $plain = strip_tags($message);
+            self::assertFalse(
+                array_all($needles, static fn (string $needle): bool => str_contains($plain, $needle)),
+                'Unexpected message: ' . $plain
+            );
+        }
+    }
+
     /** #1155: a new national Feast on a Sunday in Ordinary Time is omitted that year. */
     public function testANationalFeastOnAnOrdinarySundayIsOmitted(): void
     {
@@ -155,6 +206,8 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         )));
         self::assertArrayNotHasKey('MartelarenGorcum', $calendar['events']);
         self::assertSomeMessageContains($calendar['messages'], 'is omitted in the year 2023', 'Sunday');
+        // The calendar of the Netherlands speaks Dutch: a Feast that is omitted is not said to have been added
+        self::assertNoMessageContains($calendar['messages'], 'Gorcum', 'is toegevoegd op', 'in het jaar 2023');
     }
 
     /** #1155: a patron that is a Feast is not reinstated on a Sunday in Ordinary Time. */
@@ -179,13 +232,45 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         self::assertSame(['ThanksgivingDay'], $calendar['days']['2025-11-27']);
     }
 
-    /** #1174: a weekday of Advent before 17 December gives way to a national Feast, which takes its psalter week. */
-    public function testANationalFeastInAdventTakesTheWeekdayAndItsPsalterWeek(): void
+    /**
+     * #1174: a weekday of Advent before 17 December gives way to a national Feast. As in the General Roman Calendar,
+     * where only a memorial takes the psalter week of the weekday (removeWeekdaysAdventOverridenByMemorials()), the
+     * Feast does not take it: it has psalter week 0, like St Andrew, a Feast of the General Roman Calendar in Advent.
+     */
+    public function testANationalFeastInAdventTakesTheWeekdayButNotItsPsalterWeek(): void
     {
         $calendar = $this->calendar('CA', 2025);
 
         self::assertSame(['OurLadyOfGuadalupe'], $calendar['days']['2024-12-12']);
-        self::assertSame(2, $calendar['events']['OurLadyOfGuadalupe']['psalter_week']);
+        // A celebration without a psalter week of its own is given 0, as the feasts of the General Roman Calendar are
+        self::assertSame(0, $calendar['events']['OurLadyOfGuadalupe']['psalter_week']);
+    }
+
+    /** #1174: a national obligatory memorial on a weekday of Advent before 17 December takes its psalter week. */
+    public function testANationalMemorialInAdventTakesTheWeekdayAndItsPsalterWeek(): void
+    {
+        // The First Sunday of Advent is 2 December 2029: 5 December is in its week
+        $calendar = $this->calendar('NL', 2030);
+
+        self::assertSame(['TestAdventMemorial'], $calendar['days']['2029-12-05']);
+        self::assertSame(1, $calendar['events']['TestAdventMemorial']['psalter_week']);
+    }
+
+    /**
+     * Lent: as in the General Roman Calendar, which keeps the weekday of Lent beside the Chair of St Peter, the weekday
+     * stays beside a national Feast. St Casimir is a Feast in Poland, on 4 March: a Saturday of Lent in 2023, the Friday
+     * after Ash Wednesday in 2022.
+     */
+    public function testAWeekdayOfLentStaysBesideANationalFeast(): void
+    {
+        $calendar2023 = $this->calendar('PL', 2023);
+        self::assertContains('StCasimir', $calendar2023['days']['2023-03-04']);
+        self::assertSame(LitGrade::FEAST->value, $calendar2023['events']['StCasimir']['grade']);
+        self::assertContains('LentWeekday1Saturday', $calendar2023['days']['2023-03-04']);
+
+        $calendar2022 = $this->calendar('PL', 2022);
+        self::assertContains('StCasimir', $calendar2022['days']['2022-03-04']);
+        self::assertContains('FridayAfterAshWednesday', $calendar2022['days']['2022-03-04']);
     }
 
     /** #1174: the weekday stays beside a national optional memorial. */
@@ -285,6 +370,20 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         $name = $calendar['events']['Verkondigers']['name'];
         self::assertIsString($name);
         self::assertSomeMessageContains($calendar['messages'], 'vervangen door', $name, '2028');
+    }
+
+    /**
+     * Ruling 1: a row that only renames a Feast of the Lord of the General Roman Calendar does not make it proper, so a
+     * national Feast on its day is still omitted. 6 August 2029, the Transfiguration, is a Monday.
+     */
+    public function testARenamedFeastOfTheLordStillOmitsANationalFeast(): void
+    {
+        $calendar = $this->calendar('NL', 2029);
+
+        self::assertSame(['Transfiguration'], $calendar['days']['2029-08-06']);
+        self::assertSame('Gedaanteverandering van de Heer (test)', $calendar['events']['Transfiguration']['name']);
+        self::assertArrayNotHasKey('TestFeastAug6', $calendar['events']);
+        self::assertContains('TestFeastAug6', $calendar['suppressed']);
     }
 
     /**

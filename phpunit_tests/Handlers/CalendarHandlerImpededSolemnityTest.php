@@ -263,6 +263,21 @@ final class CalendarHandlerImpededSolemnityTest extends AbstractHandlerTestCase
         self::assertNoMessageContains($calendar['messages'], self::CA_SOLEMNITIES[$key][2], 'n. 60');
     }
 
+    /**
+     * GNLY 5: the messages about a transferred Solemnity name the day it is transferred to: the one that says it has
+     * been added, and the one about the memorial it suppresses there (St Frances of Rome, on Monday 9 March 2026).
+     */
+    public function testTheMessagesAboutATransferredSolemnityNameTheDayItIsTransferredTo(): void
+    {
+        $calendar = $this->calendar('CA', 2026);
+
+        // The days of Advent are calculated with the civil year before
+        self::assertSomeMessageContains($calendar['messages'], self::CA_SOLEMNITIES['TestAdvent3'][2], 'has been added on December 15th', 'applicable to the year 2025');
+        self::assertNoMessageContains($calendar['messages'], self::CA_SOLEMNITIES['TestAdvent3'][2], 'has been added on December 14th', 'applicable to the year 2025');
+        self::assertSomeMessageContains($calendar['messages'], 'Frances of Rome', self::CA_SOLEMNITIES['TestLent3'][2], 'added on March 9th');
+        self::assertNoMessageContains($calendar['messages'], 'Frances of Rome', self::CA_SOLEMNITIES['TestLent3'][2], 'added on March 8th');
+    }
+
     /** GNLY 60: when the Monday is impeded, the Solemnity is not added; the message names the nearest free days. */
     public function testWhenTheMondayIsImpededTheSolemnityIsNotAdded(): void
     {

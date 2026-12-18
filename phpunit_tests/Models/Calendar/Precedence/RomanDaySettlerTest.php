@@ -121,6 +121,33 @@ final class RomanDaySettlerTest extends TestCase
         );
     }
 
+    /** A proper feast of the Lord ranks with the proper feasts (Table, n. 8), below a Sunday of Ordinary Time (n. 6). */
+    public function testProperFeastOfTheLordOnOrdinarySundayIsOmitted(): void
+    {
+        $cal = $this->makeCollection();
+        $this->add($cal, 'OrdSunday5', '2025-02-09', LitGrade::FEAST_LORD);
+        $this->add($cal, 'ProperFeastLord', '2025-02-09', LitGrade::FEAST_LORD);
+
+        self::assertSame(
+            [['OMITTED_BY_SUNDAY_OR_FEAST_OF_THE_LORD', 'ProperFeastLord', 'OrdSunday5']],
+            self::settle($cal, '2025-02-09', ['ProperFeastLord'])
+        );
+    }
+
+    /** A proper feast of the Lord (Table, n. 8) gives way to a feast of the Lord of the General Calendar (n. 5). */
+    public function testProperFeastOfTheLordOnGeneralFeastOfTheLordIsOmitted(): void
+    {
+        $cal = $this->makeCollection();
+        $this->add($cal, 'Transfiguration', '2025-08-06', LitGrade::FEAST_LORD);
+        $this->add($cal, 'ProperFeastLord', '2025-08-06', LitGrade::FEAST_LORD);
+
+        self::assertSame(
+            [['OMITTED_BY_SUNDAY_OR_FEAST_OF_THE_LORD', 'ProperFeastLord', 'Transfiguration']],
+            self::settle($cal, '2025-08-06', ['ProperFeastLord'])
+        );
+    }
+
+    /** On a weekday both are proper feasts (Table, n. 8): neither omits the other. */
     public function testProperFeastBesideProperFeastOfTheLordIsNotOmitted(): void
     {
         $cal = $this->makeCollection();
@@ -230,6 +257,76 @@ final class RomanDaySettlerTest extends TestCase
         self::assertSame(
             [['WEEKDAY_REMOVED', 'OrdWeekday8Tuesday', 'ProperMemorial']],
             self::settle($cal, '2025-03-04', ['ProperMemorial'])
+        );
+    }
+
+    // Rule 4 on the privileged weekdays: as the General Roman Calendar does in each period
+
+    /**
+     * The General Roman Calendar keeps a weekday of Lent beside a feast (calculateWeekdaysLent() skips only the days of
+     * a solemnity): so does a proper feast. 8 March 2025 is the Saturday after Ash Wednesday.
+     */
+    public function testWeekdayAfterAshWednesdayStaysBesideProperFeast(): void
+    {
+        $cal = $this->makeCollection();
+        $this->add($cal, 'SaturdayAfterAshWednesday', '2025-03-08', LitGrade::WEEKDAY);
+        $this->add($cal, 'ProperFeast', '2025-03-08', LitGrade::FEAST);
+
+        self::assertSame([], self::settle($cal, '2025-03-08', ['ProperFeast']));
+    }
+
+    public function testWeekdayOfLentStaysBesideProperFeastAndItsCommemorationIsSuppressed(): void
+    {
+        $cal = $this->makeCollection();
+        $this->add($cal, 'LentWeekday1Thursday', '2025-03-13', LitGrade::WEEKDAY);
+        $this->add($cal, 'GeneralCommemoration', '2025-03-13', LitGrade::COMMEMORATION);
+        $this->add($cal, 'ProperFeast', '2025-03-13', LitGrade::FEAST);
+
+        self::assertSame(
+            [['MEMORIAL_SUPPRESSED', 'GeneralCommemoration', 'ProperFeast']],
+            self::settle($cal, '2025-03-13', ['ProperFeast'])
+        );
+    }
+
+    /** Beside a solemnity the General Roman Calendar has no weekday of Lent: a proper solemnity removes it. */
+    public function testWeekdayOfLentGivesWayToProperSolemnity(): void
+    {
+        $cal = $this->makeCollection();
+        $this->add($cal, 'LentWeekday1Thursday', '2025-03-13', LitGrade::WEEKDAY);
+        $this->add($cal, 'ProperSolemnity', '2025-03-13', LitGrade::SOLEMNITY);
+
+        self::assertSame(
+            [['WEEKDAY_REMOVED', 'LentWeekday1Thursday', 'ProperSolemnity']],
+            self::settle($cal, '2025-03-13', ['ProperSolemnity'])
+        );
+    }
+
+    /**
+     * The General Roman Calendar has no weekday of Advent from 17 December beside a celebration ranked memorial or
+     * higher (calculateWeekdaysAdvent()); its memorials there are commemorations. A proper feast removes the weekday.
+     */
+    public function testWeekdayOfAdventFrom17DecemberGivesWayToProperFeast(): void
+    {
+        $cal = $this->makeCollection();
+        $this->add($cal, 'AdventWeekdayDec18', '2025-12-18', LitGrade::WEEKDAY);
+        $this->add($cal, 'ProperFeast', '2025-12-18', LitGrade::FEAST);
+
+        self::assertSame(
+            [['WEEKDAY_REMOVED', 'AdventWeekdayDec18', 'ProperFeast']],
+            self::settle($cal, '2025-12-18', ['ProperFeast'])
+        );
+    }
+
+    /** Likewise a day within the Octave of Christmas (calculateWeekdaysChristmasOctave()). */
+    public function testDayWithinTheOctaveOfChristmasGivesWayToProperFeast(): void
+    {
+        $cal = $this->makeCollection();
+        $this->add($cal, 'ChristmasWeekdayDec29', '2025-12-29', LitGrade::WEEKDAY);
+        $this->add($cal, 'ProperFeast', '2025-12-29', LitGrade::FEAST);
+
+        self::assertSame(
+            [['WEEKDAY_REMOVED', 'ChristmasWeekdayDec29', 'ProperFeast']],
+            self::settle($cal, '2025-12-29', ['ProperFeast'])
         );
     }
 

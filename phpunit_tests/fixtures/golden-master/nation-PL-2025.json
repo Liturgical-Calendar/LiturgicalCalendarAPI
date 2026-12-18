@@ -18714,12 +18714,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "LentWeekday3Monday",
-                "date": "2024-03-04T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "EasterWeekday4Tuesday",
                 "date": "2024-04-23T00:00:00+00:00",
                 "timezone_type": 3,
@@ -19264,7 +19258,6 @@
             "StSharbelMakhluf",
             "StJohnKanty",
             "OrdWeekday2Friday",
-            "LentWeekday3Monday",
             "EasterWeekday4Tuesday",
             "EasterWeekday5Saturday",
             "EasterWeekday6Monday",
@@ -19537,7 +19530,6 @@
         "Wspomnienie 'Święty Rafał Kalinowski, prezbiter' zostało dodane 20 listopada od roku 1984 (unknown #createNewRegionalOrNationalLiturgicalEvent), dotyczy roku 2024.",
         "wspomnienie dowolne 'Święta Barbara, dziewica i męczennica' zostało dodane 4 grudnia od roku 1975 (unknown #createNewRegionalOrNationalLiturgicalEvent), dotyczy roku 2024.",
         "dzień powszedni '<i>Piątek 2. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Święty Józef Sebastian Pelczar, biskup</i>' w roku 2024.",
-        "dzień powszedni '<i>Poniedziałek 3. Tygodnia Wielkiego Postu</i>' jest zastąpione przez ŚWIĘTO '<i>Święty Kazimierz, królewicz</i>' w roku 2024.",
         "dzień powszedni '<i>Wtorek 4. Tygodnia Wielkanocnego</i>' jest zastąpione przez UROCZYSTOŚĆ '<i>Święty Wojciech, biskup i męczennik, główny patron Polski</i>' w roku 2024.",
         "dzień powszedni '<i>Sobota 5. Tygodnia Wielkanocnego</i>' jest zastąpione przez Wspomnienie '<i>Święty Florian, męczennik</i>' w roku 2024.",
         "dzień powszedni '<i>Poniedziałek 6. Tygodnia Wielkanocnego</i>' jest zastąpione przez ŚWIĘTO '<i>Święci Apostołowie Filip i Jakub</i>' w roku 2024.",

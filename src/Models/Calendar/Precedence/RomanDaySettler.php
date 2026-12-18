@@ -16,13 +16,13 @@ use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEventCollection;
  * It only decides: {@see RomanDaySettler::settle()} returns a list of {@see SettleAction} and never changes the
  * collection. The rules are applied in this order, each one to what the earlier ones left:
  *
- * 1. a proper feast on a Sunday of Ordinary Time or Christmas Time, or on a feast of the Lord that is not proper, is
- *    omitted;
+ * 1. a proper feast, or a proper feast of the Lord, on a Sunday of Ordinary Time or Christmas Time, or on a feast of
+ *    the Lord that is not proper, is omitted: all proper feasts rank at n. 8 of the Table, below n. 5 and n. 6;
  * 2. a proper solemnity replaces a Sunday of Ordinary Time or Christmas Time, or a feast of the Lord that is not proper;
  * 3. when the highest remaining rank is a feast or above, every memorial, optional memorial and commemoration is
  *    suppressed by the highest-ranking celebration;
  * 4. when the highest remaining rank is a memorial or above, every weekday gives way to the highest-ranking
- *    celebration.
+ *    celebration, except a weekday of Lent, which gives way only to a solemnity (see below).
  *
  * A day that holds no proper celebration is left alone. A celebration kept only where it applies
  * ({@see LiturgicalEvent::$only_where_applicable}) is ignored entirely: it is never acted on and never acts on anything.
@@ -34,9 +34,17 @@ use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEventCollection;
  * feasts of the Lord of the General Roman Calendar, so rule 2 replaces them as feasts of the Lord, and rule 1 omits a
  * feast on them all the same.
  *
- * **Weekdays** are the celebrations graded `WEEKDAY`. A privileged weekday (Advent from 17 December, the Octave of
- * Christmas, Lent) is protected upstream: a proper memorial on it is reduced to a commemoration, which has no rank, so
- * rule 4 never reaches it.
+ * **Weekdays** are the celebrations graded `WEEKDAY`. On a privileged weekday rule 4 does exactly what the General Roman
+ * Calendar does beside a celebration of the same rank in the same period:
+ *
+ * - **Advent from 17 December, and the Octave of Christmas**: the General Roman Calendar creates no weekday on a day that
+ *   already holds a memorial or higher (`calculateWeekdaysAdvent()`, `calculateWeekdaysChristmasOctave()`), and its
+ *   memorials there are then reduced to commemorations. A proper memorial there is reduced to a commemoration upstream,
+ *   which has no rank, so the weekday stays; a proper feast or solemnity removes it.
+ * - **Lent, the Thursday, Friday and Saturday after Ash Wednesday included**: the General Roman Calendar keeps the
+ *   weekday beside everything but a solemnity (`calculateWeekdaysLent()`; the Chair of St Peter, a feast, stands beside
+ *   the weekday of Lent). So a proper feast leaves it, and only a proper solemnity removes it; a proper memorial is
+ *   reduced to a commemoration upstream.
  */
 final class RomanDaySettler
 {
@@ -83,11 +91,12 @@ final class RomanDaySettler
 
         $actions = [];
 
-        // Rule 1: a proper feast gives way to a Sunday of Ordinary Time or Christmas Time, or to a feast of the Lord
+        // Rule 1: a proper feast, of the Lord or not, gives way to a Sunday of Ordinary Time or Christmas Time, or to a
+        // feast of the Lord that is not proper
         $impeding = array_key_first($sundays) ?? array_key_first($feastsOfTheLord);
         if (null !== $impeding) {
             foreach ($proper as $key => $event) {
-                if ($event->grade === LitGrade::FEAST) {
+                if ($event->grade === LitGrade::FEAST || $event->grade === LitGrade::FEAST_LORD) {
                     $actions[] = new SettleAction(SettleOutcome::OMITTED_BY_SUNDAY_OR_FEAST_OF_THE_LORD, $key, $impeding);
                     unset($remaining[$key]);
                 }
@@ -124,9 +133,10 @@ final class RomanDaySettler
             }
         }
 
-        // Rule 4: a memorial or higher removes the weekday
-        $highest = self::highestRanking($remaining);
-        if (null !== $highest && $remaining[$highest]->grade->value >= LitGrade::MEMORIAL->value) {
+        // Rule 4: a memorial or higher removes the weekday; only a solemnity removes a weekday of Lent
+        $highest   = self::highestRanking($remaining);
+        $threshold = $this->cal->inWeekdaysLent($date) ? LitGrade::SOLEMNITY : LitGrade::MEMORIAL;
+        if (null !== $highest && $remaining[$highest]->grade->value >= $threshold->value) {
             foreach ($remaining as $key => $event) {
                 if ($event->grade === LitGrade::WEEKDAY) {
                     $actions[] = new SettleAction(SettleOutcome::WEEKDAY_REMOVED, $key, $highest);

@@ -736,7 +736,7 @@
             "day_of_the_week_short": "Mon",
             "day_of_the_week_long": "Monday",
             "readings_source_url": "https://bible.usccb.org/bible/readings/121222.cfm",
-            "psalter_week": 3,
+            "psalter_week": 0,
             "liturgical_season": "ADVENT",
             "liturgical_season_lcl": "Advent"
         },
