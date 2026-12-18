@@ -7339,35 +7339,6 @@
             "liturgical_season_lcl": "Uskrs"
         },
         {
-            "event_key": "EasterWeekday4Monday",
-            "name": "Ponedjeljak četvrta vazmenog tjedna",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bijela"
-            ],
-            "grade": 0,
-            "grade_lcl": "svagdan",
-            "grade_abbr": "sv",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-05-12T00:00:00+00:00",
-            "year": 2025,
-            "month": 5,
-            "month_short": "svi",
-            "month_long": "svibnja",
-            "day": 12,
-            "day_of_the_week_iso8601": 1,
-            "day_of_the_week_short": "pon",
-            "day_of_the_week_long": "ponedjeljak",
-            "psalter_week": 4,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Uskrs"
-        },
-        {
             "event_key": "StsNereusAchilleus",
             "name": "Sveti Nerej i Ahil, mučenici",
             "color": [
@@ -7394,7 +7365,7 @@
             "day_of_the_week_iso8601": 1,
             "day_of_the_week_short": "pon",
             "day_of_the_week_long": "ponedjeljak",
-            "psalter_week": 4,
+            "psalter_week": 0,
             "liturgical_season": "EASTER",
             "liturgical_season_lcl": "Uskrs"
         },
@@ -7425,7 +7396,7 @@
             "day_of_the_week_iso8601": 1,
             "day_of_the_week_short": "pon",
             "day_of_the_week_long": "ponedjeljak",
-            "psalter_week": 4,
+            "psalter_week": 0,
             "liturgical_season": "EASTER",
             "liturgical_season_lcl": "Uskrs"
         },
@@ -10781,36 +10752,6 @@
             "liturgical_season_lcl": "Vrijeme kroz godinu"
         },
         {
-            "event_key": "OrdWeekday16Wednesday",
-            "name": "Srijeda šesnaesta tjedna kroz godinu",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "zelena"
-            ],
-            "grade": 0,
-            "grade_lcl": "svagdan",
-            "grade_abbr": "sv",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-07-23T00:00:00+00:00",
-            "year": 2025,
-            "month": 7,
-            "month_short": "srp",
-            "month_long": "srpnja",
-            "day": 23,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "sri",
-            "day_of_the_week_long": "srijeda",
-            "liturgical_year": "GODINA I",
-            "psalter_week": 4,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Vrijeme kroz godinu"
-        },
-        {
             "event_key": "StBridget",
             "name": "sveta Brigita, redovnica, zaštitnica Europe",
             "color": [
@@ -11650,36 +11591,6 @@
             "day_of_the_week_short": "pet",
             "day_of_the_week_long": "petak",
             "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Vrijeme kroz godinu"
-        },
-        {
-            "event_key": "OrdWeekday18Saturday",
-            "name": "Subota Osamnaesta tjedna kroz godinu",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "zelena"
-            ],
-            "grade": 0,
-            "grade_lcl": "svagdan",
-            "grade_abbr": "sv",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-08-09T00:00:00+00:00",
-            "year": 2025,
-            "month": 8,
-            "month_short": "kol",
-            "month_long": "kolovoza",
-            "day": 9,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "sub",
-            "day_of_the_week_long": "subota",
-            "liturgical_year": "GODINA I",
-            "psalter_week": 2,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Vrijeme kroz godinu"
         },
@@ -16222,36 +16133,6 @@
             "liturgical_season_lcl": "Vrijeme kroz godinu"
         },
         {
-            "event_key": "OrdWeekday32Friday",
-            "name": "Petak Trideset druga tjedna kroz godinu",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "zelena"
-            ],
-            "grade": 0,
-            "grade_lcl": "svagdan",
-            "grade_abbr": "sv",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-11-14T00:00:00+00:00",
-            "year": 2025,
-            "month": 11,
-            "month_short": "stu",
-            "month_long": "studenoga",
-            "day": 14,
-            "day_of_the_week_iso8601": 5,
-            "day_of_the_week_short": "pet",
-            "day_of_the_week_long": "petak",
-            "liturgical_year": "GODINA I",
-            "psalter_week": 4,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Vrijeme kroz godinu"
-        },
-        {
             "event_key": "StNikolasTavelic",
             "name": "sveti Nikola Tavelić, prezbiter i mučenik",
             "color": [
@@ -18460,6 +18341,30 @@
                 "timezone": "UTC"
             },
             {
+                "event_key": "OrdWeekday16Tuesday",
+                "date": "2024-07-23T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday18Friday",
+                "date": "2024-08-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday22Saturday",
+                "date": "2024-09-07T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday32Thursday",
+                "date": "2024-11-14T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "StMarkEvangelist",
                 "date": "2025-04-25T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18686,6 +18591,30 @@
                 "date": "2025-09-28T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday4Monday",
+                "date": "2025-05-12T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday16Wednesday",
+                "date": "2025-07-23T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday18Saturday",
+                "date": "2025-08-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday32Friday",
+                "date": "2025-11-14T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "suppressed_events_keys": [
@@ -18729,6 +18658,10 @@
             "StThomasBecket",
             "StLouisGrignionMontfort",
             "JuanDiego",
+            "OrdWeekday16Tuesday",
+            "OrdWeekday18Friday",
+            "OrdWeekday22Saturday",
+            "OrdWeekday32Thursday",
             "StMarkEvangelist",
             "StLawrenceDeacon",
             "StBartholomewAp",
@@ -18766,7 +18699,11 @@
             "StPeterCanisius",
             "StAdalbert",
             "StApollinaris",
-            "StsLawrenceRuiz"
+            "StsLawrenceRuiz",
+            "EasterWeekday4Monday",
+            "OrdWeekday16Wednesday",
+            "OrdWeekday18Saturday",
+            "OrdWeekday32Friday"
         ],
         "reinstated_events": [],
         "reinstated_events_keys": []
@@ -18875,6 +18812,10 @@
         "Stupanj Spomendan 'Sveti Jeronim, prezbiter i crkveni naučitelj' promijenjen je u 'Spomendan' u nacionalnom kalendaru 'HR' od godine 1970 (source unknown #handleNationalCalendarEvents), primjenjivo na godinu 2024.",
         "neobvezatni spomendan 'blaženi Gracija Kotorski, redovnik' dodan je 8 studenoga od godine 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), primjenjivo na godinu 2024.",
         "Spomendan 'sveti Nikola Tavelić, prezbiter i mučenik' dodan je 14 studenoga od godine 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), primjenjivo na godinu 2024.",
+        "svagdan '<i>Utorak šesnaesta tjedna kroz godinu</i>' je zamijenjen s BLAGDAN '<i>sveta Brigita, redovnica, zaštitnica Europe</i>' u godini 2024.",
+        "svagdan '<i>Petak Osamnaesta tjedna kroz godinu</i>' je zamijenjen s BLAGDAN '<i>sveta Terezija Benedikta od Križa, djevica i mučenica, zaštitnica Europe</i>' u godini 2024.",
+        "svagdan '<i>Subota Dvadeset druga tjedna kroz godinu</i>' je zamijenjen s Spomendan '<i>sveti Marko Križevčanin, prezbiter i mučenik</i>' u godini 2024.",
+        "svagdan '<i>četvrtak Trideset druga tjedna kroz godinu</i>' je zamijenjen s Spomendan '<i>sveti Nikola Tavelić, prezbiter i mučenik</i>' u godini 2024.",
         "'Četvrta nedjelja «kroz godinu»' je zamijenjen s GOSPODNJI BLAGDAN 'Prikazanje Gospodinovo (Svijećnica)' u godini 2025.",
         "'Trideset druga nedjelja «kroz godinu»' je zamijenjen s GOSPODNJI BLAGDAN 'Posveta Lateranske bazilike' u godini 2025.",
         "'Trideset prva nedjelja «kroz godinu»' je zamijenjen s SVETKOVINA 'Spomen svih vjernih pokojnika (Dušni dan)' u godini 2025.",
@@ -18982,6 +18923,10 @@
         "Spomendan 'sveti Marko Križevčanin, prezbiter i mučenik' nije dodan u kalendar na 7 rujna jer se sukobljava s postojećim liturgijskim događajem u godini 2025.",
         "Stupanj Spomendan 'Sveti Jeronim, prezbiter i crkveni naučitelj' promijenjen je u 'Spomendan' u nacionalnom kalendaru 'HR' od godine 1970 (source unknown #handleNationalCalendarEvents), primjenjivo na godinu 2025.",
         "neobvezatni spomendan 'blaženi Gracija Kotorski, redovnik' dodan je 8 studenoga od godine 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), primjenjivo na godinu 2025.",
-        "Spomendan 'sveti Nikola Tavelić, prezbiter i mučenik' dodan je 14 studenoga od godine 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), primjenjivo na godinu 2025."
+        "Spomendan 'sveti Nikola Tavelić, prezbiter i mučenik' dodan je 14 studenoga od godine 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), primjenjivo na godinu 2025.",
+        "svagdan '<i>Ponedjeljak četvrta vazmenog tjedna</i>' je zamijenjen s Spomendan '<i>sveti Leopold Mandić, prezbiter</i>' u godini 2025.",
+        "svagdan '<i>Srijeda šesnaesta tjedna kroz godinu</i>' je zamijenjen s BLAGDAN '<i>sveta Brigita, redovnica, zaštitnica Europe</i>' u godini 2025.",
+        "svagdan '<i>Subota Osamnaesta tjedna kroz godinu</i>' je zamijenjen s BLAGDAN '<i>sveta Terezija Benedikta od Križa, djevica i mučenica, zaštitnica Europe</i>' u godini 2025.",
+        "svagdan '<i>Petak Trideset druga tjedna kroz godinu</i>' je zamijenjen s Spomendan '<i>sveti Nikola Tavelić, prezbiter i mučenik</i>' u godini 2025."
     ]
 }

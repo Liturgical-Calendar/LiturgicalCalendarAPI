@@ -118,4 +118,56 @@ final class LiturgicalEventOnlyWhereApplicableTest extends TestCase
         self::assertNull($cal->highestRankOn($date));
         self::assertNotContains('DedicationUnknown', $cal->getFeastsKeys());
     }
+
+    /**
+     * Builds the Vigil Mass of `$event` the way setYearCyclesAndVigils() does, in a 2025 calendar that has Palm Sunday,
+     * Easter and the Second Sunday of Easter (the vigil rules read them).
+     */
+    private function calculateVigilMass(LiturgicalEventCollection $cal, LiturgicalEvent $event): void
+    {
+        $cal->addLiturgicalEvent('PalmSun', $this->makeEvent('PalmSun', '2025-04-13', LitGrade::HIGHER_SOLEMNITY));
+        $cal->addLiturgicalEvent('Easter', $this->makeEvent('Easter', '2025-04-20', LitGrade::HIGHER_SOLEMNITY));
+        $cal->addLiturgicalEvent('Easter2', $this->makeEvent('Easter2', '2025-04-27', LitGrade::HIGHER_SOLEMNITY));
+        ( new \ReflectionMethod($cal, 'calculateVigilMass') )->invoke($cal, $event);
+    }
+
+    /**
+     * A flagged Solemnity on the day after another Solemnity has no Vigil Mass: its vigil gives way, and the other
+     * Solemnity keeps Vespers II.
+     */
+    public function testTheVigilOfAFlaggedSolemnityGivesWayToAnotherSolemnity(): void
+    {
+        $cal     = $this->makeCollection();
+        $peter   = $this->makeEvent('StsPeterPaulAp', '2025-06-29', LitGrade::SOLEMNITY);
+        $flagged = $this->makeEvent('DedicationUnknown', '2025-06-30', LitGrade::SOLEMNITY, true);
+        $cal->addLiturgicalEvent('StsPeterPaulAp', $peter);
+        $cal->addLiturgicalEvent('DedicationUnknown', $flagged);
+        $peter->has_vesper_ii = true;
+
+        $this->calculateVigilMass($cal, $flagged);
+
+        self::assertNull($cal->getLiturgicalEvent('DedicationUnknown_vigil'));
+        self::assertFalse($flagged->has_vigil_mass);
+        self::assertFalse($flagged->has_vesper_i);
+        self::assertTrue($peter->has_vesper_ii);
+    }
+
+    /**
+     * Even when it would otherwise take precedence (here as a higher Solemnity), the vigil of a flagged celebration
+     * never takes Vespers II from the Solemnity of the day before.
+     */
+    public function testTheVigilOfAFlaggedCelebrationNeverTakesVespersIIFromAnotherSolemnity(): void
+    {
+        $cal     = $this->makeCollection();
+        $peter   = $this->makeEvent('StsPeterPaulAp', '2025-06-29', LitGrade::SOLEMNITY);
+        $flagged = $this->makeEvent('DedicationUnknown', '2025-06-30', LitGrade::HIGHER_SOLEMNITY, true);
+        $cal->addLiturgicalEvent('StsPeterPaulAp', $peter);
+        $cal->addLiturgicalEvent('DedicationUnknown', $flagged);
+        $peter->has_vesper_ii = true;
+
+        $this->calculateVigilMass($cal, $flagged);
+
+        self::assertTrue($peter->has_vesper_ii);
+        self::assertNull($cal->getLiturgicalEvent('DedicationUnknown_vigil'));
+    }
 }

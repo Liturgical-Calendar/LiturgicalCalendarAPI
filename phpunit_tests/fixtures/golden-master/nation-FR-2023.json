@@ -8227,36 +8227,6 @@
             "liturgical_season_lcl": "Temps ordinaire"
         },
         {
-            "event_key": "OrdWeekday8Tuesday",
-            "name": "Mardi de la Huitième Semaine du Temps Ordinaire",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "vert"
-            ],
-            "grade": 0,
-            "grade_lcl": "jour de la semaine",
-            "grade_abbr": "js",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-05-30T00:00:00+00:00",
-            "year": 2023,
-            "month": 5,
-            "month_short": "mai",
-            "month_long": "mai",
-            "day": 30,
-            "day_of_the_week_iso8601": 2,
-            "day_of_the_week_short": "mar.",
-            "day_of_the_week_long": "mardi",
-            "liturgical_year": "ANNÉE I",
-            "psalter_week": 4,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Temps ordinaire"
-        },
-        {
             "event_key": "StJoanOfArc",
             "name": "Sainte Jeanne d'Arc, vierge, patronne secondaire de la France",
             "color": [
@@ -10847,73 +10817,6 @@
             "liturgical_season_lcl": "Temps ordinaire"
         },
         {
-            "event_key": "StBridget_vigil",
-            "name": "Sainte Brigitte, religieuse, patronne de l'Europe Messe de la Veille",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "blanc"
-            ],
-            "grade": 4,
-            "grade_lcl": "FÊTE",
-            "grade_abbr": "F",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Propre",
-            "type": "fixed",
-            "date": "2023-07-22T00:00:00+00:00",
-            "year": 2023,
-            "month": 7,
-            "month_short": "juil.",
-            "month_long": "juillet",
-            "day": 22,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "sam.",
-            "day_of_the_week_long": "samedi",
-            "is_vigil_mass": true,
-            "is_vigil_for": "StBridget",
-            "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Temps ordinaire"
-        },
-        {
-            "event_key": "StBridget",
-            "name": "Sainte Brigitte, religieuse, patronne de l'Europe",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "blanc"
-            ],
-            "grade": 4,
-            "grade_lcl": "FÊTE",
-            "grade_abbr": "F",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Propre",
-            "type": "fixed",
-            "date": "2023-07-23T00:00:00+00:00",
-            "year": 2023,
-            "month": 7,
-            "month_short": "juil.",
-            "month_long": "juillet",
-            "day": 23,
-            "day_of_the_week_iso8601": 7,
-            "day_of_the_week_short": "dim.",
-            "day_of_the_week_long": "dimanche",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
-            "has_vesper_ii": true,
-            "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Temps ordinaire"
-        },
-        {
             "event_key": "OrdSunday16",
             "name": "16ème dimanche du temps ordinaire",
             "color": [
@@ -11727,36 +11630,6 @@
             "liturgical_season_lcl": "Temps ordinaire"
         },
         {
-            "event_key": "OrdWeekday18Wednesday",
-            "name": "Mercredi de la Dix-huitième Semaine du Temps Ordinaire",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "vert"
-            ],
-            "grade": 0,
-            "grade_lcl": "jour de la semaine",
-            "grade_abbr": "js",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-08-09T00:00:00+00:00",
-            "year": 2023,
-            "month": 8,
-            "month_short": "août",
-            "month_long": "août",
-            "day": 9,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "mer.",
-            "day_of_the_week_long": "mercredi",
-            "liturgical_year": "ANNÉE I",
-            "psalter_week": 2,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Temps ordinaire"
-        },
-        {
             "event_key": "StEdithStein",
             "name": "Sainte Thérèse-Bénédicte de la Croix, vierge et martyre, patronne de l'Europe",
             "color": [
@@ -12544,36 +12417,6 @@
             "day_of_the_week_short": "jeu.",
             "day_of_the_week_long": "jeudi",
             "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Temps ordinaire"
-        },
-        {
-            "event_key": "OrdWeekday20Friday",
-            "name": "Vendredi de la Vingtième Semaine du Temps Ordinaire",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "vert"
-            ],
-            "grade": 0,
-            "grade_lcl": "jour de la semaine",
-            "grade_abbr": "js",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-08-25T00:00:00+00:00",
-            "year": 2023,
-            "month": 8,
-            "month_short": "août",
-            "month_long": "août",
-            "day": 25,
-            "day_of_the_week_iso8601": 5,
-            "day_of_the_week_short": "ven.",
-            "day_of_the_week_long": "vendredi",
-            "liturgical_year": "ANNÉE I",
-            "psalter_week": 4,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Temps ordinaire"
         },
@@ -18215,12 +18058,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StBridget",
-                "date": "2023-07-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StCatherineSiena",
                 "date": "2023-04-29T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18254,7 +18091,6 @@
             "StMaryMagdalene",
             "StBenedict",
             "StsCyrilMethodius",
-            "StBridget",
             "StCatherineSiena",
             "StEdithStein"
         ],
@@ -18860,6 +18696,30 @@
                 "timezone": "UTC"
             },
             {
+                "event_key": "EasterWeekday7Monday",
+                "date": "2022-05-30T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday16Saturday",
+                "date": "2022-07-23T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday19Tuesday",
+                "date": "2022-08-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday21Thursday",
+                "date": "2022-08-25T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "ChairStPeter",
                 "date": "2023-02-22T00:00:00+00:00",
                 "timezone_type": 3,
@@ -19026,6 +18886,24 @@
                 "date": "2023-07-09T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday8Tuesday",
+                "date": "2023-05-30T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday18Wednesday",
+                "date": "2023-08-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday20Friday",
+                "date": "2023-08-25T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "suppressed_events_keys": [
@@ -19063,6 +18941,10 @@
             "StAdalbert",
             "StRitaCascia",
             "StSharbelMakhluf",
+            "EasterWeekday7Monday",
+            "OrdWeekday16Saturday",
+            "OrdWeekday19Tuesday",
+            "OrdWeekday21Thursday",
             "ChairStPeter",
             "StMatthiasAp",
             "StAgatha",
@@ -19090,7 +18972,10 @@
             "StRobertBellarmine",
             "StSylvesterIPope",
             "StChristopherMagallanes",
-            "StAugustineZhaoRong"
+            "StAugustineZhaoRong",
+            "OrdWeekday8Tuesday",
+            "OrdWeekday18Wednesday",
+            "OrdWeekday20Friday"
         ],
         "reinstated_events": [],
         "reinstated_events_keys": []
@@ -19198,6 +19083,10 @@
         "Le mémoire facultative 'Bienheureuse Vierge Marie de La Salette' a été ajouté le 19 septembre depuis l'année 2022 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2022.",
         "Le nom de Mémoire 'Sainte Thérèse de l'Enfant Jésus, vierge et docteur de l'Église' a été changé en 'Sainte Thérèse de l'Enfant-Jésus, vierge et docteur de l'Église, patronne secondaire de la France' dans le calendrier national 'FR' depuis l'année 1998, applicable à l'année 2022.",
         "Le SOLENNITÉ 'Dédicace des églises consacrées dont on ne connaît pas la date de consécration' a été ajouté le <i>last sunday of october</i> depuis l'année 1972 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2022.",
+        "Le jour de la semaine '<i>Lundi de la Septième semaine de Pâques</i>' est supplanté par le Mémoire '<i>Sainte Jeanne d'Arc, vierge, patronne secondaire de la France</i>' en l'année 2022.",
+        "Le jour de la semaine '<i>Samedi de la Seizième Semaine du Temps Ordinaire</i>' est supplanté par le FÊTE '<i>Sainte Brigitte, religieuse, patronne de l'Europe</i>' en l'année 2022.",
+        "Le jour de la semaine '<i>Mardi de la Dix-neuvième Semaine du Temps Ordinaire</i>' est supplanté par le FÊTE '<i>Sainte Thérèse-Bénédicte de la Croix, vierge et martyre, patronne de l'Europe</i>' en l'année 2022.",
+        "Le jour de la semaine '<i>Jeudi de la Vingt-et-unième Semaine du Temps Ordinaire</i>' est supplanté par le Mémoire '<i>Saint Louis</i>' en l'année 2022.",
         "La Solennité 'Saint Joseph, époux de la Bienheureuse Vierge Marie' tombe le 4ème Dimanche de Carême en l'année 2023, la célébration a été transférée au lundi suivant (20 mars) selon le <a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1990/notitiae-26-(1990)/Notitiae-284-285-1990.pdf\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>.",
         "'18ème dimanche du temps ordinaire' est supplanté par le FÊTE DU SEIGNEUR 'La Transfiguration du Seigneur' en l'année 2023.",
         "'10ème dimanche du temps ordinaire' est supplanté par le <i>célébration qui prime sur les solennités</i> 'Le Saint-Sacrement du Corps et du Sang du Christ' en l'année 2023.",
@@ -19280,7 +19169,7 @@
         "'<i>Saint Irénée, évêque et martyr</i>' a été déclaré Docteur de l'Église depuis l'année 2022, applicable à l'année 2023 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2022/01/21/0048/00099.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>).",
         "Missels trouvés pour la région France : FR_2021.",
         "Impossible de trouver un fichier de données sanctorale pour Missel romain éd. 2021 approuvé par la Conférence des évêques de France",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> La FÊTE 'Sainte Brigitte, religieuse, patronne de l'Europe', habituellement célébrée le 23 juillet, a été supprimée par le Dimanche '16ème dimanche du temps ordinaire' en l'année 2023, mais ayant été élevée à une fête patronale pour le calendrier FR, elle a été rétablie.",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> La FÊTE 'Sainte Brigitte, religieuse, patronne de l'Europe', habituellement célébrée le 23 juillet, a été supprimée par le Dimanche '16ème dimanche du temps ordinaire' en l'année 2023, et bien qu'elle ait été élevée à une fête patronale pour le calendrier FR, elle n'a pas été rétablie.",
         "Le mémoire facultative 'Sainte Geneviève, vierge' a été ajouté le 3 janvier depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2023.",
         "L'mémoire facultative 'Saint Remi, évêque' n'a pas été ajouté au calendrier le 15 janvier car il est en conflit avec un événement liturgique existant dans l'année 2023.",
         "Le mémoire facultative 'Sainte Bernadette Soubirous, vierge' a été ajouté le 18 février depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2023.",
@@ -19294,6 +19183,9 @@
         "Le mémoire facultative 'Saint Césaire d'Arles, évêque' a été ajouté le 26 août depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2023.",
         "Le mémoire facultative 'Bienheureuse Vierge Marie de La Salette' a été ajouté le 19 septembre depuis l'année 2022 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2023.",
         "Le nom de la célébration 'StThereseChildJesus' a été changé en 'Sainte Thérèse de l'Enfant-Jésus, vierge et docteur de l'Église, patronne secondaire de la France' dans le calendrier national 'FR' depuis l'année 1998, mais n'a pas pu être appliqué à l'année 2023 car la célébration n'a pas été trouvée.",
-        "Le SOLENNITÉ 'Dédicace des églises consacrées dont on ne connaît pas la date de consécration' a été ajouté le <i>last sunday of october</i> depuis l'année 1972 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2023."
+        "Le SOLENNITÉ 'Dédicace des églises consacrées dont on ne connaît pas la date de consécration' a été ajouté le <i>last sunday of october</i> depuis l'année 1972 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2023.",
+        "Le jour de la semaine '<i>Mardi de la Huitième Semaine du Temps Ordinaire</i>' est supplanté par le Mémoire '<i>Sainte Jeanne d'Arc, vierge, patronne secondaire de la France</i>' en l'année 2023.",
+        "Le jour de la semaine '<i>Mercredi de la Dix-huitième Semaine du Temps Ordinaire</i>' est supplanté par le FÊTE '<i>Sainte Thérèse-Bénédicte de la Croix, vierge et martyre, patronne de l'Europe</i>' en l'année 2023.",
+        "Le jour de la semaine '<i>Vendredi de la Vingtième Semaine du Temps Ordinaire</i>' est supplanté par le Mémoire '<i>Saint Louis</i>' en l'année 2023."
     ]
 }

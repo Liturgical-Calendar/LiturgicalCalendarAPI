@@ -8405,35 +8405,6 @@
             "liturgical_season_lcl": "Pasen"
         },
         {
-            "event_key": "EasterWeekday7Wednesday",
-            "name": "Woensdag van de Zevende week van Pasen",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "wit"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekdag",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-06-04T00:00:00+00:00",
-            "year": 2025,
-            "month": 6,
-            "month_short": "jun",
-            "month_long": "juni",
-            "day": 4,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "wo",
-            "day_of_the_week_long": "woensdag",
-            "psalter_week": 3,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Pasen"
-        },
-        {
             "event_key": "HLidwina",
             "name": "H. Lidwina, maagd",
             "color": [
@@ -10089,36 +10060,6 @@
             "liturgical_season_lcl": "Gewone tijd"
         },
         {
-            "event_key": "OrdWeekday14Wednesday",
-            "name": "Woensdag in de Veertiende week door het jaar",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "groen"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekdag",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-07-09T00:00:00+00:00",
-            "year": 2025,
-            "month": 7,
-            "month_short": "jul",
-            "month_long": "juli",
-            "day": 9,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "wo",
-            "day_of_the_week_long": "woensdag",
-            "liturgical_year": "JAAR I",
-            "psalter_week": 2,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
-        },
-        {
             "event_key": "MartelarenGorcum",
             "name": "HH. Martelaren van Gorcum",
             "color": [
@@ -10767,36 +10708,6 @@
             "day_of_the_week_short": "di",
             "day_of_the_week_long": "dinsdag",
             "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
-        },
-        {
-            "event_key": "OrdWeekday16Wednesday",
-            "name": "Woensdag in de Zestiende week door het jaar",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "groen"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekdag",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-07-23T00:00:00+00:00",
-            "year": 2025,
-            "month": 7,
-            "month_short": "jul",
-            "month_long": "juli",
-            "day": 23,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "wo",
-            "day_of_the_week_long": "woensdag",
-            "liturgical_year": "JAAR I",
-            "psalter_week": 4,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Gewone tijd"
         },
@@ -11640,36 +11551,6 @@
             "day_of_the_week_short": "vr",
             "day_of_the_week_long": "vrijdag",
             "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
-        },
-        {
-            "event_key": "OrdWeekday18Saturday",
-            "name": "Zaterdag in de Achttiende week door het jaar",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "groen"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekdag",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-08-09T00:00:00+00:00",
-            "year": 2025,
-            "month": 8,
-            "month_short": "aug",
-            "month_long": "augustus",
-            "day": 9,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "za",
-            "day_of_the_week_long": "zaterdag",
-            "liturgical_year": "JAAR I",
-            "psalter_week": 2,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Gewone tijd"
         },
@@ -16068,36 +15949,6 @@
             "liturgical_season_lcl": "Gewone tijd"
         },
         {
-            "event_key": "OrdWeekday31Thursday",
-            "name": "Donderdag in de Een­en­dertigste week door het jaar",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "groen"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekdag",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-11-06T00:00:00+00:00",
-            "year": 2025,
-            "month": 11,
-            "month_short": "nov",
-            "month_long": "november",
-            "day": 6,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "do",
-            "day_of_the_week_long": "donderdag",
-            "liturgical_year": "JAAR I",
-            "psalter_week": 3,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
-        },
-        {
             "event_key": "Verkondigers",
             "name": "Alle HH. Verkondigers van het geloof in onze streken",
             "color": [
@@ -16158,36 +16009,6 @@
             "is_vigil_mass": true,
             "is_vigil_for": "Willibrord",
             "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
-        },
-        {
-            "event_key": "OrdWeekday31Friday",
-            "name": "Vrijdag in de Een­en­dertigste week door het jaar",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "groen"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekdag",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-11-07T00:00:00+00:00",
-            "year": 2025,
-            "month": 11,
-            "month_short": "nov",
-            "month_long": "november",
-            "day": 7,
-            "day_of_the_week_iso8601": 5,
-            "day_of_the_week_short": "vr",
-            "day_of_the_week_long": "vrijdag",
-            "liturgical_year": "JAAR I",
-            "psalter_week": 3,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Gewone tijd"
         },
@@ -18722,8 +18543,50 @@
                 "timezone": "UTC"
             },
             {
+                "event_key": "OrdWeekday9Tuesday",
+                "date": "2024-06-04T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "StAugustineZhaoRong",
                 "date": "2025-07-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday14Tuesday",
+                "date": "2024-07-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday16Tuesday",
+                "date": "2024-07-23T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday16Saturday",
+                "date": "2024-07-27T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday18Friday",
+                "date": "2024-08-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday31Wednesday",
+                "date": "2024-11-06T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday31Thursday",
+                "date": "2025-11-06T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -18948,6 +18811,36 @@
                 "date": "2025-09-28T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday7Wednesday",
+                "date": "2025-06-04T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday14Wednesday",
+                "date": "2025-07-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday16Wednesday",
+                "date": "2025-07-23T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday18Saturday",
+                "date": "2025-08-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday31Friday",
+                "date": "2025-11-07T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "suppressed_events_keys": [
@@ -18991,7 +18884,14 @@
             "StThomasBecket",
             "StLouisGrignionMontfort",
             "JuanDiego",
+            "OrdWeekday9Tuesday",
             "StAugustineZhaoRong",
+            "OrdWeekday14Tuesday",
+            "OrdWeekday16Tuesday",
+            "OrdWeekday16Saturday",
+            "OrdWeekday18Friday",
+            "OrdWeekday31Wednesday",
+            "OrdWeekday31Thursday",
             "StMarkEvangelist",
             "StLawrenceDeacon",
             "StBartholomewAp",
@@ -19028,7 +18928,12 @@
             "StPeterCanisius",
             "StAdalbert",
             "StApollinaris",
-            "StsLawrenceRuiz"
+            "StsLawrenceRuiz",
+            "EasterWeekday7Wednesday",
+            "OrdWeekday14Wednesday",
+            "OrdWeekday16Wednesday",
+            "OrdWeekday18Saturday",
+            "OrdWeekday31Friday"
         ],
         "reinstated_events": [],
         "reinstated_events_keys": [],
@@ -19132,12 +19037,19 @@
         "De rang van de gedachtenis 'H. Petrus Canisius, priester en kerkleraar' is veranderd naar 'Gedachtenis' in de nationale kalender 'NL' sinds het jaar 1979 (source unknown #handleNationalCalendarEvents), van toepassing op het jaar 2024.",
         "De Gedachtenis 'H. Petrus Canisius, priester en kerkleraar' valt tussen 17 en 24 december, of tijdens het Octaaf van Kerstmis, of op de weekdagen van de veertigdagentijd in 2024, de rang is teruggebracht naar vrije gedachtenis.",
         "De FEEST 'H. Lidwina, maagd' is toegevoegd op 4 juni vanaf 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent), van toepassing in het jaar 2024.",
-        "In het jaar 2024, de vrije gedachtenis '<i>HH. Augustinus Zhao Rong, priester, en gezellen, martelaren</i>' is vervangen door de FEEST '<i>HH. Martelaren van Gorcum</i>', toegevoegd op 9 juli vanaf het jaar 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent).",
         "De FEEST 'HH. Martelaren van Gorcum' is toegevoegd op 9 juli vanaf 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent), van toepassing in het jaar 2024.",
         "De Gedachtenis 'Z. Titus Brandsma, priester en martelaar' is toegevoegd op 27 juli vanaf 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent), van toepassing in het jaar 2024.",
         "De HOOGFEEST 'Verjaardag van de Wijding van alle kerken waarvan de wijdingsdatum niet bekend is' is toegevoegd op 25 oktober vanaf 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent), van toepassing in het jaar 2024.",
         "De FEEST 'Alle HH. Verkondigers van het geloof in onze streken' is toegevoegd op 6 november vanaf 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent), van toepassing in het jaar 2024.",
         "De HOOGFEEST 'H. Willibrord, bisschop, verkondiger van ons geloof, patroon van de Nederlandse kerkprovincie' is toegevoegd op 7 november vanaf 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent), van toepassing in het jaar 2024.",
+        "De weekdag '<i>Dinsdag in de Negende week door het jaar</i>' wordt in het jaar 2024 vervangen door de FEEST '<i>H. Lidwina, maagd</i>'.",
+        "In het jaar 2024, de vrije gedachtenis '<i>HH. Augustinus Zhao Rong, priester, en gezellen, martelaren</i>' is vervangen door de FEEST '<i>HH. Martelaren van Gorcum</i>', toegevoegd op 9 juli vanaf het jaar 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent).",
+        "De weekdag '<i>Dinsdag in de Veertiende week door het jaar</i>' wordt in het jaar 2024 vervangen door de FEEST '<i>HH. Martelaren van Gorcum</i>'.",
+        "De weekdag '<i>Dinsdag in de Zestiende week door het jaar</i>' wordt in het jaar 2024 vervangen door de FEEST '<i>H. Birgitta, kloosterlinge, patrones van Europa</i>'.",
+        "De weekdag '<i>Zaterdag in de Zestiende week door het jaar</i>' wordt in het jaar 2024 vervangen door de Gedachtenis '<i>Z. Titus Brandsma, priester en martelaar</i>'.",
+        "De weekdag '<i>Vrijdag in de Achttiende week door het jaar</i>' wordt in het jaar 2024 vervangen door de FEEST '<i>H. Teresia Benedicta van het Kruis, maagd en martelares, patrones van Europa</i>'.",
+        "De weekdag '<i>Woensdag in de Een­en­dertigste week door het jaar</i>' wordt in het jaar 2024 vervangen door de FEEST '<i>Alle HH. Verkondigers van het geloof in onze streken</i>'.",
+        "De weekdag '<i>Donderdag in de Een­en­dertigste week door het jaar</i>' wordt in het jaar 2024 vervangen door de HOOGFEEST '<i>H. Willibrord, bisschop, verkondiger van ons geloof, patroon van de Nederlandse kerkprovincie</i>'.",
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> bredad_nl: De plechtigheid '<i>[ Breda ] Maria Tenhemelopneming, Patroonsfeest van het bisdom</i>', eigen aan de kalender van de Breda en meestal gevierd op <b>15 augustus</b>, valt samen met de zondag of plechtigheid '<i>Maria Tenhemelopneming</i>' in het jaar 2024! Moet hier iets aan gedaan worden?",
         "bredad_nl: Het feest vrije gedachtenis '<i>[ Breda ] Z. Petrus Donders, priester</i>', behorend tot de kalender van de Breda en gewoonlijk gevierd op <b>14 januari</b>, wordt onderdrukt door de Zondag <i>Tweede zondag door het jaar</i> in het jaar 2024.",
         "bredad_nl: Het feest vrije gedachtenis '<i>[ Breda ] H. Gertrudis, maagd</i>', behorend tot de kalender van de Breda en gewoonlijk gevierd op <b>17 maart</b>, wordt onderdrukt door de <i>viering met voorrang op hoogfeesten</i> <i>Vijfde zondag van de veertigdagentijd</i> in het jaar 2024.",
@@ -19242,12 +19154,18 @@
         "Een sanctorale data bestand voor Romeins Missaal ed. 1978 goedgekeurd door de Nederlandse bisschoppenconferentie is niet gevonden",
         "De graad van de viering 'StPeterCanisius' is veranderd naar 'Gedachtenis' in de nationale kalender 'NL' sinds het jaar 1979 (source unknown #handleNationalCalendarEvents), maar kon niet worden toegepast op het jaar 2025 omdat de viering niet werd gevonden.",
         "De FEEST 'H. Lidwina, maagd' is toegevoegd op 4 juni vanaf 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent), van toepassing in het jaar 2025.",
-        "In het jaar 2025, de vrije gedachtenis '<i>HH. Augustinus Zhao Rong, priester, en gezellen, martelaren</i>' is vervangen door de FEEST '<i>HH. Martelaren van Gorcum</i>', toegevoegd op 9 juli vanaf het jaar 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent).",
         "De FEEST 'HH. Martelaren van Gorcum' is toegevoegd op 9 juli vanaf 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent), van toepassing in het jaar 2025.",
         "De Gedachtenis 'Z. Titus Brandsma, priester en martelaar' is niet toegevoegd aan de kalender op 27 juli omdat het conflicteert met een bestaand liturgisch evenement in het jaar 2025.",
         "De HOOGFEEST 'Verjaardag van de Wijding van alle kerken waarvan de wijdingsdatum niet bekend is' is toegevoegd op 25 oktober vanaf 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent), van toepassing in het jaar 2025.",
         "De FEEST 'Alle HH. Verkondigers van het geloof in onze streken' is toegevoegd op 6 november vanaf 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent), van toepassing in het jaar 2025.",
         "De HOOGFEEST 'H. Willibrord, bisschop, verkondiger van ons geloof, patroon van de Nederlandse kerkprovincie' is toegevoegd op 7 november vanaf 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent), van toepassing in het jaar 2025.",
+        "De weekdag '<i>Woensdag van de Zevende week van Pasen</i>' wordt in het jaar 2025 vervangen door de FEEST '<i>H. Lidwina, maagd</i>'.",
+        "In het jaar 2025, de vrije gedachtenis '<i>HH. Augustinus Zhao Rong, priester, en gezellen, martelaren</i>' is vervangen door de FEEST '<i>HH. Martelaren van Gorcum</i>', toegevoegd op 9 juli vanaf het jaar 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent).",
+        "De weekdag '<i>Woensdag in de Veertiende week door het jaar</i>' wordt in het jaar 2025 vervangen door de FEEST '<i>HH. Martelaren van Gorcum</i>'.",
+        "De weekdag '<i>Woensdag in de Zestiende week door het jaar</i>' wordt in het jaar 2025 vervangen door de FEEST '<i>H. Birgitta, kloosterlinge, patrones van Europa</i>'.",
+        "De weekdag '<i>Zaterdag in de Achttiende week door het jaar</i>' wordt in het jaar 2025 vervangen door de FEEST '<i>H. Teresia Benedicta van het Kruis, maagd en martelares, patrones van Europa</i>'.",
+        "De weekdag '<i>Donderdag in de Een­en­dertigste week door het jaar</i>' wordt in het jaar 2025 vervangen door de FEEST '<i>Alle HH. Verkondigers van het geloof in onze streken</i>'.",
+        "De weekdag '<i>Vrijdag in de Een­en­dertigste week door het jaar</i>' wordt in het jaar 2025 vervangen door de HOOGFEEST '<i>H. Willibrord, bisschop, verkondiger van ons geloof, patroon van de Nederlandse kerkprovincie</i>'.",
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> bredad_nl: De plechtigheid '<i>Maria Tenhemelopneming, Patroonsfeest van het bisdom</i>', eigen aan de kalender van de Breda en meestal gevierd op <b>15 augustus</b>, valt samen met de zondag of plechtigheid '<i>Maria Tenhemelopneming</i>' in het jaar 2025! Moet hier iets aan gedaan worden?"
     ]
 }

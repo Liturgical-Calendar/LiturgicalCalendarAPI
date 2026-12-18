@@ -223,36 +223,6 @@
             "liturgical_season_lcl": "Avvento"
         },
         {
-            "event_key": "AdventWeekday1Friday",
-            "name": "Venerdì della Prima Settimana dell'Avvento",
-            "color": [
-                "purple"
-            ],
-            "color_lcl": [
-                "viola"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2024-12-06T00:00:00+00:00",
-            "year": 2024,
-            "month": 12,
-            "month_short": "dic",
-            "month_long": "dicembre",
-            "day": 6,
-            "day_of_the_week_iso8601": 5,
-            "day_of_the_week_short": "ven",
-            "day_of_the_week_long": "venerdì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20241206#23",
-            "psalter_week": 1,
-            "liturgical_season": "ADVENT",
-            "liturgical_season_lcl": "Avvento"
-        },
-        {
             "event_key": "StNicholas",
             "name": "San Nicola, vescovo",
             "color": [
@@ -280,7 +250,7 @@
             "day_of_the_week_short": "ven",
             "day_of_the_week_long": "venerdì",
             "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20241206#28",
-            "psalter_week": 0,
+            "psalter_week": 1,
             "liturgical_season": "ADVENT",
             "liturgical_season_lcl": "Avvento"
         },
@@ -10947,37 +10917,6 @@
             "liturgical_season_lcl": "Tempo Ordinario"
         },
         {
-            "event_key": "OrdWeekday16Wednesday",
-            "name": "Mercoledì della Sedicesima Settimana del Tempo Ordinario",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "verde"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-07-23T00:00:00+00:00",
-            "year": 2025,
-            "month": 7,
-            "month_short": "lug",
-            "month_long": "luglio",
-            "day": 23,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "mer",
-            "day_of_the_week_long": "mercoledì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20250723",
-            "liturgical_year": "ANNO I",
-            "psalter_week": 4,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
             "event_key": "StBridget",
             "name": "Santa Brigida, religiosa, patrona d'Europa",
             "color": [
@@ -11844,37 +11783,6 @@
             "day_of_the_week_long": "venerdì",
             "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20250808",
             "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
-            "event_key": "OrdWeekday18Saturday",
-            "name": "Sabato della Diciottesima Settimana del Tempo Ordinario",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "verde"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-08-09T00:00:00+00:00",
-            "year": 2025,
-            "month": 8,
-            "month_short": "ago",
-            "month_long": "agosto",
-            "day": 9,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "sab",
-            "day_of_the_week_long": "sabato",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20250809",
-            "liturgical_year": "ANNO I",
-            "psalter_week": 2,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempo Ordinario"
         },
@@ -18583,7 +18491,7 @@
             },
             {
                 "event_key": "AdventWeekday1Saturday",
-                "date": "2024-12-07T00:00:00+00:00",
+                "date": "2025-12-06T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -18734,6 +18642,24 @@
             {
                 "event_key": "StLouisGrignionMontfort",
                 "date": "2024-04-28T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday16Tuesday",
+                "date": "2024-07-23T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday18Friday",
+                "date": "2024-08-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AdventWeekday1Friday",
+                "date": "2024-12-06T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -18958,6 +18884,18 @@
                 "date": "2025-09-28T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday16Wednesday",
+                "date": "2025-07-23T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday18Saturday",
+                "date": "2025-08-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "suppressed_events_keys": [
@@ -19001,6 +18939,9 @@
             "StMartinPorres",
             "StThomasBecket",
             "StLouisGrignionMontfort",
+            "OrdWeekday16Tuesday",
+            "OrdWeekday18Friday",
+            "AdventWeekday1Friday",
             "StMarkEvangelist",
             "StLawrenceDeacon",
             "StBartholomewAp",
@@ -19037,7 +18978,9 @@
             "StPeterCanisius",
             "StAdalbert",
             "StApollinaris",
-            "StsLawrenceRuiz"
+            "StsLawrenceRuiz",
+            "OrdWeekday16Wednesday",
+            "OrdWeekday18Saturday"
         ],
         "reinstated_events": [],
         "reinstated_events_keys": []
@@ -19137,6 +19080,9 @@
         "Non è stato trovato un file con i dati del santorale di: Messale Romano ed. 2020 pubblicata dalla CEI",
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> La FESTA 'Santi Cirillo, monaco, e Metodio, vescovo, patroni d'Europa', solitamente celebrata il 14 febbraio, è stata soppressa dal <i>celebrazione con precedenza sulle solennità</i> 'Mercoledì delle Ceneri' nell'anno 2024, e sebbene sia stata elevata a festività patronale per il Calendario IT, non è stata reintegrata.",
         "Il grado del memoria facoltativa 'San Nicola, vescovo' è stato cambiato in 'Memoria' nel calendario nazionale 'IT' a partire dall'anno 2017 (<a href=\"https://liturgico.chiesacattolica.it/memoria-di-san-nicola/\" target=\"_blank\">https://liturgico.chiesacattolica.it/memoria-di-san-nicola/</a>), applicabile all'anno 2024.",
+        "La feria '<i>Martedì della Sedicesima Settimana del Tempo Ordinario</i>' è soppiantata dalla FESTA '<i>Santa Brigida, religiosa, patrona d'Europa</i>' nell'anno 2024.",
+        "La feria '<i>Venerdì della Diciottesima Settimana del Tempo Ordinario</i>' è soppiantata dalla FESTA '<i>Santa Teresa Benedetta della Croce, vergine e martire, patrona d'Europa</i>' nell'anno 2024.",
+        "La feria '<i>Venerdì della Prima Settimana dell'Avvento</i>' è soppiantata dalla Memoria '<i>San Nicola, vescovo</i>' nell'anno 2024.",
         "'IV Domenica del Tempo Ordinario' è soppiantata dalla FESTA DEL SIGNORE 'Presentazione del Signore' nell'anno 2025.",
         "'XXXII Domenica del Tempo Ordinario' è soppiantata dalla FESTA DEL SIGNORE 'Dedicazione della Basilica lateranense' nell'anno 2025.",
         "'XXXI Domenica del Tempo Ordinario' è soppiantata dalla SOLENNITÀ 'Commemorazione di tutti i defunti' nell'anno 2025.",
@@ -19233,6 +19179,9 @@
         "'<i>Sant'Ireneo, vescovo e martire</i>' è stato dichiarato Dottore della Chiesa sin dal 2022, applicabile pertanto all'anno 2025 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2022/01/21/0048/00099.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>).",
         "Trovati Messali per la regione Italia: IT_1983, IT_2020.",
         "Non è stato trovato un file con i dati del santorale di: Messale Romano ed. 2020 pubblicata dalla CEI",
-        "Il grado del memoria facoltativa 'San Nicola, vescovo' è stato cambiato in 'Memoria' nel calendario nazionale 'IT' a partire dall'anno 2017 (<a href=\"https://liturgico.chiesacattolica.it/memoria-di-san-nicola/\" target=\"_blank\">https://liturgico.chiesacattolica.it/memoria-di-san-nicola/</a>), applicabile all'anno 2025."
+        "Il grado del memoria facoltativa 'San Nicola, vescovo' è stato cambiato in 'Memoria' nel calendario nazionale 'IT' a partire dall'anno 2017 (<a href=\"https://liturgico.chiesacattolica.it/memoria-di-san-nicola/\" target=\"_blank\">https://liturgico.chiesacattolica.it/memoria-di-san-nicola/</a>), applicabile all'anno 2025.",
+        "La feria '<i>Mercoledì della Sedicesima Settimana del Tempo Ordinario</i>' è soppiantata dalla FESTA '<i>Santa Brigida, religiosa, patrona d'Europa</i>' nell'anno 2025.",
+        "La feria '<i>Sabato della Diciottesima Settimana del Tempo Ordinario</i>' è soppiantata dalla FESTA '<i>Santa Teresa Benedetta della Croce, vergine e martire, patrona d'Europa</i>' nell'anno 2025.",
+        "La feria '<i>Sabato della Prima Settimana dell'Avvento</i>' è soppiantata dalla Memoria '<i>San Nicola, vescovo</i>' nell'anno 2025."
     ]
 }

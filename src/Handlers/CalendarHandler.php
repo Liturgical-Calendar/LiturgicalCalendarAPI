@@ -53,6 +53,8 @@ use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEventCollection;
 use LiturgicalCalendar\Api\Models\Calendar\Missal\AmbrosianMissalResolver;
 use LiturgicalCalendar\Api\Models\Calendar\Precedence\AmbrosianPrecedenceResolver;
 use LiturgicalCalendar\Api\Models\Calendar\Precedence\PrecedenceContext;
+use LiturgicalCalendar\Api\Models\Calendar\Precedence\RomanDaySettler;
+use LiturgicalCalendar\Api\Models\Calendar\Precedence\SettleOutcome;
 use LiturgicalCalendar\Api\Models\Calendar\Rite\RiteProfileFactory;
 use LiturgicalCalendar\Api\Models\Calendar\Sanctorale\AmbrosianSanctoraleLoader;
 use LiturgicalCalendar\Api\Models\Calendar\Temporale\PropriumDeTemporeEventFactory;
@@ -188,6 +190,30 @@ final class CalendarHandler extends AbstractHandler
     private DecreeItemCollection $decreeItems;
     /** @var string[] */
     private array $Messages = [];
+
+    /**
+     * The days that the rows of the wider regions and of the nation touched, by `Y-m-d`: settled once, after all of
+     * them are applied ({@see self::settleTouchedDays()}).
+     *
+     * @var array<string,DateTime>
+     */
+    private array $touchedDays = [];
+
+    /**
+     * The celebrations that the wider regions and the nation created, regraded or placed on their day: the proper
+     * celebrations of {@see RomanDaySettler::settle()}. A row that only renames a celebration does not make it proper.
+     *
+     * @var array<string,true>
+     */
+    private array $properKeys = [];
+
+    /**
+     * How a celebration created by a wider region or national row was announced, for the message about a memorial it
+     * suppresses.
+     *
+     * @var array<string,array{dateStr:string,sinceYear:?int,infoSource:string}>
+     */
+    private array $properOrigins = [];
 
     /**
      * The year from which the Immaculate Heart of Mary is an obligatory memorial.
@@ -4114,8 +4140,12 @@ final class CalendarHandler extends AbstractHandler
                 $liturgicalEvent           = $litCalItem->liturgical_event;
                 $coincidingLiturgicalEvent = $this->Cal->determineSundaySolemnityOrFeast($suppressedEvent->date, $liturgicalEvent->event_key);
                 // If it was suppressed by a Feast or Memorial, we should be able to create it
-                // so we'll get the required properties back from the suppressed event
-                if ($this->Cal->inFeastsOrMemorials($suppressedEvent->date)) {
+                // so we'll get the required properties back from the suppressed event;
+                // but a patron that is only a Feast is omitted on a Sunday of Ordinary Time or Christmas Time,
+                // or on a Feast of the Lord (Universal Norms, nn. 59-60; Notitiae 102 [1975], p. 61)
+                $omittedFeast = $liturgicalEvent->grade->value <= LitGrade::FEAST->value
+                    && $this->Cal->hasRankAtLeast($suppressedEvent->date, LitGrade::FEAST_LORD);
+                if (false === $omittedFeast && $this->Cal->inFeastsOrMemorials($suppressedEvent->date)) {
                     $this->Cal->addLiturgicalEvent(
                         $liturgicalEvent->event_key,
                         new LiturgicalEvent(
@@ -4299,62 +4329,6 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
-     * Removes the memorials, optional memorials and commemorations that fall on the same day
-     * as a Feast or Solemnity just created by a national or wider-region calendar.
-     *
-     * A Feast or Solemnity impedes the memorials of its day: when several celebrations fall on the same day,
-     * the one of highest rank in the Table of Liturgical Days is observed (Universal Norms on the Liturgical Year, no. 60).
-     * The General Roman Calendar already follows this, since its memorials are only created on days that are free.
-     * Memorials of the General Roman Calendar are created before a national or wider-region calendar is applied,
-     * so when such a calendar creates a Feast on their day they have to be removed here:
-     * for example the Martyrs of Gorcum (NL, 9 July) and St Augustine Zhao Rong and companions.
-     *
-     * It does nothing if the liturgical event was not created, or is not a Feast or higher.
-     *
-     * @param string $eventKey The event key of the liturgical event that was created.
-     * @param string $dateStr The date of the created liturgical event, as shown in the message that announced it.
-     * @param int|null $sinceYear The year from which the liturgical event has been added.
-     * @param string $infoSource The source of the information about the created liturgical event.
-     */
-    private function suppressMemorialsImpededByRegionalOrNationalLiturgicalEvent(string $eventKey, string $dateStr, ?int $sinceYear, string $infoSource): void
-    {
-        $createdLitEvent = $this->Cal->getLiturgicalEvent($eventKey);
-        if (null === $createdLitEvent || $createdLitEvent->grade->value < LitGrade::FEAST->value) {
-            return;
-        }
-
-        $impededGrades = [LitGrade::MEMORIAL, LitGrade::MEMORIAL_OPT, LitGrade::COMMEMORATION];
-        foreach ($this->Cal->getCalEventsFromDate($createdLitEvent->date) as $coincidingKey => $coincidingLitEvent) {
-            if ($coincidingKey === $eventKey || false === in_array($coincidingLitEvent->grade, $impededGrades, true)) {
-                continue;
-            }
-
-            $this->Messages[] = sprintf(
-                /**translators:
-                 * 1. Requested calendar year
-                 * 2. Grade or rank of suppressed liturgical event
-                 * 3. Name of suppressed liturgical event
-                 * 4. Grade or rank of the liturgical event being created
-                 * 5. Name of the liturgical event being created
-                 * 6. Indication of the mobile date for the liturgical event being created
-                 * 7. Year from which the liturgical event has been added
-                 * 8. Source of the information
-                 */
-                _('In the year %1$d, the %2$s \'%3$s\' has been suppressed by the %4$s \'%5$s\', added on %6$s since the year %7$d (%8$s).'),
-                $this->CalendarParams->Year,
-                $coincidingLitEvent->grade->i18n($this->CalendarParams->Locale, false),
-                '<i>' . $coincidingLitEvent->name . '</i>',
-                $createdLitEvent->grade->i18n($this->CalendarParams->Locale, false),
-                '<i>' . $createdLitEvent->name . '</i>',
-                $dateStr,
-                $sinceYear,
-                $infoSource
-            );
-            $this->Cal->removeLiturgicalEvent($coincidingKey);
-        }
-    }
-
-    /**
      * Removes the Feasts that fall on the date of a Feast of the Lord or a Solemnity that is about to be created.
      *
      * These take precedence over the other Feasts, as they do when the engine itself places one
@@ -4393,6 +4367,10 @@ final class CalendarHandler extends AbstractHandler
     {
         /** @var LitCalItemCreateNewFixed|LitCalItemCreateNewMobile|LitCalItemMakePatron $liturgicalEvent */
         $liturgicalEvent = $litEvent->liturgical_event;
+
+        // The celebration is proper to the layer whether or not it is added; the day it may already have is touched too
+        $this->properKeys[$liturgicalEvent->event_key] = true;
+        $this->touchDayOf($liturgicalEvent->event_key);
 
         if (
             property_exists($liturgicalEvent, 'strtotime')
@@ -4445,6 +4423,8 @@ final class CalendarHandler extends AbstractHandler
             return;
         }
 
+        $this->touchDay($liturgicalEvent->date);
+
         $hasStrToTime = property_exists($liturgicalEvent, 'strtotime')
             && is_string($liturgicalEvent->strtotime)
             && $liturgicalEvent->strtotime !== '';
@@ -4466,9 +4446,11 @@ final class CalendarHandler extends AbstractHandler
                 $this->Cal->forgetRankOfLiturgicalEvent($liturgicalEvent->event_key);
                 $this->Cal->addLiturgicalEvent($liturgicalEvent->event_key, $newLitEvent);
             } else {
+                $grade = $liturgicalEvent->grade;
                 $this->handleLiturgicalEventCreationWithCoincidence($liturgicalEvent);
-                if ($liturgicalEvent->grade === LitGrade::FEAST_LORD) {
-                    // The message about the coincidence does not say which of the two was left out.
+                // Only two coinciding memorials are both kept, as optional memorials: a Feast or a Solemnity that meets
+                // another one is not added, and the message about the coincidence does not say which of the two was left out
+                if ($grade !== LitGrade::MEMORIAL) {
                     $this->reportLiturgicalEventNotAdded($liturgicalEvent, $dateStr);
                     return;
                 }
@@ -4486,16 +4468,12 @@ final class CalendarHandler extends AbstractHandler
                 $infoSource = RomanMissal::getName($litEvent->metadata->missal) . ' #createNewRegionalOrNationalLiturgicalEvent';
             }
 
-            // A Feast or Solemnity created by a national or wider-region calendar impedes the memorials of the same day,
-            // unless it is kept only where it applies
-            if (false === $liturgicalEvent->only_where_applicable) {
-                $this->suppressMemorialsImpededByRegionalOrNationalLiturgicalEvent(
-                    $liturgicalEvent->event_key,
-                    $dateStr,
-                    $litEvent->metadata->since_year,
-                    $infoSource
-                );
-            }
+            // The memorials of its day are settled once all the rows are applied (#1168), see settleTouchedDays()
+            $this->properOrigins[$liturgicalEvent->event_key] = [
+                'dateStr'    => $dateStr,
+                'sinceYear'  => $litEvent->metadata->since_year,
+                'infoSource' => $infoSource
+            ];
 
             $this->Messages[] = sprintf(
                 /**translators:
@@ -4584,13 +4562,23 @@ final class CalendarHandler extends AbstractHandler
                         $liturgicalEvent  = $litEventItem->liturgical_event;
                         $existingLitEvent = $this->Cal->getLiturgicalEvent($liturgicalEvent->event_key);
                         if ($existingLitEvent !== null) {
+                            $this->touchDay($existingLitEvent->date);
                             if ($existingLitEvent->grade !== $liturgicalEvent->grade) {
                                 $this->Cal->setProperty($liturgicalEvent->event_key, 'grade', $liturgicalEvent->grade);
+                                $this->properKeys[$liturgicalEvent->event_key] = true;
                             }
                             $this->Cal->setProperty($liturgicalEvent->event_key, 'name', $liturgicalEvent->name);
                             $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($liturgicalEvent->event_key);
                         } else {
+                            $suppressedGrade = $this->Cal->getSuppressedEventByKey($liturgicalEvent->event_key)?->grade;
                             $this->handleMissingPatronEvent($litEventItem);
+                            $reinstatedLitEvent = $this->Cal->getLiturgicalEvent($liturgicalEvent->event_key);
+                            if (null !== $reinstatedLitEvent) {
+                                $this->touchDay($reinstatedLitEvent->date);
+                                if ($suppressedGrade !== $liturgicalEvent->grade) {
+                                    $this->properKeys[$liturgicalEvent->event_key] = true;
+                                }
+                            }
                         }
                         break;
                     case CalEventAction::CreateNew:
@@ -4604,6 +4592,7 @@ final class CalendarHandler extends AbstractHandler
                                 $liturgicalEvent         = $litEventItem->liturgical_event;
                                 $existingLiturgicalEvent = $this->Cal->getLiturgicalEvent($liturgicalEvent->event_key);
                                 if (null !== $existingLiturgicalEvent) {
+                                    $this->touchDay($existingLiturgicalEvent->date);
                                     $this->Messages[] = sprintf(
                                         /**translators:
                                          * 1. Liturgical grade
@@ -4671,6 +4660,8 @@ final class CalendarHandler extends AbstractHandler
                                         $this->CalendarParams->Year
                                     );
                                     $this->Cal->setProperty($liturgicalEvent->event_key, 'grade', $liturgicalEvent->grade);
+                                    $this->properKeys[$liturgicalEvent->event_key] = true;
+                                    $this->touchDay($existingLiturgicalEvent->date);
                                     $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($liturgicalEvent->event_key);
                                 } else {
                                     $this->Messages[] = sprintf(
@@ -4699,6 +4690,8 @@ final class CalendarHandler extends AbstractHandler
                         /** @var LitCalItemMoveEventMetadata $litEventItemMetadata */
                         $existingLitEvent = $this->Cal->getLiturgicalEvent($liturgicalEvent->event_key);
                         $litEventNewDate  = DateTime::fromFormat($liturgicalEvent->day . '-' . $liturgicalEvent->month . '-' . $this->CalendarParams->Year);
+                        $this->touchDayOf($liturgicalEvent->event_key);
+                        $this->touchDay($litEventNewDate);
                         if (self::dateIsNotSunday($litEventNewDate) && !$this->Cal->hasRankAtLeast($litEventNewDate, LitGrade::MEMORIAL)) {
                             if (null === $existingLitEvent) {
                                 if ($this->Cal->isSuppressed($liturgicalEvent->event_key)) {
@@ -4776,6 +4769,12 @@ final class CalendarHandler extends AbstractHandler
                                 $this->Cal->removeLiturgicalEvent($litEventItem->liturgical_event->event_key);
                             }
                         }
+                        // A celebration that the layer has placed on a new day is proper to that day
+                        $movedLitEvent = $this->Cal->getLiturgicalEvent($liturgicalEvent->event_key);
+                        if (null !== $movedLitEvent && $movedLitEvent->date == $litEventNewDate) {
+                            $this->properKeys[$liturgicalEvent->event_key] = true;
+                            $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($liturgicalEvent->event_key);
+                        }
                         break;
                 }
             }
@@ -4791,6 +4790,11 @@ final class CalendarHandler extends AbstractHandler
      */
     private function applyNationalCalendar(): void
     {
+        // The calendar of the previous year (liturgical year type) is built by the same handler
+        $this->touchedDays   = [];
+        $this->properKeys    = [];
+        $this->properOrigins = [];
+
         // Apply any new celebrations that the National Calendar introduces via it's Missals
         $requiredProps = ['calendar', 'day', 'month', 'name', 'color', 'grade', 'common', 'grade_display', 'event_key'];
         if ($this->NationalData !== null) {
@@ -4853,6 +4857,8 @@ final class CalendarHandler extends AbstractHandler
                                 //$propriumDeSanctisEvent->type = LitEventType::FIXED;
                                 $litEvent = LiturgicalEvent::fromObject($propriumDeSanctisEvent);
                                 $this->Cal->addLiturgicalEvent($propriumDeSanctisEvent->event_key, $litEvent);
+                                $this->properKeys[$propriumDeSanctisEvent->event_key] = true;
+                                $this->touchDay($currentLitEventDate);
                                 $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($propriumDeSanctisEvent->event_key);
                             } else {
                                 $coincidingLiturgicalEvent = $this->Cal->determineSundaySolemnityOrFeast($currentLitEventDate, $propriumDeSanctisEvent->event_key);
@@ -4899,9 +4905,180 @@ final class CalendarHandler extends AbstractHandler
             $this->handleNationalCalendarEvents($this->NationalData->litcal);
         }
 
+        // Once every row is applied, each day they touched follows the Table of Liturgical Days (#1155, #1168, #1174)
+        $this->settleTouchedDays();
+
         // A day whose memorial was moved away or lowered in rank is a weekday again
         $this->calculateWeekdaysEaster();
         $this->calculateWeekdaysOrdinaryTime();
+    }
+
+    /**
+     * Records a day touched by a wider region or national row, to be settled once all the rows are applied.
+     *
+     * @param DateTime $date The day.
+     */
+    private function touchDay(DateTime $date): void
+    {
+        // A copy: moving a suppressed celebration changes the date of the very object it was suppressed with
+        $this->touchedDays[$date->format('Y-m-d')] = clone $date;
+    }
+
+    /**
+     * Records the day that a celebration has now, in the calendar or among the suppressed celebrations, if any.
+     *
+     * @param string $eventKey The key of the celebration.
+     */
+    private function touchDayOf(string $eventKey): void
+    {
+        $litEvent = $this->Cal->getLiturgicalEvent($eventKey) ?? $this->Cal->getSuppressedEventByKey($eventKey);
+        if (null !== $litEvent) {
+            $this->touchDay($litEvent->date);
+        }
+    }
+
+    /**
+     * Settles, once, every day that the rows of the wider regions and of the nation touched, by the Table of
+     * Liturgical Days ({@see RomanDaySettler}): a proper Feast is omitted on a Sunday of Ordinary Time or Christmas
+     * Time or on a Feast of the Lord, a proper Solemnity replaces such a Sunday, the memorials of a day that ends with a
+     * Feast or a Solemnity are suppressed, and the weekday of a day that ends with an obligatory memorial or higher
+     * is removed.
+     *
+     * It runs after all the rows, so a row that later moves or lowers a celebration has already done so (#1168).
+     * A memorial on a privileged weekday has already been reduced to a commemoration, which keeps the weekday.
+     */
+    private function settleTouchedDays(): void
+    {
+        $settler    = new RomanDaySettler($this->Cal);
+        $properKeys = array_keys($this->properKeys);
+        ksort($this->touchedDays);
+
+        foreach ($this->touchedDays as $date) {
+            foreach ($settler->settle($date, $properKeys) as $action) {
+                $litEvent = $this->Cal->getLiturgicalEvent($action->eventKey);
+                $byEvent  = null !== $action->byEventKey ? $this->Cal->getLiturgicalEvent($action->byEventKey) : null;
+                if (null === $litEvent || null === $byEvent) {
+                    throw new ServiceUnavailableException('The celebrations of ' . $date->format('Y-m-d') . ' changed while their day was being settled.');
+                }
+
+                switch ($action->outcome) {
+                    case SettleOutcome::OMITTED_BY_SUNDAY_OR_FEAST_OF_THE_LORD:
+                        if (LiturgicalEventCollection::dateIsSunday($date)) {
+                            $this->Messages[] = sprintf(
+                                /**translators:
+                                 * 1. Grade or rank of the omitted liturgical event
+                                 * 2. Name of the omitted liturgical event
+                                 * 3. Requested calendar year
+                                 * 4. Name of the Sunday
+                                 */
+                                _('The %1$s \'%2$s\' is omitted in the year %3$d, because it falls on the Sunday \'%4$s\'.'),
+                                $litEvent->grade->i18n($this->CalendarParams->Locale, false),
+                                '<i>' . $litEvent->name . '</i>',
+                                $this->CalendarParams->Year,
+                                '<i>' . $byEvent->name . '</i>'
+                            );
+                        } else {
+                            $this->Messages[] = sprintf(
+                                /**translators:
+                                 * 1. Grade or rank of the omitted liturgical event
+                                 * 2. Name of the omitted liturgical event
+                                 * 3. Requested calendar year
+                                 * 4. Grade or rank of the Feast of the Lord
+                                 * 5. Name of the Feast of the Lord
+                                 */
+                                _('The %1$s \'%2$s\' is omitted in the year %3$d, because it falls on the %4$s \'%5$s\'.'),
+                                $litEvent->grade->i18n($this->CalendarParams->Locale, false),
+                                '<i>' . $litEvent->name . '</i>',
+                                $this->CalendarParams->Year,
+                                $byEvent->grade->i18n($this->CalendarParams->Locale, false),
+                                '<i>' . $byEvent->name . '</i>'
+                            );
+                        }
+                        break;
+                    case SettleOutcome::SUNDAY_REPLACED_BY_SOLEMNITY:
+                        $this->Messages[] = sprintf(
+                            /**translators:
+                             * 1. Name of the Sunday
+                             * 2. Grade or rank of the liturgical event that replaces it
+                             * 3. Name of the liturgical event that replaces it
+                             * 4. Requested calendar year
+                             */
+                            _('The Sunday \'%1$s\' is replaced by the %2$s \'%3$s\' in the year %4$d.'),
+                            '<i>' . $litEvent->name . '</i>',
+                            $byEvent->grade->i18n($this->CalendarParams->Locale, false),
+                            '<i>' . $byEvent->name . '</i>',
+                            $this->CalendarParams->Year
+                        );
+                        break;
+                    case SettleOutcome::MEMORIAL_SUPPRESSED:
+                        $origin = $this->properOrigins[$action->byEventKey] ?? null;
+                        if (null !== $origin) {
+                            $this->Messages[] = sprintf(
+                                /**translators:
+                                 * 1. Requested calendar year
+                                 * 2. Grade or rank of suppressed liturgical event
+                                 * 3. Name of suppressed liturgical event
+                                 * 4. Grade or rank of the liturgical event being created
+                                 * 5. Name of the liturgical event being created
+                                 * 6. Indication of the mobile date for the liturgical event being created
+                                 * 7. Year from which the liturgical event has been added
+                                 * 8. Source of the information
+                                 */
+                                _('In the year %1$d, the %2$s \'%3$s\' has been suppressed by the %4$s \'%5$s\', added on %6$s since the year %7$d (%8$s).'),
+                                $this->CalendarParams->Year,
+                                $litEvent->grade->i18n($this->CalendarParams->Locale, false),
+                                '<i>' . $litEvent->name . '</i>',
+                                $byEvent->grade->i18n($this->CalendarParams->Locale, false),
+                                '<i>' . $byEvent->name . '</i>',
+                                $origin['dateStr'],
+                                $origin['sinceYear'],
+                                $origin['infoSource']
+                            );
+                            break;
+                        }
+                        $this->addSupersededMessage($litEvent, $byEvent);
+                        break;
+                    case SettleOutcome::WEEKDAY_REMOVED:
+                        // As for the memorials of the General Roman Calendar, a celebration on a weekday of Advent
+                        // before 17 December takes the psalter week of the weekday
+                        if ($this->Cal->inWeekdaysAdventBeforeDec17($date) && null !== $litEvent->psalter_week) {
+                            $this->Cal->setProperty($action->byEventKey, 'psalter_week', $litEvent->psalter_week);
+                        }
+                        $this->addSupersededMessage($litEvent, $byEvent);
+                        break;
+                    case SettleOutcome::FEAST_OF_THE_LORD_REPLACED_BY_SOLEMNITY:
+                        $this->addSupersededMessage($litEvent, $byEvent);
+                        break;
+                }
+
+                $this->Cal->removeLiturgicalEvent($action->eventKey);
+            }
+        }
+    }
+
+    /**
+     * Adds the message that a liturgical event is superseded by another one in the requested year.
+     *
+     * @param LiturgicalEvent $litEvent The superseded liturgical event.
+     * @param LiturgicalEvent $byEvent  The superseding liturgical event.
+     */
+    private function addSupersededMessage(LiturgicalEvent $litEvent, LiturgicalEvent $byEvent): void
+    {
+        $this->Messages[] = sprintf(
+            /**translators:
+             * 1. Grade or rank of the liturgical event that has been superseded
+             * 2. Name of the liturgical event that has been superseded
+             * 3. Grade or rank of the liturgical event that is superseding
+             * 4. Name of the liturgical event that is superseding
+             * 5. Requested calendar year
+             */
+            _('The %1$s \'%2$s\' is superseded by the %3$s \'%4$s\' in the year %5$d.'),
+            $litEvent->grade->i18n($this->CalendarParams->Locale, false),
+            '<i>' . $litEvent->name . '</i>',
+            $byEvent->grade->i18n($this->CalendarParams->Locale, false),
+            '<i>' . $byEvent->name . '</i>',
+            $this->CalendarParams->Year
+        );
     }
 
     /**

@@ -1961,8 +1961,22 @@ final class LiturgicalEventCollection
                         );
                     }
 
-                    //suppress warning messages for known situations, like the Octave of Easter
-                    if ($litEvent->grade !== LitGrade::HIGHER_SOLEMNITY) {
+                    if ($litEvent->only_where_applicable) {
+                        // A celebration kept only where it applies takes nothing away from another one:
+                        // its vigil gives way, and the other Solemnity is left as it is
+                        $this->liturgicalEvents->removeEvent($litEvent->event_key . '_vigil');
+                        $litEvent->has_vigil_mass = false;
+                        $litEvent->has_vesper_i   = false;
+                        $this->Messages[]         = '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> ' . sprintf(
+                            _('The Vigil Mass for the %1$s \'%2$s\' coincides with the %3$s \'%4$s\' in the year %5$d. This last Solemnity takes precedence, therefore it will maintain Vespers II and an evening Mass, while the first Solemnity will not have a Vigil Mass or Vespers I.'),
+                            $litEventGradeLcl,
+                            $litEvent->name,
+                            $coincidingEvent->grade_lcl,
+                            $coincidingEvent->event->name,
+                            $this->CalendarParams->Year
+                        );
+                    } elseif ($litEvent->grade !== LitGrade::HIGHER_SOLEMNITY) {
+                        //suppress warning messages for known situations, like the Octave of Easter
                         if ($this->coincidingLiturgicalEventTakesPrecedenceOverVigil($litEvent, $coincidingEvent)) {
                             $this->handleVigilLiturgicalEventCoincidence($litEvent, $litEventGradeLcl, $coincidingEvent, false);
                         } elseif ($this->vigilTakesPrecedenceOverCoincidingLiturgicalEvent($litEvent, $coincidingEvent)) {

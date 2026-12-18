@@ -1,0 +1,242 @@
+<?php
+
+declare(strict_types=1);
+
+namespace LiturgicalCalendar\Tests\Handlers;
+
+use LiturgicalCalendar\Api\Enum\JsonData;
+use LiturgicalCalendar\Api\Enum\LitGrade;
+use LiturgicalCalendar\Api\Handlers\CalendarHandler;
+use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
+use LiturgicalCalendar\Api\Http\Logs\LoggerFactory;
+use LiturgicalCalendar\Api\Router;
+use LiturgicalCalendar\Tests\Support\ShadowProjectRootTrait;
+use PHPUnit\Framework\Attributes\CoversClass;
+
+/**
+ * The celebrations of a wider region or of a nation obey the Table of Liturgical Days once all their rows are applied:
+ * every day such a layer touches is settled once, at the end (#1155, #1168, #1174).
+ *
+ * The calendars are built from a shadow copy of the project root. Its data is the real data, except that the
+ * Netherlands gain two rows for the Martyrs of Gorcum (a Feast on 9 July): in 2025 a later row lowers the Feast to a
+ * memorial, and from 2026 another moves it to 8 July. Both leave 9 July to St Augustine Zhao Rong and companions,
+ * which the Feast used to remove as soon as it was created (#1168).
+ */
+#[CoversClass(CalendarHandler::class)]
+final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
+{
+    use ShadowProjectRootTrait;
+
+    private static string $root = '';
+
+    /** @var array<string, mixed> */
+    private static array $savedServer = [];
+
+    public static function setUpBeforeClass(): void
+    {
+        parent::setUpBeforeClass();
+
+        // Pin the 'calendar' logger to the real logs/ folder before repointing the root
+        // (see WiderRegionLayerOrderTest::setUpBeforeClass()).
+        $realLogs = Router::$apiFilePath . 'logs';
+        if (!is_dir($realLogs)) {
+            mkdir($realLogs, 0755, true);
+        }
+        LoggerFactory::create('calendar', $realLogs, 30, false, true, false);
+
+        self::$root          = self::createShadowProjectRoot(Router::$apiFilePath, 'litcal-proper-precedence');
+        Router::$apiFilePath = self::$root . DIRECTORY_SEPARATOR;
+
+        $nlFile   = strtr(JsonData::NATIONAL_CALENDAR_FILE->path(), ['{nation}' => 'NL']);
+        $calendar = json_decode((string) file_get_contents($nlFile), true, 512, JSON_THROW_ON_ERROR);
+        if (!is_array($calendar) || !is_array($calendar['litcal'] ?? null)) {
+            throw new \RuntimeException("No litcal in {$nlFile}");
+        }
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'MartelarenGorcum', 'grade' => LitGrade::MEMORIAL->value],
+            'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 2025, 'until_year' => 2026],
+        ];
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'MartelarenGorcum', 'day' => 8, 'month' => 7],
+            'metadata'         => ['action' => 'moveEvent', 'since_year' => 2026, 'missal' => 'NL_1978', 'reason' => 'test'],
+        ];
+        // From 2027 Titus Brandsma is also created as a Feast on 8 July, where the Martyrs of Gorcum already are
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'Brandsma', 'color' => ['red'], 'grade' => LitGrade::FEAST->value, 'day' => 8, 'month' => 7, 'common' => ['Proper']],
+            'metadata'         => ['action' => 'createNew', 'since_year' => 2027],
+        ];
+        file_put_contents($nlFile, json_encode($calendar, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
+    }
+
+    public static function tearDownAfterClass(): void
+    {
+        if (self::$root !== '') {
+            self::removeTree(self::$root);
+            self::$root = '';
+        }
+        parent::tearDownAfterClass();
+    }
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        // Router::isLocalhost() bypasses the engine cache.
+        self::$savedServer      = $_SERVER;
+        $_SERVER['SERVER_NAME'] = 'localhost';
+    }
+
+    protected function tearDown(): void
+    {
+        $_SERVER = self::$savedServer;
+        parent::tearDown();
+    }
+
+    /** @return array{days:array<string,list<string>>,events:array<string,array<string,mixed>>,messages:list<string>} */
+    private function calendar(string $nation, int $year): array
+    {
+        $handler = new CalendarHandler(['nation', $nation, (string) $year]);
+        $handler->setAllowedReturnTypes([ReturnTypeParam::JSON]);
+        $response = $handler->handle(
+            $this->requestFor('GET', "/calendar/nation/{$nation}/{$year}", ['Accept' => 'application/json'])
+        );
+        self::assertSame(200, $response->getStatusCode());
+        $body = $this->decodeJsonBody($response);
+        self::assertIsArray($body['litcal'] ?? null);
+        self::assertIsArray($body['messages'] ?? null);
+
+        $days = $events = [];
+        foreach ($body['litcal'] as $event) {
+            self::assertIsArray($event);
+            self::assertIsString($event['event_key']);
+            self::assertIsString($event['date']);
+            $events[$event['event_key']]           = $event;
+            $days[substr($event['date'], 0, 10)][] = $event['event_key'];
+        }
+        /** @var list<string> $messages */
+        $messages = array_values(array_filter($body['messages'], 'is_string'));
+        return ['days' => $days, 'events' => $events, 'messages' => $messages];
+    }
+
+    /**
+     * @param list<string> $messages
+     */
+    private static function assertSomeMessageContains(array $messages, string ...$needles): void
+    {
+        foreach ($messages as $message) {
+            $plain = strip_tags($message);
+            if (array_all($needles, static fn (string $needle): bool => str_contains($plain, $needle))) {
+                self::assertTrue(true);
+                return;
+            }
+        }
+        self::fail('No message contains all of: ' . implode(' | ', $needles));
+    }
+
+    /** #1155: a new national Feast on a Sunday in Ordinary Time is omitted that year. */
+    public function testANationalFeastOnAnOrdinarySundayIsOmitted(): void
+    {
+        $calendar = $this->calendar('NL', 2023);
+
+        self::assertSame(['OrdSunday14'], array_values(array_filter(
+            $calendar['days']['2023-07-09'],
+            static fn (string $key): bool => !str_ends_with($key, '_vigil')
+        )));
+        self::assertArrayNotHasKey('MartelarenGorcum', $calendar['events']);
+        self::assertSomeMessageContains($calendar['messages'], 'is omitted in the year 2023', 'Sunday');
+    }
+
+    /** #1155: a patron that is a Feast is not reinstated on a Sunday in Ordinary Time. */
+    public function testAPatronThatIsAFeastIsNotReinstatedOnAnOrdinarySunday(): void
+    {
+        $calendar = $this->calendar('IT', 2026);
+
+        self::assertArrayNotHasKey('StFrancisAssisi', $calendar['events']);
+        self::assertContains('OrdSunday27', $calendar['days']['2026-10-04']);
+        // The calendar of Italy speaks Italian: "...it has not been reinstated"
+        self::assertSomeMessageContains($calendar['messages'], 'Francesco', 'non è stata reintegrata');
+    }
+
+    /** #1174: an obligatory national memorial takes the day of the weekday, as in the General Roman Calendar. */
+    public function testAnObligatoryNationalMemorialRemovesTheWeekday(): void
+    {
+        $calendar = $this->calendar('US', 2025);
+
+        self::assertSame(['KateriTekakwitha'], $calendar['days']['2025-07-14']);
+        self::assertArrayNotHasKey('OrdWeekday15Monday', $calendar['events']);
+        // Thanksgiving Day is created by a row, St Kateri comes from the Missal of the United States
+        self::assertSame(['ThanksgivingDay'], $calendar['days']['2025-11-27']);
+    }
+
+    /** #1174: a weekday of Advent before 17 December gives way to a national Feast, which takes its psalter week. */
+    public function testANationalFeastInAdventTakesTheWeekdayAndItsPsalterWeek(): void
+    {
+        $calendar = $this->calendar('CA', 2025);
+
+        self::assertSame(['OurLadyOfGuadalupe'], $calendar['days']['2024-12-12']);
+        self::assertSame(2, $calendar['events']['OurLadyOfGuadalupe']['psalter_week']);
+    }
+
+    /** #1174: the weekday stays beside a national optional memorial. */
+    public function testTheWeekdayStaysBesideANationalOptionalMemorial(): void
+    {
+        $calendar = $this->calendar('CA', 2025);
+
+        self::assertContains('BlDinaBelanger', $calendar['days']['2025-09-04']);
+        self::assertContains('OrdWeekday22Thursday', $calendar['days']['2025-09-04']);
+    }
+
+    /** Review Focus 1: a Solemnity kept only where it applies takes nothing from an Ordinary Sunday. */
+    public function testAFlaggedSolemnityOnAnOrdinarySundayLeavesTheSunday(): void
+    {
+        $calendar = $this->calendar('FR', 2025);
+
+        self::assertContains('OrdSunday30', $calendar['days']['2025-10-26']);
+        self::assertContains('DedicationUnknown', $calendar['days']['2025-10-26']);
+    }
+
+    /** Review Focus 2, #1168: a memorial impeded by a national Feast that a later row lowers is there at the end. */
+    public function testAMemorialComesBackWhenALaterRowLowersTheFeast(): void
+    {
+        $calendar = $this->calendar('NL', 2025);
+
+        self::assertContains('MartelarenGorcum', $calendar['days']['2025-07-09']);
+        self::assertSame(LitGrade::MEMORIAL->value, $calendar['events']['MartelarenGorcum']['grade']);
+        self::assertContains('StAugustineZhaoRong', $calendar['days']['2025-07-09']);
+        self::assertNotContains('OrdWeekday14Wednesday', $calendar['days']['2025-07-09']);
+    }
+
+    /** Review Focus 2, #1168: a memorial impeded by a national Feast that a later row moves away is there at the end. */
+    public function testAMemorialComesBackWhenALaterRowMovesTheFeast(): void
+    {
+        $calendar = $this->calendar('NL', 2026);
+
+        self::assertSame(['MartelarenGorcum'], $calendar['days']['2026-07-08']);
+        self::assertContains('StAugustineZhaoRong', $calendar['days']['2026-07-09']);
+        self::assertNotContains('MartelarenGorcum', $calendar['days']['2026-07-09']);
+    }
+
+    /** Review Focus 3: a privileged weekday of Advent stays beside a national memorial, reduced to a commemoration. */
+    public function testAPrivilegedWeekdayStaysBesideANationalMemorial(): void
+    {
+        $calendar = $this->calendar('NL', 2025);
+
+        self::assertContains('StPeterCanisius', $calendar['days']['2024-12-21']);
+        self::assertSame(LitGrade::COMMEMORATION->value, $calendar['events']['StPeterCanisius']['grade']);
+        self::assertContains('AdventWeekdayDec21', $calendar['days']['2024-12-21']);
+    }
+
+    /** #1155: "has been added" is said only of a celebration that was really added. */
+    public function testAFeastRefusedForACoincidenceIsNotSaidToHaveBeenAdded(): void
+    {
+        $calendar = $this->calendar('NL', 2027);
+
+        self::assertSame(['MartelarenGorcum'], $calendar['days']['2027-07-08']);
+        // The calendar of the Netherlands speaks Dutch: "has been added on" / "was not added to the calendar"
+        $added = array_filter(
+            $calendar['messages'],
+            static fn (string $message): bool => str_contains($message, 'Brandsma') && str_contains($message, 'is toegevoegd op') && str_contains($message, '2027')
+        );
+        self::assertCount(1, $added, 'Only the memorial of 27 July is added: ' . implode(' | ', $added));
+        self::assertSomeMessageContains($calendar['messages'], 'Brandsma', 'is niet toegevoegd aan de kalender op 8 juli');
+    }
+}

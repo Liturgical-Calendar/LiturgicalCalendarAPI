@@ -2284,36 +2284,6 @@
             "liturgical_season_lcl": "Okres zwykły"
         },
         {
-            "event_key": "OrdWeekday2Thursday",
-            "name": "Czwartek 2. Tygodnia Zwykłego",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "zielony"
-            ],
-            "grade": 0,
-            "grade_lcl": "dzień powszedni",
-            "grade_abbr": "t",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-01-19T00:00:00+00:00",
-            "year": 2023,
-            "month": 1,
-            "month_short": "sty",
-            "month_long": "stycznia",
-            "day": 19,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "czw.",
-            "day_of_the_week_long": "czwartek",
-            "liturgical_year": "ROK I",
-            "psalter_week": 2,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Okres zwykły"
-        },
-        {
             "event_key": "StJozefSebastianPelczar",
             "name": "Święty Józef Sebastian Pelczar, biskup",
             "color": [
@@ -4325,35 +4295,6 @@
             "day_of_the_week_iso8601": 5,
             "day_of_the_week_short": "pt.",
             "day_of_the_week_long": "piątek",
-            "psalter_week": 1,
-            "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Wielki Post"
-        },
-        {
-            "event_key": "LentWeekday1Saturday",
-            "name": "Sobota 1. Tygodnia Wielkiego Postu",
-            "color": [
-                "purple"
-            ],
-            "color_lcl": [
-                "fioletowy"
-            ],
-            "grade": 0,
-            "grade_lcl": "dzień powszedni",
-            "grade_abbr": "t",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-03-04T00:00:00+00:00",
-            "year": 2023,
-            "month": 3,
-            "month_short": "mar",
-            "month_long": "marca",
-            "day": 4,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "sob.",
-            "day_of_the_week_long": "sobota",
             "psalter_week": 1,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Wielki Post"
@@ -6468,35 +6409,6 @@
             "liturgical_season_lcl": "Wielkanoc"
         },
         {
-            "event_key": "EasterWeekday3Monday",
-            "name": "Poniedziałek 3. Tygodnia Wielkanocnego",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "biały"
-            ],
-            "grade": 0,
-            "grade_lcl": "dzień powszedni",
-            "grade_abbr": "t",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-04-24T00:00:00+00:00",
-            "year": 2023,
-            "month": 4,
-            "month_short": "kwi",
-            "month_long": "kwietnia",
-            "day": 24,
-            "day_of_the_week_iso8601": 1,
-            "day_of_the_week_short": "pon.",
-            "day_of_the_week_long": "poniedziałek",
-            "psalter_week": 3,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Wielkanoc"
-        },
-        {
             "event_key": "StAdalbert",
             "name": "Święty Wojciech, biskup i męczennik, główny patron Polski",
             "color": [
@@ -6965,35 +6877,6 @@
             "liturgical_season_lcl": "Wielkanoc"
         },
         {
-            "event_key": "EasterWeekday4Thursday",
-            "name": "Czwartek 4. Tygodnia Wielkanocnego",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "biały"
-            ],
-            "grade": 0,
-            "grade_lcl": "dzień powszedni",
-            "grade_abbr": "t",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-05-04T00:00:00+00:00",
-            "year": 2023,
-            "month": 5,
-            "month_short": "maj",
-            "month_long": "maja",
-            "day": 4,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "czw.",
-            "day_of_the_week_long": "czwartek",
-            "psalter_week": 4,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Wielkanoc"
-        },
-        {
             "event_key": "StFlorian",
             "name": "Święty Florian, męczennik",
             "color": [
@@ -7076,35 +6959,6 @@
             "day_of_the_week_iso8601": 5,
             "day_of_the_week_short": "pt.",
             "day_of_the_week_long": "piątek",
-            "psalter_week": 4,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Wielkanoc"
-        },
-        {
-            "event_key": "EasterWeekday4Saturday",
-            "name": "Sobota 4. Tygodnia Wielkanocnego",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "biały"
-            ],
-            "grade": 0,
-            "grade_lcl": "dzień powszedni",
-            "grade_abbr": "t",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-05-06T00:00:00+00:00",
-            "year": 2023,
-            "month": 5,
-            "month_short": "maj",
-            "month_long": "maja",
-            "day": 6,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "sob.",
-            "day_of_the_week_long": "sobota",
             "psalter_week": 4,
             "liturgical_season": "EASTER",
             "liturgical_season_lcl": "Wielkanoc"
@@ -7234,35 +7088,6 @@
             "is_vigil_mass": true,
             "is_vigil_for": "StStanislaus",
             "psalter_week": 0,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Wielkanoc"
-        },
-        {
-            "event_key": "EasterWeekday5Monday",
-            "name": "Poniedziałek 5. Tygodnia Wielkanocnego",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "biały"
-            ],
-            "grade": 0,
-            "grade_lcl": "dzień powszedni",
-            "grade_abbr": "t",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-05-08T00:00:00+00:00",
-            "year": 2023,
-            "month": 5,
-            "month_short": "maj",
-            "month_long": "maja",
-            "day": 8,
-            "day_of_the_week_iso8601": 1,
-            "day_of_the_week_short": "pon.",
-            "day_of_the_week_long": "poniedziałek",
-            "psalter_week": 1,
             "liturgical_season": "EASTER",
             "liturgical_season_lcl": "Wielkanoc"
         },
@@ -7664,35 +7489,6 @@
             "liturgical_season_lcl": "Wielkanoc"
         },
         {
-            "event_key": "EasterWeekday6Tuesday",
-            "name": "Wtorek 6. Tygodnia Wielkanocnego",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "biały"
-            ],
-            "grade": 0,
-            "grade_lcl": "dzień powszedni",
-            "grade_abbr": "t",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-05-16T00:00:00+00:00",
-            "year": 2023,
-            "month": 5,
-            "month_short": "maj",
-            "month_long": "maja",
-            "day": 16,
-            "day_of_the_week_iso8601": 2,
-            "day_of_the_week_short": "wt.",
-            "day_of_the_week_long": "wtorek",
-            "psalter_week": 2,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Wielkanoc"
-        },
-        {
             "event_key": "StAndrewBobola",
             "name": "Święty Andrzej Bobola, prezbiter i męczennik, patron Polski",
             "color": [
@@ -8053,35 +7849,6 @@
             "day_of_the_week_iso8601": 2,
             "day_of_the_week_short": "wt.",
             "day_of_the_week_long": "wtorek",
-            "psalter_week": 3,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Wielkanoc"
-        },
-        {
-            "event_key": "EasterWeekday7Wednesday",
-            "name": "środa 7. Tygodnia Wielkanocnego",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "biały"
-            ],
-            "grade": 0,
-            "grade_lcl": "dzień powszedni",
-            "grade_abbr": "t",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-05-24T00:00:00+00:00",
-            "year": 2023,
-            "month": 5,
-            "month_short": "maj",
-            "month_long": "maja",
-            "day": 24,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "śr.",
-            "day_of_the_week_long": "środa",
             "psalter_week": 3,
             "liturgical_season": "EASTER",
             "liturgical_season_lcl": "Wielkanoc"
@@ -9235,36 +9002,6 @@
             "day_of_the_week_short": "wt.",
             "day_of_the_week_long": "wtorek",
             "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Okres zwykły"
-        },
-        {
-            "event_key": "OrdWeekday10Wednesday",
-            "name": "środa 10. Tygodnia Zwykłego",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "zielony"
-            ],
-            "grade": 0,
-            "grade_lcl": "dzień powszedni",
-            "grade_abbr": "t",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-06-14T00:00:00+00:00",
-            "year": 2023,
-            "month": 6,
-            "month_short": "cze",
-            "month_long": "czerwca",
-            "day": 14,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "śr.",
-            "day_of_the_week_long": "środa",
-            "liturgical_year": "ROK I",
-            "psalter_week": 2,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Okres zwykły"
         },
@@ -10551,36 +10288,6 @@
             "liturgical_season_lcl": "Okres zwykły"
         },
         {
-            "event_key": "OrdWeekday13Thursday",
-            "name": "Czwartek 13. Tygodnia Zwykłego",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "zielony"
-            ],
-            "grade": 0,
-            "grade_lcl": "dzień powszedni",
-            "grade_abbr": "t",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-07-06T00:00:00+00:00",
-            "year": 2023,
-            "month": 7,
-            "month_short": "lip",
-            "month_long": "lipca",
-            "day": 6,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "czw.",
-            "day_of_the_week_long": "czwartek",
-            "liturgical_year": "ROK I",
-            "psalter_week": 1,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Okres zwykły"
-        },
-        {
             "event_key": "BlMariaTeresaLedochowska",
             "name": "Błogosławiona Maria Teresa Ledóchowska, dziewica",
             "color": [
@@ -10634,36 +10341,6 @@
             "day_of_the_week_iso8601": 5,
             "day_of_the_week_short": "pt.",
             "day_of_the_week_long": "piątek",
-            "liturgical_year": "ROK I",
-            "psalter_week": 1,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Okres zwykły"
-        },
-        {
-            "event_key": "OrdWeekday13Saturday",
-            "name": "Sobota 13. Tygodnia Zwykłego",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "zielony"
-            ],
-            "grade": 0,
-            "grade_lcl": "dzień powszedni",
-            "grade_abbr": "t",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-07-08T00:00:00+00:00",
-            "year": 2023,
-            "month": 7,
-            "month_short": "lip",
-            "month_long": "lipca",
-            "day": 8,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "sob.",
-            "day_of_the_week_long": "sobota",
             "liturgical_year": "ROK I",
             "psalter_week": 1,
             "liturgical_season": "ORDINARY_TIME",
@@ -10825,36 +10502,6 @@
             "liturgical_season_lcl": "Okres zwykły"
         },
         {
-            "event_key": "OrdWeekday14Wednesday",
-            "name": "środa 14. Tygodnia Zwykłego",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "zielony"
-            ],
-            "grade": 0,
-            "grade_lcl": "dzień powszedni",
-            "grade_abbr": "t",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-07-12T00:00:00+00:00",
-            "year": 2023,
-            "month": 7,
-            "month_short": "lip",
-            "month_long": "lipca",
-            "day": 12,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "śr.",
-            "day_of_the_week_long": "środa",
-            "liturgical_year": "ROK I",
-            "psalter_week": 2,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Okres zwykły"
-        },
-        {
             "event_key": "StBrunoQuerfurt",
             "name": "Święty Brunon Bonifacy z Kwerfurtu, biskup i męczennik",
             "color": [
@@ -10880,36 +10527,6 @@
             "day_of_the_week_short": "śr.",
             "day_of_the_week_long": "środa",
             "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Okres zwykły"
-        },
-        {
-            "event_key": "OrdWeekday14Thursday",
-            "name": "Czwartek 14. Tygodnia Zwykłego",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "zielony"
-            ],
-            "grade": 0,
-            "grade_lcl": "dzień powszedni",
-            "grade_abbr": "t",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-07-13T00:00:00+00:00",
-            "year": 2023,
-            "month": 7,
-            "month_short": "lip",
-            "month_long": "lipca",
-            "day": 13,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "czw.",
-            "day_of_the_week_long": "czwartek",
-            "liturgical_year": "ROK I",
-            "psalter_week": 2,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Okres zwykły"
         },
@@ -11438,40 +11055,6 @@
             "liturgical_season_lcl": "Okres zwykły"
         },
         {
-            "event_key": "StBridget_vigil",
-            "name": "Święta Brygida, zakonnica, patronka Europy Msza wigilijna",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "biały"
-            ],
-            "grade": 4,
-            "grade_lcl": "ŚWIĘTO",
-            "grade_abbr": "Ś",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Właściwy",
-            "type": "fixed",
-            "date": "2023-07-22T00:00:00+00:00",
-            "year": 2023,
-            "month": 7,
-            "month_short": "lip",
-            "month_long": "lipca",
-            "day": 22,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "sob.",
-            "day_of_the_week_long": "sobota",
-            "liturgical_year": "ROK A",
-            "is_vigil_mass": true,
-            "is_vigil_for": "StBridget",
-            "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Okres zwykły"
-        },
-        {
             "event_key": "OrdSunday16_vigil",
             "name": "XVI Niedziela Zwykła Msza wigilijna",
             "color": [
@@ -11504,41 +11087,6 @@
             "liturgical_season_lcl": "Okres zwykły"
         },
         {
-            "event_key": "StBridget",
-            "name": "Święta Brygida, zakonnica, patronka Europy",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "biały"
-            ],
-            "grade": 4,
-            "grade_lcl": "ŚWIĘTO",
-            "grade_abbr": "Ś",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Właściwy",
-            "type": "fixed",
-            "date": "2023-07-23T00:00:00+00:00",
-            "year": 2023,
-            "month": 7,
-            "month_short": "lip",
-            "month_long": "lipca",
-            "day": 23,
-            "day_of_the_week_iso8601": 7,
-            "day_of_the_week_short": "niedz.",
-            "day_of_the_week_long": "niedziela",
-            "liturgical_year": "ROK A",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
-            "has_vesper_ii": true,
-            "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Okres zwykły"
-        },
-        {
             "event_key": "OrdSunday16",
             "name": "XVI Niedziela Zwykła",
             "color": [
@@ -11567,36 +11115,6 @@
             "has_vigil_mass": true,
             "has_vesper_i": true,
             "has_vesper_ii": true,
-            "psalter_week": 4,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Okres zwykły"
-        },
-        {
-            "event_key": "OrdWeekday16Monday",
-            "name": "Poniedziałek 16. Tygodnia Zwykłego",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "zielony"
-            ],
-            "grade": 0,
-            "grade_lcl": "dzień powszedni",
-            "grade_abbr": "t",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-07-24T00:00:00+00:00",
-            "year": 2023,
-            "month": 7,
-            "month_short": "lip",
-            "month_long": "lipca",
-            "day": 24,
-            "day_of_the_week_iso8601": 1,
-            "day_of_the_week_short": "pon.",
-            "day_of_the_week_long": "poniedziałek",
-            "liturgical_year": "ROK I",
             "psalter_week": 4,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Okres zwykły"
@@ -12383,36 +11901,6 @@
             "liturgical_season_lcl": "Okres zwykły"
         },
         {
-            "event_key": "OrdWeekday18Wednesday",
-            "name": "środa 18. Tygodnia Zwykłego",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "zielony"
-            ],
-            "grade": 0,
-            "grade_lcl": "dzień powszedni",
-            "grade_abbr": "t",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-08-09T00:00:00+00:00",
-            "year": 2023,
-            "month": 8,
-            "month_short": "sie",
-            "month_long": "sierpnia",
-            "day": 9,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "śr.",
-            "day_of_the_week_long": "środa",
-            "liturgical_year": "ROK I",
-            "psalter_week": 2,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Okres zwykły"
-        },
-        {
             "event_key": "StEdithStein",
             "name": "Święta Teresa Benedykta od Krzyża (Edyta Stein), dziewica i męczennica, patronka Europy",
             "color": [
@@ -12829,36 +12317,6 @@
             "day_of_the_week_iso8601": 3,
             "day_of_the_week_short": "śr.",
             "day_of_the_week_long": "środa",
-            "psalter_week": 3,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Okres zwykły"
-        },
-        {
-            "event_key": "OrdWeekday19Thursday",
-            "name": "Czwartek 19. Tygodnia Zwykłego",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "zielony"
-            ],
-            "grade": 0,
-            "grade_lcl": "dzień powszedni",
-            "grade_abbr": "t",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-08-17T00:00:00+00:00",
-            "year": 2023,
-            "month": 8,
-            "month_short": "sie",
-            "month_long": "sierpnia",
-            "day": 17,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "czw.",
-            "day_of_the_week_long": "czwartek",
-            "liturgical_year": "ROK I",
             "psalter_week": 3,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Okres zwykły"
@@ -13356,36 +12814,6 @@
             "is_vigil_mass": true,
             "is_vigil_for": "OurLadyOfCzestochowa",
             "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Okres zwykły"
-        },
-        {
-            "event_key": "OrdWeekday20Saturday",
-            "name": "Sobota 20. Tygodnia Zwykłego",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "zielony"
-            ],
-            "grade": 0,
-            "grade_lcl": "dzień powszedni",
-            "grade_abbr": "t",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-08-26T00:00:00+00:00",
-            "year": 2023,
-            "month": 8,
-            "month_short": "sie",
-            "month_long": "sierpnia",
-            "day": 26,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "sob.",
-            "day_of_the_week_long": "sobota",
-            "liturgical_year": "ROK I",
-            "psalter_week": 4,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Okres zwykły"
         },
@@ -14417,36 +13845,6 @@
             "liturgical_season_lcl": "Okres zwykły"
         },
         {
-            "event_key": "OrdWeekday24Monday",
-            "name": "Poniedziałek 24. Tygodnia Zwykłego",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "zielony"
-            ],
-            "grade": 0,
-            "grade_lcl": "dzień powszedni",
-            "grade_abbr": "t",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-09-18T00:00:00+00:00",
-            "year": 2023,
-            "month": 9,
-            "month_short": "wrz",
-            "month_long": "września",
-            "day": 18,
-            "day_of_the_week_iso8601": 1,
-            "day_of_the_week_short": "pon.",
-            "day_of_the_week_long": "poniedziałek",
-            "liturgical_year": "ROK I",
-            "psalter_week": 4,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Okres zwykły"
-        },
-        {
             "event_key": "StStanislausKostka",
             "name": "Święty Stanisław Kostka, zakonnik, patron Polski",
             "color": [
@@ -14882,36 +14280,6 @@
             "liturgical_season_lcl": "Okres zwykły"
         },
         {
-            "event_key": "OrdWeekday25Thursday",
-            "name": "Czwartek 25. Tygodnia Zwykłego",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "zielony"
-            ],
-            "grade": 0,
-            "grade_lcl": "dzień powszedni",
-            "grade_abbr": "t",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-09-28T00:00:00+00:00",
-            "year": 2023,
-            "month": 9,
-            "month_short": "wrz",
-            "month_long": "września",
-            "day": 28,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "czw.",
-            "day_of_the_week_long": "czwartek",
-            "liturgical_year": "ROK I",
-            "psalter_week": 1,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Okres zwykły"
-        },
-        {
             "event_key": "StWenceslaus",
             "name": "Święty Wacław, męczennik",
             "color": [
@@ -15158,36 +14526,6 @@
             "day_of_the_week_short": "śr.",
             "day_of_the_week_long": "środa",
             "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Okres zwykły"
-        },
-        {
-            "event_key": "OrdWeekday26Thursday",
-            "name": "Czwartek 26. Tygodnia Zwykłego",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "zielony"
-            ],
-            "grade": 0,
-            "grade_lcl": "dzień powszedni",
-            "grade_abbr": "t",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-10-05T00:00:00+00:00",
-            "year": 2023,
-            "month": 10,
-            "month_short": "paź",
-            "month_long": "października",
-            "day": 5,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "czw.",
-            "day_of_the_week_long": "czwartek",
-            "liturgical_year": "ROK I",
-            "psalter_week": 2,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Okres zwykły"
         },
@@ -15624,36 +14962,6 @@
             "liturgical_season_lcl": "Okres zwykły"
         },
         {
-            "event_key": "OrdWeekday27Friday",
-            "name": "Piątek 27. Tygodnia Zwykłego",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "zielony"
-            ],
-            "grade": 0,
-            "grade_lcl": "dzień powszedni",
-            "grade_abbr": "t",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-10-13T00:00:00+00:00",
-            "year": 2023,
-            "month": 10,
-            "month_short": "paź",
-            "month_long": "października",
-            "day": 13,
-            "day_of_the_week_iso8601": 5,
-            "day_of_the_week_short": "pt.",
-            "day_of_the_week_long": "piątek",
-            "liturgical_year": "ROK I",
-            "psalter_week": 3,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Okres zwykły"
-        },
-        {
             "event_key": "BlHonoratKozminski",
             "name": "Błogosławiony Honorat Koźmiński, prezbiter",
             "color": [
@@ -15874,36 +15182,6 @@
             "liturgical_season_lcl": "Okres zwykły"
         },
         {
-            "event_key": "OrdWeekday28Monday",
-            "name": "Poniedziałek 28. Tygodnia Zwykłego",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "zielony"
-            ],
-            "grade": 0,
-            "grade_lcl": "dzień powszedni",
-            "grade_abbr": "t",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-10-16T00:00:00+00:00",
-            "year": 2023,
-            "month": 10,
-            "month_short": "paź",
-            "month_long": "października",
-            "day": 16,
-            "day_of_the_week_iso8601": 1,
-            "day_of_the_week_short": "pon.",
-            "day_of_the_week_long": "poniedziałek",
-            "liturgical_year": "ROK I",
-            "psalter_week": 4,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Okres zwykły"
-        },
-        {
             "event_key": "StHedwig",
             "name": "Święta Jadwiga Śląska",
             "color": [
@@ -16087,36 +15365,6 @@
             "day_of_the_week_iso8601": 4,
             "day_of_the_week_short": "czw.",
             "day_of_the_week_long": "czwartek",
-            "psalter_week": 4,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Okres zwykły"
-        },
-        {
-            "event_key": "OrdWeekday28Friday",
-            "name": "Piątek 28. Tygodnia Zwykłego",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "zielony"
-            ],
-            "grade": 0,
-            "grade_lcl": "dzień powszedni",
-            "grade_abbr": "t",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-10-20T00:00:00+00:00",
-            "year": 2023,
-            "month": 10,
-            "month_short": "paź",
-            "month_long": "października",
-            "day": 20,
-            "day_of_the_week_iso8601": 5,
-            "day_of_the_week_short": "pt.",
-            "day_of_the_week_long": "piątek",
-            "liturgical_year": "ROK I",
             "psalter_week": 4,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Okres zwykły"
@@ -17261,36 +16509,6 @@
             "liturgical_season_lcl": "Okres zwykły"
         },
         {
-            "event_key": "OrdWeekday32Monday",
-            "name": "Poniedziałek 32. Tygodnia Zwykłego",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "zielony"
-            ],
-            "grade": 0,
-            "grade_lcl": "dzień powszedni",
-            "grade_abbr": "t",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-11-13T00:00:00+00:00",
-            "year": 2023,
-            "month": 11,
-            "month_short": "lis",
-            "month_long": "listopada",
-            "day": 13,
-            "day_of_the_week_iso8601": 1,
-            "day_of_the_week_short": "pon.",
-            "day_of_the_week_long": "poniedziałek",
-            "liturgical_year": "ROK I",
-            "psalter_week": 4,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Okres zwykły"
-        },
-        {
             "event_key": "FirstMartyrsPoland",
             "name": "Święci Benedykt, Jan, Mateusz, Izaak i Krystyn, pierwsi męczennicy Polski",
             "color": [
@@ -17567,36 +16785,6 @@
             "liturgical_season_lcl": "Okres zwykły"
         },
         {
-            "event_key": "OrdWeekday32Saturday",
-            "name": "Sobota 32. Tygodnia Zwykłego",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "zielony"
-            ],
-            "grade": 0,
-            "grade_lcl": "dzień powszedni",
-            "grade_abbr": "t",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-11-18T00:00:00+00:00",
-            "year": 2023,
-            "month": 11,
-            "month_short": "lis",
-            "month_long": "listopada",
-            "day": 18,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "sob.",
-            "day_of_the_week_long": "sobota",
-            "liturgical_year": "ROK I",
-            "psalter_week": 4,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Okres zwykły"
-        },
-        {
             "event_key": "BlKarolinaKozka",
             "name": "Błogosławiona Karolina Kózkówna, dziewica i męczennica",
             "color": [
@@ -17686,36 +16874,6 @@
             "has_vigil_mass": true,
             "has_vesper_i": true,
             "has_vesper_ii": true,
-            "psalter_week": 1,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Okres zwykły"
-        },
-        {
-            "event_key": "OrdWeekday33Monday",
-            "name": "Poniedziałek 33. Tygodnia Zwykłego",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "zielony"
-            ],
-            "grade": 0,
-            "grade_lcl": "dzień powszedni",
-            "grade_abbr": "t",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-11-20T00:00:00+00:00",
-            "year": 2023,
-            "month": 11,
-            "month_short": "lis",
-            "month_long": "listopada",
-            "day": 20,
-            "day_of_the_week_iso8601": 1,
-            "day_of_the_week_short": "pon.",
-            "day_of_the_week_long": "poniedziałek",
-            "liturgical_year": "ROK I",
             "psalter_week": 1,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Okres zwykły"
@@ -19180,12 +18338,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StBridget",
-                "date": "2023-07-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StCatherineSiena",
                 "date": "2023-04-29T00:00:00+00:00",
                 "timezone_type": 3,
@@ -19243,7 +18395,6 @@
             "StMaryMagdalene",
             "StBenedict",
             "StsCyrilMethodius",
-            "StBridget",
             "StCatherineSiena",
             "StEdithStein",
             "StCasimir",
@@ -19926,6 +19077,156 @@
                 "timezone": "UTC"
             },
             {
+                "event_key": "OrdWeekday2Wednesday",
+                "date": "2022-01-19T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "FridayAfterAshWednesday",
+                "date": "2022-03-04T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday3Wednesday",
+                "date": "2022-05-04T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday3Friday",
+                "date": "2022-05-06T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday4Monday",
+                "date": "2022-05-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday5Monday",
+                "date": "2023-05-08T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday6Tuesday",
+                "date": "2023-05-16T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday10Wednesday",
+                "date": "2023-06-14T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday11Tuesday",
+                "date": "2022-06-14T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday14Wednesday",
+                "date": "2023-07-12T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday14Friday",
+                "date": "2022-07-08T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday15Tuesday",
+                "date": "2022-07-12T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday15Wednesday",
+                "date": "2022-07-13T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday15Saturday",
+                "date": "2022-07-16T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday16Saturday",
+                "date": "2022-07-23T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday19Tuesday",
+                "date": "2022-08-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday20Wednesday",
+                "date": "2022-08-17T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday21Friday",
+                "date": "2022-08-26T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StStanislausKostka",
+                "date": "2022-09-18T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday26Wednesday",
+                "date": "2022-09-28T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday27Wednesday",
+                "date": "2022-10-05T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday28Thursday",
+                "date": "2022-10-13T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday29Thursday",
+                "date": "2022-10-20T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday29Saturday",
+                "date": "2022-10-22T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday33Friday",
+                "date": "2022-11-18T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "ChairStPeter",
                 "date": "2023-02-22T00:00:00+00:00",
                 "timezone_type": 3,
@@ -20104,6 +19405,138 @@
                 "date": "2023-07-09T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday2Thursday",
+                "date": "2023-01-19T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "LentWeekday1Saturday",
+                "date": "2023-03-04T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday3Monday",
+                "date": "2023-04-24T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday4Thursday",
+                "date": "2023-05-04T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday4Saturday",
+                "date": "2023-05-06T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday7Wednesday",
+                "date": "2023-05-24T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday13Thursday",
+                "date": "2023-07-06T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday13Saturday",
+                "date": "2023-07-08T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday14Thursday",
+                "date": "2023-07-13T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday16Monday",
+                "date": "2023-07-24T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday18Wednesday",
+                "date": "2023-08-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday19Thursday",
+                "date": "2023-08-17T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday20Saturday",
+                "date": "2023-08-26T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday24Monday",
+                "date": "2023-09-18T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday25Thursday",
+                "date": "2023-09-28T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday26Thursday",
+                "date": "2023-10-05T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday27Friday",
+                "date": "2023-10-13T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday28Monday",
+                "date": "2023-10-16T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday28Friday",
+                "date": "2023-10-20T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday32Monday",
+                "date": "2023-11-13T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday32Saturday",
+                "date": "2023-11-18T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday33Monday",
+                "date": "2023-11-20T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "suppressed_events_keys": [
@@ -20138,6 +19571,31 @@
             "StDamasusIPope",
             "StRitaCascia",
             "StMarkEvangelist",
+            "OrdWeekday2Wednesday",
+            "FridayAfterAshWednesday",
+            "EasterWeekday3Wednesday",
+            "EasterWeekday3Friday",
+            "EasterWeekday4Monday",
+            "EasterWeekday5Monday",
+            "EasterWeekday6Tuesday",
+            "OrdWeekday10Wednesday",
+            "OrdWeekday11Tuesday",
+            "OrdWeekday14Wednesday",
+            "OrdWeekday14Friday",
+            "OrdWeekday15Tuesday",
+            "OrdWeekday15Wednesday",
+            "OrdWeekday15Saturday",
+            "OrdWeekday16Saturday",
+            "OrdWeekday19Tuesday",
+            "OrdWeekday20Wednesday",
+            "OrdWeekday21Friday",
+            "StStanislausKostka",
+            "OrdWeekday26Wednesday",
+            "OrdWeekday27Wednesday",
+            "OrdWeekday28Thursday",
+            "OrdWeekday29Thursday",
+            "OrdWeekday29Saturday",
+            "OrdWeekday33Friday",
             "ChairStPeter",
             "StMatthiasAp",
             "StAgatha",
@@ -20167,7 +19625,29 @@
             "StSylvesterIPope",
             "StAdalbert",
             "StChristopherMagallanes",
-            "StAugustineZhaoRong"
+            "StAugustineZhaoRong",
+            "OrdWeekday2Thursday",
+            "LentWeekday1Saturday",
+            "EasterWeekday3Monday",
+            "EasterWeekday4Thursday",
+            "EasterWeekday4Saturday",
+            "EasterWeekday7Wednesday",
+            "OrdWeekday13Thursday",
+            "OrdWeekday13Saturday",
+            "OrdWeekday14Thursday",
+            "OrdWeekday16Monday",
+            "OrdWeekday18Wednesday",
+            "OrdWeekday19Thursday",
+            "OrdWeekday20Saturday",
+            "OrdWeekday24Monday",
+            "OrdWeekday25Thursday",
+            "OrdWeekday26Thursday",
+            "OrdWeekday27Friday",
+            "OrdWeekday28Monday",
+            "OrdWeekday28Friday",
+            "OrdWeekday32Monday",
+            "OrdWeekday32Saturday",
+            "OrdWeekday33Monday"
         ],
         "reinstated_events": [
             {
@@ -20332,6 +19812,31 @@
         "Wspomnienie 'Błogosławiona Karolina Kózkówna, dziewica i męczennica' zostało dodane 18 listopada od roku 1989 (unknown #createNewRegionalOrNationalLiturgicalEvent), dotyczy roku 2022.",
         "Wspomnienie 'Święty Rafał Kalinowski, prezbiter' nie został dodany do kalendarza 20 listopada, ponieważ koliduje z istniejącym wydarzeniem liturgicznym w roku 2022.",
         "wspomnienie dowolne 'Święta Barbara, dziewica i męczennica' nie został dodany do kalendarza 4 grudnia, ponieważ koliduje z istniejącym wydarzeniem liturgicznym w roku 2022.",
+        "dzień powszedni '<i>środa 2. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Święty Józef Sebastian Pelczar, biskup</i>' w roku 2022.",
+        "dzień powszedni '<i>Piątek po Środzie Popielcowej</i>' jest zastąpione przez ŚWIĘTO '<i>Święty Kazimierz, królewicz</i>' w roku 2022.",
+        "dzień powszedni '<i>środa 3. Tygodnia Wielkanocnego</i>' jest zastąpione przez Wspomnienie '<i>Święty Florian, męczennik</i>' w roku 2022.",
+        "dzień powszedni '<i>Piątek 3. Tygodnia Wielkanocnego</i>' jest zastąpione przez ŚWIĘTO '<i>Święci Apostołowie Filip i Jakub</i>' w roku 2022.",
+        "dzień powszedni '<i>Poniedziałek 4. Tygodnia Wielkanocnego</i>' jest zastąpione przez UROCZYSTOŚĆ '<i>Święty Stanisław, biskup i męczennik, główny patron Polski</i>' w roku 2022.",
+        "dzień powszedni '<i>Poniedziałek 5. Tygodnia Wielkanocnego</i>' jest zastąpione przez ŚWIĘTO '<i>Święty Andrzej Bobola, prezbiter i męczennik, patron Polski</i>' w roku 2022.",
+        "dzień powszedni '<i>Wtorek 6. Tygodnia Wielkanocnego</i>' jest zastąpione przez Wspomnienie '<i>Najświętsza Maryja Panna, Wspomożycielka Wiernych</i>' w roku 2022.",
+        "dzień powszedni '<i>środa 10. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Święta Jadwiga Królowa</i>' w roku 2022.",
+        "dzień powszedni '<i>Wtorek 11. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Błogosławiony Michał Kozal, biskup i męczennik</i>' w roku 2022.",
+        "dzień powszedni '<i>środa 14. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Błogosławiona Maria Teresa Ledóchowska, dziewica</i>' w roku 2022.",
+        "dzień powszedni '<i>Piątek 14. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Święty Jan z Dukli, prezbiter</i>' w roku 2022.",
+        "dzień powszedni '<i>Wtorek 15. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Święty Brunon Bonifacy z Kwerfurtu, biskup i męczennik</i>' w roku 2022.",
+        "dzień powszedni '<i>środa 15. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Święci Andrzej Świerad i Benedykt, pustelnicy</i>' w roku 2022.",
+        "dzień powszedni '<i>Sobota 15. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Najświętsza Maryja Panna z Góry Karmel</i>' w roku 2022.",
+        "dzień powszedni '<i>Sobota 16. Tygodnia Zwykłego</i>' jest zastąpione przez ŚWIĘTO '<i>Święta Brygida, zakonnica, patronka Europy</i>' w roku 2022.",
+        "dzień powszedni '<i>Wtorek 19. Tygodnia Zwykłego</i>' jest zastąpione przez ŚWIĘTO '<i>Święta Teresa Benedykta od Krzyża (Edyta Stein), dziewica i męczennica, patronka Europy</i>' w roku 2022.",
+        "dzień powszedni '<i>środa 20. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Święty Jacek, prezbiter</i>' w roku 2022.",
+        "dzień powszedni '<i>Piątek 21. Tygodnia Zwykłego</i>' jest zastąpione przez UROCZYSTOŚĆ '<i>Najświętsza Maryja Panna Częstochowska</i>' w roku 2022.",
+        "The ŚWIĘTO '<i>Święty Stanisław Kostka, zakonnik, patron Polski</i>' is omitted in the year 2022, because it falls on the Sunday '<i>XXV Niedziela Zwykła</i>'.",
+        "dzień powszedni '<i>środa 26. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Święty Wacław, męczennik</i>' w roku 2022.",
+        "dzień powszedni '<i>środa 27. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Święta Faustyna Kowalska, dziewica</i>' w roku 2022.",
+        "dzień powszedni '<i>Czwartek 28. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Błogosławiony Honorat Koźmiński, prezbiter</i>' w roku 2022.",
+        "dzień powszedni '<i>Czwartek 29. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Święty Jan Kanty, prezbiter</i>' w roku 2022.",
+        "dzień powszedni '<i>Sobota 29. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Święty Jan Paweł II, papież</i>' w roku 2022.",
+        "dzień powszedni '<i>Piątek 33. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Błogosławiona Karolina Kózkówna, dziewica i męczennica</i>' w roku 2022.",
         "Uroczystość 'Święty Józef, Oblubieniec Najświętszej Maryi Panny' przypada na IV Niedziela Wielkiego Postu w roku 2023, świętowanie zostało przeniesione na następny poniedziałek (20 marca) zgodnie z <a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1990/notitiae-26-(1990)/Notitiae-284-285-1990.pdf\" target=\"_blank\">Dekret Dykasterii ds. Kultu Bożego i Dyscypliny Sakramentów</a>.",
         "W 2012 roku papież Benedykt XVI upoważnił Konferencje Episkopatów do wprowadzenia Święta Naszego Pana Jezusa Chrystusa Najwyższego i Wiecznego Kapłana w swoich kalendarzach liturgicznych na czwartek po Pięćdziesiątnicy: dotyczy kalendarza 'PL' w roku '2023' (<a href=\"https://notitiae.ipsissima-verba.org/pdf/notitiae-2012-335-368.pdf\" target=\"_blank\">notitiae-2012-335-368.pdf</a>).",
         "'XVIII Niedziela Zwykła' jest zastąpiony przez ŚWIĘTO PAŃSKIE 'Przemienienie Pańskie' w roku 2023.",
@@ -20414,7 +19919,7 @@
         "'<i>Święty Ireneusz, biskup i męczennik</i>' został ogłoszony Doktorem Kościoła od roku 2022, obowiązujące w roku 2023 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2022/01/21/0048/00099.html\" target=\"_blank\">Dekret Dykasterii ds. Kultu Bożego i Dyscypliny Sakramentów</a>).",
         "Znaleziono Mszały dla regionu Polska: PL_1986.",
         "Nie znaleziono pliku danych sanctorale dla Mszał rzymski dla diecezji polskich, wyd. 1986",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> ŚWIĘTO 'Święta Brygida, zakonnica, patronka Europy', zwykle obchodzony 23 lipca, został zniesiony przez Niedziela 'XVI Niedziela Zwykła' w roku 2023, jednak z racji podniesienia do rangi uroczystości patronalnej dla Kalendarza PL, został przywrócony.",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> ŚWIĘTO 'Święta Brygida, zakonnica, patronka Europy', zwykle obchodzony 23 lipca, został zniesiony przez Niedziela 'XVI Niedziela Zwykła' w roku 2023, i mimo że miałby być podniesiony do rangi uroczystości patronalnej dla Kalendarza PL, nie został przywrócony.",
         "Wspomnienie 'Święty Józef Sebastian Pelczar, biskup' zostało dodane 19 stycznia od roku 2006 (unknown #createNewRegionalOrNationalLiturgicalEvent), dotyczy roku 2023.",
         "wspomnienie dowolne 'Święty Wincenty Pallotti, prezbiter' nie został dodany do kalendarza 22 stycznia, ponieważ koliduje z istniejącym wydarzeniem liturgicznym w roku 2023.",
         "Stopień wspomnienie 'Święty Kazimierz, królewicz' został zmieniony na 'ŚWIĘTO' w kalendarzu narodowym 'PL' od roku 1975 (source unknown #handleNationalCalendarEvents), dotyczy roku 2023.",
@@ -20422,8 +19927,6 @@
         "UROCZYSTOŚĆ 'Najświętsza Maryja Panna, Królowa Polski, główna patronka Polski' zostało dodane 3 maja od roku 2015 (unknown #createNewRegionalOrNationalLiturgicalEvent), dotyczy roku 2023.",
         "wspomnienie dowolne 'Święty Jerzy, męczennik' został przeniesiony z 23 kwietnia na 24 kwietnia od roku 1972 w kalendarzu narodowym 'PL', obowiązujące w roku 2023.",
         "Wydarzenie liturgiczne 'StAdalbert' zostało przeniesione z 23 kwietnia do 24 kwietnia z powodu zasad warunkowych w roku 2023.",
-        "W roku 2023, wspomnienie dowolne '<i>Święty Fidelis z Sigmaringen, prezbiter i męczennik</i>' został zniesiony przez UROCZYSTOŚĆ '<i>Święty Wojciech, biskup i męczennik, główny patron Polski</i>', dodany dnia 24 kwietnia od roku 1991 (unknown #createNewRegionalOrNationalLiturgicalEvent).",
-        "W roku 2023, wspomnienie dowolne '<i>Święty Jerzy, męczennik</i>' został zniesiony przez UROCZYSTOŚĆ '<i>Święty Wojciech, biskup i męczennik, główny patron Polski</i>', dodany dnia 24 kwietnia od roku 1991 (unknown #createNewRegionalOrNationalLiturgicalEvent).",
         "UROCZYSTOŚĆ 'Święty Wojciech, biskup i męczennik, główny patron Polski' zostało dodane 24 kwietnia od roku 1991 (unknown #createNewRegionalOrNationalLiturgicalEvent), dotyczy roku 2023.",
         "UROCZYSTOŚĆ 'Święty Stanisław, biskup i męczennik, główny patron Polski' zostało dodane 8 maja od roku 1991 (unknown #createNewRegionalOrNationalLiturgicalEvent), dotyczy roku 2023.",
         "Wspomnienie 'Święty Florian, męczennik' zostało dodane 4 maja od roku 1975 (unknown #createNewRegionalOrNationalLiturgicalEvent), dotyczy roku 2023.",
@@ -20477,6 +19980,34 @@
         "Przeniesienie wspomnienie dowolne '<i>Rocznica poświęcenia rzymskich bazylik Świętych Apostołów Piotra i Pawła</i>' z 18 listopada do 16 listopada zgodnie z Mszał rzymski dla diecezji polskich, wyd. 1986, by zrobić miejsce dla '<i>Błogosławiona Karolina Kózkówna, dziewica i męczennica</i>': dotyczy roku 2023.",
         "Wspomnienie 'Błogosławiona Karolina Kózkówna, dziewica i męczennica' zostało dodane 18 listopada od roku 1989 (unknown #createNewRegionalOrNationalLiturgicalEvent), dotyczy roku 2023.",
         "Wspomnienie 'Święty Rafał Kalinowski, prezbiter' zostało dodane 20 listopada od roku 1984 (unknown #createNewRegionalOrNationalLiturgicalEvent), dotyczy roku 2023.",
-        "wspomnienie dowolne 'Święta Barbara, dziewica i męczennica' zostało dodane 4 grudnia od roku 1975 (unknown #createNewRegionalOrNationalLiturgicalEvent), dotyczy roku 2023."
+        "wspomnienie dowolne 'Święta Barbara, dziewica i męczennica' zostało dodane 4 grudnia od roku 1975 (unknown #createNewRegionalOrNationalLiturgicalEvent), dotyczy roku 2023.",
+        "dzień powszedni '<i>Czwartek 2. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Święty Józef Sebastian Pelczar, biskup</i>' w roku 2023.",
+        "dzień powszedni '<i>Sobota 1. Tygodnia Wielkiego Postu</i>' jest zastąpione przez ŚWIĘTO '<i>Święty Kazimierz, królewicz</i>' w roku 2023.",
+        "W roku 2023, wspomnienie dowolne '<i>Święty Fidelis z Sigmaringen, prezbiter i męczennik</i>' został zniesiony przez UROCZYSTOŚĆ '<i>Święty Wojciech, biskup i męczennik, główny patron Polski</i>', dodany dnia 24 kwietnia od roku 1991 (unknown #createNewRegionalOrNationalLiturgicalEvent).",
+        "W roku 2023, wspomnienie dowolne '<i>Święty Jerzy, męczennik</i>' został zniesiony przez UROCZYSTOŚĆ '<i>Święty Wojciech, biskup i męczennik, główny patron Polski</i>', dodany dnia 24 kwietnia od roku 1991 (unknown #createNewRegionalOrNationalLiturgicalEvent).",
+        "dzień powszedni '<i>Poniedziałek 3. Tygodnia Wielkanocnego</i>' jest zastąpione przez UROCZYSTOŚĆ '<i>Święty Wojciech, biskup i męczennik, główny patron Polski</i>' w roku 2023.",
+        "dzień powszedni '<i>Czwartek 4. Tygodnia Wielkanocnego</i>' jest zastąpione przez Wspomnienie '<i>Święty Florian, męczennik</i>' w roku 2023.",
+        "dzień powszedni '<i>Sobota 4. Tygodnia Wielkanocnego</i>' jest zastąpione przez ŚWIĘTO '<i>Święci Apostołowie Filip i Jakub</i>' w roku 2023.",
+        "dzień powszedni '<i>Poniedziałek 5. Tygodnia Wielkanocnego</i>' jest zastąpione przez UROCZYSTOŚĆ '<i>Święty Stanisław, biskup i męczennik, główny patron Polski</i>' w roku 2023.",
+        "dzień powszedni '<i>Wtorek 6. Tygodnia Wielkanocnego</i>' jest zastąpione przez ŚWIĘTO '<i>Święty Andrzej Bobola, prezbiter i męczennik, patron Polski</i>' w roku 2023.",
+        "dzień powszedni '<i>środa 7. Tygodnia Wielkanocnego</i>' jest zastąpione przez Wspomnienie '<i>Najświętsza Maryja Panna, Wspomożycielka Wiernych</i>' w roku 2023.",
+        "dzień powszedni '<i>środa 10. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Błogosławiony Michał Kozal, biskup i męczennik</i>' w roku 2023.",
+        "dzień powszedni '<i>Czwartek 13. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Błogosławiona Maria Teresa Ledóchowska, dziewica</i>' w roku 2023.",
+        "dzień powszedni '<i>Sobota 13. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Święty Jan z Dukli, prezbiter</i>' w roku 2023.",
+        "dzień powszedni '<i>środa 14. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Święty Brunon Bonifacy z Kwerfurtu, biskup i męczennik</i>' w roku 2023.",
+        "dzień powszedni '<i>Czwartek 14. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Święci Andrzej Świerad i Benedykt, pustelnicy</i>' w roku 2023.",
+        "dzień powszedni '<i>Poniedziałek 16. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Święta Kinga, dziewica</i>' w roku 2023.",
+        "dzień powszedni '<i>środa 18. Tygodnia Zwykłego</i>' jest zastąpione przez ŚWIĘTO '<i>Święta Teresa Benedykta od Krzyża (Edyta Stein), dziewica i męczennica, patronka Europy</i>' w roku 2023.",
+        "dzień powszedni '<i>Czwartek 19. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Święty Jacek, prezbiter</i>' w roku 2023.",
+        "dzień powszedni '<i>Sobota 20. Tygodnia Zwykłego</i>' jest zastąpione przez UROCZYSTOŚĆ '<i>Najświętsza Maryja Panna Częstochowska</i>' w roku 2023.",
+        "dzień powszedni '<i>Poniedziałek 24. Tygodnia Zwykłego</i>' jest zastąpione przez ŚWIĘTO '<i>Święty Stanisław Kostka, zakonnik, patron Polski</i>' w roku 2023.",
+        "dzień powszedni '<i>Czwartek 25. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Święty Wacław, męczennik</i>' w roku 2023.",
+        "dzień powszedni '<i>Czwartek 26. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Święta Faustyna Kowalska, dziewica</i>' w roku 2023.",
+        "dzień powszedni '<i>Piątek 27. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Błogosławiony Honorat Koźmiński, prezbiter</i>' w roku 2023.",
+        "dzień powszedni '<i>Poniedziałek 28. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Święta Jadwiga Śląska</i>' w roku 2023.",
+        "dzień powszedni '<i>Piątek 28. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Święty Jan Kanty, prezbiter</i>' w roku 2023.",
+        "dzień powszedni '<i>Poniedziałek 32. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Święci Benedykt, Jan, Mateusz, Izaak i Krystyn, pierwsi męczennicy Polski</i>' w roku 2023.",
+        "dzień powszedni '<i>Sobota 32. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Błogosławiona Karolina Kózkówna, dziewica i męczennica</i>' w roku 2023.",
+        "dzień powszedni '<i>Poniedziałek 33. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Święty Rafał Kalinowski, prezbiter</i>' w roku 2023."
     ]
 }

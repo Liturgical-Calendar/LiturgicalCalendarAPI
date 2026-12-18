@@ -579,36 +579,6 @@
             "liturgical_season_lcl": "Advent"
         },
         {
-            "event_key": "AdventWeekday2Thursday",
-            "name": "Thursday of the 2nd Week of Advent",
-            "color": [
-                "purple"
-            ],
-            "color_lcl": [
-                "purple"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2024-12-12T00:00:00+00:00",
-            "year": 2024,
-            "month": 12,
-            "month_short": "Dec",
-            "month_long": "December",
-            "day": 12,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "Thu",
-            "day_of_the_week_long": "Thursday",
-            "readings_source_url": "https://bible.usccb.org/bible/readings/121224.cfm",
-            "psalter_week": 2,
-            "liturgical_season": "ADVENT",
-            "liturgical_season_lcl": "Advent"
-        },
-        {
             "event_key": "OurLadyOfGuadalupe",
             "name": "[ USA ] Our Lady of Guadalupe",
             "color": [
@@ -636,7 +606,7 @@
             "day_of_the_week_short": "Thu",
             "day_of_the_week_long": "Thursday",
             "readings_source_url": "https://bible.usccb.org/bible/readings/121224.cfm",
-            "psalter_week": 0,
+            "psalter_week": 2,
             "liturgical_season": "ADVENT",
             "liturgical_season_lcl": "Advent"
         },
@@ -1635,36 +1605,6 @@
             "liturgical_season_lcl": "Christmas"
         },
         {
-            "event_key": "ChristmasWeekdayJan4",
-            "name": "Saturday - Christmas Weekday",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "white"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-01-04T00:00:00+00:00",
-            "year": 2025,
-            "month": 1,
-            "month_short": "Jan",
-            "month_long": "January",
-            "day": 4,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "Sat",
-            "day_of_the_week_long": "Saturday",
-            "readings_source_url": "https://bible.usccb.org/bible/readings/010425.cfm",
-            "psalter_week": 0,
-            "liturgical_season": "CHRISTMAS",
-            "liturgical_season_lcl": "Christmas"
-        },
-        {
             "event_key": "StElizabethSeton",
             "name": "[ US ] Saint Elizabeth Ann Seton, Religious",
             "color": [
@@ -2521,37 +2461,6 @@
             "day_of_the_week_long": "Tuesday",
             "readings_source_url": "https://bible.usccb.org/bible/readings/012125.cfm",
             "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Ordinary Time"
-        },
-        {
-            "event_key": "OrdWeekday2Wednesday",
-            "name": "Wednesday of the 2nd Week of Ordinary Time",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "green"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-01-22T00:00:00+00:00",
-            "year": 2025,
-            "month": 1,
-            "month_short": "Jan",
-            "month_long": "January",
-            "day": 22,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "Wed",
-            "day_of_the_week_long": "Wednesday",
-            "readings_source_url": "https://bible.usccb.org/bible/readings/012225.cfm",
-            "liturgical_year": "YEAR I",
-            "psalter_week": 2,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Ordinary Time"
         },
@@ -10156,37 +10065,6 @@
             "liturgical_season_lcl": "Ordinary Time"
         },
         {
-            "event_key": "OrdWeekday13Friday",
-            "name": "Friday of the 13th Week of Ordinary Time",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "green"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-07-04T00:00:00+00:00",
-            "year": 2025,
-            "month": 7,
-            "month_short": "Jul",
-            "month_long": "July",
-            "day": 4,
-            "day_of_the_week_iso8601": 5,
-            "day_of_the_week_short": "Fri",
-            "day_of_the_week_long": "Friday",
-            "readings_source_url": "https://bible.usccb.org/bible/readings/070425.cfm",
-            "liturgical_year": "YEAR I",
-            "psalter_week": 1,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Ordinary Time"
-        },
-        {
             "event_key": "IndependenceDay",
             "name": "[ US ] Independence Day",
             "color": [
@@ -10728,37 +10606,6 @@
             "has_vigil_mass": true,
             "has_vesper_i": true,
             "has_vesper_ii": true,
-            "psalter_week": 3,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Ordinary Time"
-        },
-        {
-            "event_key": "OrdWeekday15Monday",
-            "name": "Monday of the 15th Week of Ordinary Time",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "green"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-07-14T00:00:00+00:00",
-            "year": 2025,
-            "month": 7,
-            "month_short": "Jul",
-            "month_long": "July",
-            "day": 14,
-            "day_of_the_week_iso8601": 1,
-            "day_of_the_week_short": "Mon",
-            "day_of_the_week_long": "Monday",
-            "readings_source_url": "https://bible.usccb.org/bible/readings/071425.cfm",
-            "liturgical_year": "YEAR I",
             "psalter_week": 3,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Ordinary Time"
@@ -13761,37 +13608,6 @@
             "day_of_the_week_long": "Monday",
             "readings_source_url": "https://bible.usccb.org/bible/readings/090825.cfm",
             "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Ordinary Time"
-        },
-        {
-            "event_key": "OrdWeekday23Tuesday",
-            "name": "Tuesday of the 23rd Week of Ordinary Time",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "green"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-09-09T00:00:00+00:00",
-            "year": 2025,
-            "month": 9,
-            "month_short": "Sep",
-            "month_long": "September",
-            "day": 9,
-            "day_of_the_week_iso8601": 2,
-            "day_of_the_week_short": "Tue",
-            "day_of_the_week_long": "Tuesday",
-            "readings_source_url": "https://bible.usccb.org/bible/readings/090925.cfm",
-            "liturgical_year": "YEAR I",
-            "psalter_week": 3,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Ordinary Time"
         },
@@ -16861,37 +16677,6 @@
             "liturgical_season_lcl": "Ordinary Time"
         },
         {
-            "event_key": "OrdWeekday32Thursday",
-            "name": "Thursday of the 32nd Week of Ordinary Time",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "green"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-11-13T00:00:00+00:00",
-            "year": 2025,
-            "month": 11,
-            "month_short": "Nov",
-            "month_long": "November",
-            "day": 13,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "Thu",
-            "day_of_the_week_long": "Thursday",
-            "readings_source_url": "https://bible.usccb.org/bible/readings/111325.cfm",
-            "liturgical_year": "YEAR I",
-            "psalter_week": 4,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Ordinary Time"
-        },
-        {
             "event_key": "StFrancesXCabrini",
             "name": "[ US ] Saint Frances Xavier Cabrini, Virgin",
             "color": [
@@ -17565,37 +17350,6 @@
             "day_of_the_week_short": "Wed",
             "day_of_the_week_long": "Wednesday",
             "readings_source_url": "https://bible.usccb.org/bible/readings/112625.cfm",
-            "liturgical_year": "YEAR I",
-            "psalter_week": 2,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Ordinary Time"
-        },
-        {
-            "event_key": "OrdWeekday34Thursday",
-            "name": "Thursday of the 34th Week of Ordinary Time",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "green"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-11-27T00:00:00+00:00",
-            "year": 2025,
-            "month": 11,
-            "month_short": "Nov",
-            "month_long": "November",
-            "day": 27,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "Thu",
-            "day_of_the_week_long": "Thursday",
-            "readings_source_url": "https://bible.usccb.org/bible/readings/112725.cfm",
             "liturgical_year": "YEAR I",
             "psalter_week": 2,
             "liturgical_season": "ORDINARY_TIME",
@@ -19076,7 +18830,7 @@
             },
             {
                 "event_key": "AdventWeekday2Friday",
-                "date": "2024-12-13T00:00:00+00:00",
+                "date": "2025-12-12T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -19227,6 +18981,60 @@
             {
                 "event_key": "StPaulCross",
                 "date": "2024-10-19T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "ChristmasWeekdayJan4",
+                "date": "2025-01-04T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "ChristmasWeekdayJan5",
+                "date": "2024-01-05T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday3Monday",
+                "date": "2024-01-22T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday13Thursday",
+                "date": "2024-07-04T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday23Monday",
+                "date": "2024-09-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday28Saturday",
+                "date": "2024-10-19T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday32Wednesday",
+                "date": "2024-11-13T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday34Thursday",
+                "date": "2025-11-27T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AdventWeekday2Thursday",
+                "date": "2024-12-12T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -19445,6 +19253,36 @@
                 "date": "2025-09-28T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday2Wednesday",
+                "date": "2025-01-22T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday13Friday",
+                "date": "2025-07-04T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday15Monday",
+                "date": "2025-07-14T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday23Tuesday",
+                "date": "2025-09-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday32Thursday",
+                "date": "2025-11-13T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "suppressed_events_keys": [
@@ -19488,6 +19326,15 @@
             "StLouisGrignionMontfort",
             "JuanDiego",
             "StPaulCross",
+            "ChristmasWeekdayJan4",
+            "ChristmasWeekdayJan5",
+            "OrdWeekday3Monday",
+            "OrdWeekday13Thursday",
+            "OrdWeekday23Monday",
+            "OrdWeekday28Saturday",
+            "OrdWeekday32Wednesday",
+            "OrdWeekday34Thursday",
+            "AdventWeekday2Thursday",
             "StMarkEvangelist",
             "StLawrenceDeacon",
             "StBartholomewAp",
@@ -19523,7 +19370,12 @@
             "StPeterCanisius",
             "StAdalbert",
             "StApollinaris",
-            "StsLawrenceRuiz"
+            "StsLawrenceRuiz",
+            "OrdWeekday2Wednesday",
+            "OrdWeekday13Friday",
+            "OrdWeekday15Monday",
+            "OrdWeekday23Tuesday",
+            "OrdWeekday32Thursday"
         ],
         "reinstated_events": [
             {
@@ -19640,6 +19492,15 @@
         "The optional memorial 'Saint Camillus de Lellis, Priest' has been moved from July 14th to July 18th since the year 1970 in the national calendar 'US', applicable to the year 2024.",
         "The optional memorial '<i>Saint Elizabeth of Portugal</i>' is transferred from July 4th to July 5th as per the 2011 Roman Missal issued by the USCCB, to make room for '<i>Independence Day</i>': applicable to the year 2024.",
         "The Memorial '[ USA ] Day of Prayer for the Legal Protection of Unborn Children' has been added on January 22nd since the year 2011 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2024.",
+        "The weekday '<i>Thursday - Christmas Weekday</i>' is superseded by the Memorial '<i>[ US ] Saint Elizabeth Ann Seton, Religious</i>' in the year 2024.",
+        "The weekday '<i>Friday - Christmas Weekday</i>' is superseded by the Memorial '<i>[ US ] Saint John Neumann, Bishop</i>' in the year 2024.",
+        "The weekday '<i>Monday of the 3rd Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ USA ] Day of Prayer for the Legal Protection of Unborn Children</i>' in the year 2024.",
+        "The weekday '<i>Thursday of the 13th Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Independence Day</i>' in the year 2024.",
+        "The weekday '<i>Monday of the 23rd Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Saint Peter Claver, Priest</i>' in the year 2024.",
+        "The weekday '<i>Saturday of the 28th Week of Ordinary Time</i>' is superseded by the Memorial '<i>Saints John de Brébeuf and Isaac Jogues, Priests, and Companions, Martyrs</i>' in the year 2024.",
+        "The weekday '<i>Wednesday of the 32nd Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Saint Frances Xavier Cabrini, Virgin</i>' in the year 2024.",
+        "The weekday '<i>Thursday of the 34th Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ USA ] Thanksgiving</i>' in the year 2024.",
+        "The weekday '<i>Thursday of the 2nd Week of Advent</i>' is superseded by the FEAST '<i>[ USA ] Our Lady of Guadalupe</i>' in the year 2024.",
         "'4th Sunday of Ordinary Time' is superseded by the FEAST OF THE LORD 'Presentation of the Lord' in the year 2025.",
         "'32nd Sunday of Ordinary Time' is superseded by the FEAST OF THE LORD 'The Dedication of the Lateran Basilica' in the year 2025.",
         "'31st Sunday of Ordinary Time' is superseded by the SOLEMNITY 'The Commemoration of all the Faithful Departed (All Souls' Day)' in the year 2025.",
@@ -19744,6 +19605,14 @@
         "The Memorial '[ USA ] Thanksgiving' has been added on <i>fourth thursday of november</i> since the year 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
         "The optional memorial '<i>Saint Camillus de Lellis, Priest</i>' is transferred from July 14th to July 18th as per the 2011 Roman Missal issued by the USCCB, to make room for '<i>Blessed Kateri Tekakwitha</i>': applicable to the year 2025.",
         "The optional memorial '<i>Saint Elizabeth of Portugal</i>' is transferred from July 4th to July 5th as per the 2011 Roman Missal issued by the USCCB, to make room for '<i>Independence Day</i>': applicable to the year 2025.",
-        "The Memorial '[ USA ] Day of Prayer for the Legal Protection of Unborn Children' has been added on January 22nd since the year 2011 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025."
+        "The Memorial '[ USA ] Day of Prayer for the Legal Protection of Unborn Children' has been added on January 22nd since the year 2011 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
+        "The weekday '<i>Saturday - Christmas Weekday</i>' is superseded by the Memorial '<i>[ US ] Saint Elizabeth Ann Seton, Religious</i>' in the year 2025.",
+        "The weekday '<i>Wednesday of the 2nd Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ USA ] Day of Prayer for the Legal Protection of Unborn Children</i>' in the year 2025.",
+        "The weekday '<i>Friday of the 13th Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Independence Day</i>' in the year 2025.",
+        "The weekday '<i>Monday of the 15th Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Blessed Kateri Tekakwitha, Virgin</i>' in the year 2025.",
+        "The weekday '<i>Tuesday of the 23rd Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Saint Peter Claver, Priest</i>' in the year 2025.",
+        "The weekday '<i>Thursday of the 32nd Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Saint Frances Xavier Cabrini, Virgin</i>' in the year 2025.",
+        "The weekday '<i>Thursday of the 34th Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ USA ] Thanksgiving</i>' in the year 2025.",
+        "The weekday '<i>Friday of the 2nd Week of Advent</i>' is superseded by the FEAST '<i>[ USA ] Our Lady of Guadalupe</i>' in the year 2025."
     ]
 }

@@ -559,35 +559,6 @@
             "liturgical_season_lcl": "Advent"
         },
         {
-            "event_key": "AdventWeekday2Thursday",
-            "name": "Thursday of the 2nd Week of Advent",
-            "color": [
-                "purple"
-            ],
-            "color_lcl": [
-                "purple"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2024-12-12T00:00:00+00:00",
-            "year": 2024,
-            "month": 12,
-            "month_short": "Dec",
-            "month_long": "December",
-            "day": 12,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "Thu",
-            "day_of_the_week_long": "Thursday",
-            "psalter_week": 2,
-            "liturgical_season": "ADVENT",
-            "liturgical_season_lcl": "Advent"
-        },
-        {
             "event_key": "OurLadyOfGuadalupe",
             "name": "Our Lady of Guadalupe, Patroness of the Americas",
             "color": [
@@ -614,7 +585,7 @@
             "day_of_the_week_iso8601": 4,
             "day_of_the_week_short": "Thu",
             "day_of_the_week_long": "Thursday",
-            "psalter_week": 0,
+            "psalter_week": 2,
             "liturgical_season": "ADVENT",
             "liturgical_season_lcl": "Advent"
         },
@@ -1698,35 +1669,6 @@
             "day_of_the_week_iso8601": 1,
             "day_of_the_week_short": "Mon",
             "day_of_the_week_long": "Monday",
-            "psalter_week": 0,
-            "liturgical_season": "CHRISTMAS",
-            "liturgical_season_lcl": "Christmas"
-        },
-        {
-            "event_key": "DayAfterEpiphanyTuesday",
-            "name": "Tuesday - Christmas Weekday",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "white"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-01-07T00:00:00+00:00",
-            "year": 2025,
-            "month": 1,
-            "month_short": "Jan",
-            "month_long": "January",
-            "day": 7,
-            "day_of_the_week_iso8601": 2,
-            "day_of_the_week_short": "Tue",
-            "day_of_the_week_long": "Tuesday",
             "psalter_week": 0,
             "liturgical_season": "CHRISTMAS",
             "liturgical_season_lcl": "Christmas"
@@ -6719,35 +6661,6 @@
             "liturgical_season_lcl": "Easter"
         },
         {
-            "event_key": "EasterWeekday2Wednesday",
-            "name": "Wednesday of the 2nd Week of Easter",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "white"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-04-30T00:00:00+00:00",
-            "year": 2025,
-            "month": 4,
-            "month_short": "Apr",
-            "month_long": "April",
-            "day": 30,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "Wed",
-            "day_of_the_week_long": "Wednesday",
-            "psalter_week": 2,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Easter"
-        },
-        {
             "event_key": "StMariedelIncarnation",
             "name": "Saint Marie de l'Incarnation, Religious",
             "color": [
@@ -7019,35 +6932,6 @@
             "day_of_the_week_iso8601": 1,
             "day_of_the_week_short": "Mon",
             "day_of_the_week_long": "Monday",
-            "psalter_week": 3,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Easter"
-        },
-        {
-            "event_key": "EasterWeekday3Tuesday",
-            "name": "Tuesday of the 3rd Week of Easter",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "white"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-05-06T00:00:00+00:00",
-            "year": 2025,
-            "month": 5,
-            "month_short": "May",
-            "month_long": "May",
-            "day": 6,
-            "day_of_the_week_iso8601": 2,
-            "day_of_the_week_short": "Tue",
-            "day_of_the_week_long": "Tuesday",
             "psalter_week": 3,
             "liturgical_season": "EASTER",
             "liturgical_season_lcl": "Easter"
@@ -12999,36 +12883,6 @@
             "liturgical_season_lcl": "Ordinary Time"
         },
         {
-            "event_key": "OrdWeekday22Monday",
-            "name": "Monday of the 22nd Week of Ordinary Time",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "green"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-09-01T00:00:00+00:00",
-            "year": 2025,
-            "month": 9,
-            "month_short": "Sep",
-            "month_long": "September",
-            "day": 1,
-            "day_of_the_week_iso8601": 1,
-            "day_of_the_week_short": "Mon",
-            "day_of_the_week_long": "Monday",
-            "liturgical_year": "YEAR I",
-            "psalter_week": 2,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Ordinary Time"
-        },
-        {
             "event_key": "LabourDay",
             "name": "Labour Day",
             "color": [
@@ -14238,36 +14092,6 @@
             "liturgical_season_lcl": "Ordinary Time"
         },
         {
-            "event_key": "OrdWeekday25Friday",
-            "name": "Friday of the 25th Week of Ordinary Time",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "green"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-09-26T00:00:00+00:00",
-            "year": 2025,
-            "month": 9,
-            "month_short": "Sep",
-            "month_long": "September",
-            "day": 26,
-            "day_of_the_week_iso8601": 5,
-            "day_of_the_week_short": "Fri",
-            "day_of_the_week_long": "Friday",
-            "liturgical_year": "YEAR I",
-            "psalter_week": 1,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Ordinary Time"
-        },
-        {
             "event_key": "StsJeanBrebeuf",
             "name": "Saints Jean de Brebeuf, Isaac Jogues, Priests, and Companions, Martrys, Secondary Patrons of Canada",
             "color": [
@@ -15198,36 +15022,6 @@
             "day_of_the_week_short": "Wed",
             "day_of_the_week_long": "Wednesday",
             "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Ordinary Time"
-        },
-        {
-            "event_key": "OrdWeekday28Thursday",
-            "name": "Thursday of the 28th Week of Ordinary Time",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "green"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-10-16T00:00:00+00:00",
-            "year": 2025,
-            "month": 10,
-            "month_short": "Oct",
-            "month_long": "October",
-            "day": 16,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "Thu",
-            "day_of_the_week_long": "Thursday",
-            "liturgical_year": "YEAR I",
-            "psalter_week": 4,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Ordinary Time"
         },
@@ -18701,7 +18495,7 @@
             },
             {
                 "event_key": "AdventWeekday2Friday",
-                "date": "2024-12-13T00:00:00+00:00",
+                "date": "2025-12-12T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -18864,6 +18658,54 @@
             {
                 "event_key": "StMargaretAlacoque",
                 "date": "2024-10-16T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday1Friday",
+                "date": "2024-01-12T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday3Wednesday",
+                "date": "2024-04-17T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday5Tuesday",
+                "date": "2024-04-30T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday6Monday",
+                "date": "2024-05-06T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday22Monday",
+                "date": "2025-09-01T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday25Thursday",
+                "date": "2024-09-26T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday28Wednesday",
+                "date": "2024-10-16T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "AdventWeekday2Thursday",
+                "date": "2024-12-12T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -19082,6 +18924,36 @@
                 "date": "2025-09-28T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "DayAfterEpiphanyTuesday",
+                "date": "2025-01-07T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday2Wednesday",
+                "date": "2025-04-30T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday3Tuesday",
+                "date": "2025-05-06T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday25Friday",
+                "date": "2025-09-26T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday28Thursday",
+                "date": "2025-10-16T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "suppressed_events_keys": [
@@ -19127,6 +18999,14 @@
             "JuanDiego",
             "StHedwig",
             "StMargaretAlacoque",
+            "OrdWeekday1Friday",
+            "EasterWeekday3Wednesday",
+            "EasterWeekday5Tuesday",
+            "EasterWeekday6Monday",
+            "OrdWeekday22Monday",
+            "OrdWeekday25Thursday",
+            "OrdWeekday28Wednesday",
+            "AdventWeekday2Thursday",
             "StMarkEvangelist",
             "StLawrenceDeacon",
             "StBartholomewAp",
@@ -19162,7 +19042,12 @@
             "StPeterCanisius",
             "StAdalbert",
             "StApollinaris",
-            "StsLawrenceRuiz"
+            "StsLawrenceRuiz",
+            "DayAfterEpiphanyTuesday",
+            "EasterWeekday2Wednesday",
+            "EasterWeekday3Tuesday",
+            "OrdWeekday25Friday",
+            "OrdWeekday28Thursday"
         ],
         "reinstated_events": [
             {
@@ -19298,6 +19183,14 @@
         "The liturgical event 'StMargaretAlacoque' has been moved to October 20th since the year 2016 in the national calendar 'CA', but this could not take place in the year 2024 since the new date October 20th seems to be a Sunday or a liturgical event of greater rank.",
         "The SOLEMNITY 'Dedication of Consecrated Churches whose date of Consecration is unknown' has been added on October 22nd since the year 2016 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2024.",
         "The optional memorial 'Remembrance Day' was not added to the calendar on November 11th because it conflicts with an existing liturgical event in the year 2024.",
+        "The weekday '<i>Friday of the 1st Week of Ordinary Time</i>' is superseded by the Memorial '<i>Saint Marguerite Bourgeoys, Virgin</i>' in the year 2024.",
+        "The weekday '<i>Wednesday of the 3rd Week of Easter</i>' is superseded by the Memorial '<i>Saint Kateri Tekakwitha, Virgin</i>' in the year 2024.",
+        "The weekday '<i>Tuesday of the 5th Week of Easter</i>' is superseded by the Memorial '<i>Saint Marie de l'Incarnation, Religious</i>' in the year 2024.",
+        "The weekday '<i>Monday of the 6th Week of Easter</i>' is superseded by the Memorial '<i>Saint François de Laval, Bishop</i>' in the year 2024.",
+        "The weekday '<i>Monday of the 22nd Week of Ordinary Time</i>' is superseded by the Memorial '<i>Labour Day</i>' in the year 2024.",
+        "The weekday '<i>Thursday of the 25th Week of Ordinary Time</i>' is superseded by the FEAST '<i>Saints Jean de Brebeuf, Isaac Jogues, Priests, and Companions, Martrys, Secondary Patrons of Canada</i>' in the year 2024.",
+        "The weekday '<i>Wednesday of the 28th Week of Ordinary Time</i>' is superseded by the Memorial '<i>Saint Marguerite d'Youville, Religious</i>' in the year 2024.",
+        "The weekday '<i>Thursday of the 2nd Week of Advent</i>' is superseded by the FEAST '<i>Our Lady of Guadalupe, Patroness of the Americas</i>' in the year 2024.",
         "charlo_ca: The FEAST '<i>[ Charlottetown ] St. Dunstan, patron of the Diocese</i>', proper to the calendar of the Charlottetown and usually celebrated on <b>May 19th</b>, is suppressed by the <i>celebration with precedence over solemnities</i> <i>Pentecost</i> in the year 2024.",
         "'4th Sunday of Ordinary Time' is superseded by the FEAST OF THE LORD 'Presentation of the Lord' in the year 2025.",
         "'32nd Sunday of Ordinary Time' is superseded by the FEAST OF THE LORD 'The Dedication of the Lateran Basilica' in the year 2025.",
@@ -19424,6 +19317,13 @@
         "The optional memorial '<i>Saint Margaret Mary Alacoque, Virgin</i>' is transferred from October 16th to October 20th as per the 2016 Roman Missal issued by the CCCB, to make room for '<i>make way for Saint Marguerite d'Youville on October 16</i>': applicable to the year 2025.",
         "The SOLEMNITY 'Dedication of Consecrated Churches whose date of Consecration is unknown' has been added on October 25th since the year 2025 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
         "The Memorial 'Remembrance Day' coincides with another Memorial 'Saint Martin of Tours, Bishop' in the year 2025. They are both reduced in rank to optional memorials.",
-        "The optional memorial 'Remembrance Day' has been added on November 11th since the year 2016 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025."
+        "The optional memorial 'Remembrance Day' has been added on November 11th since the year 2016 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
+        "The weekday '<i>Tuesday - Christmas Weekday</i>' is superseded by the Memorial '<i>Saint André Bessette, Religious</i>' in the year 2025.",
+        "The weekday '<i>Wednesday of the 2nd Week of Easter</i>' is superseded by the Memorial '<i>Saint Marie de l'Incarnation, Religious</i>' in the year 2025.",
+        "The weekday '<i>Tuesday of the 3rd Week of Easter</i>' is superseded by the Memorial '<i>Saint François de Laval, Bishop</i>' in the year 2025.",
+        "The weekday '<i>Monday of the 22nd Week of Ordinary Time</i>' is superseded by the Memorial '<i>Labour Day</i>' in the year 2025.",
+        "The weekday '<i>Friday of the 25th Week of Ordinary Time</i>' is superseded by the FEAST '<i>Saints Jean de Brebeuf, Isaac Jogues, Priests, and Companions, Martrys, Secondary Patrons of Canada</i>' in the year 2025.",
+        "The weekday '<i>Thursday of the 28th Week of Ordinary Time</i>' is superseded by the Memorial '<i>Saint Marguerite d'Youville, Religious</i>' in the year 2025.",
+        "The weekday '<i>Friday of the 2nd Week of Advent</i>' is superseded by the FEAST '<i>Our Lady of Guadalupe, Patroness of the Americas</i>' in the year 2025."
     ]
 }
