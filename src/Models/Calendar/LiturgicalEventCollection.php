@@ -1529,16 +1529,23 @@ final class LiturgicalEventCollection
             throw new \Exception('we would not expect either the Holy Thursday or the second Sunday of Easter to be null');
         }
 
-        if ($litEvent->date >= $HolyThurs->date && $litEvent->date < $Easter2->date) {
+        $inEasterTriduumOrOctave = $litEvent->date >= $HolyThurs->date && $litEvent->date < $Easter2->date;
+
+        if ($litEvent->only_where_applicable) {
+            // A celebration kept only where it applies stands beside the day, and has its own readings or those
+            // of its Commons: the Lectionary for Sundays and Solemnities has none for it, even when it falls on a Sunday.
+            // Only a Solemnity has a Vigil Mass, and none within the Easter Triduum or the Octave of Easter.
+            $this->setSanctoraleOrCommonsReadings($litEvent);
+            if (false === $inEasterTriduumOrOctave && $litEvent->grade->value >= LitGrade::SOLEMNITY->value) {
+                $this->calculateVigilMass($litEvent);
+            }
+            return;
+        }
+
+        if ($inEasterTriduumOrOctave) {
             // Here we deal with anything that falls within the Easter Triduum, Easter Sunday, and Easter Octave:
             // no Vigil Mass is calculated for any of it
-            if ($litEvent->only_where_applicable) {
-                // A celebration kept only where it applies stands beside the day, and has its own readings or those
-                // of its Commons: the Temporale has none for it
-                $this->setSanctoraleOrCommonsReadings($litEvent);
-            } else {
-                $this->setEasterTriduumOrOctaveReadings($litEvent, $festiveCycle);
-            }
+            $this->setEasterTriduumOrOctaveReadings($litEvent, $festiveCycle);
             return;
         }
 

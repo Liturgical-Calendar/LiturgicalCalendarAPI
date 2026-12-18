@@ -49,7 +49,11 @@ final class CalendarHandlerProperCelebrationEdgeCasesTest extends AbstractHandle
         'TestNewYear'                 => [1, 1, LitGrade::SOLEMNITY, false, ['Proper'], 'Test Solemnity on New Year\'s Day', true],
         // Solemnities kept only where they apply, in the Octave of Easter: one with readings, one with a Common only
         'TestFlaggedEasterOctave'     => [9, 4, LitGrade::SOLEMNITY, true, ['Proper'], 'Test flagged Solemnity in the Octave of Easter', true],
-        'TestFlaggedDedicationOctave' => [10, 4, LitGrade::SOLEMNITY, true, ['Dedication of a Church'], 'Test flagged Dedication in the Octave of Easter', false]
+        'TestFlaggedDedicationOctave' => [10, 4, LitGrade::SOLEMNITY, true, ['Dedication of a Church'], 'Test flagged Dedication in the Octave of Easter', false],
+        // Celebrations below a Solemnity kept only where they apply, on Sundays of Ordinary Time (16 and 23 August 2026):
+        // one with readings, one with a Common only
+        'TestFlaggedSundayMemorial'   => [16, 8, LitGrade::MEMORIAL, true, ['Proper'], 'Test flagged memorial on a Sunday', true],
+        'TestFlaggedSundayCommon'     => [23, 8, LitGrade::MEMORIAL_OPT, true, ['Martyrs'], 'Test flagged optional memorial of martyrs on a Sunday', false]
     ];
 
     public static function setUpBeforeClass(): void
@@ -271,6 +275,44 @@ final class CalendarHandlerProperCelebrationEdgeCasesTest extends AbstractHandle
         $octaveDay = $date === '2026-04-09' ? 'ThuOctaveEaster' : 'FriOctaveEaster';
         self::assertContains($octaveDay, $calendar['days'][$date]);
         self::assertIsArray($calendar['events'][$octaveDay]['readings'] ?? null);
+    }
+
+    /** @return array<string,array{string,string}> */
+    public static function flaggedCelebrationsOnSundays(): array
+    {
+        return [
+            'with readings of its own' => ['TestFlaggedSundayMemorial', '2026-08-16'],
+            'with a Common only'       => ['TestFlaggedSundayCommon', '2026-08-23']
+        ];
+    }
+
+    /**
+     * A celebration below a Solemnity kept only where it applies may fall on a Sunday: it is shown beside the Sunday
+     * with its own readings or those of its Common (the Lectionary for Sundays has none for it), and has no Vigil Mass.
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('flaggedCelebrationsOnSundays')]
+    public function testAFlaggedCelebrationOnASundayHasItsOwnReadings(string $key, string $date): void
+    {
+        $calendar = $this->calendar('CA', 2026);
+
+        self::assertArrayHasKey($key, $calendar['events']);
+        self::assertSame($date, substr((string) $calendar['events'][$key]['date'], 0, 10));
+        self::assertArrayNotHasKey($key . '_vigil', $calendar['events']);
+        $readings = $calendar['events'][$key]['readings'] ?? null;
+        if (self::CA_ROWS[$key][6]) {
+            self::assertIsArray($readings);
+            self::assertSame('Jn 15:9-17', $readings['gospel'] ?? null);
+        } else {
+            self::assertIsString($readings);
+            self::assertStringContainsString('Martyrs', $readings);
+        }
+        // The Sunday keeps its own readings, and its Vigil Mass unless the Assumption (Saturday 15 August) takes the evening
+        $sunday = $date === '2026-08-16' ? 'OrdSunday20' : 'OrdSunday21';
+        self::assertContains($sunday, $calendar['days'][$date]);
+        self::assertIsArray($calendar['events'][$sunday]['readings'] ?? null);
+        if ($sunday === 'OrdSunday21') {
+            self::assertArrayHasKey($sunday . '_vigil', $calendar['events']);
+        }
     }
 
     /**

@@ -328,6 +328,21 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         self::assertNoMessageContains($calendar['messages'], 'Remembrance Day', 'was not added');
     }
 
+    /**
+     * On a Sunday (11 November 2029) Remembrance Day stands beside the Sunday with its own readings, and has no Vigil
+     * Mass: only a Solemnity kept where it applies has one. The Sunday keeps its readings and its Vigil Mass.
+     */
+    public function testRemembranceDayOnASundayHasNoVigilMass(): void
+    {
+        $calendar = $this->calendar('CA', 2029);
+
+        self::assertContains('RemembranceDay', $calendar['days']['2029-11-11']);
+        self::assertContains('OrdSunday32', $calendar['days']['2029-11-11']);
+        self::assertArrayNotHasKey('RemembranceDay_vigil', $calendar['events']);
+        self::assertArrayHasKey('readings', $calendar['events']['RemembranceDay']);
+        self::assertArrayHasKey('OrdSunday32_vigil', $calendar['events']);
+    }
+
     /** #1174: the weekday stays beside a national optional memorial. */
     public function testTheWeekdayStaysBesideANationalOptionalMemorial(): void
     {
