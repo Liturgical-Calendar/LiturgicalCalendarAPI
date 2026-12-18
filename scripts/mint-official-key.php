@@ -253,9 +253,14 @@ if ($app !== false) {
 
     if (!$created) {
         // A concurrent run inserted it first (ON CONFLICT DO NOTHING returned no row) — re-select.
-        $reselect = $pdo->prepare('SELECT id FROM applications WHERE name = :name AND is_system = TRUE LIMIT 1');
-        $reselect->execute(['name' => OFFICIAL_APP_NAME]);
-        $appId = $reselect->fetchColumn();
+        try {
+            $reselect = $pdo->prepare('SELECT id FROM applications WHERE name = :name AND is_system = TRUE LIMIT 1');
+            $reselect->execute(['name' => OFFICIAL_APP_NAME]);
+            $appId = $reselect->fetchColumn();
+        } catch (\Throwable $e) {
+            fwrite(STDERR, 'Could not look the official application up: ' . get_class($e) . "\n");
+            exit(1);
+        }
     }
 
     if (!is_string($appId)) {
