@@ -168,7 +168,7 @@ $officialAppIsUsable = static fn (array|false $app): bool => $app !== false
     && $app['status'] === 'approved'
     && ( $app['is_active'] === true || $app['is_active'] === 't' );
 
-$appProblem = 'Error: the official application "' . OFFICIAL_APP_NAME . "\" is not approved and active, so none of its keys is accepted; it was not reactivated and nothing was changed.\n";
+$appProblem = 'Error: the official application "' . OFFICIAL_APP_NAME . "\" is not approved and active, so none of its keys is accepted; it was not reactivated and no key was registered.\n";
 
 /**
  * What to do about a key that is already stored. Without --if-absent that is an error, as ever. With it, it is success only
@@ -180,7 +180,7 @@ $appProblem = 'Error: the official application "' . OFFICIAL_APP_NAME . "\" is n
 $reportExistingKey = static function (ApiKeyRepository $repo, string $key, bool $ifAbsent, array|false $app) use ($officialAppIsUsable, $appProblem): never {
     $prefix = substr($key, 0, 20);
     if (!$ifAbsent) {
-        fwrite(STDERR, "Error: API key with prefix {$prefix} is already registered in this database; nothing was changed.\n");
+        fwrite(STDERR, "Error: API key with prefix {$prefix} is already registered in this database; no key was registered.\n");
         exit(1);
     }
 
@@ -192,18 +192,18 @@ $reportExistingKey = static function (ApiKeyRepository $repo, string $key, bool 
         exit(1);
     }
     if ($existing === null || !$existing['live']) {
-        fwrite(STDERR, "Error: API key with prefix {$prefix} is registered but revoked or expired; nothing was changed.\n");
+        fwrite(STDERR, "Error: API key with prefix {$prefix} is registered but revoked or expired; no key was registered.\n");
         exit(1);
     }
     if ($app === false || !$existing['is_system'] || $existing['application_id'] !== $app['id']) {
-        fwrite(STDERR, "Error: API key with prefix {$prefix} is registered under another application, not the official one; nothing was changed.\n");
+        fwrite(STDERR, "Error: API key with prefix {$prefix} is registered under another application, not the official one; no key was registered.\n");
         exit(1);
     }
     if (!$officialAppIsUsable($app)) {
         fwrite(STDERR, $appProblem);
         exit(1);
     }
-    echo "API key with prefix {$prefix} is already registered under the official application; nothing was changed.\n";
+    echo "API key with prefix {$prefix} is already registered under the official application; no key was registered.\n";
     exit(0);
 };
 
@@ -293,7 +293,7 @@ if ($givenKey !== null) {
         // Registered by a concurrent run between the look-up above and now.
         $reportExistingKey($repo, $givenKey, isset($args['if-absent']), $lookUpOfficialApp());
     } catch (ConcurrentKeyChangeException) {
-        fwrite(STDERR, "Error: the key changed while it was being registered; run the script again. Nothing was changed.\n");
+        fwrite(STDERR, "Error: the key changed while it was being registered; no key was registered; run the script again.\n");
         exit(1);
     } catch (\DomainException) {
         // The application was disabled or unapproved after it was read: the insert refused it.
