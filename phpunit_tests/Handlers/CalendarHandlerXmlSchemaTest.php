@@ -49,6 +49,9 @@ final class CalendarHandlerXmlSchemaTest extends AbstractHandlerTestCase
             // BeataVergineMariaSalusPopuliRomani's readings are stored seasonal (easter_season /
             // outside_easter_season); the XML must carry the one set the engine picked.
             'roman diocese, seasonal readings' => [['diocese', 'romamo_it'], Rite::ROMAN, '/calendar/diocese/romamo_it'],
+            // Epiphany on 5 January and Corpus Christi on 22 June each take a Sunday, which leaves
+            // 29 entries in the list of feasts of the Lord and Sundays: fewer than any fixed floor (#1169).
+            'roman national calendar, 2025'    => [['nation', 'US', '2025'], Rite::ROMAN, '/calendar/nation/US/2025'],
             'ambrosian rite'                   => [[], Rite::AMBROSIAN, '/calendar/ambrosian'],
             'ambrosian diocese'                => [['diocese', 'milano_it'], Rite::AMBROSIAN, '/calendar/ambrosian/diocese/milano_it'],
         ];
