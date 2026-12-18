@@ -39,8 +39,9 @@ composite checks it replaces. PR 2 (separate plan) then changes the call sites w
    solemnity — pinned in Task 2.
 3. A day with only an optional memorial or a weekday has no rank (`null`), so "at least MEMORIAL" is false — pinned in
    Task 2.
-4. An event whose grade was changed after it was added (setProperty grade) takes the rank of its new grade, because
-   `setProperty` moves it to that grade's bag (`recategorizeByGrade`), exactly as the old checks saw it — pinned in Task 2.
+4. An event whose grade was changed after it was added (setProperty grade) ranks by the bag `recategorizeByGrade` moves
+   it to, exactly as the old checks saw it. For `FEAST` to `MEMORIAL` that is its new grade (pinned in Task 2); a grade
+   of `FEAST_LORD` or above goes to `solemnities`, so it ranks `SOLEMNITY` (a bag inconsistency left for PR 2).
 5. A call site whose old check cannot be written as "rank at least X" (single-bag checks used for equal-rank
    coincidence) is left untouched, not approximated — enforced by the zero-diff golden master in Task 3.
 
