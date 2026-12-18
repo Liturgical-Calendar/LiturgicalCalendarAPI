@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 21:02+0000\n"
+"POT-Creation-Date: 2026-12-18 19:37+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -826,7 +826,7 @@ msgstr ""
 #: src/Handlers/CalendarHandler.php:2818 src/Handlers/CalendarHandler.php:3166
 #: src/Handlers/CalendarHandler.php:3708 src/Handlers/CalendarHandler.php:3724
 #: src/Handlers/CalendarHandler.php:3742 src/Handlers/CalendarHandler.php:3781
-#: src/Models/Calendar/LiturgicalEventCollection.php:1787
+#: src/Models/Calendar/LiturgicalEventCollection.php:1843
 #: src/Models/Decrees/DecreeEventMetadata.php:75
 #: src/Models/RegionalData/NationalData/LitCalItemMakePatronMetadata.php:54
 msgid ""
@@ -1514,7 +1514,7 @@ msgstr ""
 msgid "Vigil Mass"
 msgstr ""
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1781
+#: src/Models/Calendar/LiturgicalEventCollection.php:1837
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1522,7 +1522,7 @@ msgid ""
 "is confirmed as are I Vespers."
 msgstr ""
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1796
+#: src/Models/Calendar/LiturgicalEventCollection.php:1852
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1531,7 +1531,7 @@ msgid ""
 "or an evening Mass."
 msgstr ""
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1806
+#: src/Models/Calendar/LiturgicalEventCollection.php:1862
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1540,7 +1540,7 @@ msgid ""
 "Vigil Mass or Vespers I."
 msgstr ""
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:1891
+#: src/Models/Calendar/LiturgicalEventCollection.php:1947
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
