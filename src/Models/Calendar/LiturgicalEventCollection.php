@@ -246,6 +246,20 @@ final class LiturgicalEventCollection
             $this->solemnitiesLordBVM->addEvent($litEvent);
         }
 
+        $this->addToRankedBag($litEvent);
+        $this->addToSundayBag($key, $litEvent);
+        $this->addToWeekdayBag($key, $litEvent);
+        $this->liturgicalEvents->addEvent($litEvent);
+    }
+
+    /**
+     * Files a liturgical event in the ranked bag of its grade: `solemnities` (SOLEMNITY and HIGHER_SOLEMNITY),
+     * `feastsLord`, `feasts` or `memorials`. Grades below MEMORIAL carry no rank and are filed in none.
+     *
+     * @param LiturgicalEvent $litEvent The liturgical event to file.
+     */
+    private function addToRankedBag(LiturgicalEvent $litEvent): void
+    {
         if ($litEvent->grade->value >= LitGrade::SOLEMNITY->value) {
             $this->solemnities->addEvent($litEvent);
         } elseif ($litEvent->grade === LitGrade::FEAST_LORD) {
@@ -255,7 +269,29 @@ final class LiturgicalEventCollection
         } elseif ($litEvent->grade === LitGrade::MEMORIAL) {
             $this->memorials->addEvent($litEvent);
         }
+    }
 
+    /**
+     * Removes a liturgical event from every ranked bag (`solemnities`, `feastsLord`, `feasts`, `memorials`).
+     *
+     * @param string $key The key of the liturgical event.
+     */
+    private function removeFromRankedBags(string $key): void
+    {
+        $this->solemnities->removeEvent($key);
+        $this->feastsLord->removeEvent($key);
+        $this->feasts->removeEvent($key);
+        $this->memorials->removeEvent($key);
+    }
+
+    /**
+     * Files a Sunday of Advent, Lent, Easter or Ordinary Time in its Sunday bag, by key, and sets its psalter week.
+     *
+     * @param string $key The key of the liturgical event.
+     * @param LiturgicalEvent $litEvent The liturgical event to file.
+     */
+    private function addToSundayBag(string $key, LiturgicalEvent $litEvent): void
+    {
         // Sundays of Advent, Lent, Easter
         if (preg_match('/(Advent|Lent|Easter)([1-7])/', $key, $matches) === 1) {
             $litEvent->psalter_week = self::psalterWeek(intval($matches[2]));
@@ -275,8 +311,16 @@ final class LiturgicalEventCollection
             $litEvent->psalter_week = self::psalterWeek(intval($matches[1]));
             $this->sundaysOrdinary->addEvent($litEvent);
         }
+    }
 
-        // Weekdays of Advent, Christmas, Lent, Epiphany, Easter, and Ordinary Time
+    /**
+     * Files a weekday of Advent, Christmas, Epiphany, Lent, Easter or Ordinary Time in its weekday bag, by key.
+     *
+     * @param string $key The key of the liturgical event.
+     * @param LiturgicalEvent $litEvent The liturgical event to file.
+     */
+    private function addToWeekdayBag(string $key, LiturgicalEvent $litEvent): void
+    {
         if (str_starts_with($key, 'AdventWeekday')) {
             if ($litEvent->date->format('j') < 17) {
                 // before 17 Dec
@@ -296,7 +340,6 @@ final class LiturgicalEventCollection
         } elseif (str_starts_with($key, 'OrdWeekday')) {
             $this->weekdaysOrdinary->addEvent($litEvent);
         }
-        $this->liturgicalEvents->addEvent($litEvent);
     }
 
     /**
@@ -598,6 +641,9 @@ final class LiturgicalEventCollection
     /**
      * Checks whether the highest rank on a given date is at least the given grade.
      *
+     * Only `MEMORIAL` and above are ever reached: optional memorials, commemorations and weekdays carry no rank, so a
+     * day holding only those has none, and asking for a grade below `MEMORIAL` is the same as asking for `MEMORIAL`.
+     *
      * @param DateTime $date The date to check.
      * @param LitGrade $grade The minimum rank.
      * @return bool True if a ranked event falls on the date and its rank is not lower than `$grade`.
@@ -819,57 +865,30 @@ final class LiturgicalEventCollection
     }
 
     /**
-     * Moves a liturgical event between the solemnities, feasts and memorials collections after its
-     * grade has changed.
+     * Refiles a liturgical event in the ranked bag of its new grade after its grade has changed.
      *
      * This is the COLLECTION-level consequence of a grade write, and the only one left here: the
      * event's own grade-derived fields (`grade_lcl`, `grade_abbr`, `grade_display`) are re-derived
      * by the model itself, from the locale the model was constructed with (#872).
      *
-     * If the new grade is greater than or equal to FEAST_LORD, the liturgical event is added to the
-     * solemnities collection and removed from feasts or memorials if necessary. If the new grade is
-     * FEAST, it is moved to the feasts collection from solemnities or memorials. If the new grade is
-     * MEMORIAL, it is added to the memorials collection and removed from solemnities or feasts if
-     * needed. If the new grade is below MEMORIAL, it is removed from the memorials collection.
+     * The event is removed from every ranked bag, then filed by its new grade exactly as
+     * {@see LiturgicalEventCollection::addLiturgicalEvent()} would file it: SOLEMNITY and
+     * HIGHER_SOLEMNITY in `solemnities`, FEAST_LORD in `feastsLord`, FEAST in `feasts`, MEMORIAL in
+     * `memorials`, anything lower in none. Membership of `solemnitiesLordBVM`, and of the Sunday and
+     * weekday bags, is decided by key, not grade, and is left as it is.
      *
      * @param string $key The key associated with the liturgical event.
-     * @param LitGrade $newGradeValue The new grade of the liturgical event.
-     * @param LitGrade $oldGradeValue The previous grade of the liturgical event.
      * @return void
      */
-    private function recategorizeByGrade(string $key, LitGrade $newGradeValue, LitGrade $oldGradeValue): void
+    private function recategorizeByGrade(string $key): void
     {
         $litEvent = $this->liturgicalEvents->getEvent($key);
         if (null === $litEvent) {
             throw new \InvalidArgumentException('Invalid key: ' . $key . ' for LiturgicalEvents, valid keys are: ' . implode(', ', $this->liturgicalEvents->getKeys()));
         }
 
-        if ($newGradeValue->value >= LitGrade::FEAST_LORD->value) {
-            $this->solemnities->addEvent($litEvent);
-            if ($oldGradeValue->value < LitGrade::FEAST_LORD->value && $this->feastOrMemorialKeyFromDate($litEvent->date) === $key) {
-                if ($this->feasts->hasKey($key)) {
-                    $this->feasts->removeEvent($key);
-                } elseif ($this->memorials->hasKey($key)) {
-                    $this->memorials->removeEvent($key);
-                }
-            }
-        } elseif ($newGradeValue === LitGrade::FEAST) {
-            $this->feasts->addEvent($litEvent);
-            if ($oldGradeValue->value > LitGrade::FEAST->value) {
-                $this->solemnities->removeEvent($key);
-            } elseif ($oldGradeValue === LitGrade::MEMORIAL) {
-                $this->memorials->removeEvent($key);
-            }
-        } elseif ($newGradeValue === LitGrade::MEMORIAL) {
-            $this->memorials->addEvent($litEvent);
-            if ($oldGradeValue->value > LitGrade::FEAST->value) {
-                $this->solemnities->removeEvent($key);
-            } elseif ($oldGradeValue->value > LitGrade::MEMORIAL->value) {
-                $this->feasts->removeEvent($key);
-            }
-        } elseif ($this->memorials->hasKey($key)) {
-            $this->memorials->removeEvent($key);
-        }
+        $this->removeFromRankedBags($key);
+        $this->addToRankedBag($litEvent);
     }
 
     /**
@@ -879,8 +898,8 @@ final class LiturgicalEventCollection
      * of the value against the expected type of the property. After a successful write, every field
      * the model DERIVES from that property is re-derived — see {@see \LiturgicalCalendar\Api\Models\DerivedField} for the mapping —
      * so a serialized event can never describe itself with a label belonging to a value it no longer
-     * carries. Writing `grade` additionally moves the event between the solemnities/feasts/memorials
-     * collections.
+     * carries. Writing `grade` additionally refiles the event in the ranked bag of its new grade
+     * (solemnities, feasts of the Lord, feasts or memorials, or none).
      *
      * @param string $key The key of the liturgical event to modify.
      * @param string $property The property name to be set.
@@ -939,11 +958,7 @@ final class LiturgicalEventCollection
                 // A grade change also moves the event between the collection's grade buckets, which
                 // is the collection's business rather than the event's.
                 if ($property === 'grade') {
-                    /**
-                     * @var LitGrade $newValue
-                     * @var LitGrade $oldValue
-                     */
-                    $this->recategorizeByGrade($key, $newValue, $oldValue);
+                    $this->recategorizeByGrade($key);
                 }
                 return true;
             } else {
@@ -974,27 +989,29 @@ final class LiturgicalEventCollection
     }
 
     /**
-     * Removes a liturgical event from the collection and all relevant categorizations.
+     * Removes a liturgical event from the collection and from every bag that files it.
      *
-     * If the liturgical event is a Solemnity, Feast, or Memorial, it is removed from the
-     * respective map. The liturgical event is then unset from the collection,
-     * after being added to the suppressedEvents map.
+     * The event leaves the ranked bags, `solemnitiesLordBVM`, and the Sunday and weekday bags, so
+     * no rank or seasonal privilege is read for its day any more. The liturgical event is then
+     * unset from the collection, after being added to the suppressedEvents map.
      *
      * @param string $key The key of the liturgical event to remove.
      */
     public function removeLiturgicalEvent(string $key): void
     {
-        if ($this->solemnities->hasKey($key)) {
-            $this->solemnities->removeEvent($key);
-        }
-
-        if ($this->feasts->hasKey($key)) {
-            $this->feasts->removeEvent($key);
-        }
-
-        if ($this->memorials->hasKey($key)) {
-            $this->memorials->removeEvent($key);
-        }
+        $this->removeFromRankedBags($key);
+        $this->solemnitiesLordBVM->removeEvent($key);
+        $this->sundaysAdvent->removeEvent($key);
+        $this->sundaysLent->removeEvent($key);
+        $this->sundaysEaster->removeEvent($key);
+        $this->sundaysOrdinary->removeEvent($key);
+        $this->weekdaysAdventBeforeDec17->removeEvent($key);
+        $this->weekdaysAdventAfterDec17->removeEvent($key);
+        $this->weekdaysChristmas->removeEvent($key);
+        $this->weekdaysLent->removeEvent($key);
+        $this->weekdaysEaster->removeEvent($key);
+        $this->weekdaysOrdinary->removeEvent($key);
+        $this->weekdaysEpiphany->removeEvent($key);
 
         if ($this->liturgicalEvents->hasKey($key)) {
             /** @var LiturgicalEvent $event */
@@ -1014,11 +1031,7 @@ final class LiturgicalEventCollection
      */
     public function forgetRankOfLiturgicalEvent(string $key): void
     {
-        foreach ([$this->solemnities, $this->feastsLord, $this->feasts, $this->memorials] as $rankedEvents) {
-            if ($rankedEvents->hasKey($key)) {
-                $rankedEvents->removeEvent($key);
-            }
-        }
+        $this->removeFromRankedBags($key);
     }
 
     /**
@@ -2163,7 +2176,7 @@ final class LiturgicalEventCollection
             $coincidingEvent->grade_lcl = LitLocale::isLatin($this->CalendarParams->Locale)
                 ? 'Die Domini'
                 : ucfirst($dayOfTheWeek);
-        } elseif ($this->inSolemnities($currentLitEventDate) || $this->inFeastsLord($currentLitEventDate)) {
+        } elseif ($this->hasRankAtLeast($currentLitEventDate, LitGrade::FEAST_LORD)) {
             //it's a Feast of the Lord or a Solemnity (that may or may not fall on a Sunday)
             $liturgicalEvent = $this->solemnityFromDate($currentLitEventDate) ?? $this->feastLordFromDate($currentLitEventDate);
             if (null === $liturgicalEvent) {

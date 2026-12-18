@@ -14261,20 +14261,8 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "AfterPentecostDedication2",
-                "date": "2025-11-02T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "ChristmasSundayAfterOctave",
                 "date": "2025-01-05T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "PresentationOfTheLord",
-                "date": "2025-02-02T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -14287,18 +14275,6 @@
             {
                 "event_key": "Transfiguration",
                 "date": "2025-08-06T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "ExaltationHolyCross",
-                "date": "2025-09-14T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "DedicationLateran",
-                "date": "2025-11-09T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             }
@@ -14330,13 +14306,9 @@
             "AfterPentecostMartyrdom6",
             "AfterPentecostMartyrdom7",
             "AfterPentecostDedication1",
-            "AfterPentecostDedication2",
             "ChristmasSundayAfterOctave",
-            "PresentationOfTheLord",
             "VisitationBVM",
-            "Transfiguration",
-            "ExaltationHolyCross",
-            "DedicationLateran"
+            "Transfiguration"
         ],
         "feasts": [
             {
