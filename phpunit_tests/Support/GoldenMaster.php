@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Tests\Support;
 
+use LiturgicalCalendar\Api\Enum\Rite;
+
 /**
  * Shared helpers for the Roman-calendar golden-master regression suite.
  * The MATRIX straddles the missal-edition year gates (years on either
@@ -19,7 +21,7 @@ namespace LiturgicalCalendar\Tests\Support;
  * the handler's constructor argument, not from the request URI — so each
  * case carries both the `uri` (for query-string parsing, e.g. `year_type`)
  * and the explicit `pathParams` that must be passed to
- * `new CalendarHandler($pathParams)`, mirroring
+ * `new CalendarHandler($pathParams, $rite)` (the optional `rite` defaults to Rite::ROMAN), mirroring
  * `CalendarHandlerTest::makeHandler()`.
  */
 final class GoldenMaster
@@ -30,7 +32,8 @@ final class GoldenMaster
      *     method: string,
      *     uri: string,
      *     headers: array<string,string>,
-     *     pathParams: array<int,string>
+     *     pathParams: array<int,string>,
+     *     rite?: Rite
      * }>
      */
     public const MATRIX = [
@@ -96,6 +99,197 @@ final class GoldenMaster
             'uri'        => '/calendar/diocese/romamo_it/2023',
             'headers'    => ['Accept' => 'application/json'],
             'pathParams' => ['diocese', 'romamo_it', '2023'],
+        ],
+        [
+            'label'      => 'nation-CA-2025',
+            'method'     => 'GET',
+            'uri'        => '/calendar/nation/CA/2025',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['nation', 'CA', '2025'],
+        ],
+        [
+            'label'      => 'nation-FR-2025',
+            'method'     => 'GET',
+            'uri'        => '/calendar/nation/FR/2025',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['nation', 'FR', '2025'],
+        ],
+        [
+            'label'      => 'nation-HR-2025',
+            'method'     => 'GET',
+            'uri'        => '/calendar/nation/HR/2025',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['nation', 'HR', '2025'],
+        ],
+        [
+            'label'      => 'nation-IT-2025',
+            'method'     => 'GET',
+            'uri'        => '/calendar/nation/IT/2025',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['nation', 'IT', '2025'],
+        ],
+        [
+            'label'      => 'nation-NL-2025',
+            'method'     => 'GET',
+            'uri'        => '/calendar/nation/NL/2025',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['nation', 'NL', '2025'],
+        ],
+        [
+            'label'      => 'nation-PL-2025',
+            'method'     => 'GET',
+            'uri'        => '/calendar/nation/PL/2025',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['nation', 'PL', '2025'],
+        ],
+        [
+            'label'      => 'nation-US-2025',
+            'method'     => 'GET',
+            'uri'        => '/calendar/nation/US/2025',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['nation', 'US', '2025'],
+        ],
+        [
+            'label'      => 'nation-VA-2025',
+            'method'     => 'GET',
+            'uri'        => '/calendar/nation/VA/2025',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['nation', 'VA', '2025'],
+        ],
+        [
+            'label'      => 'nation-CA-2023',
+            'method'     => 'GET',
+            'uri'        => '/calendar/nation/CA/2023',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['nation', 'CA', '2023'],
+        ],
+        [
+            'label'      => 'nation-FR-2023',
+            'method'     => 'GET',
+            'uri'        => '/calendar/nation/FR/2023',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['nation', 'FR', '2023'],
+        ],
+        [
+            'label'      => 'nation-HR-2023',
+            'method'     => 'GET',
+            'uri'        => '/calendar/nation/HR/2023',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['nation', 'HR', '2023'],
+        ],
+        [
+            'label'      => 'nation-NL-2023',
+            'method'     => 'GET',
+            'uri'        => '/calendar/nation/NL/2023',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['nation', 'NL', '2023'],
+        ],
+        [
+            'label'      => 'nation-PL-2023',
+            'method'     => 'GET',
+            'uri'        => '/calendar/nation/PL/2023',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['nation', 'PL', '2023'],
+        ],
+        [
+            'label'      => 'nation-FR-2026-litur',
+            'method'     => 'GET',
+            'uri'        => '/calendar/nation/FR/2026?year_type=LITURGICAL',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['nation', 'FR', '2026'],
+        ],
+        [
+            'label'      => 'diocese-agrige-2025',
+            'method'     => 'GET',
+            'uri'        => '/calendar/diocese/agrige_it/2025',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['diocese', 'agrige_it', '2025'],
+        ],
+        [
+            'label'      => 'diocese-socaap-2025',
+            'method'     => 'GET',
+            'uri'        => '/calendar/diocese/socaap_it/2025',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['diocese', 'socaap_it', '2025'],
+        ],
+        [
+            'label'      => 'diocese-grolee-2025',
+            'method'     => 'GET',
+            'uri'        => '/calendar/diocese/grolee_nl/2025',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['diocese', 'grolee_nl', '2025'],
+        ],
+        [
+            'label'      => 'diocese-haaams-2025',
+            'method'     => 'GET',
+            'uri'        => '/calendar/diocese/haaams_nl/2025',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['diocese', 'haaams_nl', '2025'],
+        ],
+        [
+            'label'      => 'diocese-rotter-2025',
+            'method'     => 'GET',
+            'uri'        => '/calendar/diocese/rotter_nl/2025',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['diocese', 'rotter_nl', '2025'],
+        ],
+        [
+            'label'      => 'diocese-sherto-2025',
+            'method'     => 'GET',
+            'uri'        => '/calendar/diocese/sherto_nl/2025',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['diocese', 'sherto_nl', '2025'],
+        ],
+        [
+            'label'      => 'diocese-utrech-2025',
+            'method'     => 'GET',
+            'uri'        => '/calendar/diocese/utrech_nl/2025',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['diocese', 'utrech_nl', '2025'],
+        ],
+        [
+            'label'      => 'diocese-roermo-2025',
+            'method'     => 'GET',
+            'uri'        => '/calendar/diocese/roermo_nl/2025',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['diocese', 'roermo_nl', '2025'],
+        ],
+        [
+            'label'      => 'diocese-bredad-2025',
+            'method'     => 'GET',
+            'uri'        => '/calendar/diocese/bredad_nl/2025',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['diocese', 'bredad_nl', '2025'],
+        ],
+        [
+            'label'      => 'diocese-boston-2025',
+            'method'     => 'GET',
+            'uri'        => '/calendar/diocese/boston_us/2025',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['diocese', 'boston_us', '2025'],
+        ],
+        [
+            'label'      => 'diocese-charlo-2025',
+            'method'     => 'GET',
+            'uri'        => '/calendar/diocese/charlo_ca/2025',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['diocese', 'charlo_ca', '2025'],
+        ],
+        [
+            'label'      => 'ambrosian-2025',
+            'method'     => 'GET',
+            'uri'        => '/calendar/ambrosian/2025',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['2025'],
+            'rite'       => Rite::AMBROSIAN,
+        ],
+        [
+            'label'      => 'diocese-milano-ambrosian-2025',
+            'method'     => 'GET',
+            'uri'        => '/calendar/ambrosian/diocese/milano_it/2025',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['diocese', 'milano_it', '2025'],
+            'rite'       => Rite::AMBROSIAN,
         ],
     ];
 

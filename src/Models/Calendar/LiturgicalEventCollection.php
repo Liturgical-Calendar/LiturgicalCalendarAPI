@@ -392,6 +392,7 @@ final class LiturgicalEventCollection
      *
      * @param DateTime $date The date to check.
      * @return bool True if the date is a solemnity, otherwise false.
+     * @deprecated Use hasRankAtLeast()
      */
     public function inSolemnities(DateTime $date): bool
     {
@@ -405,6 +406,7 @@ final class LiturgicalEventCollection
      *
      * @param DateTime $date The date to check.
      * @return bool True if the date is not a solemnity, otherwise false.
+     * @deprecated Use hasRankAtLeast()
      */
     public function notInSolemnities(DateTime $date): bool
     {
@@ -463,10 +465,11 @@ final class LiturgicalEventCollection
      *
      * @param DateTime $date The date to check.
      * @return bool True if the a solemnity or a feast falls on the given date, otherwise false.
+     * @deprecated Use hasRankAtLeast()
      */
     public function inSolemnitiesOrFeasts(DateTime $date): bool
     {
-        return $this->inSolemnities($date) || $this->inFeastsLord($date) || $this->inFeasts($date);
+        return $this->hasRankAtLeast($date, LitGrade::FEAST);
     }
 
     /**
@@ -477,10 +480,11 @@ final class LiturgicalEventCollection
      *
      * @param DateTime $date The date to check.
      * @return bool True if no solemnity or feast falls on the given date, otherwise false.
+     * @deprecated Use hasRankAtLeast()
      */
     public function notInSolemnitiesOrFeasts(DateTime $date): bool
     {
-        return !$this->inSolemnitiesOrFeasts($date);
+        return !$this->hasRankAtLeast($date, LitGrade::FEAST);
     }
 
     /**
@@ -535,10 +539,11 @@ final class LiturgicalEventCollection
      *
      * @param DateTime $date The date to check.
      * @return bool True if a solemnity, feast, or memorial falls on the given date, otherwise false.
+     * @deprecated Use hasRankAtLeast()
      */
     public function inSolemnitiesFeastsOrMemorials(DateTime $date): bool
     {
-        return $this->inSolemnities($date) || $this->inFeastsOrMemorials($date);
+        return $this->hasRankAtLeast($date, LitGrade::MEMORIAL);
     }
 
     /**
@@ -546,10 +551,61 @@ final class LiturgicalEventCollection
      *
      * @param DateTime $date The date to check.
      * @return bool True if no solemnity, feast, or memorial falls on the given date, otherwise false.
+     * @deprecated Use hasRankAtLeast()
      */
     public function notInSolemnitiesFeastsOrMemorials(DateTime $date): bool
     {
-        return !$this->inSolemnitiesFeastsOrMemorials($date);
+        return !$this->hasRankAtLeast($date, LitGrade::MEMORIAL);
+    }
+
+    /**
+     * Returns the highest liturgical rank among the events held on a given date.
+     *
+     * The rank comes from bag membership, so it matches the composite `in…()` checks exactly. Sundays of Ordinary Time
+     * and Christmas Time rank as `FEAST_LORD`; Sundays of Advent, Lent and Easter rank as `HIGHER_SOLEMNITY`.
+     * Optional memorials, commemorations and weekdays are not held in any ranked bag and give no rank.
+     *
+     * @param DateTime $date The date to check.
+     * @return LitGrade|null `HIGHER_SOLEMNITY`, `SOLEMNITY`, `FEAST_LORD`, `FEAST` or `MEMORIAL`; null if no ranked event falls on the date.
+     */
+    public function highestRankOn(DateTime $date): ?LitGrade
+    {
+        $solemnities = $this->solemnities->getEventsByDate($date);
+        if (count($solemnities) > 0) {
+            foreach ($solemnities as $solemnity) {
+                if ($solemnity->grade === LitGrade::HIGHER_SOLEMNITY) {
+                    return LitGrade::HIGHER_SOLEMNITY;
+                }
+            }
+            return LitGrade::SOLEMNITY;
+        }
+
+        if ($this->feastsLord->hasDate($date)) {
+            return LitGrade::FEAST_LORD;
+        }
+
+        if ($this->feasts->hasDate($date)) {
+            return LitGrade::FEAST;
+        }
+
+        if ($this->memorials->hasDate($date)) {
+            return LitGrade::MEMORIAL;
+        }
+
+        return null;
+    }
+
+    /**
+     * Checks whether the highest rank on a given date is at least the given grade.
+     *
+     * @param DateTime $date The date to check.
+     * @param LitGrade $grade The minimum rank.
+     * @return bool True if a ranked event falls on the date and its rank is not lower than `$grade`.
+     */
+    public function hasRankAtLeast(DateTime $date, LitGrade $grade): bool
+    {
+        $rank = $this->highestRankOn($date);
+        return null !== $rank && $rank->value >= $grade->value;
     }
 
     /**
