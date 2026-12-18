@@ -988,6 +988,14 @@ final class LiturgicalEventCollection
             $this->solemnities->removeEvent($key);
         }
 
+        if ($this->feastsLord->hasKey($key)) {
+            $this->feastsLord->removeEvent($key);
+        }
+
+        if ($this->solemnitiesLordBVM->hasKey($key)) {
+            $this->solemnitiesLordBVM->removeEvent($key);
+        }
+
         if ($this->feasts->hasKey($key)) {
             $this->feasts->removeEvent($key);
         }
