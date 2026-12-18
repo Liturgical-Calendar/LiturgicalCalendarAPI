@@ -2722,7 +2722,8 @@ final class CalendarHandler extends AbstractHandler
         $weekdayLentCnt    = 1;
         while ($weekdayLent >= $AshWednesday->date && $weekdayLent < $PalmSun->date) {
             $weekdayLent = DateTime::fromFormat($DoMAshWednesday . '-' . $MonthAshWednesday . '-' . $this->CalendarParams->Year)->add(new \DateInterval('P' . $weekdayLentCnt . 'D'));
-            if (!$this->Cal->hasRankAtLeast($weekdayLent, LitGrade::SOLEMNITY) && self::dateIsNotSunday($weekdayLent)) {
+            // A feast precedes a weekday of Lent (Table of Liturgical Days, nn. 5, 7, 8 and 9): the Chair of St Peter
+            if (!$this->Cal->hasRankAtLeast($weekdayLent, LitGrade::FEAST) && self::dateIsNotSunday($weekdayLent)) {
                 if ($weekdayLent > $Lent1->date) {
                     $upper           =  (int) $weekdayLent->format('z');
                     $diff            = $upper -  (int) $Lent1->date->format('z'); //day count between current day and First Sunday of Lent

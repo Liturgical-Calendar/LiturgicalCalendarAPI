@@ -3934,35 +3934,6 @@
             "liturgical_season_lcl": "Tempus Quadragesima"
         },
         {
-            "event_key": "LentWeekday2Tuesday",
-            "name": "Feria III Hebdomadæ Secundæ Quadragesimæ",
-            "color": [
-                "purple"
-            ],
-            "color_lcl": [
-                "purpura"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2005-02-22T00:00:00+00:00",
-            "year": 2005,
-            "month": 2,
-            "month_short": "Feb.",
-            "month_long": "Februarius",
-            "day": 22,
-            "day_of_the_week_iso8601": 2,
-            "day_of_the_week_short": "Fer. III",
-            "day_of_the_week_long": "Feria III",
-            "psalter_week": 2,
-            "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
-        },
-        {
             "event_key": "ChairStPeter",
             "name": "Cathedræ S. Petri, Apostoli",
             "color": [

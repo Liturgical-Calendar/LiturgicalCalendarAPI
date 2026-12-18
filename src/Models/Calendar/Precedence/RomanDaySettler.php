@@ -25,7 +25,8 @@ use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEventCollection;
  *    them. Two obligatory memorials that meet have already been reduced to optional memorials when the second was
  *    created, so both stay;
  * 4. when the highest remaining rank is a memorial or above, every weekday gives way to the highest-ranking
- *    celebration, except a weekday of Lent, which gives way only to a solemnity (see below).
+ *    celebration, except a privileged weekday (n. 9 of the Table: Lent, Advent from 17 December, the Octave of
+ *    Christmas), which gives way only to a feast or above (see below).
  *
  * A celebration never omits or replaces itself: a Sunday that a row regrades is proper, and is the Sunday of rule 1 or the
  * Solemnity of rule 2, never also what that rule acts on.
@@ -40,17 +41,11 @@ use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEventCollection;
  * feasts of the Lord of the General Roman Calendar, so rule 2 replaces them as feasts of the Lord, and rule 1 omits a
  * feast on them all the same.
  *
- * **Weekdays** are the celebrations graded `WEEKDAY`. On a privileged weekday rule 4 does exactly what the General Roman
- * Calendar does beside a celebration of the same rank in the same period:
- *
- * - **Advent from 17 December, and the Octave of Christmas**: the General Roman Calendar creates no weekday on a day that
- *   already holds a memorial or higher (`calculateWeekdaysAdvent()`, `calculateWeekdaysChristmasOctave()`), and its
- *   memorials there are then reduced to commemorations. A proper memorial there is reduced to a commemoration upstream,
- *   which has no rank, so the weekday stays; a proper feast or solemnity removes it.
- * - **Lent, the Thursday, Friday and Saturday after Ash Wednesday included**: the General Roman Calendar keeps the
- *   weekday beside everything but a solemnity (`calculateWeekdaysLent()`; the Chair of St Peter, a feast, stands beside
- *   the weekday of Lent). So a proper feast leaves it, and only a proper solemnity removes it; a proper memorial is
- *   reduced to a commemoration upstream.
+ * **Weekdays** are the celebrations graded `WEEKDAY`. A privileged weekday (n. 9) precedes the obligatory memorials
+ * (n. 10) and follows the feasts (nn. 5, 7, 8), as the General Roman Calendar has it (`calculateWeekdaysAdvent()`,
+ * `calculateWeekdaysChristmasOctave()` and `calculateWeekdaysLent()` create no weekday on the day of a feast): a proper
+ * feast or solemnity removes it, and a proper memorial, which upstream is reduced there to a commemoration with no
+ * rank, leaves it.
  */
 final class RomanDaySettler
 {
@@ -154,9 +149,9 @@ final class RomanDaySettler
             }
         }
 
-        // Rule 4: a memorial or higher removes the weekday; only a solemnity removes a weekday of Lent
+        // Rule 4: a memorial or higher removes the weekday; only a feast or higher removes a privileged weekday
         $highest   = self::highestRanking($remaining);
-        $threshold = $this->cal->inWeekdaysLent($date) ? LitGrade::SOLEMNITY : LitGrade::MEMORIAL;
+        $threshold = $this->isPrivilegedWeekday($date) ? LitGrade::FEAST : LitGrade::MEMORIAL;
         if (null !== $highest && $remaining[$highest]->grade->value >= $threshold->value) {
             foreach ($remaining as $key => $event) {
                 if ($event->grade === LitGrade::WEEKDAY) {
@@ -166,6 +161,17 @@ final class RomanDaySettler
         }
 
         return $actions;
+    }
+
+    /**
+     * Whether a day is a privileged weekday (Table of Liturgical Days, n. 9): a weekday of Lent, of Advent from
+     * 17 December to 24 December, or within the Octave of Christmas.
+     */
+    private function isPrivilegedWeekday(DateTime $date): bool
+    {
+        return $this->cal->inWeekdaysLent($date)
+            || $this->cal->inWeekdaysAdventAfterDec17($date)
+            || ( $this->cal->inWeekdaysChristmas($date) && (int) $date->format('n') === 12 );
     }
 
     /**

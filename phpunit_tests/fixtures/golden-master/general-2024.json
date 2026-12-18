@@ -3758,35 +3758,6 @@
             "liturgical_season_lcl": "Tempus Quadragesima"
         },
         {
-            "event_key": "LentWeekday1Thursday",
-            "name": "Feria V Hebdomadæ Primæ Quadragesimæ",
-            "color": [
-                "purple"
-            ],
-            "color_lcl": [
-                "purpura"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2024-02-22T00:00:00+00:00",
-            "year": 2024,
-            "month": 2,
-            "month_short": "Feb.",
-            "month_long": "Februarius",
-            "day": 22,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "Fer. V",
-            "day_of_the_week_long": "Feria V",
-            "psalter_week": 1,
-            "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
-        },
-        {
             "event_key": "ChairStPeter",
             "name": "Cathedræ S. Petri, Apostoli",
             "color": [

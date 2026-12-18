@@ -96,7 +96,9 @@ once, then does the same after a single diocese's rows:
    optional memorials and the weekday beside them. Two obligatory memorials that meet are both reduced to optional
    memorials when the second is created, and both stay.
 4. A **weekday** is removed when the day ends with an obligatory memorial, a feast or a solemnity (#1174); it stays
-   beside optional memorials and commemorations, which keeps the privileged weekdays of Advent and Lent.
+   beside optional memorials and commemorations, which keeps the privileged weekdays of Advent and Lent. A privileged
+   weekday (Table, n. 9: Lent, Advent from 17 December, the Octave of Christmas) gives way only to a feast or higher, in
+   the General Roman Calendar too (the Chair of St Peter removes the weekday of Lent).
 5. Smaller fixes from #1155: removing a celebration also clears `feastsLord`; "has been added" is said only when the
    celebration really was added.
 

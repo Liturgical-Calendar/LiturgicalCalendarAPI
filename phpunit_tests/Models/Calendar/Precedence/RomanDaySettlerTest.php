@@ -311,19 +311,22 @@ final class RomanDaySettlerTest extends TestCase
     // Rule 4 on the privileged weekdays: as the General Roman Calendar does in each period
 
     /**
-     * The General Roman Calendar keeps a weekday of Lent beside a feast (calculateWeekdaysLent() skips only the days of
-     * a solemnity): so does a proper feast. 8 March 2025 is the Saturday after Ash Wednesday.
+     * A feast (Table, n. 8) precedes a weekday of Lent (n. 9): a proper feast removes it, as the Chair of St Peter does
+     * in the General Roman Calendar. 8 March 2025 is the Saturday after Ash Wednesday.
      */
-    public function testWeekdayAfterAshWednesdayStaysBesideProperFeast(): void
+    public function testWeekdayAfterAshWednesdayGivesWayToProperFeast(): void
     {
         $cal = $this->makeCollection();
         $this->add($cal, 'SaturdayAfterAshWednesday', '2025-03-08', LitGrade::WEEKDAY);
         $this->add($cal, 'ProperFeast', '2025-03-08', LitGrade::FEAST);
 
-        self::assertSame([], self::settle($cal, '2025-03-08', ['ProperFeast']));
+        self::assertSame(
+            [['WEEKDAY_REMOVED', 'SaturdayAfterAshWednesday', 'ProperFeast']],
+            self::settle($cal, '2025-03-08', ['ProperFeast'])
+        );
     }
 
-    public function testWeekdayOfLentStaysBesideProperFeastAndItsCommemorationIsSuppressed(): void
+    public function testWeekdayOfLentGivesWayToProperFeastAndItsCommemorationIsSuppressed(): void
     {
         $cal = $this->makeCollection();
         $this->add($cal, 'LentWeekday1Thursday', '2025-03-13', LitGrade::WEEKDAY);
@@ -331,12 +334,38 @@ final class RomanDaySettlerTest extends TestCase
         $this->add($cal, 'ProperFeast', '2025-03-13', LitGrade::FEAST);
 
         self::assertSame(
-            [['MEMORIAL_SUPPRESSED', 'GeneralCommemoration', 'ProperFeast']],
+            [
+                ['MEMORIAL_SUPPRESSED', 'GeneralCommemoration', 'ProperFeast'],
+                ['WEEKDAY_REMOVED', 'LentWeekday1Thursday', 'ProperFeast']
+            ],
             self::settle($cal, '2025-03-13', ['ProperFeast'])
         );
     }
 
-    /** Beside a solemnity the General Roman Calendar has no weekday of Lent: a proper solemnity removes it. */
+    /**
+     * A privileged weekday (n. 9) precedes an obligatory memorial (n. 10): should a proper memorial reach a weekday of
+     * Lent unreduced, the weekday stays.
+     */
+    public function testWeekdayOfLentStaysBesideAnObligatoryMemorial(): void
+    {
+        $cal = $this->makeCollection();
+        $this->add($cal, 'LentWeekday1Thursday', '2025-03-13', LitGrade::WEEKDAY);
+        $this->add($cal, 'ProperMemorial', '2025-03-13', LitGrade::MEMORIAL);
+
+        self::assertSame([], self::settle($cal, '2025-03-13', ['ProperMemorial']));
+    }
+
+    /** Likewise a weekday of Advent from 17 December. */
+    public function testWeekdayOfAdventFrom17DecemberStaysBesideAnObligatoryMemorial(): void
+    {
+        $cal = $this->makeCollection();
+        $this->add($cal, 'AdventWeekdayDec18', '2025-12-18', LitGrade::WEEKDAY);
+        $this->add($cal, 'ProperMemorial', '2025-12-18', LitGrade::MEMORIAL);
+
+        self::assertSame([], self::settle($cal, '2025-12-18', ['ProperMemorial']));
+    }
+
+    /** A proper solemnity removes a weekday of Lent too. */
     public function testWeekdayOfLentGivesWayToProperSolemnity(): void
     {
         $cal = $this->makeCollection();
@@ -350,8 +379,7 @@ final class RomanDaySettlerTest extends TestCase
     }
 
     /**
-     * The General Roman Calendar has no weekday of Advent from 17 December beside a celebration ranked memorial or
-     * higher (calculateWeekdaysAdvent()); its memorials there are commemorations. A proper feast removes the weekday.
+     * A feast precedes a weekday of Advent from 17 December (Table, nn. 8 and 9): a proper feast removes the weekday.
      */
     public function testWeekdayOfAdventFrom17DecemberGivesWayToProperFeast(): void
     {

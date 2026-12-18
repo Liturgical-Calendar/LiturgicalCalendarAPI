@@ -272,20 +272,20 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
     }
 
     /**
-     * Lent: as in the General Roman Calendar, which keeps the weekday of Lent beside the Chair of St Peter, the weekday
-     * stays beside a national Feast. St Casimir is a Feast in Poland, on 4 March: a Saturday of Lent in 2023, the Friday
+     * Lent: a Feast (Table of Liturgical Days, n. 8) precedes a weekday of Lent (n. 9), as the Chair of St Peter does in
+     * the General Roman Calendar. St Casimir is a Feast in Poland, on 4 March: a Saturday of Lent in 2023, the Friday
      * after Ash Wednesday in 2022.
      */
-    public function testAWeekdayOfLentStaysBesideANationalFeast(): void
+    public function testANationalFeastRemovesTheWeekdayOfLent(): void
     {
         $calendar2023 = $this->calendar('PL', 2023);
         self::assertContains('StCasimir', $calendar2023['days']['2023-03-04']);
         self::assertSame(LitGrade::FEAST->value, $calendar2023['events']['StCasimir']['grade']);
-        self::assertContains('LentWeekday1Saturday', $calendar2023['days']['2023-03-04']);
+        self::assertNotContains('LentWeekday1Saturday', $calendar2023['days']['2023-03-04']);
 
         $calendar2022 = $this->calendar('PL', 2022);
         self::assertContains('StCasimir', $calendar2022['days']['2022-03-04']);
-        self::assertContains('FridayAfterAshWednesday', $calendar2022['days']['2022-03-04']);
+        self::assertNotContains('FridayAfterAshWednesday', $calendar2022['days']['2022-03-04']);
     }
 
     /** @return array<string,array{string,int,string,string,list<string>}> */

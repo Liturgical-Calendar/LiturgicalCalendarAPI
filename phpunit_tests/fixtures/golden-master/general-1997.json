@@ -3782,35 +3782,6 @@
             "liturgical_season_lcl": "Tempus Quadragesima"
         },
         {
-            "event_key": "LentWeekday1Saturday",
-            "name": "Sabbato Hebdomadæ Primæ Quadragesimæ",
-            "color": [
-                "purple"
-            ],
-            "color_lcl": [
-                "purpura"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "1997-02-22T00:00:00+00:00",
-            "year": 1997,
-            "month": 2,
-            "month_short": "Feb.",
-            "month_long": "Februarius",
-            "day": 22,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "Sabb.",
-            "day_of_the_week_long": "Sabbato",
-            "psalter_week": 1,
-            "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
-        },
-        {
             "event_key": "ChairStPeter",
             "name": "Cathedræ S. Petri, Apostoli",
             "color": [
