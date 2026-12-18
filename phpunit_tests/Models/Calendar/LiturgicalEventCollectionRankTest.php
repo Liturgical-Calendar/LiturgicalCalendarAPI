@@ -93,11 +93,24 @@ final class LiturgicalEventCollectionRankTest extends TestCase
 
     public function testSundayOfAdventOutranksSolemnity(): void
     {
+        $date = new DateTime('2025-12-07');
+
+        $higherFirst = $this->makeCollection();
+        $this->add($higherFirst, 'Advent2', '2025-12-07', LitGrade::HIGHER_SOLEMNITY);
+        $this->add($higherFirst, 'Sol', '2025-12-07', LitGrade::SOLEMNITY);
+        self::assertSame(LitGrade::HIGHER_SOLEMNITY, $higherFirst->highestRankOn($date));
+
+        $solemnityFirst = $this->makeCollection();
+        $this->add($solemnityFirst, 'Sol', '2025-12-07', LitGrade::SOLEMNITY);
+        $this->add($solemnityFirst, 'Advent2', '2025-12-07', LitGrade::HIGHER_SOLEMNITY);
+        self::assertSame(LitGrade::HIGHER_SOLEMNITY, $solemnityFirst->highestRankOn($date));
+    }
+
+    public function testLoneSolemnityRanksAsSolemnity(): void
+    {
         $cal = $this->makeCollection();
-        $this->add($cal, 'Advent2', '2025-12-07', LitGrade::HIGHER_SOLEMNITY);
         $this->add($cal, 'Sol', '2025-12-08', LitGrade::SOLEMNITY);
 
-        self::assertSame(LitGrade::HIGHER_SOLEMNITY, $cal->highestRankOn(new DateTime('2025-12-07')));
         self::assertSame(LitGrade::SOLEMNITY, $cal->highestRankOn(new DateTime('2025-12-08')));
     }
 

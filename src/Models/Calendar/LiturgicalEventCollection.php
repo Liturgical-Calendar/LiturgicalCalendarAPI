@@ -564,9 +564,14 @@ final class LiturgicalEventCollection
      */
     public function highestRankOn(DateTime $date): ?LitGrade
     {
-        $solemnity = $this->solemnities->getEventByDate($date);
-        if (null !== $solemnity) {
-            return $solemnity->grade === LitGrade::HIGHER_SOLEMNITY ? LitGrade::HIGHER_SOLEMNITY : LitGrade::SOLEMNITY;
+        $solemnities = $this->solemnities->getEventsByDate($date);
+        if (count($solemnities) > 0) {
+            foreach ($solemnities as $solemnity) {
+                if ($solemnity->grade === LitGrade::HIGHER_SOLEMNITY) {
+                    return LitGrade::HIGHER_SOLEMNITY;
+                }
+            }
+            return LitGrade::SOLEMNITY;
         }
 
         if ($this->feastsLord->hasDate($date)) {
