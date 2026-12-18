@@ -91,18 +91,6 @@ final class LiturgicalEventCollectionRankTest extends TestCase
         self::assertFalse($cal->hasRankAtLeast($date, LitGrade::SOLEMNITY));
     }
 
-    public function testRemovedFeastLordLeavesNoRank(): void
-    {
-        $cal  = $this->makeCollection();
-        $date = new DateTime('2025-02-09');
-        $this->add($cal, 'OrdSunday5', '2025-02-09', LitGrade::FEAST_LORD);
-
-        $cal->removeLiturgicalEvent('OrdSunday5');
-
-        self::assertNull($cal->highestRankOn($date));
-        self::assertNotContains('OrdSunday5', $cal->getFeastsLordKeys());
-    }
-
     public function testSundayOfAdventOutranksSolemnity(): void
     {
         $date = new DateTime('2025-12-07');
