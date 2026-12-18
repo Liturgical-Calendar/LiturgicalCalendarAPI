@@ -285,84 +285,84 @@
               <xs:element name="SolemnitiesLordBVM">
                 <xs:complexType>
                   <xs:sequence>
-                    <xs:element name="LitCalEvent" type="cl:LitCalEventType" minOccurs="10" maxOccurs="unbounded" />
+                    <xs:element name="LitCalEvent" type="cl:LitCalEventType" minOccurs="0" maxOccurs="unbounded" />
                   </xs:sequence>
                 </xs:complexType>
               </xs:element>
               <xs:element name="SolemnitiesLordBVMKeys">
                 <xs:complexType>
                   <xs:sequence>
-                    <xs:element name="Key" type="cl:KeyType" minOccurs="10" maxOccurs="unbounded" />
+                    <xs:element name="Key" type="cl:KeyType" minOccurs="0" maxOccurs="unbounded" />
                   </xs:sequence>
                 </xs:complexType>
               </xs:element>
               <xs:element name="Solemnities">
                 <xs:complexType>
                   <xs:sequence>
-                    <xs:element name="LitCalEvent" type="cl:LitCalEventType" minOccurs="40" maxOccurs="unbounded" />
+                    <xs:element name="LitCalEvent" type="cl:LitCalEventType" minOccurs="0" maxOccurs="unbounded" />
                   </xs:sequence>
                 </xs:complexType>
               </xs:element>
               <xs:element name="SolemnitiesKeys">
                 <xs:complexType>
                   <xs:sequence>
-                    <xs:element name="Key" type="cl:KeyType" minOccurs="40" maxOccurs="unbounded" />
+                    <xs:element name="Key" type="cl:KeyType" minOccurs="0" maxOccurs="unbounded" />
                   </xs:sequence>
                 </xs:complexType>
               </xs:element>
               <xs:element name="FeastsLord">
                 <xs:complexType>
                   <xs:sequence>
-                    <xs:element name="LitCalEvent" type="cl:LitCalEventType" minOccurs="30" maxOccurs="unbounded" />
+                    <xs:element name="LitCalEvent" type="cl:LitCalEventType" minOccurs="0" maxOccurs="unbounded" />
                   </xs:sequence>
                 </xs:complexType>
               </xs:element>
               <xs:element name="FeastsLordKeys">
                 <xs:complexType>
                   <xs:sequence>
-                    <xs:element name="Key" type="cl:KeyType" minOccurs="30" maxOccurs="unbounded" />
+                    <xs:element name="Key" type="cl:KeyType" minOccurs="0" maxOccurs="unbounded" />
                   </xs:sequence>
                 </xs:complexType>
               </xs:element>
               <xs:element name="Feasts">
                 <xs:complexType>
                   <xs:sequence>
-                    <xs:element name="LitCalEvent" type="cl:LitCalEventType" minOccurs="10" maxOccurs="unbounded" />
+                    <xs:element name="LitCalEvent" type="cl:LitCalEventType" minOccurs="0" maxOccurs="unbounded" />
                   </xs:sequence>
                 </xs:complexType>
               </xs:element>
               <xs:element name="FeastsKeys">
                 <xs:complexType>
                   <xs:sequence>
-                    <xs:element name="Key" type="cl:KeyType" minOccurs="10" maxOccurs="unbounded" />
+                    <xs:element name="Key" type="cl:KeyType" minOccurs="0" maxOccurs="unbounded" />
                   </xs:sequence>
                 </xs:complexType>
               </xs:element>
               <xs:element name="Memorials">
                 <xs:complexType>
                   <xs:sequence>
-                    <xs:element name="LitCalEvent" type="cl:LitCalEventType" minOccurs="40" maxOccurs="unbounded" />
+                    <xs:element name="LitCalEvent" type="cl:LitCalEventType" minOccurs="0" maxOccurs="unbounded" />
                   </xs:sequence>
                 </xs:complexType>
               </xs:element>
               <xs:element name="MemorialsKeys">
                 <xs:complexType>
                   <xs:sequence>
-                    <xs:element name="Key" type="cl:KeyType" minOccurs="40" maxOccurs="unbounded" />
+                    <xs:element name="Key" type="cl:KeyType" minOccurs="0" maxOccurs="unbounded" />
                   </xs:sequence>
                 </xs:complexType>
               </xs:element>
               <xs:element name="SuppressedEvents">
                 <xs:complexType>
                   <xs:sequence>
-                    <xs:element name="LitCalEvent" type="cl:LitCalEventType" minOccurs="10" maxOccurs="unbounded" />
+                    <xs:element name="LitCalEvent" type="cl:LitCalEventType" minOccurs="0" maxOccurs="unbounded" />
                   </xs:sequence>
                 </xs:complexType>
               </xs:element>
               <xs:element name="SuppressedEventsKeys">
                 <xs:complexType>
                   <xs:sequence>
-                    <xs:element name="Key" type="cl:KeyType" minOccurs="10" maxOccurs="unbounded" />
+                    <xs:element name="Key" type="cl:KeyType" minOccurs="0" maxOccurs="unbounded" />
                   </xs:sequence>
                 </xs:complexType>
               </xs:element>
@@ -387,7 +387,7 @@
         <xs:element name="Messages">
           <xs:complexType>
             <xs:sequence>
-              <xs:element name="Message" minOccurs="20" maxOccurs="unbounded">
+              <xs:element name="Message" minOccurs="0" maxOccurs="unbounded">
                 <xs:complexType>
                   <xs:simpleContent>
                     <xs:extension base="xs:string">
