@@ -1183,7 +1183,7 @@ final class CalendarHandler extends AbstractHandler
     /**
      * Adds every comune Ambrosian sanctorale event to `$this->Cal`.
      *
-     * Unlike the Roman check-before-add convention (`inSolemnities()` / `handleCoincidence()`),
+     * Unlike the Roman check-before-add convention (`hasRankAtLeast()` / `handleCoincidence()`),
      * the Ambrosian assembly model adds every sanctorale row unconditionally and defers
      * coincidence resolution to a later precedence-resolution pass (Plan 7, Task 5). The only
      * thing guarded here is an `event_key` collision against an event already present in

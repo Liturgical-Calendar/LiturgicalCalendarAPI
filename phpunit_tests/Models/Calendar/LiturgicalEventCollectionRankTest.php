@@ -167,10 +167,14 @@ final class LiturgicalEventCollectionRankTest extends TestCase
 
         foreach ($days as $d) {
             $label = $d->format('Y-m-d');
-            self::assertSame($cal->inSolemnities($d), $cal->hasRankAtLeast($d, LitGrade::SOLEMNITY), $label . ' SOLEMNITY');
-            self::assertSame($cal->inSolemnitiesOrFeasts($d), $cal->hasRankAtLeast($d, LitGrade::FEAST), $label . ' FEAST');
-            self::assertSame($cal->inSolemnitiesFeastsOrMemorials($d), $cal->hasRankAtLeast($d, LitGrade::MEMORIAL), $label . ' MEMORIAL');
-            self::assertSame($cal->inSolemnities($d) || $cal->inFeastsLord($d), $cal->hasRankAtLeast($d, LitGrade::FEAST_LORD), $label . ' FEAST_LORD');
+            $sol   = $cal->inSolemnities($d);
+            $lord  = $sol || $cal->inFeastsLord($d);
+            $feas  = $lord || $cal->inFeasts($d);
+            $mem   = $feas || $cal->inMemorials($d);
+            self::assertSame($sol, $cal->hasRankAtLeast($d, LitGrade::SOLEMNITY), $label . ' SOLEMNITY');
+            self::assertSame($lord, $cal->hasRankAtLeast($d, LitGrade::FEAST_LORD), $label . ' FEAST_LORD');
+            self::assertSame($feas, $cal->hasRankAtLeast($d, LitGrade::FEAST), $label . ' FEAST');
+            self::assertSame($mem, $cal->hasRankAtLeast($d, LitGrade::MEMORIAL), $label . ' MEMORIAL');
         }
     }
 }

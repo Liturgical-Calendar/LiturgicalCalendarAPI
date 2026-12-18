@@ -396,7 +396,7 @@ final class LiturgicalEventCollection
      */
     public function inSolemnities(DateTime $date): bool
     {
-        return $this->hasRankAtLeast($date, LitGrade::SOLEMNITY);
+        return $this->solemnities->hasDate($date);
     }
 
     /**
@@ -410,7 +410,7 @@ final class LiturgicalEventCollection
      */
     public function notInSolemnities(DateTime $date): bool
     {
-        return !$this->hasRankAtLeast($date, LitGrade::SOLEMNITY);
+        return !$this->solemnities->hasDate($date);
     }
 
     /**
