@@ -136,7 +136,7 @@ final class LitCalItemCreateNewMobile extends LiturgicalEventData
             ),
             LitGrade::from($data->grade),
             $commons,
-            static::onlyWhereApplicableFrom($data->only_where_applicable ?? null)
+            static::onlyWhereApplicableFrom(property_exists($data, 'only_where_applicable'), $data->only_where_applicable ?? null)
         );
     }
 
@@ -184,7 +184,7 @@ final class LitCalItemCreateNewMobile extends LiturgicalEventData
             ),
             LitGrade::from($data['grade']),
             $commons,
-            static::onlyWhereApplicableFrom($data['only_where_applicable'] ?? null)
+            static::onlyWhereApplicableFrom(array_key_exists('only_where_applicable', $data), $data['only_where_applicable'] ?? null)
         );
     }
 }
