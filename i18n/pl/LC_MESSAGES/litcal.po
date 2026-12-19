@@ -7,10 +7,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-19 18:29+0000\n"
-"PO-Revision-Date: 2026-12-19 03:49+0000\n"
-"Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
+"PO-Revision-Date: 2026-12-19 23:00+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Polish <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/pl/>\n"
 "Language: pl\n"
@@ -721,6 +721,7 @@ msgid ""
 "The diocesan group %1$s does not agree with the calendars of its members: "
 "%2$s."
 msgstr ""
+"Grupa diecezjalna %1$s nie zgadza się z kalendarzami swoich członków: %2$s."
 
 #. translators: 1: id of a diocese, 2: id of a group of dioceses
 #: src/Handlers/CalendarHandler.php:825
@@ -729,6 +730,8 @@ msgid ""
 "The diocese %1$s is listed in the diocesan group %2$s, but has no calendar: "
 "it is left out of the calendar of the group."
 msgstr ""
+"Diecezja %1$s jest ujęta w grupie diecezjalnej %2$s, ale nie ma kalendarza: "
+"jest pominięta w kalendarzu tej grupy."
 
 #. translators: 1: id of a diocese, 2: a locale, 3: id of a group of dioceses
 #: src/Handlers/CalendarHandler.php:840
@@ -737,6 +740,8 @@ msgid ""
 "The calendar of the diocese %1$s has no translation in the locale %2$s: it "
 "is left out of the calendar of the group %3$s."
 msgstr ""
+"Kalendarz diecezji %1$s nie ma tłumaczenia w lokalizacji %2$s: jest "
+"pominięty w kalendarzu grupy %3$s."
 
 #. translators: 1: Name of the diocese, 2: comma separated keys of the holy days of obligation
 #: src/Handlers/CalendarHandler.php:928
@@ -745,6 +750,8 @@ msgid ""
 "In the %1$s the holy days of obligation differ from those of the national "
 "calendar: %2$s."
 msgstr ""
+"W %1$s dniu świętym nakazanym obowiązkowe obchody różną się od tych w "
+"kalendarzu krajowym: %2$s."
 
 #. translators: %s: id of a diocese
 #: src/Handlers/CalendarHandler.php:1011
@@ -753,6 +760,8 @@ msgid ""
 "The calendar of the diocese %s could not be calculated with its own "
 "settings, so the celebrations they move are not shown for it."
 msgstr ""
+"Nie udało się obliczyć kalendarza diecezji %s, korzystając z jej własnych "
+"ustawień, więc przeniesione przez nich celebracje nie są dla niej pokazywane."
 
 #: src/Handlers/CalendarHandler.php:1409
 #, php-format
@@ -1392,6 +1401,11 @@ msgid ""
 "the Table of Liturgical Days (%4$s or %5$s); the Bishops' Conference or the "
 "diocesan Bishop determines which."
 msgstr ""
+"Uroczystość '%1$s' przypada na '%2$s' w roku %3$d. Zgodnie z Ogólnymi "
+"normami roku liturgicznego i kalendarza, n. 60, uroczystość utrudniona "
+"przenosi się na najbliższy dzień wolny od celebracji wymienionych w nn. 1–8 "
+"w Tabeli Dni Liturgicznych (%4$s lub %5$s); Konferencja Episkopatu albo "
+"biskup diecezjalny określa, który z nich."
 
 #: src/Handlers/CalendarHandler.php:4791
 msgid "the preceding Saturday"
