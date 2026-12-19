@@ -322,7 +322,8 @@ final class LiturgicalEvent implements \JsonSerializable
         if (false === isset($this->readings)) {
             throw new ValidationException('Readings not set for liturgical event `' . $this->name . '` with event_key: ' . $this->event_key);
         }
-        $returnArr = [
+        $dateLabels = $this->localizedDateLabels();
+        $returnArr  = [
             'event_key'               => $this->event_key,
             'event_idx'               => $this->event_idx,
             'name'                    => $this->name,
@@ -342,20 +343,12 @@ final class LiturgicalEvent implements \JsonSerializable
             'date'                    => $this->date->format('c'),                // serialize the DateTime object as an ISO-8601 (RFC 3339) date string
             'year'                    => (int) $this->date->format('Y'),
             'month'                   => (int) $this->date->format('n'), // 1 for January, 12 for December
-            'month_short'             => LitLocale::$PRIMARY_LANGUAGE === LitLocale::LATIN_PRIMARY_LANGUAGE
-                                            ? LatinUtils::LATIN_MONTHS_ABBR[(int) $this->date->format('n')]
-                                            : self::$monthShort->format($this->date->format('U')),
-            'month_long'              => LitLocale::$PRIMARY_LANGUAGE === LitLocale::LATIN_PRIMARY_LANGUAGE
-                                            ? LatinUtils::LATIN_MONTHS[(int) $this->date->format('n')]
-                                            : self::$monthLong->format($this->date->format('U')),
+            'month_short'             => $dateLabels['month_short'],
+            'month_long'              => $dateLabels['month_long'],
             'day'                     => (int) $this->date->format('j'),
             'day_of_the_week_iso8601' => (int) $this->date->format('N'), // 1 for Monday, 7 for Sunday
-            'day_of_the_week_short'   => LitLocale::$PRIMARY_LANGUAGE === LitLocale::LATIN_PRIMARY_LANGUAGE
-                                            ? LatinUtils::LATIN_WEEKDAYS_ABBR[$this->date->format('w')]
-                                            : self::$dayOfTheWeekShort->format($this->date->format('U')),
-            'day_of_the_week_long'    => LitLocale::$PRIMARY_LANGUAGE === LitLocale::LATIN_PRIMARY_LANGUAGE
-                                            ? LatinUtils::LATIN_DAYOFTHEWEEK[$this->date->format('w')]
-                                            : self::$dayOfTheWeekLong->format($this->date->format('U')),
+            'day_of_the_week_short'   => $dateLabels['day_of_the_week_short'],
+            'day_of_the_week_long'    => $dateLabels['day_of_the_week_long'],
             'readings'                => $this->readings->jsonSerialize()
         ];
 
@@ -367,37 +360,7 @@ final class LiturgicalEvent implements \JsonSerializable
             $returnArr['liturgical_year'] = $this->liturgical_year;
         }
 
-        if ($this->is_vigil_mass !== null) {
-            $returnArr['is_vigil_mass'] = $this->is_vigil_mass;
-        }
-
-        if ($this->is_dominical !== null) {
-            $returnArr['is_dominical'] = $this->is_dominical;
-        }
-
-        if ($this->is_aliturgical !== null) {
-            $returnArr['is_aliturgical'] = $this->is_aliturgical;
-        }
-
-        if ($this->is_proper !== null) {
-            $returnArr['is_proper'] = $this->is_proper;
-        }
-
-        if ($this->is_vigil_for !== null) {
-            $returnArr['is_vigil_for'] = $this->is_vigil_for;
-        }
-
-        if ($this->has_vigil_mass !== null) {
-            $returnArr['has_vigil_mass'] = $this->has_vigil_mass;
-        }
-
-        if ($this->has_vesper_i !== null) {
-            $returnArr['has_vesper_i'] = $this->has_vesper_i;
-        }
-
-        if ($this->has_vesper_ii !== null) {
-            $returnArr['has_vesper_ii'] = $this->has_vesper_ii;
-        }
+        $returnArr = [...$returnArr, ...$this->vigilAndOfficeFlags()];
 
         if ($this->psalter_week !== null) {
             $returnArr['psalter_week'] = $this->psalter_week;
@@ -417,6 +380,75 @@ final class LiturgicalEvent implements \JsonSerializable
         }
 
         return $returnArr;
+    }
+
+    /**
+     * The month and weekday names of the event's date in the current locale: the Latin names when the
+     * primary language is Latin (ICU has no Latin data), otherwise the ICU formatters' names.
+     *
+     * @return array{month_short: string|false, month_long: string|false, day_of_the_week_short: string|false, day_of_the_week_long: string|false}
+     */
+    private function localizedDateLabels(): array
+    {
+        if (LitLocale::$PRIMARY_LANGUAGE === LitLocale::LATIN_PRIMARY_LANGUAGE) {
+            return [
+                'month_short'           => LatinUtils::LATIN_MONTHS_ABBR[(int) $this->date->format('n')],
+                'month_long'            => LatinUtils::LATIN_MONTHS[(int) $this->date->format('n')],
+                'day_of_the_week_short' => LatinUtils::LATIN_WEEKDAYS_ABBR[$this->date->format('w')],
+                'day_of_the_week_long'  => LatinUtils::LATIN_DAYOFTHEWEEK[$this->date->format('w')],
+            ];
+        }
+        return [
+            'month_short'           => self::$monthShort->format($this->date->format('U')),
+            'month_long'            => self::$monthLong->format($this->date->format('U')),
+            'day_of_the_week_short' => self::$dayOfTheWeekShort->format($this->date->format('U')),
+            'day_of_the_week_long'  => self::$dayOfTheWeekLong->format($this->date->format('U')),
+        ];
+    }
+
+    /**
+     * The serialized vigil and office flags the event carries (vigil Mass, dominical, aliturgical, proper, the
+     * event a vigil is for, and first and second Vespers), each omitted while it is null, in serialization order.
+     *
+     * @return array{is_vigil_mass?: bool, is_dominical?: bool, is_aliturgical?: bool, is_proper?: bool, is_vigil_for?: string, has_vigil_mass?: bool, has_vesper_i?: bool, has_vesper_ii?: bool}
+     */
+    private function vigilAndOfficeFlags(): array
+    {
+        $flags = [];
+
+        if ($this->is_vigil_mass !== null) {
+            $flags['is_vigil_mass'] = $this->is_vigil_mass;
+        }
+
+        if ($this->is_dominical !== null) {
+            $flags['is_dominical'] = $this->is_dominical;
+        }
+
+        if ($this->is_aliturgical !== null) {
+            $flags['is_aliturgical'] = $this->is_aliturgical;
+        }
+
+        if ($this->is_proper !== null) {
+            $flags['is_proper'] = $this->is_proper;
+        }
+
+        if ($this->is_vigil_for !== null) {
+            $flags['is_vigil_for'] = $this->is_vigil_for;
+        }
+
+        if ($this->has_vigil_mass !== null) {
+            $flags['has_vigil_mass'] = $this->has_vigil_mass;
+        }
+
+        if ($this->has_vesper_i !== null) {
+            $flags['has_vesper_i'] = $this->has_vesper_i;
+        }
+
+        if ($this->has_vesper_ii !== null) {
+            $flags['has_vesper_ii'] = $this->has_vesper_ii;
+        }
+
+        return $flags;
     }
 
     /**
@@ -449,6 +481,186 @@ final class LiturgicalEvent implements \JsonSerializable
         } else {
             throw new \InvalidArgumentException('The provided locale is not valid: ' . $locale . '.');
         }
+    }
+
+    /**
+     * Refuses an object that lacks, or leaves null, any of the properties every liturgical event requires:
+     * `name`, `date` and `grade`.
+     *
+     * @param object $obj The source object.
+     * @return void
+     * @throws \InvalidArgumentException When a required property is missing or null.
+     */
+    private static function assertRequiredProperties(object $obj): void
+    {
+        $requiredProps = ['name', 'date', 'grade'];
+        $currentProps  = array_keys(get_object_vars($obj));
+        $missingKeys   = array_diff($requiredProps, $currentProps);
+
+        if (count($missingKeys) > 0) {
+            throw new \InvalidArgumentException('Invalid object provided to create LiturgicalEvent, missing required keys: ' . implode(', ', $missingKeys));
+        }
+
+        if (!isset($obj->name) || !isset($obj->date) || !isset($obj->grade)) {
+            throw new \InvalidArgumentException('Invalid object provided to create LiturgicalEvent');
+        }
+    }
+
+    /**
+     * Whether the object is a wider-region, national or diocesan createNew row, the only sources that say
+     * whether a celebration is kept only where it applies.
+     *
+     * @param object $obj The source object.
+     * @return bool
+     * @phpstan-assert-if-true LitCalItemCreateNewFixed|LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewFixed|DiocesanLitCalItemCreateNewMobile $obj
+     */
+    private static function isCreateNewRow(object $obj): bool
+    {
+        return $obj instanceof LitCalItemCreateNewFixed
+            || $obj instanceof LitCalItemCreateNewMobile
+            || $obj instanceof DiocesanLitCalItemCreateNewFixed
+            || $obj instanceof DiocesanLitCalItemCreateNewMobile;
+    }
+
+    /**
+     * Parses the RFC 3339 (ISO 8601) date-time string of a source object, refusing any string that does not
+     * round-trip to itself.
+     *
+     * @param string $date The date-time string.
+     * @return \DateTime
+     * @throws \InvalidArgumentException When the string is not a valid RFC 3339 date-time.
+     */
+    private static function parseRfc3339Date(string $date): \DateTime
+    {
+        $parsed = \DateTime::createFromFormat(\DateTime::ATOM, $date);
+        if (false === $parsed || $parsed->format(\DateTime::ATOM) !== $date) {
+            throw new \InvalidArgumentException('Property `date` must be a valid RFC 3339 (ISO 8601) date-time string');
+        }
+        return $parsed;
+    }
+
+    /**
+     * The liturgical colors of an object read from a JSON source file: a single color string, a list of color
+     * strings, or green when the object declares none.
+     *
+     * @param \stdClass $obj The source object.
+     * @return LitColor[]
+     * @throws \InvalidArgumentException When the colors are not strings, or not all of one type.
+     */
+    private static function colorFromSourceObject(\stdClass $obj): array
+    {
+        if (false === property_exists($obj, 'color')) {
+            // We ensure a default value
+            return [LitColor::GREEN];
+        }
+
+        if (is_array($obj->color)) {
+            $valueTypes = array_values(array_unique(array_map('gettype', $obj->color)));
+            if (count($valueTypes) > 1) {
+                throw new \InvalidArgumentException('Incoherent color value types provided to create LiturgicalEvent: found multiple types ' . implode(', ', $valueTypes));
+            }
+            if ($valueTypes[0] === 'string') {
+                /** @var string[] $colors */
+                $colors = $obj->color;
+                return array_map(
+                    function (string $value): LitColor {
+                        return LitColor::from($value);
+                    },
+                    $colors
+                );
+            }
+            throw new \InvalidArgumentException('Invalid color value types provided to create LiturgicalEvent. Expected type string or LitColor, found ' . $valueTypes[0]);
+        }
+
+        if (is_string($obj->color)) {
+            return [LitColor::from($obj->color)];
+        }
+        throw new \InvalidArgumentException('Invalid color value type provided to create LiturgicalEvent');
+    }
+
+    /**
+     * Sets the `type` of an object read from a JSON source file to a LitEventType: the case its string names,
+     * or FIXED when the object declares none.
+     *
+     * @param \stdClass $obj The source object, whose `type` is rewritten in place.
+     * @return void
+     * @throws \InvalidArgumentException When the type is neither a string nor a LitEventType.
+     */
+    private static function normalizeSourceObjectType(\stdClass $obj): void
+    {
+        if (false === property_exists($obj, 'type')) {
+            // We ensure a default value
+            $obj->type = LitEventType::FIXED;
+            return;
+        }
+        if (false === $obj->type instanceof LitEventType && false === is_string($obj->type)) {
+            throw new \InvalidArgumentException('Invalid type provided to create LiturgicalEvent');
+        }
+        if (is_string($obj->type)) {
+            $obj->type = LitEventType::from($obj->type);
+        }
+    }
+
+    /**
+     * The Commons of an object read from a JSON source file: those its `common` names, as a single value or a
+     * list, or no Commons at all when it names none.
+     *
+     * @param \stdClass $obj The source object.
+     * @return LitCommons|LitMassVariousNeeds[]
+     */
+    private static function commonsFromSourceObject(\stdClass $obj): LitCommons|array
+    {
+        if (property_exists($obj, 'common') && ( is_array($obj->common) || is_string($obj->common) )) {
+            if (is_array($obj->common)) {
+                /** @var array<LitCommon|LitMassVariousNeeds|string> $common */
+                $common = $obj->common;
+            } else {
+                $common = [$obj->common];
+            }
+            return self::transformCommons($common);
+        }
+        // We ensure a default value
+        /** @var LitCommons $commons */
+        $commons = LitCommons::create([]);
+        return $commons;
+    }
+
+    /**
+     * The grade display an object declares, or null when it declares none.
+     *
+     * @param object $obj The source object.
+     * @return string|null
+     * @throws \Exception When the grade display is neither a string nor null.
+     */
+    private static function gradeDisplayFromObject(object $obj): ?string
+    {
+        if (false === property_exists($obj, 'grade_display')) {
+            return null;
+        }
+        if (false === is_string($obj->grade_display) && false === is_null($obj->grade_display)) {
+            throw new \Exception('Invalid object provided to create LiturgicalEvent: grade_display is not a string or null');
+        }
+        return $obj->grade_display;
+    }
+
+    /**
+     * A boolean flag an object carries over from source data, or null when the object does not declare the
+     * property or leaves it null.
+     *
+     * @param object $obj The source object.
+     * @param 'is_dominical'|'is_aliturgical'|'is_bvm' $property The name of the flag.
+     * @return bool|null
+     * @throws \Exception When the flag is neither a boolean nor null.
+     */
+    private static function optionalSourceBool(object $obj, string $property): ?bool
+    {
+        if (false === property_exists($obj, $property) || null === $obj->{$property}) {
+            return null;
+        }
+        if (false === is_bool($obj->{$property})) {
+            throw new \Exception('Invalid object provided to create LiturgicalEvent: ' . $property . ' is not a boolean or null');
+        }
+        return $obj->{$property};
     }
 
     /**
@@ -485,21 +697,13 @@ final class LiturgicalEvent implements \JsonSerializable
      */
     public static function fromObject(\stdClass|LitCalItemCreateNewFixed|LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewFixed|DiocesanLitCalItemCreateNewMobile|DecreeItemCreateNewFixed|DecreeItemCreateNewMobile|PropriumDeTemporeEvent|PropriumDeSanctisEvent $obj): LiturgicalEvent
     {
-        $requiredProps = ['name', 'date', 'grade'];
-        $currentProps  = array_keys(get_object_vars($obj));
-        $missingKeys   = array_diff($requiredProps, $currentProps);
-
-        if (count($missingKeys) > 0) {
-            throw new \InvalidArgumentException('Invalid object provided to create LiturgicalEvent, missing required keys: ' . implode(', ', $missingKeys));
-        }
-
-        if (!isset($obj->name) || !isset($obj->date) || !isset($obj->grade)) {
-            throw new \InvalidArgumentException('Invalid object provided to create LiturgicalEvent');
-        }
+        self::assertRequiredProperties($obj);
 
         if (false === is_string($obj->name)) {
             throw new \InvalidArgumentException('Invalid name provided to create LiturgicalEvent');
         }
+        // Read once here: the helpers below receive $obj, after which its narrowed property types are forgotten
+        $name = $obj->name;
 
         if (false === $obj->date instanceof DateTime && false === is_string($obj->date)) {
             throw new \InvalidArgumentException('Invalid date provided to create LiturgicalEvent');
@@ -514,70 +718,18 @@ final class LiturgicalEvent implements \JsonSerializable
         if ($obj instanceof \stdClass) {
             // TODO: Will the date ever be a string? Will any JSON src file contain a date as a string?
             if (is_string($obj->date)) {
-                $parsed = \DateTime::createFromFormat(\DateTime::ATOM, $obj->date);
-                if (false === $parsed || $parsed->format(\DateTime::ATOM) !== $obj->date) {
-                    throw new \InvalidArgumentException('Property `date` must be a valid RFC 3339 (ISO 8601) date-time string');
-                }
-                $obj->date = $parsed;
+                $obj->date = self::parseRfc3339Date($obj->date);
             }
 
-            if (property_exists($obj, 'color')) {
-                if (is_array($obj->color)) {
-                    $valueTypes = array_values(array_unique(array_map('gettype', $obj->color)));
-                    if (count($valueTypes) > 1) {
-                        throw new \InvalidArgumentException('Incoherent color value types provided to create LiturgicalEvent: found multiple types ' . implode(', ', $valueTypes));
-                    }
-                    if ($valueTypes[0] === 'string') {
-                        /** @var string[] $colors */
-                        $colors = $obj->color;
-                        $color  = array_map(
-                            function (string $value): LitColor {
-                                return LitColor::from($value);
-                            },
-                            $colors
-                        );
-                    } else {
-                        throw new \InvalidArgumentException('Invalid color value types provided to create LiturgicalEvent. Expected type string or LitColor, found ' . $valueTypes[0]);
-                    }
-                } elseif (is_string($obj->color)) {
-                    $color = [LitColor::from($obj->color)];
-                } else {
-                    throw new \InvalidArgumentException('Invalid color value type provided to create LiturgicalEvent');
-                }
-            } else {
-                // We ensure a default value
-                $color = [LitColor::GREEN];
-            }
+            $color = self::colorFromSourceObject($obj);
 
-            if (property_exists($obj, 'type')) {
-                if (false === $obj->type instanceof LitEventType && false === is_string($obj->type)) {
-                    throw new \InvalidArgumentException('Invalid type provided to create LiturgicalEvent');
-                }
-                if (is_string($obj->type)) {
-                    $obj->type = LitEventType::from($obj->type);
-                }
-            } else {
-                // We ensure a default value
-                $obj->type = LitEventType::FIXED;
-            }
+            self::normalizeSourceObjectType($obj);
 
             if (is_int($obj->grade)) {
                 $obj->grade = LitGrade::tryFrom($obj->grade) ?? LitGrade::WEEKDAY;
             }
 
-            if (property_exists($obj, 'common') && ( is_array($obj->common) || is_string($obj->common) )) {
-                if (is_array($obj->common)) {
-                    /** @var array<LitCommon|LitMassVariousNeeds|string> $common */
-                    $common = $obj->common;
-                } else {
-                    $common = [$obj->common];
-                }
-                $commons = self::transformCommons($common);
-            } else {
-                // We ensure a default value
-                /** @var LitCommons $commons */
-                $commons = LitCommons::create([]);
-            }
+            $commons = self::commonsFromSourceObject($obj);
 
             if (false === isset($obj->grade_display)) {
                 $obj->grade_display = null;
@@ -619,16 +771,10 @@ final class LiturgicalEvent implements \JsonSerializable
             throw new \Exception('Invalid object provided to create LiturgicalEvent...');
         }
 
-        $grade_display = null;
-        if (property_exists($obj, 'grade_display')) {
-            if (false === is_string($obj->grade_display) && false === is_null($obj->grade_display)) {
-                throw new \Exception('Invalid object provided to create LiturgicalEvent: grade_display is not a string or null');
-            }
-            $grade_display = $obj->grade_display;
-        }
+        $grade_display = self::gradeDisplayFromObject($obj);
 
         $litEvent = new self(
-            $obj->name,
+            $name,
             $obj->date,
             $color,
             $obj->type,
@@ -638,38 +784,27 @@ final class LiturgicalEvent implements \JsonSerializable
         );
 
         // Carry over `is_dominical` from source data (e.g. PropriumDeTemporeEvent) when present and non-null.
-        // Most source types do not declare this property at all, so we guard with property_exists() first.
-        if (property_exists($obj, 'is_dominical') && null !== $obj->is_dominical) {
-            if (false === is_bool($obj->is_dominical)) {
-                throw new \Exception('Invalid object provided to create LiturgicalEvent: is_dominical is not a boolean or null');
-            }
-            $litEvent->is_dominical = $obj->is_dominical;
+        // Most source types do not declare this property at all, so optionalSourceBool() guards with property_exists() first.
+        $isDominical = self::optionalSourceBool($obj, 'is_dominical');
+        if (null !== $isDominical) {
+            $litEvent->is_dominical = $isDominical;
         }
 
         // Carry over `is_aliturgical` from source data (e.g. PropriumDeTemporeEvent) when present and non-null.
-        if (property_exists($obj, 'is_aliturgical') && null !== $obj->is_aliturgical) {
-            if (false === is_bool($obj->is_aliturgical)) {
-                throw new \Exception('Invalid object provided to create LiturgicalEvent: is_aliturgical is not a boolean or null');
-            }
-            $litEvent->is_aliturgical = $obj->is_aliturgical;
+        $isAliturgical = self::optionalSourceBool($obj, 'is_aliturgical');
+        if (null !== $isAliturgical) {
+            $litEvent->is_aliturgical = $isAliturgical;
         }
 
         // Carry over `is_bvm` from source data (PropriumDeTemporeEvent / PropriumDeSanctisEvent) when
         // present and non-null. Internal only: never serialized -- see the property's docblock.
-        if (property_exists($obj, 'is_bvm') && null !== $obj->is_bvm) {
-            if (false === is_bool($obj->is_bvm)) {
-                throw new \Exception('Invalid object provided to create LiturgicalEvent: is_bvm is not a boolean or null');
-            }
-            $litEvent->is_bvm = $obj->is_bvm;
+        $isBvm = self::optionalSourceBool($obj, 'is_bvm');
+        if (null !== $isBvm) {
+            $litEvent->is_bvm = $isBvm;
         }
 
         // Carry over `only_where_applicable` from a wider-region, national or diocesan createNew row
-        if (
-            $obj instanceof LitCalItemCreateNewFixed
-            || $obj instanceof LitCalItemCreateNewMobile
-            || $obj instanceof DiocesanLitCalItemCreateNewFixed
-            || $obj instanceof DiocesanLitCalItemCreateNewMobile
-        ) {
+        if (self::isCreateNewRow($obj)) {
             $litEvent->only_where_applicable = $obj->only_where_applicable;
         }
 

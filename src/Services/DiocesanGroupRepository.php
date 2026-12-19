@@ -119,58 +119,71 @@ final class DiocesanGroupRepository
      */
     public function consistencyErrors(DiocesanGroupData $group): array
     {
-        $errors = [];
-        $found  = 0;
+        $errors   = [];
+        $complete = true;
         foreach ($group->dioceses as $member) {
             $metadata = $this->memberMetadata($member);
-            if ($metadata === null) {
-                $errors[] = "Member `{$member}` of group `{$group->id}` has no diocesan calendar";
-                continue;
-            }
-            ++$found;
-            $memberGroup = $metadata->group ?? null;
-            if ($memberGroup !== $group->id) {
-                $errors[] = sprintf(
-                    'Member `%s` of group `%s` names %s in `metadata.group`',
-                    $member,
-                    $group->id,
-                    is_string($memberGroup) ? "group `{$memberGroup}`" : 'no group'
-                );
-            }
-            $memberNation = $metadata->nation ?? null;
-            if ($memberNation !== $group->nation) {
-                $errors[] = sprintf(
-                    'Member `%s` of group `%s` belongs to nation `%s`, not `%s`',
-                    $member,
-                    $group->id,
-                    is_string($memberNation) ? $memberNation : '?',
-                    $group->nation
-                );
-            }
+            $complete = $complete && null !== $metadata;
+            array_push($errors, ...( null === $metadata
+                ? ["Member `{$member}` of group `{$group->id}` has no diocesan calendar"]
+                : $this->memberErrors($group, $member, $metadata) ));
         }
 
-        if ($found === count($group->dioceses)) {
-            $shared = $this->sharedLocales($group);
-            if ($this->memberLocales($group) === []) {
-                $errors[] = "The members of group `{$group->id}` share no locale";
-            } elseif ($shared === []) {
-                $errors[] = "The members of group `{$group->id}` share no locale that nation `{$group->nation}` declares";
-            } else {
-                $allowed = WiderRegionLabels::allowedKeys($shared);
-                foreach (array_keys($group->labels) as $key) {
-                    if (!in_array($key, $allowed, true)) {
-                        $errors[] = sprintf(
-                            'Group `%s` has a label for `%s`, which is neither `en` nor a language of the shared locales (%s)',
-                            $group->id,
-                            $key,
-                            implode(', ', $allowed)
-                        );
-                    }
-                }
-            }
-        }
+        // The locales and labels can only be judged once every member's calendar has been read
+        return $complete ? [...$errors, ...$this->localeErrors($group)] : $errors;
+    }
 
+    /**
+     * @return list<string> What a member's own metadata says that disagrees with the group file.
+     */
+    private function memberErrors(DiocesanGroupData $group, string $member, \stdClass $metadata): array
+    {
+        $errors      = [];
+        $memberGroup = $metadata->group ?? null;
+        if ($memberGroup !== $group->id) {
+            $errors[] = sprintf(
+                'Member `%s` of group `%s` names %s in `metadata.group`',
+                $member,
+                $group->id,
+                is_string($memberGroup) ? "group `{$memberGroup}`" : 'no group'
+            );
+        }
+        $memberNation = $metadata->nation ?? null;
+        if ($memberNation !== $group->nation) {
+            $errors[] = sprintf(
+                'Member `%s` of group `%s` belongs to nation `%s`, not `%s`',
+                $member,
+                $group->id,
+                is_string($memberNation) ? $memberNation : '?',
+                $group->nation
+            );
+        }
         return $errors;
+    }
+
+    /**
+     * @return list<string> The group's members share no locale (that the nation declares), or it has a label in a
+     *                      language other than `en` and those of the shared locales.
+     */
+    private function localeErrors(DiocesanGroupData $group): array
+    {
+        $shared = $this->sharedLocales($group);
+        if ($this->memberLocales($group) === []) {
+            return ["The members of group `{$group->id}` share no locale"];
+        }
+        if ($shared === []) {
+            return ["The members of group `{$group->id}` share no locale that nation `{$group->nation}` declares"];
+        }
+        $allowed = WiderRegionLabels::allowedKeys($shared);
+        return array_values(array_map(
+            static fn (string $key): string => sprintf(
+                'Group `%s` has a label for `%s`, which is neither `en` nor a language of the shared locales (%s)',
+                $group->id,
+                $key,
+                implode(', ', $allowed)
+            ),
+            array_filter(array_keys($group->labels), static fn (string $key): bool => !in_array($key, $allowed, true))
+        ));
     }
 
     /**
