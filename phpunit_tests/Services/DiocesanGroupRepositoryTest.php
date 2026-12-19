@@ -153,6 +153,16 @@ final class DiocesanGroupRepositoryTest extends TestCase
         self::assertSame([], $repo->sharedLocales(self::group(dioceses: ['nowhere_it'])));
     }
 
+    public function testAMissingMemberDoesNotEmptyTheSharedLocales(): void
+    {
+        $repo  = new DiocesanGroupRepository();
+        $group = self::group(dioceses: ['romamo_it', 'nowhere_it', 'socaap_it']);
+
+        self::assertSame(['it_IT'], $repo->sharedLocales($group));
+        self::assertSame(['nowhere_it'], $repo->missingMembers($group));
+        self::assertSame([], $repo->missingMembers(self::group(dioceses: ['romamo_it', 'socaap_it'])));
+    }
+
     public function testAnotherMalformedGroupFileDoesNotThrow(): void
     {
         $dir = dirname(strtr(JsonData::DIOCESAN_GROUP_FILE->path(), ['{group_id}' => 'x']));

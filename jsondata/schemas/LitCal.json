@@ -449,7 +449,7 @@
                     "title": "Event Index",
                     "description": "A sequential index number assigned to each liturgical event in the calendar, starting from 0 for the first event that is calculated. This index helps to uniquely identify and reference each event within the liturgical calendar for that year, seeing that the `event_key` property might not be unique.",
                     "minimum": 0,
-                    "maximum": 2000
+                    "maximum": 65535
                 },
                 "event_key": {
                     "$ref": "./CommonDef.json#/definitions/EventKeyVigilMass"
@@ -670,7 +670,7 @@
                     "title": "Event Index",
                     "description": "A sequential index number assigned to each liturgical event in the calendar, starting from 0 for the first event that is calculated. This index helps to uniquely identify and reference each event within the liturgical calendar for that year, seeing that the `event_key` property might not be unique.",
                     "minimum": 0,
-                    "maximum": 2000
+                    "maximum": 65535
                 },
                 "event_key": {
                     "$ref": "./CommonDef.json#/definitions/EventKeyNonVigilMass"

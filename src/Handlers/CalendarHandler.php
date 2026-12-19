@@ -52,6 +52,7 @@ use LiturgicalCalendar\Api\Models\Calendar\GroupMemberSettingsLayer;
 use LiturgicalCalendar\Api\Models\Calendar\LitCommons;
 use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEvent;
 use LiturgicalCalendar\Api\Models\Lectionary\LectionarySources;
+use LiturgicalCalendar\Api\Models\Lectionary\ReadingsGeneralRoman;
 use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEventCollection;
 use LiturgicalCalendar\Api\Models\Calendar\Missal\AmbrosianMissalResolver;
 use LiturgicalCalendar\Api\Models\Calendar\Precedence\AmbrosianPrecedenceResolver;
@@ -796,7 +797,10 @@ final class CalendarHandler extends AbstractHandler
             return;
         }
 
-        foreach (( new DiocesanGroupRepository() )->consistencyErrors($group) as $error) {
+        $repository = new DiocesanGroupRepository();
+        // A listed diocese without a calendar is reported once, by the consistency errors
+        $missing = $repository->missingMembers($group);
+        foreach ($repository->consistencyErrors($group) as $error) {
             $this->Messages[] = sprintf(
                 /**translators: 1: id of a group of dioceses, 2: what does not agree (in English) */
                 _('The diocesan group %1$s does not agree with the calendars of its members: %2$s.'),
@@ -806,6 +810,9 @@ final class CalendarHandler extends AbstractHandler
         }
 
         foreach ($group->dioceses as $dioceseId) {
+            if (in_array($dioceseId, $missing, true)) {
+                continue;
+            }
             $idTransform = self::worldDioceses()->dioceseNameAndNationFromId($dioceseId);
             $dataFile    = null === $idTransform ? null : strtr(JsonData::DIOCESAN_CALENDAR_FILE->path(), [
                 '{nation}'       => strtoupper($idTransform['country_iso']),
@@ -862,9 +869,10 @@ final class CalendarHandler extends AbstractHandler
         /** @var array<string,string> $names */
         $member['data']->setNames($names);
 
+        // Under the prefixed key: members may share a key with different readings, and each keeps its own
         $lectionaryFile = strtr(JsonData::DIOCESAN_CALENDAR_LECTIONARY_FILE->path(), $tokens);
         if (file_exists($lectionaryFile) && is_readable($lectionaryFile)) {
-            $this->Cal::$lectionary->addSanctoraleReadingsFromFile($lectionaryFile);
+            $this->Cal::$lectionary->addSanctoraleReadingsFromFile($lectionaryFile, $member['id'] . '_');
         }
     }
 
@@ -883,9 +891,10 @@ final class CalendarHandler extends AbstractHandler
      * For each member of the requested group whose own settings move a celebration of the Proper of Time, adds beside
      * the others, for that member only, the celebrations of the Proper of Time that its own calendar keeps on another
      * day ({@see GroupMemberSettingsLayer}). Called once per civil year calculated, after the year is complete, so that
-     * the member's calendar of the same civil year is compared with it.
+     * the member's calendar of the same civil year is compared with it. A member whose calendar cannot be calculated
+     * adds nothing, with a message: the client asked for the group, not for that diocese.
      *
-     * The first time, it also reports each member whose holy days of obligation differ from the nation's.
+     * The first time, it also reports every member whose holy days of obligation differ from the group's.
      */
     private function addGroupMembersDifferingTemporale(): void
     {
@@ -895,20 +904,24 @@ final class CalendarHandler extends AbstractHandler
 
         $temporaleKeys = array_keys(iterator_to_array($this->PropriumDeTempore));
         foreach ($this->GroupMembers as $member) {
-            $settings = $member['data']->settingsFor($this->CalendarParams->Year);
-            if (false === GroupMemberSettingsLayer::settingsDiffer($this->CalendarParams, $settings)) {
-                continue;
-            }
-
-            ['events' => $memberLitcal, 'holyDays' => $memberHolyDays] = $this->calculateGroupMemberCalendar($member['id']);
-
-            $layer = new GroupMemberSettingsLayer($member['id'], $member['name'], $temporaleKeys);
-            foreach ($layer->differingTemporale($this->Cal, $memberLitcal) as $key => $event) {
-                $this->Cal->addLiturgicalEvent($key, $event);
+            $memberHolyDays = null;
+            $settings       = $member['data']->settingsFor($this->CalendarParams->Year);
+            if (GroupMemberSettingsLayer::settingsDiffer($this->CalendarParams, $settings)) {
+                $calculated = $this->calculateGroupMemberCalendar($member['id']);
+                if (null !== $calculated) {
+                    $layer = new GroupMemberSettingsLayer($member['id'], $member['name'], $temporaleKeys);
+                    foreach ($layer->differingTemporale($this->Cal, $calculated['events']) as $key => $event) {
+                        $this->Cal->addLiturgicalEvent($key, $event);
+                    }
+                    $memberHolyDays = $calculated['holyDays'];
+                }
             }
 
             if (false === $this->groupHolyDaysChecked) {
-                $differing = GroupMemberSettingsLayer::differingHolyDays($this->CalendarParams->HolyDaysOfObligation, $memberHolyDays);
+                $memberHolyDays ??= $this->holyDaysOfObligationOfNation($member['nation']);
+                $differing        = null === $memberHolyDays
+                    ? []
+                    : GroupMemberSettingsLayer::differingHolyDays($this->CalendarParams->HolyDaysOfObligation, $memberHolyDays);
                 if ([] !== $differing) {
                     $this->Messages[] = $member['id'] . ': ' . sprintf(
                         /**translators: 1: Name of the diocese, 2: comma separated keys of the holy days of obligation */
@@ -923,17 +936,42 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
+     * The holy days of obligation of a member that is not calculated on its own: a diocese has none of its own, so they
+     * are its nation's, which is the group's nation unless the group file lists a diocese of another nation.
+     *
+     * @return array<string,bool>|null null when that nation has no calendar.
+     */
+    private function holyDaysOfObligationOfNation(string $nation): ?array
+    {
+        if ($nation === $this->CalendarParams->NationalCalendar) {
+            return $this->CalendarParams->HolyDaysOfObligation;
+        }
+
+        $nationalFile = strtr(JsonData::NATIONAL_CALENDAR_FILE->path(), ['{nation}' => $nation]);
+        if (false === is_file($nationalFile)) {
+            return null;
+        }
+
+        return NationalData::fromObject(Utilities::jsonFileToObject($nationalFile))
+            ->settingsFor($this->CalendarParams->Year)->holydays_of_obligation;
+    }
+
+    /**
      * The calendar of one member of the requested group, calculated on its own with its own settings, for the civil
      * year being calculated, in the group's locale: a fresh handler for `/calendar/diocese/{id}/{year}`, which neither
-     * reads nor writes the engine cache. A member is never a group, so this does not recurse. The event indexes it takes
-     * are given back; the events it returns must therefore be copied ({@see LiturgicalEvent::copyAs()}) to be served.
+     * reads nor writes the engine cache. A member is never a group, so this does not recurse.
      *
-     * @return array{events:array<LiturgicalEvent>,holyDays:array<string,bool>}
+     * The member's calculation leaves nothing behind that the group's could read: it runs on a lectionary of its own,
+     * and the event indexes it takes are given back (so the events it returns must be copied with
+     * {@see LiturgicalEvent::copyAs()} to be served). Whatever it throws is reported in a message, and null returned.
+     *
+     * @return array{events:array<LiturgicalEvent>,holyDays:array<string,bool>}|null
      */
-    private function calculateGroupMemberCalendar(string $dioceseId): array
+    private function calculateGroupMemberCalendar(string $dioceseId): ?array
     {
         $year       = (string) $this->CalendarParams->Year;
         $checkpoint = LiturgicalEvent::indexCheckpoint();
+        $lectionary = LiturgicalEventCollection::$lectionary;
         $member     = new self(['diocese', $dioceseId, $year], Rite::ROMAN);
         $member->setAllowedReturnTypes([ReturnTypeParam::JSON]);
         $member->engineCacheBypassed = true;
@@ -942,19 +980,30 @@ final class CalendarHandler extends AbstractHandler
         $request = ( new ServerRequest('GET', '/calendar/diocese/' . $dioceseId . '/' . $year . '?' . http_build_query($query), ['Accept' => AcceptHeader::JSON->value]) )
             ->withQueryParams($query);
         try {
-            $response = $member->handle($request);
+            // The member loads its own lectionary files; the group's lectionary must not see them
+            LiturgicalEventCollection::$lectionary = new ReadingsGeneralRoman(LitLocale::$PRIMARY_LANGUAGE, $this->CalendarParams->lectionaryOverridesLocale());
+            $response                              = $member->handle($request);
+            if ($response->getStatusCode() !== StatusCode::OK->value) {
+                throw new \RuntimeException('HTTP status ' . $response->getStatusCode());
+            }
+            $calculated = [
+                'events'   => $member->Cal->getLiturgicalEventsCollection(),
+                'holyDays' => $member->CalendarParams->HolyDaysOfObligation
+            ];
+        } catch (\Throwable $e) {
+            $this->Messages[] = $dioceseId . ': ' . sprintf(
+                /**translators: 1: id of a diocese, 2: the reason (in English) */
+                _('The calendar of the diocese %1$s could not be calculated with its own settings, so the celebrations they move are not shown for it: %2$s'),
+                '<b>' . $dioceseId . '</b>',
+                $e->getMessage()
+            );
+            $calculated = null;
         } finally {
-            // The member's events are only compared: the indexes of the calendar served stay a sequence
             LiturgicalEvent::restoreIndex($checkpoint);
-        }
-        if ($response->getStatusCode() !== StatusCode::OK->value) {
-            throw new ServiceUnavailableException(sprintf('The calendar of the diocese %s could not be calculated for its group.', $dioceseId));
+            LiturgicalEventCollection::$lectionary = $lectionary;
         }
 
-        return [
-            'events'   => $member->Cal->getLiturgicalEventsCollection(),
-            'holyDays' => $member->CalendarParams->HolyDaysOfObligation
-        ];
+        return $calculated;
     }
 
     /**

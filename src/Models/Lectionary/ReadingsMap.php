@@ -320,10 +320,11 @@ final class ReadingsMap implements \ArrayAccess
      * Adds the readings from the specified file to the collection.
      *
      * @param string $path The path to the file to read the readings from.
+     * @param string $keyPrefix Prepended to every key of the file (see ReadingsGeneralRoman::addSanctoraleReadingsFromFile()).
      *
      * @throws \InvalidArgumentException If the file does not exist, is not readable, or the JSON could not be decoded.
      */
-    public function addFromFile(string $path): void
+    public function addFromFile(string $path, string $keyPrefix = ''): void
     {
         $rawContents = Utilities::rawContentsFromFile($path);
 
@@ -331,6 +332,12 @@ final class ReadingsMap implements \ArrayAccess
          * @var array<string,ReadingsFerialArray|ReadingsFestiveArray|ReadingsPalmSundayArray|ReadingsEasterVigilArray|ReadingsFestiveWithVigilArray|ReadingsChristmasArray|ReadingsMultipleSchemasArray|ReadingsWithEveningArray|ReadingsSeasonalArray|ReadingsByCycleArray> $readings
          */
         $readings = json_decode($rawContents, true, 512, JSON_THROW_ON_ERROR);
+        if ('' !== $keyPrefix) {
+            $readings = array_combine(
+                array_map(static fn (string $key): string => $keyPrefix . $key, array_keys($readings)),
+                array_values($readings)
+            );
+        }
 
         $this->addFromArray($readings);
     }

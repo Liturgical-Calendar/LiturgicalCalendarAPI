@@ -1569,7 +1569,9 @@ final class LiturgicalEventCollection
             return;
         }
 
-        if (self::$lectionary->hasSanctoraleReadings($litEvent->event_key)) {
+        // A diocesan event (its key carries the diocese id) takes the path below whether or not its readings are kept
+        // under that key, as the members of a group keep theirs: its row then reads as it would for the diocese alone.
+        if (self::$lectionary->hasSanctoraleReadings($litEvent->event_key) && 0 === preg_match('/^[a-z]{6}_[a-z]{2}_/', $litEvent->event_key)) {
             // If the event is from the Sanctorale (this includes national and diocesan created events),
             // we get the readings from the Sanctorale
             $readings = $this->sanctoraleReadingsFor($litEvent->event_key, $litEvent);
@@ -1625,11 +1627,12 @@ final class LiturgicalEventCollection
             $commonsReadings = new ReadingsCommons($litEvent->common);
             $litEvent->setReadings($commonsReadings);
         } elseif (preg_match('/^[a-z]{6}_[a-z]{2}_/', $litEvent->event_key)) {
-            // N.B. Diocesan calendar events have the diocese id prepended to the event_key; remove it
-            //      since lectionary event_keys do not include the diocese id.
-            //      All diocesan events' lectionary readings are pushed to the Sanctorale map,
-            //      so we retrieve the readings from there.
-            $event_key = substr($litEvent->event_key, 10);
+            // N.B. Diocesan calendar events have the diocese id prepended to the event_key. A diocese requested on its
+            //      own pushes its readings to the Sanctorale map under the bare key, so the diocese id is removed; the
+            //      members of a group push theirs under the prefixed key, so that each member keeps its own readings.
+            $event_key = self::$lectionary->hasSanctoraleReadings($litEvent->event_key)
+                ? $litEvent->event_key
+                : substr($litEvent->event_key, 10);
             if (false === self::$lectionary->hasSanctoraleReadings($event_key)) {
                 throw new \InvalidArgumentException('event_key: ' . $litEvent->event_key . ' not found in Sanctorale, valid keys are: ' . implode(', ', self::$lectionary->getSanctoraleKeys()));
             }
@@ -1672,7 +1675,8 @@ final class LiturgicalEventCollection
      */
     private function setSanctoraleOrCommonsReadings(LiturgicalEvent $litEvent): void
     {
-        if (preg_match('/^[a-z]{6}_[a-z]{2}_/', $litEvent->event_key)) {
+        if (preg_match('/^[a-z]{6}_[a-z]{2}_/', $litEvent->event_key) && false === self::$lectionary->hasSanctoraleReadings($litEvent->event_key)) {
+            // A member of a group has its readings under the prefixed key; a diocese requested on its own, under the bare one
             $event_key = substr($litEvent->event_key, 10);
         } else {
             $event_key = $litEvent->event_key;

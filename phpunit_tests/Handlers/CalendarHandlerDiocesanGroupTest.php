@@ -15,10 +15,12 @@ use LiturgicalCalendar\Api\Http\Exception\ValidationException;
 use LiturgicalCalendar\Api\Http\Logs\LoggerFactory;
 use LiturgicalCalendar\Api\Models\Calendar\GroupMemberSettingsLayer;
 use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEvent;
+use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEventCollection;
+use LiturgicalCalendar\Api\Models\Lectionary\ReadingsGeneralRoman;
 use LiturgicalCalendar\Api\Router;
-use LiturgicalCalendar\Api\Services\EngineCache\EngineCache;
 use LiturgicalCalendar\Tests\Support\ShadowProjectRootTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Http\Message\ResponseInterface;
 use Swaggest\JsonSchema\Schema;
 
@@ -30,7 +32,9 @@ use Swaggest\JsonSchema\Schema;
  * The calendars are built from a shadow copy of the project root. Its data is the real data (`it-lazio` included), plus:
  *  - `us-test`: Boston (which moves Epiphany, Ascension and Corpus Christi differently from the United States) and a
  *    diocese of Worcester made for the test, which has no settings of its own;
- *  - `nl-test`: Haarlem–Amsterdam and Utrecht, which both celebrate St Josemaría Escrivá on 26 June.
+ *  - `nl-test`: Haarlem–Amsterdam and Utrecht, which both celebrate St Josemaría Escrivá on 26 June, and both
+ *    keep the anniversary of the dedication of their cathedral under one key, here with readings of their own;
+ *  - a lectionary of Boston's carrying readings for St Agnes and St Francis Xavier, which no request for the group may serve.
  */
 #[CoversClass(CalendarHandler::class)]
 #[CoversClass(GroupMemberSettingsLayer::class)]
@@ -41,6 +45,8 @@ final class CalendarHandlerDiocesanGroupTest extends AbstractHandlerTestCase
     private const BOSTON = 'Archdiocese of Boston (Massachusetts)';
     private const ROME   = 'Diocesi di Roma';
     private const SORA   = 'Diocesi di Sora - Cassino - Aquino - Pontecorvo';
+
+    private const DEDICATION = 'VerjaardagvandeWijdingvandekathedraal';
 
     private static string $root = '';
 
@@ -68,6 +74,50 @@ final class CalendarHandlerDiocesanGroupTest extends AbstractHandlerTestCase
         self::setMemberGroup('NL', 'utrech_nl', 'Utrecht', 'nl-test');
         self::writeGroup('us-test', 'US', ['boston_us', 'worces_us']);
         self::writeGroup('nl-test', 'NL', ['haaams_nl', 'utrech_nl']);
+        self::writeLectionary('NL', 'haaams_nl', 'nl_NL', [self::DEDICATION => self::readings('Haarlem')]);
+        self::writeLectionary('NL', 'utrech_nl', 'nl_NL', [self::DEDICATION => self::readings('Utrecht')]);
+        self::writeLectionary('US', 'boston_us', 'en_US', ['StAgnes' => self::readings('Boston'), 'StFrancisXavier' => self::readings('Boston')]);
+    }
+
+    /**
+     * Readings no lectionary has, which name the diocese they were written for.
+     *
+     * @return array{first_reading:string,responsorial_psalm:string,gospel_acclamation:string,gospel:string}
+     */
+    private static function readings(string $diocese): array
+    {
+        return [
+            'first_reading'      => "{$diocese} 1:1",
+            'responsorial_psalm' => "{$diocese} 2:2",
+            'gospel_acclamation' => "{$diocese} 3:3",
+            'gospel'             => "{$diocese} 4:4"
+        ];
+    }
+
+    /**
+     * Sets readings in a diocese's lectionary for one locale, keeping the others it has.
+     *
+     * @param array<string,array<string,string>> $readings
+     */
+    private static function writeLectionary(string $nation, string $diocese, string $locale, array $readings): void
+    {
+        $file = strtr(JsonData::DIOCESAN_CALENDAR_LECTIONARY_FILE->path(), ['{nation}' => $nation, '{diocese}' => $diocese, '{locale}' => $locale]);
+        if (!is_dir(dirname($file))) {
+            mkdir(dirname($file), 0755, true);
+        }
+        $existing = is_file($file) ? json_decode((string) file_get_contents($file), true, 512, JSON_THROW_ON_ERROR) : [];
+        if (!is_array($existing)) {
+            throw new \RuntimeException("Not a lectionary: {$file}");
+        }
+        file_put_contents($file, json_encode(array_merge($existing, $readings), JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
+    }
+
+    /**
+     * The process-wide lectionary outlives a request; a fresh one keeps what an earlier test loaded out of this one.
+     */
+    private static function freshLectionary(): void
+    {
+        LiturgicalEventCollection::$lectionary = new ReadingsGeneralRoman('en', null);
     }
 
     public static function tearDownAfterClass(): void
@@ -437,7 +487,8 @@ final class CalendarHandlerDiocesanGroupTest extends AbstractHandlerTestCase
             self::assertStringStartsNotWith('nonexi_it_', $key);
         }
         $messages = implode("\n", $group['messages']);
-        self::assertStringContainsString('nonexi_it', $messages);
+        self::assertCount(1, array_filter($group['messages'], static fn (string $m): bool => str_contains($m, 'nonexi_it')), 'One message for the missing member');
+        self::assertSame('it_IT', $group['settings']['locale'] ?? null, 'The missing member does not empty the shared locales');
         self::assertStringContainsString('Member `romamo_it` of group `it-roma` names group `it-lazio`', $messages);
         self::assertStringContainsString('Diocese `romamo_it` is a member of both group `it-roma` and group `it-lazio`', $messages);
     }
@@ -498,15 +549,102 @@ final class CalendarHandlerDiocesanGroupTest extends AbstractHandlerTestCase
      * The group id is part of the engine cache key: a group and its nation never answer from each other's entry. A
      * member calculated for the group neither reads nor writes the cache.
      */
+    /**
+     * Haarlem–Amsterdam and Utrecht keep the dedication of their cathedral under the same key, with different readings:
+     * each member's row carries its own diocese's, not those of whichever member was loaded last.
+     */
+    #[DataProvider('yearTypes')]
+    public function testEachMemberCarriesItsOwnReadingsForASharedKey(string $yearType): void
+    {
+        self::freshLectionary();
+        $calendar = $this->calendar(['group', 'nl-test', '2025'], ['year_type' => $yearType], 'nl-NL');
+
+        foreach (['haaams_nl' => 'Haarlem', 'utrech_nl' => 'Utrecht'] as $diocese => $name) {
+            $event = $calendar['events'][$diocese . '_' . self::DEDICATION] ?? null;
+            self::assertIsArray($event, "No row for the dedication of the cathedral of {$diocese}");
+            self::assertSame(self::readings($name), $event['readings'] ?? null, "The readings of {$diocese}'s row");
+        }
+    }
+
+    /**
+     * @return array<string,array{string}>
+     */
+    public static function yearTypes(): array
+    {
+        return ['civil year' => ['CIVIL'], 'liturgical year' => ['LITURGICAL']];
+    }
+
+    /**
+     * Boston, whose settings differ from the nation's, is calculated on its own within the group's calculation, once
+     * for each civil year; that run loads Boston's lectionary, which here has readings for St Agnes (January) and St
+     * Francis Xavier (December). Whichever civil year of the liturgical year is calculated second, the group's St Agnes and
+     * St Francis Xavier are the nation's.
+     */
+    public function testAMembersOwnCalculationLeavesTheGroupsReadingsAlone(): void
+    {
+        self::freshLectionary();
+        $nation = $this->calendar(['nation', 'US', '2025'], ['year_type' => 'LITURGICAL']);
+        self::freshLectionary();
+        $boston = $this->calendar(['diocese', 'boston_us', '2025'], ['year_type' => 'LITURGICAL']);
+        self::freshLectionary();
+        $group = $this->calendar(['group', 'us-test', '2025'], ['year_type' => 'LITURGICAL']);
+
+        self::assertArrayHasKey('boston_us_Epiphany', $group['events'], 'Boston was not calculated on its own');
+        foreach (['StAgnes', 'StFrancisXavier'] as $key) {
+            self::assertSame(self::readings('Boston'), $boston['events'][$key]['readings'] ?? null, "Boston on its own reads its {$key}");
+            self::assertIsArray($nation['events'][$key]['readings'] ?? null);
+            self::assertSame($nation['events'][$key]['readings'], $group['events'][$key]['readings'] ?? null, "The group's {$key}");
+        }
+    }
+
+    /**
+     * The calendar of a member that cannot be calculated on its own is not the client's error: the group is served,
+     * without that member's moved celebrations, and a message says why.
+     */
+    public function testAMemberThatCannotBeCalculatedOnItsOwnIsSkippedWithAMessage(): void
+    {
+        $file     = strtr(JsonData::DIOCESAN_CALENDAR_FILE->path(), ['{nation}' => 'US', '{diocese}' => 'boston_us', '{diocese_name}' => self::BOSTON]);
+        $original = (string) file_get_contents($file);
+        $data     = json_decode($original, true, 512, JSON_THROW_ON_ERROR);
+        self::assertIsArray($data);
+        self::assertIsArray($data['metadata'] ?? null);
+        // Under another id the calendars index no longer lists `boston_us`, so a request for that diocese is a 404,
+        // while the group, which finds its members by their files, still reads Boston's settings
+        $data['metadata']['diocese_id'] = 'bostxx_us';
+        file_put_contents($file, json_encode($data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
+
+        try {
+            $response = $this->respond(['group', 'us-test', '2024'], ['year_type' => 'CIVIL']);
+        } finally {
+            file_put_contents($file, $original);
+        }
+
+        self::assertSame(200, $response->getStatusCode(), (string) $response->getBody());
+        $body = $this->decodeJsonBody($response);
+        self::assertIsArray($body['litcal'] ?? null);
+        self::assertIsArray($body['messages'] ?? null);
+        $keys = array_column($body['litcal'], 'event_key');
+        self::assertNotContains('boston_us_Epiphany', $keys);
+        // Boston is still served beside the others: its cathedral's dedication (here suppressed by a Sunday) is reported
+        self::assertNotEmpty(array_filter(
+            $body['messages'],
+            static fn (mixed $m): bool => is_string($m) && str_starts_with($m, 'boston_us: ') && str_contains($m, 'Holy Cross')
+        ));
+        self::assertContains('worces_us_DedicationoftheCathedralofStPaul', $keys);
+        self::assertNotEmpty(array_filter(
+            $body['messages'],
+            static fn (mixed $m): bool => is_string($m) && str_starts_with($m, 'boston_us: ') && str_contains($m, 'could not be calculated')
+        ));
+    }
+
     public function testAGroupAndItsNationNeverShareAnEngineCacheEntry(): void
     {
         $_SERVER['SERVER_NAME'] = 'litcal.example.org';
-        $purge                  = static function (): void {
-            foreach (glob(EngineCache::DIRECTORY . '/v*/[0-9a-f]*.json') ?: [] as $entry) {
-                unlink($entry);
-            }
-        };
-        $purge();
+        // The engine cache is relative to the working directory: an empty one of our own leaves the developer's alone
+        $cwd      = getcwd();
+        $cacheCwd = sys_get_temp_dir() . '/litcal-group-cache-' . bin2hex(random_bytes(6));
+        self::assertNotFalse($cwd);
+        self::assertTrue(mkdir($cacheCwd) && chdir($cacheCwd));
         try {
             $generated = function (array $path): array {
                 $response = $this->respond($path, ['year_type' => 'CIVIL']);
@@ -527,7 +665,8 @@ final class CalendarHandlerDiocesanGroupTest extends AbstractHandlerTestCase
             self::assertSame(['Calculation', null], $generated(['diocese', 'boston_us', '2024']));
             self::assertSame(['ServerCache', 'us-test'], $generated(['group', 'us-test', '2024']));
         } finally {
-            $purge();
+            chdir($cwd);
+            self::removeTree($cacheCwd);
         }
     }
 }

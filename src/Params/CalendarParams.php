@@ -706,7 +706,12 @@ class CalendarParams implements ParamsInterface
             throw new NotFoundException("There is no diocesan group `{$value}`.");
         }
 
-        $this->validateNationalCalendarParam($group->nation);
+        try {
+            $this->validateNationalCalendarParam($group->nation);
+        } catch (ValidationException $e) {
+            // The client asked for the group, not for its nation: a nation the API does not know is an error in our data
+            throw new ServiceUnavailableException("The diocesan group `{$value}` belongs to the nation `{$group->nation}`, which has no national calendar.", $e);
+        }
         $this->DiocesanCalendar  = null;
         $this->DiocesanGroup     = $group->id;
         $this->diocesanGroupData = $group;

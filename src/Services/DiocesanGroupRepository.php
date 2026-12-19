@@ -65,9 +65,11 @@ final class DiocesanGroupRepository
     }
 
     /**
-     * The locales every member declares, in the order of the first member's `locales`.
+     * The locales every member that has a calendar declares, in the order of the first such member's `locales`. A
+     * member without a calendar is left out, as the group calendar leaves it out, and reported by
+     * {@see self::consistencyErrors()}.
      *
-     * @return list<string> Empty when a member cannot be read.
+     * @return list<string> Empty when no member has a calendar.
      */
     public function sharedLocales(DiocesanGroupData $group): array
     {
@@ -75,13 +77,23 @@ final class DiocesanGroupRepository
         foreach ($group->dioceses as $member) {
             $metadata = $this->memberMetadata($member);
             if ($metadata === null) {
-                return [];
+                continue;
             }
             $locales = $this->localesOf($metadata);
             $shared  = $shared === null ? $locales : array_values(array_filter($shared, static fn (string $l): bool => in_array($l, $locales, true)));
         }
 
         return $shared ?? [];
+    }
+
+    /**
+     * The members the group file lists that have no diocesan calendar, in the order of the file.
+     *
+     * @return list<string>
+     */
+    public function missingMembers(DiocesanGroupData $group): array
+    {
+        return array_values(array_filter($group->dioceses, fn (string $member): bool => $this->memberMetadata($member) === null));
     }
 
     /**
