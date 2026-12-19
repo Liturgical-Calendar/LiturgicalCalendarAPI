@@ -7542,35 +7542,6 @@
             "liturgical_season_lcl": "Easter"
         },
         {
-            "event_key": "EasterWeekday5Monday",
-            "name": "Monday of the 5th Week of Easter",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "white"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-05-19T00:00:00+00:00",
-            "year": 2025,
-            "month": 5,
-            "month_short": "May",
-            "month_long": "May",
-            "day": 19,
-            "day_of_the_week_iso8601": 1,
-            "day_of_the_week_short": "Mon",
-            "day_of_the_week_long": "Monday",
-            "psalter_week": 1,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Easter"
-        },
-        {
             "event_key": "charlo_ca_StDunstanpatronoftheDiocese",
             "name": "[ Charlottetown ] St. Dunstan, patron of the Diocese",
             "color": [
@@ -9258,36 +9229,6 @@
             "day_of_the_week_iso8601": 3,
             "day_of_the_week_short": "Wed",
             "day_of_the_week_long": "Wednesday",
-            "liturgical_year": "YEAR I",
-            "psalter_week": 4,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Ordinary Time"
-        },
-        {
-            "event_key": "OrdWeekday12Thursday",
-            "name": "Thursday of the 12th Week of Ordinary Time",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "green"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-06-26T00:00:00+00:00",
-            "year": 2025,
-            "month": 6,
-            "month_short": "Jun",
-            "month_long": "June",
-            "day": 26,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "Thu",
-            "day_of_the_week_long": "Thursday",
             "liturgical_year": "YEAR I",
             "psalter_week": 4,
             "liturgical_season": "ORDINARY_TIME",
@@ -18674,6 +18615,18 @@
                 "date": "2025-10-16T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday5Monday",
+                "date": "2025-05-19T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday12Thursday",
+                "date": "2025-06-26T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "suppressed_events_keys": [
@@ -18720,7 +18673,9 @@
             "EasterWeekday2Wednesday",
             "EasterWeekday3Tuesday",
             "OrdWeekday25Friday",
-            "OrdWeekday28Thursday"
+            "OrdWeekday28Thursday",
+            "EasterWeekday5Monday",
+            "OrdWeekday12Thursday"
         ],
         "reinstated_events": [
             {
@@ -18835,7 +18790,6 @@
         "The liturgical event 'StHedwig' has been moved to October 20th since the year 2016 in the national calendar 'CA', but this could not take place in the year 2024 since the new date October 20th seems to be a Sunday or a liturgical event of greater rank.",
         "The liturgical event 'StMargaretAlacoque' has been moved to October 20th since the year 2016 in the national calendar 'CA', but this could not take place in the year 2024 since the new date October 20th seems to be a Sunday or a liturgical event of greater rank.",
         "The weekday '<i>Thursday of the 2nd Week of Advent</i>' is superseded by the FEAST '<i>Our Lady of Guadalupe, Patroness of the Americas</i>' in the year 2024.",
-        "charlo_ca: The FEAST '<i>[ Charlottetown ] St. Dunstan, patron of the Diocese</i>', proper to the calendar of the Charlottetown and usually celebrated on <b>May 19th</b>, is suppressed by the <i>celebration with precedence over solemnities</i> <i>Pentecost</i> in the year 2024.",
         "'4th Sunday of Ordinary Time' is superseded by the FEAST OF THE LORD 'Presentation of the Lord' in the year 2025.",
         "'32nd Sunday of Ordinary Time' is superseded by the FEAST OF THE LORD 'The Dedication of the Lateran Basilica' in the year 2025.",
         "'31st Sunday of Ordinary Time' is superseded by the SOLEMNITY 'The Commemoration of all the Faithful Departed (All Souls' Day)' in the year 2025.",
@@ -18965,6 +18919,8 @@
         "The weekday '<i>Wednesday of the 2nd Week of Easter</i>' is superseded by the Memorial '<i>Saint Marie de l'Incarnation, Religious</i>' in the year 2025.",
         "The weekday '<i>Tuesday of the 3rd Week of Easter</i>' is superseded by the Memorial '<i>Saint François de Laval, Bishop</i>' in the year 2025.",
         "The weekday '<i>Friday of the 25th Week of Ordinary Time</i>' is superseded by the FEAST '<i>Saints Jean de Brebeuf, Isaac Jogues, Priests, and Companions, Martrys, Secondary Patrons of Canada</i>' in the year 2025.",
-        "The weekday '<i>Thursday of the 28th Week of Ordinary Time</i>' is superseded by the Memorial '<i>Saint Marguerite d'Youville, Religious</i>' in the year 2025."
+        "The weekday '<i>Thursday of the 28th Week of Ordinary Time</i>' is superseded by the Memorial '<i>Saint Marguerite d'Youville, Religious</i>' in the year 2025.",
+        "The weekday '<i>Monday of the 5th Week of Easter</i>' is superseded by the FEAST '<i>[ Charlottetown ] St. Dunstan, patron of the Diocese</i>' in the year 2025.",
+        "The weekday '<i>Thursday of the 12th Week of Ordinary Time</i>' is superseded by the FEAST '<i>[ Charlottetown ] Dedication of the Cathedral</i>' in the year 2025."
     ]
 }

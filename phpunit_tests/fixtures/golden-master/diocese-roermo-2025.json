@@ -340,7 +340,7 @@
         },
         {
             "event_key": "roermo_nl_OnbevlekteOntvangenisvandeHeiligeMaagdMariaPatroonsfeestvanhetbisdom_vigil",
-            "name": "[ Roermond ] [ Roermond ] Onbevlekte Ontvangenis van de Heilige Maagd Maria, Patroonsfeest van het bisdom Vigiliemis",
+            "name": "[ Roermond ] Onbevlekte Ontvangenis van de Heilige Maagd Maria, Patroonsfeest van het bisdom Vigiliemis",
             "color": [
                 "white"
             ],
@@ -374,7 +374,7 @@
         },
         {
             "event_key": "roermo_nl_OnbevlekteOntvangenisvandeHeiligeMaagdMariaPatroonsfeestvanhetbisdom",
-            "name": "[ Roermond ] [ Roermond ] Onbevlekte Ontvangenis van de Heilige Maagd Maria, Patroonsfeest van het bisdom",
+            "name": "[ Roermond ] Onbevlekte Ontvangenis van de Heilige Maagd Maria, Patroonsfeest van het bisdom",
             "color": [
                 "white"
             ],
@@ -2099,36 +2099,6 @@
             "day_of_the_week_iso8601": 2,
             "day_of_the_week_short": "di",
             "day_of_the_week_long": "dinsdag",
-            "liturgical_year": "JAAR I",
-            "psalter_week": 1,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
-        },
-        {
-            "event_key": "OrdWeekday1Wednesday",
-            "name": "Woensdag in de Eerste week door het jaar",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "groen"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekdag",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-01-15T00:00:00+00:00",
-            "year": 2025,
-            "month": 1,
-            "month_short": "jan",
-            "month_long": "januari",
-            "day": 15,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "wo",
-            "day_of_the_week_long": "woensdag",
             "liturgical_year": "JAAR I",
             "psalter_week": 1,
             "liturgical_season": "ORDINARY_TIME",
@@ -7461,66 +7431,6 @@
             "liturgical_season_lcl": "Pasen"
         },
         {
-            "event_key": "EasterWeekday4Tuesday",
-            "name": "Dinsdag van de Vierde week van Pasen",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "wit"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekdag",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-05-13T00:00:00+00:00",
-            "year": 2025,
-            "month": 5,
-            "month_short": "mei",
-            "month_long": "mei",
-            "day": 13,
-            "day_of_the_week_iso8601": 2,
-            "day_of_the_week_short": "di",
-            "day_of_the_week_long": "dinsdag",
-            "psalter_week": 4,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Pasen"
-        },
-        {
-            "event_key": "OurLadyOfFatima",
-            "name": "H. Maagd Maria van Fatima",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "wit"
-            ],
-            "grade": 2,
-            "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
-            "grade_display": null,
-            "common": [
-                "Blessed Virgin Mary"
-            ],
-            "common_lcl": "Gemeenschappelijke voor de H. Maagd Maria",
-            "type": "fixed",
-            "date": "2025-05-13T00:00:00+00:00",
-            "year": 2025,
-            "month": 5,
-            "month_short": "mei",
-            "month_long": "mei",
-            "day": 13,
-            "day_of_the_week_iso8601": 2,
-            "day_of_the_week_short": "di",
-            "day_of_the_week_long": "dinsdag",
-            "psalter_week": 4,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Pasen"
-        },
-        {
             "event_key": "roermo_nl_HServatiusbisschop",
             "name": "[ Roermond ] H. Servatius, bisschop",
             "color": [
@@ -7547,37 +7457,6 @@
             "day_of_the_week_iso8601": 2,
             "day_of_the_week_short": "di",
             "day_of_the_week_long": "dinsdag",
-            "psalter_week": 0,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Pasen"
-        },
-        {
-            "event_key": "roermo_nl_AlleheiligeBisschoppenvanMaastricht",
-            "name": "[ Roermond ] Alle heilige Bisschoppen van Maastricht",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "wit"
-            ],
-            "grade": 2,
-            "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Eigen",
-            "type": "fixed",
-            "date": "2025-05-14T00:00:00+00:00",
-            "year": 2025,
-            "month": 5,
-            "month_short": "mei",
-            "month_long": "mei",
-            "day": 14,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "wo",
-            "day_of_the_week_long": "woensdag",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
             "liturgical_season_lcl": "Pasen"
@@ -12912,37 +12791,6 @@
             "liturgical_season_lcl": "Gewone tijd"
         },
         {
-            "event_key": "StGregoryGreat",
-            "name": "H. Gregorius de Grote, paus en kerkleraar",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "wit"
-            ],
-            "grade": 3,
-            "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Eigen",
-            "type": "fixed",
-            "date": "2025-09-03T00:00:00+00:00",
-            "year": 2025,
-            "month": 9,
-            "month_short": "sep",
-            "month_long": "september",
-            "day": 3,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "wo",
-            "day_of_the_week_long": "woensdag",
-            "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
-        },
-        {
             "event_key": "roermo_nl_VerjaardagvandeWijdingvandekathedraal",
             "name": "[ Roermond ] Verjaardag van de Wijding van de kathedraal",
             "color": [
@@ -12970,36 +12818,6 @@
             "day_of_the_week_short": "wo",
             "day_of_the_week_long": "woensdag",
             "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
-        },
-        {
-            "event_key": "OrdWeekday22Thursday",
-            "name": "Donderdag in de Twee­ën­twintigste week door het jaar",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "groen"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekdag",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-09-04T00:00:00+00:00",
-            "year": 2025,
-            "month": 9,
-            "month_short": "sep",
-            "month_long": "september",
-            "day": 4,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "do",
-            "day_of_the_week_long": "donderdag",
-            "liturgical_year": "JAAR I",
-            "psalter_week": 2,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Gewone tijd"
         },
@@ -14656,36 +14474,6 @@
             "day_of_the_week_iso8601": 4,
             "day_of_the_week_short": "do",
             "day_of_the_week_long": "donderdag",
-            "psalter_week": 3,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
-        },
-        {
-            "event_key": "OrdWeekday27Friday",
-            "name": "Vrijdag in de Zeven­en­twintigste week door het jaar",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "groen"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekdag",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-10-10T00:00:00+00:00",
-            "year": 2025,
-            "month": 10,
-            "month_short": "okt",
-            "month_long": "oktober",
-            "day": 10,
-            "day_of_the_week_iso8601": 5,
-            "day_of_the_week_short": "vr",
-            "day_of_the_week_long": "vrijdag",
-            "liturgical_year": "JAAR I",
             "psalter_week": 3,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Gewone tijd"
@@ -18282,12 +18070,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StGregoryGreat",
-                "date": "2025-09-03T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StJohnChrysostom",
                 "date": "2025-09-13T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18479,7 +18261,6 @@
             "StMonica",
             "StAugustineHippo",
             "BeheadingJohnBaptist",
-            "StGregoryGreat",
             "StJohnChrysostom",
             "OurLadyOfSorrows",
             "StsCorneliusCyprian",
@@ -18783,6 +18564,42 @@
                 "date": "2025-11-07T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday1Wednesday",
+                "date": "2025-01-15T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OurLadyOfFatima",
+                "date": "2025-05-13T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday4Tuesday",
+                "date": "2025-05-13T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StGregoryGreat",
+                "date": "2025-09-03T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday22Thursday",
+                "date": "2025-09-04T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday27Friday",
+                "date": "2025-10-10T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "suppressed_events_keys": [
@@ -18831,7 +18648,13 @@
             "OrdWeekday16Wednesday",
             "OrdWeekday18Saturday",
             "OrdWeekday31Thursday",
-            "OrdWeekday31Friday"
+            "OrdWeekday31Friday",
+            "OrdWeekday1Wednesday",
+            "OurLadyOfFatima",
+            "EasterWeekday4Tuesday",
+            "StGregoryGreat",
+            "OrdWeekday22Thursday",
+            "OrdWeekday27Friday"
         ],
         "reinstated_events": [],
         "reinstated_events_keys": [],
@@ -18934,8 +18757,7 @@
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> De FEEST 'HH. Cyrillus, monnik, en Methodius, bisschop, Patronen van Europa', die gewoonlijk op 14 februari wordt gevierd, werd in het jaar 2024 onderdrukt door de <i>viering met voorrang op hoogfeesten</i> 'Aswoensdag', en hoewel het zou worden verheven tot een patroonfeest voor de kalender NL, is het niet hersteld.",
         "De rang van de gedachtenis 'H. Petrus Canisius, priester en kerkleraar' is veranderd naar 'Gedachtenis' in de nationale kalender 'NL' sinds het jaar 1979 (source unknown #handleNationalCalendarEvents), van toepassing op het jaar 2024.",
         "De Gedachtenis 'H. Petrus Canisius, priester en kerkleraar' valt tussen 17 en 24 december, of tijdens het Octaaf van Kerstmis, of op de weekdagen van de veertigdagentijd in 2024, de rang is teruggebracht naar vrije gedachtenis.",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> roermo_nl: De plechtigheid '<i>[ Roermond ] Onbevlekte Ontvangenis van de Heilige Maagd Maria, Patroonsfeest van het bisdom</i>', eigen aan de kalender van de Roermond en meestal gevierd op <b>8 december</b>, valt samen met de zondag of plechtigheid '<i>Tweede zondag van de advent</i>' in het jaar 2024! Moet hier iets aan gedaan worden?",
-        "roermo_nl: Het feest vrije gedachtenis '<i>[ Roermond ] H. Hubertus, bisschop</i>', behorend tot de kalender van de Roermond en gewoonlijk gevierd op <b>3 november</b>, wordt onderdrukt door de Zondag <i>Eenendertigste zondag door het jaar</i> in het jaar 2024.",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> roermo_nl: De plechtigheid '<i>Onbevlekte Ontvangenis van de Heilige Maagd Maria, Patroonsfeest van het bisdom</i>', eigen aan de kalender van de Roermond en meestal gevierd op <b>8 december</b>, valt samen met de zondag of plechtigheid '<i>Tweede zondag van de advent</i>' in het jaar 2024! Moet hier iets aan gedaan worden?",
         "In 2012 verleende paus Benedictus XVI de bevoegdheid aan de bisschoppelijke conferenties om het feest van Onze Heer Jezus Christus, de Eeuwige Hogepriester, in hun eigen liturgische kalenders in te voegen op de donderdag na Pinksteren: van toepassing op de kalender 'NL' in het jaar '2025' (<a href=\"https://notitiae.ipsissima-verba.org/pdf/notitiae-2012-335-368.pdf\" target=\"_blank\">notitiae-2012-335-368.pdf</a>).",
         "'Vierde zondag door het jaar' wordt vervangen door het FEEST VAN DE HEER van 'Opdracht van de Heer' in het jaar 2025.",
         "'Tweeëndertigste zondag door het jaar' wordt vervangen door het FEEST VAN DE HEER van 'Kerkwijding van de Lateraanse Basiliek' in het jaar 2025.",
@@ -19047,8 +18869,14 @@
         "De weekdag '<i>Zaterdag in de Achttiende week door het jaar</i>' wordt in het jaar 2025 vervangen door de FEEST '<i>H. Teresia Benedicta van het Kruis, maagd en martelares, patrones van Europa</i>'.",
         "De weekdag '<i>Donderdag in de Een­en­dertigste week door het jaar</i>' wordt in het jaar 2025 vervangen door de FEEST '<i>Alle HH. Verkondigers van het geloof in onze streken</i>'.",
         "De weekdag '<i>Vrijdag in de Een­en­dertigste week door het jaar</i>' wordt in het jaar 2025 vervangen door de HOOGFEEST '<i>H. Willibrord, bisschop, verkondiger van ons geloof, patroon van de Nederlandse kerkprovincie</i>'.",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> roermo_nl: De plechtigheid '<i>Onbevlekte Ontvangenis van de Heilige Maagd Maria, Patroonsfeest van het bisdom</i>', eigen aan de kalender van de Roermond en meestal gevierd op <b>8 december</b>, valt samen met de zondag of plechtigheid '<i>Onbevlekte Ontvangenis van de heilige Maagd Maria</i>' in het jaar 2025! Moet hier iets aan gedaan worden?",
         "roermo_nl: Het feest vrije gedachtenis '<i>H. Gerlach, kluizenaar</i>', behorend tot de kalender van de Roermond en gewoonlijk gevierd op <b>5 januari</b>, wordt onderdrukt door de <i>viering met voorrang op hoogfeesten</i> <i>Openbaring des Heren</i> in het jaar 2025.",
-        "roermo_nl: Het feest vrije gedachtenis '<i>H. Karel van Sint Andries (Karel Houben), priester</i>', behorend tot de kalender van de Roermond en gewoonlijk gevierd op <b>5 januari</b>, wordt onderdrukt door de <i>viering met voorrang op hoogfeesten</i> <i>Openbaring des Heren</i> in het jaar 2025."
+        "roermo_nl: Het feest vrije gedachtenis '<i>Alle heilige Bisschoppen van Maastricht</i>', behorend tot de kalender van de Roermond en gewoonlijk gevierd op <b>14 mei</b>, wordt onderdrukt door de FEEST <i>H. Mattias, apostel</i> in het jaar 2025.",
+        "roermo_nl: Het feest vrije gedachtenis '<i>H. Karel van Sint Andries (Karel Houben), priester</i>', behorend tot de kalender van de Roermond en gewoonlijk gevierd op <b>5 januari</b>, wordt onderdrukt door de <i>viering met voorrang op hoogfeesten</i> <i>Openbaring des Heren</i> in het jaar 2025.",
+        "De weekdag '<i>Woensdag in de Eerste week door het jaar</i>' wordt in het jaar 2025 vervangen door de Gedachtenis '<i>[ Roermond ] H. Arnold Janssen, priester</i>'.",
+        "De vrije gedachtenis '<i>H. Maagd Maria van Fatima</i>' wordt in het jaar 2025 vervangen door de FEEST '<i>[ Roermond ] H. Servatius, bisschop</i>'.",
+        "De weekdag '<i>Dinsdag van de Vierde week van Pasen</i>' wordt in het jaar 2025 vervangen door de FEEST '<i>[ Roermond ] H. Servatius, bisschop</i>'.",
+        "De Gedachtenis '<i>H. Gregorius de Grote, paus en kerkleraar</i>' wordt in het jaar 2025 vervangen door de FEEST '<i>[ Roermond ] Verjaardag van de Wijding van de kathedraal</i>'.",
+        "De weekdag '<i>Donderdag in de Twee­ën­twintigste week door het jaar</i>' wordt in het jaar 2025 vervangen door de Gedachtenis '<i>[ Roermond ] H. Gregorius de Grote, paus en kerkleraar</i>'.",
+        "De weekdag '<i>Vrijdag in de Zeven­en­twintigste week door het jaar</i>' wordt in het jaar 2025 vervangen door de Gedachtenis '<i>[ Roermond ] Heilige Maagd Maria, Sterre der Zee</i>'."
     ]
 }

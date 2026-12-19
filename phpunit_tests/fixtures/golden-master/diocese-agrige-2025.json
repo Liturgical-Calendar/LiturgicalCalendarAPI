@@ -606,43 +606,8 @@
             "liturgical_season_lcl": "Avvento"
         },
         {
-            "event_key": "StLucySyracuse",
-            "name": "Santa Lucia, vergine e martire",
-            "color": [
-                "white",
-                "red"
-            ],
-            "color_lcl": [
-                "bianco",
-                "rosso"
-            ],
-            "grade": 3,
-            "grade_lcl": "Memoria",
-            "grade_abbr": "M",
-            "grade_display": null,
-            "common": [
-                "Martyrs:For a Virgin Martyr",
-                "Virgins:For One Virgin"
-            ],
-            "common_lcl": "Dal Comune dei Martiri: Per una vergine martire; oppure Dal Comune delle Vergini: Per una vergine",
-            "type": "fixed",
-            "date": "2024-12-13T00:00:00+00:00",
-            "year": 2024,
-            "month": 12,
-            "month_short": "dic",
-            "month_long": "dicembre",
-            "day": 13,
-            "day_of_the_week_iso8601": 5,
-            "day_of_the_week_short": "ven",
-            "day_of_the_week_long": "venerdì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20241213#36",
-            "psalter_week": 2,
-            "liturgical_season": "ADVENT",
-            "liturgical_season_lcl": "Avvento"
-        },
-        {
             "event_key": "agrige_it_SantaLucia",
-            "name": "[ Arcidiocesi di Agrigento ] [ Arcidiocesi di Agrigento ] Santa Lucia",
+            "name": "[ Arcidiocesi di Agrigento ] Santa Lucia",
             "color": [
                 "red"
             ],
@@ -1569,68 +1534,6 @@
             "liturgical_season_lcl": "Natale"
         },
         {
-            "event_key": "ChristmasWeekdayJan3",
-            "name": "Feria propria del 3 gennaio",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bianco"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-01-03T00:00:00+00:00",
-            "year": 2025,
-            "month": 1,
-            "month_short": "gen",
-            "month_long": "gennaio",
-            "day": 3,
-            "day_of_the_week_iso8601": 5,
-            "day_of_the_week_short": "ven",
-            "day_of_the_week_long": "venerdì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20250103",
-            "psalter_week": 0,
-            "liturgical_season": "CHRISTMAS",
-            "liturgical_season_lcl": "Natale"
-        },
-        {
-            "event_key": "NameJesus",
-            "name": "Santissimo Nome di Gesù",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bianco"
-            ],
-            "grade": 2,
-            "grade_lcl": "memoria facoltativa",
-            "grade_abbr": "mf",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Proprio",
-            "type": "fixed",
-            "date": "2025-01-03T00:00:00+00:00",
-            "year": 2025,
-            "month": 1,
-            "month_short": "gen",
-            "month_long": "gennaio",
-            "day": 3,
-            "day_of_the_week_iso8601": 5,
-            "day_of_the_week_short": "ven",
-            "day_of_the_week_long": "venerdì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20250103",
-            "psalter_week": 0,
-            "liturgical_season": "CHRISTMAS",
-            "liturgical_season_lcl": "Natale"
-        },
-        {
             "event_key": "agrige_it_SanGiuseppeMariaTomasi",
             "name": "[ Arcidiocesi di Agrigento ] San Giuseppe Maria Tomasi",
             "color": [
@@ -1823,68 +1726,6 @@
             "liturgical_season": "CHRISTMAS",
             "liturgical_season_lcl": "Natale",
             "holy_day_of_obligation": true
-        },
-        {
-            "event_key": "DayAfterEpiphanyJan7",
-            "name": "Feria propria del 7 gennaio",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bianco"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-01-07T00:00:00+00:00",
-            "year": 2025,
-            "month": 1,
-            "month_short": "gen",
-            "month_long": "gennaio",
-            "day": 7,
-            "day_of_the_week_iso8601": 2,
-            "day_of_the_week_short": "mar",
-            "day_of_the_week_long": "martedì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20250107#537",
-            "psalter_week": 0,
-            "liturgical_season": "CHRISTMAS",
-            "liturgical_season_lcl": "Natale"
-        },
-        {
-            "event_key": "StRayPenyafort",
-            "name": "San Raimondo di Peñafort, sacerdote",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bianco"
-            ],
-            "grade": 2,
-            "grade_lcl": "memoria facoltativa",
-            "grade_abbr": "mf",
-            "grade_display": null,
-            "common": [
-                "Pastors:For One Pastor"
-            ],
-            "common_lcl": "Dal Comune dei Pastori: Per un pastore",
-            "type": "fixed",
-            "date": "2025-01-07T00:00:00+00:00",
-            "year": 2025,
-            "month": 1,
-            "month_short": "gen",
-            "month_long": "gennaio",
-            "day": 7,
-            "day_of_the_week_iso8601": 2,
-            "day_of_the_week_short": "mar",
-            "day_of_the_week_long": "martedì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20250107#538",
-            "psalter_week": 0,
-            "liturgical_season": "CHRISTMAS",
-            "liturgical_season_lcl": "Natale"
         },
         {
             "event_key": "agrige_it_BeatoMatteoCimarra",
@@ -3270,41 +3111,6 @@
             "liturgical_season_lcl": "Tempo Ordinario"
         },
         {
-            "event_key": "StAgatha",
-            "name": "Sant'Agata, vergine e martire",
-            "color": [
-                "white",
-                "red"
-            ],
-            "color_lcl": [
-                "bianco",
-                "rosso"
-            ],
-            "grade": 3,
-            "grade_lcl": "Memoria",
-            "grade_abbr": "M",
-            "grade_display": null,
-            "common": [
-                "Martyrs:For a Virgin Martyr",
-                "Virgins:For One Virgin"
-            ],
-            "common_lcl": "Dal Comune dei Martiri: Per una vergine martire; oppure Dal Comune delle Vergini: Per una vergine",
-            "type": "fixed",
-            "date": "2025-02-05T00:00:00+00:00",
-            "year": 2025,
-            "month": 2,
-            "month_short": "feb",
-            "month_long": "febbraio",
-            "day": 5,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "mer",
-            "day_of_the_week_long": "mercoledì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20250205",
-            "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
             "event_key": "agrige_it_SantAgata",
             "name": "[ Arcidiocesi di Agrigento ] Sant'Agata",
             "color": [
@@ -4299,37 +4105,6 @@
             "liturgical_season_lcl": "Tempo Ordinario"
         },
         {
-            "event_key": "OrdWeekday7Tuesday",
-            "name": "Martedì della Settima Settimana del Tempo Ordinario",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "verde"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-02-25T00:00:00+00:00",
-            "year": 2025,
-            "month": 2,
-            "month_short": "feb",
-            "month_long": "febbraio",
-            "day": 25,
-            "day_of_the_week_iso8601": 2,
-            "day_of_the_week_short": "mar",
-            "day_of_the_week_long": "martedì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20250225",
-            "liturgical_year": "ANNO I",
-            "psalter_week": 3,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
             "event_key": "agrige_it_SanGerlando",
             "name": "[ Arcidiocesi di Agrigento ] San Gerlando",
             "color": [
@@ -5126,9 +4901,9 @@
             "color_lcl": [
                 "bianco"
             ],
-            "grade": 2,
-            "grade_lcl": "memoria facoltativa",
-            "grade_abbr": "mf",
+            "grade": 1,
+            "grade_lcl": "commemorazione",
+            "grade_abbr": "mf*",
             "grade_display": null,
             "common": [
                 "Pastors"
@@ -6049,9 +5824,9 @@
             "color_lcl": [
                 "rosso"
             ],
-            "grade": 2,
-            "grade_lcl": "memoria facoltativa",
-            "grade_abbr": "mf",
+            "grade": 1,
+            "grade_lcl": "commemorazione",
+            "grade_abbr": "mf*",
             "grade_display": null,
             "common": [
                 "Martyrs"
@@ -7460,36 +7235,6 @@
             "liturgical_season_lcl": "Pasqua"
         },
         {
-            "event_key": "EasterWeekday3Monday",
-            "name": "Lunedì della Terza Settimana di Pasqua",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bianco"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-05-05T00:00:00+00:00",
-            "year": 2025,
-            "month": 5,
-            "month_short": "mag",
-            "month_long": "maggio",
-            "day": 5,
-            "day_of_the_week_iso8601": 1,
-            "day_of_the_week_short": "lun",
-            "day_of_the_week_long": "lunedì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20250505",
-            "psalter_week": 3,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Pasqua"
-        },
-        {
             "event_key": "agrige_it_SantAngeloMartire",
             "name": "[ Arcidiocesi di Agrigento ] Sant'Angelo Martire",
             "color": [
@@ -7577,36 +7322,6 @@
             "day_of_the_week_short": "mer",
             "day_of_the_week_long": "mercoledì",
             "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20250507",
-            "psalter_week": 3,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Pasqua"
-        },
-        {
-            "event_key": "EasterWeekday3Thursday",
-            "name": "Giovedì della Terza Settimana di Pasqua",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bianco"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-05-08T00:00:00+00:00",
-            "year": 2025,
-            "month": 5,
-            "month_short": "mag",
-            "month_long": "maggio",
-            "day": 8,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "gio",
-            "day_of_the_week_long": "giovedì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20250508#203",
             "psalter_week": 3,
             "liturgical_season": "EASTER",
             "liturgical_season_lcl": "Pasqua"
@@ -9473,37 +9188,6 @@
             "day_of_the_week_short": "mar",
             "day_of_the_week_long": "martedì",
             "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20250617",
-            "liturgical_year": "ANNO I",
-            "psalter_week": 3,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
-            "event_key": "OrdWeekday11Wednesday",
-            "name": "Mercoledì della Undicesima Settimana del Tempo Ordinario",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "verde"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-06-18T00:00:00+00:00",
-            "year": 2025,
-            "month": 6,
-            "month_short": "giu",
-            "month_long": "giugno",
-            "day": 18,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "mer",
-            "day_of_the_week_long": "mercoledì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20250618",
             "liturgical_year": "ANNO I",
             "psalter_week": 3,
             "liturgical_season": "ORDINARY_TIME",
@@ -11437,38 +11121,6 @@
             "liturgical_season_lcl": "Tempo Ordinario"
         },
         {
-            "event_key": "agrige_it_SantaVenera",
-            "name": "[ Arcidiocesi di Agrigento ] Santa Venera, vergine e martire",
-            "color": [
-                "red"
-            ],
-            "color_lcl": [
-                "rosso"
-            ],
-            "grade": 2,
-            "grade_lcl": "memoria facoltativa",
-            "grade_abbr": "mf",
-            "grade_display": null,
-            "common": [
-                "Martyrs"
-            ],
-            "common_lcl": "Dal Comune dei Martiri",
-            "type": "fixed",
-            "date": "2025-07-26T00:00:00+00:00",
-            "year": 2025,
-            "month": 7,
-            "month_short": "lug",
-            "month_long": "luglio",
-            "day": 26,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "sab",
-            "day_of_the_week_long": "sabato",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20250726",
-            "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
             "event_key": "StsJoachimAnne",
             "name": "Santi Gioacchino e Anna",
             "color": [
@@ -11727,6 +11379,37 @@
             "liturgical_season_lcl": "Tempo Ordinario"
         },
         {
+            "event_key": "OrdWeekday17Friday",
+            "name": "Venerdì della Diciassettesima Settimana del Tempo Ordinario",
+            "color": [
+                "green"
+            ],
+            "color_lcl": [
+                "verde"
+            ],
+            "grade": 0,
+            "grade_lcl": "feria",
+            "grade_abbr": "f",
+            "grade_display": null,
+            "common": [],
+            "common_lcl": "",
+            "type": "mobile",
+            "date": "2025-08-01T00:00:00+00:00",
+            "year": 2025,
+            "month": 8,
+            "month_short": "ago",
+            "month_long": "agosto",
+            "day": 1,
+            "day_of_the_week_iso8601": 5,
+            "day_of_the_week_short": "ven",
+            "day_of_the_week_long": "venerdì",
+            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20250801",
+            "liturgical_year": "ANNO I",
+            "psalter_week": 1,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Tempo Ordinario"
+        },
+        {
             "event_key": "StAlphonsusMariaDeLiguori",
             "name": "Sant'Alfonso Maria de Liguori, vescovo e dottore",
             "color": [
@@ -11735,9 +11418,9 @@
             "color_lcl": [
                 "bianco"
             ],
-            "grade": 3,
-            "grade_lcl": "Memoria",
-            "grade_abbr": "M",
+            "grade": 2,
+            "grade_lcl": "memoria facoltativa",
+            "grade_abbr": "mf",
             "grade_display": null,
             "common": [
                 "Pastors:For a Bishop",
@@ -11755,7 +11438,7 @@
             "day_of_the_week_short": "ven",
             "day_of_the_week_long": "venerdì",
             "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20250801",
-            "psalter_week": 0,
+            "psalter_week": 1,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempo Ordinario"
         },
@@ -11768,9 +11451,9 @@
             "color_lcl": [
                 "bianco"
             ],
-            "grade": 3,
-            "grade_lcl": "Memoria",
-            "grade_abbr": "M",
+            "grade": 2,
+            "grade_lcl": "memoria facoltativa",
+            "grade_abbr": "mf",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -11787,7 +11470,7 @@
             "day_of_the_week_short": "ven",
             "day_of_the_week_long": "venerdì",
             "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20250801",
-            "psalter_week": 0,
+            "psalter_week": 1,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempo Ordinario"
         },
@@ -13604,37 +13287,6 @@
             "liturgical_season_lcl": "Tempo Ordinario"
         },
         {
-            "event_key": "OrdWeekday22Thursday",
-            "name": "Giovedì della Venti­duesima Settimana del Tempo Ordinario",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "verde"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-09-04T00:00:00+00:00",
-            "year": 2025,
-            "month": 9,
-            "month_short": "set",
-            "month_long": "settembre",
-            "day": 4,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "gio",
-            "day_of_the_week_long": "giovedì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20250904",
-            "liturgical_year": "ANNO I",
-            "psalter_week": 2,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
             "event_key": "agrige_it_SantaRosalia",
             "name": "[ Arcidiocesi di Agrigento ] Santa Rosalia",
             "color": [
@@ -13726,69 +13378,6 @@
             "day_of_the_week_short": "ven",
             "day_of_the_week_long": "venerdì",
             "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20250905",
-            "psalter_week": 2,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
-            "event_key": "OrdWeekday22Saturday",
-            "name": "Sabato della Venti­duesima Settimana del Tempo Ordinario",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "verde"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-09-06T00:00:00+00:00",
-            "year": 2025,
-            "month": 9,
-            "month_short": "set",
-            "month_long": "settembre",
-            "day": 6,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "sab",
-            "day_of_the_week_long": "sabato",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20250906",
-            "liturgical_year": "ANNO I",
-            "psalter_week": 2,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
-            "event_key": "SatMemBVM15",
-            "name": "Memoria di Santa Maria in sabato",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bianco"
-            ],
-            "grade": 2,
-            "grade_lcl": "memoria facoltativa",
-            "grade_abbr": "mf",
-            "grade_display": null,
-            "common": [
-                "Blessed Virgin Mary"
-            ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
-            "type": "mobile",
-            "date": "2025-09-06T00:00:00+00:00",
-            "year": 2025,
-            "month": 9,
-            "month_short": "set",
-            "month_long": "settembre",
-            "day": 6,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "sab",
-            "day_of_the_week_long": "sabato",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20250906",
             "psalter_week": 2,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempo Ordinario"
@@ -16247,69 +15836,6 @@
             "liturgical_season_lcl": "Tempo Ordinario"
         },
         {
-            "event_key": "OrdWeekday29Saturday",
-            "name": "Sabato della Venti­novesima Settimana del Tempo Ordinario",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "verde"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-10-25T00:00:00+00:00",
-            "year": 2025,
-            "month": 10,
-            "month_short": "ott",
-            "month_long": "ottobre",
-            "day": 25,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "sab",
-            "day_of_the_week_long": "sabato",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20251025",
-            "liturgical_year": "ANNO I",
-            "psalter_week": 1,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
-            "event_key": "SatMemBVM17",
-            "name": "Memoria di Santa Maria in sabato",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bianco"
-            ],
-            "grade": 2,
-            "grade_lcl": "memoria facoltativa",
-            "grade_abbr": "mf",
-            "grade_display": null,
-            "common": [
-                "Blessed Virgin Mary"
-            ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
-            "type": "mobile",
-            "date": "2025-10-25T00:00:00+00:00",
-            "year": 2025,
-            "month": 10,
-            "month_short": "ott",
-            "month_long": "ottobre",
-            "day": 25,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "sab",
-            "day_of_the_week_long": "sabato",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20251025",
-            "psalter_week": 1,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
             "event_key": "agrige_it_DedicazioneDellaPropriaChiesa",
             "name": "[ Arcidiocesi di Agrigento ] Dedicazione della Propria Chiesa",
             "color": [
@@ -16674,69 +16200,6 @@
             "liturgical_season_lcl": "Tempo Ordinario"
         },
         {
-            "event_key": "OrdWeekday31Monday",
-            "name": "Lunedì della Trent­unesima Settimana del Tempo Ordinario",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "verde"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-11-03T00:00:00+00:00",
-            "year": 2025,
-            "month": 11,
-            "month_short": "nov",
-            "month_long": "novembre",
-            "day": 3,
-            "day_of_the_week_iso8601": 1,
-            "day_of_the_week_short": "lun",
-            "day_of_the_week_long": "lunedì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20251103#787",
-            "liturgical_year": "ANNO I",
-            "psalter_week": 3,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
-            "event_key": "StMartinPorres",
-            "name": "San Martino de Porres, religioso",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bianco"
-            ],
-            "grade": 2,
-            "grade_lcl": "memoria facoltativa",
-            "grade_abbr": "mf",
-            "grade_display": null,
-            "common": [
-                "Holy Men and Women:For Religious"
-            ],
-            "common_lcl": "Dal Comune dei Santi e delle Sante: Per i religiosi",
-            "type": "fixed",
-            "date": "2025-11-03T00:00:00+00:00",
-            "year": 2025,
-            "month": 11,
-            "month_short": "nov",
-            "month_long": "novembre",
-            "day": 3,
-            "day_of_the_week_iso8601": 1,
-            "day_of_the_week_short": "lun",
-            "day_of_the_week_long": "lunedì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20251103#803",
-            "psalter_week": 3,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
             "event_key": "agrige_it_SanLibertino",
             "name": "[ Arcidiocesi di Agrigento ] San Libertino",
             "color": [
@@ -16797,37 +16260,6 @@
             "day_of_the_week_long": "martedì",
             "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20251104",
             "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
-            "event_key": "OrdWeekday31Wednesday",
-            "name": "Mercoledì della Trent­unesima Settimana del Tempo Ordinario",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "verde"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-11-05T00:00:00+00:00",
-            "year": 2025,
-            "month": 11,
-            "month_short": "nov",
-            "month_long": "novembre",
-            "day": 5,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "mer",
-            "day_of_the_week_long": "mercoledì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20251105",
-            "liturgical_year": "ANNO I",
-            "psalter_week": 3,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempo Ordinario"
         },
@@ -17476,37 +16908,6 @@
             "liturgical_season_lcl": "Tempo Ordinario"
         },
         {
-            "event_key": "OrdWeekday33Wednesday",
-            "name": "Mercoledì della Trenta­treesima Settimana del Tempo Ordinario",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "verde"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-11-19T00:00:00+00:00",
-            "year": 2025,
-            "month": 11,
-            "month_short": "nov",
-            "month_long": "novembre",
-            "day": 19,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "mer",
-            "day_of_the_week_long": "mercoledì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20251119",
-            "liturgical_year": "ANNO I",
-            "psalter_week": 1,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
             "event_key": "agrige_it_SanGiacintoGiordanoAnsaloneECompagniMartiri",
             "name": "[ Arcidiocesi di Agrigento ] San Giacinto Giordano Ansalone e compagni martiri",
             "color": [
@@ -17732,72 +17133,6 @@
             "day_of_the_week_long": "lunedì",
             "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20251124",
             "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
-            "event_key": "OrdWeekday34Tuesday",
-            "name": "Martedì della Trenta­quattresima Settimana del Tempo Ordinario",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "verde"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-11-25T00:00:00+00:00",
-            "year": 2025,
-            "month": 11,
-            "month_short": "nov",
-            "month_long": "novembre",
-            "day": 25,
-            "day_of_the_week_iso8601": 2,
-            "day_of_the_week_short": "mar",
-            "day_of_the_week_long": "martedì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20251125#64",
-            "liturgical_year": "ANNO I",
-            "psalter_week": 2,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
-            "event_key": "StCatherineAlexandria",
-            "name": "Santa Caterina da Alessandria, vergine e martire",
-            "color": [
-                "white",
-                "red"
-            ],
-            "color_lcl": [
-                "bianco",
-                "rosso"
-            ],
-            "grade": 2,
-            "grade_lcl": "memoria facoltativa",
-            "grade_abbr": "mf",
-            "grade_display": null,
-            "common": [
-                "Martyrs:For a Virgin Martyr",
-                "Virgins:For One Virgin"
-            ],
-            "common_lcl": "Dal Comune dei Martiri: Per una vergine martire; oppure Dal Comune delle Vergini: Per una vergine",
-            "type": "fixed",
-            "date": "2025-11-25T00:00:00+00:00",
-            "year": 2025,
-            "month": 11,
-            "month_short": "nov",
-            "month_long": "novembre",
-            "day": 25,
-            "day_of_the_week_iso8601": 2,
-            "day_of_the_week_short": "mar",
-            "day_of_the_week_long": "martedì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20251125#518",
-            "psalter_week": 2,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempo Ordinario"
         },
@@ -18858,12 +18193,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StLucySyracuse",
-                "date": "2024-12-13T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StJohnCross",
                 "date": "2024-12-14T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18908,12 +18237,6 @@
             {
                 "event_key": "StJohnBosco",
                 "date": "2025-01-31T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAgatha",
-                "date": "2025-02-05T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -18992,12 +18315,6 @@
             {
                 "event_key": "StIgnatiusLoyola",
                 "date": "2025-07-31T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAlphonsusMariaDeLiguori",
-                "date": "2025-08-01T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -19194,12 +18511,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "agrige_it_SantAlfonsoMariaDeLiguori",
-                "date": "2025-08-01T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "agrige_it_SanGiuseppeMariaTomasi",
                 "date": "2025-01-03T00:00:00+00:00",
                 "timezone_type": 3,
@@ -19263,7 +18574,6 @@
         "memorials_keys": [
             "StFrancisXavier",
             "StAmbrose",
-            "StLucySyracuse",
             "StJohnCross",
             "StNicholas",
             "StsBasilGreg",
@@ -19272,7 +18582,6 @@
             "StFrancisDeSales",
             "StThomasAquinas",
             "StJohnBosco",
-            "StAgatha",
             "StsPaulMiki",
             "StScholastica",
             "StAthanasius",
@@ -19286,7 +18595,6 @@
             "StsJoachimAnne",
             "StMartha",
             "StIgnatiusLoyola",
-            "StAlphonsusMariaDeLiguori",
             "StJeanVianney",
             "StDominic",
             "StClare",
@@ -19319,7 +18627,6 @@
             "StAndrewDungLac",
             "StPioPietrelcina",
             "MaryMotherChurch",
-            "agrige_it_SantAlfonsoMariaDeLiguori",
             "agrige_it_SanGiuseppeMariaTomasi",
             "agrige_it_SantAngeloMartire",
             "agrige_it_MariaMadreDellaChiesa",
@@ -19371,6 +18678,12 @@
             {
                 "event_key": "AdventWeekday1Friday",
                 "date": "2024-12-06T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StLucySyracuse",
+                "date": "2024-12-13T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -19583,6 +18896,126 @@
                 "date": "2025-08-09T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "NameJesus",
+                "date": "2025-01-03T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "ChristmasWeekdayJan3",
+                "date": "2025-01-03T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StRayPenyafort",
+                "date": "2025-01-07T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "DayAfterEpiphanyJan7",
+                "date": "2025-01-07T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StAgatha",
+                "date": "2025-02-05T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday7Tuesday",
+                "date": "2025-02-25T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday3Monday",
+                "date": "2025-05-05T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday3Thursday",
+                "date": "2025-05-08T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday11Wednesday",
+                "date": "2025-06-18T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday22Thursday",
+                "date": "2025-09-04T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "SatMemBVM15",
+                "date": "2025-09-06T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday22Saturday",
+                "date": "2025-09-06T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "SatMemBVM17",
+                "date": "2025-10-25T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday29Saturday",
+                "date": "2025-10-25T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StMartinPorres",
+                "date": "2025-11-03T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday31Monday",
+                "date": "2025-11-03T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday31Wednesday",
+                "date": "2025-11-05T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday33Wednesday",
+                "date": "2025-11-19T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StCatherineAlexandria",
+                "date": "2025-11-25T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday34Tuesday",
+                "date": "2025-11-25T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "suppressed_events_keys": [
@@ -19593,6 +19026,7 @@
             "AdventWeekday2Saturday",
             "StThomasBecket",
             "AdventWeekday1Friday",
+            "StLucySyracuse",
             "StMarkEvangelist",
             "StLawrenceDeacon",
             "StBartholomewAp",
@@ -19627,7 +19061,27 @@
             "StApollinaris",
             "StsLawrenceRuiz",
             "OrdWeekday16Wednesday",
-            "OrdWeekday18Saturday"
+            "OrdWeekday18Saturday",
+            "NameJesus",
+            "ChristmasWeekdayJan3",
+            "StRayPenyafort",
+            "DayAfterEpiphanyJan7",
+            "StAgatha",
+            "OrdWeekday7Tuesday",
+            "EasterWeekday3Monday",
+            "EasterWeekday3Thursday",
+            "OrdWeekday11Wednesday",
+            "OrdWeekday22Thursday",
+            "SatMemBVM15",
+            "OrdWeekday22Saturday",
+            "SatMemBVM17",
+            "OrdWeekday29Saturday",
+            "StMartinPorres",
+            "OrdWeekday31Monday",
+            "OrdWeekday31Wednesday",
+            "OrdWeekday33Wednesday",
+            "StCatherineAlexandria",
+            "OrdWeekday34Tuesday"
         ],
         "reinstated_events": [],
         "reinstated_events_keys": [],
@@ -19729,11 +19183,9 @@
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> La FESTA 'Santi Cirillo, monaco, e Metodio, vescovo, patroni d'Europa', solitamente celebrata il 14 febbraio, è stata soppressa dal <i>celebrazione con precedenza sulle solennità</i> 'Mercoledì delle Ceneri' nell'anno 2024, e sebbene sia stata elevata a festività patronale per il Calendario IT, non è stata reintegrata.",
         "Il grado del memoria facoltativa 'San Nicola, vescovo' è stato cambiato in 'Memoria' nel calendario nazionale 'IT' a partire dall'anno 2017 (<a href=\"https://liturgico.chiesacattolica.it/memoria-di-san-nicola/\" target=\"_blank\">https://liturgico.chiesacattolica.it/memoria-di-san-nicola/</a>), applicabile all'anno 2024.",
         "La feria '<i>Venerdì della Prima Settimana dell'Avvento</i>' è soppiantata dalla Memoria '<i>San Nicola, vescovo</i>' nell'anno 2024.",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> agrige_it: La Solennità '<i>[ Arcidiocesi di Agrigento ] San Gerlando</i>', propria del calendario del Arcidiocesi di Agrigento e solitamente celebrata il <b>25 febbraio</b>, coincide con la Domenica o Solennità '<i>Seconda Domenica della Quaresima</i>' nell'anno 2024! Bisogna fare qualcosa a riguardo?",
-        "agrige_it: La Memoria '<i>[ Arcidiocesi di Agrigento ] Sant'Angelo Martire</i>', propria del calendario del Arcidiocesi di Agrigento e solitamente celebrata il <b>5 maggio</b>, viene soppressa dalla <i>celebrazione con precedenza sulle solennità</i> <i>Sesta Domenica della Pasqua</i> nell'anno 2024.",
-        "agrige_it: La Memoria '<i>[ Arcidiocesi di Agrigento ] San Libertino</i>', propria del calendario del Arcidiocesi di Agrigento e solitamente celebrata il <b>3 novembre</b>, viene soppressa dalla Domenica <i>XXXI Domenica del Tempo Ordinario</i> nell'anno 2024.",
-        "agrige_it: La Memoria '<i>[ Arcidiocesi di Agrigento ] Beato Matteo Cimarra</i>', propria del calendario del Arcidiocesi di Agrigento e solitamente celebrata il <b>7 gennaio</b>, viene soppressa dalla Domenica <i>Battesimo del Signore</i> nell'anno 2024.",
-        "agrige_it: La memoria facoltativa '<i>[ Arcidiocesi di Agrigento ] San Pancrazio,  martire</i>', propria del calendario del Arcidiocesi di Agrigento e solitamente celebrata il <b>3 aprile</b>, viene soppressa dalla <i>celebrazione con precedenza sulle solennità</i> <i>Mercoledì dell'Ottava di Pasqua</i> nell'anno 2024.",
+        "La Memoria '[ Arcidiocesi di Agrigento ] Sant'Alfonso Maria de' Liguori' coincide con un'altra Memoria 'Sant'Alfonso Maria de Liguori, vescovo e dottore' nell'anno 2024. Tutte e due sono ridotte al grado di memorie facoltative.",
+        "La memoria facoltativa '[ Arcidiocesi di Agrigento ] Beato Giacomo Cusmano' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2024, pertanto il grado è stato ridotto a Commemorazione.",
+        "La Memoria '<i>Santa Lucia, vergine e martire</i>' è soppiantata dalla FESTA '<i>[ Arcidiocesi di Agrigento ] Santa Lucia</i>' nell'anno 2024.",
         "'IV Domenica del Tempo Ordinario' è soppiantata dalla FESTA DEL SIGNORE 'Presentazione del Signore' nell'anno 2025.",
         "'XXXII Domenica del Tempo Ordinario' è soppiantata dalla FESTA DEL SIGNORE 'Dedicazione della Basilica lateranense' nell'anno 2025.",
         "'XXXI Domenica del Tempo Ordinario' è soppiantata dalla SOLENNITÀ 'Commemorazione di tutti i defunti' nell'anno 2025.",
@@ -19833,6 +19285,30 @@
         "Il grado del memoria facoltativa 'San Nicola, vescovo' è stato cambiato in 'Memoria' nel calendario nazionale 'IT' a partire dall'anno 2017 (<a href=\"https://liturgico.chiesacattolica.it/memoria-di-san-nicola/\" target=\"_blank\">https://liturgico.chiesacattolica.it/memoria-di-san-nicola/</a>), applicabile all'anno 2025.",
         "La feria '<i>Mercoledì della Sedicesima Settimana del Tempo Ordinario</i>' è soppiantata dalla FESTA '<i>Santa Brigida, religiosa, patrona d'Europa</i>' nell'anno 2025.",
         "La feria '<i>Sabato della Diciottesima Settimana del Tempo Ordinario</i>' è soppiantata dalla FESTA '<i>Santa Teresa Benedetta della Croce, vergine e martire, patrona d'Europa</i>' nell'anno 2025.",
-        "agrige_it: La memoria facoltativa '<i>San Vito, martire</i>', propria del calendario del Arcidiocesi di Agrigento e solitamente celebrata il <b>15 giugno</b>, viene soppressa dalla <i>celebrazione con precedenza sulle solennità</i> <i>Domenica della Santissima Trinità</i> nell'anno 2025."
+        "La Memoria '[ Arcidiocesi di Agrigento ] Sant'Alfonso Maria de' Liguori' coincide con un'altra Memoria 'Sant'Alfonso Maria de Liguori, vescovo e dottore' nell'anno 2025. Tutte e due sono ridotte al grado di memorie facoltative.",
+        "La memoria facoltativa '[ Arcidiocesi di Agrigento ] Beato Giacomo Cusmano' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2025, pertanto il grado è stato ridotto a Commemorazione.",
+        "La memoria facoltativa '[ Arcidiocesi di Agrigento ] San Pancrazio,  martire' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2025, pertanto il grado è stato ridotto a Commemorazione.",
+        "agrige_it: La memoria facoltativa '<i>San Vito, martire</i>', propria del calendario del Arcidiocesi di Agrigento e solitamente celebrata il <b>15 giugno</b>, viene soppressa dalla <i>celebrazione con precedenza sulle solennità</i> <i>Domenica della Santissima Trinità</i> nell'anno 2025.",
+        "agrige_it: La memoria facoltativa '<i>Santa Venera, vergine e martire</i>', propria del calendario del Arcidiocesi di Agrigento e solitamente celebrata il <b>26 luglio</b>, viene soppressa dalla Memoria <i>Santi Gioacchino e Anna</i> nell'anno 2025.",
+        "La memoria facoltativa '<i>Santissimo Nome di Gesù</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] San Giuseppe Maria Tomasi</i>' nell'anno 2025.",
+        "La feria '<i>Feria propria del 3 gennaio</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] San Giuseppe Maria Tomasi</i>' nell'anno 2025.",
+        "La memoria facoltativa '<i>San Raimondo di Peñafort, sacerdote</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] Beato Matteo Cimarra</i>' nell'anno 2025.",
+        "La feria '<i>Feria propria del 7 gennaio</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] Beato Matteo Cimarra</i>' nell'anno 2025.",
+        "La Memoria '<i>Sant'Agata, vergine e martire</i>' è soppiantata dalla FESTA '<i>[ Arcidiocesi di Agrigento ] Sant'Agata</i>' nell'anno 2025.",
+        "La feria '<i>Martedì della Settima Settimana del Tempo Ordinario</i>' è soppiantata dalla SOLENNITÀ '<i>[ Arcidiocesi di Agrigento ] San Gerlando</i>' nell'anno 2025.",
+        "La feria '<i>Lunedì della Terza Settimana di Pasqua</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] Sant'Angelo Martire</i>' nell'anno 2025.",
+        "La feria '<i>Giovedì della Terza Settimana di Pasqua</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] Maria Madre della Chiesa</i>' nell'anno 2025.",
+        "La feria '<i>Mercoledì della Undicesima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] San Calogero eremita</i>' nell'anno 2025.",
+        "La feria '<i>Giovedì della Venti­duesima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] Santa Rosalia</i>' nell'anno 2025.",
+        "La memoria facoltativa '<i>Memoria di Santa Maria in sabato</i>' è soppiantata dalla FESTA '<i>[ Arcidiocesi di Agrigento ] Dedicazione della Cattedrale</i>' nell'anno 2025.",
+        "La feria '<i>Sabato della Venti­duesima Settimana del Tempo Ordinario</i>' è soppiantata dalla FESTA '<i>[ Arcidiocesi di Agrigento ] Dedicazione della Cattedrale</i>' nell'anno 2025.",
+        "La memoria facoltativa '<i>Memoria di Santa Maria in sabato</i>' è soppiantata dalla SOLENNITÀ '<i>[ Arcidiocesi di Agrigento ] Dedicazione della Propria Chiesa</i>' nell'anno 2025.",
+        "La feria '<i>Sabato della Venti­novesima Settimana del Tempo Ordinario</i>' è soppiantata dalla SOLENNITÀ '<i>[ Arcidiocesi di Agrigento ] Dedicazione della Propria Chiesa</i>' nell'anno 2025.",
+        "La memoria facoltativa '<i>San Martino de Porres, religioso</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] San Libertino</i>' nell'anno 2025.",
+        "La feria '<i>Lunedì della Trent­unesima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] San Libertino</i>' nell'anno 2025.",
+        "La feria '<i>Mercoledì della Trent­unesima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] Tutti i santi delle chiese di Sicilia</i>' nell'anno 2025.",
+        "La feria '<i>Mercoledì della Trenta­treesima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] San Giacinto Giordano Ansalone e compagni martiri</i>' nell'anno 2025.",
+        "La memoria facoltativa '<i>Santa Caterina da Alessandria, vergine e martire</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] San Gregorio Agrigentino</i>' nell'anno 2025.",
+        "La feria '<i>Martedì della Trenta­quattresima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] San Gregorio Agrigentino</i>' nell'anno 2025."
     ]
 }

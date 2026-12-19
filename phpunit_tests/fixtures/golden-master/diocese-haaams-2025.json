@@ -6810,37 +6810,6 @@
             "liturgical_season_lcl": "Pasen"
         },
         {
-            "event_key": "StAthanasius",
-            "name": "H. Athanasius, bisschop en kerkleraar",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "wit"
-            ],
-            "grade": 3,
-            "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Eigen",
-            "type": "fixed",
-            "date": "2025-05-02T00:00:00+00:00",
-            "year": 2025,
-            "month": 5,
-            "month_short": "mei",
-            "month_long": "mei",
-            "day": 2,
-            "day_of_the_week_iso8601": 5,
-            "day_of_the_week_short": "vr",
-            "day_of_the_week_long": "vrijdag",
-            "psalter_week": 0,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Pasen"
-        },
-        {
             "event_key": "haaams_nl_VerjaardagvandeWijdingvandekathedraal",
             "name": "[ Haarlem–Amsterdam ] Verjaardag van de Wijding van de kathedraal",
             "color": [
@@ -8123,37 +8092,6 @@
             "liturgical_season_lcl": "Pasen"
         },
         {
-            "event_key": "haaams_nl_OnzeLieveVrouwterNood",
-            "name": "[ Haarlem–Amsterdam ] Onze Lieve Vrouw ter Nood",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "wit"
-            ],
-            "grade": 3,
-            "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Eigen",
-            "type": "mobile",
-            "date": "2025-05-31T00:00:00+00:00",
-            "year": 2025,
-            "month": 5,
-            "month_short": "mei",
-            "month_long": "mei",
-            "day": 31,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "za",
-            "day_of_the_week_long": "zaterdag",
-            "psalter_week": 0,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Pasen"
-        },
-        {
             "event_key": "Visitation",
             "name": "Maria Visitatie",
             "color": [
@@ -8372,6 +8310,35 @@
             "liturgical_season_lcl": "Pasen"
         },
         {
+            "event_key": "EasterWeekday7Thursday",
+            "name": "Donderdag van de Zevende week van Pasen",
+            "color": [
+                "white"
+            ],
+            "color_lcl": [
+                "wit"
+            ],
+            "grade": 0,
+            "grade_lcl": "weekdag",
+            "grade_abbr": "w",
+            "grade_display": null,
+            "common": [],
+            "common_lcl": "",
+            "type": "mobile",
+            "date": "2025-06-05T00:00:00+00:00",
+            "year": 2025,
+            "month": 6,
+            "month_short": "jun",
+            "month_long": "juni",
+            "day": 5,
+            "day_of_the_week_iso8601": 4,
+            "day_of_the_week_short": "do",
+            "day_of_the_week_long": "donderdag",
+            "psalter_week": 3,
+            "liturgical_season": "EASTER",
+            "liturgical_season_lcl": "Pasen"
+        },
+        {
             "event_key": "StBoniface",
             "name": "H. Bonifatius, bisschop en martelaar",
             "color": [
@@ -8382,9 +8349,9 @@
                 "wit",
                 "rood"
             ],
-            "grade": 3,
-            "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade": 2,
+            "grade_lcl": "vrije gedachtenis",
+            "grade_abbr": "m",
             "grade_display": null,
             "common": [
                 "Martyrs:For One Martyr",
@@ -8401,7 +8368,7 @@
             "day_of_the_week_iso8601": 4,
             "day_of_the_week_short": "do",
             "day_of_the_week_long": "donderdag",
-            "psalter_week": 0,
+            "psalter_week": 3,
             "liturgical_season": "EASTER",
             "liturgical_season_lcl": "Pasen"
         },
@@ -8416,9 +8383,9 @@
                 "rood",
                 "wit"
             ],
-            "grade": 3,
-            "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade": 2,
+            "grade_lcl": "vrije gedachtenis",
+            "grade_abbr": "m",
             "grade_display": null,
             "common": [
                 "Martyrs",
@@ -8435,7 +8402,7 @@
             "day_of_the_week_iso8601": 4,
             "day_of_the_week_short": "do",
             "day_of_the_week_long": "donderdag",
-            "psalter_week": 0,
+            "psalter_week": 3,
             "liturgical_season": "EASTER",
             "liturgical_season_lcl": "Pasen"
         },
@@ -9248,36 +9215,6 @@
             "has_vesper_i": true,
             "has_vesper_ii": true,
             "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
-        },
-        {
-            "event_key": "OrdWeekday12Wednesday",
-            "name": "Woensdag in de Twaalfde week door het jaar",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "groen"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekdag",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-06-25T00:00:00+00:00",
-            "year": 2025,
-            "month": 6,
-            "month_short": "jun",
-            "month_long": "juni",
-            "day": 25,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "wo",
-            "day_of_the_week_long": "woensdag",
-            "liturgical_year": "JAAR I",
-            "psalter_week": 4,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Gewone tijd"
         },
@@ -14066,68 +14003,6 @@
             "liturgical_season_lcl": "Gewone tijd"
         },
         {
-            "event_key": "haaams_nl_HBavo",
-            "name": "[ Haarlem–Amsterdam ] H. Bavo",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "wit"
-            ],
-            "grade": 2,
-            "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Eigen",
-            "type": "fixed",
-            "date": "2025-10-01T00:00:00+00:00",
-            "year": 2025,
-            "month": 10,
-            "month_short": "okt",
-            "month_long": "oktober",
-            "day": 1,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "wo",
-            "day_of_the_week_long": "woensdag",
-            "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
-        },
-        {
-            "event_key": "haaams_nl_HTeresiavanhetKindJezusmaagd",
-            "name": "[ Haarlem–Amsterdam ] H. Teresia van het Kind Jezus, maagd",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "wit"
-            ],
-            "grade": 2,
-            "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Eigen",
-            "type": "fixed",
-            "date": "2025-10-01T00:00:00+00:00",
-            "year": 2025,
-            "month": 10,
-            "month_short": "okt",
-            "month_long": "oktober",
-            "day": 1,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "wo",
-            "day_of_the_week_long": "woensdag",
-            "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
-        },
-        {
             "event_key": "StThereseChildJesus",
             "name": "H. Teresia van het Kind Jezus (Teresia van Lisieux), maagd en kerklerares",
             "color": [
@@ -17965,12 +17840,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StAthanasius",
-                "date": "2025-05-02T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StPhilipNeri",
                 "date": "2025-05-26T00:00:00+00:00",
                 "timezone_type": 3,
@@ -17979,12 +17848,6 @@
             {
                 "event_key": "StsCharlesLwanga",
                 "date": "2025-06-03T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StBoniface",
-                "date": "2025-06-05T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -18235,20 +18098,8 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "haaams_nl_HHBonifatiusbisschopengezellenmartelarenbijpatronenvanhetbisdom",
-                "date": "2025-06-05T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "haaams_nl_HAdalbertdiaken",
                 "date": "2025-06-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "haaams_nl_OnzeLieveVrouwterNood",
-                "date": "2025-05-31T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             }
@@ -18267,10 +18118,8 @@
             "StAgatha",
             "StsPaulMiki",
             "StScholastica",
-            "StAthanasius",
             "StPhilipNeri",
             "StsCharlesLwanga",
-            "StBoniface",
             "StBarnabasAp",
             "StAnthonyPadua",
             "StAloysiusGonzaga",
@@ -18312,9 +18161,7 @@
             "StAndrewDungLac",
             "StPioPietrelcina",
             "MaryMotherChurch",
-            "haaams_nl_HHBonifatiusbisschopengezellenmartelarenbijpatronenvanhetbisdom",
-            "haaams_nl_HAdalbertdiaken",
-            "haaams_nl_OnzeLieveVrouwterNood"
+            "haaams_nl_HAdalbertdiaken"
         ],
         "suppressed_events": [
             {
@@ -18592,6 +18439,18 @@
                 "date": "2025-11-07T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "StAthanasius",
+                "date": "2025-05-02T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday12Wednesday",
+                "date": "2025-06-25T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "suppressed_events_keys": [
@@ -18640,7 +18499,9 @@
             "OrdWeekday16Wednesday",
             "OrdWeekday18Saturday",
             "OrdWeekday31Thursday",
-            "OrdWeekday31Friday"
+            "OrdWeekday31Friday",
+            "StAthanasius",
+            "OrdWeekday12Wednesday"
         ],
         "reinstated_events": [],
         "reinstated_events_keys": [],
@@ -18743,7 +18604,8 @@
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> De FEEST 'HH. Cyrillus, monnik, en Methodius, bisschop, Patronen van Europa', die gewoonlijk op 14 februari wordt gevierd, werd in het jaar 2024 onderdrukt door de <i>viering met voorrang op hoogfeesten</i> 'Aswoensdag', en hoewel het zou worden verheven tot een patroonfeest voor de kalender NL, is het niet hersteld.",
         "De rang van de gedachtenis 'H. Petrus Canisius, priester en kerkleraar' is veranderd naar 'Gedachtenis' in de nationale kalender 'NL' sinds het jaar 1979 (source unknown #handleNationalCalendarEvents), van toepassing op het jaar 2024.",
         "De Gedachtenis 'H. Petrus Canisius, priester en kerkleraar' valt tussen 17 en 24 december, of tijdens het Octaaf van Kerstmis, of op de weekdagen van de veertigdagentijd in 2024, de rang is teruggebracht naar vrije gedachtenis.",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> haaams_nl: De plechtigheid '<i>[ Haarlem–Amsterdam ] H. Willibrord, bisschop, verkondiger van ons geloof, patroon van het bisdom</i>', eigen aan de kalender van de Haarlem–Amsterdam en meestal gevierd op <b>7 november</b>, valt samen met de zondag of plechtigheid '<i>H. Willibrord, bisschop, verkondiger van ons geloof, patroon van de Nederlandse kerkprovincie</i>' in het jaar 2024! Moet hier iets aan gedaan worden?",
+        "De gedachtenis '[ Haarlem–Amsterdam ] HH. Bonifatius, bisschop, en gezellen, martelaren, bijpatronen van het bisdom' valt samen met een andere gedachtenis 'H. Bonifatius, bisschop en martelaar' in het jaar 2024. Ze zijn beide teruggebracht naar de rang van vrije gedachtenis.",
+        "De vrije gedachtenis '[ Haarlem–Amsterdam ] Mirakel van het H. Sacrament te Amsterdam' valt tussen 17 en 24 december, of tijdens het Octaaf van Kerstmis, of op de weekdagen van de veertigdagentijd in 2024, de rang is teruggebracht naar vrije gedachtenis.",
         "In 2012 verleende paus Benedictus XVI de bevoegdheid aan de bisschoppelijke conferenties om het feest van Onze Heer Jezus Christus, de Eeuwige Hogepriester, in hun eigen liturgische kalenders in te voegen op de donderdag na Pinksteren: van toepassing op de kalender 'NL' in het jaar '2025' (<a href=\"https://notitiae.ipsissima-verba.org/pdf/notitiae-2012-335-368.pdf\" target=\"_blank\">notitiae-2012-335-368.pdf</a>).",
         "'Vierde zondag door het jaar' wordt vervangen door het FEEST VAN DE HEER van 'Opdracht van de Heer' in het jaar 2025.",
         "'Tweeëndertigste zondag door het jaar' wordt vervangen door het FEEST VAN DE HEER van 'Kerkwijding van de Lateraanse Basiliek' in het jaar 2025.",
@@ -18857,6 +18719,12 @@
         "De weekdag '<i>Vrijdag in de Een­en­dertigste week door het jaar</i>' wordt in het jaar 2025 vervangen door de HOOGFEEST '<i>H. Willibrord, bisschop, verkondiger van ons geloof, patroon van de Nederlandse kerkprovincie</i>'.",
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> haaams_nl: De plechtigheid '<i>H. Willibrord, bisschop, verkondiger van ons geloof, patroon van het bisdom</i>', eigen aan de kalender van de Haarlem–Amsterdam en meestal gevierd op <b>7 november</b>, valt samen met de zondag of plechtigheid '<i>H. Willibrord, bisschop, verkondiger van ons geloof, patroon van de Nederlandse kerkprovincie</i>' in het jaar 2025! Moet hier iets aan gedaan worden?",
         "haaams_nl: Het feest Gedachtenis '<i>H. Athanasius, bisschop en kerkleraar</i>', behorend tot de kalender van de Haarlem–Amsterdam en gewoonlijk gevierd op <b>4 mei</b>, wordt onderdrukt door de <i>viering met voorrang op hoogfeesten</i> <i>Derde zondag van pasen</i> in het jaar 2025.",
-        "haaams_nl: Het feest vrije gedachtenis '<i>Mirakel van het H. Sacrament te Amsterdam</i>', behorend tot de kalender van de Haarlem–Amsterdam en gewoonlijk gevierd op <b>19 maart</b>, wordt onderdrukt door de HOOGFEEST <i>H. Jozef, bruidegom van de H. Maagd Maria</i> in het jaar 2025."
+        "De gedachtenis '[ Haarlem–Amsterdam ] HH. Bonifatius, bisschop, en gezellen, martelaren, bijpatronen van het bisdom' valt samen met een andere gedachtenis 'H. Bonifatius, bisschop en martelaar' in het jaar 2025. Ze zijn beide teruggebracht naar de rang van vrije gedachtenis.",
+        "haaams_nl: Het feest Gedachtenis '<i>Onze Lieve Vrouw ter Nood</i>', behorend tot de kalender van de Haarlem–Amsterdam en gewoonlijk gevierd op <b>31 mei</b>, wordt onderdrukt door de FEEST <i>Maria Visitatie</i> in het jaar 2025.",
+        "haaams_nl: Het feest vrije gedachtenis '<i>Mirakel van het H. Sacrament te Amsterdam</i>', behorend tot de kalender van de Haarlem–Amsterdam en gewoonlijk gevierd op <b>19 maart</b>, wordt onderdrukt door de HOOGFEEST <i>H. Jozef, bruidegom van de H. Maagd Maria</i> in het jaar 2025.",
+        "haaams_nl: Het feest vrije gedachtenis '<i>H. Bavo</i>', behorend tot de kalender van de Haarlem–Amsterdam en gewoonlijk gevierd op <b>1 oktober</b>, wordt onderdrukt door de Gedachtenis <i>H. Teresia van het Kind Jezus (Teresia van Lisieux), maagd en kerklerares</i> in het jaar 2025.",
+        "haaams_nl: Het feest vrije gedachtenis '<i>H. Teresia van het Kind Jezus, maagd</i>', behorend tot de kalender van de Haarlem–Amsterdam en gewoonlijk gevierd op <b>1 oktober</b>, wordt onderdrukt door de Gedachtenis <i>H. Teresia van het Kind Jezus (Teresia van Lisieux), maagd en kerklerares</i> in het jaar 2025.",
+        "De Gedachtenis '<i>H. Athanasius, bisschop en kerkleraar</i>' wordt in het jaar 2025 vervangen door de FEEST '<i>[ Haarlem–Amsterdam ] Verjaardag van de Wijding van de kathedraal</i>'.",
+        "De weekdag '<i>Woensdag in de Twaalfde week door het jaar</i>' wordt in het jaar 2025 vervangen door de Gedachtenis '<i>[ Haarlem–Amsterdam ] H. Adalbert diaken</i>'."
     ]
 }

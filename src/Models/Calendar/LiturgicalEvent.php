@@ -425,7 +425,8 @@ final class LiturgicalEvent implements \JsonSerializable
      *   declares the property (e.g. PropriumDeTemporeEvent, PropriumDeSanctisEvent). If not provided (property absent) or null,
      *   defaults to null. Internal precedence input only; never serialized.
      * - only_where_applicable: whether the celebration is kept only in the churches it concerns, as a boolean; carried
-     *   over from a national or wider-region createNew row (LitCalItemCreateNewFixed, LitCalItemCreateNewMobile) only.
+     *   over from a wider-region, national or diocesan createNew row (LitCalItemCreateNewFixed, LitCalItemCreateNewMobile,
+     *   DiocesanLitCalItemCreateNewFixed, DiocesanLitCalItemCreateNewMobile) only.
      *   Defaults to false.
      *
      * @param \stdClass|LitCalItemCreateNewFixed|LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewFixed|DiocesanLitCalItemCreateNewMobile|DecreeItemCreateNewFixed|DecreeItemCreateNewMobile|PropriumDeTemporeEvent|PropriumDeSanctisEvent $obj
@@ -612,9 +613,13 @@ final class LiturgicalEvent implements \JsonSerializable
             $litEvent->is_bvm = $obj->is_bvm;
         }
 
-        // Carry over `only_where_applicable` from a national or wider-region createNew row. The diocesan rows read the
-        // property too, but the diocesan calendar does not act on it yet, so it is not carried over from them.
-        if ($obj instanceof LitCalItemCreateNewFixed || $obj instanceof LitCalItemCreateNewMobile) {
+        // Carry over `only_where_applicable` from a wider-region, national or diocesan createNew row
+        if (
+            $obj instanceof LitCalItemCreateNewFixed
+            || $obj instanceof LitCalItemCreateNewMobile
+            || $obj instanceof DiocesanLitCalItemCreateNewFixed
+            || $obj instanceof DiocesanLitCalItemCreateNewMobile
+        ) {
             $litEvent->only_where_applicable = $obj->only_where_applicable;
         }
 
