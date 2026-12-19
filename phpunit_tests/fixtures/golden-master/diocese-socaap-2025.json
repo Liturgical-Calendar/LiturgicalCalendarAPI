@@ -1688,7 +1688,7 @@
             "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20250105#536",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": true,
+            "has_vesper_ii": false,
             "psalter_week": 0,
             "liturgical_season": "CHRISTMAS",
             "liturgical_season_lcl": "Natale"

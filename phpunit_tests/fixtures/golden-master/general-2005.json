@@ -1208,6 +1208,38 @@
             "holy_day_of_obligation": true
         },
         {
+            "event_key": "HolyFamily_vigil",
+            "name": "S. Familiæ Iesu, Mariæ et Joseph Missa in Vigilia",
+            "color": [
+                "white"
+            ],
+            "color_lcl": [
+                "albus"
+            ],
+            "grade": 5,
+            "grade_lcl": "FESTUM DOMINI",
+            "grade_abbr": "F✝",
+            "grade_display": null,
+            "common": [],
+            "common_lcl": "",
+            "type": "mobile",
+            "date": "2004-12-25T00:00:00+00:00",
+            "year": 2004,
+            "month": 12,
+            "month_short": "Dec.",
+            "month_long": "December",
+            "day": 25,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "Sabb.",
+            "day_of_the_week_long": "Sabbato",
+            "liturgical_year": "ANNUM A",
+            "is_vigil_mass": true,
+            "is_vigil_for": "HolyFamily",
+            "psalter_week": 0,
+            "liturgical_season": "CHRISTMAS",
+            "liturgical_season_lcl": "Tempus Nativitatis"
+        },
+        {
             "event_key": "HolyFamily",
             "name": "S. Familiæ Iesu, Mariæ et Joseph",
             "color": [
@@ -1233,7 +1265,7 @@
             "day_of_the_week_short": "Dom.",
             "day_of_the_week_long": "Dominica",
             "liturgical_year": "ANNUM A",
-            "has_vigil_mass": false,
+            "has_vigil_mass": true,
             "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 0,
@@ -1520,6 +1552,37 @@
             "holy_day_of_obligation": true
         },
         {
+            "event_key": "Christmas2_vigil",
+            "name": "Dominica II Post Nativitatem Missa in Vigilia",
+            "color": [
+                "white"
+            ],
+            "color_lcl": [
+                "albus"
+            ],
+            "grade": 5,
+            "grade_lcl": "FESTUM DOMINI",
+            "grade_abbr": "F✝",
+            "grade_display": null,
+            "common": [],
+            "common_lcl": "",
+            "type": "mobile",
+            "date": "2005-01-01T00:00:00+00:00",
+            "year": 2005,
+            "month": 1,
+            "month_short": "Ian.",
+            "month_long": "Ianuarius",
+            "day": 1,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "Sabb.",
+            "day_of_the_week_long": "Sabbato",
+            "is_vigil_mass": true,
+            "is_vigil_for": "Christmas2",
+            "psalter_week": 0,
+            "liturgical_season": "CHRISTMAS",
+            "liturgical_season_lcl": "Tempus Nativitatis"
+        },
+        {
             "event_key": "Christmas2",
             "name": "Dominica II Post Nativitatem",
             "color": [
@@ -1544,7 +1607,7 @@
             "day_of_the_week_iso8601": 7,
             "day_of_the_week_short": "Dom.",
             "day_of_the_week_long": "Dominica",
-            "has_vigil_mass": false,
+            "has_vigil_mass": true,
             "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 0,
@@ -5059,7 +5122,7 @@
             "day_of_the_week_long": "Sabbato",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": true,
+            "has_vesper_ii": false,
             "psalter_week": 0,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Tempus Quadragesima",
@@ -11664,6 +11727,7 @@
             "day_of_the_week_iso8601": 6,
             "day_of_the_week_short": "Sabb.",
             "day_of_the_week_long": "Sabbato",
+            "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempus per annum"
@@ -11727,7 +11791,7 @@
             "day_of_the_week_long": "Dominica",
             "liturgical_year": "ANNUM A",
             "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 3,
             "liturgical_season": "ORDINARY_TIME",
@@ -12109,7 +12173,7 @@
             "liturgical_year": "ANNUM A",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": true,
+            "has_vesper_ii": false,
             "psalter_week": 4,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempus per annum"

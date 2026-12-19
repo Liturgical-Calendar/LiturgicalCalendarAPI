@@ -8,11 +8,24 @@ use LiturgicalCalendar\Api\Handlers\CalendarHandler;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
 use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEventCollection;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
- * When the Vigil Mass and Evening Prayer I of one celebration fall on the day of a Solemnity, the day of higher rank
- * in the Table of Liturgical Days keeps its evening (GNLY n. 61). The grades used to be compared as enum cases, which
- * PHP does not order, so no comparison ever held and the vigil always stood (#1195).
+ * The evening of a day that is itself a celebration, before a Sunday or a Solemnity: which day has the evening Mass,
+ * and which has Evening Prayer (#1195).
+ *
+ * - Evening Prayer goes to the day ranked higher in the Table of Liturgical Days, and to the current day when they rank
+ *   alike (GNLY n. 61).
+ * - The evening Mass goes to the day of precept, whatever the grades of the two days: "praecedentia semper danda est
+ *   celebrationi, quae est de praecepto servanda, independenter a gradu liturgico duarum celebrationum occurrentium"
+ *   (Notitiae 20 [1984] 603; register entry N1984-219-p25-1). When neither is of precept, the Mass follows Evening
+ *   Prayer (Notitiae 10 [1974] 223, n. 2; register entry N1974-093-094-p76-1).
+ *
+ * The seven cases are those the Congregation resolved for the liturgical year 1984-1985 (Notitiae 20 [1984] 604-605),
+ * which is the liturgical year 1985 of the API.
+ *
+ * @see https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf
+ * @see https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf
  */
 #[CoversClass(CalendarHandler::class)]
 #[CoversClass(LiturgicalEventCollection::class)]
@@ -20,6 +33,9 @@ final class CalendarVigilPrecedenceTest extends AbstractHandlerTestCase
 {
     /** @var array<string, mixed> */
     private static array $savedServer = [];
+
+    /** @var array<string, array<string, array<string, mixed>>> Events by event_key, by calendar path. */
+    private static array $calendars = [];
 
     protected function setUp(): void
     {
@@ -41,9 +57,14 @@ final class CalendarVigilPrecedenceTest extends AbstractHandlerTestCase
      */
     private function events(array $pathParams): array
     {
+        $path = implode('/', $pathParams);
+        if (isset(self::$calendars[$path])) {
+            return self::$calendars[$path];
+        }
+
         $handler = new CalendarHandler($pathParams);
         $handler->setAllowedReturnTypes([ReturnTypeParam::JSON]);
-        $request  = $this->requestFor('GET', '/calendar/' . implode('/', $pathParams), ['Accept' => 'application/json']);
+        $request  = $this->requestFor('GET', '/calendar/' . $path, ['Accept' => 'application/json']);
         $response = $handler->handle($request);
         self::assertSame(200, $response->getStatusCode());
 
@@ -56,50 +77,79 @@ final class CalendarVigilPrecedenceTest extends AbstractHandlerTestCase
             self::assertIsString($event['event_key']);
             $events[$event['event_key']] = $event;
         }
-        return $events;
+        return self::$calendars[$path] = $events;
     }
 
-    public function testASaturdaySolemnityKeepsItsEveningBeforeASundayInOrdinaryTime(): void
-    {
-        // 29 June 2024 is a Saturday
-        $events = $this->events(['2024']);
+    /**
+     * Asserts who has the evening before a celebration.
+     *
+     * @param array<string, array<string, mixed>> $events
+     */
+    private static function assertEvening(
+        array $events,
+        string $evening,
+        string $current,
+        string $next,
+        bool $nextHasEveningPrayer,
+        bool $nextHasEveningMass
+    ): void {
+        self::assertSame($evening, substr((string) ( $events[$current]['date'] ?? '' ), 0, 10), "{$current} falls on {$evening}");
 
-        self::assertArrayNotHasKey('OrdSunday13_vigil', $events);
-        self::assertFalse($events['OrdSunday13']['has_vigil_mass'] ?? null);
-        self::assertTrue($events['StsPeterPaulAp']['has_vesper_ii'] ?? null);
+        self::assertSame($nextHasEveningPrayer, $events[$next]['has_vesper_i'] ?? null, "Vespers I of {$next}");
+        self::assertSame(!$nextHasEveningPrayer, $events[$current]['has_vesper_ii'] ?? null, "Vespers II of {$current}");
+
+        self::assertSame($nextHasEveningMass, $events[$next]['has_vigil_mass'] ?? null, "Vigil Mass of {$next}");
+        if ($nextHasEveningMass) {
+            self::assertSame($evening, substr((string) ( $events[$next . '_vigil']['date'] ?? '' ), 0, 10), "the Vigil Mass of {$next} is on {$evening}");
+        } else {
+            self::assertArrayNotHasKey($next . '_vigil', $events, "no Vigil Mass of {$next}");
+        }
     }
 
-    public function testASundayOfLentKeepsItsEveningBeforeASolemnity(): void
+    /**
+     * The cases of Notitiae 20 (1984) 604-605: the evening, the celebration of that day and of the next, and whether
+     * the next day has Evening Prayer I and the evening Mass.
+     *
+     * @return array<string, array{string, string, string, bool, bool}>
+     */
+    public static function notitiae1984(): array
     {
-        // 19 March 2023 is the Fourth Sunday of Lent: Saint Joseph moves to Monday 20 March
-        $events = $this->events(['2023']);
-
-        self::assertSame('2023-03-20', substr((string) ( $events['StJoseph']['date'] ?? '' ), 0, 10));
-        self::assertArrayNotHasKey('StJoseph_vigil', $events);
-        self::assertFalse($events['StJoseph']['has_vesper_i'] ?? null);
-        self::assertTrue($events['Lent4']['has_vesper_ii'] ?? null);
+        return [
+            '1) Immaculate Conception, Second Sunday of Advent' => ['1984-12-08', 'ImmaculateConception', 'Advent2', true, true],
+            '2) Presentation of the Lord, Fourth Sunday'        => ['1985-02-02', 'Presentation', 'OrdSunday4', false, true],
+            '3) Twelfth Sunday, Nativity of St John Baptist'    => ['1985-06-23', 'OrdSunday12', 'NativityJohnBaptist', true, false],
+            '4) Saints Peter and Paul, Thirteenth Sunday'       => ['1985-06-29', 'StsPeterPaulAp', 'OrdSunday13', false, true],
+            '5) Exaltation of the Holy Cross, 24th Sunday'      => ['1985-09-14', 'ExaltationCross', 'OrdSunday24', false, true],
+            '6) All Souls, Thirty-first Sunday'                 => ['1985-11-02', 'AllSouls', 'OrdSunday31', true, true],
+            // Notitiae prints "Dominica XXXIII", but with the 31st Sunday on 3 November (case 6) 10 November is the 32nd
+            '7) Dedication of the Lateran, 32nd Sunday'         => ['1985-11-09', 'DedicationLateran', 'OrdSunday32', false, true],
+        ];
     }
 
-    public function testASundayOfAdventKeepsItsEveningBeforeTheImmaculateConception(): void
-    {
-        // The liturgical year 2025 begins in Advent 2024: 8 December 2024 is the Second Sunday of Advent,
-        // and the Immaculate Conception moves to Monday 9 December
-        $events = $this->events(['2025']);
-
-        self::assertSame('2024-12-09', substr((string) ( $events['ImmaculateConception']['date'] ?? '' ), 0, 10));
-        self::assertArrayNotHasKey('ImmaculateConception_vigil', $events);
-        self::assertTrue($events['Advent2']['has_vesper_ii'] ?? null);
+    #[DataProvider('notitiae1984')]
+    public function testTheEveningIsGivenAsNotitiaeResolvedItFor1984To1985(
+        string $evening,
+        string $current,
+        string $next,
+        bool $nextHasEveningPrayer,
+        bool $nextHasEveningMass
+    ): void {
+        self::assertEvening($this->events(['1985']), $evening, $current, $next, $nextHasEveningPrayer, $nextHasEveningMass);
     }
 
-    public function testAllSoulsOnASaturdayGivesItsEveningToTheSunday(): void
+    public function testASundayOfLentKeepsTheEveningBeforeAHolyDayOfObligation(): void
     {
-        // 2 November 2024 is a Saturday
-        $events = $this->events(['2024']);
+        // 19 March 2023 is the Fourth Sunday of Lent: Saint Joseph, a holy day of obligation in the General Calendar
+        // (can. 1246 § 1), moves to Monday 20 March. Both days are of precept, so the Mass is that of the Sunday,
+        // which also ranks higher.
+        self::assertEvening($this->events(['2023']), '2023-03-19', 'Lent4', 'StJoseph', false, false);
+    }
 
-        self::assertArrayHasKey('OrdSunday31_vigil', $events);
-        self::assertSame('2024-11-02', substr((string) ( $events['OrdSunday31_vigil']['date'] ?? '' ), 0, 10));
-        self::assertTrue($events['OrdSunday31']['has_vesper_i'] ?? null);
-        self::assertFalse($events['AllSouls']['has_vesper_ii'] ?? null);
+    public function testTheAssumptionOnAMondayHasItsVigilMassOnSundayEvening(): void
+    {
+        // 15 August 2022 is a Monday: a proper Vigil Mass is said even on the evening of a Sunday
+        // (Notitiae 10 [1974] 223, n. 3), and Evening Prayer I is the Solemnity's, which ranks higher.
+        self::assertEvening($this->events(['2022']), '2022-08-14', 'OrdSunday20', 'Assumption', true, true);
     }
 
     public function testACelebrationKeptOnlyWhereItAppliesTakesNoEveningAway(): void
@@ -111,5 +161,6 @@ final class CalendarVigilPrecedenceTest extends AbstractHandlerTestCase
         self::assertTrue($events['VerjaardagWijdingKerken']['only_where_applicable'] ?? null);
         self::assertArrayHasKey('OrdSunday30_vigil', $events);
         self::assertTrue($events['OrdSunday30']['has_vigil_mass'] ?? null);
+        self::assertTrue($events['OrdSunday30']['has_vesper_i'] ?? null);
     }
 }

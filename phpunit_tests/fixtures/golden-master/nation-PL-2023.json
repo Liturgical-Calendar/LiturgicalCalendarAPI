@@ -5282,7 +5282,7 @@
             "liturgical_year": "ROK A",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": true,
+            "has_vesper_ii": false,
             "psalter_week": 0,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Wielki Post"
@@ -9529,6 +9529,38 @@
             "liturgical_season_lcl": "Okres zwykły"
         },
         {
+            "event_key": "OrdSunday12_vigil",
+            "name": "XII Niedziela Zwykła Msza wigilijna",
+            "color": [
+                "green"
+            ],
+            "color_lcl": [
+                "zielony"
+            ],
+            "grade": 5,
+            "grade_lcl": "ŚWIĘTO PAŃSKIE",
+            "grade_abbr": "Ś✝",
+            "grade_display": "",
+            "common": [],
+            "common_lcl": "",
+            "type": "mobile",
+            "date": "2023-06-24T00:00:00+00:00",
+            "year": 2023,
+            "month": 6,
+            "month_short": "cze",
+            "month_long": "czerwca",
+            "day": 24,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "sob.",
+            "day_of_the_week_long": "sobota",
+            "liturgical_year": "ROK A",
+            "is_vigil_mass": true,
+            "is_vigil_for": "OrdSunday12",
+            "psalter_week": 4,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Okres zwykły"
+        },
+        {
             "event_key": "OrdSunday12",
             "name": "XII Niedziela Zwykła",
             "color": [
@@ -9554,7 +9586,7 @@
             "day_of_the_week_short": "niedz.",
             "day_of_the_week_long": "niedziela",
             "liturgical_year": "ROK A",
-            "has_vigil_mass": false,
+            "has_vigil_mass": true,
             "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 4,
@@ -12753,6 +12785,38 @@
             "liturgical_season_lcl": "Okres zwykły"
         },
         {
+            "event_key": "OrdSunday21_vigil",
+            "name": "XXI Niedziela Zwykła Msza wigilijna",
+            "color": [
+                "green"
+            ],
+            "color_lcl": [
+                "zielony"
+            ],
+            "grade": 5,
+            "grade_lcl": "ŚWIĘTO PAŃSKIE",
+            "grade_abbr": "Ś✝",
+            "grade_display": "",
+            "common": [],
+            "common_lcl": "",
+            "type": "mobile",
+            "date": "2023-08-26T00:00:00+00:00",
+            "year": 2023,
+            "month": 8,
+            "month_short": "sie",
+            "month_long": "sierpnia",
+            "day": 26,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "sob.",
+            "day_of_the_week_long": "sobota",
+            "liturgical_year": "ROK A",
+            "is_vigil_mass": true,
+            "is_vigil_for": "OrdSunday21",
+            "psalter_week": 1,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Okres zwykły"
+        },
+        {
             "event_key": "OrdSunday21",
             "name": "XXI Niedziela Zwykła",
             "color": [
@@ -12778,7 +12842,7 @@
             "day_of_the_week_short": "niedz.",
             "day_of_the_week_long": "niedziela",
             "liturgical_year": "ROK A",
-            "has_vigil_mass": false,
+            "has_vigil_mass": true,
             "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 1,

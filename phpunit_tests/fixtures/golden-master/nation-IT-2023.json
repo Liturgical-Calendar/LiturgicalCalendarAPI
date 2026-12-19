@@ -5482,7 +5482,7 @@
             "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230325",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": true,
+            "has_vesper_ii": false,
             "psalter_week": 0,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Quaresima"
@@ -9570,6 +9570,39 @@
             "liturgical_season_lcl": "Tempo Ordinario"
         },
         {
+            "event_key": "OrdSunday12_vigil",
+            "name": "XII Domenica del Tempo Ordinario Messa della vigilia",
+            "color": [
+                "green"
+            ],
+            "color_lcl": [
+                "verde"
+            ],
+            "grade": 5,
+            "grade_lcl": "FESTA DEL SIGNORE",
+            "grade_abbr": "F✝",
+            "grade_display": "",
+            "common": [],
+            "common_lcl": "",
+            "type": "mobile",
+            "date": "2023-06-24T00:00:00+00:00",
+            "year": 2023,
+            "month": 6,
+            "month_short": "giu",
+            "month_long": "giugno",
+            "day": 24,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "sab",
+            "day_of_the_week_long": "sabato",
+            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230625",
+            "liturgical_year": "ANNO A",
+            "is_vigil_mass": true,
+            "is_vigil_for": "OrdSunday12",
+            "psalter_week": 4,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Tempo Ordinario"
+        },
+        {
             "event_key": "OrdSunday12",
             "name": "XII Domenica del Tempo Ordinario",
             "color": [
@@ -9596,7 +9629,7 @@
             "day_of_the_week_long": "domenica",
             "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230625",
             "liturgical_year": "ANNO A",
-            "has_vigil_mass": false,
+            "has_vigil_mass": true,
             "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 4,

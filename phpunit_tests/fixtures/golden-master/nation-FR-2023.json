@@ -5356,7 +5356,7 @@
             "day_of_the_week_long": "samedi",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": true,
+            "has_vesper_ii": false,
             "psalter_week": 0,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Carême"
@@ -9407,6 +9407,38 @@
             "liturgical_season_lcl": "Temps ordinaire"
         },
         {
+            "event_key": "OrdSunday12_vigil",
+            "name": "12ème dimanche du temps ordinaire Messe de la Veille",
+            "color": [
+                "green"
+            ],
+            "color_lcl": [
+                "vert"
+            ],
+            "grade": 5,
+            "grade_lcl": "FÊTE DU SEIGNEUR",
+            "grade_abbr": "F✝",
+            "grade_display": "",
+            "common": [],
+            "common_lcl": "",
+            "type": "mobile",
+            "date": "2023-06-24T00:00:00+00:00",
+            "year": 2023,
+            "month": 6,
+            "month_short": "juin",
+            "month_long": "juin",
+            "day": 24,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "sam.",
+            "day_of_the_week_long": "samedi",
+            "liturgical_year": "ANNÉE A",
+            "is_vigil_mass": true,
+            "is_vigil_for": "OrdSunday12",
+            "psalter_week": 4,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Temps ordinaire"
+        },
+        {
             "event_key": "OrdSunday12",
             "name": "12ème dimanche du temps ordinaire",
             "color": [
@@ -9432,7 +9464,7 @@
             "day_of_the_week_short": "dim.",
             "day_of_the_week_long": "dimanche",
             "liturgical_year": "ANNÉE A",
-            "has_vigil_mass": false,
+            "has_vigil_mass": true,
             "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 4,

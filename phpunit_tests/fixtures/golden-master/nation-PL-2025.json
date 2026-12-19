@@ -1633,7 +1633,7 @@
             "day_of_the_week_long": "niedziela",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": true,
+            "has_vesper_ii": false,
             "psalter_week": 0,
             "liturgical_season": "CHRISTMAS",
             "liturgical_season_lcl": "Boże Narodzenie"
@@ -6811,7 +6811,7 @@
             "liturgical_year": "ROK C",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": true,
+            "has_vesper_ii": false,
             "psalter_week": 0,
             "liturgical_season": "EASTER",
             "liturgical_season_lcl": "Wielkanoc"

@@ -5401,7 +5401,7 @@
             "day_of_the_week_long": "subota",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": true,
+            "has_vesper_ii": false,
             "psalter_week": 0,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Korizma"
@@ -9405,6 +9405,38 @@
             "liturgical_season_lcl": "Vrijeme kroz godinu"
         },
         {
+            "event_key": "OrdSunday12_vigil",
+            "name": "Dvanaesta nedjelja «kroz godinu» Misa bdijenja",
+            "color": [
+                "green"
+            ],
+            "color_lcl": [
+                "zelena"
+            ],
+            "grade": 5,
+            "grade_lcl": "GOSPODNJI BLAGDAN",
+            "grade_abbr": "B✝",
+            "grade_display": "",
+            "common": [],
+            "common_lcl": "",
+            "type": "mobile",
+            "date": "2023-06-24T00:00:00+00:00",
+            "year": 2023,
+            "month": 6,
+            "month_short": "lip",
+            "month_long": "lipnja",
+            "day": 24,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "sub",
+            "day_of_the_week_long": "subota",
+            "liturgical_year": "GODINA A",
+            "is_vigil_mass": true,
+            "is_vigil_for": "OrdSunday12",
+            "psalter_week": 4,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Vrijeme kroz godinu"
+        },
+        {
             "event_key": "OrdSunday12",
             "name": "Dvanaesta nedjelja «kroz godinu»",
             "color": [
@@ -9430,7 +9462,7 @@
             "day_of_the_week_short": "ned",
             "day_of_the_week_long": "nedjelja",
             "liturgical_year": "GODINA A",
-            "has_vigil_mass": false,
+            "has_vigil_mass": true,
             "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 4,

@@ -1050,7 +1050,7 @@
             "liturgical_year": "ANNUM B",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": true,
+            "has_vesper_ii": false,
             "psalter_week": 4,
             "liturgical_season": "ADVENT",
             "liturgical_season_lcl": "Tempus Adventus"
@@ -1650,6 +1650,38 @@
             "holy_day_of_obligation": true
         },
         {
+            "event_key": "BaptismLord_vigil",
+            "name": "In Festo Baptismatis Domini Missa in Vigilia",
+            "color": [
+                "white"
+            ],
+            "color_lcl": [
+                "albus"
+            ],
+            "grade": 5,
+            "grade_lcl": "FESTUM DOMINI",
+            "grade_abbr": "F✝",
+            "grade_display": null,
+            "common": [],
+            "common_lcl": "",
+            "type": "mobile",
+            "date": "2024-01-06T00:00:00+00:00",
+            "year": 2024,
+            "month": 1,
+            "month_short": "Ian.",
+            "month_long": "Ianuarius",
+            "day": 6,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "Sabb.",
+            "day_of_the_week_long": "Sabbato",
+            "liturgical_year": "ANNUM B",
+            "is_vigil_mass": true,
+            "is_vigil_for": "BaptismLord",
+            "psalter_week": 0,
+            "liturgical_season": "CHRISTMAS",
+            "liturgical_season_lcl": "Tempus Nativitatis"
+        },
+        {
             "event_key": "BaptismLord",
             "name": "In Festo Baptismatis Domini",
             "color": [
@@ -1675,7 +1707,7 @@
             "day_of_the_week_short": "Dom.",
             "day_of_the_week_long": "Dominica",
             "liturgical_year": "ANNUM B",
-            "has_vigil_mass": false,
+            "has_vigil_mass": true,
             "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 0,
@@ -9140,41 +9172,8 @@
             "liturgical_year": "ANNUM B",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": true,
+            "has_vesper_ii": false,
             "psalter_week": 4,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempus per annum"
-        },
-        {
-            "event_key": "NativityJohnBaptist_vigil",
-            "name": "In Nativitate Sancti Ioannis Baptistæ Missa in Vigilia",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "albus"
-            ],
-            "grade": 6,
-            "grade_lcl": "SOLLEMNITAS",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Proprio",
-            "type": "fixed",
-            "date": "2024-06-23T00:00:00+00:00",
-            "year": 2024,
-            "month": 6,
-            "month_short": "Iun.",
-            "month_long": "Iunius",
-            "day": 23,
-            "day_of_the_week_iso8601": 7,
-            "day_of_the_week_short": "Dom.",
-            "day_of_the_week_long": "Dominica",
-            "is_vigil_mass": true,
-            "is_vigil_for": "NativityJohnBaptist",
-            "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempus per annum"
         },
@@ -9205,7 +9204,7 @@
             "day_of_the_week_iso8601": 1,
             "day_of_the_week_short": "Fer. II",
             "day_of_the_week_long": "Feria II",
-            "has_vigil_mass": true,
+            "has_vigil_mass": false,
             "has_vesper_i": true,
             "has_vesper_ii": true,
             "psalter_week": 0,
@@ -9437,6 +9436,38 @@
             "holy_day_of_obligation": true
         },
         {
+            "event_key": "OrdSunday13_vigil",
+            "name": "Dominica XIII «Per Annum» Missa in Vigilia",
+            "color": [
+                "green"
+            ],
+            "color_lcl": [
+                "viridis"
+            ],
+            "grade": 5,
+            "grade_lcl": "FESTUM DOMINI",
+            "grade_abbr": "F✝",
+            "grade_display": "",
+            "common": [],
+            "common_lcl": "",
+            "type": "mobile",
+            "date": "2024-06-29T00:00:00+00:00",
+            "year": 2024,
+            "month": 6,
+            "month_short": "Iun.",
+            "month_long": "Iunius",
+            "day": 29,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "Sabb.",
+            "day_of_the_week_long": "Sabbato",
+            "liturgical_year": "ANNUM B",
+            "is_vigil_mass": true,
+            "is_vigil_for": "OrdSunday13",
+            "psalter_week": 1,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Tempus per annum"
+        },
+        {
             "event_key": "OrdSunday13",
             "name": "Dominica XIII «Per Annum»",
             "color": [
@@ -9462,7 +9493,7 @@
             "day_of_the_week_short": "Dom.",
             "day_of_the_week_long": "Dominica",
             "liturgical_year": "ANNUM B",
-            "has_vigil_mass": false,
+            "has_vigil_mass": true,
             "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 1,
@@ -13145,6 +13176,7 @@
             "day_of_the_week_iso8601": 6,
             "day_of_the_week_short": "Sabb.",
             "day_of_the_week_long": "Sabbato",
+            "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempus per annum"
@@ -13208,7 +13240,7 @@
             "day_of_the_week_long": "Dominica",
             "liturgical_year": "ANNUM B",
             "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 4,
             "liturgical_season": "ORDINARY_TIME",
@@ -15895,6 +15927,7 @@
             "day_of_the_week_iso8601": 6,
             "day_of_the_week_short": "Sabb.",
             "day_of_the_week_long": "Sabbato",
+            "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempus per annum"
@@ -15958,7 +15991,7 @@
             "day_of_the_week_long": "Dominica",
             "liturgical_year": "ANNUM B",
             "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 4,
             "liturgical_season": "ORDINARY_TIME",
