@@ -28,6 +28,7 @@ use LiturgicalCalendar\Api\Models\EventsPath\LiturgicalEventMobile;
 use LiturgicalCalendar\Api\Models\EventsPath\LiturgicalEventTemporale;
 use LiturgicalCalendar\Api\Models\Metadata\MetadataDiocesanCalendarItem;
 use LiturgicalCalendar\Api\Models\RegionalData\DiocesanData\DiocesanData;
+use LiturgicalCalendar\Api\Models\RegionalData\DiocesanData\DiocesanLitCalItem;
 use LiturgicalCalendar\Api\Models\RegionalData\NationalData\LitCalItemCreateNewFixed;
 use LiturgicalCalendar\Api\Models\RegionalData\NationalData\LitCalItemCreateNewMobile;
 use LiturgicalCalendar\Api\Models\RegionalData\NationalData\LitCalItemSetPropertyGrade;
@@ -791,20 +792,12 @@ final class EventsHandler extends AbstractHandler
             /** @var array<string,string> $DiocesanCalendarI18nData */
             $DiocesanCalendarI18nData = Utilities::jsonFileToArray($DiocesanCalendarI18nFile);
 
+            $dioceseName = self::$DiocesanData->metadata->diocese_name;
             foreach (self::$DiocesanData->litcal as $diocesanLitCalItem) {
                 $key = $diocesanLitCalItem->liturgical_event->event_key;
                 if ($diocesanLitCalItem->liturgical_event instanceof DiocesanLitCalItemMakePatron) {
                     // The diocese makes an existing celebration its patronal celebration, as a nation does
-                    $existingLiturgicalEvent = self::catalogEvent($key);
-                    if (null === $existingLiturgicalEvent) {
-                        throw new \RuntimeException("Unknown event key '{$key}' when making it a patron in the diocesan calendar");
-                    }
-                    // Without a title of its own (an empty translation is none), the celebration keeps its name,
-                    // as in DiocesanLitCalItemMakePatron::hasOwnName()
-                    if (isset($DiocesanCalendarI18nData[$key]) && '' !== $DiocesanCalendarI18nData[$key]) {
-                        $existingLiturgicalEvent->applyName($DiocesanCalendarI18nData[$key]);
-                    }
-                    $existingLiturgicalEvent->applyGrade($diocesanLitCalItem->liturgical_event->grade);
+                    self::applyDiocesanPatron($diocesanLitCalItem->liturgical_event, $DiocesanCalendarI18nData);
                     continue;
                 }
                 if (
@@ -814,17 +807,72 @@ final class EventsHandler extends AbstractHandler
                     throw new \ValueError('diocesan calendar item `' . $key . '`: the `setProperty` action is not supported for Roman rite diocesan calendars');
                 }
                 $name = $DiocesanCalendarI18nData[$key];
-                $diocesanLitCalItem->setName('[ ' . self::$DiocesanData->metadata->diocese_name . ' ] ' . $name);
+                $diocesanLitCalItem->setName('[ ' . $dioceseName . ' ] ' . $name);
                 $diocesanLitCalItem->liturgical_event->setKey($this->EventsParams->DiocesanCalendar . '_' . $key);
-                if ($diocesanLitCalItem->liturgical_event instanceof DiocesanLitCalItemCreateNewFixed) {
-                    self::$liturgicalEvents->addEvent(LiturgicalEventFixed::fromObject($diocesanLitCalItem->liturgical_event));
-                } elseif ($diocesanLitCalItem->liturgical_event instanceof DiocesanLitCalItemCreateNewMobile) {
-                    self::$liturgicalEvents->addEvent(LiturgicalEventMobile::fromObject($diocesanLitCalItem->liturgical_event));
-                } else {
-                    throw new \ValueError('Unknown DiocesanLitCalItem->liturgical_event type: ' . get_class($diocesanLitCalItem->liturgical_event));
-                }
+                self::addCreatedDiocesanEvent($diocesanLitCalItem);
             }
         }
+    }
+
+    /**
+     * Makes an existing catalog event a diocese's patronal celebration: it takes the patron's grade, and the
+     * diocese's own title for it when the diocese gives one.
+     *
+     * @param DiocesanLitCalItemMakePatron $makePatron The diocesan `makePatron` row.
+     * @param array<string,string> $DiocesanCalendarI18nData The diocese's translated names, by event key.
+     * @return void
+     * @throws \RuntimeException When the catalog has no event with the row's key.
+     */
+    private static function applyDiocesanPatron(DiocesanLitCalItemMakePatron $makePatron, array $DiocesanCalendarI18nData): void
+    {
+        $key                     = $makePatron->event_key;
+        $existingLiturgicalEvent = self::catalogEvent($key);
+        if (null === $existingLiturgicalEvent) {
+            throw new \RuntimeException("Unknown event key '{$key}' when making it a patron in the diocesan calendar");
+        }
+        // Without a title of its own (an empty translation is none), the celebration keeps its name,
+        // as in DiocesanLitCalItemMakePatron::hasOwnName()
+        if (isset($DiocesanCalendarI18nData[$key]) && '' !== $DiocesanCalendarI18nData[$key]) {
+            $existingLiturgicalEvent->applyName($DiocesanCalendarI18nData[$key]);
+        }
+        $existingLiturgicalEvent->applyGrade($makePatron->grade);
+    }
+
+    /**
+     * Adds to the catalog the event a diocesan `createNew` row creates, as a fixed or a mobile event.
+     *
+     * @param DiocesanLitCalItem $diocesanLitCalItem The diocesan row, already named and keyed for the diocese.
+     * @return void
+     * @throws \ValueError When the row creates no event.
+     */
+    private static function addCreatedDiocesanEvent(DiocesanLitCalItem $diocesanLitCalItem): void
+    {
+        if ($diocesanLitCalItem->liturgical_event instanceof DiocesanLitCalItemCreateNewFixed) {
+            self::$liturgicalEvents->addEvent(LiturgicalEventFixed::fromObject($diocesanLitCalItem->liturgical_event));
+        } elseif ($diocesanLitCalItem->liturgical_event instanceof DiocesanLitCalItemCreateNewMobile) {
+            self::$liturgicalEvents->addEvent(LiturgicalEventMobile::fromObject($diocesanLitCalItem->liturgical_event));
+        } else {
+            throw new \ValueError('Unknown DiocesanLitCalItem->liturgical_event type: ' . get_class($diocesanLitCalItem->liturgical_event));
+        }
+    }
+
+    /**
+     * Ambrosian rite only: the locale of a diocese's translated names, {@see self::resolveAmbrosianLocale()}'s
+     * `it`/`la` mapped to `it_IT`/`la_VA`, or the diocese's first declared locale when it does not declare that one.
+     *
+     * @param DiocesanData $DiocesanData The Ambrosian diocese's data.
+     * @return string
+     */
+    private function ambrosianDiocesanLocale(DiocesanData $DiocesanData): string
+    {
+        $locale = match ($this->resolveAmbrosianLocale()) {
+            'la'    => 'la_VA',
+            default => 'it_IT',
+        };
+        if (false === in_array($locale, $DiocesanData->metadata->locales, true)) {
+            $locale = $DiocesanData->metadata->locales[0];
+        }
+        return $locale;
     }
 
     /**
@@ -854,19 +902,14 @@ final class EventsHandler extends AbstractHandler
             return;
         }
 
-        $locale = match ($this->resolveAmbrosianLocale()) {
-            'la'    => 'la_VA',
-            default => 'it_IT',
-        };
-        if (false === in_array($locale, self::$DiocesanData->metadata->locales, true)) {
-            $locale = self::$DiocesanData->metadata->locales[0];
-        }
+        $DiocesanData = self::$DiocesanData;
+        $locale       = $this->ambrosianDiocesanLocale($DiocesanData);
 
         $DiocesanCalendarI18nFile = strtr(
             JsonData::AMBROSIAN_DIOCESAN_CALENDAR_I18N_FILE->path(),
             [
-                '{nation}'  => self::$DiocesanData->metadata->nation,
-                '{diocese}' => self::$DiocesanData->metadata->diocese_id,
+                '{nation}'  => $DiocesanData->metadata->nation,
+                '{diocese}' => $DiocesanData->metadata->diocese_id,
                 '{locale}'  => $locale
             ]
         );
@@ -874,7 +917,7 @@ final class EventsHandler extends AbstractHandler
         /** @var array<string,string> $DiocesanCalendarI18nData */
         $DiocesanCalendarI18nData = Utilities::jsonFileToArray($DiocesanCalendarI18nFile);
 
-        foreach (self::$DiocesanData->litcal as $diocesanLitCalItem) {
+        foreach ($DiocesanData->litcal as $diocesanLitCalItem) {
             $key  = $diocesanLitCalItem->liturgical_event->event_key;
             $name = $DiocesanCalendarI18nData[$key];
 
@@ -905,15 +948,9 @@ final class EventsHandler extends AbstractHandler
                 throw new \ValueError('diocesan calendar item `' . $key . '`: the `makePatron` action is not supported for Ambrosian rite diocesan calendars');
             }
 
-            $diocesanLitCalItem->setName('[ ' . self::$DiocesanData->metadata->diocese_name . ' ] ' . $name);
+            $diocesanLitCalItem->setName('[ ' . $DiocesanData->metadata->diocese_name . ' ] ' . $name);
             $diocesanLitCalItem->liturgical_event->setKey($this->EventsParams->DiocesanCalendar . '_' . $key);
-            if ($diocesanLitCalItem->liturgical_event instanceof DiocesanLitCalItemCreateNewFixed) {
-                self::$liturgicalEvents->addEvent(LiturgicalEventFixed::fromObject($diocesanLitCalItem->liturgical_event));
-            } elseif ($diocesanLitCalItem->liturgical_event instanceof DiocesanLitCalItemCreateNewMobile) {
-                self::$liturgicalEvents->addEvent(LiturgicalEventMobile::fromObject($diocesanLitCalItem->liturgical_event));
-            } else {
-                throw new \ValueError('Unknown DiocesanLitCalItem->liturgical_event type: ' . get_class($diocesanLitCalItem->liturgical_event));
-            }
+            self::addCreatedDiocesanEvent($diocesanLitCalItem);
         }
     }
 
