@@ -18,17 +18,20 @@ use LiturgicalCalendar\Api\Utilities;
  */
 final class DiocesanGroupRepository
 {
+    /** @var array<string, DiocesanGroupData|null> Lookups of this instance, so one index build reads each file once. */
+    private array $found = [];
+
     public function find(string $id): ?DiocesanGroupData
     {
         if (1 !== preg_match(DiocesanGroupData::ID_PATTERN, $id)) {
             return null;
         }
-        $file = $this->fileFor($id);
-        if (!is_file($file)) {
-            return null;
+        if (array_key_exists($id, $this->found)) {
+            return $this->found[$id];
         }
+        $file = $this->fileFor($id);
 
-        return $this->load($file, $id);
+        return $this->found[$id] = is_file($file) ? $this->load($file, $id) : null;
     }
 
     /**
@@ -135,8 +138,14 @@ final class DiocesanGroupRepository
             }
         }
 
-        foreach ($this->all() as $other) {
-            if ($other->id === $group->id) {
+        foreach ($this->ids() as $otherId) {
+            if ($otherId === $group->id) {
+                continue;
+            }
+            try {
+                $other = $this->load($this->fileFor($otherId), $otherId);
+            } catch (\ValueError | \Exception $e) {
+                $errors[] = "Group file `{$otherId}.json` could not be read: " . $e->getMessage();
                 continue;
             }
             foreach (array_intersect($group->dioceses, $other->dioceses) as $member) {

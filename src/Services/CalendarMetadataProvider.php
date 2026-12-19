@@ -209,6 +209,7 @@ final class CalendarMetadataProvider
      */
     private static function scanDiocesanTree(MetadataCalendars $metadata, string $folderPath, Rite $rite): void
     {
+        $groups         = new DiocesanGroupRepository();
         $countryFolders = self::globOrThrow($folderPath . '/*', GLOB_ONLYDIR, 'CalendarMetadataProvider::scanDiocesanTree');
 
         foreach ($countryFolders as $countryFolder) {
@@ -243,6 +244,7 @@ final class CalendarMetadataProvider
                 // diocese's own first locale (Task 5 of the group work gives it the negotiated one).
                 if (isset($diocesanCalendarData->metadata->group) && is_string($diocesanCalendarData->metadata->group)) {
                     $diocesanCalendarData->metadata->group = self::diocesanGroupLabel(
+                        $groups,
                         $diocesanCalendarData->metadata->group,
                         $diocesanCalendarData->metadata->locales[0] ?? null
                     );
@@ -257,9 +259,15 @@ final class CalendarMetadataProvider
     /**
      * The label of the diocesan group `$groupId` for `$locale`; a value that names no group file is returned as it is.
      */
-    private static function diocesanGroupLabel(string $groupId, ?string $locale): string
+    private static function diocesanGroupLabel(DiocesanGroupRepository $groups, string $groupId, ?string $locale): string
     {
-        $group = ( new DiocesanGroupRepository() )->find($groupId);
+        // A malformed group file must not take /calendars down: the id stands in for the label, and the file is
+        // reported by /validations.
+        try {
+            $group = $groups->find($groupId);
+        } catch (\ValueError | \Exception) {
+            return $groupId;
+        }
 
         return $group === null ? $groupId : WiderRegionLabels::resolve($group->labels, $locale, $groupId);
     }

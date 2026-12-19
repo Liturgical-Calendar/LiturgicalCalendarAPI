@@ -7,6 +7,7 @@ namespace LiturgicalCalendar\Tests\Services;
 use LiturgicalCalendar\Api\Enum\JsonData;
 use LiturgicalCalendar\Api\Models\RegionalData\DiocesanGroupData;
 use LiturgicalCalendar\Api\Router;
+use LiturgicalCalendar\Api\Services\CalendarMetadataProvider;
 use LiturgicalCalendar\Api\Services\DiocesanGroupRepository;
 use LiturgicalCalendar\Tests\Support\ShadowProjectRootTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -150,6 +151,63 @@ final class DiocesanGroupRepositoryTest extends TestCase
 
         self::assertSame(['it_IT'], $repo->sharedLocales(self::group(dioceses: ['socaap_it', 'romamo_it'])));
         self::assertSame([], $repo->sharedLocales(self::group(dioceses: ['nowhere_it'])));
+    }
+
+    public function testAnotherMalformedGroupFileDoesNotThrow(): void
+    {
+        $dir = dirname(strtr(JsonData::DIOCESAN_GROUP_FILE->path(), ['{group_id}' => 'x']));
+        file_put_contents($dir . '/it-broken.json', '{"id":"it-broken"');
+
+        try {
+            $repo  = new DiocesanGroupRepository();
+            $group = $repo->find('it-lazio');
+            self::assertNotNull($group);
+
+            $errors = $repo->consistencyErrors($group);
+            self::assertCount(1, $errors);
+            self::assertStringContainsString('`it-broken.json` could not be read', $errors[0]);
+        } finally {
+            unlink($dir . '/it-broken.json');
+        }
+    }
+
+    public function testSharedLocalesKeepTheFirstMembersOrder(): void
+    {
+        $paths    = [];
+        $original = [];
+        foreach (['romamo_it' => ['la_VA', 'it_IT'], 'socaap_it' => ['it_IT', 'la_VA']] as $id => $locales) {
+            $file          = $this->memberFile($id);
+            $paths[$id]    = $file;
+            $original[$id] = (string) file_get_contents($file);
+            $data          = json_decode($original[$id], true, 512, JSON_THROW_ON_ERROR);
+            self::assertIsArray($data);
+            $data['metadata']['locales'] = $locales;
+            file_put_contents($file, json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
+        }
+
+        try {
+            $repo = new DiocesanGroupRepository();
+            self::assertSame(['la_VA', 'it_IT'], $repo->sharedLocales(self::group(dioceses: ['romamo_it', 'socaap_it'])));
+            self::assertSame(['it_IT', 'la_VA'], $repo->sharedLocales(self::group(dioceses: ['socaap_it', 'romamo_it'])));
+        } finally {
+            foreach ($paths as $id => $file) {
+                file_put_contents($file, $original[$id]);
+            }
+        }
+    }
+
+    public function testAMalformedGroupFileDoesNotTakeTheIndexDown(): void
+    {
+        $file     = strtr(JsonData::DIOCESAN_GROUP_FILE->path(), ['{group_id}' => 'it-lazio']);
+        $original = (string) file_get_contents($file);
+        file_put_contents($file, '{"id":"it-lazio","nation":"IT","labels":{},"dioceses":[]}');
+
+        try {
+            $names = array_map(static fn ($g): string => $g->group_name, CalendarMetadataProvider::create()->diocesan_groups);
+            self::assertSame(['it-lazio'], $names);
+        } finally {
+            file_put_contents($file, $original);
+        }
     }
 
     private function memberFile(string $dioceseId): string
