@@ -250,8 +250,9 @@ final class CalendarMetadataProvider
                 // announce a membership the group calendar does not serve. /calendars announces the group twice: `group_id`
                 // is the id, `group` the label in the negotiated locale (deprecated: read `group_id`, and the label from
                 // `diocesan_groups`).
+                // Groups are of Roman-rite dioceses only, as the group calendar is calculated in the Roman rite.
                 unset($diocesanCalendarData->metadata->group);
-                if (isset($groupOf[$calendar_id])) {
+                if ($rite === Rite::ROMAN && isset($groupOf[$calendar_id])) {
                     $groupId                                  = $groupOf[$calendar_id];
                     $diocesanCalendarData->metadata->group_id = $groupId;
                     $diocesanCalendarData->metadata->group    = self::diocesanGroupLabel($groups, $groupId, $locale);

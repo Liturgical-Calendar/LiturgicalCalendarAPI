@@ -116,4 +116,23 @@ final class HealthDiocesanGroupValidationTest extends TestCase
         self::assertStringContainsString('`socaap_it`', (string) $frames[2]->text);
         self::assertStringContainsString('group `it-other`', (string) $frames[2]->text);
     }
+
+    public function testADioceseNamingTheGroupUnlistedFailsTheValidatesStep(): void
+    {
+        $file     = strtr(JsonData::DIOCESAN_GROUP_FILE->path(), ['{group_id}' => 'it-lazio']);
+        $original = (string) file_get_contents($file);
+        $data     = json_decode($original, true, 512, JSON_THROW_ON_ERROR);
+        self::assertIsArray($data);
+        $data['dioceses'] = ['socaap_it'];
+        file_put_contents($file, json_encode($data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
+        try {
+            $frames = $this->framesFor('diocesangroup:roman:it-lazio');
+        } finally {
+            file_put_contents($file, $original);
+        }
+
+        self::assertCount(3, $frames, 'one frame per published step');
+        self::assertNotSame('success', $frames[2]->type);
+        self::assertStringContainsString('Diocese `romamo_it` names group `it-lazio`', (string) $frames[2]->text);
+    }
 }

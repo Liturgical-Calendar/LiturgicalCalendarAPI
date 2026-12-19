@@ -2594,7 +2594,10 @@ class Health implements MessageComponentInterface
             return [];
         }
         try {
-            return ( new DiocesanGroupRepository() )->consistencyErrors(DiocesanGroupData::fromObject($data));
+            $repository = new DiocesanGroupRepository();
+            $group      = DiocesanGroupData::fromObject($data);
+
+            return [...$repository->consistencyErrors($group), ...$repository->unlistedClaimantErrors($group)];
         } catch (\Throwable $e) {
             return ['the files of its members could not be read: ' . $e->getMessage()];
         }

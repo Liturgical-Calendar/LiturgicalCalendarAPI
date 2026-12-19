@@ -6,6 +6,7 @@ namespace LiturgicalCalendar\Tests\Services;
 
 use LiturgicalCalendar\Api\Enum\JsonData;
 use LiturgicalCalendar\Api\Enum\LitSchema;
+use LiturgicalCalendar\Api\Http\Logs\LoggerFactory;
 use LiturgicalCalendar\Api\Models\RegionalData\DiocesanGroupData;
 use LiturgicalCalendar\Api\Router;
 use LiturgicalCalendar\Api\Services\CalendarMetadataProvider;
@@ -26,6 +27,13 @@ final class DiocesanGroupRepositoryTest extends TestCase
     public static function setUpBeforeClass(): void
     {
         Router::getApiPaths();
+        // Nothing tested here logs today; the logs/ folder is still resolved against the real root before the root moves,
+        // so that nothing later in this process could log into the shadow copy this class deletes.
+        $realLogs = Router::$apiFilePath . 'logs';
+        if (!is_dir($realLogs)) {
+            mkdir($realLogs, 0755, true);
+        }
+        LoggerFactory::create('calendar', $realLogs, 30, false, true, false);
         self::$savedPath     = Router::$apiFilePath;
         self::$root          = self::createShadowProjectRoot(Router::$apiFilePath, 'litcal-diocesan-groups');
         Router::$apiFilePath = self::$root . DIRECTORY_SEPARATOR;
@@ -92,7 +100,13 @@ final class DiocesanGroupRepositoryTest extends TestCase
     public function testADioceseNamingAGroupThatDoesNotListItIsReported(): void
     {
         // Both Lazio dioceses name it-lazio; this one lists only Sora.
-        $errors = ( new DiocesanGroupRepository() )->consistencyErrors(self::group(id: 'it-lazio', dioceses: ['socaap_it']));
+        $repository = new DiocesanGroupRepository();
+        $group      = self::group(id: 'it-lazio', dioceses: ['socaap_it']);
+        self::assertSame([], array_values(array_filter(
+            $repository->consistencyErrors($group),
+            static fn (string $e): bool => str_contains($e, 'does not list it')
+        )), 'a group request reads only the members');
+        $errors = $repository->unlistedClaimantErrors($group);
 
         self::assertContains('Diocese `romamo_it` names group `it-lazio` in `metadata.group`, but the group does not list it', $errors);
         self::assertCount(0, array_filter($errors, static fn (string $e): bool => str_contains($e, '`socaap_it`')));
@@ -133,6 +147,56 @@ final class DiocesanGroupRepositoryTest extends TestCase
             file_put_contents($groupFile, $originalGroup);
             file_put_contents($soraFile, $originalSora);
         }
+    }
+
+    /**
+     * Groups are of Roman-rite dioceses: an Ambrosian calendar is never announced as a member, even when a group file
+     * lists its id, as the group calendar never serves it.
+     */
+    public function testAnAmbrosianCalendarIsNeverAnnouncedInAGroup(): void
+    {
+        $file = strtr(JsonData::DIOCESAN_GROUP_FILE->path(), ['{group_id}' => 'it-test']);
+        file_put_contents($file, json_encode(
+            ['id' => 'it-test', 'nation' => 'IT', 'labels' => ['en' => 'Test'], 'dioceses' => ['milano_it']],
+            JSON_THROW_ON_ERROR
+        ));
+
+        try {
+            $metadata = CalendarMetadataProvider::create('en_us');
+            $milano   = array_find($metadata->ambrosian_calendars ?? [], static fn ($c): bool => ( $c->calendar_id ?? null ) === 'milano_it')
+                ?? array_find($metadata->diocesan_calendars, static fn ($d): bool => $d->calendar_id === 'milano_it');
+            self::assertNotNull($milano, 'Milan is announced');
+            self::assertNull($milano->group_id ?? null);
+            self::assertNotContains('it-test', array_map(static fn ($g): string => $g->id, $metadata->diocesan_groups));
+        } finally {
+            unlink($file);
+        }
+    }
+
+    /**
+     * The Ambrosian calendar refuses `makePatron`, so the schema refuses it in an Ambrosian diocesan file too.
+     */
+    public function testTheSchemaRefusesMakePatronInAnAmbrosianDiocese(): void
+    {
+        $row    = ['liturgical_event' => ['event_key' => 'StsPeterPaulAp', 'grade' => 6], 'metadata' => ['action' => 'makePatron', 'form_rownum' => 99, 'since_year' => 1970]];
+        $schema = Schema::import(LitSchema::DIOCESAN->path());
+
+        $roman = json_decode((string) file_get_contents($this->memberFile('romamo_it')), true, 512, JSON_THROW_ON_ERROR);
+        self::assertIsArray($roman);
+        self::assertIsArray($roman['litcal']);
+        $roman['litcal'][] = $row;
+        $schema->in(json_decode(json_encode($roman, JSON_THROW_ON_ERROR), false, 512, JSON_THROW_ON_ERROR));
+
+        $files = glob(JsonData::AMBROSIAN_DIOCESAN_CALENDARS_FOLDER->path() . '/IT/milano_it/*.json');
+        self::assertIsArray($files);
+        self::assertCount(1, $files);
+        $milano = json_decode((string) file_get_contents($files[0]), true, 512, JSON_THROW_ON_ERROR);
+        self::assertIsArray($milano);
+        self::assertIsArray($milano['litcal']);
+        $schema->in(json_decode(json_encode($milano, JSON_THROW_ON_ERROR), false, 512, JSON_THROW_ON_ERROR));
+        $milano['litcal'][] = $row;
+        $this->expectException(\Swaggest\JsonSchema\Exception::class);
+        $schema->in(json_decode(json_encode($milano, JSON_THROW_ON_ERROR), false, 512, JSON_THROW_ON_ERROR));
     }
 
     public function testAMemberOfAnotherNationIsReported(): void

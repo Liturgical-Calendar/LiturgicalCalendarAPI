@@ -162,7 +162,8 @@ as feasts) is listed twice in a single-diocese calendar for now (*my call*). An 
 
 **A single diocese** (`/calendar/diocese/{id}`): its rows go through the same creation and settling as national rows,
 so a diocesan feast or solemnity displaces memorials and weekdays and obeys rules 1–4. Keys keep the `{diocese_id}_`
-prefix and names keep the "[ Diocese ]" label, so clients' keys do not change.
+prefix and names keep the "[ Diocese ]" label, so clients' keys do not change, except for the rows converted to
+`makePatron` (below), which act on the existing celebration under its own key.
 
 **A group** (`/calendar/group/{group_id}[/{year}]`): the national calendar, then each member diocese's celebrations
 beside it with today's diocesan behaviour (labelled, prefixed key, displacing nothing; feasts and memorials skipped on

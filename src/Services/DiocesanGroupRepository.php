@@ -150,12 +150,6 @@ final class DiocesanGroupRepository
             }
         }
 
-        foreach ($this->claimantsOf($group->id) as $diocese) {
-            if (!in_array($diocese, $group->dioceses, true)) {
-                $errors[] = "Diocese `{$diocese}` names group `{$group->id}` in `metadata.group`, but the group does not list it";
-            }
-        }
-
         foreach ($this->ids() as $otherId) {
             if ($otherId === $group->id) {
                 continue;
@@ -175,25 +169,37 @@ final class DiocesanGroupRepository
     }
 
     /**
-     * The Roman-rite dioceses whose `metadata.group` names the group `$groupId`, listed or not.
+     * Every Roman-rite diocese that names the group in its `metadata.group` without being listed by it, and every diocesan
+     * calendar file that cannot be read to tell. This reads every diocesan calendar, so it is for `/validations`, never
+     * for a group request: {@see self::consistencyErrors()} reads only the members.
      *
-     * @return list<string>
+     * @return list<string> One message per fault; empty when no diocese claims the group unlisted.
      */
-    private function claimantsOf(string $groupId): array
+    public function unlistedClaimantErrors(DiocesanGroupData $group): array
     {
         $files = glob(JsonData::DIOCESAN_CALENDARS_FOLDER->path() . '/*/*/*.json');
         if ($files === false) {
-            throw new \RuntimeException('Could not read the diocesan calendars folder');
+            return ['The diocesan calendars folder could not be read'];
         }
-        $claimants = [];
+        $errors = [];
         foreach ($files as $file) {
-            $metadata = Utilities::jsonFileToObject($file)->metadata ?? null;
-            if ($metadata instanceof \stdClass && ( $metadata->group ?? null ) === $groupId && is_string($metadata->diocese_id ?? null)) {
-                $claimants[] = $metadata->diocese_id;
+            try {
+                $metadata = Utilities::jsonFileToObject($file)->metadata ?? null;
+            } catch (\JsonException | \RuntimeException $e) {
+                $errors[] = sprintf('Diocesan calendar `%s` could not be read: %s', basename(dirname($file)), $e->getMessage());
+                continue;
+            }
+            if (
+                $metadata instanceof \stdClass
+                && ( $metadata->group ?? null ) === $group->id
+                && is_string($metadata->diocese_id ?? null)
+                && !in_array($metadata->diocese_id, $group->dioceses, true)
+            ) {
+                $errors[] = "Diocese `{$metadata->diocese_id}` names group `{$group->id}` in `metadata.group`, but the group does not list it";
             }
         }
 
-        return $claimants;
+        return $errors;
     }
 
     private function fileFor(string $id): string

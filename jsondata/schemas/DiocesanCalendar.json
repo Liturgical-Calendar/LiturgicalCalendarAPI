@@ -3,6 +3,35 @@
     "title": "DiocesanCalendar",
     "type": "object",
     "additionalProperties": false,
+    "allOf": [
+        {
+            "description": "The makePatron action is for Roman-rite dioceses only: the Ambrosian calendar has no such layer, and refuses it.",
+            "if": {
+                "required": ["metadata"],
+                "properties": {
+                    "metadata": {
+                        "required": ["rite"],
+                        "properties": {
+                            "rite": {
+                                "const": "ambrosian"
+                            }
+                        }
+                    }
+                }
+            },
+            "then": {
+                "properties": {
+                    "litcal": {
+                        "items": {
+                            "not": {
+                                "$ref": "#/definitions/DiocesanMakePatron"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    ],
     "properties": {
         "litcal": {
             "$ref": "#/definitions/LitCal"
