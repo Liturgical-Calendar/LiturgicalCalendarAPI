@@ -68,13 +68,28 @@ final class DiocesanGroupRepository
     }
 
     /**
-     * The locales every member that has a calendar declares, in the order of the first such member's `locales`. A
-     * member without a calendar is left out, as the group calendar leaves it out, and reported by
-     * {@see self::consistencyErrors()}.
+     * The locales a group calendar can be served in: those every member that has a calendar declares and that the
+     * nation declares too, since a group calendar is the national calendar with the members' celebrations beside it.
+     * They follow the order of the first such member's `locales`. A member without a calendar is left out, as the group
+     * calendar leaves it out, and reported by {@see self::consistencyErrors()}. When the nation's calendar cannot be
+     * read, the members' shared locales are returned unfiltered: the group request fails on the national calendar itself.
      *
-     * @return list<string> Empty when no member has a calendar.
+     * @return list<string> Empty when no member has a calendar, or when the members share no locale the nation declares.
      */
     public function sharedLocales(DiocesanGroupData $group): array
+    {
+        $national = $this->nationalLocales($group->nation);
+        $shared   = $this->memberLocales($group);
+
+        return null === $national ? $shared : array_values(array_filter($shared, static fn (string $l): bool => in_array($l, $national, true)));
+    }
+
+    /**
+     * The locales every member that has a calendar declares, in the order of the first such member's `locales`.
+     *
+     * @return list<string>
+     */
+    private function memberLocales(DiocesanGroupData $group): array
     {
         $shared = null;
         foreach ($group->dioceses as $member) {
@@ -136,8 +151,10 @@ final class DiocesanGroupRepository
 
         if ($found === count($group->dioceses)) {
             $shared = $this->sharedLocales($group);
-            if ($shared === []) {
+            if ($this->memberLocales($group) === []) {
                 $errors[] = "The members of group `{$group->id}` share no locale";
+            } elseif ($shared === []) {
+                $errors[] = "The members of group `{$group->id}` share no locale that nation `{$group->nation}` declares";
             } else {
                 $allowed = WiderRegionLabels::allowedKeys($shared);
                 foreach (array_keys($group->labels) as $key) {
@@ -260,6 +277,27 @@ final class DiocesanGroupRepository
     private function worldDioceses(): CatholicDiocesesMap
     {
         return $this->worldDioceses ??= CatholicDiocesesMap::fromObject(Utilities::jsonFileToObject(JsonData::FOLDER->path() . '/world_dioceses.json'));
+    }
+
+    /**
+     * @return list<string>|null The locales the nation's calendar declares; null when it cannot be read.
+     */
+    private function nationalLocales(string $nation): ?array
+    {
+        $file = strtr(JsonData::NATIONAL_CALENDAR_FILE->path(), ['{nation}' => strtoupper($nation)]);
+        if (!is_file($file)) {
+            return null;
+        }
+        try {
+            $data = json_decode((string) file_get_contents($file), false, 512, JSON_THROW_ON_ERROR);
+        } catch (\JsonException) {
+            return null;
+        }
+        if (!$data instanceof \stdClass || !( $data->metadata ?? null ) instanceof \stdClass) {
+            return null;
+        }
+
+        return $this->localesOf($data->metadata);
     }
 
     /** @return list<string> */

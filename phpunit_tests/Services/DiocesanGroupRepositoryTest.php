@@ -252,6 +252,36 @@ final class DiocesanGroupRepositoryTest extends TestCase
         }
     }
 
+    public function testMembersSharingOnlyALocaleTheNationLacksAreReported(): void
+    {
+        $paths    = [];
+        $original = [];
+        foreach (['romamo_it', 'socaap_it'] as $id) {
+            $file          = $this->memberFile($id);
+            $paths[$id]    = $file;
+            $original[$id] = (string) file_get_contents($file);
+            $data          = json_decode($original[$id], true, 512, JSON_THROW_ON_ERROR);
+            self::assertIsArray($data);
+            $data['metadata']['locales'] = ['la_VA'];
+            file_put_contents($file, json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
+        }
+
+        try {
+            $repo  = new DiocesanGroupRepository();
+            $group = $repo->find('it-lazio');
+            self::assertNotNull($group);
+
+            self::assertSame([], $repo->sharedLocales($group));
+            $errors = $repo->consistencyErrors($group);
+            self::assertContains('The members of group `it-lazio` share no locale that nation `IT` declares', $errors);
+            self::assertNotContains('The members of group `it-lazio` share no locale', $errors);
+        } finally {
+            foreach ($paths as $id => $file) {
+                file_put_contents($file, $original[$id]);
+            }
+        }
+    }
+
     public function testALabelOutsideTheSharedLanguagesIsReported(): void
     {
         $repo   = new DiocesanGroupRepository();
@@ -334,14 +364,27 @@ final class DiocesanGroupRepositoryTest extends TestCase
             file_put_contents($file, json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
         }
 
+        $nationFile     = strtr(JsonData::NATIONAL_CALENDAR_FILE->path(), ['{nation}' => 'IT']);
+        $originalNation = (string) file_get_contents($nationFile);
+        $nation         = json_decode($originalNation, true, 512, JSON_THROW_ON_ERROR);
+        self::assertIsArray($nation);
+        $nation['metadata']['locales'] = ['it_IT', 'la_VA'];
+        file_put_contents($nationFile, json_encode($nation, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
+
         try {
             $repo = new DiocesanGroupRepository();
             self::assertSame(['la_VA', 'it_IT'], $repo->sharedLocales(self::group(dioceses: ['romamo_it', 'socaap_it'])));
             self::assertSame(['it_IT', 'la_VA'], $repo->sharedLocales(self::group(dioceses: ['socaap_it', 'romamo_it'])));
+
+            // Latin is no longer a locale of the nation: the group calendar, which is the national calendar, cannot use it
+            $nation['metadata']['locales'] = ['it_IT'];
+            file_put_contents($nationFile, json_encode($nation, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
+            self::assertSame(['it_IT'], $repo->sharedLocales(self::group(dioceses: ['romamo_it', 'socaap_it'])));
         } finally {
             foreach ($paths as $id => $file) {
                 file_put_contents($file, $original[$id]);
             }
+            file_put_contents($nationFile, $originalNation);
         }
     }
 

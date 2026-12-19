@@ -764,9 +764,10 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
-     * The locale of a group of dioceses: the requested one if every member declares it (and so does the nation, whose
-     * calendar the group is), otherwise the first locale they share, as a diocese falls back to its first declared
-     * locale ({@see self::resolveCalendarLocale()}). When they share none with the nation, the nation's locale stays.
+     * The locale of a group of dioceses: the requested one if every member and the nation, whose calendar the group is,
+     * declare it ({@see DiocesanGroupRepository::sharedLocales()}), otherwise the first locale they share, as a diocese
+     * falls back to its first declared locale ({@see self::resolveCalendarLocale()}). When they share none, the nation's
+     * locale stays, and the group's consistency errors, reported in the calendar's messages and in `/validations`, say so.
      */
     private function resolveDiocesanGroupLocale(): void
     {
@@ -775,11 +776,7 @@ final class CalendarHandler extends AbstractHandler
             return;
         }
 
-        $nationalLocales = $this->NationalData->metadata->locales;
-        $candidates      = array_values(array_filter(
-            ( new DiocesanGroupRepository() )->sharedLocales($group),
-            static fn (string $locale): bool => in_array($locale, $nationalLocales, true)
-        ));
+        $candidates = ( new DiocesanGroupRepository() )->sharedLocales($group);
         if ([] !== $candidates) {
             $this->CalendarParams->Locale = $this->resolveCalendarLocale($candidates);
         }

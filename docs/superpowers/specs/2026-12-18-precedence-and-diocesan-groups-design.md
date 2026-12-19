@@ -186,8 +186,8 @@ nothing. This catches the celebrations that move with a setting (the Baptism of 
 Sunday of Easter with Ascension), not only the one the setting names. A member whose holy days of obligation differ
 gets a message saying which. No group request is refused for disagreeing settings.
 
-**Locales:** the group's locales are those all members declare; a group file whose members share none fails
-validation.
+**Locales:** the group's locales are those all members declare and the nation declares too, since a group calendar is
+the national calendar; a group file whose members share none, or share none the nation declares, fails validation.
 
 **Discovery:** `/calendars` `diocesan_groups` items gain `id`, `nation` and a resolved `label` (from Accept-Language);
 `group_name` stays, deprecated. On each `diocesan_calendars` item the existing `group` field keeps carrying the
