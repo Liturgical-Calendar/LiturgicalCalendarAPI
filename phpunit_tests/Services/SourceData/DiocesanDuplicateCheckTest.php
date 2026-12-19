@@ -44,13 +44,19 @@ final class DiocesanDuplicateCheckTest extends TestCase
         }
         $rows = [
             // A decree's celebration (St John Paul II, 22 October, from 2014) under a key of the diocese's own
-            'TestPopeJohnPaul'    => [22, 10, 2015, null, 'Saint John Paul II, Pope'],
+            'TestPopeJohnPaul'       => [22, 10, 2015, null, 'Saint John Paul II, Pope'],
             // The same, but only in years before the decree
-            'TestPopeJohnPaulOld' => [22, 10, 1990, 2013, 'Saint John Paul II, Pope'],
+            'TestPopeJohnPaulOld'    => [22, 10, 1990, 2013, 'Saint John Paul II, Pope'],
             // The general key with a diocesan suffix
-            'StCajetan_charlo'    => [7, 8, 1970, null, 'Cajetan of the diocese'],
+            'StCajetan_charlo'       => [7, 8, 1970, null, 'Cajetan of the diocese'],
             // A name only like the general one
-            'TestCajetanThiene'   => [7, 8, 1970, null, 'Saint Cajetan of Thiene'],
+            'TestCajetanThiene'      => [7, 8, 1970, null, 'Saint Cajetan of Thiene'],
+            // St Jane Frances de Chantal, whom the engine moves from 12 December to 12 August from 2002
+            'TestJaneFrancesMoved'   => [12, 8, 2010, null, 'Saint Jane Frances de Chantal, Religious'],
+            // Only like her in English, the first locale, but named exactly as she is in French
+            'TestJaneFrancesLocales' => [12, 8, 2010, null, ['en_CA' => 'Saint Jane Frances de Chantal and her companions', 'fr_CA' => 'Sainte Jeanne-Françoise de Chantal, religieuse']],
+            // St Raymond of Penyafort, whom Canada moves from 7 to 8 January from 2011
+            'TestRaymondMoved'       => [8, 1, 2015, null, 'Saint Raymond of Penyafort, Priest'],
         ];
         $names = [];
         foreach ($rows as $key => [$day, $month, $since, $until, $name]) {
@@ -64,6 +70,13 @@ final class DiocesanDuplicateCheckTest extends TestCase
             ];
             $names[$key]         = $name;
         }
+        // Dated by strtotime: on 22 October in 2012, but the decree's St John Paul II is only from 2014, when the row
+        // falls on 20 October
+        $diocese['litcal'][]     = [
+            'liturgical_event' => ['event_key' => 'TestPopeMobile', 'color' => ['white'], 'grade' => 2, 'common' => ['Proper'], 'strtotime' => 'monday after October 15'],
+            'metadata'         => ['since_year' => 2012, 'until_year' => 2015, 'form_rownum' => 99]
+        ];
+        $names['TestPopeMobile'] = 'Saint John Paul II, Pope';
         file_put_contents($dioceseFile, json_encode($diocese, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
         foreach (['en_CA', 'fr_CA'] as $locale) {
             $i18nFile = strtr(JsonData::DIOCESAN_CALENDAR_I18N_FILE->path(), ['{nation}' => 'CA', '{diocese}' => 'charlo_ca', '{locale}' => $locale]);
@@ -71,7 +84,8 @@ final class DiocesanDuplicateCheckTest extends TestCase
             if (!is_array($i18n)) {
                 throw new \RuntimeException("No translations in {$i18nFile}");
             }
-            file_put_contents($i18nFile, json_encode($i18n + $names, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
+            $localeNames = array_map(static fn (string|array $name): string => is_array($name) ? $name[$locale] : $name, $names);
+            file_put_contents($i18nFile, json_encode($i18n + $localeNames, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
         }
     }
 
@@ -134,11 +148,31 @@ final class DiocesanDuplicateCheckTest extends TestCase
         self::assertStringContainsString('`StCajetan`', $warnings[0]);
     }
 
+    public function testARowOnTheDayACelebrationIsMovedToFails(): void
+    {
+        self::assertCount(1, self::about(self::report()['failures'], 'TestJaneFrancesMoved'));
+        self::assertStringContainsString('`StJaneFrancesDeChantal`', self::about(self::report()['failures'], 'TestJaneFrancesMoved')[0]);
+        self::assertCount(1, self::about(self::report()['failures'], 'TestRaymondMoved'));
+        self::assertStringContainsString('`StRayPenyafort`', self::about(self::report()['failures'], 'TestRaymondMoved')[0]);
+    }
+
+    public function testAnExactNameInALaterLocaleFailsThoughAnEarlierOneOnlyResembles(): void
+    {
+        $failures = self::about(self::report()['failures'], 'TestJaneFrancesLocales');
+        self::assertCount(1, $failures);
+        self::assertStringContainsString('(fr_CA)', $failures[0]);
+    }
+
+    public function testAMobileRowIsComparedOnlyInTheYearsOfEachOfItsDays(): void
+    {
+        self::assertSame([], self::about(self::report()['failures'], 'TestPopeMobile'));
+    }
+
     public function testTheRealDataHasNoFailures(): void
     {
         $others = array_filter(
             self::report()['failures'],
-            static fn (string $message): bool => !str_contains($message, 'TestPopeJohnPaul') && !str_contains($message, 'StCajetan_charlo')
+            static fn (string $message): bool => 0 === preg_match('/`(TestPopeJohnPaul|StCajetan_charlo|TestJaneFrances\w+|TestRaymondMoved)`/', $message)
         );
         self::assertSame([], array_values($others));
         self::assertGreaterThan(100, self::report()['checked']);

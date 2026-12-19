@@ -18279,24 +18279,6 @@
                 "date": "2025-11-02T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
-            },
-            {
-                "event_key": "romamo_it_StsPeterPaulAp",
-                "date": "2025-06-29T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "romamo_it_AnniversarioDedicazionePropriaChiesa",
-                "date": "2025-10-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "socaap_it_DedicazionedellaChiesaMadrediCassinoinCassino",
-                "date": "2025-06-05T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
             }
         ],
         "solemnities_keys": [
@@ -18345,10 +18327,7 @@
             "StsPeterPaulAp",
             "Assumption",
             "AllSaints",
-            "AllSouls",
-            "romamo_it_StsPeterPaulAp",
-            "romamo_it_AnniversarioDedicazionePropriaChiesa",
-            "socaap_it_DedicazionedellaChiesaMadrediCassinoinCassino"
+            "AllSouls"
         ],
         "feasts_lord": [
             {
@@ -18530,12 +18509,6 @@
                 "date": "2025-07-06T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
-            },
-            {
-                "event_key": "romamo_it_DedicationLateran",
-                "date": "2025-11-09T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
             }
         ],
         "feasts_lord_keys": [
@@ -18568,8 +18541,7 @@
             "OrdSunday17",
             "OrdSunday16",
             "OrdSunday15",
-            "OrdSunday14",
-            "romamo_it_DedicationLateran"
+            "OrdSunday14"
         ],
         "feasts": [
             {
@@ -18697,12 +18669,6 @@
                 "date": "2025-10-04T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
-            },
-            {
-                "event_key": "socaap_it_SantaRestituta",
-                "date": "2025-05-27T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
             }
         ],
         "feasts_keys": [
@@ -18726,8 +18692,7 @@
             "StBridget",
             "StCatherineSiena",
             "StEdithStein",
-            "StFrancisAssisi",
-            "socaap_it_SantaRestituta"
+            "StFrancisAssisi"
         ],
         "memorials": [
             {
@@ -19077,36 +19042,6 @@
                 "date": "2025-06-09T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
-            },
-            {
-                "event_key": "romamo_it_BeataAnnaMariaTaigi",
-                "date": "2025-06-09T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "romamo_it_BeataVergineMariaSalusPopuliRomani",
-                "date": "2025-06-04T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "romamo_it_SantiVescoviChiesaRomana",
-                "date": "2025-07-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "romamo_it_FirstMartyrsRome",
-                "date": "2025-06-30T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "romamo_it_TuttiSantiChiesaRomana",
-                "date": "2025-11-08T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
             }
         ],
         "memorials_keys": [
@@ -19167,12 +19102,7 @@
             "StAndrewKimTaegon",
             "StAndrewDungLac",
             "StPioPietrelcina",
-            "MaryMotherChurch",
-            "romamo_it_BeataAnnaMariaTaigi",
-            "romamo_it_BeataVergineMariaSalusPopuliRomani",
-            "romamo_it_SantiVescoviChiesaRomana",
-            "romamo_it_FirstMartyrsRome",
-            "romamo_it_TuttiSantiChiesaRomana"
+            "MaryMotherChurch"
         ],
         "suppressed_events": [
             {

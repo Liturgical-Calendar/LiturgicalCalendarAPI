@@ -112,6 +112,8 @@ final class GroupMemberSettingsLayer
 
     private function labelled(LiturgicalEvent $event, string $key): LiturgicalEvent
     {
-        return $event->copyAs($this->dioceseId . '_' . $key, '[ ' . $this->dioceseName . ' ] ' . $event->name);
+        $copy                      = $event->copyAs($this->dioceseId . '_' . $key, '[ ' . $this->dioceseName . ' ] ' . $event->name);
+        $copy->beside_group_member = true;
+        return $copy;
     }
 }

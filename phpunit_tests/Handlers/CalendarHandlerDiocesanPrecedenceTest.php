@@ -65,14 +65,17 @@ final class CalendarHandlerDiocesanPrecedenceTest extends AbstractHandlerTestCas
         if (!is_array($diocese) || !is_array($diocese['litcal'] ?? null)) {
             throw new \RuntimeException("No litcal in {$dioceseFile}");
         }
-        $rows  = [
-            'TestFeastJul15'       => [LitGrade::FEAST, 15, 7, false],
-            'TestFeastJul13'       => [LitGrade::FEAST, 13, 7, false],
-            'TestSolemnityJul20'   => [LitGrade::SOLEMNITY, 20, 7, false],
-            'TestSolemnityDec14'   => [LitGrade::SOLEMNITY, 14, 12, false],
-            'TestSolemnityJun24'   => [LitGrade::SOLEMNITY, 24, 6, false],
-            'TestFlaggedFeastAug7' => [LitGrade::FEAST, 7, 8, true],
-            'TestFeastDec3'        => [LitGrade::FEAST, 3, 12, false],
+        $rows = [
+            'TestFeastJul15'           => [LitGrade::FEAST, 15, 7, false],
+            'TestFeastJul13'           => [LitGrade::FEAST, 13, 7, false],
+            'TestSolemnityJul20'       => [LitGrade::SOLEMNITY, 20, 7, false],
+            'TestSolemnityDec14'       => [LitGrade::SOLEMNITY, 14, 12, false],
+            'TestSolemnityJun24'       => [LitGrade::SOLEMNITY, 24, 6, false],
+            'TestFlaggedFeastAug7'     => [LitGrade::FEAST, 7, 8, true],
+            'TestFeastDec3'            => [LitGrade::FEAST, 3, 12, false],
+            // On the day of St Teresa of Jesus, an obligatory memorial: a flagged memorial first, then one that is not
+            'TestFlaggedMemorialOct15' => [LitGrade::MEMORIAL, 15, 10, true],
+            'TestMemorialOct15'        => [LitGrade::MEMORIAL, 15, 10, false],
         ];
         $names = [];
         foreach ($rows as $key => [$grade, $day, $month, $flagged]) {
@@ -295,6 +298,20 @@ final class CalendarHandlerDiocesanPrecedenceTest extends AbstractHandlerTestCas
         foreach ([$key, 'OrdWeekday18Thursday', 'StSixtusIIPope', 'StCajetan'] as $expected) {
             self::assertContains($expected, $calendar['days']['2025-08-07']);
         }
+    }
+
+    /**
+     * Two obligatory memorials of the same day become optional memorials, but a flagged memorial takes no part in
+     * precedence: on 15 October 2025 it keeps its grade, while St Teresa of Jesus and the diocese's other memorial
+     * are both reduced.
+     */
+    public function testAFlaggedMemorialKeepsItsGradeWhenTwoOthersCoincide(): void
+    {
+        $calendar = $this->calendar(2025);
+
+        self::assertSame(LitGrade::MEMORIAL->value, $calendar['events'][self::key('TestFlaggedMemorialOct15')]['grade'] ?? null);
+        self::assertSame(LitGrade::MEMORIAL_OPT->value, $calendar['events'][self::key('TestMemorialOct15')]['grade'] ?? null);
+        self::assertSame(LitGrade::MEMORIAL_OPT->value, $calendar['events']['StTeresaJesus']['grade'] ?? null);
     }
 
     /**

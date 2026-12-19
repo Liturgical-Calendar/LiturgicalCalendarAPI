@@ -257,7 +257,7 @@ final class LiturgicalEventCollection
             $litEvent->grade_display = '';
         }
 
-        if ($litEvent->only_where_applicable) {
+        if ($litEvent->takesNoPartInPrecedence()) {
             $this->liturgicalEvents->addEvent($litEvent);
             return;
         }
@@ -281,7 +281,7 @@ final class LiturgicalEventCollection
      */
     private function addToRankedBag(LiturgicalEvent $litEvent): void
     {
-        if ($litEvent->only_where_applicable) {
+        if ($litEvent->takesNoPartInPrecedence()) {
             return;
         }
 
@@ -953,8 +953,8 @@ final class LiturgicalEventCollection
 
                 // Whether a celebration ranks its day at all is decided when it is added (addToRankedBag()): a later
                 // write would leave the ranked bags describing the other value
-                if ($property === 'only_where_applicable') {
-                    throw new \InvalidArgumentException(__METHOD__ . ': property `only_where_applicable` cannot change once the liturgical event is in the collection.');
+                if ($property === 'only_where_applicable' || $property === 'beside_group_member') {
+                    throw new \InvalidArgumentException(__METHOD__ . ": property `{$property}` cannot change once the liturgical event is in the collection.");
                 }
 
                 $namedTypeCondition = (
@@ -1621,27 +1621,41 @@ final class LiturgicalEventCollection
             // the lectionary readings are taken from the Lectionary for Weekdays of 'Tempi Forti' (Advent, Christmas, Lent, and Easter).
             // We don't explicitly check against the Octave of Easter because it's already excluded.
             $litEvent->setReadings(self::$lectionary->getWeekdaysLentReadings($litEvent->event_key, $this->sundayCycleFor($litEvent->date)));
+        } elseif (null !== ( $diocesanKey = self::diocesanSanctoraleKey($litEvent->event_key) )) {
+            // A diocesan celebration with readings of its own: they come before any Common, the dedication's included
+            $litEvent->setReadings($this->sanctoraleReadingsFor($diocesanKey, $litEvent));
         } elseif ($litEvent->common instanceof LitCommons && $litEvent->common->has(LitCommon::DEDICATIONIS_ECCLESIAE)) {
             // Some national or diocesan celebrations might fall into this section of logic, if they have a rank of Solemnity,
             // and they don't have specific lectionary readings (e.g. the anniversary of the Dedication of the Church).
             $commonsReadings = new ReadingsCommons($litEvent->common);
             $litEvent->setReadings($commonsReadings);
         } elseif (preg_match('/^[a-z]{6}_[a-z]{2}_/', $litEvent->event_key)) {
-            // N.B. Diocesan calendar events have the diocese id prepended to the event_key. A diocese requested on its
-            //      own pushes its readings to the Sanctorale map under the bare key, so the diocese id is removed; the
-            //      members of a group push theirs under the prefixed key, so that each member keeps its own readings.
-            $event_key = self::$lectionary->hasSanctoraleReadings($litEvent->event_key)
-                ? $litEvent->event_key
-                : substr($litEvent->event_key, 10);
-            if (false === self::$lectionary->hasSanctoraleReadings($event_key)) {
-                throw new \InvalidArgumentException('event_key: ' . $litEvent->event_key . ' not found in Sanctorale, valid keys are: ' . implode(', ', self::$lectionary->getSanctoraleKeys()));
-            }
-            $litEvent->setReadings($this->sanctoraleReadingsFor($event_key, $litEvent));
+            throw new \InvalidArgumentException('event_key: ' . $litEvent->event_key . ' not found in Sanctorale, valid keys are: ' . implode(', ', self::$lectionary->getSanctoraleKeys()));
         } else {
             // In all other cases we retrieve the Temporale event readings from the Lectionary for Sundays and Solemnities,
             // using the liturgical cycle (kind of redundant, but that's where the readings are found in the lectionaries).
             $litEvent->setReadings($this->cycleReadingsFor($festiveCycle, $litEvent));
         }
+    }
+
+    /**
+     * The key a diocesan celebration's readings are found under in the Sanctorale, or null when it is not a diocesan
+     * celebration or has no readings of its own. Diocesan calendar events have the diocese id prepended to the
+     * event_key: a diocese requested on its own pushes its readings to the Sanctorale map under the bare key, so the
+     * diocese id is removed; the members of a group push theirs under the prefixed key, so that each member keeps its own.
+     *
+     * @param string $eventKey The key of the liturgical event.
+     */
+    private static function diocesanSanctoraleKey(string $eventKey): ?string
+    {
+        if (0 === preg_match('/^[a-z]{6}_[a-z]{2}_/', $eventKey)) {
+            return null;
+        }
+        if (self::$lectionary->hasSanctoraleReadings($eventKey)) {
+            return $eventKey;
+        }
+        $bareKey = substr($eventKey, 10);
+        return self::$lectionary->hasSanctoraleReadings($bareKey) ? $bareKey : null;
     }
 
     /**
@@ -1889,6 +1903,7 @@ final class LiturgicalEventCollection
         $litEvent->liturgical_season      = $eventForWhichIsVigilMass->liturgical_season;
         $litEvent->holy_day_of_obligation = $eventForWhichIsVigilMass->holy_day_of_obligation;
         $litEvent->only_where_applicable  = $eventForWhichIsVigilMass->only_where_applicable;
+        $litEvent->beside_group_member    = $eventForWhichIsVigilMass->beside_group_member;
 
         // An event whose lectionary entry has a vigil (Pentecost, NativityJohnBaptist, StsPeterPaulAp,
         // Assumption) already carries only its day Mass by the time its vigil is created, so the
@@ -2109,7 +2124,7 @@ final class LiturgicalEventCollection
      */
     private function resolveVigilCoincidence(LiturgicalEvent $litEvent, string $litEventGradeLcl, \stdClass $coincidingEvent): void
     {
-        if ($litEvent->only_where_applicable) {
+        if ($litEvent->takesNoPartInPrecedence()) {
             $this->yieldVigilKeptOnlyWhereApplicable($litEvent, $litEventGradeLcl, $coincidingEvent);
         } elseif ($litEvent->grade !== LitGrade::HIGHER_SOLEMNITY) {
             //suppress warning messages for known situations, like the Octave of Easter

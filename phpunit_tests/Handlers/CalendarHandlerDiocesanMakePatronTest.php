@@ -73,6 +73,10 @@ final class CalendarHandlerDiocesanMakePatronTest extends AbstractHandlerTestCas
             'liturgical_event' => ['event_key' => 'StEphrem', 'grade' => LitGrade::FEAST->value],
             'metadata'         => ['action' => 'makePatron', 'since_year' => 1970, 'form_rownum' => 100]
         ];
+        $diocese['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'StAndrewAp', 'grade' => LitGrade::SOLEMNITY->value],
+            'metadata'         => ['action' => 'makePatron', 'since_year' => 1970, 'form_rownum' => 101]
+        ];
         file_put_contents($dioceseFile, json_encode($diocese, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
 
         foreach (['en_CA', 'fr_CA'] as $locale) {
@@ -139,7 +143,7 @@ final class CalendarHandlerDiocesanMakePatronTest extends AbstractHandlerTestCas
 
     /**
      * @param string $category `diocese` or `group`
-     * @return array{days:array<string,list<string>>,events:array<string,array<string,mixed>>,messages:list<string>,suppressed:list<string>}
+     * @return array{days:array<string,list<string>>,events:array<string,array<string,mixed>>,messages:list<string>,suppressed:list<string>,reinstated:list<string>}
      */
     private function calendar(string $id, int $year, string $language, string $category = 'diocese', string $yearType = 'CIVIL'): array
     {
@@ -170,9 +174,12 @@ final class CalendarHandlerDiocesanMakePatronTest extends AbstractHandlerTestCas
         $metadata = $body['metadata'] ?? null;
         self::assertIsArray($metadata);
         self::assertIsArray($metadata['suppressed_events_keys'] ?? null);
+        self::assertIsArray($metadata['reinstated_events_keys'] ?? null);
         /** @var list<string> $suppressed */
         $suppressed = array_values(array_filter($metadata['suppressed_events_keys'], 'is_string'));
-        return ['days' => $days, 'events' => $events, 'messages' => $messages, 'suppressed' => $suppressed];
+        /** @var list<string> $reinstated */
+        $reinstated = array_values(array_filter($metadata['reinstated_events_keys'], 'is_string'));
+        return ['days' => $days, 'events' => $events, 'messages' => $messages, 'suppressed' => $suppressed, 'reinstated' => $reinstated];
     }
 
     /**
@@ -222,6 +229,25 @@ final class CalendarHandlerDiocesanMakePatronTest extends AbstractHandlerTestCas
     }
 
     /**
+     * A patron raised to a Solemnity on a Sunday of Advent is transferred as any proper Solemnity is: St Andrew, on the
+     * First Sunday of Advent, 30 November 2025, is kept on Monday 1 December, and is reinstated.
+     */
+    public function testAPatronSolemnityOnASundayOfAdventIsTransferredToTheMonday(): void
+    {
+        $calendar = $this->calendar('charlo_ca', 2025, 'en-CA');
+
+        self::assertArrayHasKey('StAndrewAp', $calendar['events']);
+        self::assertSame('2025-12-01', substr((string) $calendar['events']['StAndrewAp']['date'], 0, 10));
+        self::assertSame(LitGrade::SOLEMNITY->value, $calendar['events']['StAndrewAp']['grade']);
+        self::assertNotContains('StAndrewAp', $calendar['suppressed']);
+        self::assertContains('StAndrewAp', $calendar['reinstated']);
+        self::assertNotEmpty(array_filter(
+            $calendar['messages'],
+            static fn (string $m): bool => str_contains($m, 'Andrew') && str_contains($m, 'transferred')
+        ));
+    }
+
+    /**
      * A diocese requested on its own reinstates its patron when a celebration of lower rank suppressed it this year,
      * with a message about its day. In the liturgical year 2025, St Ephrem is reinstated on Monday 9 June 2025 over the
      * memorial of Mary, Mother of the Church; that it could not be on Sunday 9 June 2024, a day outside the liturgical
@@ -242,6 +268,11 @@ final class CalendarHandlerDiocesanMakePatronTest extends AbstractHandlerTestCas
         self::assertSame('2025-06-09', substr((string) $calendar['events']['StEphrem']['date'], 0, 10));
         self::assertSame(LitGrade::FEAST->value, $calendar['events']['StEphrem']['grade']);
         self::assertArrayNotHasKey('charlo_ca_StEphrem', $calendar['events']);
+        self::assertNotContains('StEphrem', $calendar['suppressed'], 'A reinstated celebration is no longer suppressed');
+        self::assertContains('StEphrem', $calendar['reinstated']);
+        // Not reinstated in 2024: the suppression stays on record
+        self::assertContains('StEphrem', $civil2024['suppressed']);
+        self::assertNotContains('StEphrem', $civil2024['reinstated']);
         $reinstated = array_values(array_filter(
             $calendar['messages'],
             static fn (string $m): bool => str_contains($m, 'Ephrem') && str_contains($m, 'reinstated')

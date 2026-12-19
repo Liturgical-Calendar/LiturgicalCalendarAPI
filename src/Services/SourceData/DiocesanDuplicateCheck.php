@@ -31,6 +31,12 @@ final class DiocesanDuplicateCheck
 {
     private const GENERAL_MISSALS = ['propriumdesanctis_1970' => 1970, 'propriumdesanctis_2002' => 2002, 'propriumdesanctis_2008' => 2008];
 
+    /**
+     * The celebrations of the General Roman Calendar that the engine itself moves, not a source file: the new
+     * "month-day", from that year (CalendarHandler moves St Jane Frances de Chantal from 12 December to 12 August).
+     */
+    private const GENERAL_DATE_CHANGES = ['StJaneFrancesDeChantal' => ['8-12', 2002]];
+
     /** The years a mobile row is dated in, when its own years do not bound them. */
     private const FIRST_YEAR = 1970;
     private const LAST_YEAR  = 2099;
@@ -66,10 +72,14 @@ final class DiocesanDuplicateCheck
             $locales = array_values(array_filter(self::arr($metadata['locales'] ?? null), 'is_string'));
 
             $byDay = $general;
-            foreach ($this->nationalCandidates($nation, $dated) as $day => $candidates) {
+            $moves = [];
+            foreach ($this->nationalCandidates($nation, $dated, $moves) as $day => $candidates) {
                 foreach ($candidates as $candidate) {
                     $byDay[$day][] = $candidate;
                 }
+            }
+            foreach ($moves as [$movedKey, $newDay, $movedSince]) {
+                self::move($byDay, $movedKey, $newDay, $movedSince);
             }
 
             /** @var array<string,array<mixed>> $diocesanNames */
@@ -87,7 +97,9 @@ final class DiocesanDuplicateCheck
                     continue;
                 }
                 $since = self::year($meta['since_year'] ?? null);
+                // until_year is exclusive; the years compared are inclusive, as the candidates' are
                 $until = self::year($meta['until_year'] ?? null);
+                $until = null === $until ? null : $until - 1;
 
                 $days = $this->daysOf($event, $since, $until);
                 if (null === $days) {
@@ -97,9 +109,9 @@ final class DiocesanDuplicateCheck
                 ++$report['checked'];
 
                 $where = "{$id}: createNew row `{$key}`";
-                foreach ($days as $day) {
+                foreach ($days as [$day, $daySince, $dayUntil]) {
                     foreach ($byDay[$day] ?? [] as $candidate) {
-                        if (false === self::overlap($since, $until, $candidate['since'], $candidate['until'])) {
+                        if (false === self::overlap($daySince, $dayUntil, $candidate['since'], $candidate['until'])) {
                             continue;
                         }
                         $finding = $this->compare($key, $diocesanNames, $candidate);
@@ -133,6 +145,8 @@ final class DiocesanDuplicateCheck
         if (self::normaliseKey($key) === self::normaliseKey($candidate['key'])) {
             return ['failure', 'has the key of'];
         }
+        // A resemblance is only a warning: an exact match in a later locale must still be found and fail
+        $warning = null;
         foreach ($diocesanNames as $locale => $names) {
             $ownName   = self::str($names[$key] ?? null);
             $otherName = ( $candidate['name'] )($locale);
@@ -148,11 +162,11 @@ final class DiocesanDuplicateCheck
                 return ['failure', "is named '{$ownName}' ({$locale}), as is '{$otherName}'"];
             }
             similar_text($own, $other, $percent);
-            if (str_contains($own, $other) || str_contains($other, $own) || $percent >= 70.0) {
-                return ['warning', "'{$ownName}' ({$locale}) resembles '{$otherName}'"];
+            if (null === $warning && ( str_contains($own, $other) || str_contains($other, $own) || $percent >= 70.0 )) {
+                $warning = ['warning', "'{$ownName}' ({$locale}) resembles '{$otherName}'"];
             }
         }
-        return null;
+        return $warning;
     }
 
     /**
@@ -211,16 +225,52 @@ final class DiocesanDuplicateCheck
             ];
         }
 
+        foreach (self::GENERAL_DATE_CHANGES as $key => [$newDay, $fromYear]) {
+            self::move($byDay, $key, $newDay, $fromYear);
+        }
+
         return $byDay;
+    }
+
+    /**
+     * Moves a celebration to another "month-day" from a year: its candidates there keep the years before it (or go, when
+     * the move has no first year), and each is added on the new day for the years from it.
+     *
+     * @param array<string,list<Candidate>> $byDay
+     */
+    private static function move(array &$byDay, string $key, string $newDay, ?int $fromYear): void
+    {
+        $moved = [];
+        foreach ($byDay as $day => $candidates) {
+            if ($day === $newDay) {
+                continue;
+            }
+            $kept = [];
+            foreach ($candidates as $candidate) {
+                if ($candidate['key'] !== $key || ( null !== $fromYear && null !== $candidate['until'] && $candidate['until'] < $fromYear )) {
+                    $kept[] = $candidate;
+                    continue;
+                }
+                $moved[] = ['since' => null === $fromYear ? $candidate['since'] : max($fromYear, $candidate['since'] ?? $fromYear)] + $candidate;
+                if (null !== $fromYear && ( null === $candidate['since'] || $candidate['since'] < $fromYear )) {
+                    $kept[] = ['until' => $fromYear - 1] + $candidate;
+                }
+            }
+            $byDay[$day] = $kept;
+        }
+        foreach ($moved as $candidate) {
+            $byDay[$newDay][] = $candidate;
+        }
     }
 
     /**
      * The celebrations of a nation's missal, wider regions and own calendar, by "month-day".
      *
      * @param array<string,string> $dated The "month-day" of each general celebration, by key.
+     * @param list<array{0:string,1:string,2:?int}> $moves Filled with the layers' `moveEvent` rows: key, new "month-day", first year.
      * @return array<string,list<Candidate>>
      */
-    private function nationalCandidates(string $nation, array $dated): array
+    private function nationalCandidates(string $nation, array $dated, array &$moves): array
     {
         $byDay    = [];
         $national = $this->read(strtr(JsonData::NATIONAL_CALENDAR_FILE->path(), ['{nation}' => $nation]));
@@ -240,7 +290,8 @@ final class DiocesanDuplicateCheck
                 $folder,
                 fn (string $locale): array => $this->read("{$missalsFolder}/{$folder}/i18n/{$locale}.json"),
                 $dated,
-                $year
+                $year,
+                $moves
             );
         }
 
@@ -255,7 +306,8 @@ final class DiocesanDuplicateCheck
                 "wider region {$region}",
                 fn (string $locale): array => $this->read(strtr(JsonData::WIDER_REGION_I18N_FILE->path(), ['{wider_region}' => $region, '{locale}' => $locale])),
                 $dated,
-                null
+                null,
+                $moves
             );
         }
 
@@ -265,7 +317,8 @@ final class DiocesanDuplicateCheck
             "national calendar {$nation}",
             fn (string $locale): array => $this->read(strtr(JsonData::NATIONAL_CALENDAR_I18N_FILE->path(), ['{nation}' => $nation, '{locale}' => $locale])),
             $dated,
-            null
+            null,
+            $moves
         );
 
         return $byDay;
@@ -279,12 +332,21 @@ final class DiocesanDuplicateCheck
      * @param array<mixed> $source
      * @param \Closure(string):array<mixed> $i18n
      * @param array<string,string> $dated
+     * @param list<array{0:string,1:string,2:?int}> $moves
      */
-    private function addLayer(array &$byDay, array $source, string $label, \Closure $i18n, array $dated, ?int $missalYear): void
+    private function addLayer(array &$byDay, array $source, string $label, \Closure $i18n, array $dated, ?int $missalYear, array &$moves): void
     {
         foreach ($this->rows($source) as [$event, $meta]) {
             $key    = self::str($event['event_key'] ?? null);
             $action = null === $missalYear ? ( self::str($meta['action'] ?? null) ?? 'createNew' ) : 'createNew';
+            if (null !== $key && 'moveEvent' === $action) {
+                $month = self::year($event['month'] ?? null);
+                $day   = self::year($event['day'] ?? null);
+                if (null !== $month && null !== $day) {
+                    $moves[] = [$key, "{$month}-{$day}", self::year($meta['since_year'] ?? null)];
+                }
+                continue;
+            }
             if (null === $key || false === in_array($action, ['createNew', 'makePatron'], true)) {
                 continue;
             }
@@ -307,17 +369,18 @@ final class DiocesanDuplicateCheck
     }
 
     /**
-     * The "month-day" keys a diocesan row can fall on; null when it is dated relative to another celebration.
+     * The "month-day" keys a diocesan row can fall on, each with the years it falls there: a fixed row, its own years;
+     * a row dated by strtotime, the one year of each day it has. Null when it is dated relative to another celebration.
      *
      * @param array<mixed> $event
-     * @return list<string>|null
+     * @return list<array{0:string,1:?int,2:?int}>|null
      */
     private function daysOf(array $event, ?int $since, ?int $until): ?array
     {
         $month = self::year($event['month'] ?? null);
         $day   = self::year($event['day'] ?? null);
         if (null !== $month && null !== $day) {
-            return ["{$month}-{$day}"];
+            return [["{$month}-{$day}", $since, $until]];
         }
         $strtotime = $event['strtotime'] ?? null;
         if (false === is_string($strtotime)) {
@@ -339,9 +402,9 @@ final class DiocesanDuplicateCheck
             } catch (\Exception) {
                 return null;
             }
-            $days[$date->format('n-j')] = true;
+            $days[] = [$date->format('n-j'), $year, $year];
         }
-        return array_keys($days);
+        return $days;
     }
 
     /**

@@ -93,6 +93,14 @@ final class LiturgicalEvent implements \JsonSerializable
      */
     public bool $only_where_applicable = false;
 
+    /**
+     * Whether the celebration is one member diocese's, in the calendar of a group of dioceses: it is shown beside the
+     * national calendar, labelled, and like a celebration kept only where it applies it takes no part in precedence
+     * ({@see self::takesNoPartInPrecedence()}), so it neither displaces a national celebration nor a Vigil Mass, nor
+     * keeps another member's celebration out. Set before the event is added to the collection; never serialized.
+     */
+    public bool $beside_group_member = false;
+
     /** The event's readings page on a bishops' conference site (#1074), set by CalendarHandler; null when no source covers the event. */
     public ?string $readings_source_url = null;
 
@@ -215,6 +223,15 @@ final class LiturgicalEvent implements \JsonSerializable
     public function setReadings(ReadingsAbstract|ReadingsMultipleSchemas|ReadingsChristmas|ReadingsWithEvening|ReadingsFestiveWithVigil|ReadingsCommons $readings): void
     {
         $this->readings = $readings;
+    }
+
+    /**
+     * Whether the celebration stays out of the rank of its day and of every precedence check: one kept only where it
+     * applies, or a member diocese's in the calendar of a group of dioceses.
+     */
+    public function takesNoPartInPrecedence(): bool
+    {
+        return $this->only_where_applicable || $this->beside_group_member;
     }
 
     /**

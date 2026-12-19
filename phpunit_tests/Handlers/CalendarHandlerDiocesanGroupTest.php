@@ -11,6 +11,7 @@ use LiturgicalCalendar\Api\Enum\Rite;
 use LiturgicalCalendar\Api\Handlers\CalendarHandler;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
 use LiturgicalCalendar\Api\Http\Exception\NotFoundException;
+use LiturgicalCalendar\Api\Http\Exception\ServiceUnavailableException;
 use LiturgicalCalendar\Api\Http\Exception\ValidationException;
 use LiturgicalCalendar\Api\Http\Logs\LoggerFactory;
 use LiturgicalCalendar\Api\Models\Calendar\GroupMemberSettingsLayer;
@@ -69,11 +70,14 @@ final class CalendarHandlerDiocesanGroupTest extends AbstractHandlerTestCase
         Router::$apiFilePath = self::$root . DIRECTORY_SEPARATOR;
 
         self::writeWorcester();
+        self::writeTestDiocese('manche_us', 'Diocese of Manchester (New Hampshire)', 'DedicationoftheCathedralofStJoseph', 'Dedication of the Cathedral of Saint Joseph', LitGrade::SOLEMNITY);
+        self::writeTestDiocese('provid_us', 'Diocese of Providence (Rhode Island)', 'DedicationoftheCathedralofStsPeterPaul', 'Dedication of the Cathedral of Saints Peter and Paul', LitGrade::FEAST);
         self::setMemberGroup('US', 'boston_us', self::BOSTON, 'us-test');
         self::setMemberGroup('NL', 'haaams_nl', 'Haarlem–Amsterdam', 'nl-test');
         self::setMemberGroup('NL', 'utrech_nl', 'Utrecht', 'nl-test');
         self::writeGroup('us-test', 'US', ['boston_us', 'worces_us']);
         self::writeGroup('nl-test', 'NL', ['haaams_nl', 'utrech_nl']);
+        self::writeGroup('us-order', 'US', ['manche_us', 'provid_us']);
         self::writeLectionary('NL', 'haaams_nl', 'nl_NL', [self::DEDICATION => self::readings('Haarlem')]);
         self::writeLectionary('NL', 'utrech_nl', 'nl_NL', [self::DEDICATION => self::readings('Utrecht')]);
         self::writeLectionary('US', 'boston_us', 'en_US', ['StAgnes' => self::readings('Boston'), 'StFrancisXavier' => self::readings('Boston')]);
@@ -127,6 +131,10 @@ final class CalendarHandlerDiocesanGroupTest extends AbstractHandlerTestCase
             self::$root = '';
         }
         parent::tearDownAfterClass();
+
+        // Boston's calculation merged this class's synthetic St Agnes and St Francis Xavier readings into the
+        // process-wide lectionary, which checks the locale, not the source root: later classes must not be served them
+        self::freshLectionary();
     }
 
     protected function setUp(): void
@@ -179,6 +187,40 @@ final class CalendarHandlerDiocesanGroupTest extends AbstractHandlerTestCase
             dirname($file) . '/i18n/en_US.json',
             json_encode(['DedicationoftheCathedralofStPaul' => 'Dedication of the Cathedral of Saint Paul'], JSON_THROW_ON_ERROR)
         );
+    }
+
+    /**
+     * A diocese of the group `us-order`, with no settings and one celebration of its own on 4 November, for the test.
+     */
+    private static function writeTestDiocese(string $id, string $name, string $key, string $title, LitGrade $grade): void
+    {
+        $file = strtr(JsonData::DIOCESAN_CALENDAR_FILE->path(), ['{nation}' => 'US', '{diocese}' => $id, '{diocese_name}' => $name]);
+        mkdir(dirname($file) . '/i18n', 0755, true);
+        $data = [
+            'litcal'   => [
+                [
+                    'liturgical_event' => [
+                        'event_key' => $key,
+                        'color'     => ['white'],
+                        'grade'     => $grade->value,
+                        'common'    => ['Dedication of a Church'],
+                        'day'       => 4,
+                        'month'     => 11
+                    ],
+                    'metadata'         => ['form_rownum' => 1, 'since_year' => 1970]
+                ]
+            ],
+            'metadata' => [
+                'diocese_id'   => $id,
+                'diocese_name' => $name,
+                'nation'       => 'US',
+                'locales'      => ['en_US'],
+                'timezone'     => 'America/New_York',
+                'group'        => 'us-order'
+            ]
+        ];
+        file_put_contents($file, json_encode($data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
+        file_put_contents(dirname($file) . '/i18n/en_US.json', json_encode([$key => $title], JSON_THROW_ON_ERROR));
     }
 
     private static function setMemberGroup(string $nation, string $diocese, string $dioceseName, string $group): void
@@ -325,6 +367,46 @@ final class CalendarHandlerDiocesanGroupTest extends AbstractHandlerTestCase
         foreach ($group['suppressed'] as $key) {
             self::assertStringStartsNotWith('romamo_it_', $key);
             self::assertStringStartsNotWith('socaap_it_', $key);
+        }
+    }
+
+    /**
+     * Each member is admitted against the national calendar alone: Manchester's Solemnity on Tuesday 4 November 2025,
+     * listed first, does not keep out Providence's Feast of the same day.
+     */
+    public function testAMembersCelebrationIsAdmittedWhateverTheMembersListedBeforeIt(): void
+    {
+        $group = $this->calendar(['group', 'us-order', '2025']);
+
+        self::assertContains('manche_us_DedicationoftheCathedralofStJoseph', $group['days']['2025-11-04']);
+        self::assertContains('provid_us_DedicationoftheCathedralofStsPeterPaul', $group['days']['2025-11-04']);
+        self::assertSame(LitGrade::FEAST->value, $group['events']['provid_us_DedicationoftheCathedralofStsPeterPaul']['grade']);
+    }
+
+    /**
+     * A member's Solemnity on a Saturday takes nothing from the national Sunday: Sora's dedication on Saturday 5 June
+     * 2027 leaves the Tenth Sunday in Ordinary Time its Vigil Mass and Vespers I.
+     */
+    public function testAMembersSolemnityLeavesTheNationalSundayItsVigil(): void
+    {
+        $group = $this->calendar(['group', 'it-lazio', '2027']);
+
+        self::assertContains('socaap_it_DedicazionedellaChiesaMadrediCassinoinCassino', $group['days']['2027-06-05']);
+        self::assertContains('OrdSunday10_vigil', $group['days']['2027-06-05']);
+        self::assertTrue($group['events']['OrdSunday10']['has_vigil_mass'] ?? null);
+        self::assertTrue($group['events']['OrdSunday10']['has_vesper_i'] ?? null);
+    }
+
+    /**
+     * Rome's lectionary gives the anniversary of the dedication of its own church readings of its own: a Solemnity of
+     * the Common of the Dedication of a Church takes them, alone and as a member of the group, before the Common's.
+     */
+    public function testADiocesanSolemnityTakesItsOwnReadingsBeforeTheCommons(): void
+    {
+        foreach ([['diocese', 'romamo_it', '2025'], ['group', 'it-lazio', '2025']] as $path) {
+            $readings = $this->calendar($path)['events']['romamo_it_AnniversarioDedicazionePropriaChiesa']['readings'] ?? null;
+            self::assertIsArray($readings, $path[0]);
+            self::assertSame('Giovanni 4, 19-24', $readings['gospel'] ?? null, $path[0]);
         }
     }
 
@@ -490,6 +572,18 @@ final class CalendarHandlerDiocesanGroupTest extends AbstractHandlerTestCase
     {
         $this->expectException(NotFoundException::class);
         $this->respond(['group', 'it-nowhere', '2025']);
+    }
+
+    public function testAGroupFileThatIsNotJsonIs503(): void
+    {
+        $file = strtr(JsonData::DIOCESAN_GROUP_FILE->path(), ['{group_id}' => 'it-broken']);
+        file_put_contents($file, '{"id": "it-broken",');
+        try {
+            $this->expectException(ServiceUnavailableException::class);
+            $this->respond(['group', 'it-broken', '2025']);
+        } finally {
+            unlink($file);
+        }
     }
 
     public function testAMalformedGroupIdIs404(): void

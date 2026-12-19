@@ -234,7 +234,15 @@
                             "$ref": "./CommonDef.json#/definitions/EventKey"
                         },
                         "grade": {
-                            "$ref": "./CommonDef.json#/definitions/LitGrade"
+                            "allOf": [
+                                {
+                                    "$ref": "./CommonDef.json#/definitions/LitGrade"
+                                },
+                                {
+                                    "maximum": 6,
+                                    "description": "A diocesan patronal celebration cannot have grade 7 (HIGHER_SOLEMNITY)."
+                                }
+                            ]
                         },
                         "name": {
                             "type": "string"

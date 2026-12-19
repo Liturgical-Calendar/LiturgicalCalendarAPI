@@ -698,7 +698,7 @@ class CalendarParams implements ParamsInterface
 
         try {
             $group = ( new DiocesanGroupRepository() )->find($value);
-        } catch (\ValueError | \RuntimeException $e) {
+        } catch (\ValueError | \RuntimeException | \JsonException $e) {
             throw new ServiceUnavailableException("The file of the diocesan group `{$value}` could not be read.", $e);
         }
 

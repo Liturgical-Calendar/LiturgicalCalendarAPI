@@ -18,6 +18,8 @@ use LiturgicalCalendar\Api\Database\Connection;
 use LiturgicalCalendar\Api\Enum\FrameFamily;
 use LiturgicalCalendar\Api\Enum\ICSErrorLevel;
 use LiturgicalCalendar\Api\Enum\LitSchema;
+use LiturgicalCalendar\Api\Models\RegionalData\DiocesanGroupData;
+use LiturgicalCalendar\Api\Services\DiocesanGroupRepository;
 use LiturgicalCalendar\Api\Enum\ProtocolErrorCode;
 use LiturgicalCalendar\Api\Enum\Route;
 use LiturgicalCalendar\Api\Enum\JsonData;
@@ -2578,6 +2580,27 @@ class Health implements MessageComponentInterface
     }
 
     /**
+     * What the files of a diocesan group's members say against the group file: a member with no diocesan calendar,
+     * naming another group (or none) in `metadata.group`, or of another nation
+     * ({@see DiocesanGroupRepository::consistencyErrors()}). Empty for any other schema.
+     *
+     * @param mixed $data The decoded group file, already valid against its schema.
+     * @param string $schema The path of the schema it was validated against.
+     * @return list<string>
+     */
+    private static function diocesanGroupMemberErrors(mixed $data, string $schema): array
+    {
+        if ($schema !== LitSchema::DIOCESAN_GROUP->path() || false === $data instanceof \stdClass) {
+            return [];
+        }
+        try {
+            return ( new DiocesanGroupRepository() )->consistencyErrors(DiocesanGroupData::fromObject($data));
+        } catch (\Throwable $e) {
+            return ['the files of its members could not be read: ' . $e->getMessage()];
+        }
+    }
+
+    /**
      * Process the validation of data against a schema.
      *
      * @param ExecuteValidationSourceFolder|ExecuteValidationSourceFile|ExecuteValidationResource $validation The validation object.
@@ -2631,7 +2654,21 @@ class Health implements MessageComponentInterface
 
             if (null !== $schema) {
                 $validationResult = $this->validateDataAgainstSchema($jsonData, $schema);
-                if (gettype($validationResult) === 'boolean' && $validationResult === true) {
+                $memberErrors     = true === $validationResult ? self::diocesanGroupMemberErrors($jsonData, $schema) : [];
+                if ([] !== $memberErrors) {
+                    // A group file can be well formed and still disagree with the files of its members: it is not valid
+                    $this->sendStepResult(
+                        $to,
+                        $validate,
+                        $target,
+                        Step::VALIDATES,
+                        Status::FAIL,
+                        "The Data file $dataPath validates against the Schema " . basename($schema) . ', but its members disagree with it: ' . implode('; ', $memberErrors),
+                        $memberErrors,
+                        $runToken,
+                        requestId: $requestId
+                    );
+                } elseif (gettype($validationResult) === 'boolean' && $validationResult === true) {
                     $this->sendStepResult(
                         $to,
                         $validate,

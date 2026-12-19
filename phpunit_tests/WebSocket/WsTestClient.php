@@ -24,6 +24,9 @@ namespace LiturgicalCalendar\Tests\WebSocket;
  */
 final class WsTestClient
 {
+    /** The largest frame payload this client reads: 16 MiB. */
+    private const MAX_FRAME_LENGTH = 16 * 1024 * 1024;
+
     /** @var resource */
     private $sock;
 
@@ -229,6 +232,11 @@ final class WsTestClient
             $len = unpack('J', $ext)[1];
         }
 
+        // A frame length the server could not mean would have fread() allocate it whole and end the PHPUnit process
+        // before a read failure can be reported; the largest payload a test receives is a few hundred KiB
+        if ($len > self::MAX_FRAME_LENGTH) {
+            throw new \RuntimeException("Frame declares {$len} byte(s), more than the " . self::MAX_FRAME_LENGTH . ' a test client accepts.');
+        }
         $maskKey = $masked ? $this->readExact(4) : '';
         $payload = $len > 0 ? $this->readExact($len) : '';
 
@@ -264,7 +272,7 @@ final class WsTestClient
         $buf  = '';
         $left = $bytes;
         while ($left > 0) {
-            $chunk = fread($this->sock, $left);
+            $chunk = fread($this->sock, min($left, 65536));
             if ($chunk === false || $chunk === '') {
                 $info = stream_get_meta_data($this->sock);
                 if (!empty($info['timed_out'])) {

@@ -799,8 +799,9 @@ final class EventsHandler extends AbstractHandler
                     if (null === $existingLiturgicalEvent) {
                         throw new \RuntimeException("Unknown event key '{$key}' when making it a patron in the diocesan calendar");
                     }
-                    // Without a title of its own, the celebration keeps its name
-                    if (isset($DiocesanCalendarI18nData[$key])) {
+                    // Without a title of its own (an empty translation is none), the celebration keeps its name,
+                    // as in DiocesanLitCalItemMakePatron::hasOwnName()
+                    if (isset($DiocesanCalendarI18nData[$key]) && '' !== $DiocesanCalendarI18nData[$key]) {
                         $existingLiturgicalEvent->applyName($DiocesanCalendarI18nData[$key]);
                     }
                     $existingLiturgicalEvent->applyGrade($diocesanLitCalItem->liturgical_event->grade);
