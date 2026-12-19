@@ -5052,41 +5052,8 @@
             "liturgical_year": "JAAR A",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": false,
+            "has_vesper_ii": true,
             "psalter_week": 4,
-            "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Vastentijd"
-        },
-        {
-            "event_key": "StJoseph_vigil",
-            "name": "H. Jozef, bruidegom van de H. Maagd Maria Vigiliemis",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "wit"
-            ],
-            "grade": 6,
-            "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Eigen",
-            "type": "fixed",
-            "date": "2023-03-19T00:00:00+00:00",
-            "year": 2023,
-            "month": 3,
-            "month_short": "mrt",
-            "month_long": "maart",
-            "day": 19,
-            "day_of_the_week_iso8601": 7,
-            "day_of_the_week_short": "zo",
-            "day_of_the_week_long": "zondag",
-            "is_vigil_mass": true,
-            "is_vigil_for": "StJoseph",
-            "psalter_week": 0,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Vastentijd"
         },
@@ -5117,8 +5084,8 @@
             "day_of_the_week_iso8601": 1,
             "day_of_the_week_short": "ma",
             "day_of_the_week_long": "maandag",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vigil_mass": false,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "LENT",

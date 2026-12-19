@@ -126,6 +126,13 @@ final class LiturgicalEventCollection
     /** @var string[] */
     public const array WEEKDAY_CYCLE = [ 'I', 'II' ];
 
+    /**
+     * The Commemoration of All the Faithful Departed ranks with the Solemnities in the Table of Liturgical Days, yet on a
+     * Saturday its evening is Evening Prayer I of the Sunday that follows: it never takes a Vigil Mass or Evening Prayer I
+     * away from the next day.
+     */
+    private const string ALL_SOULS_YIELDS_ITS_EVENING = 'AllSouls';
+
     /** @var string[] */
     private const array SOLEMNITIES_LORD_BVM = [
         'Easter',
@@ -2014,6 +2021,9 @@ final class LiturgicalEventCollection
      * This function evaluates whether the grade of a coinciding event is greater than
      * the grade of the given liturgical event or if the coinciding event is a Solemnity of
      * the Lord or the Blessed Virgin Mary, while the given liturgical event is not.
+     * The Commemoration of All the Faithful Departed never does: on a Saturday, its evening gives way to
+     * Evening Prayer I of the Sunday, though it ranks above a Sunday in Ordinary Time in the Table of
+     * Liturgical Days (see {@see self::ALL_SOULS_YIELDS_ITS_EVENING}).
      *
      * @param LiturgicalEvent $litEvent The LiturgicalEvent object for which precedence is being evaluated.
      * @param StdClassLiturgicalEvent $coincidingEvent The coinciding liturgical event object.
@@ -2021,8 +2031,12 @@ final class LiturgicalEventCollection
      */
     private function coincidingLiturgicalEventTakesPrecedenceOverVigil(LiturgicalEvent $litEvent, \stdClass $coincidingEvent): bool
     {
+        if ($coincidingEvent->key === self::ALL_SOULS_YIELDS_ITS_EVENING) {
+            return false;
+        }
+
         return (
-            $litEvent->grade < $coincidingEvent->event->grade ||
+            $litEvent->grade->value < $coincidingEvent->event->grade->value ||
             ( $this->isSolemnityLordBVM($coincidingEvent->key) && !$this->isSolemnityLordBVM($litEvent->event_key) )
         );
     }
@@ -2032,7 +2046,8 @@ final class LiturgicalEventCollection
      *
      * This function evaluates whether the grade of the vigil event is greater than
      * the grade of the coinciding event or if the vigil event is a Solemnity of
-     * the Lord or the Blessed Virgin Mary, while the coinciding event is not.
+     * the Lord or the Blessed Virgin Mary, while the coinciding event is not, or if the coinciding event is the
+     * Commemoration of All the Faithful Departed.
      *
      * @param LiturgicalEvent $litEvent The LiturgicalEvent object of the vigil event.
      * @param StdClassLiturgicalEvent $coincidingEvent The coinciding event object.
@@ -2041,7 +2056,8 @@ final class LiturgicalEventCollection
     private function vigilTakesPrecedenceOverCoincidingLiturgicalEvent(LiturgicalEvent $litEvent, \stdClass $coincidingEvent): bool
     {
         return (
-            $litEvent->grade > $coincidingEvent->event->grade ||
+            $coincidingEvent->key === self::ALL_SOULS_YIELDS_ITS_EVENING ||
+            $litEvent->grade->value > $coincidingEvent->event->grade->value ||
             ( $this->isSolemnityLordBVM($litEvent->event_key) && !$this->isSolemnityLordBVM($coincidingEvent->key) )
         );
     }

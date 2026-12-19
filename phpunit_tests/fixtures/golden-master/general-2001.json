@@ -1588,38 +1588,6 @@
             "holy_day_of_obligation": true
         },
         {
-            "event_key": "BaptismLord_vigil",
-            "name": "In Festo Baptismatis Domini Missa in Vigilia",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "albus"
-            ],
-            "grade": 5,
-            "grade_lcl": "FESTUM DOMINI",
-            "grade_abbr": "F✝",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2001-01-06T00:00:00+00:00",
-            "year": 2001,
-            "month": 1,
-            "month_short": "Ian.",
-            "month_long": "Ianuarius",
-            "day": 6,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "Sabb.",
-            "day_of_the_week_long": "Sabbato",
-            "liturgical_year": "ANNUM C",
-            "is_vigil_mass": true,
-            "is_vigil_for": "BaptismLord",
-            "psalter_week": 0,
-            "liturgical_season": "CHRISTMAS",
-            "liturgical_season_lcl": "Tempus Nativitatis"
-        },
-        {
             "event_key": "BaptismLord",
             "name": "In Festo Baptismatis Domini",
             "color": [
@@ -1645,8 +1613,8 @@
             "day_of_the_week_short": "Dom.",
             "day_of_the_week_long": "Dominica",
             "liturgical_year": "ANNUM C",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vigil_mass": false,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "CHRISTMAS",
@@ -4735,44 +4703,10 @@
             "liturgical_year": "ANNUM C",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": false,
+            "has_vesper_ii": true,
             "psalter_week": 3,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Tempus Quadragesima"
-        },
-        {
-            "event_key": "StJoseph_vigil",
-            "name": "Sancti Ioseph Sponsi Beatæ Mariæ Virginis Missa in Vigilia",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "albus"
-            ],
-            "grade": 6,
-            "grade_lcl": "SOLLEMNITAS",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Proprio",
-            "type": "fixed",
-            "date": "2001-03-18T00:00:00+00:00",
-            "year": 2001,
-            "month": 3,
-            "month_short": "Mart.",
-            "month_long": "Martius",
-            "day": 18,
-            "day_of_the_week_iso8601": 7,
-            "day_of_the_week_short": "Dom.",
-            "day_of_the_week_long": "Dominica",
-            "is_vigil_mass": true,
-            "is_vigil_for": "StJoseph",
-            "psalter_week": 0,
-            "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima",
-            "holy_day_of_obligation": true
         },
         {
             "event_key": "StJoseph",
@@ -4801,8 +4735,8 @@
             "day_of_the_week_iso8601": 1,
             "day_of_the_week_short": "Fer. II",
             "day_of_the_week_long": "Feria II",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vigil_mass": false,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "LENT",
@@ -5049,41 +4983,8 @@
             "liturgical_year": "ANNUM C",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": false,
+            "has_vesper_ii": true,
             "psalter_week": 4,
-            "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
-        },
-        {
-            "event_key": "Annunciation_vigil",
-            "name": "In Annuntiatione Domini Missa in Vigilia",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "albus"
-            ],
-            "grade": 6,
-            "grade_lcl": "SOLLEMNITAS",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Proprio",
-            "type": "fixed",
-            "date": "2001-03-25T00:00:00+00:00",
-            "year": 2001,
-            "month": 3,
-            "month_short": "Mart.",
-            "month_long": "Martius",
-            "day": 25,
-            "day_of_the_week_iso8601": 7,
-            "day_of_the_week_short": "Dom.",
-            "day_of_the_week_long": "Dominica",
-            "is_vigil_mass": true,
-            "is_vigil_for": "Annunciation",
-            "psalter_week": 0,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Tempus Quadragesima"
         },
@@ -5114,8 +5015,8 @@
             "day_of_the_week_iso8601": 1,
             "day_of_the_week_short": "Fer. II",
             "day_of_the_week_long": "Feria II",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vigil_mass": false,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "LENT",

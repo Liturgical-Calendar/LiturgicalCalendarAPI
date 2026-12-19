@@ -4991,41 +4991,8 @@
             "liturgical_year": "YEAR A",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": false,
+            "has_vesper_ii": true,
             "psalter_week": 4,
-            "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Lent"
-        },
-        {
-            "event_key": "StJoseph_vigil",
-            "name": "Saint Joseph, Husband of the Blessed Virgin Mary, Principal Patron of Canada Vigil Mass",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "white"
-            ],
-            "grade": 6,
-            "grade_lcl": "SOLEMNITY",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Proper",
-            "type": "fixed",
-            "date": "2023-03-19T00:00:00+00:00",
-            "year": 2023,
-            "month": 3,
-            "month_short": "Mar",
-            "month_long": "March",
-            "day": 19,
-            "day_of_the_week_iso8601": 7,
-            "day_of_the_week_short": "Sun",
-            "day_of_the_week_long": "Sunday",
-            "is_vigil_mass": true,
-            "is_vigil_for": "StJoseph",
-            "psalter_week": 0,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Lent"
         },
@@ -5056,8 +5023,8 @@
             "day_of_the_week_iso8601": 1,
             "day_of_the_week_short": "Mon",
             "day_of_the_week_long": "Monday",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vigil_mass": false,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "LENT",

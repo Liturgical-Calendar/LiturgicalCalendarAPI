@@ -5152,44 +5152,10 @@
             "liturgical_year": "GODINA A",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": false,
+            "has_vesper_ii": true,
             "psalter_week": 4,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Korizma"
-        },
-        {
-            "event_key": "StJoseph_vigil",
-            "name": "sveti Josip, zaručnik Blažene Djevice Marije, zaštitnik Hrvatske Misa bdijenja",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bijela"
-            ],
-            "grade": 6,
-            "grade_lcl": "SVETKOVINA",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Vlastiti",
-            "type": "fixed",
-            "date": "2023-03-19T00:00:00+00:00",
-            "year": 2023,
-            "month": 3,
-            "month_short": "ožu",
-            "month_long": "ožujka",
-            "day": 19,
-            "day_of_the_week_iso8601": 7,
-            "day_of_the_week_short": "ned",
-            "day_of_the_week_long": "nedjelja",
-            "is_vigil_mass": true,
-            "is_vigil_for": "StJoseph",
-            "psalter_week": 0,
-            "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Korizma",
-            "holy_day_of_obligation": true
         },
         {
             "event_key": "StJoseph",
@@ -5218,8 +5184,8 @@
             "day_of_the_week_iso8601": 1,
             "day_of_the_week_short": "pon",
             "day_of_the_week_long": "ponedjeljak",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vigil_mass": false,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "LENT",

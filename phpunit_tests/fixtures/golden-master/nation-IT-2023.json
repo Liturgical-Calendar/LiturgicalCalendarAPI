@@ -5226,42 +5226,8 @@
             "liturgical_year": "ANNO A",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": false,
+            "has_vesper_ii": true,
             "psalter_week": 4,
-            "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Quaresima"
-        },
-        {
-            "event_key": "StJoseph_vigil",
-            "name": "San Giuseppe Sposo della Beata Vergine Maria Messa della vigilia",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bianco"
-            ],
-            "grade": 6,
-            "grade_lcl": "SOLENNITÀ",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Proprio",
-            "type": "fixed",
-            "date": "2023-03-19T00:00:00+00:00",
-            "year": 2023,
-            "month": 3,
-            "month_short": "mar",
-            "month_long": "marzo",
-            "day": 19,
-            "day_of_the_week_iso8601": 7,
-            "day_of_the_week_short": "dom",
-            "day_of_the_week_long": "domenica",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230320",
-            "is_vigil_mass": true,
-            "is_vigil_for": "StJoseph",
-            "psalter_week": 0,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Quaresima"
         },
@@ -5293,8 +5259,8 @@
             "day_of_the_week_short": "lun",
             "day_of_the_week_long": "lunedì",
             "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230320",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vigil_mass": false,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "LENT",

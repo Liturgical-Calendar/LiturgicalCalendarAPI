@@ -5031,42 +5031,8 @@
             "liturgical_year": "ROK A",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": false,
+            "has_vesper_ii": true,
             "psalter_week": 4,
-            "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Wielki Post"
-        },
-        {
-            "event_key": "StJoseph_vigil",
-            "name": "Święty Józef, Oblubieniec Najświętszej Maryi Panny Msza wigilijna",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "biały"
-            ],
-            "grade": 6,
-            "grade_lcl": "UROCZYSTOŚĆ",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Właściwy",
-            "type": "fixed",
-            "date": "2023-03-19T00:00:00+00:00",
-            "year": 2023,
-            "month": 3,
-            "month_short": "mar",
-            "month_long": "marca",
-            "day": 19,
-            "day_of_the_week_iso8601": 7,
-            "day_of_the_week_short": "niedz.",
-            "day_of_the_week_long": "niedziela",
-            "liturgical_year": "ROK A",
-            "is_vigil_mass": true,
-            "is_vigil_for": "StJoseph",
-            "psalter_week": 0,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Wielki Post"
         },
@@ -5098,8 +5064,8 @@
             "day_of_the_week_short": "pon.",
             "day_of_the_week_long": "poniedziałek",
             "liturgical_year": "ROK A",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vigil_mass": false,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "LENT",
@@ -6377,38 +6343,6 @@
             "liturgical_season_lcl": "Wielkanoc"
         },
         {
-            "event_key": "StAdalbert_vigil",
-            "name": "Święty Wojciech, biskup i męczennik, główny patron Polski Msza wigilijna",
-            "color": [
-                "red"
-            ],
-            "color_lcl": [
-                "czerwony"
-            ],
-            "grade": 6,
-            "grade_lcl": "UROCZYSTOŚĆ",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "fixed",
-            "date": "2023-04-23T00:00:00+00:00",
-            "year": 2023,
-            "month": 4,
-            "month_short": "kwi",
-            "month_long": "kwietnia",
-            "day": 23,
-            "day_of_the_week_iso8601": 7,
-            "day_of_the_week_short": "niedz.",
-            "day_of_the_week_long": "niedziela",
-            "liturgical_year": "ROK A",
-            "is_vigil_mass": true,
-            "is_vigil_for": "StAdalbert",
-            "psalter_week": 0,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Wielkanoc"
-        },
-        {
             "event_key": "StAdalbert",
             "name": "Święty Wojciech, biskup i męczennik, główny patron Polski",
             "color": [
@@ -6434,8 +6368,8 @@
             "day_of_the_week_short": "pon.",
             "day_of_the_week_long": "poniedziałek",
             "liturgical_year": "ROK A",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vigil_mass": false,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "EASTER",
@@ -7060,38 +6994,6 @@
             "liturgical_season_lcl": "Wielkanoc"
         },
         {
-            "event_key": "StStanislaus_vigil",
-            "name": "Święty Stanisław, biskup i męczennik, główny patron Polski Msza wigilijna",
-            "color": [
-                "red"
-            ],
-            "color_lcl": [
-                "czerwony"
-            ],
-            "grade": 6,
-            "grade_lcl": "UROCZYSTOŚĆ",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "fixed",
-            "date": "2023-05-07T00:00:00+00:00",
-            "year": 2023,
-            "month": 5,
-            "month_short": "maj",
-            "month_long": "maja",
-            "day": 7,
-            "day_of_the_week_iso8601": 7,
-            "day_of_the_week_short": "niedz.",
-            "day_of_the_week_long": "niedziela",
-            "liturgical_year": "ROK A",
-            "is_vigil_mass": true,
-            "is_vigil_for": "StStanislaus",
-            "psalter_week": 0,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Wielkanoc"
-        },
-        {
             "event_key": "StStanislaus",
             "name": "Święty Stanisław, biskup i męczennik, główny patron Polski",
             "color": [
@@ -7117,8 +7019,8 @@
             "day_of_the_week_short": "pon.",
             "day_of_the_week_long": "poniedziałek",
             "liturgical_year": "ROK A",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vigil_mass": false,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "EASTER",
@@ -12851,38 +12753,6 @@
             "liturgical_season_lcl": "Okres zwykły"
         },
         {
-            "event_key": "OrdSunday21_vigil",
-            "name": "XXI Niedziela Zwykła Msza wigilijna",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "zielony"
-            ],
-            "grade": 5,
-            "grade_lcl": "ŚWIĘTO PAŃSKIE",
-            "grade_abbr": "Ś✝",
-            "grade_display": "",
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-08-26T00:00:00+00:00",
-            "year": 2023,
-            "month": 8,
-            "month_short": "sie",
-            "month_long": "sierpnia",
-            "day": 26,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "sob.",
-            "day_of_the_week_long": "sobota",
-            "liturgical_year": "ROK A",
-            "is_vigil_mass": true,
-            "is_vigil_for": "OrdSunday21",
-            "psalter_week": 1,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Okres zwykły"
-        },
-        {
             "event_key": "OrdSunday21",
             "name": "XXI Niedziela Zwykła",
             "color": [
@@ -12908,8 +12778,8 @@
             "day_of_the_week_short": "niedz.",
             "day_of_the_week_long": "niedziela",
             "liturgical_year": "ROK A",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vigil_mass": false,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 1,
             "liturgical_season": "ORDINARY_TIME",

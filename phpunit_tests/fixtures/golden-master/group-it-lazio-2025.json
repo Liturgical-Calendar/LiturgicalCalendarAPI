@@ -9992,39 +9992,6 @@
             "liturgical_season_lcl": "Tempo Ordinario"
         },
         {
-            "event_key": "StsPeterPaulAp_vigil",
-            "name": "Santi Pietro e Paolo, Apostoli Messa della vigilia",
-            "color": [
-                "red"
-            ],
-            "color_lcl": [
-                "rosso"
-            ],
-            "grade": 6,
-            "grade_lcl": "SOLENNITÀ",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Proprio",
-            "type": "fixed",
-            "date": "2025-06-28T00:00:00+00:00",
-            "year": 2025,
-            "month": 6,
-            "month_short": "giu",
-            "month_long": "giugno",
-            "day": 28,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "sab",
-            "day_of_the_week_long": "sabato",
-            "is_vigil_mass": true,
-            "is_vigil_for": "StsPeterPaulAp",
-            "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
             "event_key": "romamo_it_StsPeterPaulAp_vigil",
             "name": "[ Diocesi di Roma ] Santi Pietro e Paolo, Apostoli, Patroni della Chiesa romana Messa della vigilia",
             "color": [
@@ -10053,6 +10020,39 @@
             "day_of_the_week_long": "sabato",
             "is_vigil_mass": true,
             "is_vigil_for": "romamo_it_StsPeterPaulAp",
+            "psalter_week": 0,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Tempo Ordinario"
+        },
+        {
+            "event_key": "StsPeterPaulAp_vigil",
+            "name": "Santi Pietro e Paolo, Apostoli Messa della vigilia",
+            "color": [
+                "red"
+            ],
+            "color_lcl": [
+                "rosso"
+            ],
+            "grade": 6,
+            "grade_lcl": "SOLENNITÀ",
+            "grade_abbr": "S",
+            "grade_display": null,
+            "common": [
+                "Proper"
+            ],
+            "common_lcl": "Proprio",
+            "type": "fixed",
+            "date": "2025-06-28T00:00:00+00:00",
+            "year": 2025,
+            "month": 6,
+            "month_short": "giu",
+            "month_long": "giugno",
+            "day": 28,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "sab",
+            "day_of_the_week_long": "sabato",
+            "is_vigil_mass": true,
+            "is_vigil_for": "StsPeterPaulAp",
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempo Ordinario"
@@ -16797,40 +16797,6 @@
             "liturgical_season_lcl": "Tempo Ordinario"
         },
         {
-            "event_key": "romamo_it_DedicationLateran_vigil",
-            "name": "[ Diocesi di Roma ] Dedicazione della Basilica lateranense Messa della vigilia",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bianco"
-            ],
-            "grade": 5,
-            "grade_lcl": "FESTA DEL SIGNORE",
-            "grade_abbr": "F✝",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Proprio",
-            "type": "fixed",
-            "date": "2025-11-08T00:00:00+00:00",
-            "year": 2025,
-            "month": 11,
-            "month_short": "nov",
-            "month_long": "novembre",
-            "day": 8,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "sab",
-            "day_of_the_week_long": "sabato",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20251109",
-            "is_vigil_mass": true,
-            "is_vigil_for": "romamo_it_DedicationLateran",
-            "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
             "event_key": "DedicationLateran_vigil",
             "name": "Dedicazione della Basilica lateranense Messa della vigilia",
             "color": [
@@ -16860,6 +16826,40 @@
             "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20251109",
             "is_vigil_mass": true,
             "is_vigil_for": "DedicationLateran",
+            "psalter_week": 0,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Tempo Ordinario"
+        },
+        {
+            "event_key": "romamo_it_DedicationLateran_vigil",
+            "name": "[ Diocesi di Roma ] Dedicazione della Basilica lateranense Messa della vigilia",
+            "color": [
+                "white"
+            ],
+            "color_lcl": [
+                "bianco"
+            ],
+            "grade": 5,
+            "grade_lcl": "FESTA DEL SIGNORE",
+            "grade_abbr": "F✝",
+            "grade_display": null,
+            "common": [
+                "Proper"
+            ],
+            "common_lcl": "Proprio",
+            "type": "fixed",
+            "date": "2025-11-08T00:00:00+00:00",
+            "year": 2025,
+            "month": 11,
+            "month_short": "nov",
+            "month_long": "novembre",
+            "day": 8,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "sab",
+            "day_of_the_week_long": "sabato",
+            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20251109",
+            "is_vigil_mass": true,
+            "is_vigil_for": "romamo_it_DedicationLateran",
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempo Ordinario"

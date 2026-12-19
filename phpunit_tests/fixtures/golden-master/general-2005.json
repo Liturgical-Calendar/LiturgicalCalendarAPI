@@ -5605,41 +5605,8 @@
             "liturgical_year": "ANNUM A",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": false,
+            "has_vesper_ii": true,
             "psalter_week": 2,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
-        },
-        {
-            "event_key": "Annunciation_vigil",
-            "name": "In Annuntiatione Domini Missa in Vigilia",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "albus"
-            ],
-            "grade": 6,
-            "grade_lcl": "SOLLEMNITAS",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Proprio",
-            "type": "fixed",
-            "date": "2005-04-03T00:00:00+00:00",
-            "year": 2005,
-            "month": 4,
-            "month_short": "Apr.",
-            "month_long": "Aprilis",
-            "day": 3,
-            "day_of_the_week_iso8601": 7,
-            "day_of_the_week_short": "Dom.",
-            "day_of_the_week_long": "Dominica",
-            "is_vigil_mass": true,
-            "is_vigil_for": "Annunciation",
-            "psalter_week": 0,
             "liturgical_season": "EASTER",
             "liturgical_season_lcl": "Tempus Paschale"
         },
@@ -5670,8 +5637,8 @@
             "day_of_the_week_iso8601": 1,
             "day_of_the_week_short": "Fer. II",
             "day_of_the_week_long": "Feria II",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vigil_mass": false,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "EASTER",
