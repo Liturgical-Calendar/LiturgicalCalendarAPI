@@ -5,6 +5,7 @@ namespace LiturgicalCalendar\Api\Models\RegionalData;
 use LiturgicalCalendar\Api\Enum\Ascension;
 use LiturgicalCalendar\Api\Enum\CorpusChristi;
 use LiturgicalCalendar\Api\Enum\Epiphany;
+use LiturgicalCalendar\Api\Enum\ImpededSolemnityTransfer;
 use LiturgicalCalendar\Api\Enum\SundayTransfer;
 
 /**
@@ -24,6 +25,7 @@ use LiturgicalCalendar\Api\Enum\SundayTransfer;
  *      corpus_christi?:string,
  *      assumption?:string,
  *      all_saints?:string,
+ *      impeded_solemnity_transfer?:string,
  *      eternal_high_priest?:bool,
  *      holydays_of_obligation?:array<string,bool>
  * }
@@ -33,7 +35,7 @@ final class CalendarSettingsHistory
     /** The settings a diocesan calendar can set for itself. */
     public const array DIOCESAN_SETTINGS = ['epiphany', 'ascension', 'corpus_christi', 'assumption', 'all_saints'];
 
-    public const array NATIONAL_SETTINGS = [...self::DIOCESAN_SETTINGS, 'eternal_high_priest', 'holydays_of_obligation'];
+    public const array NATIONAL_SETTINGS = [...self::DIOCESAN_SETTINGS, 'impeded_solemnity_transfer', 'eternal_high_priest', 'holydays_of_obligation'];
 
     /** @param array<int,PartialCalendarSettings> $periods Past settings by the year they end, latest first. */
     private function __construct(private readonly array $periods)
@@ -111,6 +113,8 @@ final class CalendarSettingsHistory
                 $settings['corpus_christi'] = $value;
             } elseif (( $name === 'assumption' || $name === 'all_saints' ) && is_string($value) && SundayTransfer::tryFrom($value) !== null) {
                 $settings[$name] = $value;
+            } elseif ($name === 'impeded_solemnity_transfer' && is_string($value) && ImpededSolemnityTransfer::tryFrom($value) !== null) {
+                $settings['impeded_solemnity_transfer'] = $value;
             } elseif ($name === 'eternal_high_priest' && is_bool($value)) {
                 $settings['eternal_high_priest'] = $value;
             } elseif ($name === 'holydays_of_obligation' && ( is_array($value) || $value instanceof \stdClass )) {

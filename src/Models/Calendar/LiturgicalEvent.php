@@ -84,6 +84,15 @@ final class LiturgicalEvent implements \JsonSerializable
     public ?LitSeason $liturgical_season = null;
     public bool $holy_day_of_obligation  = false;
 
+    /**
+     * Whether the celebration is kept only in the churches it concerns, such as the anniversary of the dedication of
+     * churches whose date is unknown, or an observance offered beside the celebration of the day, such as the Mass of a
+     * civic holiday (Thanksgiving Day, Remembrance Day): it is shown in the calendar, but takes no part in precedence, so
+     * {@see LiturgicalEventCollection::addLiturgicalEvent()} files it in no ranked, Sunday or weekday bag.
+     * Serialized only when true.
+     */
+    public bool $only_where_applicable = false;
+
     /** The event's readings page on a bishops' conference site (#1074), set by CalendarHandler; null when no source covers the event. */
     public ?string $readings_source_url = null;
 
@@ -217,6 +226,7 @@ final class LiturgicalEvent implements \JsonSerializable
      * - liturgical_season: the liturgical season of the liturgical event, if applicable
      * - liturgical_season_lcl: the liturgical season of the liturgical event, translated according to the current locale
      * - holy_day_of_obligation: a boolean value of true indicating that the liturgical event is a holy day of obligation, if applicable
+     * - only_where_applicable: a boolean value of true indicating that the celebration is kept only in the churches it concerns, if applicable
      *
      * @return array{
      *      event_key: string,
@@ -253,7 +263,8 @@ final class LiturgicalEvent implements \JsonSerializable
      *      psalter_week?: ?int,
      *      liturgical_season?: ?string,
      *      liturgical_season_lcl?: string,
-     *      holy_day_of_obligation?: bool
+     *      holy_day_of_obligation?: bool,
+     *      only_where_applicable?: true
      * }
      */
     public function jsonSerialize(): array
@@ -351,6 +362,10 @@ final class LiturgicalEvent implements \JsonSerializable
             $returnArr['holy_day_of_obligation'] = true;
         }
 
+        if ($this->only_where_applicable) {
+            $returnArr['only_where_applicable'] = true;
+        }
+
         return $returnArr;
     }
 
@@ -409,6 +424,9 @@ final class LiturgicalEvent implements \JsonSerializable
      * - is_bvm: whether the liturgical event is a celebration of the Blessed Virgin Mary, as a boolean, if the source object
      *   declares the property (e.g. PropriumDeTemporeEvent, PropriumDeSanctisEvent). If not provided (property absent) or null,
      *   defaults to null. Internal precedence input only; never serialized.
+     * - only_where_applicable: whether the celebration is kept only in the churches it concerns, as a boolean; carried
+     *   over from a national or wider-region createNew row (LitCalItemCreateNewFixed, LitCalItemCreateNewMobile) only.
+     *   Defaults to false.
      *
      * @param \stdClass|LitCalItemCreateNewFixed|LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewFixed|DiocesanLitCalItemCreateNewMobile|DecreeItemCreateNewFixed|DecreeItemCreateNewMobile|PropriumDeTemporeEvent|PropriumDeSanctisEvent $obj
      * @return LiturgicalEvent A new LiturgicalEvent object.
@@ -592,6 +610,12 @@ final class LiturgicalEvent implements \JsonSerializable
                 throw new \Exception('Invalid object provided to create LiturgicalEvent: is_bvm is not a boolean or null');
             }
             $litEvent->is_bvm = $obj->is_bvm;
+        }
+
+        // Carry over `only_where_applicable` from a national or wider-region createNew row. The diocesan rows read the
+        // property too, but the diocesan calendar does not act on it yet, so it is not carried over from them.
+        if ($obj instanceof LitCalItemCreateNewFixed || $obj instanceof LitCalItemCreateNewMobile) {
+            $litEvent->only_where_applicable = $obj->only_where_applicable;
         }
 
         return $litEvent;

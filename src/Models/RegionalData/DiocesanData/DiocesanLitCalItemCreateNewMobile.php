@@ -30,15 +30,22 @@ final class DiocesanLitCalItemCreateNewMobile extends LiturgicalEventData
     public private(set) DateTime $date;
 
     /**
+     * Whether the celebration is kept only in the churches it concerns. Read from the source row so that it is not lost,
+     * but the diocesan calendar does not act on it yet: see LiturgicalEvent::fromObject().
+     */
+    public readonly bool $only_where_applicable;
+
+    /**
      * @param string $event_key The key of the liturgical event.
      * @param string|RelativeLiturgicalDate $strtotime A strtotime string or an object representing a RelativeLiturgicalDate.
      * @param LitColor[] $color An array of LitColor enum cases.
      * @param LitGrade $grade The liturgical grade of the event.
      * @param LitCommons $common The liturgical commons of the event.
+     * @param bool $only_where_applicable Whether the celebration is kept only in the churches it concerns.
      *
      * @throws \ValueError if the required properties are not present in the stdClass object or if the properties have invalid types.
      */
-    private function __construct(string $event_key, string|RelativeLiturgicalDate $strtotime, array $color, LitGrade $grade, LitCommons $common)
+    private function __construct(string $event_key, string|RelativeLiturgicalDate $strtotime, array $color, LitGrade $grade, LitCommons $common, bool $only_where_applicable = false)
     {
 
         if (0 === count($color)) {
@@ -57,6 +64,8 @@ final class DiocesanLitCalItemCreateNewMobile extends LiturgicalEventData
         $this->grade     = $grade;
         $this->common    = $common;
         $this->type      = LitEventType::MOBILE;
+
+        $this->only_where_applicable = $only_where_applicable;
     }
 
     /**
@@ -105,7 +114,7 @@ final class DiocesanLitCalItemCreateNewMobile extends LiturgicalEventData
      * - grade (integer): the liturgical grade of the event
      * - common (array): the liturgical common of the event, as an array of strings
      *
-     * @param \stdClass&object{event_key:string,strtotime:string|StrToTime,color:string[],grade:int,common:string[]} $data The stdClass object containing the properties of the class.
+     * @param \stdClass&object{event_key:string,strtotime:string|StrToTime,color:string[],grade:int,common:string[],only_where_applicable?:bool} $data The stdClass object containing the properties of the class.
      * @return static The newly created instance.
      * @throws \ValueError if the required properties are not present in the stdClass object or if the properties have invalid types.
      */
@@ -143,7 +152,8 @@ final class DiocesanLitCalItemCreateNewMobile extends LiturgicalEventData
                 $data->color
             ),
             $grade,
-            $commons
+            $commons,
+            static::onlyWhereApplicableFrom(property_exists($data, 'only_where_applicable'), $data->only_where_applicable ?? null)
         );
     }
 
@@ -157,7 +167,7 @@ final class DiocesanLitCalItemCreateNewMobile extends LiturgicalEventData
      * - grade (integer): The liturgical grade of the event.
      * - common (array): The liturgical common of the event, as an array of strings.
      *
-     * @param array{event_key:string,strtotime:string|array{day_of_the_week:string,relative_time:string,event_key:string},color:string[],grade:int,common:string[]} $data The associative array containing the properties of the class.
+     * @param array{event_key:string,strtotime:string|array{day_of_the_week:string,relative_time:string,event_key:string},color:string[],grade:int,common:string[],only_where_applicable?:bool} $data The associative array containing the properties of the class.
      * @return static The newly created instance.
      * @throws \ValueError if the required keys are not present in the array or have invalid values.
      */
@@ -195,7 +205,8 @@ final class DiocesanLitCalItemCreateNewMobile extends LiturgicalEventData
                 $data['color']
             ),
             $grade,
-            $commons
+            $commons,
+            static::onlyWhereApplicableFrom(array_key_exists('only_where_applicable', $data), $data['only_where_applicable'] ?? null)
         );
     }
 }

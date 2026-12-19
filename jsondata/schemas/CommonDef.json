@@ -647,6 +647,15 @@
                 "SUNDAY_AFTER"
             ]
         },
+        "ImpededSolemnityTransfer": {
+            "type": "string",
+            "title": "Impeded Solemnity Transfer",
+            "description": "where a national calendar transfers its proper solemnity that falls on a Sunday of Advent, Lent or Easter, other than Palm Sunday and Easter Sunday (General Norms for the Liturgical Year and the Calendar, n. 5): to the Monday after (`MONDAY_AFTER`) or to the Saturday before (`SATURDAY_BEFORE`), when that day is free of the celebrations of nn. 1-8 of the Table of Liturgical Days. `MONDAY_AFTER` when not given",
+            "enum": [
+                "MONDAY_AFTER",
+                "SATURDAY_BEFORE"
+            ]
+        },
         "Ascension": {
             "type": "string",
             "title": "Ascension",
@@ -743,6 +752,9 @@
                     "all_saints": {
                         "$ref": "#/definitions/SundayTransfer"
                     },
+                    "impeded_solemnity_transfer": {
+                        "$ref": "#/definitions/ImpededSolemnityTransfer"
+                    },
                     "eternal_high_priest": {
                         "$ref": "#/definitions/EternalHighPriest"
                     },
@@ -816,6 +828,9 @@
                 },
                 "all_saints": {
                     "$ref": "#/definitions/SundayTransfer"
+                },
+                "impeded_solemnity_transfer": {
+                    "$ref": "#/definitions/ImpededSolemnityTransfer"
                 },
                 "eternal_high_priest": {
                     "$ref": "#/definitions/EternalHighPriest"

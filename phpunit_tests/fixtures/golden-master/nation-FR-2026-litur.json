@@ -8139,36 +8139,6 @@
             "liturgical_season_lcl": "Temps ordinaire"
         },
         {
-            "event_key": "OrdWeekday8Saturday",
-            "name": "Samedi de la Huitième Semaine du Temps Ordinaire",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "vert"
-            ],
-            "grade": 0,
-            "grade_lcl": "jour de la semaine",
-            "grade_abbr": "js",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2026-05-30T00:00:00+00:00",
-            "year": 2026,
-            "month": 5,
-            "month_short": "mai",
-            "month_long": "mai",
-            "day": 30,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "sam.",
-            "day_of_the_week_long": "samedi",
-            "liturgical_year": "ANNÉE II",
-            "psalter_week": 4,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Temps ordinaire"
-        },
-        {
             "event_key": "StJoanOfArc",
             "name": "Sainte Jeanne d'Arc, vierge, patronne secondaire de la France",
             "color": [
@@ -11001,36 +10971,6 @@
             "liturgical_season_lcl": "Temps ordinaire"
         },
         {
-            "event_key": "OrdWeekday16Thursday",
-            "name": "Jeudi de la Seizième Semaine du Temps Ordinaire",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "vert"
-            ],
-            "grade": 0,
-            "grade_lcl": "jour de la semaine",
-            "grade_abbr": "js",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2026-07-23T00:00:00+00:00",
-            "year": 2026,
-            "month": 7,
-            "month_short": "juil.",
-            "month_long": "juillet",
-            "day": 23,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "jeu.",
-            "day_of_the_week_long": "jeudi",
-            "liturgical_year": "ANNÉE II",
-            "psalter_week": 4,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Temps ordinaire"
-        },
-        {
             "event_key": "StBridget",
             "name": "Sainte Brigitte, religieuse, patronne de l'Europe",
             "color": [
@@ -11779,41 +11719,6 @@
             "liturgical_season_lcl": "Temps ordinaire"
         },
         {
-            "event_key": "StEdithStein_vigil",
-            "name": "Sainte Thérèse-Bénédicte de la Croix, vierge et martyre, patronne de l'Europe Messe de la Veille",
-            "color": [
-                "white",
-                "red"
-            ],
-            "color_lcl": [
-                "blanc",
-                "rouge"
-            ],
-            "grade": 4,
-            "grade_lcl": "FÊTE",
-            "grade_abbr": "F",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Propre",
-            "type": "fixed",
-            "date": "2026-08-08T00:00:00+00:00",
-            "year": 2026,
-            "month": 8,
-            "month_short": "août",
-            "month_long": "août",
-            "day": 8,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "sam.",
-            "day_of_the_week_long": "samedi",
-            "is_vigil_mass": true,
-            "is_vigil_for": "StEdithStein",
-            "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Temps ordinaire"
-        },
-        {
             "event_key": "OrdSunday19_vigil",
             "name": "19ème dimanche du temps ordinaire Messe de la Veille",
             "color": [
@@ -11842,42 +11747,6 @@
             "is_vigil_mass": true,
             "is_vigil_for": "OrdSunday19",
             "psalter_week": 3,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Temps ordinaire"
-        },
-        {
-            "event_key": "StEdithStein",
-            "name": "Sainte Thérèse-Bénédicte de la Croix, vierge et martyre, patronne de l'Europe",
-            "color": [
-                "white",
-                "red"
-            ],
-            "color_lcl": [
-                "blanc",
-                "rouge"
-            ],
-            "grade": 4,
-            "grade_lcl": "FÊTE",
-            "grade_abbr": "F",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Propre",
-            "type": "fixed",
-            "date": "2026-08-09T00:00:00+00:00",
-            "year": 2026,
-            "month": 8,
-            "month_short": "août",
-            "month_long": "août",
-            "day": 9,
-            "day_of_the_week_iso8601": 7,
-            "day_of_the_week_short": "dim.",
-            "day_of_the_week_long": "dimanche",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
-            "has_vesper_ii": true,
-            "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Temps ordinaire"
         },
@@ -12547,36 +12416,6 @@
             "day_of_the_week_short": "lun.",
             "day_of_the_week_long": "lundi",
             "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Temps ordinaire"
-        },
-        {
-            "event_key": "OrdWeekday21Tuesday",
-            "name": "Mardi de la Vingt-et-unième Semaine du Temps Ordinaire",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "vert"
-            ],
-            "grade": 0,
-            "grade_lcl": "jour de la semaine",
-            "grade_abbr": "js",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2026-08-25T00:00:00+00:00",
-            "year": 2026,
-            "month": 8,
-            "month_short": "août",
-            "month_long": "août",
-            "day": 25,
-            "day_of_the_week_iso8601": 2,
-            "day_of_the_week_short": "mar.",
-            "day_of_the_week_long": "mardi",
-            "liturgical_year": "ANNÉE II",
-            "psalter_week": 1,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Temps ordinaire"
         },
@@ -15746,12 +15585,12 @@
             "day_of_the_week_iso8601": 6,
             "day_of_the_week_short": "sam.",
             "day_of_the_week_long": "samedi",
-            "liturgical_year": "ANNÉE A",
             "is_vigil_mass": true,
             "is_vigil_for": "DedicationUnknown",
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Temps ordinaire"
+            "liturgical_season_lcl": "Temps ordinaire",
+            "only_where_applicable": true
         },
         {
             "event_key": "OrdSunday30_vigil",
@@ -15845,13 +15684,13 @@
             "day_of_the_week_iso8601": 7,
             "day_of_the_week_short": "dim.",
             "day_of_the_week_long": "dimanche",
-            "liturgical_year": "ANNÉE A",
             "has_vigil_mass": true,
             "has_vesper_i": true,
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Temps ordinaire"
+            "liturgical_season_lcl": "Temps ordinaire",
+            "only_where_applicable": true
         },
         {
             "event_key": "OrdWeekday30Monday",
@@ -17796,12 +17635,6 @@
                 "date": "2026-11-02T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
-            },
-            {
-                "event_key": "DedicationUnknown",
-                "date": "2026-10-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
             }
         ],
         "solemnities_keys": [
@@ -17852,8 +17685,7 @@
             "StsPeterPaulAp",
             "Assumption",
             "AllSaints",
-            "AllSouls",
-            "DedicationUnknown"
+            "AllSouls"
         ],
         "feasts_lord": [
             {
@@ -18186,12 +18018,6 @@
                 "date": "2026-04-29T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
-            },
-            {
-                "event_key": "StEdithStein",
-                "date": "2026-08-09T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
             }
         ],
         "feasts_keys": [
@@ -18210,8 +18036,7 @@
             "StBenedict",
             "StsCyrilMethodius",
             "StBridget",
-            "StCatherineSiena",
-            "StEdithStein"
+            "StCatherineSiena"
         ],
         "memorials": [
             {
@@ -18583,30 +18408,6 @@
         ],
         "suppressed_events": [
             {
-                "event_key": "StMarkEvangelist",
-                "date": "2025-04-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StLawrenceDeacon",
-                "date": "2025-08-10T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StBartholomewAp",
-                "date": "2025-08-24T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StMatthewEvangelist",
-                "date": "2025-09-21T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StAndrewAp",
                 "date": "2025-11-30T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18615,24 +18416,6 @@
             {
                 "event_key": "HolyInnocents",
                 "date": "2025-12-28T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsTimothyTitus",
-                "date": "2025-01-26T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StPolycarp",
-                "date": "2025-02-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJustinMartyr",
-                "date": "2025-06-01T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -18661,164 +18444,8 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StFrancesRome",
-                "date": "2025-03-09T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StTuribius",
-                "date": "2025-03-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StMartinPope",
-                "date": "2025-04-13T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAnselm",
-                "date": "2025-04-21T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StGeorge",
-                "date": "2025-04-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StFidelisSigmaringen",
-                "date": "2025-04-24T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJohnIPope",
-                "date": "2025-05-18T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StBedeVenerable",
-                "date": "2026-05-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StGregoryVII",
-                "date": "2026-05-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StMaryMagdalenePazzi",
-                "date": "2026-05-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StEphrem",
-                "date": "2025-06-09T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StPaulinusNola",
-                "date": "2025-06-22T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsJohnFisherThomasMore",
-                "date": "2025-06-22T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StCyrilAlexandria",
-                "date": "2025-06-27T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StMariaGoretti",
-                "date": "2025-07-06T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StHenry",
-                "date": "2025-07-13T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StWenceslaus",
-                "date": "2025-09-28T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsJeanBrebeuf",
-                "date": "2025-10-19T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StPaulCross",
-                "date": "2025-10-19T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StMargaretScotland",
-                "date": "2025-11-16T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StGertrudeGreat",
-                "date": "2025-11-16T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StClementIPope",
-                "date": "2025-11-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StColumban",
-                "date": "2025-11-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StPeterCanisius",
                 "date": "2025-12-21T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAdalbert",
-                "date": "2025-04-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StApollinaris",
-                "date": "2025-07-20T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsLawrenceRuiz",
-                "date": "2025-09-28T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -18855,12 +18482,6 @@
             {
                 "event_key": "StLukeEvangelist",
                 "date": "2026-10-18T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJohnEvangelist",
-                "date": "2026-12-27T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -18919,30 +18540,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "AdventWeekday1Thursday",
-                "date": "2026-12-03T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AdventWeekday2Monday",
-                "date": "2026-12-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StLucySyracuse",
-                "date": "2026-12-13T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AdventWeekday3Monday",
-                "date": "2026-12-14T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StAndrewKimTaegon",
                 "date": "2026-09-20T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18979,6 +18576,24 @@
                 "timezone": "UTC"
             },
             {
+                "event_key": "StBedeVenerable",
+                "date": "2026-05-25T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StGregoryVII",
+                "date": "2026-05-25T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StMaryMagdalenePazzi",
+                "date": "2026-05-25T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "StAnthonyZaccaria",
                 "date": "2026-07-05T00:00:00+00:00",
                 "timezone_type": 3,
@@ -19009,12 +18624,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StNicholas",
-                "date": "2026-12-06T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StJosephineBakhita",
                 "date": "2026-02-08T00:00:00+00:00",
                 "timezone_type": 3,
@@ -19031,56 +18640,40 @@
                 "date": "2026-08-09T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday8Saturday",
+                "date": "2026-05-30T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday16Thursday",
+                "date": "2026-07-23T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday21Tuesday",
+                "date": "2026-08-25T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "suppressed_events_keys": [
-            "StMarkEvangelist",
-            "StLawrenceDeacon",
-            "StBartholomewAp",
-            "StMatthewEvangelist",
             "StAndrewAp",
             "HolyInnocents",
-            "StsTimothyTitus",
-            "StPolycarp",
-            "StJustinMartyr",
             "AdventWeekday1Wednesday",
             "StAmbrose",
             "AdventWeekday2Saturday",
             "StJohnCross",
-            "StFrancesRome",
-            "StTuribius",
-            "StMartinPope",
-            "StAnselm",
-            "StGeorge",
-            "StFidelisSigmaringen",
-            "StJohnIPope",
-            "StBedeVenerable",
-            "StGregoryVII",
-            "StMaryMagdalenePazzi",
-            "StEphrem",
-            "StPaulinusNola",
-            "StsJohnFisherThomasMore",
-            "StCyrilAlexandria",
-            "StMariaGoretti",
-            "StHenry",
-            "StWenceslaus",
-            "StsJeanBrebeuf",
-            "StPaulCross",
-            "StMargaretScotland",
-            "StGertrudeGreat",
-            "StClementIPope",
-            "StColumban",
             "StPeterCanisius",
-            "StAdalbert",
-            "StApollinaris",
-            "StsLawrenceRuiz",
             "ConversionStPaul",
             "ChairStPeter",
             "StsPhilipJames",
             "StMatthiasAp",
             "Visitation",
             "StLukeEvangelist",
-            "StJohnEvangelist",
             "StJohnBaptistDeLaSalle",
             "StStanislaus",
             "StAloysiusGonzaga",
@@ -19090,25 +18683,26 @@
             "StVincentDePaul",
             "StFrancisAssisi",
             "StCecilia",
-            "AdventWeekday1Thursday",
-            "AdventWeekday2Monday",
-            "StLucySyracuse",
-            "AdventWeekday3Monday",
             "StAndrewKimTaegon",
             "StJeromeEmiliani",
             "StJohnGod",
             "StFrancisPaola",
             "StIsidore",
             "StVincentFerrer",
+            "StBedeVenerable",
+            "StGregoryVII",
+            "StMaryMagdalenePazzi",
             "StAnthonyZaccaria",
             "StEusebius",
             "StStephenHungary",
             "StRoseLima",
             "StAlbertGreat",
-            "StNicholas",
             "StJosephineBakhita",
             "StPeterJulianEymard",
-            "StEdithStein"
+            "StEdithStein",
+            "OrdWeekday8Saturday",
+            "OrdWeekday16Thursday",
+            "OrdWeekday21Tuesday"
         ],
         "reinstated_events": [],
         "reinstated_events_keys": []
@@ -19210,20 +18804,9 @@
         "'<i>Saint Irénée, évêque et martyr</i>' a été déclaré Docteur de l'Église depuis l'année 2022, applicable à l'année 2025 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2022/01/21/0048/00099.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>).",
         "Missels trouvés pour la région France : FR_2021.",
         "Impossible de trouver un fichier de données sanctorale pour Missel romain éd. 2021 approuvé par la Conférence des évêques de France",
-        "Le mémoire facultative 'Sainte Geneviève, vierge' a été ajouté le 3 janvier depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2025.",
-        "Le mémoire facultative 'Saint Remi, évêque' a été ajouté le 15 janvier depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2025.",
-        "Le mémoire facultative 'Sainte Bernadette Soubirous, vierge' a été ajouté le 18 février depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2025.",
-        "Le mémoire facultative 'Sainte Louise de Marillac' a été ajouté le 9 mai depuis l'année 2022 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2025.",
-        "Le mémoire facultative 'Saint Yves, prêtre' a été ajouté le 19 mai depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2025.",
-        "Le Mémoire 'Sainte Jeanne d'Arc, vierge, patronne secondaire de la France' a été ajouté le 30 mai depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2025.",
-        "Le mémoire facultative 'Saints Pothin, évêque, Blandine, vierge, et leurs compagnons, martyrs' a été ajouté le 2 juin depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2025.",
-        "Le mémoire facultative 'Sainte Clotilde' a été ajouté le 4 juin depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2025.",
         "Le grade de la mémoire facultative 'Saint Louis' a été changé en 'Mémoire' dans le calendrier national 'FR' depuis l'année 2022 (source unknown #handleNationalCalendarEvents), applicable à l'année 2025.",
         "Le mémoire facultative '<i>Saint Joseph de Calasanz, prêtre</i>' est transféré de 25 août à 26 août selon le Missel romain éd. 2021 approuvé par la Conférence des évêques de France, pour faire de la place à '<i>make way for Saint Louis, an obligatory memorial on August 25</i>' : applicable à l'année 2025.",
-        "Le mémoire facultative 'Saint Césaire d'Arles, évêque' a été ajouté le 26 août depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2025.",
-        "Le mémoire facultative 'Bienheureuse Vierge Marie de La Salette' a été ajouté le 19 septembre depuis l'année 2022 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2025.",
         "Le nom de Mémoire 'Sainte Thérèse de l'Enfant Jésus, vierge et docteur de l'Église' a été changé en 'Sainte Thérèse de l'Enfant-Jésus, vierge et docteur de l'Église, patronne secondaire de la France' dans le calendrier national 'FR' depuis l'année 1998, applicable à l'année 2025.",
-        "Le SOLENNITÉ 'Dédicace des églises consacrées dont on ne connaît pas la date de consécration' a été ajouté le <i>last sunday of october</i> depuis l'année 1972 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2025.",
         "'31ème dimanche du temps ordinaire' est supplanté par le SOLENNITÉ 'Tous les saints' en l'année 2026.",
         "'10ème dimanche du temps ordinaire' est supplanté par le <i>célébration qui prime sur les solennités</i> 'Le Saint-Sacrement du Corps et du Sang du Christ' en l'année 2026.",
         "Le FÊTE 'Conversion de Saint Paul, Apôtre', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 25 janvier, est supprimé par le Dimanche '3ème dimanche «du Temps Ordinaire»' en l'année 2026.",
@@ -19314,7 +18897,7 @@
         "'<i>Sainte Thérèse de l'Enfant-Jésus, vierge</i>' a été déclarée Docteur de l'Église depuis l'année 1998, applicable à l'année 2026 ( <a href=\"https://www.vatican.va/content/john-paul-ii/fr/apost_letters/1997/documents/hf_jp-ii_apl_19101997_divini-amoris.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a> ).",
         "Missels trouvés pour la région France : FR_2021.",
         "Impossible de trouver un fichier de données sanctorale pour Missel romain éd. 2021 approuvé par la Conférence des évêques de France",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> La FÊTE 'Sainte Thérèse-Bénédicte de la Croix, vierge et martyre, patronne de l'Europe', habituellement célébrée le 9 août, a été supprimée par le Dimanche '19ème dimanche du temps ordinaire' en l'année 2026, mais ayant été élevée à une fête patronale pour le calendrier FR, elle a été rétablie.",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> La FÊTE 'Sainte Thérèse-Bénédicte de la Croix, vierge et martyre, patronne de l'Europe', habituellement célébrée le 9 août, a été supprimée par le Dimanche '19ème dimanche du temps ordinaire' en l'année 2026, et bien qu'elle ait été élevée à une fête patronale pour le calendrier FR, elle n'a pas été rétablie.",
         "Le mémoire facultative 'Sainte Geneviève, vierge' a été ajouté le 3 janvier depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2026.",
         "Le mémoire facultative 'Saint Remi, évêque' a été ajouté le 15 janvier depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2026.",
         "L'mémoire facultative 'Sainte Bernadette Soubirous, vierge' n'a pas été ajouté au calendrier le 18 février car il est en conflit avec un événement liturgique existant dans l'année 2026.",
@@ -19328,6 +18911,9 @@
         "Le mémoire facultative 'Saint Césaire d'Arles, évêque' a été ajouté le 26 août depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2026.",
         "Le mémoire facultative 'Bienheureuse Vierge Marie de La Salette' a été ajouté le 19 septembre depuis l'année 2022 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2026.",
         "Le nom de Mémoire 'Sainte Thérèse de l'Enfant Jésus, vierge et docteur de l'Église' a été changé en 'Sainte Thérèse de l'Enfant-Jésus, vierge et docteur de l'Église, patronne secondaire de la France' dans le calendrier national 'FR' depuis l'année 1998, applicable à l'année 2026.",
-        "Le SOLENNITÉ 'Dédicace des églises consacrées dont on ne connaît pas la date de consécration' a été ajouté le <i>last sunday of october</i> depuis l'année 1972 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2026."
+        "Le SOLENNITÉ 'Dédicace des églises consacrées dont on ne connaît pas la date de consécration' a été ajouté le <i>last sunday of october</i> depuis l'année 1972 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2026.",
+        "Le jour de la semaine '<i>Samedi de la Huitième Semaine du Temps Ordinaire</i>' est supplanté par le Mémoire '<i>Sainte Jeanne d'Arc, vierge, patronne secondaire de la France</i>' en l'année 2026.",
+        "Le jour de la semaine '<i>Jeudi de la Seizième Semaine du Temps Ordinaire</i>' est supplanté par le FÊTE '<i>Sainte Brigitte, religieuse, patronne de l'Europe</i>' en l'année 2026.",
+        "Le jour de la semaine '<i>Mardi de la Vingt-et-unième Semaine du Temps Ordinaire</i>' est supplanté par le Mémoire '<i>Saint Louis</i>' en l'année 2026."
     ]
 }

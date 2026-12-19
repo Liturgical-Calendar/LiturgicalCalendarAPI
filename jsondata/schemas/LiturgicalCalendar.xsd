@@ -126,6 +126,12 @@
                     <xs:element name="MonthLong" type="xs:string" />
                     <xs:element name="MonthShort" type="xs:string" />
                     <xs:element name="Name" type="xs:string" />
+                    <!--
+                      Serialized only when true by LiturgicalEvent::jsonSerialize():
+                      a celebration kept only in the churches it concerns, or an observance
+                      offered beside the celebration of the day (a civic holiday's Mass).
+                    -->
+                    <xs:element name="OnlyWhereApplicable" minOccurs="0" type="xs:boolean" />
                     <xs:element name="PsalterWeek" minOccurs="0">
                       <xs:simpleType>
                         <xs:restriction base="xs:byte">
@@ -208,6 +214,14 @@
                   <xs:restriction base="xs:string">
                     <xs:enumeration value="FIXED_DATE" />
                     <xs:enumeration value="SUNDAY_AFTER" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ImpededSolemnityTransfer" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:enumeration value="MONDAY_AFTER" />
+                    <xs:enumeration value="SATURDAY_BEFORE" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>

@@ -14,7 +14,10 @@ use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
  *
  * Memorials of the General Roman Calendar are created before a national calendar is applied, so a national celebration
  * on their day used to leave them in place: the Martyrs of Gorcum (NL, 9 July) sat beside St Augustine Zhao Rong
- * and companions, and the Dedication of churches whose date is unknown (CA, 22 October until 2024) beside St John Paul II.
+ * and companions.
+ *
+ * A celebration kept only where it applies is the exception: the Dedication of churches whose date is unknown
+ * (CA, 22 October until 2024) is observed only in the churches it concerns, so St John Paul II keeps his day.
  */
 final class CalendarNationalFeastImpedesMemorialsTest extends AbstractHandlerTestCase
 {
@@ -100,13 +103,15 @@ final class CalendarNationalFeastImpedesMemorialsTest extends AbstractHandlerTes
         self::assertNotContains('StAugustineZhaoRong', self::eventKeysOn($litcal, '2026-07-09'));
     }
 
-    public function testDedicationOfChurchesWhoseDateIsUnknownImpedesStJohnPaulII(): void
+    public function testDedicationOfChurchesWhoseDateIsUnknownLeavesStJohnPaulII(): void
     {
-        $litcal = $this->litcalForNation('CA', 2024);
+        $litcal     = $this->litcalForNation('CA', 2024);
+        $dedication = self::eventWithKey($litcal, 'DedicationUnknown');
 
-        self::assertSame(LitGrade::SOLEMNITY->value, self::eventWithKey($litcal, 'DedicationUnknown')['grade']);
+        self::assertSame(LitGrade::SOLEMNITY->value, $dedication['grade']);
+        self::assertTrue($dedication['only_where_applicable'] ?? null);
         self::assertContains('DedicationUnknown', self::eventKeysOn($litcal, '2024-10-22'));
-        self::assertNotContains('StJohnPaulII', self::eventKeysOn($litcal, '2024-10-22'));
+        self::assertContains('StJohnPaulII', self::eventKeysOn($litcal, '2024-10-22'));
     }
 
     public function testMemorialKeepsItsDayInTheNationalCalendarWithoutTheFeast(): void

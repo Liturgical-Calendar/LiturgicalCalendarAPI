@@ -619,6 +619,11 @@
                 "is_aliturgical": {
                     "type": "boolean",
                     "description": "True if the event is aliturgical (no Mass celebrated), e.g. the aliturgical Fridays of Ambrosian Lent."
+                },
+                "only_where_applicable": {
+                    "const": true,
+                    "title": "Only where applicable",
+                    "description": "Celebrated only in the churches it concerns, such as the anniversary of the dedication of churches whose date is unknown, or an observance offered beside the celebration of the day, such as the Mass of a civic holiday (Thanksgiving Day, Remembrance Day): in either case shown in the calendar but takes no part in precedence. The property will only exist and will be true for such a celebration, and for its vigil Mass; otherwise the property will be absent."
                 }
             },
             "required": [
@@ -840,6 +845,11 @@
                 "is_aliturgical": {
                     "type": "boolean",
                     "description": "True if the event is aliturgical (no Mass celebrated), e.g. the aliturgical Fridays of Ambrosian Lent."
+                },
+                "only_where_applicable": {
+                    "const": true,
+                    "title": "Only where applicable",
+                    "description": "Celebrated only in the churches it concerns, such as the anniversary of the dedication of churches whose date is unknown, or an observance offered beside the celebration of the day, such as the Mass of a civic holiday (Thanksgiving Day, Remembrance Day): in either case shown in the calendar but takes no part in precedence. The property will only exist and will be true for such a celebration, and for its vigil Mass; otherwise the property will be absent."
                 }
             },
             "required": [
@@ -961,6 +971,9 @@
                 "all_saints": {
                     "$ref": "./CommonDef.json#/definitions/SundayTransfer"
                 },
+                "impeded_solemnity_transfer": {
+                    "$ref": "./CommonDef.json#/definitions/ImpededSolemnityTransfer"
+                },
                 "locale": {
                     "$ref": "./CommonDef.json#/definitions/Locale"
                 },
@@ -1030,6 +1043,9 @@
                 },
                 "all_saints": {
                     "$ref": "./CommonDef.json#/definitions/SundayTransfer"
+                },
+                "impeded_solemnity_transfer": {
+                    "$ref": "./CommonDef.json#/definitions/ImpededSolemnityTransfer"
                 },
                 "locale": {
                     "$ref": "./CommonDef.json#/definitions/Locale"
@@ -1104,6 +1120,9 @@
                 },
                 "all_saints": {
                     "$ref": "./CommonDef.json#/definitions/SundayTransfer"
+                },
+                "impeded_solemnity_transfer": {
+                    "$ref": "./CommonDef.json#/definitions/ImpededSolemnityTransfer"
                 },
                 "locale": {
                     "$ref": "./CommonDef.json#/definitions/Locale"
