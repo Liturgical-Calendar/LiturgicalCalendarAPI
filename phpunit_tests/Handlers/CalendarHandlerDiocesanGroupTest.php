@@ -399,15 +399,20 @@ final class CalendarHandlerDiocesanGroupTest extends AbstractHandlerTestCase
 
     /**
      * Rome's lectionary gives the anniversary of the dedication of its own church readings of its own: a Solemnity of
-     * the Common of the Dedication of a Church takes them, alone and as a member of the group, before the Common's.
+     * the Common of the Dedication of a Church takes them, alone and as a member of the group, before the Common's, and
+     * like every celebration of the Sanctorale it has no festive cycle.
      */
     public function testADiocesanSolemnityTakesItsOwnReadingsBeforeTheCommons(): void
     {
         foreach ([['diocese', 'romamo_it', '2025'], ['group', 'it-lazio', '2025']] as $path) {
-            $readings = $this->calendar($path)['events']['romamo_it_AnniversarioDedicazionePropriaChiesa']['readings'] ?? null;
+            $events   = $this->calendar($path)['events'];
+            $readings = $events['romamo_it_AnniversarioDedicazionePropriaChiesa']['readings'] ?? null;
             self::assertIsArray($readings, $path[0]);
             self::assertSame('Giovanni 4, 19-24', $readings['gospel'] ?? null, $path[0]);
+            // A celebration of the Sanctorale follows no festive cycle, as the national ones do not
+            self::assertArrayNotHasKey('liturgical_year', $events['romamo_it_AnniversarioDedicazionePropriaChiesa'], $path[0]);
         }
+        self::assertArrayNotHasKey('liturgical_year', $this->calendar(['group', 'it-lazio', '2025'])['events']['romamo_it_StsPeterPaulAp']);
     }
 
     /**

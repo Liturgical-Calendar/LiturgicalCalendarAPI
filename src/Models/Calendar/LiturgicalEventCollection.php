@@ -1574,12 +1574,16 @@ final class LiturgicalEventCollection
             return;
         }
 
-        // A diocesan event (its key carries the diocese id) takes the path below whether or not its readings are kept
-        // under that key, as the members of a group keep theirs: its row then reads as it would for the diocese alone.
-        if (self::$lectionary->hasSanctoraleReadings($litEvent->event_key) && 0 === preg_match('/^[a-z]{6}_[a-z]{2}_/', $litEvent->event_key)) {
+        // A diocesan event (its key carries the diocese id) finds its readings under the bare key when the diocese is
+        // requested alone, under the prefixed key when it is a member of a group: either way it reads as a celebration
+        // of the Sanctorale, with no festive cycle, as it would for the diocese alone.
+        $sanctoraleKey = 0 === preg_match('/^[a-z]{6}_[a-z]{2}_/', $litEvent->event_key)
+            ? ( self::$lectionary->hasSanctoraleReadings($litEvent->event_key) ? $litEvent->event_key : null )
+            : self::diocesanSanctoraleKey($litEvent->event_key);
+        if (null !== $sanctoraleKey) {
             // If the event is from the Sanctorale (this includes national and diocesan created events),
             // we get the readings from the Sanctorale
-            $readings = $this->sanctoraleReadingsFor($litEvent->event_key, $litEvent);
+            $readings = $this->sanctoraleReadingsFor($sanctoraleKey, $litEvent);
 
             if (self::dateIsNotSunday($litEvent->date) && $litEvent->grade === LitGrade::FEAST_LORD && $readings instanceof ReadingsFestive) {
                 // When Feasts of the Lord fall on weekdays, the Festive readings are reduced to Ferial readings
@@ -1613,7 +1617,11 @@ final class LiturgicalEventCollection
         // Christmas, Mother of God, Second Sunday of Christmas, Epiphany, Ash Wednesday.
         // These liturgical events have the same readings every year and do not follow a cycle,
         // so the liturgical cycle should not be set / displayed on the final event output
-        if (false === in_array($litEvent->event_key, ['Christmas', 'MaryMotherOfGod', 'Christmas2', 'Epiphany', 'AshWednesday'])) {
+        // A diocesan celebration (its key carries the diocese id) is of the Sanctorale: it follows no cycle either
+        if (
+            false === in_array($litEvent->event_key, ['Christmas', 'MaryMotherOfGod', 'Christmas2', 'Epiphany', 'AshWednesday'])
+            && 0 === preg_match('/^[a-z]{6}_[a-z]{2}_/', $litEvent->event_key)
+        ) {
             $litEvent->liturgical_year = $this->T['YEAR'] . ' ' . $festiveCycle;
         }
 
