@@ -10,7 +10,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-19 00:35+0000\n"
 "PO-Revision-Date: 2026-12-19 03:49+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Hungarian <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/hu/>\n"
 "Language: hu\n"
@@ -1340,7 +1340,7 @@ msgstr ""
 
 #: src/Handlers/CalendarHandler.php:4388
 msgid "the preceding Saturday"
-msgstr "az ezt megelőző szombat"
+msgstr "a megelőző szombat"
 
 #. translators:
 #.  1. Name of the impeded Solemnity
@@ -1571,7 +1571,9 @@ msgstr "Nem találtunk szentektári fájlt %s-hez"
 msgid ""
 "The %1$s '%2$s' is omitted in the year %3$d, because it falls on the Sunday "
 "'%4$s'."
-msgstr "A(z) %1$s „%2$s” kimarad a(z)%3$d évben, mert a vasárnapra esik „%4$s”."
+msgstr ""
+"A(z) %3$d. évben elmarad '%2$s' (%1$s) ünneplése, mert egybeesik ezzel a "
+"vasárnappal: '%4$s'."
 
 #. translators:
 #.  1. Grade or rank of the omitted liturgical event
@@ -1586,7 +1588,8 @@ msgid ""
 "The %1$s '%2$s' is omitted in the year %3$d, because it falls on the %4$s "
 "'%5$s'."
 msgstr ""
-"A(z) %1$s „%2$s” kimarad a(z)%3$d évben, mert a(z) %4$s „%5$s” napjára esik."
+"A(z) %3$d. évben elmarad '%2$s' (%1$s) ünneplése, mert egybeesik ezzel az "
+"ünneppel: '%5$s' (%4$s)."
 
 #. translators:
 #.  1. Name of the Sunday
@@ -1597,7 +1600,7 @@ msgstr ""
 #: src/Handlers/CalendarHandler.php:5155
 #, php-format
 msgid "The Sunday '%1$s' is replaced by the %2$s '%3$s' in the year %4$d."
-msgstr "A %1$s vasárnapot %2$s „%3$s” váltja fel a(z)%4$d évben."
+msgstr "A(z) %4$d. évben '%1$s' helyett ezt ünneplik: '%3$s' (%2$s)."
 
 #. translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. New liturgical event name, 4: Requested calendar year, 5. Old date, 6. New date
 #: src/Handlers/CalendarHandler.php:5348
