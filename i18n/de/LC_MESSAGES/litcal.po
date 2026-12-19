@@ -11,8 +11,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-19 00:35+0000\n"
-"PO-Revision-Date: 2026-12-19 03:48+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"PO-Revision-Date: 2026-12-19 03:49+0000\n"
+"Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: German <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/de/>\n"
 "Language: de\n"
@@ -1351,7 +1351,7 @@ msgstr ""
 
 #: src/Handlers/CalendarHandler.php:4388
 msgid "the preceding Saturday"
-msgstr "der vorhergehende Samstag"
+msgstr "vorhergehenden Samstag"
 
 #. translators:
 #.  1. Name of the impeded Solemnity
@@ -1586,8 +1586,8 @@ msgid ""
 "The %1$s '%2$s' is omitted in the year %3$d, because it falls on the Sunday "
 "'%4$s'."
 msgstr ""
-"Die %1$s '%2$s' wird im Jahr %3$d ausgelassen, weil sie auf den Sonntag "
-"'%4$s' fällt."
+"Im Jahr %3$d entfällt '%2$s' (%1$s), da der Tag mit dem Sonntag '%4$s' "
+"zusammenfällt."
 
 #. translators:
 #.  1. Grade or rank of the omitted liturgical event
@@ -1602,8 +1602,8 @@ msgid ""
 "The %1$s '%2$s' is omitted in the year %3$d, because it falls on the %4$s "
 "'%5$s'."
 msgstr ""
-"Die %1$s '%2$s' wird im Jahr %3$d ausgelassen, weil sie auf den %4$s '%5$s' "
-"fällt."
+"Im Jahr %3$d entfällt '%2$s' (%1$s), da der Tag mit '%5$s' (%4$s) "
+"zusammenfällt."
 
 #. translators:
 #.  1. Name of the Sunday
@@ -1614,7 +1614,7 @@ msgstr ""
 #: src/Handlers/CalendarHandler.php:5155
 #, php-format
 msgid "The Sunday '%1$s' is replaced by the %2$s '%3$s' in the year %4$d."
-msgstr "Der Sonntag '%1$s' wird im Jahr %4$d durch den %2$s '%3$s' ersetzt."
+msgstr "Im Jahr %4$d wird der Sonntag '%1$s' durch '%3$s' (%2$s) ersetzt."
 
 #. translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. New liturgical event name, 4: Requested calendar year, 5. Old date, 6. New date
 #: src/Handlers/CalendarHandler.php:5348
