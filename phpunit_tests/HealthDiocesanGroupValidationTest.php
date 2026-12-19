@@ -57,6 +57,15 @@ final class HealthDiocesanGroupValidationTest extends TestCase
      */
     private function framesFor(string $id): array
     {
+        return $this->framesOf(['action' => 'validateSource', 'target' => ['id' => $id]]);
+    }
+
+    /**
+     * @param array<string, mixed> $message
+     * @return list<\stdClass>
+     */
+    private function framesOf(array $message): array
+    {
         $conn = new class (1) implements ConnectionInterface {
             /** @var list<string> */
             public array $sent = [];
@@ -78,7 +87,7 @@ final class HealthDiocesanGroupValidationTest extends TestCase
         };
 
         ob_start();
-        $this->newHealth()->onMessage($conn, (string) json_encode(['action' => 'validateSource', 'target' => ['id' => $id]]));
+        $this->newHealth()->onMessage($conn, (string) json_encode($message));
         ob_end_clean();
 
         return array_map(static fn (string $raw): \stdClass => (object) json_decode($raw), $conn->sent);
@@ -180,5 +189,33 @@ final class HealthDiocesanGroupValidationTest extends TestCase
         self::assertCount(3, $frames, 'one frame per published step');
         self::assertNotSame('success', $frames[2]->type);
         self::assertStringContainsString('Ambrosian diocesan calendar whose `metadata.rite` ' . $expected, (string) $frames[2]->text);
+    }
+
+    /**
+     * A source file named relative to the project root is judged by where it is, as one named by its absolute path.
+     */
+    public function testAnAmbrosianCalendarNamedByARelativePathMustDeclareItsRite(): void
+    {
+        $files = glob(JsonData::AMBROSIAN_DIOCESAN_CALENDARS_FOLDER->path() . '/IT/milano_it/*.json');
+        self::assertIsArray($files);
+        self::assertCount(1, $files);
+        $file     = $files[0];
+        $relative = substr($file, strlen(Router::$apiFilePath));
+        self::assertStringStartsWith('jsondata/', $relative);
+
+        $original = (string) file_get_contents($file);
+        $data     = json_decode($original, true, 512, JSON_THROW_ON_ERROR);
+        self::assertIsArray($data);
+        self::assertIsArray($data['metadata']);
+        unset($data['metadata']['rite']);
+        file_put_contents($file, json_encode($data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
+        try {
+            $frames = $this->framesOf(['action' => 'executeValidation', 'category' => 'universalcalendar', 'validate' => 'milano', 'sourceFile' => $relative]);
+        } finally {
+            file_put_contents($file, $original);
+        }
+
+        $texts = implode("\n", array_map(static fn (\stdClass $f): string => (string) ( $f->text ?? '' ), $frames));
+        self::assertStringContainsString('Ambrosian diocesan calendar whose `metadata.rite` is missing', $texts);
     }
 }

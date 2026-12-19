@@ -199,6 +199,31 @@ final class DiocesanGroupRepositoryTest extends TestCase
         $schema->in(json_decode(json_encode($milano, JSON_THROW_ON_ERROR), false, 512, JSON_THROW_ON_ERROR));
     }
 
+    /**
+     * A member is read from its own calendar file, named after the diocese: another file beside it, even a malformed
+     * one sorting first, takes neither discovery nor the group down, and only /validations reports it.
+     */
+    public function testAStrayFileBesideAMembersCalendarIsNotReadAsTheMember(): void
+    {
+        $stray = dirname($this->memberFile('romamo_it')) . '/000-broken.json';
+        file_put_contents($stray, '{ not json');
+
+        try {
+            $repository = new DiocesanGroupRepository();
+            $lazio      = $repository->find('it-lazio');
+            self::assertNotNull($lazio);
+            self::assertSame([], $repository->missingMembers($lazio));
+            self::assertSame([], $repository->consistencyErrors($lazio));
+            self::assertSame(['it-lazio'], array_map(static fn ($g): string => $g->id, CalendarMetadataProvider::create('en_us')->diocesan_groups));
+            self::assertCount(1, array_filter(
+                $repository->unlistedClaimantErrors($lazio),
+                static fn (string $e): bool => str_contains($e, 'Diocesan calendar `romamo_it` could not be read')
+            ));
+        } finally {
+            unlink($stray);
+        }
+    }
+
     public function testAMemberOfAnotherNationIsReported(): void
     {
         $errors = ( new DiocesanGroupRepository() )->consistencyErrors(self::group(id: 'us-test', nation: 'US', dioceses: ['romamo_it']));
@@ -370,7 +395,7 @@ final class DiocesanGroupRepositoryTest extends TestCase
     {
         $files = glob(JsonData::DIOCESAN_CALENDARS_FOLDER->path() . "/*/{$dioceseId}/*.json");
         self::assertIsArray($files);
-        self::assertCount(1, $files);
+        self::assertCount(1, $files, 'one calendar file in the folder');
 
         return $files[0];
     }

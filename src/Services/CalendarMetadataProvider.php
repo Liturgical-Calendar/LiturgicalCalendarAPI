@@ -271,7 +271,12 @@ final class CalendarMetadataProvider
     private static function announceDiocesanGroups(MetadataCalendars $metadata, ?string $locale): void
     {
         $groups = new DiocesanGroupRepository();
-        foreach ($groups->ids() as $id) {
+        try {
+            $ids = $groups->ids();
+        } catch (\RuntimeException) {
+            return;
+        }
+        foreach ($ids as $id) {
             try {
                 $group = $groups->find($id);
             } catch (\ValueError | \Exception) {
@@ -306,7 +311,13 @@ final class CalendarMetadataProvider
     private static function groupOfEachMember(DiocesanGroupRepository $groups): array
     {
         $groupOf = [];
-        foreach ($groups->ids() as $id) {
+        try {
+            $ids = $groups->ids();
+        } catch (\RuntimeException) {
+            // No group can be served without its folder either: /calendars announces none, and stays up
+            return [];
+        }
+        foreach ($ids as $id) {
             try {
                 $group = $groups->find($id);
             } catch (\ValueError | \Exception) {

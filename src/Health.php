@@ -2595,12 +2595,20 @@ class Health implements MessageComponentInterface
             return [];
         }
         $declared = ( $data->metadata ?? null ) instanceof \stdClass ? ( $data->metadata->rite ?? null ) : null;
-        if (str_starts_with($dataPath, JsonData::AMBROSIAN_DIOCESAN_CALENDARS_FOLDER->path() . '/')) {
+        // A source file may be named relative to the project root, as it is read: compare real paths, so that the file
+        // is judged by where it is, however it was named.
+        $file      = realpath(str_starts_with($dataPath, '/') ? $dataPath : Router::$apiFilePath . $dataPath);
+        $ambrosian = realpath(JsonData::AMBROSIAN_DIOCESAN_CALENDARS_FOLDER->path());
+        $roman     = realpath(JsonData::DIOCESAN_CALENDARS_FOLDER->path());
+        if (false === $file) {
+            return [];
+        }
+        if (false !== $ambrosian && str_starts_with($file, $ambrosian . DIRECTORY_SEPARATOR)) {
             return $declared === Rite::AMBROSIAN->value
                 ? []
                 : ['it is an Ambrosian diocesan calendar whose `metadata.rite` is ' . ( is_string($declared) ? "`{$declared}`" : 'missing' ) . ', not `ambrosian`'];
         }
-        if (str_starts_with($dataPath, JsonData::DIOCESAN_CALENDARS_FOLDER->path() . '/') && $declared === Rite::AMBROSIAN->value) {
+        if (false !== $roman && str_starts_with($file, $roman . DIRECTORY_SEPARATOR) && $declared === Rite::AMBROSIAN->value) {
             return ['it is a Roman diocesan calendar whose `metadata.rite` is `ambrosian`'];
         }
 

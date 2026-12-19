@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LiturgicalCalendar\Api\Services;
 
 use LiturgicalCalendar\Api\Enum\JsonData;
+use LiturgicalCalendar\Api\Models\CatholicDiocesesLatinRite\CatholicDiocesesMap;
 use LiturgicalCalendar\Api\Models\RegionalData\DiocesanGroupData;
 use LiturgicalCalendar\Api\Models\RegionalData\WiderRegionLabels;
 use LiturgicalCalendar\Api\Utilities;
@@ -20,6 +21,8 @@ final class DiocesanGroupRepository
 {
     /** @var array<string, DiocesanGroupData|null> Lookups of this instance, so one index build reads each file once. */
     private array $found = [];
+
+    private ?CatholicDiocesesMap $worldDioceses = null;
 
     public function find(string $id): ?DiocesanGroupData
     {
@@ -156,8 +159,9 @@ final class DiocesanGroupRepository
             }
             try {
                 $other = $this->load($this->fileFor($otherId), $otherId);
-            } catch (\ValueError | \Exception $e) {
-                $errors[] = "Group file `{$otherId}.json` could not be read: " . $e->getMessage();
+            } catch (\ValueError | \Exception) {
+                // Its own /validations item reports why; a group calendar's messages must not publish the parser's text
+                $errors[] = "Group file `{$otherId}.json` could not be read, so its members could not be compared";
                 continue;
             }
             foreach (array_intersect($group->dioceses, $other->dioceses) as $member) {
@@ -225,13 +229,24 @@ final class DiocesanGroupRepository
         if (1 !== preg_match('/^[a-z0-9_]+$/D', $dioceseId)) {
             return null;
         }
-        $files = glob(JsonData::DIOCESAN_CALENDARS_FOLDER->path() . "/*/{$dioceseId}/*.json");
-        if ($files === false || $files === []) {
+        // The diocese's own calendar file, named after the diocese as the calendar reads it, never another file beside it
+        $folders = glob(JsonData::DIOCESAN_CALENDARS_FOLDER->path() . "/*/{$dioceseId}", GLOB_ONLYDIR);
+        if ($folders === false || $folders === []) {
             return null;
         }
-        $data = Utilities::jsonFileToObject($files[0]);
+        $name = $this->worldDioceses()->dioceseNameFromId(basename(dirname($folders[0])), $dioceseId);
+        $file = null === $name ? null : "{$folders[0]}/{$name}.json";
+        if (null === $file || !is_file($file)) {
+            return null;
+        }
+        $data = Utilities::jsonFileToObject($file);
 
         return ( $data->metadata ?? null ) instanceof \stdClass ? $data->metadata : null;
+    }
+
+    private function worldDioceses(): CatholicDiocesesMap
+    {
+        return $this->worldDioceses ??= CatholicDiocesesMap::fromObject(Utilities::jsonFileToObject(JsonData::FOLDER->path() . '/world_dioceses.json'));
     }
 
     /** @return list<string> */

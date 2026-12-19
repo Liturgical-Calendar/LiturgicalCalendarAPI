@@ -1247,6 +1247,64 @@ final class RegionalDataHandlerTest extends AbstractHandlerTestCase
      *
      * @return array<string,mixed>
      */
+    /**
+     * The shipped diocesan calendar `$file` (relative to the project root), with its i18n files as the payload's `i18n`.
+     *
+     * @return array<string, mixed>
+     */
+    private static function shippedDiocesanCalendarPayload(string $file): array
+    {
+        $calendar = json_decode((string) file_get_contents(Router::$apiFilePath . $file), true, 512, JSON_THROW_ON_ERROR);
+        self::assertIsArray($calendar);
+        self::assertIsArray($calendar['metadata']);
+        self::assertIsArray($calendar['metadata']['locales']);
+        $calendar['i18n'] = [];
+        foreach ($calendar['metadata']['locales'] as $locale) {
+            self::assertIsString($locale);
+            $calendar['i18n'][$locale] = json_decode((string) file_get_contents(Router::$apiFilePath . dirname($file) . "/i18n/{$locale}.json"), true, 512, JSON_THROW_ON_ERROR);
+        }
+
+        return $calendar;
+    }
+
+    /**
+     * A diocesan calendar is stored in the tree of the route's rite, so the rite it declares, Roman when none, must be
+     * the route's: an Ambrosian file that omitted its rite would pass the schema with rows its calendar refuses.
+     *
+     * @return array<string, array{0:Rite, 1:string, 2:string, 3:?string}>
+     */
+    public static function riteMismatchProvider(): array
+    {
+        $lugano = 'jsondata/sourcedata/rite/ambrosian/calendars/dioceses/CH/lugano_ch/Lugano.json';
+        $sora   = 'jsondata/sourcedata/rite/roman/calendars/dioceses/IT/socaap_it/Diocesi di Sora - Cassino - Aquino - Pontecorvo.json';
+
+        return [
+            'an Ambrosian route, no rite'    => [Rite::AMBROSIAN, 'lugano_ch', $lugano, null],
+            'an Ambrosian route, Roman rite' => [Rite::AMBROSIAN, 'lugano_ch', $lugano, 'roman'],
+            'a Roman route, Ambrosian rite'  => [Rite::ROMAN, 'socaap_it', $sora, 'ambrosian'],
+        ];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('riteMismatchProvider')]
+    public function testPatchDiocesanCalendarRefusesARiteThatIsNotTheRoutes(Rite $route, string $dioceseId, string $file, ?string $rite): void
+    {
+        $payload = self::shippedDiocesanCalendarPayload($file);
+        self::assertIsArray($payload['metadata']);
+        if (null === $rite) {
+            unset($payload['metadata']['rite']);
+        } else {
+            $payload['metadata']['rite'] = $rite;
+        }
+        $locale = $payload['metadata']['locales'][0] ?? 'it_IT';
+        self::assertIsString($locale);
+
+        $this->expectException(UnprocessableContentException::class);
+        $this->expectExceptionMessage("but is written to the {$route->value} rite");
+
+        ( new RegionalDataHandler(['diocese', $dioceseId], $route) )
+            ->handle($this->requestFor('PATCH', "/data/{$route->value}/diocese/{$dioceseId}", ['Accept-Language' => str_replace('_', '-', $locale)], $payload));
+    }
+
     private static function shippedNationalCalendarPayload(string $nation): array
     {
         $calendarFile = Router::$apiFilePath . strtr(JsonData::NATIONAL_CALENDAR_FILE->value, ['{nation}' => $nation]);
