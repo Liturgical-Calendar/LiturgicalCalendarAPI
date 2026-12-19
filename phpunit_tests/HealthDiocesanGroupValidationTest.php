@@ -135,4 +135,50 @@ final class HealthDiocesanGroupValidationTest extends TestCase
         self::assertNotSame('success', $frames[2]->type);
         self::assertStringContainsString('Diocese `romamo_it` names group `it-lazio`', (string) $frames[2]->text);
     }
+
+    /**
+     * The schema refuses makePatron only where `metadata.rite` says `ambrosian`, so a file in the Ambrosian folder must
+     * say so: a missing or different rite fails the validates step, whatever the schema allows.
+     *
+     * @return array<string, array{0:?string, 1:string}>
+     */
+    public static function ambrosianRites(): array
+    {
+        return [
+            'missing' => [null, 'is missing'],
+            'roman'   => ['roman', 'is `roman`'],
+        ];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('ambrosianRites')]
+    public function testAnAmbrosianCalendarMustDeclareItsRite(?string $rite, string $expected): void
+    {
+        $files = glob(JsonData::AMBROSIAN_DIOCESAN_CALENDARS_FOLDER->path() . '/IT/milano_it/*.json');
+        self::assertIsArray($files);
+        self::assertCount(1, $files);
+        $file = $files[0];
+
+        $frames = $this->framesFor('diocese:ambrosian:milano_it');
+        self::assertSame('success', $frames[2]->type, 'Milan as it is validates');
+
+        $original = (string) file_get_contents($file);
+        $data     = json_decode($original, true, 512, JSON_THROW_ON_ERROR);
+        self::assertIsArray($data);
+        self::assertIsArray($data['metadata']);
+        if (null === $rite) {
+            unset($data['metadata']['rite']);
+        } else {
+            $data['metadata']['rite'] = $rite;
+        }
+        file_put_contents($file, json_encode($data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
+        try {
+            $frames = $this->framesFor('diocese:ambrosian:milano_it');
+        } finally {
+            file_put_contents($file, $original);
+        }
+
+        self::assertCount(3, $frames, 'one frame per published step');
+        self::assertNotSame('success', $frames[2]->type);
+        self::assertStringContainsString('Ambrosian diocesan calendar whose `metadata.rite` ' . $expected, (string) $frames[2]->text);
+    }
 }

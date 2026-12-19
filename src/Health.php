@@ -2580,6 +2580,34 @@ class Health implements MessageComponentInterface
     }
 
     /**
+     * What a diocesan calendar's declared `metadata.rite` says against the folder it is in, which decides its rite for
+     * discovery and the calendar. An Ambrosian calendar must declare `ambrosian`, so that the schema's refusal of
+     * `makePatron` in Ambrosian files reaches it; a Roman one may omit it. Empty for any other schema.
+     *
+     * @param mixed $data The decoded diocesan calendar, already valid against its schema.
+     * @param string $schema The path of the schema it was validated against.
+     * @param string $dataPath The path of the file.
+     * @return list<string>
+     */
+    private static function diocesanRiteErrors(mixed $data, string $schema, string $dataPath): array
+    {
+        if ($schema !== LitSchema::DIOCESAN->path() || false === $data instanceof \stdClass) {
+            return [];
+        }
+        $declared = ( $data->metadata ?? null ) instanceof \stdClass ? ( $data->metadata->rite ?? null ) : null;
+        if (str_starts_with($dataPath, JsonData::AMBROSIAN_DIOCESAN_CALENDARS_FOLDER->path() . '/')) {
+            return $declared === Rite::AMBROSIAN->value
+                ? []
+                : ['it is an Ambrosian diocesan calendar whose `metadata.rite` is ' . ( is_string($declared) ? "`{$declared}`" : 'missing' ) . ', not `ambrosian`'];
+        }
+        if (str_starts_with($dataPath, JsonData::DIOCESAN_CALENDARS_FOLDER->path() . '/') && $declared === Rite::AMBROSIAN->value) {
+            return ['it is a Roman diocesan calendar whose `metadata.rite` is `ambrosian`'];
+        }
+
+        return [];
+    }
+
+    /**
      * What the files of a diocesan group's members say against the group file: a member with no diocesan calendar,
      * naming another group (or none) in `metadata.group`, or of another nation
      * ({@see DiocesanGroupRepository::consistencyErrors()}). Empty for any other schema.
@@ -2658,7 +2686,22 @@ class Health implements MessageComponentInterface
             if (null !== $schema) {
                 $validationResult = $this->validateDataAgainstSchema($jsonData, $schema);
                 $memberErrors     = true === $validationResult ? self::diocesanGroupMemberErrors($jsonData, $schema) : [];
-                if ([] !== $memberErrors) {
+                $riteErrors       = true === $validationResult ? self::diocesanRiteErrors($jsonData, $schema, $dataPath) : [];
+                if ([] !== $riteErrors) {
+                    // The schema cannot see where a file is: its declared rite must be the rite of its folder, which is the
+                    // rite discovery and the calendar give it (the schema refuses makePatron only where the rite is declared)
+                    $this->sendStepResult(
+                        $to,
+                        $validate,
+                        $target,
+                        Step::VALIDATES,
+                        Status::FAIL,
+                        "The Data file $dataPath validates against the Schema " . basename($schema) . ', but ' . implode('; ', $riteErrors),
+                        $riteErrors,
+                        $runToken,
+                        requestId: $requestId
+                    );
+                } elseif ([] !== $memberErrors) {
                     // A group file can be well formed and still disagree with the files of its members: it is not valid
                     $this->sendStepResult(
                         $to,
