@@ -9,9 +9,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-19 00:35+0000\n"
-"PO-Revision-Date: 2026-12-17 08:46+0000\n"
+"PO-Revision-Date: 2026-12-19 03:49+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Dutch <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/nl/>\n"
@@ -1351,9 +1351,8 @@ msgstr ""
 "ander Feest '%3$s' in het jaar %4$d! Moet er iets gedaan worden?"
 
 #: src/Handlers/CalendarHandler.php:4388
-#, fuzzy
 msgid "the preceding Saturday"
-msgstr "de zaterdag voorafgaand aan Palmzondag"
+msgstr "de voorafgaande zaterdag"
 
 #. translators:
 #.  1. Name of the impeded Solemnity
@@ -1371,6 +1370,11 @@ msgid ""
 "the Table of Liturgical Days (%4$s or %5$s); the Bishops' Conference or the "
 "diocesan Bishop determines which."
 msgstr ""
+"Het hoogfeest '%1$s' valt op '%2$s' in het jaar %3$d. Volgens de Algemene "
+"normen voor het liturgisch jaar en de kalender, nr. 60, wordt een belemmerd "
+"hoogfeest overgebracht naar de dichtstbijzijnde dag die vrij is van de "
+"vieringen die in nn. 1–8 van de tabel met liturgische dagen staan (%4$s of "
+"%5$s); de Bisschoppenconferentie of de dioceesbisschop bepaalt welke."
 
 #: src/Handlers/CalendarHandler.php:4523
 #, php-format
@@ -1577,13 +1581,13 @@ msgstr "Een sanctorale data bestand voor %s is niet gevonden"
 #.  4. Name of the Sunday
 #.
 #: src/Handlers/CalendarHandler.php:5123
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "The %1$s '%2$s' is omitted in the year %3$d, because it falls on the Sunday "
 "'%4$s'."
 msgstr ""
-"De %1$s '%2$s' is niet toegevoegd aan de kalender op %3$s omdat het "
-"conflicteert met een bestaand liturgisch evenement in het jaar %4$d."
+"De %1$s '%2$s' wordt niet gevierd in het jaar %3$d, omdat het valt op de "
+"zondag '%4$s'."
 
 #. translators:
 #.  1. Grade or rank of the omitted liturgical event
@@ -1593,13 +1597,13 @@ msgstr ""
 #.  5. Name of the Feast of the Lord
 #.
 #: src/Handlers/CalendarHandler.php:5138
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "The %1$s '%2$s' is omitted in the year %3$d, because it falls on the %4$s "
 "'%5$s'."
 msgstr ""
-"De %1$s '%2$s' is verhoogd tot de rang van %3$s vanaf het jaar %4$d, van "
-"toepassing in het jaar %5$d (%6$s)."
+"De %1$s '%2$s' wordt niet gevierd in het jaar %3$d, omdat het valt op de "
+"%4$s '%5$s'."
 
 #. translators:
 #.  1. Name of the Sunday
@@ -1608,9 +1612,9 @@ msgstr ""
 #.  4. Requested calendar year
 #.
 #: src/Handlers/CalendarHandler.php:5155
-#, fuzzy, php-format
+#, php-format
 msgid "The Sunday '%1$s' is replaced by the %2$s '%3$s' in the year %4$d."
-msgstr "'%1$s' wordt vervangen door het %2$s van '%3$s' in het jaar %4$d."
+msgstr "De zondag '%1$s' wordt vervangen door de %2$s '%3$s' in het jaar %4$d."
 
 #. translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. New liturgical event name, 4: Requested calendar year, 5. Old date, 6. New date
 #: src/Handlers/CalendarHandler.php:5348
