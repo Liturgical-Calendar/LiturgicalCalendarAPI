@@ -466,6 +466,15 @@ final class CalendarHandlerDiocesanGroupTest extends AbstractHandlerTestCase
             self::assertSame('it-lazio', $settings['diocesan_group']);
         }
         self::assertSame($plain['days'], $viaQuery['days']);
+        self::assertIsArray($viaBody['litcal'] ?? null);
+        $bodyDays = [];
+        foreach ($viaBody['litcal'] as $event) {
+            self::assertIsArray($event);
+            self::assertIsString($event['event_key']);
+            self::assertIsString($event['date']);
+            $bodyDays[substr($event['date'], 0, 10)][] = $event['event_key'];
+        }
+        self::assertSame($plain['days'], $bodyDays);
     }
 
     /** The bare path is the deprecated alias: it advertises the `/roman/` form as canonical, the group included. */

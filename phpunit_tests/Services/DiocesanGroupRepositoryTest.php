@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LiturgicalCalendar\Tests\Services;
 
 use LiturgicalCalendar\Api\Enum\JsonData;
+use LiturgicalCalendar\Api\Enum\LitSchema;
 use LiturgicalCalendar\Api\Models\RegionalData\DiocesanGroupData;
 use LiturgicalCalendar\Api\Router;
 use LiturgicalCalendar\Api\Services\CalendarMetadataProvider;
@@ -12,6 +13,7 @@ use LiturgicalCalendar\Api\Services\DiocesanGroupRepository;
 use LiturgicalCalendar\Tests\Support\ShadowProjectRootTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
+use Swaggest\JsonSchema\Schema;
 
 #[CoversClass(DiocesanGroupRepository::class)]
 final class DiocesanGroupRepositoryTest extends TestCase
@@ -219,6 +221,37 @@ final class DiocesanGroupRepositoryTest extends TestCase
             self::assertNotNull($roma);
             self::assertSame('it-lazio', $roma->group_id, 'the member still names its group');
         } finally {
+            file_put_contents($file, $original);
+        }
+    }
+
+    public function testAGroupIsAnnouncedWithOnlyTheMembersThatHaveACalendar(): void
+    {
+        $file     = strtr(JsonData::DIOCESAN_GROUP_FILE->path(), ['{group_id}' => 'it-lazio']);
+        $original = (string) file_get_contents($file);
+        file_put_contents($file, json_encode(
+            ['id' => 'it-lazio', 'nation' => 'IT', 'labels' => ['en' => 'Dioceses of Lazio'], 'dioceses' => ['nonexi_it', 'romamo_it']],
+            JSON_THROW_ON_ERROR
+        ));
+        $savedApiPath    = Router::$apiPath;
+        Router::$apiPath = 'http://localhost:8000';
+
+        try {
+            $metadata = CalendarMetadataProvider::create('en_us');
+            self::assertCount(1, $metadata->diocesan_groups);
+            self::assertSame(['romamo_it'], $metadata->diocesan_groups[0]->dioceses);
+
+            $body = json_decode(json_encode(['litcal_metadata' => $metadata], JSON_THROW_ON_ERROR), false, 512, JSON_THROW_ON_ERROR);
+            Schema::import(LitSchema::METADATA->path())->in($body);
+
+            // A group left with no member is not announced.
+            file_put_contents($file, json_encode(
+                ['id' => 'it-lazio', 'nation' => 'IT', 'labels' => ['en' => 'Dioceses of Lazio'], 'dioceses' => ['nonexi_it']],
+                JSON_THROW_ON_ERROR
+            ));
+            self::assertSame([], CalendarMetadataProvider::create('en_us')->diocesan_groups);
+        } finally {
+            Router::$apiPath = $savedApiPath;
             file_put_contents($file, $original);
         }
     }

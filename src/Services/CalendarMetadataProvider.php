@@ -274,11 +274,18 @@ final class CalendarMetadataProvider
             if ($group === null) {
                 continue;
             }
+            // Only members that have a calendar are announced, as only they are served; a group left with none is not
+            // announced at all. The disagreement itself is reported by /validations.
+            $missing = $groups->missingMembers($group);
+            $members = array_values(array_filter($group->dioceses, static fn (string $member): bool => !in_array($member, $missing, true)));
+            if ($members === []) {
+                continue;
+            }
             $metadata->pushDiocesanGroupMetadata(new MetadataDiocesanGroupItem(
                 $group->id,
                 $group->nation,
                 WiderRegionLabels::resolve($group->labels, $locale, $group->id),
-                $group->dioceses
+                $members
             ));
         }
     }
