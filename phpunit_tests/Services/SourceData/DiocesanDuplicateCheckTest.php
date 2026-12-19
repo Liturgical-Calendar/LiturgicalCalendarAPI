@@ -34,6 +34,39 @@ final class DiocesanDuplicateCheckTest extends TestCase
         self::$root          = self::createShadowProjectRoot(Router::$apiFilePath, 'litcal-diocesan-duplicates');
         Router::$apiFilePath = self::$root . DIRECTORY_SEPARATOR;
 
+        // Canada, in the shadow copy: St Athanasius moved from 2 to 4 May for 2026 only (until_year 2027), and a
+        // celebration whose name changes in 2010 (two rows of one key, each with its own name_key)
+        $nationFile = strtr(JsonData::NATIONAL_CALENDAR_FILE->path(), ['{nation}' => 'CA']);
+        $nation     = json_decode((string) file_get_contents($nationFile), true, 512, JSON_THROW_ON_ERROR);
+        if (!is_array($nation) || !is_array($nation['litcal'] ?? null)) {
+            throw new \RuntimeException("No litcal in {$nationFile}");
+        }
+        $nation['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'StAthanasius', 'day' => 4, 'month' => 5],
+            'metadata'         => ['action' => 'moveEvent', 'since_year' => 2026, 'until_year' => 2027, 'missal' => 'CA_2011', 'reason' => 'test']
+        ];
+        foreach ([['TestRenamed_2000', 2000, 2010], ['TestRenamed_2010', 2010, null]] as [$nameKey, $since, $until]) {
+            $metadata = ['action' => 'createNew', 'since_year' => $since];
+            if (null !== $until) {
+                $metadata['until_year'] = $until;
+            }
+            $nation['litcal'][] = [
+                'liturgical_event' => ['event_key' => 'TestRenamed', 'name_key' => $nameKey, 'day' => 9, 'month' => 9, 'color' => ['white'], 'grade' => 2, 'common' => ['Proper']],
+                'metadata'         => $metadata
+            ];
+        }
+        file_put_contents($nationFile, json_encode($nation, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
+        foreach (['en_CA', 'fr_CA'] as $locale) {
+            $i18nFile = strtr(JsonData::NATIONAL_CALENDAR_I18N_FILE->path(), ['{nation}' => 'CA', '{locale}' => $locale]);
+            $i18n     = json_decode((string) file_get_contents($i18nFile), true, 512, JSON_THROW_ON_ERROR);
+            if (!is_array($i18n)) {
+                throw new \RuntimeException("No translations in {$i18nFile}");
+            }
+            $i18n['TestRenamed_2000'] = 'Saint Testius of Exampleton';
+            $i18n['TestRenamed_2010'] = 'Saint Testius Benincasa of Exampleton';
+            file_put_contents($i18nFile, json_encode($i18n, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
+        }
+
         $dioceseFile = strtr(
             JsonData::DIOCESAN_CALENDAR_FILE->path(),
             ['{nation}' => 'CA', '{diocese}' => 'charlo_ca', '{diocese_name}' => 'Charlottetown']
@@ -57,6 +90,12 @@ final class DiocesanDuplicateCheckTest extends TestCase
             'TestJaneFrancesLocales' => [12, 8, 2010, null, ['en_CA' => 'Saint Jane Frances de Chantal and her companions', 'fr_CA' => 'Sainte Jeanne-Françoise de Chantal, religieuse']],
             // St Raymond of Penyafort, whom Canada moves from 7 to 8 January from 2011
             'TestRaymondMoved'       => [8, 1, 2015, null, 'Saint Raymond of Penyafort, Priest'],
+            // St Athanasius: on 4 May in the one year of the move, and on 2 May again after it
+            'TestAthanasiusMoved'    => [4, 5, 2026, 2027, 'Saint Athanasius, Bishop and Doctor of the Church'],
+            'TestAthanasiusBack'     => [2, 5, 2027, null, 'Saint Athanasius, Bishop and Doctor of the Church'],
+            'TestAthanasiusAfter'    => [4, 5, 2027, null, 'Saint Athanasius, Bishop and Doctor of the Church'],
+            // Across both of the national celebration's names, with the later one (the earlier only resembles it)
+            'TestRenamedDiocesan'    => [9, 9, 2005, null, 'Saint Testius Benincasa of Exampleton'],
         ];
         $names = [];
         foreach ($rows as $key => [$day, $month, $since, $until, $name]) {
@@ -83,6 +122,12 @@ final class DiocesanDuplicateCheckTest extends TestCase
             'metadata'         => ['since_year' => 2017, 'form_rownum' => 99]
         ];
         $names['TestLabourDay'] = 'Labour Day';
+        // The same, in years only an explicitly bounded row reaches: the national row must be dated in them too
+        $diocese['litcal'][]          = [
+            'liturgical_event' => ['event_key' => 'TestLabourDayFuture', 'color' => ['white'], 'grade' => 2, 'common' => ['Proper'], 'strtotime' => 'first monday of september'],
+            'metadata'         => ['since_year' => 2100, 'until_year' => 2104, 'form_rownum' => 99]
+        ];
+        $names['TestLabourDayFuture'] = 'Labour Day';
         // St Cajetan on 7 August, in years beyond any horizon the check could assume
         $diocese['litcal'][]        = [
             'liturgical_event' => ['event_key' => 'TestCajetanFuture', 'color' => ['white'], 'grade' => 2, 'common' => ['Proper'], 'strtotime' => 'August 7'],
@@ -191,11 +236,29 @@ final class DiocesanDuplicateCheckTest extends TestCase
         self::assertCount(1, self::about(self::report()['failures'], 'TestCajetanFuture'));
     }
 
+    public function testAnOpenEndedNationalMobileRowIsDatedInTheYearsOfABoundedDiocesanOne(): void
+    {
+        self::assertCount(1, self::about(self::report()['failures'], 'TestLabourDayFuture'));
+    }
+
+    public function testAMoveBoundedByItsUntilYearEndsThere(): void
+    {
+        self::assertCount(1, self::about(self::report()['failures'], 'TestAthanasiusMoved'), 'on the new day in the year of the move');
+        self::assertCount(1, self::about(self::report()['failures'], 'TestAthanasiusBack'), 'on the old day after it');
+        self::assertSame([], self::about(self::report()['failures'], 'TestAthanasiusAfter'), 'not on the new day after it');
+    }
+
+    public function testAnExactMatchWithALaterNameIsAFailureThoughAnEarlierNameOnlyResembles(): void
+    {
+        self::assertCount(1, self::about(self::report()['failures'], 'TestRenamedDiocesan'));
+        self::assertSame([], self::about(self::report()['warnings'], 'TestRenamedDiocesan'), 'one finding per celebration, the strongest');
+    }
+
     public function testTheRealDataHasNoFailures(): void
     {
         $others = array_filter(
             self::report()['failures'],
-            static fn (string $message): bool => 0 === preg_match('/`(TestPopeJohnPaul|StCajetan_charlo|TestJaneFrances\w+|TestRaymondMoved|TestLabourDay|TestCajetanFuture)`/', $message)
+            static fn (string $message): bool => 0 === preg_match('/`(TestPopeJohnPaul|StCajetan_charlo|TestJaneFrances\w+|TestRaymondMoved|TestLabourDay\w*|TestCajetanFuture|TestAthanasius\w+|TestRenamedDiocesan)`/', $message)
         );
         self::assertSame([], array_values($others));
         self::assertGreaterThan(100, self::report()['checked']);

@@ -275,8 +275,9 @@ final class DiocesanGroupRepositoryTest extends TestCase
 
             self::assertContains(
                 'Diocese `romamo_it` is a member of both group `it-lazio` and group `it-second`',
-                $repo->consistencyErrors($group)
+                $repo->crossGroupErrors($group)
             );
+            self::assertSame([], $repo->consistencyErrors($group), 'a group request reads no other group file');
         } finally {
             unlink($dir . '/it-second.json');
         }
@@ -310,9 +311,10 @@ final class DiocesanGroupRepositoryTest extends TestCase
             $group = $repo->find('it-lazio');
             self::assertNotNull($group);
 
-            $errors = $repo->consistencyErrors($group);
+            $errors = $repo->crossGroupErrors($group);
             self::assertCount(1, $errors);
             self::assertStringContainsString('`it-broken.json` could not be read', $errors[0]);
+            self::assertSame([], $repo->consistencyErrors($group), 'a group request reads no other group file');
         } finally {
             unlink($dir . '/it-broken.json');
         }

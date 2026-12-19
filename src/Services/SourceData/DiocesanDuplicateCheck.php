@@ -42,6 +42,9 @@ final class DiocesanDuplicateCheck
     private const LAST_YEAR  = 2099;
     private const MAX_YEAR   = 9999;
 
+    /** The last year an open-ended mobile row is dated in: LAST_YEAR, or the last year any diocesan row names. */
+    private int $horizon = self::LAST_YEAR;
+
     /** @var array<string,array<mixed>> */
     private array $files = [];
 
@@ -52,6 +55,22 @@ final class DiocesanDuplicateCheck
     {
         $report = ['failures' => [], 'warnings' => [], 'skipped' => [], 'checked' => 0];
 
+        $files = glob(JsonData::DIOCESAN_CALENDARS_FOLDER->path() . '/*/*/*.json') ?: [];
+        sort($files);
+        // An open-ended mobile row, diocesan or not, is dated through the last year any diocesan row names, so that the
+        // two sides of a comparison are always dated over the same years
+        foreach ($files as $dioceseFile) {
+            foreach (self::arr($this->read($dioceseFile)['litcal'] ?? null) as $row) {
+                $meta = self::arr(self::arr($row)['metadata'] ?? null);
+                foreach (['since_year' => 0, 'until_year' => 1] as $field => $exclusive) {
+                    $year = self::year($meta[$field] ?? null);
+                    if (null !== $year) {
+                        $this->horizon = min(max($this->horizon, $year - $exclusive), self::MAX_YEAR);
+                    }
+                }
+            }
+        }
+
         $general = $this->generalCandidates();
         $dated   = [];
         foreach ($general as $day => $candidates) {
@@ -60,8 +79,6 @@ final class DiocesanDuplicateCheck
             }
         }
 
-        $files = glob(JsonData::DIOCESAN_CALENDARS_FOLDER->path() . '/*/*/*.json') ?: [];
-        sort($files);
         foreach ($files as $dioceseFile) {
             $diocese  = $this->read($dioceseFile);
             $metadata = self::arr($diocese['metadata'] ?? null);
@@ -79,8 +96,8 @@ final class DiocesanDuplicateCheck
                     $byDay[$day][] = $candidate;
                 }
             }
-            foreach ($moves as [$movedKey, $newDay, $movedSince]) {
-                self::move($byDay, $movedKey, $newDay, $movedSince);
+            foreach ($moves as [$movedKey, $newDay, $movedSince, $movedUntil]) {
+                self::move($byDay, $movedKey, $newDay, $movedSince, $movedUntil);
             }
 
             /** @var array<string,array<mixed>> $diocesanNames */
@@ -110,29 +127,31 @@ final class DiocesanDuplicateCheck
                 ++$report['checked'];
 
                 $where = "{$id}: createNew row `{$key}`";
-                // A mobile row can meet the same celebration on several days (both dated by weekday): name it once
-                $named = [];
+                // A mobile row can meet one celebration on several days, and one celebration can have several dated names
+                // (`name_key`): each celebration is reported once, with its strongest finding (a failure over a warning)
+                /** @var array<string,array{0:string,1:string}> $strongest */
+                $strongest = [];
                 foreach ($days as [$day, $daySince, $dayUntil]) {
                     foreach ($byDay[$day] ?? [] as $candidate) {
                         if (false === self::overlap($daySince, $dayUntil, $candidate['since'], $candidate['until'])) {
                             continue;
                         }
-                        if (isset($named[$candidate['source'] . '|' . $candidate['key']])) {
+                        $identity = $candidate['source'] . '|' . $candidate['key'];
+                        if ('failure' === ( $strongest[$identity][0] ?? null )) {
                             continue;
                         }
                         $finding = $this->compare($key, $diocesanNames, $candidate);
-                        if (null === $finding) {
+                        if (null === $finding || ( isset($strongest[$identity]) && 'failure' !== $finding[0] )) {
                             continue;
                         }
-                        $named[$candidate['source'] . '|' . $candidate['key']] = true;
-                        [$kind, $text]                                         = $finding;
-                        $subject                                               = "{$where} ({$day}) {$text} `{$candidate['key']}` of the {$candidate['source']}";
-                        if ('failure' === $kind) {
-                            $report['failures'][] = "{$subject}: make it a `makePatron` row of `{$candidate['key']}`.";
-                        } else {
-                            $report['warnings'][] = "{$subject}: if it is the same celebration, make it a `makePatron` row of `{$candidate['key']}`.";
-                        }
+                        $subject              = "{$where} ({$day}) {$finding[1]} `{$candidate['key']}` of the {$candidate['source']}";
+                        $strongest[$identity] = 'failure' === $finding[0]
+                            ? ['failure', "{$subject}: make it a `makePatron` row of `{$candidate['key']}`."]
+                            : ['warning', "{$subject}: if it is the same celebration, make it a `makePatron` row of `{$candidate['key']}`."];
                     }
+                }
+                foreach ($strongest as [$kind, $message]) {
+                    $report['failure' === $kind ? 'failures' : 'warnings'][] = $message;
                 }
             }
         }
@@ -240,12 +259,12 @@ final class DiocesanDuplicateCheck
     }
 
     /**
-     * Moves a celebration to another "month-day" from a year: its candidates there keep the years before it (or go, when
-     * the move has no first year), and each is added on the new day for the years from it.
+     * Moves a celebration to another "month-day" for the years of the move (`$toYear`, inclusive, when it ends): its
+     * candidates keep the old day for the years before and after it, and are added on the new day for the years of it.
      *
      * @param array<string,list<Candidate>> $byDay
      */
-    private static function move(array &$byDay, string $key, string $newDay, ?int $fromYear): void
+    private static function move(array &$byDay, string $key, string $newDay, ?int $fromYear, ?int $toYear = null): void
     {
         $moved = [];
         foreach ($byDay as $day => $candidates) {
@@ -254,13 +273,20 @@ final class DiocesanDuplicateCheck
             }
             $kept = [];
             foreach ($candidates as $candidate) {
-                if ($candidate['key'] !== $key || ( null !== $fromYear && null !== $candidate['until'] && $candidate['until'] < $fromYear )) {
+                if ($candidate['key'] !== $key || false === self::overlap($candidate['since'], $candidate['until'], $fromYear, $toYear)) {
                     $kept[] = $candidate;
                     continue;
                 }
-                $moved[] = ['since' => null === $fromYear ? $candidate['since'] : max($fromYear, $candidate['since'] ?? $fromYear)] + $candidate;
+                // The years of the move fall on the new day; the years before and after it stay on the old one
+                $moved[] = [
+                    'since' => null === $fromYear ? $candidate['since'] : max($fromYear, $candidate['since'] ?? $fromYear),
+                    'until' => null === $toYear ? $candidate['until'] : min($toYear, $candidate['until'] ?? $toYear),
+                ] + $candidate;
                 if (null !== $fromYear && ( null === $candidate['since'] || $candidate['since'] < $fromYear )) {
                     $kept[] = ['until' => $fromYear - 1] + $candidate;
+                }
+                if (null !== $toYear && ( null === $candidate['until'] || $candidate['until'] > $toYear )) {
+                    $kept[] = ['since' => $toYear + 1] + $candidate;
                 }
             }
             $byDay[$day] = $kept;
@@ -274,7 +300,7 @@ final class DiocesanDuplicateCheck
      * The celebrations of a nation's missal, wider regions and own calendar, by "month-day".
      *
      * @param array<string,string> $dated The "month-day" of each general celebration, by key.
-     * @param list<array{0:string,1:string,2:?int}> $moves Filled with the layers' `moveEvent` rows: key, new "month-day", first year.
+     * @param list<array{0:string,1:string,2:?int,3:?int}> $moves Filled with the layers' `moveEvent` rows: key, new "month-day", first and last year (inclusive).
      * @return array<string,list<Candidate>>
      */
     private function nationalCandidates(string $nation, array $dated, array &$moves): array
@@ -339,7 +365,7 @@ final class DiocesanDuplicateCheck
      * @param array<mixed> $source
      * @param \Closure(string):array<mixed> $i18n
      * @param array<string,string> $dated
-     * @param list<array{0:string,1:string,2:?int}> $moves
+     * @param list<array{0:string,1:string,2:?int,3:?int}> $moves
      */
     private function addLayer(array &$byDay, array $source, string $label, \Closure $i18n, array $dated, ?int $missalYear, array &$moves): void
     {
@@ -350,7 +376,8 @@ final class DiocesanDuplicateCheck
                 $month = self::year($event['month'] ?? null);
                 $day   = self::year($event['day'] ?? null);
                 if (null !== $month && null !== $day) {
-                    $moves[] = [$key, "{$month}-{$day}", self::year($meta['since_year'] ?? null)];
+                    $moveUntil = self::year($meta['until_year'] ?? null);
+                    $moves[]   = [$key, "{$month}-{$day}", self::year($meta['since_year'] ?? null), null === $moveUntil ? null : $moveUntil - 1];
                 }
                 continue;
             }
@@ -400,7 +427,7 @@ final class DiocesanDuplicateCheck
         $days = [];
         // An open-ended row is followed to LAST_YEAR (or its first year); explicit years are kept as the API supports them
         $from = max($since ?? self::FIRST_YEAR, self::FIRST_YEAR);
-        $to   = min($until ?? max(self::LAST_YEAR, $from), self::MAX_YEAR);
+        $to   = min($until ?? max($this->horizon, $from), self::MAX_YEAR);
         for ($year = $from; $year <= $to; $year++) {
             try {
                 // As CalendarHandler::handleMobileEventRelativeToCalendarDate() dates it

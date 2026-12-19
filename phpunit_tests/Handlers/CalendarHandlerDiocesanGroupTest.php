@@ -606,7 +606,7 @@ final class CalendarHandlerDiocesanGroupTest extends AbstractHandlerTestCase
     /**
      * The group file decides who is served. `it-roma` lists Rome and a diocese that has no calendar; Sora names
      * `it-roma` in its own metadata but is not listed. Rome is served, Sora is not, the missing diocese is skipped, and
-     * every disagreement is reported in a message, without failing the request.
+     * every disagreement of the members with the group file is reported in a message, without failing the request.
      */
     public function testAGroupServesExactlyTheMembersItsFileLists(): void
     {
@@ -632,7 +632,8 @@ final class CalendarHandlerDiocesanGroupTest extends AbstractHandlerTestCase
         self::assertCount(1, array_filter($group['messages'], static fn (string $m): bool => str_contains($m, 'nonexi_it')), 'One message for the missing member');
         self::assertSame('it_IT', $group['settings']['locale'] ?? null, 'The missing member does not empty the shared locales');
         self::assertStringContainsString('Member `romamo_it` of group `it-roma` names group `it-lazio`', $messages);
-        self::assertStringContainsString('Diocese `romamo_it` is a member of both group `it-roma` and group `it-lazio`', $messages);
+        // Rome is also in it-lazio: only /validations reads the other group files to say so, never a group request
+        self::assertStringNotContainsString('is a member of both group', $messages);
     }
 
     /**

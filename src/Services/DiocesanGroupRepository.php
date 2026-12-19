@@ -153,6 +153,19 @@ final class DiocesanGroupRepository
             }
         }
 
+        return $errors;
+    }
+
+    /**
+     * Every diocese the group shares with another group, and every other group file that cannot be read to tell. This
+     * reads every group file, so it is for `/validations`, never for a group request: {@see self::consistencyErrors()}
+     * reads only the group's own members.
+     *
+     * @return list<string> One message per fault; empty when no other group lists a member of this one.
+     */
+    public function crossGroupErrors(DiocesanGroupData $group): array
+    {
+        $errors = [];
         foreach ($this->ids() as $otherId) {
             if ($otherId === $group->id) {
                 continue;
@@ -160,7 +173,7 @@ final class DiocesanGroupRepository
             try {
                 $other = $this->load($this->fileFor($otherId), $otherId);
             } catch (\ValueError | \Exception) {
-                // Its own /validations item reports why; a group calendar's messages must not publish the parser's text
+                // Its own /validations item reports why
                 $errors[] = "Group file `{$otherId}.json` could not be read, so its members could not be compared";
                 continue;
             }
