@@ -153,6 +153,7 @@ final class SourceDataSchemaResolver
             [JsonData::DIOCESAN_CALENDAR_FILE, LitSchema::DIOCESAN],
             [JsonData::AMBROSIAN_DIOCESAN_CALENDAR_FILE, LitSchema::DIOCESAN],
             [JsonData::WIDER_REGION_FILE, LitSchema::WIDERREGION],
+            [JsonData::DIOCESAN_GROUP_FILE, LitSchema::DIOCESAN_GROUP],
         ];
 
         $patterns = [];

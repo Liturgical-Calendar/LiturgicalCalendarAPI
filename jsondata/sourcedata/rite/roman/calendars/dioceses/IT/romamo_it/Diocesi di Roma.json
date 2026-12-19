@@ -599,6 +599,6 @@
         "nation": "IT",
         "locales": [ "it_IT" ],
         "timezone": "Europe\/Rome",
-        "group": "Diocesi del Lazio"
+        "group": "it-lazio"
     }
 }

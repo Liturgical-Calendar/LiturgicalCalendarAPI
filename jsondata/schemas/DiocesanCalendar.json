@@ -506,7 +506,9 @@
                     "$ref": "./CommonDef.json#/definitions/Timezone"
                 },
                 "group": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "The id of the diocesan group this diocese belongs to (`{nation}-{name}`, e.g. `it-lazio`), the file `diocesan_groups/{group_id}.json`, which lists its members and carries its labels.",
+                    "pattern": "^[a-z]{2}(-[a-z0-9]+)+$"
                 },
                 "rite": {
                     "type": "string",

@@ -388,6 +388,18 @@ enum JsonData: string
     case WIDER_REGION_FILE = JsonDataConstants::WIDER_REGION_FILE;
 
     /**
+     * The folder containing the diocesan group source files.
+     * Evaluates to 'jsondata/sourcedata/rite/roman/calendars/diocesan_groups'.
+     */
+    case DIOCESAN_GROUPS_FOLDER = JsonDataConstants::DIOCESAN_GROUPS_FOLDER;
+
+    /**
+     * The file defining one diocesan group, with a placeholder for the group id.
+     * Evaluates to 'jsondata/sourcedata/rite/roman/calendars/diocesan_groups/{group_id}.json'.
+     */
+    case DIOCESAN_GROUP_FILE = JsonDataConstants::DIOCESAN_GROUP_FILE;
+
+    /**
      * The folder containing i18n files for wider regions, with a placeholder for the actual region name.
      * Evaluates to 'jsondata/sourcedata/rite/roman/calendars/wider_regions/{wider_region}/i18n'.
      */

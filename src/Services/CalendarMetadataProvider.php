@@ -239,12 +239,30 @@ final class CalendarMetadataProvider
                 // The rite is authoritative by which tree was scanned, not by
                 // re-reading the source file's own `rite` field.
                 $diocesanCalendarData->metadata->rite = $rite->value;
-                $metadataDiocesanCalendarItem         = MetadataDiocesanCalendarItem::fromObject($diocesanCalendarData->metadata);
+                // `metadata.group` is a group id; /calendars still announces the group by its label, in the
+                // diocese's own first locale (Task 5 of the group work gives it the negotiated one).
+                if (isset($diocesanCalendarData->metadata->group) && is_string($diocesanCalendarData->metadata->group)) {
+                    $diocesanCalendarData->metadata->group = self::diocesanGroupLabel(
+                        $diocesanCalendarData->metadata->group,
+                        $diocesanCalendarData->metadata->locales[0] ?? null
+                    );
+                }
+                $metadataDiocesanCalendarItem = MetadataDiocesanCalendarItem::fromObject($diocesanCalendarData->metadata);
                 $metadata->pushDiocesanCalendarMetadata($metadataDiocesanCalendarItem);
             }
         }
     }
 
+
+    /**
+     * The label of the diocesan group `$groupId` for `$locale`; a value that names no group file is returned as it is.
+     */
+    private static function diocesanGroupLabel(string $groupId, ?string $locale): string
+    {
+        $group = ( new DiocesanGroupRepository() )->find($groupId);
+
+        return $group === null ? $groupId : WiderRegionLabels::resolve($group->labels, $locale, $groupId);
+    }
 
     /**
      * Scans the {@see \LiturgicalCalendar\Api\Enum\JsonData::WIDER_REGIONS_FOLDER} directory and build an index of all Wider regions,

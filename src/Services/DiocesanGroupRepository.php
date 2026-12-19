@@ -1,0 +1,189 @@
+<?php
+
+declare(strict_types=1);
+
+namespace LiturgicalCalendar\Api\Services;
+
+use LiturgicalCalendar\Api\Enum\JsonData;
+use LiturgicalCalendar\Api\Models\RegionalData\DiocesanGroupData;
+use LiturgicalCalendar\Api\Models\RegionalData\WiderRegionLabels;
+use LiturgicalCalendar\Api\Utilities;
+
+/**
+ * Reads the diocesan group source files (`diocesan_groups/{group_id}.json`) and checks them against their members.
+ *
+ * The truth is held on both sides: a group lists its dioceses, and each diocese's `metadata.group` names the group.
+ * {@see self::consistencyErrors()} reports every way the two can disagree, so a group is never served half-formed.
+ * Paths resolve through `JsonData` at call time, so a test may repoint `Router::$apiFilePath` at a shadow root.
+ */
+final class DiocesanGroupRepository
+{
+    public function find(string $id): ?DiocesanGroupData
+    {
+        if (1 !== preg_match(DiocesanGroupData::ID_PATTERN, $id)) {
+            return null;
+        }
+        $file = $this->fileFor($id);
+        if (!is_file($file)) {
+            return null;
+        }
+
+        return $this->load($file, $id);
+    }
+
+    /**
+     * The ids of the group files on disk, whether or not they are well-formed.
+     *
+     * @return list<string>
+     */
+    public function ids(): array
+    {
+        $files = glob(JsonData::DIOCESAN_GROUPS_FOLDER->path() . '/*.json');
+        if ($files === false) {
+            throw new \RuntimeException('Could not read the diocesan groups folder');
+        }
+        sort($files);
+
+        return array_map(static fn (string $file): string => basename($file, '.json'), $files);
+    }
+
+    /**
+     * @return array<string, DiocesanGroupData> Every group, keyed by id.
+     * @throws \ValueError When a group file is malformed or does not carry its own id as its name.
+     */
+    public function all(): array
+    {
+        $groups = [];
+        foreach ($this->ids() as $id) {
+            $groups[$id] = $this->load($this->fileFor($id), $id);
+        }
+
+        return $groups;
+    }
+
+    /**
+     * The locales every member declares, in the order of the first member's `locales`.
+     *
+     * @return list<string> Empty when a member cannot be read.
+     */
+    public function sharedLocales(DiocesanGroupData $group): array
+    {
+        $shared = null;
+        foreach ($group->dioceses as $member) {
+            $metadata = $this->memberMetadata($member);
+            if ($metadata === null) {
+                return [];
+            }
+            $locales = $this->localesOf($metadata);
+            $shared  = $shared === null ? $locales : array_values(array_filter($shared, static fn (string $l): bool => in_array($l, $locales, true)));
+        }
+
+        return $shared ?? [];
+    }
+
+    /**
+     * @return list<string> One message per fault; empty when the group is sound.
+     */
+    public function consistencyErrors(DiocesanGroupData $group): array
+    {
+        $errors = [];
+        $found  = 0;
+        foreach ($group->dioceses as $member) {
+            $metadata = $this->memberMetadata($member);
+            if ($metadata === null) {
+                $errors[] = "Member `{$member}` of group `{$group->id}` has no diocesan calendar";
+                continue;
+            }
+            ++$found;
+            $memberGroup = $metadata->group ?? null;
+            if ($memberGroup !== $group->id) {
+                $errors[] = sprintf(
+                    'Member `%s` of group `%s` names %s in `metadata.group`',
+                    $member,
+                    $group->id,
+                    is_string($memberGroup) ? "group `{$memberGroup}`" : 'no group'
+                );
+            }
+            $memberNation = $metadata->nation ?? null;
+            if ($memberNation !== $group->nation) {
+                $errors[] = sprintf(
+                    'Member `%s` of group `%s` belongs to nation `%s`, not `%s`',
+                    $member,
+                    $group->id,
+                    is_string($memberNation) ? $memberNation : '?',
+                    $group->nation
+                );
+            }
+        }
+
+        if ($found === count($group->dioceses)) {
+            $shared = $this->sharedLocales($group);
+            if ($shared === []) {
+                $errors[] = "The members of group `{$group->id}` share no locale";
+            } else {
+                $allowed = WiderRegionLabels::allowedKeys($shared);
+                foreach (array_keys($group->labels) as $key) {
+                    if (!in_array($key, $allowed, true)) {
+                        $errors[] = sprintf(
+                            'Group `%s` has a label for `%s`, which is neither `en` nor a language of the shared locales (%s)',
+                            $group->id,
+                            $key,
+                            implode(', ', $allowed)
+                        );
+                    }
+                }
+            }
+        }
+
+        foreach ($this->all() as $other) {
+            if ($other->id === $group->id) {
+                continue;
+            }
+            foreach (array_intersect($group->dioceses, $other->dioceses) as $member) {
+                $errors[] = "Diocese `{$member}` is a member of both group `{$group->id}` and group `{$other->id}`";
+            }
+        }
+
+        return $errors;
+    }
+
+    private function fileFor(string $id): string
+    {
+        return strtr(JsonData::DIOCESAN_GROUP_FILE->path(), ['{group_id}' => $id]);
+    }
+
+    private function load(string $file, string $id): DiocesanGroupData
+    {
+        $group = DiocesanGroupData::fromObject(Utilities::jsonFileToObject($file));
+        if ($group->id !== $id) {
+            throw new \ValueError("Diocesan group file `{$id}.json` declares the id `{$group->id}`");
+        }
+
+        return $group;
+    }
+
+    /**
+     * The `metadata` of a Roman-rite diocesan calendar, whichever nation's folder it is in.
+     */
+    private function memberMetadata(string $dioceseId): ?\stdClass
+    {
+        if (1 !== preg_match('/^[a-z0-9_]+$/D', $dioceseId)) {
+            return null;
+        }
+        $files = glob(JsonData::DIOCESAN_CALENDARS_FOLDER->path() . "/*/{$dioceseId}/*.json");
+        if ($files === false || $files === []) {
+            return null;
+        }
+        $data = Utilities::jsonFileToObject($files[0]);
+
+        return ( $data->metadata ?? null ) instanceof \stdClass ? $data->metadata : null;
+    }
+
+    /** @return list<string> */
+    private function localesOf(\stdClass $metadata): array
+    {
+        $locales = $metadata->locales ?? [];
+
+        return is_array($locales) ? array_values(array_filter($locales, 'is_string')) : [];
+    }
+}

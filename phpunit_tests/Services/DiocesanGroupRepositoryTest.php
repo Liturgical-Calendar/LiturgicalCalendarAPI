@@ -1,0 +1,163 @@
+<?php
+
+declare(strict_types=1);
+
+namespace LiturgicalCalendar\Tests\Services;
+
+use LiturgicalCalendar\Api\Enum\JsonData;
+use LiturgicalCalendar\Api\Models\RegionalData\DiocesanGroupData;
+use LiturgicalCalendar\Api\Router;
+use LiturgicalCalendar\Api\Services\DiocesanGroupRepository;
+use LiturgicalCalendar\Tests\Support\ShadowProjectRootTrait;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\TestCase;
+
+#[CoversClass(DiocesanGroupRepository::class)]
+final class DiocesanGroupRepositoryTest extends TestCase
+{
+    use ShadowProjectRootTrait;
+
+    private static string $root      = '';
+    private static string $savedPath = '';
+
+    public static function setUpBeforeClass(): void
+    {
+        Router::getApiPaths();
+        self::$savedPath     = Router::$apiFilePath;
+        self::$root          = self::createShadowProjectRoot(Router::$apiFilePath, 'litcal-diocesan-groups');
+        Router::$apiFilePath = self::$root . DIRECTORY_SEPARATOR;
+    }
+
+    public static function tearDownAfterClass(): void
+    {
+        Router::$apiFilePath = self::$savedPath;
+        self::removeTree(self::$root);
+    }
+
+    /**
+     * @param array<string, string> $labels
+     * @param list<string> $dioceses
+     */
+    private static function group(string $id = 'it-test', string $nation = 'IT', array $labels = ['en' => 'Test'], array $dioceses = ['romamo_it', 'socaap_it']): DiocesanGroupData
+    {
+        return new DiocesanGroupData($id, $nation, $labels, $dioceses);
+    }
+
+    public function testFindLoadsTheLazioGroup(): void
+    {
+        $group = ( new DiocesanGroupRepository() )->find('it-lazio');
+
+        self::assertNotNull($group);
+        self::assertSame(['romamo_it', 'socaap_it'], $group->dioceses);
+        self::assertNull(( new DiocesanGroupRepository() )->find('it-nowhere'));
+        self::assertNull(( new DiocesanGroupRepository() )->find('../etc'));
+    }
+
+    public function testAllIsKeyedById(): void
+    {
+        $all = ( new DiocesanGroupRepository() )->all();
+
+        self::assertArrayHasKey('it-lazio', $all);
+        self::assertSame('it-lazio', $all['it-lazio']->id);
+    }
+
+    public function testLazioIsConsistent(): void
+    {
+        $repo  = new DiocesanGroupRepository();
+        $group = $repo->find('it-lazio');
+        self::assertNotNull($group);
+
+        self::assertSame([], $repo->consistencyErrors($group));
+        self::assertSame(['it_IT'], $repo->sharedLocales($group));
+    }
+
+    public function testAMemberWithNoCalendarIsReported(): void
+    {
+        $errors = ( new DiocesanGroupRepository() )->consistencyErrors(self::group(dioceses: ['romamo_it', 'nowhere_it']));
+
+        self::assertCount(1, array_filter($errors, static fn (string $e): bool => str_contains($e, '`nowhere_it`') && str_contains($e, 'no diocesan calendar')));
+    }
+
+    public function testAMemberNamingAnotherGroupIsReported(): void
+    {
+        // romamo_it names it-lazio, not it-test.
+        $errors = ( new DiocesanGroupRepository() )->consistencyErrors(self::group(dioceses: ['romamo_it']));
+
+        self::assertCount(1, array_filter($errors, static fn (string $e): bool => str_contains($e, 'names group `it-lazio`')));
+    }
+
+    public function testAMemberOfAnotherNationIsReported(): void
+    {
+        $errors = ( new DiocesanGroupRepository() )->consistencyErrors(self::group(id: 'us-test', nation: 'US', dioceses: ['romamo_it']));
+
+        self::assertCount(1, array_filter($errors, static fn (string $e): bool => str_contains($e, 'nation `IT`, not `US`')));
+    }
+
+    public function testNoSharedLocaleIsReported(): void
+    {
+        $file     = $this->memberFile('socaap_it');
+        $original = (string) file_get_contents($file);
+        $data     = json_decode($original, true, 512, JSON_THROW_ON_ERROR);
+        self::assertIsArray($data);
+        $data['metadata']['locales'] = ['en_US'];
+        file_put_contents($file, json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
+
+        try {
+            $repo  = new DiocesanGroupRepository();
+            $group = $repo->find('it-lazio');
+            self::assertNotNull($group);
+
+            self::assertSame([], $repo->sharedLocales($group));
+            self::assertContains('The members of group `it-lazio` share no locale', $repo->consistencyErrors($group));
+        } finally {
+            file_put_contents($file, $original);
+        }
+    }
+
+    public function testALabelOutsideTheSharedLanguagesIsReported(): void
+    {
+        $repo   = new DiocesanGroupRepository();
+        $errors = $repo->consistencyErrors(self::group(id: 'it-lazio', labels: ['en' => 'L', 'fr' => 'L'], dioceses: ['romamo_it', 'socaap_it']));
+
+        self::assertCount(1, array_filter($errors, static fn (string $e): bool => str_contains($e, 'label for `fr`')));
+    }
+
+    public function testADioceseInTwoGroupsIsReported(): void
+    {
+        $dir = dirname(strtr(JsonData::DIOCESAN_GROUP_FILE->path(), ['{group_id}' => 'x']));
+        file_put_contents(
+            $dir . '/it-second.json',
+            '{"id":"it-second","nation":"IT","labels":{"en":"Second"},"dioceses":["romamo_it"]}'
+        );
+
+        try {
+            $repo  = new DiocesanGroupRepository();
+            $group = $repo->find('it-lazio');
+            self::assertNotNull($group);
+
+            self::assertContains(
+                'Diocese `romamo_it` is a member of both group `it-lazio` and group `it-second`',
+                $repo->consistencyErrors($group)
+            );
+        } finally {
+            unlink($dir . '/it-second.json');
+        }
+    }
+
+    public function testSharedLocalesFollowTheFirstMembersOrder(): void
+    {
+        $repo = new DiocesanGroupRepository();
+
+        self::assertSame(['it_IT'], $repo->sharedLocales(self::group(dioceses: ['socaap_it', 'romamo_it'])));
+        self::assertSame([], $repo->sharedLocales(self::group(dioceses: ['nowhere_it'])));
+    }
+
+    private function memberFile(string $dioceseId): string
+    {
+        $files = glob(JsonData::DIOCESAN_CALENDARS_FOLDER->path() . "/*/{$dioceseId}/*.json");
+        self::assertIsArray($files);
+        self::assertCount(1, $files);
+
+        return $files[0];
+    }
+}

@@ -12,11 +12,13 @@ enum LitSchema: string
     case PROPRIUMDESANCTIS = '/PropriumDeSanctis.json';
     case PROPRIUMDETEMPORE = '/PropriumDeTempore.json';
     case WIDERREGION       = '/WiderRegionCalendar.json';
-    case DECREES           = '/LitCalDecreesPath.json';
-    case DECREES_SRC       = '/LitCalDecreesSource.json';
-    case DECREE_WRITE      = '/LitCalDecreeWritePayload.json';
-    case I18N              = '/LitCalTranslation.json';
-    case LECTIONARY        = '/Lectionary.json';
+    /** A group of dioceses of one nation that share a calendar layer (`diocesan_groups/{group_id}.json`). */
+    case DIOCESAN_GROUP = '/DiocesanGroup.json';
+    case DECREES        = '/LitCalDecreesPath.json';
+    case DECREES_SRC    = '/LitCalDecreesSource.json';
+    case DECREE_WRITE   = '/LitCalDecreeWritePayload.json';
+    case I18N           = '/LitCalTranslation.json';
+    case LECTIONARY     = '/Lectionary.json';
     /** The sparse per-locale files laid over a lectionary section's base file (#1126). */
     case LECTIONARY_OVERRIDES = '/LectionaryOverrides.json';
     /**
@@ -110,6 +112,7 @@ enum LitSchema: string
             LitSchema::PROPRIUMDESANCTIS => $ERRMSG . 'Proprium de Sanctis data not created / updated',
             LitSchema::PROPRIUMDETEMPORE => $ERRMSG . 'Proprium de Tempore data not created / updated',
             LitSchema::WIDERREGION       => $ERRMSG . 'Wider Region data not created / updated',
+            LitSchema::DIOCESAN_GROUP    => $ERRMSG . 'Diocesan group data not created / updated',
             LitSchema::DECREES           => $ERRMSG . 'Memorials from Decrees data not created / updated',
             LitSchema::DECREES_SRC       => $ERRMSG . 'Memorials from Decrees Source data not created / updated',
             LitSchema::DECREE_WRITE      => $ERRMSG . 'Decree write payload not valid',
@@ -151,6 +154,7 @@ enum LitSchema: string
             LitSchema::DIOCESAN,
             LitSchema::NATIONAL,
             LitSchema::WIDERREGION,
+            LitSchema::DIOCESAN_GROUP,
             LitSchema::PROPRIUMDESANCTIS,
             LitSchema::PROPRIUMDETEMPORE,
             LitSchema::DECREES_SRC,
@@ -188,6 +192,7 @@ enum LitSchema: string
             LitSchema::PROPRIUMDESANCTIS->path() => LitSchema::PROPRIUMDESANCTIS,
             LitSchema::PROPRIUMDETEMPORE->path() => LitSchema::PROPRIUMDETEMPORE,
             LitSchema::WIDERREGION->path()       => LitSchema::WIDERREGION,
+            LitSchema::DIOCESAN_GROUP->path()    => LitSchema::DIOCESAN_GROUP,
             LitSchema::DECREES->path()           => LitSchema::DECREES,
             LitSchema::DECREES_SRC->path()       => LitSchema::DECREES_SRC,
             LitSchema::DECREE_WRITE->path()      => LitSchema::DECREE_WRITE,

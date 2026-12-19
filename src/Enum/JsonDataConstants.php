@@ -418,6 +418,18 @@ class JsonDataConstants
     public const WIDER_REGION_FILE = JsonDataConstants::WIDER_REGIONS_FOLDER . '/{wider_region}/{wider_region}.json';
 
     /**
+     * The folder containing the diocesan group source files.
+     * Evaluates to 'jsondata/sourcedata/rite/roman/calendars/diocesan_groups'.
+     */
+    public const DIOCESAN_GROUPS_FOLDER = JsonDataConstants::CALENDARS_FOLDER . '/diocesan_groups';
+
+    /**
+     * The file defining one diocesan group, with a placeholder for the group id (e.g. `it-lazio`).
+     * Evaluates to 'jsondata/sourcedata/rite/roman/calendars/diocesan_groups/{group_id}.json'.
+     */
+    public const DIOCESAN_GROUP_FILE = JsonDataConstants::DIOCESAN_GROUPS_FOLDER . '/{group_id}.json';
+
+    /**
      * The folder containing i18n files for wider regions, with a placeholder for the actual region name.
      * Evaluates to 'jsondata/sourcedata/rite/roman/calendars/wider_regions/{wider_region}/i18n'.
      */

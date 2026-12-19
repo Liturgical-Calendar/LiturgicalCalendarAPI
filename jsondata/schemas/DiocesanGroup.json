@@ -1,0 +1,40 @@
+{
+    "$schema": "https://json-schema.org/draft-07/schema#",
+    "title": "DiocesanGroup",
+    "description": "A group of dioceses of one nation that share a calendar layer, served at /calendar/group/{group_id}. Each member's own file names the group in `metadata.group`; the API checks that the two agree.",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+        "id": {
+            "type": "string",
+            "description": "The group id: the lowercase nation code, then a kebab-case name. It is also the file name.",
+            "pattern": "^[a-z]{2}(-[a-z0-9]+)+$"
+        },
+        "nation": {
+            "$ref": "./CommonDef.json#/definitions/Nation"
+        },
+        "labels": {
+            "type": "object",
+            "description": "Display labels for the group, keyed by language (`it`) or language and script (`zh_Hans`). `en` is required. Allowed keys are `en` and the languages of the locales shared by every member; that constraint is enforced by the API.",
+            "propertyNames": {
+                "pattern": "^[a-z]{2,3}(_[A-Z][a-z]{3})?$"
+            },
+            "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+            },
+            "required": [ "en" ]
+        },
+        "dioceses": {
+            "type": "array",
+            "description": "The ids of the member dioceses.",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+                "type": "string",
+                "minLength": 1
+            }
+        }
+    },
+    "required": [ "id", "nation", "labels", "dioceses" ]
+}

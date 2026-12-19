@@ -14,6 +14,7 @@ use LiturgicalCalendar\Api\Enum\RomanMissal;
 use LiturgicalCalendar\Api\Models\Metadata\MetadataCalendars;
 use LiturgicalCalendar\Api\Router;
 use LiturgicalCalendar\Api\Services\CalendarMetadataProvider;
+use LiturgicalCalendar\Api\Services\DiocesanGroupRepository;
 use LiturgicalCalendar\Api\Services\ResourceExistenceChecker;
 
 /**
@@ -116,6 +117,7 @@ final class CheckableInventory
                 self::lectionaryCorpusItems(),
                 self::nationalCalendarItems(),
                 self::widerRegionItems(),
+                self::diocesanGroupItems(),
                 self::diocesanCalendarItems(),
                 self::testDefinitionItems()
             );
@@ -725,6 +727,31 @@ final class CheckableInventory
             if (null !== $lectionary) {
                 $items[] = $lectionary;
             }
+        }
+
+        return $items;
+    }
+
+    /**
+     * Diocesan group definitions: one file each, listing their member dioceses and carrying their labels.
+     *
+     * @return list<CheckableItem>
+     */
+    private static function diocesanGroupItems(): array
+    {
+        $items = [];
+        foreach (( new DiocesanGroupRepository() )->ids() as $groupId) {
+            $items[] = new CheckableItem(
+                "diocesangroup:roman:{$groupId}",
+                'file',
+                Rite::ROMAN,
+                // The nation is the id's own prefix: a group file too malformed to read is still checkable.
+                strtoupper(substr($groupId, 0, 2)),
+                "Diocesan group: {$groupId}",
+                LitSchema::DIOCESAN_GROUP,
+                self::STEPS,
+                strtr(JsonData::DIOCESAN_GROUP_FILE->path(), ['{group_id}' => $groupId])
+            );
         }
 
         return $items;
