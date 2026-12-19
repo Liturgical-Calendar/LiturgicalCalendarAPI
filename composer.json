@@ -87,6 +87,7 @@
         "lint:jsondata": "@php scripts/lint-jsondata.php",
         "lint:locales": "@php scripts/lint-locales.php",
         "lint:missals": "@php scripts/lint-missals.php",
+        "lint:diocesan-duplicates": "@php scripts/lint-diocesan-duplicates.php",
         "lint:lectionary-psalms": "@php scripts/lint-lectionary-psalms.php",
         "lint:lectionary-overrides": "@php scripts/lint-lectionary-overrides.php",
         "probe:lectionary-sources": [

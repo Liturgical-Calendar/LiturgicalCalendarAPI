@@ -2,14 +2,11 @@
     "litcal": [
         {
             "liturgical_event": {
-                "color": [ "white", "red" ],
-                "grade": 4,
-                "common": [ "Proper" ],
-                "day": 10,
-                "month": 8,
-                "event_key": "HLaurentiusdiakenenmartelaarpatroonvanhetbisdom"
+                "event_key": "StLawrenceDeacon",
+                "grade": 4
             },
             "metadata": {
+                "action": "makePatron",
                 "since_year": 1979,
                 "form_rownum": 0
             }

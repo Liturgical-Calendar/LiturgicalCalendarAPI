@@ -49,6 +49,9 @@
                     },
                     {
                         "$ref": "#/definitions/DiocesanCreateNewMobile"
+                    },
+                    {
+                        "$ref": "#/definitions/DiocesanMakePatron"
                     }
                 ]
             },
@@ -217,6 +220,69 @@
                 "metadata"
             ],
             "title": "DiocesanCreateNewMobile"
+        },
+        "DiocesanMakePatron": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "Makes a celebration that already exists, of the General Roman Calendar or of the nation, the diocese's own patronal celebration: the same celebration is not a conflict, so the diocese names it rather than creating a second one on the same day. The name is taken from the diocese's i18n files, under the event_key. When the diocese is requested on its own, the celebration takes that name and, if different, the grade given here; when the diocese is one member of a group, the patronal celebration is shown beside it, prefixed and labelled.",
+            "properties": {
+                "liturgical_event": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "event_key": {
+                            "$ref": "./CommonDef.json#/definitions/EventKey"
+                        },
+                        "grade": {
+                            "$ref": "./CommonDef.json#/definitions/LitGrade"
+                        },
+                        "name": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "event_key",
+                        "grade"
+                    ]
+                },
+                "metadata": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "form_rownum": {
+                            "type": "integer"
+                        },
+                        "since_year": {
+                            "type": "integer",
+                            "minimum": 1970
+                        },
+                        "until_year": {
+                            "type": "integer",
+                            "maximum": 9999
+                        },
+                        "action": {
+                            "type": "string",
+                            "const": "makePatron"
+                        },
+                        "url": {
+                            "type": "string",
+                            "format": "uri",
+                            "pattern": "^https://",
+                            "description": "Must be an absolute https:// URL. Other URI schemes (javascript:, data:, ...) are rejected, since this value is interpolated into an href attribute in the calendar messages output. A %s sprintf placeholder may appear later in the URL."
+                        }
+                    },
+                    "required": [
+                        "action",
+                        "since_year",
+                        "form_rownum"
+                    ]
+                }
+            },
+            "required": [
+                "liturgical_event",
+                "metadata"
+            ],
+            "title": "DiocesanMakePatron"
         },
         "DiocesanSetPropertyGrade": {
             "type": "object",

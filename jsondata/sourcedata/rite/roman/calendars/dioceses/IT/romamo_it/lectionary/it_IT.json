@@ -35,22 +35,6 @@
         "gospel_acclamation": "Luca 8, 15",
         "gospel": "Luca 10, 38-42"
     },
-    "SantiPietroePaoloApostoliPatroniChiesaRomana": {
-        "vigil": {
-            "first_reading": "Atti 3, 1-10",
-            "responsorial_psalm": "Salmo 18 (19)",
-            "second_reading": "Galati 1, 11-20",
-            "gospel_acclamation": "Giovanni 21, 17d",
-            "gospel": "Giovanni 21, 15-19"
-        },
-        "day": {
-            "first_reading": "Atti 12, 1-11",
-            "responsorial_psalm": "Salmo 33 (34)",
-            "second_reading": "2 Timoteo 4, 6-8.17-18",
-            "gospel_acclamation": "Matteo 16, 18",
-            "gospel": "Matteo 16, 13-19"
-        }
-    },
     "BeataVergineMariaSalusPopuliRomani": {
         "outside_easter_season": {
             "first_reading": "Isaia 11, 1-5.10",
@@ -77,12 +61,6 @@
         "gospel_acclamation": "Marco 1, 17",
         "gospel": "Giovanni 21, 15-17"
     },
-    "SantiPrimiMartiriChiesaRomana": {
-        "first_reading": "Romani 8, 31b-39",
-        "responsorial_psalm": "Salmo 123 (124)",
-        "gospel_acclamation": "Matteo 5, 10",
-        "gospel": "Matteo 24, 4-13"
-    },
     "SanGaspareBufalo": {
         "first_reading": "2 Corinzi 3, 2-6a",
         "responsorial_psalm": "Salmo 15 (16)",
@@ -101,13 +79,6 @@
         "responsorial_psalm": "Salmo 23 (24)",
         "gospel_acclamation": "Giovanni 15, 4-5b",
         "gospel": "Giovanni 12, 23-26"
-    },
-    "DedicazioneBasilicaLateranense": {
-        "first_reading": "Ezechiele 47, 1-2.8-9.12",
-        "responsorial_psalm": "Salmo 45 (46)",
-        "second_reading": "1 Corinzi 3, 9c-11.16-17",
-        "gospel_acclamation": "2 Cronache 7, 16",
-        "gospel": "Giovanni 2, 13-22"
     },
     "BeatiLuigieMariaBeltrameQuattrocchi": {
         "first_reading": "Siracide 26, 1-4.16-21 [gr. 26, 1-4.13-16]",

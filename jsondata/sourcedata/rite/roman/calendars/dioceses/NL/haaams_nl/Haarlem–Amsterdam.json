@@ -2,14 +2,11 @@
     "litcal": [
         {
             "liturgical_event": {
-                "color": [ "white" ],
-                "grade": 6,
-                "common": [ "Proper" ],
-                "day": 7,
-                "month": 11,
-                "event_key": "HWillibrordbisschopverkondigervanonsgeloofpatroonvanhetbisdom"
+                "event_key": "Willibrord",
+                "grade": 6
             },
             "metadata": {
+                "action": "makePatron",
                 "since_year": 1979,
                 "form_rownum": 0
             }
@@ -44,14 +41,11 @@
         },
         {
             "liturgical_event": {
-                "color": [ "red", "white" ],
-                "grade": 3,
-                "common": [ "Martyrs", "Pastors:For Missionaries" ],
-                "day": 5,
-                "month": 6,
-                "event_key": "HHBonifatiusbisschopengezellenmartelarenbijpatronenvanhetbisdom"
+                "event_key": "StBoniface",
+                "grade": 3
             },
             "metadata": {
+                "action": "makePatron",
                 "since_year": 1979,
                 "form_rownum": 1
             }
@@ -98,6 +92,17 @@
         },
         {
             "liturgical_event": {
+                "event_key": "StThereseChildJesus",
+                "grade": 2
+            },
+            "metadata": {
+                "action": "makePatron",
+                "since_year": 1979,
+                "form_rownum": 2
+            }
+        },
+        {
+            "liturgical_event": {
                 "color": [ "white" ],
                 "grade": 2,
                 "common": [ "Proper" ],
@@ -108,20 +113,6 @@
             "metadata": {
                 "since_year": 1979,
                 "form_rownum": 1
-            }
-        },
-        {
-            "liturgical_event": {
-                "color": [ "white" ],
-                "grade": 2,
-                "common": [ "Proper" ],
-                "day": 1,
-                "month": 10,
-                "event_key": "HTeresiavanhetKindJezusmaagd"
-            },
-            "metadata": {
-                "since_year": 1979,
-                "form_rownum": 2
             }
         },
         {

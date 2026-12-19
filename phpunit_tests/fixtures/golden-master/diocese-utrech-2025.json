@@ -15785,42 +15785,8 @@
             "liturgical_season_lcl": "Gewone tijd"
         },
         {
-            "event_key": "utrech_nl_HWillibrordbisschopverkondigervanonsgeloofenpatroonvandeNederlandsekerkprovinciepatroonvanhetaartsbisdomUtrechtenvanhetbisdomHaarlem_vigil",
-            "name": "[ Utrecht ] H. Willibrord, bisschop, verkondiger van ons geloof en patroon van de Nederlandse kerkprovincie, patroon van het aartsbisdom Utrecht en van het bisdom Haarlem Vigiliemis",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "wit"
-            ],
-            "grade": 6,
-            "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Eigen",
-            "type": "fixed",
-            "date": "2025-11-06T00:00:00+00:00",
-            "year": 2025,
-            "month": 11,
-            "month_short": "nov",
-            "month_long": "november",
-            "day": 6,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "do",
-            "day_of_the_week_long": "donderdag",
-            "liturgical_year": "JAAR C",
-            "is_vigil_mass": true,
-            "is_vigil_for": "utrech_nl_HWillibrordbisschopverkondigervanonsgeloofenpatroonvandeNederlandsekerkprovinciepatroonvanhetaartsbisdomUtrechtenvanhetbisdomHaarlem",
-            "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
-        },
-        {
             "event_key": "Willibrord_vigil",
-            "name": "H. Willibrord, bisschop, verkondiger van ons geloof, patroon van de Nederlandse kerkprovincie Vigiliemis",
+            "name": "H. Willibrord, bisschop, verkondiger van ons geloof en patroon van de Nederlandse kerkprovincie, patroon van het aartsbisdom Utrecht en van het bisdom Haarlem Vigiliemis",
             "color": [
                 "white"
             ],
@@ -15853,7 +15819,7 @@
         },
         {
             "event_key": "Willibrord",
-            "name": "H. Willibrord, bisschop, verkondiger van ons geloof, patroon van de Nederlandse kerkprovincie",
+            "name": "H. Willibrord, bisschop, verkondiger van ons geloof en patroon van de Nederlandse kerkprovincie, patroon van het aartsbisdom Utrecht en van het bisdom Haarlem",
             "color": [
                 "white"
             ],
@@ -15878,41 +15844,6 @@
             "day_of_the_week_iso8601": 5,
             "day_of_the_week_short": "vr",
             "day_of_the_week_long": "vrijdag",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
-            "has_vesper_ii": true,
-            "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
-        },
-        {
-            "event_key": "utrech_nl_HWillibrordbisschopverkondigervanonsgeloofenpatroonvandeNederlandsekerkprovinciepatroonvanhetaartsbisdomUtrechtenvanhetbisdomHaarlem",
-            "name": "[ Utrecht ] H. Willibrord, bisschop, verkondiger van ons geloof en patroon van de Nederlandse kerkprovincie, patroon van het aartsbisdom Utrecht en van het bisdom Haarlem",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "wit"
-            ],
-            "grade": 6,
-            "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Eigen",
-            "type": "fixed",
-            "date": "2025-11-07T00:00:00+00:00",
-            "year": 2025,
-            "month": 11,
-            "month_short": "nov",
-            "month_long": "november",
-            "day": 7,
-            "day_of_the_week_iso8601": 5,
-            "day_of_the_week_short": "vr",
-            "day_of_the_week_long": "vrijdag",
-            "liturgical_year": "JAAR C",
             "has_vigil_mass": true,
             "has_vesper_i": true,
             "has_vesper_ii": true,
@@ -17282,12 +17213,6 @@
                 "date": "2025-11-07T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
-            },
-            {
-                "event_key": "utrech_nl_HWillibrordbisschopverkondigervanonsgeloofenpatroonvandeNederlandsekerkprovinciepatroonvanhetaartsbisdomUtrechtenvanhetbisdomHaarlem",
-                "date": "2025-11-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
             }
         ],
         "solemnities_keys": [
@@ -17339,8 +17264,7 @@
             "Assumption",
             "AllSaints",
             "AllSouls",
-            "Willibrord",
-            "utrech_nl_HWillibrordbisschopverkondigervanonsgeloofenpatroonvandeNederlandsekerkprovinciepatroonvanhetaartsbisdomUtrechtenvanhetbisdomHaarlem"
+            "Willibrord"
         ],
         "feasts_lord": [
             {
@@ -18698,7 +18622,6 @@
         "De weekdag '<i>Zaterdag in de Achttiende week door het jaar</i>' wordt in het jaar 2025 vervangen door de FEEST '<i>H. Teresia Benedicta van het Kruis, maagd en martelares, patrones van Europa</i>'.",
         "De weekdag '<i>Donderdag in de Een­en­dertigste week door het jaar</i>' wordt in het jaar 2025 vervangen door de FEEST '<i>Alle HH. Verkondigers van het geloof in onze streken</i>'.",
         "De weekdag '<i>Vrijdag in de Een­en­dertigste week door het jaar</i>' wordt in het jaar 2025 vervangen door de HOOGFEEST '<i>H. Willibrord, bisschop, verkondiger van ons geloof, patroon van de Nederlandse kerkprovincie</i>'.",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> utrech_nl: De plechtigheid '<i>H. Willibrord, bisschop, verkondiger van ons geloof en patroon van de Nederlandse kerkprovincie, patroon van het aartsbisdom Utrecht en van het bisdom Haarlem</i>', eigen aan de kalender van de Utrecht en meestal gevierd op <b>7 november</b>, valt samen met de zondag of plechtigheid '<i>H. Willibrord, bisschop, verkondiger van ons geloof, patroon van de Nederlandse kerkprovincie</i>' in het jaar 2025! Moet hier iets aan gedaan worden?",
         "De vrije gedachtenis '[ Utrecht ] H. Ludger, bisschop' valt tussen 17 en 24 december, of tijdens het Octaaf van Kerstmis, of op de weekdagen van de veertigdagentijd in 2025, de rang is teruggebracht naar vrije gedachtenis.",
         "De Gedachtenis '<i>H. Maagd Maria, Koningin</i>' wordt in het jaar 2025 vervangen door de FEEST '<i>[ Utrecht ] Verjaardag van de Wijding van de kathedraal</i>'.",
         "De vrije gedachtenis '<i>Maria op zaterdag</i>' wordt in het jaar 2025 vervangen door de Gedachtenis '<i>[ Utrecht ] Alle HH. Bisschoppen van Utrecht, Albrik Ansfried, Bernulf, Frederik, Hunger, Radboud en abt Gregorius</i>'.",

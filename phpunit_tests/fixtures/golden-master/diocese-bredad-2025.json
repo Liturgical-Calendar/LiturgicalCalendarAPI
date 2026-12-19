@@ -11723,42 +11723,8 @@
             "liturgical_season_lcl": "Gewone tijd"
         },
         {
-            "event_key": "bredad_nl_MariaTenhemelopnemingPatroonsfeestvanhetbisdom_vigil",
-            "name": "[ Breda ] Maria Tenhemelopneming, Patroonsfeest van het bisdom Vigiliemis",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "wit"
-            ],
-            "grade": 6,
-            "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Eigen",
-            "type": "fixed",
-            "date": "2025-08-14T00:00:00+00:00",
-            "year": 2025,
-            "month": 8,
-            "month_short": "aug",
-            "month_long": "augustus",
-            "day": 14,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "do",
-            "day_of_the_week_long": "donderdag",
-            "liturgical_year": "JAAR C",
-            "is_vigil_mass": true,
-            "is_vigil_for": "bredad_nl_MariaTenhemelopnemingPatroonsfeestvanhetbisdom",
-            "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
-        },
-        {
             "event_key": "Assumption_vigil",
-            "name": "Maria Tenhemelopneming Vigiliemis",
+            "name": "Maria Tenhemelopneming, Patroonsfeest van het bisdom Vigiliemis",
             "color": [
                 "white"
             ],
@@ -11792,7 +11758,7 @@
         },
         {
             "event_key": "Assumption",
-            "name": "Maria Tenhemelopneming",
+            "name": "Maria Tenhemelopneming, Patroonsfeest van het bisdom",
             "color": [
                 "white"
             ],
@@ -11824,41 +11790,6 @@
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Gewone tijd",
             "holy_day_of_obligation": true
-        },
-        {
-            "event_key": "bredad_nl_MariaTenhemelopnemingPatroonsfeestvanhetbisdom",
-            "name": "[ Breda ] Maria Tenhemelopneming, Patroonsfeest van het bisdom",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "wit"
-            ],
-            "grade": 6,
-            "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Eigen",
-            "type": "fixed",
-            "date": "2025-08-15T00:00:00+00:00",
-            "year": 2025,
-            "month": 8,
-            "month_short": "aug",
-            "month_long": "augustus",
-            "day": 15,
-            "day_of_the_week_iso8601": 5,
-            "day_of_the_week_short": "vr",
-            "day_of_the_week_long": "vrijdag",
-            "liturgical_year": "JAAR C",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
-            "has_vesper_ii": true,
-            "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
         },
         {
             "event_key": "OrdWeekday19Saturday",
@@ -17317,12 +17248,6 @@
                 "date": "2025-11-07T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
-            },
-            {
-                "event_key": "bredad_nl_MariaTenhemelopnemingPatroonsfeestvanhetbisdom",
-                "date": "2025-08-15T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
             }
         ],
         "solemnities_keys": [
@@ -17374,8 +17299,7 @@
             "Assumption",
             "AllSaints",
             "AllSouls",
-            "Willibrord",
-            "bredad_nl_MariaTenhemelopnemingPatroonsfeestvanhetbisdom"
+            "Willibrord"
         ],
         "feasts_lord": [
             {
@@ -18742,7 +18666,6 @@
         "De weekdag '<i>Zaterdag in de Achttiende week door het jaar</i>' wordt in het jaar 2025 vervangen door de FEEST '<i>H. Teresia Benedicta van het Kruis, maagd en martelares, patrones van Europa</i>'.",
         "De weekdag '<i>Donderdag in de Een­en­dertigste week door het jaar</i>' wordt in het jaar 2025 vervangen door de FEEST '<i>Alle HH. Verkondigers van het geloof in onze streken</i>'.",
         "De weekdag '<i>Vrijdag in de Een­en­dertigste week door het jaar</i>' wordt in het jaar 2025 vervangen door de HOOGFEEST '<i>H. Willibrord, bisschop, verkondiger van ons geloof, patroon van de Nederlandse kerkprovincie</i>'.",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> bredad_nl: De plechtigheid '<i>Maria Tenhemelopneming, Patroonsfeest van het bisdom</i>', eigen aan de kalender van de Breda en meestal gevierd op <b>15 augustus</b>, valt samen met de zondag of plechtigheid '<i>Maria Tenhemelopneming</i>' in het jaar 2025! Moet hier iets aan gedaan worden?",
         "bredad_nl: Het feest vrije gedachtenis '<i>H. Amandus, bisschop</i>', behorend tot de kalender van de Breda en gewoonlijk gevierd op <b>6 februari</b>, wordt onderdrukt door de Gedachtenis <i>HH. Paulus Miki en gezellen, martelaren</i> in het jaar 2025.",
         "De vrije gedachtenis '[ Breda ] H. Gertrudis, maagd' valt tussen 17 en 24 december, of tijdens het Octaaf van Kerstmis, of op de weekdagen van de veertigdagentijd in 2025, de rang is teruggebracht naar vrije gedachtenis.",
         "De weekdag '<i>Dinsdag in de Veertiende week door het jaar</i>' wordt in het jaar 2025 vervangen door de FEEST '<i>[ Breda ] HH. Maria Adolfina en.gezellinnen, maagden en martelaressen</i>'."

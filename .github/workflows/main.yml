@@ -167,6 +167,11 @@ jobs:
       - name: Missal naming convention and event_key identity
         run: composer lint:missals
 
+      # A diocese whose patron is a celebration of the General Roman Calendar or of its nation names it with a
+      # `makePatron` row; a `createNew` row for the same celebration on the same day repeats it under another key.
+      - name: Diocesan rows that repeat a celebration of their day
+        run: composer lint:diocesan-duplicates
+
   # The Psalter is numbered two incompatible ways (Hebrew/Masoretic and Greek/Vulgate), and a
   # locale's own liturgical books may print EITHER, and may or may not gloss it with the other —
   # so the six locales here follow THREE conventions, not two: Vulgate with the Hebrew glossed

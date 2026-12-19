@@ -208,6 +208,9 @@ composer lint:locales
 # Missal naming convention and event_key identity (see "Missal folder conventions")
 composer lint:missals
 
+# Roman diocesan createNew rows that repeat a general or national celebration of their day
+composer lint:diocesan-duplicates
+
 # Sparse per-locale lectionary overrides against the base files
 composer lint:lectionary-overrides
 
@@ -418,6 +421,12 @@ same `month`/`day` in every one of them.** When two rows really are different sa
 one its own key (`StIsidoreFarmer`) and rename it in the structure file *and* in every `i18n/` and
 `lectionary/` sidecar of that missal — a sidecar key the structure file no longer declares is itself
 a lint failure, because that is what a half-finished rename looks like.
+
+**A diocese names a general or national celebration with `makePatron`, never a new key.** A Roman diocesan
+`createNew` row on the day of a celebration of the General Roman Calendar or of its nation, with that key or (after
+normalisation) its name, fails `composer lint:diocesan-duplicates` (CI job `missals_lint`); a merely similar name is a
+warning. Requested on its own, the diocese renames (and regrades) the existing event under its own key; in a group it
+is shown beside as `{diocese_id}_{event_key}`, labelled. The name lives in the diocese's `i18n/` files under that key.
 
 **Translations:** `i18n/`
 

@@ -8372,25 +8372,25 @@
             "liturgical_season_lcl": "Pasen"
         },
         {
-            "event_key": "grolee_nl_HHBonifatiusbisschoppatroonvanhetbisdomengezellenmartelaren",
-            "name": "[ Groningen–Leeuwarden ] HH. Bonifatius, bisschop, patroon van het bisdom, en gezellen, martelaren",
+            "event_key": "StBoniface",
+            "name": "HH. Bonifatius, bisschop, patroon van het bisdom, en gezellen, martelaren",
             "color": [
-                "red",
-                "white"
+                "white",
+                "red"
             ],
             "color_lcl": [
-                "rood",
-                "wit"
+                "wit",
+                "rood"
             ],
             "grade": 4,
             "grade_lcl": "FEEST",
             "grade_abbr": "F",
             "grade_display": null,
             "common": [
-                "Martyrs",
+                "Martyrs:For One Martyr",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Gemeenschappelijke voor Martelaren; of Gemeenschappelijke voor Herders: Voor missionarissen",
+            "common_lcl": "Gemeenschappelijke voor Martelaren: Voor een martelaar; of Gemeenschappelijke voor Herders: Voor missionarissen",
             "type": "fixed",
             "date": "2025-06-05T00:00:00+00:00",
             "year": 2025,
@@ -17589,7 +17589,7 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "grolee_nl_HHBonifatiusbisschoppatroonvanhetbisdomengezellenmartelaren",
+                "event_key": "StBoniface",
                 "date": "2025-06-05T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
@@ -17619,7 +17619,7 @@
             "HLidwina",
             "MartelarenGorcum",
             "Verkondigers",
-            "grolee_nl_HHBonifatiusbisschoppatroonvanhetbisdomengezellenmartelaren"
+            "StBoniface"
         ],
         "memorials": [
             {
@@ -18309,12 +18309,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StBoniface",
-                "date": "2025-06-05T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "SatMemBVM18",
                 "date": "2025-11-08T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18374,7 +18368,6 @@
             "OrdWeekday18Saturday",
             "OrdWeekday31Thursday",
             "OrdWeekday31Friday",
-            "StBoniface",
             "SatMemBVM18",
             "OrdWeekday31Saturday"
         ],
@@ -18592,7 +18585,6 @@
         "De weekdag '<i>Vrijdag in de Een­en­dertigste week door het jaar</i>' wordt in het jaar 2025 vervangen door de HOOGFEEST '<i>H. Willibrord, bisschop, verkondiger van ons geloof, patroon van de Nederlandse kerkprovincie</i>'.",
         "grolee_nl: Het feest FEEST '<i>Verjaardag van de Wijding van de kathedraal</i>', behorend tot de kalender van de Groningen–Leeuwarden en gewoonlijk gevierd op <b>25 mei</b>, wordt onderdrukt door de <i>viering met voorrang op hoogfeesten</i> <i>Zesde zondag van pasen</i> in het jaar 2025.",
         "De vrije gedachtenis '[ Groningen–Leeuwarden ] H. Ludger, bisschop' valt tussen 17 en 24 december, of tijdens het Octaaf van Kerstmis, of op de weekdagen van de veertigdagentijd in 2025, de rang is teruggebracht naar vrije gedachtenis.",
-        "De Gedachtenis '<i>H. Bonifatius, bisschop en martelaar</i>' wordt in het jaar 2025 vervangen door de FEEST '<i>[ Groningen–Leeuwarden ] HH. Bonifatius, bisschop, patroon van het bisdom, en gezellen, martelaren</i>'.",
         "De vrije gedachtenis '<i>Maria op zaterdag</i>' wordt in het jaar 2025 vervangen door de Gedachtenis '<i>[ Groningen–Leeuwarden ] H. Willehad, bisschop</i>'.",
         "De weekdag '<i>Zaterdag in de Een­en­dertigste week door het jaar</i>' wordt in het jaar 2025 vervangen door de Gedachtenis '<i>[ Groningen–Leeuwarden ] H. Willehad, bisschop</i>'."
     ]

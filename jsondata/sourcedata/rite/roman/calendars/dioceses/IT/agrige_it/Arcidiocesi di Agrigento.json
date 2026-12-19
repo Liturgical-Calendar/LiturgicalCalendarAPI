@@ -44,42 +44,33 @@
         },
         {
             "liturgical_event": {
-                "event_key": "SantAgata",
-                "color": [ "red" ],
-                "grade": 4,
-                "common": [ "Proper" ],
-                "day": 5,
-                "month": 2
+                "event_key": "StAgatha",
+                "grade": 4
             },
             "metadata": {
+                "action": "makePatron",
                 "since_year": 1970,
                 "form_rownum": 2
             }
         },
         {
             "liturgical_event": {
-                "event_key": "SantaLucia",
-                "color": [ "red" ],
-                "grade": 4,
-                "common": [ "Proper" ],
-                "day": 13,
-                "month": 12
+                "event_key": "StLucySyracuse",
+                "grade": 4
             },
             "metadata": {
+                "action": "makePatron",
                 "since_year": 1970,
                 "form_rownum": 5
             }
         },
         {
             "liturgical_event": {
-                "event_key": "SantAlfonsoMariaDeLiguori",
-                "color": [ "white" ],
-                "grade": 3,
-                "common": [ "Proper" ],
-                "day": 1,
-                "month": 8
+                "event_key": "StAlphonsusMariaDeLiguori",
+                "grade": 3
             },
             "metadata": {
+                "action": "makePatron",
                 "since_year": 1970,
                 "form_rownum": 0
             }
