@@ -223,7 +223,10 @@ final class WsTestClient
             $ext = $this->readExact(2);
             $len = unpack('n', $ext)[1];
         } elseif ($len === 127) {
-            throw new \RuntimeException('Payloads > 65535 bytes are not supported by this minimal client.');
+            // A failing executeUnitTest reply carries the whole calendar, well over 64 KiB: read it, so the
+            // test reports the failure rather than a client limit.
+            $ext = $this->readExact(8);
+            $len = unpack('J', $ext)[1];
         }
 
         $maskKey = $masked ? $this->readExact(4) : '';

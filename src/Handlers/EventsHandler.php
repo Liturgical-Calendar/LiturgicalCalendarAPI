@@ -1013,8 +1013,12 @@ final class EventsHandler extends AbstractHandler
 
         $this->validateRequestMethod($request);
 
-        $this->loadNationalAndWiderRegionData();
+        // The diocese first: it is what names the nation of a /events/diocese/{id} request, so loading the
+        // national layer before it left a diocesan catalog without the national celebrations (a diocese
+        // making Willibrord its patron could not find him). The diocese resolves the locale first, as in
+        // CalendarHandler; every diocesan locale is one its nation declares, so the national layer keeps it.
         $this->loadDiocesanData();
+        $this->loadNationalAndWiderRegionData();
         $this->setLocale();
         $this->processTemporaleEvents();
         $this->processSanctoraleEvents();
