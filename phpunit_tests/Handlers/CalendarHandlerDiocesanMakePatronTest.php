@@ -25,7 +25,8 @@ use PHPUnit\Framework\Attributes\CoversClass;
  *
  * The calendars are built from a shadow copy of the project root. Its data is the real data, except that the diocese of
  * Charlottetown (Canada) gains a row making St Cajetan (7 August, an optional memorial beside St Sixtus II and a weekday
- * in 2025) a Feast, its patron, and two groups are made for the test: `ca-test` (Charlottetown) and `nl-test`
+ * in 2025) a Feast, its patron, and one making St Ephrem (9 June, an optional memorial: a Sunday in 2024, the memorial
+ * of Mary, Mother of the Church in 2025) a Feast, its patron, and two groups are made for the test: `ca-test` (Charlottetown) and `nl-test`
  * (Haarlem–Amsterdam, Utrecht and Roermond).
  */
 #[CoversClass(CalendarHandler::class)]
@@ -67,6 +68,10 @@ final class CalendarHandlerDiocesanMakePatronTest extends AbstractHandlerTestCas
         $diocese['litcal'][] = [
             'liturgical_event' => ['event_key' => 'StCajetan', 'grade' => LitGrade::FEAST->value],
             'metadata'         => ['action' => 'makePatron', 'since_year' => 1970, 'form_rownum' => 99]
+        ];
+        $diocese['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'StEphrem', 'grade' => LitGrade::FEAST->value],
+            'metadata'         => ['action' => 'makePatron', 'since_year' => 1970, 'form_rownum' => 100]
         ];
         file_put_contents($dioceseFile, json_encode($diocese, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
 
@@ -136,16 +141,16 @@ final class CalendarHandlerDiocesanMakePatronTest extends AbstractHandlerTestCas
      * @param string $category `diocese` or `group`
      * @return array{days:array<string,list<string>>,events:array<string,array<string,mixed>>,messages:list<string>,suppressed:list<string>}
      */
-    private function calendar(string $id, int $year, string $language, string $category = 'diocese'): array
+    private function calendar(string $id, int $year, string $language, string $category = 'diocese', string $yearType = 'CIVIL'): array
     {
         $handler = new CalendarHandler([$category, $id, (string) $year]);
         $handler->setAllowedReturnTypes([ReturnTypeParam::JSON]);
         $response = $handler->handle(
             $this->requestFor(
                 'GET',
-                "/calendar/{$category}/{$id}/{$year}?year_type=CIVIL",
+                "/calendar/{$category}/{$id}/{$year}?year_type={$yearType}",
                 ['Accept' => 'application/json', 'Accept-Language' => $language]
-            )->withQueryParams(['year_type' => 'CIVIL'])
+            )->withQueryParams(['year_type' => $yearType])
         );
         self::assertSame(200, $response->getStatusCode());
         $body = $this->decodeJsonBody($response);
@@ -214,6 +219,36 @@ final class CalendarHandlerDiocesanMakePatronTest extends AbstractHandlerTestCas
         self::assertSame(['StCajetan'], $calendar['days']['2025-08-07']);
         self::assertContains('StSixtusIIPope', $calendar['suppressed']);
         self::assertArrayNotHasKey('charlo_ca_StCajetan', $calendar['events']);
+    }
+
+    /**
+     * A diocese requested on its own reinstates its patron when a celebration of lower rank suppressed it this year,
+     * with a message about its day. In the liturgical year 2025, St Ephrem is reinstated on Monday 9 June 2025 over the
+     * memorial of Mary, Mother of the Church; that it could not be on Sunday 9 June 2024, a day outside the liturgical
+     * year, is not reported.
+     */
+    public function testMakePatronReinstatesASuppressedCelebrationForASingleDioceseWithADatedMessage(): void
+    {
+        $civil2024 = $this->calendar('charlo_ca', 2024, 'en-CA');
+        self::assertArrayNotHasKey('StEphrem', $civil2024['events'], 'A Feast on a Sunday of Ordinary Time is omitted');
+        self::assertNotEmpty(array_filter(
+            $civil2024['messages'],
+            static fn (string $m): bool => str_contains($m, 'Ephrem') && str_contains($m, 'has not been reinstated')
+        ));
+
+        $calendar = $this->calendar('charlo_ca', 2025, 'en-CA', 'diocese', 'LITURGICAL');
+
+        self::assertArrayHasKey('StEphrem', $calendar['events']);
+        self::assertSame('2025-06-09', substr((string) $calendar['events']['StEphrem']['date'], 0, 10));
+        self::assertSame(LitGrade::FEAST->value, $calendar['events']['StEphrem']['grade']);
+        self::assertArrayNotHasKey('charlo_ca_StEphrem', $calendar['events']);
+        $reinstated = array_values(array_filter(
+            $calendar['messages'],
+            static fn (string $m): bool => str_contains($m, 'Ephrem') && str_contains($m, 'reinstated')
+        ));
+        self::assertCount(1, $reinstated, implode("\n", $reinstated));
+        self::assertStringContainsString('has been reinstated', $reinstated[0]);
+        self::assertStringContainsString('Charlottetown', $reinstated[0]);
     }
 
     /**

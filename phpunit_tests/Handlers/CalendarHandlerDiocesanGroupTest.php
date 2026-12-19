@@ -589,10 +589,6 @@ final class CalendarHandlerDiocesanGroupTest extends AbstractHandlerTestCase
     }
 
     /**
-     * The group id is part of the engine cache key: a group and its nation never answer from each other's entry. A
-     * member calculated for the group neither reads nor writes the cache.
-     */
-    /**
      * Haarlem–Amsterdam and Utrecht keep the dedication of their cathedral under the same key, with different readings:
      * each member's row carries its own diocese's, not those of whichever member was loaded last.
      */
@@ -642,7 +638,8 @@ final class CalendarHandlerDiocesanGroupTest extends AbstractHandlerTestCase
 
     /**
      * The calendar of a member that cannot be calculated on its own is not the client's error: the group is served,
-     * without that member's moved celebrations, and a message says why.
+     * without that member's moved celebrations, and a message says so, once, even for a liturgical year (which
+     * calculates the member once for each civil year). The reason is logged, not published: it can name server paths.
      */
     public function testAMemberThatCannotBeCalculatedOnItsOwnIsSkippedWithAMessage(): void
     {
@@ -657,7 +654,8 @@ final class CalendarHandlerDiocesanGroupTest extends AbstractHandlerTestCase
         file_put_contents($file, json_encode($data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
 
         try {
-            $response = $this->respond(['group', 'us-test', '2024'], ['year_type' => 'CIVIL']);
+            $response   = $this->respond(['group', 'us-test', '2024'], ['year_type' => 'CIVIL']);
+            $liturgical = $this->calendar(['group', 'us-test', '2024'], ['year_type' => 'LITURGICAL']);
         } finally {
             file_put_contents($file, $original);
         }
@@ -674,12 +672,91 @@ final class CalendarHandlerDiocesanGroupTest extends AbstractHandlerTestCase
             static fn (mixed $m): bool => is_string($m) && str_starts_with($m, 'boston_us: ') && str_contains($m, 'Holy Cross')
         ));
         self::assertContains('worces_us_DedicationoftheCathedralofStPaul', $keys);
-        self::assertNotEmpty(array_filter(
+        $failures = array_values(array_filter(
             $body['messages'],
             static fn (mixed $m): bool => is_string($m) && str_starts_with($m, 'boston_us: ') && str_contains($m, 'could not be calculated')
         ));
+        self::assertCount(1, $failures);
+        self::assertIsString($failures[0]);
+        self::assertStringEndsWith('so the celebrations they move are not shown for it.', $failures[0]);
+        self::assertStringNotContainsString('HTTP', $failures[0]);
+        self::assertStringNotContainsString('404', $failures[0]);
+
+        self::assertCount(1, array_filter(
+            $liturgical['messages'],
+            static fn (string $m): bool => str_starts_with($m, 'boston_us: ') && str_contains($m, 'could not be calculated')
+        ), 'One message for the member, though both civil years calculate it');
     }
 
+    /**
+     * A liturgical year is cropped from two civil years: a member's row suppressed on a day outside it (in it-lazio
+     * 2025, Rome's Blessed Anna Maria Taigi on Sunday 9 June 2024 and its Holy Bishops on Sunday 7 July 2024) is not
+     * reported. Every message of a member about the year 2024 is about a day of Advent 2024.
+     */
+    public function testALiturgicalYearGroupReportsNoMemberRowOutsideTheYear(): void
+    {
+        $group = $this->calendar(['group', 'it-lazio', '2025'], ['year_type' => 'LITURGICAL']);
+
+        $memberMessages = array_filter(
+            $group['messages'],
+            static fn (string $m): bool => (bool) preg_match('/^(?:<span[^>]*>IMPORTANT<\/span> )?(?:romamo_it|socaap_it): /', $m)
+        );
+        self::assertNotEmpty($memberMessages);
+        foreach ($memberMessages as $message) {
+            self::assertStringNotContainsString('Anna Maria Taigi', $message);
+            self::assertStringNotContainsString('Santi Vescovi della Chiesa romana', $message);
+            if (str_contains($message, '2024')) {
+                self::assertMatchesRegularExpression('/<b>[^<]*\b(?:30 novembre|dicembre)\b[^<]*<\/b>/u', $message);
+            }
+        }
+
+        // A civil year reports them, so they are dropped for their day, not lost
+        $civil = implode("\n", $this->calendar(['group', 'it-lazio', '2024'])['messages']);
+        self::assertStringContainsString('Anna Maria Taigi', $civil);
+        self::assertStringContainsString('Santi Vescovi della Chiesa romana', $civil);
+    }
+
+    /**
+     * A member whose settings do not differ from the group's is not calculated on its own: its holy days of
+     * obligation are its nation's. Worcester's are the group's, so nothing is said of them; Charlottetown, listed here
+     * in a group of the United States, keeps those of Canada, and the message names the four that differ.
+     */
+    public function testTheHolyDaysOfAMemberWhoseSettingsDoNotDifferAreItsNations(): void
+    {
+        $saved = Router::$apiFilePath;
+        $root  = self::createShadowProjectRoot($saved, 'litcal-diocesan-group-holydays');
+        try {
+            Router::$apiFilePath = $root . DIRECTORY_SEPARATOR;
+            $file                = strtr(JsonData::DIOCESAN_CALENDAR_FILE->path(), ['{nation}' => 'CA', '{diocese}' => 'charlo_ca', '{diocese_name}' => 'Charlottetown']);
+            $data                = json_decode((string) file_get_contents($file), true, 512, JSON_THROW_ON_ERROR);
+            self::assertIsArray($data);
+            self::assertIsArray($data['metadata'] ?? null);
+            self::assertArrayNotHasKey('settings', $data, 'Charlottetown has no settings of its own');
+            $data['metadata']['locales'] = ['en_US', 'en_CA', 'fr_CA'];
+            file_put_contents($file, json_encode($data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
+            self::setMemberGroup('CA', 'charlo_ca', 'Charlottetown', 'us-ca-test');
+            copy(dirname($file) . '/i18n/en_CA.json', dirname($file) . '/i18n/en_US.json');
+            self::setMemberGroup('US', 'worces_us', 'Diocese of Worcester (Massachusetts)', 'us-ca-test');
+            self::writeGroup('us-ca-test', 'US', ['worces_us', 'charlo_ca']);
+
+            $group = $this->calendar(['group', 'us-ca-test', '2025'], ['year_type' => 'LITURGICAL']);
+        } finally {
+            Router::$apiFilePath = $saved;
+            self::removeTree($root);
+        }
+
+        $holyDays = array_values(array_filter($group['messages'], static fn (string $m): bool => str_contains($m, 'holy days of obligation differ')));
+        self::assertSame(
+            ['charlo_ca: In the Charlottetown the holy days of obligation differ from those of the national calendar: Ascension, ImmaculateConception, Assumption, AllSaints.'],
+            $holyDays
+        );
+        self::assertArrayNotHasKey('charlo_ca_Ascension', $group['events'], 'A member whose settings do not differ moves nothing');
+    }
+
+    /**
+     * The group id is part of the engine cache key: a group and its nation never answer from each other's entry. A
+     * member calculated for the group neither reads nor writes the cache.
+     */
     public function testAGroupAndItsNationNeverShareAnEngineCacheEntry(): void
     {
         $_SERVER['SERVER_NAME'] = 'litcal.example.org';
