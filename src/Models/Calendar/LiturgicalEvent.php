@@ -523,10 +523,12 @@ final class LiturgicalEvent implements \JsonSerializable
     }
 
     /**
-     * Parses the RFC 3339 (ISO 8601) date-time string of a source object, refusing any string that does not
-     * round-trip to itself.
+     * Parses the RFC 3339 date-time string of a source object.
      *
-     * The result is the API's own DateTime, the type the constructor and the serializers expect.
+     * Every RFC 3339 spelling is accepted: `T` or `t`, `Z`, `z` or a numeric offset, with or without a fraction of
+     * a second, which is ignored. A date or time that does not exist (30 February, 24:00, an offset of +24:00) is
+     * refused. The result is the API's own DateTime, converted to UTC like every date the API calculates, so that its
+     * day and the localized labels of that day agree.
      *
      * @param string $date The date-time string.
      * @return DateTime
@@ -534,10 +536,19 @@ final class LiturgicalEvent implements \JsonSerializable
      */
     private static function parseRfc3339Date(string $date): DateTime
     {
-        $parsed = DateTime::createFromFormat(\DateTime::ATOM, $date);
-        if (false === $parsed || $parsed->format(\DateTime::ATOM) !== $date) {
-            throw new \InvalidArgumentException('Property `date` must be a valid RFC 3339 (ISO 8601) date-time string');
+        $invalid = new \InvalidArgumentException('Property `date` must be a valid RFC 3339 (ISO 8601) date-time string');
+        if (1 !== preg_match('/^(\d{4}-\d{2}-\d{2})[Tt](\d{2}:\d{2}:\d{2})(?:\.\d+)?([Zz]|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/', $date, $m)) {
+            throw $invalid;
         }
+
+        $offset    = strtoupper($m[3]) === 'Z' ? '+00:00' : $m[3];
+        $canonical = $m[1] . 'T' . $m[2] . $offset;
+        $parsed    = DateTime::createFromFormat(\DateTime::ATOM, $canonical);
+        if (false === $parsed || $parsed->format(\DateTime::ATOM) !== $canonical) {
+            throw $invalid;
+        }
+
+        $parsed->setTimezone(new \DateTimeZone('UTC'));
         return $parsed;
     }
 
@@ -884,11 +895,16 @@ final class LiturgicalEvent implements \JsonSerializable
                     );
                 } elseif (false === $arr['color'][0] instanceof LitColor) {
                     throw new \InvalidArgumentException('Invalid color value types provided to create LiturgicalEvent. Expected type string or LitColor, found ' . $valueTypes[0]);
+                } else {
+                    /** @var LitColor[] */
+                    $colors = $arr['color'];
                 }
             } elseif (false === $arr['color'] instanceof LitColor && false === is_string($arr['color'])) {
                 throw new \InvalidArgumentException('Invalid color value type provided to create LiturgicalEvent');
             } elseif (is_string($arr['color'])) {
                 $colors = LitColor::from($arr['color']);
+            } else {
+                $colors = $arr['color'];
             }
         }
 
