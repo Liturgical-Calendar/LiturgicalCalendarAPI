@@ -2594,25 +2594,38 @@ class Health implements MessageComponentInterface
         if ($schema !== LitSchema::DIOCESAN->path() || false === $data instanceof \stdClass) {
             return [];
         }
-        $declared = ( $data->metadata ?? null ) instanceof \stdClass ? ( $data->metadata->rite ?? null ) : null;
+        $metadata = $data->metadata ?? null;
+        $declared = $metadata instanceof \stdClass ? ( $metadata->rite ?? null ) : null;
         // A source file may be named relative to the project root, as it is read: compare real paths, so that the file
         // is judged by where it is, however it was named.
-        $file      = realpath(str_starts_with($dataPath, '/') ? $dataPath : Router::$apiFilePath . $dataPath);
-        $ambrosian = realpath(JsonData::AMBROSIAN_DIOCESAN_CALENDARS_FOLDER->path());
-        $roman     = realpath(JsonData::DIOCESAN_CALENDARS_FOLDER->path());
-        if (false === $file) {
-            return [];
-        }
-        if (false !== $ambrosian && str_starts_with($file, $ambrosian . DIRECTORY_SEPARATOR)) {
-            return $declared === Rite::AMBROSIAN->value
-                ? []
-                : ['it is an Ambrosian diocesan calendar whose `metadata.rite` is ' . ( is_string($declared) ? "`{$declared}`" : 'missing' ) . ', not `ambrosian`'];
-        }
-        if (false !== $roman && str_starts_with($file, $roman . DIRECTORY_SEPARATOR) && $declared === Rite::AMBROSIAN->value) {
-            return ['it is a Roman diocesan calendar whose `metadata.rite` is `ambrosian`'];
-        }
+        $file       = realpath(str_starts_with($dataPath, '/') ? $dataPath : Router::$apiFilePath . $dataPath);
+        $folderRite = false === $file ? null : self::riteOfDiocesanFolder($file);
+        return match (true) {
+            Rite::AMBROSIAN === $folderRite && Rite::AMBROSIAN->value !== $declared => ['it is an Ambrosian diocesan calendar whose `metadata.rite` is ' . ( is_string($declared) ? "`{$declared}`" : 'missing' ) . ', not `ambrosian`'],
+            Rite::ROMAN === $folderRite && Rite::AMBROSIAN->value === $declared => ['it is a Roman diocesan calendar whose `metadata.rite` is `ambrosian`'],
+            default => [],
+        };
+    }
 
-        return [];
+    /**
+     * The rite whose diocesan calendars folder holds a file, by real path; null for a file in neither.
+     */
+    private static function riteOfDiocesanFolder(string $realFile): ?Rite
+    {
+        return match (true) {
+            self::isInFolder($realFile, JsonData::AMBROSIAN_DIOCESAN_CALENDARS_FOLDER->path()) => Rite::AMBROSIAN,
+            self::isInFolder($realFile, JsonData::DIOCESAN_CALENDARS_FOLDER->path())           => Rite::ROMAN,
+            default                                                                            => null,
+        };
+    }
+
+    /**
+     * Whether a real path lies inside a folder, compared by the folder's real path; false when the folder does not exist.
+     */
+    private static function isInFolder(string $realFile, string $folder): bool
+    {
+        $realFolder = realpath($folder);
+        return false !== $realFolder && str_starts_with($realFile, $realFolder . DIRECTORY_SEPARATOR);
     }
 
     /**
@@ -2637,6 +2650,44 @@ class Health implements MessageComponentInterface
         } catch (\Throwable $e) {
             return ['the files of its members could not be read: ' . $e->getMessage()];
         }
+    }
+
+    /**
+     * The `validates` step of a source file decoded well: against its schema, then, for a file the schema accepts, the
+     * checks a schema cannot make (the rite of its folder, a group's members).
+     *
+     * @return array{0:Status,1:string,2:list<string>|null}|null Null when the validator returned nothing to report.
+     */
+    private function schemaVerdict(mixed $jsonData, string $schema, string $dataPath): ?array
+    {
+        $validationResult = $this->validateDataAgainstSchema($jsonData, $schema);
+        if ($validationResult instanceof \stdClass) {
+            // The failure text is the schema library's, quoted verbatim; the frame around it
+            // is built the same way as every other one rather than by decorating the object
+            // the validator happened to return.
+            /** @var string $validationText */
+            $validationText = $validationResult->text;
+            // `details` carries what the text flattens, and never invents what is not there.
+            // {@see Health::validateDataAgainstSchema()} builds that text by joining the schema's
+            // own error line to the validator's message with a newline, so splitting on newlines
+            // hands a client back the pieces instead of making it parse prose it did not build.
+            return [Status::FAIL, $validationText, explode(PHP_EOL, $validationText)];
+        }
+        if (true !== $validationResult) {
+            return null;
+        }
+        // The schema cannot see where a file is: its declared rite must be the rite of its folder, which is the
+        // rite discovery and the calendar give it (the schema refuses makePatron only where the rite is declared)
+        $riteErrors = self::diocesanRiteErrors($jsonData, $schema, $dataPath);
+        if ([] !== $riteErrors) {
+            return [Status::FAIL, "The Data file $dataPath validates against the Schema " . basename($schema) . ', but ' . implode('; ', $riteErrors), $riteErrors];
+        }
+        // A group file can be well formed and still disagree with the files of its members: it is not valid
+        $memberErrors = self::diocesanGroupMemberErrors($jsonData, $schema);
+        if ([] !== $memberErrors) {
+            return [Status::FAIL, "The Data file $dataPath validates against the Schema " . basename($schema) . ', but its members disagree with it: ' . implode('; ', $memberErrors), $memberErrors];
+        }
+        return [Status::PASS, "The Data file $dataPath was successfully validated against the Schema " . basename($schema), null];
     }
 
     /**
@@ -2692,69 +2743,9 @@ class Health implements MessageComponentInterface
             );
 
             if (null !== $schema) {
-                $validationResult = $this->validateDataAgainstSchema($jsonData, $schema);
-                $memberErrors     = true === $validationResult ? self::diocesanGroupMemberErrors($jsonData, $schema) : [];
-                $riteErrors       = true === $validationResult ? self::diocesanRiteErrors($jsonData, $schema, $dataPath) : [];
-                if ([] !== $riteErrors) {
-                    // The schema cannot see where a file is: its declared rite must be the rite of its folder, which is the
-                    // rite discovery and the calendar give it (the schema refuses makePatron only where the rite is declared)
-                    $this->sendStepResult(
-                        $to,
-                        $validate,
-                        $target,
-                        Step::VALIDATES,
-                        Status::FAIL,
-                        "The Data file $dataPath validates against the Schema " . basename($schema) . ', but ' . implode('; ', $riteErrors),
-                        $riteErrors,
-                        $runToken,
-                        requestId: $requestId
-                    );
-                } elseif ([] !== $memberErrors) {
-                    // A group file can be well formed and still disagree with the files of its members: it is not valid
-                    $this->sendStepResult(
-                        $to,
-                        $validate,
-                        $target,
-                        Step::VALIDATES,
-                        Status::FAIL,
-                        "The Data file $dataPath validates against the Schema " . basename($schema) . ', but its members disagree with it: ' . implode('; ', $memberErrors),
-                        $memberErrors,
-                        $runToken,
-                        requestId: $requestId
-                    );
-                } elseif (gettype($validationResult) === 'boolean' && $validationResult === true) {
-                    $this->sendStepResult(
-                        $to,
-                        $validate,
-                        $target,
-                        Step::VALIDATES,
-                        Status::PASS,
-                        "The Data file $dataPath was successfully validated against the Schema " . basename($schema),
-                        null,
-                        $runToken,
-                        requestId: $requestId
-                    );
-                } elseif ($validationResult instanceof \stdClass) {
-                    // The failure text is the schema library's, quoted verbatim; the frame around it
-                    // is built the same way as every other one rather than by decorating the object
-                    // the validator happened to return.
-                    /** @var string $validationText */
-                    $validationText = $validationResult->text;
-                    // `details` carries what the text flattens, and never invents what is not there.
-                    // {@see Health::validateDataAgainstSchema()} builds that text by joining the schema's
-                    // own error line to the validator's message with a newline, so splitting on newlines
-                    // hands a client back the pieces instead of making it parse prose it did not build.
-                    $this->sendStepResult(
-                        $to,
-                        $validate,
-                        $target,
-                        Step::VALIDATES,
-                        Status::FAIL,
-                        $validationText,
-                        explode(PHP_EOL, $validationText),
-                        $runToken,
-                        requestId: $requestId
-                    );
+                $verdict = $this->schemaVerdict($jsonData, $schema, $dataPath);
+                if (null !== $verdict) {
+                    $this->sendStepResult($to, $validate, $target, Step::VALIDATES, $verdict[0], $verdict[1], $verdict[2], $runToken, requestId: $requestId);
                 }
             } else {
                 $this->sendStepResult(
