@@ -89,6 +89,52 @@ final class DiocesanGroupRepositoryTest extends TestCase
         self::assertCount(1, array_filter($errors, static fn (string $e): bool => str_contains($e, 'names group `it-lazio`')));
     }
 
+    public function testADioceseNamingAGroupThatDoesNotListItIsReported(): void
+    {
+        // Both Lazio dioceses name it-lazio; this one lists only Sora.
+        $errors = ( new DiocesanGroupRepository() )->consistencyErrors(self::group(id: 'it-lazio', dioceses: ['socaap_it']));
+
+        self::assertContains('Diocese `romamo_it` names group `it-lazio` in `metadata.group`, but the group does not list it', $errors);
+        self::assertCount(0, array_filter($errors, static fn (string $e): bool => str_contains($e, '`socaap_it`')));
+    }
+
+    /**
+     * A diocese is announced as a member of the group whose file lists it, as the group calendar serves it, whatever its
+     * own `metadata.group` says.
+     */
+    public function testADioceseIsAnnouncedInTheGroupThatListsIt(): void
+    {
+        $groupFile     = strtr(JsonData::DIOCESAN_GROUP_FILE->path(), ['{group_id}' => 'it-lazio']);
+        $originalGroup = (string) file_get_contents($groupFile);
+        $soraFile      = $this->memberFile('socaap_it');
+        $originalSora  = (string) file_get_contents($soraFile);
+        file_put_contents($groupFile, json_encode(
+            ['id' => 'it-lazio', 'nation' => 'IT', 'labels' => ['en' => 'Dioceses of Lazio'], 'dioceses' => ['socaap_it']],
+            JSON_THROW_ON_ERROR
+        ));
+        $sora = json_decode($originalSora, true, 512, JSON_THROW_ON_ERROR);
+        self::assertIsArray($sora);
+        self::assertIsArray($sora['metadata']);
+        $sora['metadata']['group'] = 'it-other';
+        file_put_contents($soraFile, json_encode($sora, JSON_THROW_ON_ERROR));
+
+        try {
+            $metadata = CalendarMetadataProvider::create('en_us');
+            $byId     = [];
+            foreach ($metadata->diocesan_calendars as $diocese) {
+                $byId[$diocese->calendar_id] = $diocese;
+            }
+            self::assertNull($byId['romamo_it']->group_id, 'Rome names it-lazio, which no longer lists it');
+            self::assertNull($byId['romamo_it']->group);
+            self::assertSame('it-lazio', $byId['socaap_it']->group_id, 'Sora names it-other, but it-lazio lists it');
+            self::assertSame('Dioceses of Lazio', $byId['socaap_it']->group);
+            self::assertSame(['socaap_it'], $metadata->diocesan_groups[0]->dioceses);
+        } finally {
+            file_put_contents($groupFile, $originalGroup);
+            file_put_contents($soraFile, $originalSora);
+        }
+    }
+
     public function testAMemberOfAnotherNationIsReported(): void
     {
         $errors = ( new DiocesanGroupRepository() )->consistencyErrors(self::group(id: 'us-test', nation: 'US', dioceses: ['romamo_it']));
@@ -219,7 +265,7 @@ final class DiocesanGroupRepositoryTest extends TestCase
             self::assertSame([], $metadata->diocesan_groups, 'a group whose file does not load is not announced');
             $roma = array_find($metadata->diocesan_calendars, static fn ($d): bool => $d->calendar_id === 'romamo_it');
             self::assertNotNull($roma);
-            self::assertSame('it-lazio', $roma->group_id, 'the member still names its group');
+            self::assertNull($roma->group_id, 'a group that is neither announced nor served is not named by its members');
         } finally {
             file_put_contents($file, $original);
         }

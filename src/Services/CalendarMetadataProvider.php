@@ -214,6 +214,7 @@ final class CalendarMetadataProvider
     private static function scanDiocesanTree(MetadataCalendars $metadata, string $folderPath, Rite $rite, ?string $locale): void
     {
         $groups         = new DiocesanGroupRepository();
+        $groupOf        = self::groupOfEachMember($groups);
         $countryFolders = self::globOrThrow($folderPath . '/*', GLOB_ONLYDIR, 'CalendarMetadataProvider::scanDiocesanTree');
 
         foreach ($countryFolders as $countryFolder) {
@@ -244,10 +245,14 @@ final class CalendarMetadataProvider
                 // The rite is authoritative by which tree was scanned, not by
                 // re-reading the source file's own `rite` field.
                 $diocesanCalendarData->metadata->rite = $rite->value;
-                // `metadata.group` in the source file is a group id. /calendars announces it twice: `group_id` is the id,
-                // `group` the label in the negotiated locale (deprecated: read `group_id`, and the label from `diocesan_groups`).
-                if (isset($diocesanCalendarData->metadata->group) && is_string($diocesanCalendarData->metadata->group)) {
-                    $groupId                                  = $diocesanCalendarData->metadata->group;
+                // A diocese belongs to the group whose file lists it, as `/calendar/group/{group_id}` serves it, whatever its
+                // own `metadata.group` says: where the two disagree `/validations` reports it, and discovery must not
+                // announce a membership the group calendar does not serve. /calendars announces the group twice: `group_id`
+                // is the id, `group` the label in the negotiated locale (deprecated: read `group_id`, and the label from
+                // `diocesan_groups`).
+                unset($diocesanCalendarData->metadata->group);
+                if (isset($groupOf[$calendar_id])) {
+                    $groupId                                  = $groupOf[$calendar_id];
                     $diocesanCalendarData->metadata->group_id = $groupId;
                     $diocesanCalendarData->metadata->group    = self::diocesanGroupLabel($groups, $groupId, $locale);
                 }
@@ -288,6 +293,30 @@ final class CalendarMetadataProvider
                 $members
             ));
         }
+    }
+
+    /**
+     * The group of each diocese a group file lists, keyed by diocese id. A group whose file does not load is left out, as
+     * {@see self::announceDiocesanGroups()} leaves it out; a diocese two files list keeps the first, in the order of the ids
+     * (`/validations` reports both).
+     *
+     * @return array<string, string>
+     */
+    private static function groupOfEachMember(DiocesanGroupRepository $groups): array
+    {
+        $groupOf = [];
+        foreach ($groups->ids() as $id) {
+            try {
+                $group = $groups->find($id);
+            } catch (\ValueError | \Exception) {
+                continue;
+            }
+            foreach ($group->dioceses ?? [] as $member) {
+                $groupOf[$member] ??= $id;
+            }
+        }
+
+        return $groupOf;
     }
 
     /**

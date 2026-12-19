@@ -150,6 +150,12 @@ final class DiocesanGroupRepository
             }
         }
 
+        foreach ($this->claimantsOf($group->id) as $diocese) {
+            if (!in_array($diocese, $group->dioceses, true)) {
+                $errors[] = "Diocese `{$diocese}` names group `{$group->id}` in `metadata.group`, but the group does not list it";
+            }
+        }
+
         foreach ($this->ids() as $otherId) {
             if ($otherId === $group->id) {
                 continue;
@@ -166,6 +172,28 @@ final class DiocesanGroupRepository
         }
 
         return $errors;
+    }
+
+    /**
+     * The Roman-rite dioceses whose `metadata.group` names the group `$groupId`, listed or not.
+     *
+     * @return list<string>
+     */
+    private function claimantsOf(string $groupId): array
+    {
+        $files = glob(JsonData::DIOCESAN_CALENDARS_FOLDER->path() . '/*/*/*.json');
+        if ($files === false) {
+            throw new \RuntimeException('Could not read the diocesan calendars folder');
+        }
+        $claimants = [];
+        foreach ($files as $file) {
+            $metadata = Utilities::jsonFileToObject($file)->metadata ?? null;
+            if ($metadata instanceof \stdClass && ( $metadata->group ?? null ) === $groupId && is_string($metadata->diocese_id ?? null)) {
+                $claimants[] = $metadata->diocese_id;
+            }
+        }
+
+        return $claimants;
     }
 
     private function fileFor(string $id): string

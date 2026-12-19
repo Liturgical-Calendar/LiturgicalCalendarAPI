@@ -50,7 +50,9 @@ The user's decisions:
 
 - A refactor PR that changes output. PR 1 must leave every golden master fixture byte-identical.
 - A group calendar in which one member's settings change what the other members see.
-- Breaking existing event keys or `/calendars` fields clients read today.
+- Breaking existing event keys or `/calendars` fields clients read today. The one exception is deliberate: the diocesan
+  `createNew` rows converted to `makePatron` (below) lose their own key, because that key was the duplicate of a
+  celebration the calendar already holds; the pull request lists each changed key.
 
 ## Approaches considered (for the bags)
 
