@@ -7732,17 +7732,7 @@ final class CalendarHandler extends AbstractHandler
         }
 
         // Keep track of a few useful header values
-        /** @var array<string,string> */
-        $usefulHeaders = [];
-        $allowed       = array_map('strtolower', self::ONLY_USEFUL_HEADERS);
-        /** @var array<string, string[]> $headers */
-        $headers = $request->getHeaders();
-        foreach ($headers as $header => $values) {
-            if (in_array(strtolower($header), $allowed, true)) {
-                $usefulHeaders[$header] = implode(', ', $values);
-            }
-        }
-        $this->requestHeaders = $usefulHeaders;
+        $this->requestHeaders = self::usefulRequestHeaders($request);
 
         // Initialize any parameters set in the request.
         // If there are any:
@@ -7792,36 +7782,17 @@ final class CalendarHandler extends AbstractHandler
         // the handler for that second pass — see self::resolveCalendarLocale(), reached
         // from loadNationalCalendarData() and updateSettingsBasedOnDiocesanCalendar().
         $this->request = $request;
-        if ($request->getHeaderLine('Accept-Language') !== '') {
-            $locale = Negotiator::pickLanguage($request, CalendarMetadataProvider::negotiableLocalesForRite($this->rite), null);
-            if ($locale && LitLocale::isValid($locale)) {
-                $params['locale'] = $locale;
-            }
+        $locale        = $this->localeFromAcceptLanguage($request);
+        if (null !== $locale) {
+            $params['locale'] = $locale;
         }
 
-        /** @var array<string,scalar|null> $requestParams */
-        $requestParams = [];
-        switch ($method) {
-            case RequestMethod::GET:
-                $requestParams = $this->getScalarQueryParams($request);
-                break;
-            default:
-                $parsedBodyParams = $this->parseBodyParams($request, false);
-
-                if (null !== $parsedBodyParams) {
-                    /** @var array<string,scalar|null> $requestParams */
-                    $requestParams = $parsedBodyParams;
-                }
-        }
+        $requestParams = $this->scalarRequestParams($request, $method);
 
         // Whether the locale about to be applied came from the client's own words or from
         // the header negotiation above, which decides how it is treated when the requested
         // calendar turns out not to declare it (#845/#761).
-        $this->localeExplicitlyRequested = array_key_exists('locale', $requestParams);
-        $this->explicitLocale            = null;
-        if ($this->localeExplicitlyRequested && is_string($requestParams['locale']) && '' !== trim($requestParams['locale'])) {
-            $this->explicitLocale = \Locale::canonicalize($requestParams['locale']) ?: null;
-        }
+        $this->recordExplicitLocale($requestParams);
 
         /** @var CalendarParamsData $params */
         $params = array_merge($params, $requestParams);
@@ -7853,6 +7824,117 @@ final class CalendarHandler extends AbstractHandler
         $this->applyRiteFixedSettings();
         $this->CachePath = EngineCache::DIRECTORY . '/' . self::engineCacheVersionDirectory() . '/';
 
+        $responseBody = $this->cachedResponseBody();
+        if (null !== $responseBody) {
+            return $this->serveCachedResponse($request, $response, $responseBody);
+        }
+
+        $this->validateMinMaxYear();
+
+        $this->prepareL10N();
+
+        $this->loadDiocesanGroupMembers();
+
+        if ($this->CalendarParams->Rite === Rite::AMBROSIAN) {
+            return $this->ambrosianCalendarResponse($request, $response);
+        }
+
+        return $this->romanCalendarResponse($request, $response);
+    }
+
+    /**
+     * The headers of the request that are worth echoing in the response metadata ({@see self::ONLY_USEFUL_HEADERS}),
+     * each with its values joined.
+     *
+     * @param ServerRequestInterface $request The request.
+     * @return array<string,string>
+     */
+    private static function usefulRequestHeaders(ServerRequestInterface $request): array
+    {
+        /** @var array<string,string> */
+        $usefulHeaders = [];
+        $allowed       = array_map('strtolower', self::ONLY_USEFUL_HEADERS);
+        /** @var array<string, string[]> $headers */
+        $headers = $request->getHeaders();
+        foreach ($headers as $header => $values) {
+            if (in_array(strtolower($header), $allowed, true)) {
+                $usefulHeaders[$header] = implode(', ', $values);
+            }
+        }
+        return $usefulHeaders;
+    }
+
+    /**
+     * The locale the Accept-Language header asks for, negotiated against the locales the requested rite has
+     * liturgical books for, or null when there is no header or nothing in it is acceptable.
+     *
+     * @param ServerRequestInterface $request The request.
+     * @return string|null
+     */
+    private function localeFromAcceptLanguage(ServerRequestInterface $request): ?string
+    {
+        if ($request->getHeaderLine('Accept-Language') === '') {
+            return null;
+        }
+        $locale = Negotiator::pickLanguage($request, CalendarMetadataProvider::negotiableLocalesForRite($this->rite), null);
+        if ($locale && LitLocale::isValid($locale)) {
+            return $locale;
+        }
+        return null;
+    }
+
+    /**
+     * The scalar parameters of the request: from the query string for GET, otherwise from the body.
+     *
+     * @param ServerRequestInterface $request The request.
+     * @param RequestMethod $method The request method.
+     * @return array<string,scalar|null>
+     */
+    private function scalarRequestParams(ServerRequestInterface $request, RequestMethod $method): array
+    {
+        /** @var array<string,scalar|null> $requestParams */
+        $requestParams = [];
+        switch ($method) {
+            case RequestMethod::GET:
+                $requestParams = $this->getScalarQueryParams($request);
+                break;
+            default:
+                $parsedBodyParams = $this->parseBodyParams($request, false);
+
+                if (null !== $parsedBodyParams) {
+                    /** @var array<string,scalar|null> $requestParams */
+                    $requestParams = $parsedBodyParams;
+                }
+        }
+
+        return $requestParams;
+    }
+
+    /**
+     * Records whether the client named a locale in its own parameters, and which one, canonicalized
+     * ({@see self::$localeExplicitlyRequested}, {@see self::$explicitLocale}).
+     *
+     * @param array<string,scalar|null> $requestParams The scalar parameters of the request.
+     * @return void
+     */
+    private function recordExplicitLocale(array $requestParams): void
+    {
+        $this->localeExplicitlyRequested = array_key_exists('locale', $requestParams);
+        $this->explicitLocale            = null;
+        if ($this->localeExplicitlyRequested && is_string($requestParams['locale']) && '' !== trim($requestParams['locale'])) {
+            $this->explicitLocale = \Locale::canonicalize($requestParams['locale']) ?: null;
+        }
+    }
+
+    /**
+     * The cached answer to this request, with this request's headers spliced in, or null when there is none to serve:
+     * on localhost, when the engine cache is bypassed, when no cache file is available, or when the headers cannot be
+     * spliced in reliably.
+     *
+     * @return string|null
+     */
+    private function cachedResponseBody(): ?string
+    {
         // A cache entry deleted between the existence check and the read (the daily engine-cache-prune job, or a
         //   sibling version being retired) reads as null: that is a cache miss, so the response is regenerated.
         $cachedBody = false === Router::isLocalhost() && false === $this->engineCacheBypassed && $this->cacheFileIsAvailable()
@@ -7861,199 +7943,218 @@ final class CalendarHandler extends AbstractHandler
         // The entry is shared across clients, so this request's headers must be spliced in before it is served; when
         //   that cannot be done reliably the entry is treated as a miss and the answer is regenerated.
         $responseBody = null === $cachedBody ? null : $this->injectRequestHeaders($cachedBody);
-        if (null !== $responseBody) {
-            // If we already have done the calculation
-            //  and stored the results in a cache file
-            //  then we're done, just output this and die;
-            //  or even better, make the client use it's own cache copy!
-            // The cache entry is shared across clients (keyed by calendar params, not by
-            //   request headers), so re-inject THIS request's headers into
-            //   metadata.request_headers before serving; see injectRequestHeaders() and #684.
-            $responseHash  = md5($this->validatorSource($responseBody));
-            $etag          = 'W/"' . $responseHash . '"';
-            $this->endTime = hrtime(true);
-            $executionTime = $this->endTime - $this->startTime;
-            $response      = $response
-                ->withHeader('X-LitCal-Starttime', $this->startTime . '')
-                ->withHeader('X-LitCal-Endtime', $this->endTime . '')
-                ->withHeader('X-LitCal-Executiontime', $executionTime . '')
-                ->withHeader('Etag', $etag)
-                ->withHeader('Cache-Control', self::cacheControl($this->CalendarParams->YearExplicit, $this->CalendarParams->Year))
-                ->withHeader('Vary', self::VARY);
 
-            if (self::ifNoneMatchSatisfiedBy($request->getHeaderLine('If-None-Match'), $responseHash)) {
-                return $response
-                    ->withStatus(StatusCode::NOT_MODIFIED->value, StatusCode::NOT_MODIFIED->reason())
-                    ->withHeader('Content-Length', '0')
-                    ->withHeader('X-LitCal-Generated', 'ClientCache');
-            } else {
-                return $response->withStatus(StatusCode::OK->value, StatusCode::OK->reason())
-                    ->withHeader('X-LitCal-Generated', 'ServerCache')
-                    ->withBody(Stream::create($responseBody));
-            }
+        return $responseBody;
+    }
+
+    /**
+     * Answers the request from the server cache, or with 304 Not Modified when the client's copy is current.
+     *
+     * @param ServerRequestInterface $request The request.
+     * @param ResponseInterface $response The response so far.
+     * @param string $responseBody The cached body, with this request's headers spliced in.
+     * @return ResponseInterface
+     */
+    private function serveCachedResponse(ServerRequestInterface $request, ResponseInterface $response, string $responseBody): ResponseInterface
+    {
+        // If we already have done the calculation
+        //  and stored the results in a cache file
+        //  then we're done, just output this and die;
+        //  or even better, make the client use it's own cache copy!
+        // The cache entry is shared across clients (keyed by calendar params, not by
+        //   request headers), so re-inject THIS request's headers into
+        //   metadata.request_headers before serving; see injectRequestHeaders() and #684.
+        $responseHash  = md5($this->validatorSource($responseBody));
+        $etag          = 'W/"' . $responseHash . '"';
+        $this->endTime = hrtime(true);
+        $executionTime = $this->endTime - $this->startTime;
+        $response      = $response
+            ->withHeader('X-LitCal-Starttime', $this->startTime . '')
+            ->withHeader('X-LitCal-Endtime', $this->endTime . '')
+            ->withHeader('X-LitCal-Executiontime', $executionTime . '')
+            ->withHeader('Etag', $etag)
+            ->withHeader('Cache-Control', self::cacheControl($this->CalendarParams->YearExplicit, $this->CalendarParams->Year))
+            ->withHeader('Vary', self::VARY);
+
+        if (self::ifNoneMatchSatisfiedBy($request->getHeaderLine('If-None-Match'), $responseHash)) {
+            return $response
+                ->withStatus(StatusCode::NOT_MODIFIED->value, StatusCode::NOT_MODIFIED->reason())
+                ->withHeader('Content-Length', '0')
+                ->withHeader('X-LitCal-Generated', 'ClientCache');
         } else {
-            $this->validateMinMaxYear();
+            return $response->withStatus(StatusCode::OK->value, StatusCode::OK->reason())
+                ->withHeader('X-LitCal-Generated', 'ServerCache')
+                ->withBody(Stream::create($responseBody));
+        }
+    }
 
-            $this->prepareL10N();
+    /**
+     * Calculates the Ambrosian calendar (for a liturgical year, from the two civil years it spans) and answers with it.
+     *
+     * @param ServerRequestInterface $request The request.
+     * @param ResponseInterface $response The response so far.
+     * @return ResponseInterface
+     */
+    private function ambrosianCalendarResponse(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
+    {
+        // Ambrosian rite has no national calendar layer, but diocesan calendars are
+        // supported (Plan 8b): $this->DiocesanData is already populated by
+        // loadDiocesanCalendarData() (called unconditionally by handle() before this method), and
+        // calculateAmbrosianCalendar() overlays it internally via
+        // applyAmbrosianDiocesanCalendar() when a diocese was requested (no-op otherwise).
+        // calculateAmbrosianCalendar() is the entire per-run generator: it already runs
+        // setAmbrosianHolyDaysOfObligation(), setAmbrosianYearCyclesAndVigils(),
+        // calculatePsalterWeek(), and sortLiturgicalEvents() internally (see its docblock),
+        // so none of those Roman-branch calls are repeated here.
+        $this->Cal = new LiturgicalEventCollection($this->CalendarParams);
 
-            $this->loadDiocesanGroupMembers();
+        $this->calculateAmbrosianCalendar();
 
-            if ($this->CalendarParams->Rite === Rite::AMBROSIAN) {
-                // Ambrosian rite has no national calendar layer, but diocesan calendars are
-                // supported (Plan 8b): $this->DiocesanData is already populated above by
-                // loadDiocesanCalendarData() (called unconditionally before this branch), and
-                // calculateAmbrosianCalendar() overlays it internally via
-                // applyAmbrosianDiocesanCalendar() when a diocese was requested (no-op otherwise).
-                // calculateAmbrosianCalendar() is the entire per-run generator: it already runs
-                // setAmbrosianHolyDaysOfObligation(), setAmbrosianYearCyclesAndVigils(),
-                // calculatePsalterWeek(), and sortLiturgicalEvents() internally (see its docblock),
-                // so none of those Roman-branch calls are repeated here.
-                $this->Cal = new LiturgicalEventCollection($this->CalendarParams);
+        if ($this->CalendarParams->YearType === YearType::LITURGICAL) {
+            // Save the state of the current Calendar calculation
+            $CalBackup      = clone( $this->Cal );
+            $Messages       = $this->Messages;
+            $this->Messages = [];
 
-                $this->calculateAmbrosianCalendar();
+            // Calculate the calendar for the previous year
+            $this->CalendarParams->Year--;
+            $this->Cal = new LiturgicalEventCollection($this->CalendarParams);
 
-                if ($this->CalendarParams->YearType === YearType::LITURGICAL) {
-                    // Save the state of the current Calendar calculation
-                    $CalBackup      = clone( $this->Cal );
-                    $Messages       = $this->Messages;
-                    $this->Messages = [];
+            $this->calculateAmbrosianCalendar();
 
-                    // Calculate the calendar for the previous year
-                    $this->CalendarParams->Year--;
-                    $this->Cal = new LiturgicalEventCollection($this->CalendarParams);
+            $this->Cal->purgeDataBeforeAdvent();
+            $CalBackup->purgeDataAdventChristmas();
 
-                    $this->calculateAmbrosianCalendar();
+            // Now we have to combine the two.
+            // The backup (which represents the main portion) should be appended to the calendar that was just generated
+            $this->Cal->merge($CalBackup);
 
-                    $this->Cal->purgeDataBeforeAdvent();
-                    $CalBackup->purgeDataAdventChristmas();
+            // Reset the year back to the original request before outputting results
+            $this->CalendarParams->Year++;
 
-                    // Now we have to combine the two.
-                    // The backup (which represents the main portion) should be appended to the calendar that was just generated
-                    $this->Cal->merge($CalBackup);
+            // Append the messages from the backup calendar (current year) to the current messages (previous year)
+            // Unfortunately, we don't have a way of purging messages that regard events from the civil year calculations
+            //   that fall outside of the range of the current liturgical year.
+            array_push($this->Messages, ...$Messages);
 
-                    // Reset the year back to the original request before outputting results
-                    $this->CalendarParams->Year++;
-
-                    // Append the messages from the backup calendar (current year) to the current messages (previous year)
-                    // Unfortunately, we don't have a way of purging messages that regard events from the civil year calculations
-                    //   that fall outside of the range of the current liturgical year.
-                    array_push($this->Messages, ...$Messages);
-
-                    $response = $this->prepareResponseBody($request, $response);
-                } else {
-                    $response = $this->prepareResponseBody($request, $response);
-                }
-            } else {
-                $this->Cal = new LiturgicalEventCollection($this->CalendarParams);
-
-                $this->calculateUniversalCalendar();
-
-                // Prepare the localization data for national and diocesan calendars, if applicable
-                $this->applyCalendarI18nData();
-
-                if ($this->CalendarParams->NationalCalendar !== null && $this->NationalData !== null) {
-                    $this->applyNationalCalendar();
-                }
-
-                // :SATURDAY_MEMORIAL_BVM
-                $this->calculateSaturdayMemorialBVM();
-
-                if ($this->CalendarParams->DiocesanCalendar !== null && $this->DiocesanData !== null) {
-                    $this->applyDiocesanCalendar(
-                        $this->DiocesanData,
-                        $this->CalendarParams->DiocesanCalendar,
-                        $this->DioceseName ?? $this->CalendarParams->DiocesanCalendar,
-                        DiocesanLayerMode::SETTLED
-                    );
-                }
-                $this->applyDiocesanGroupMembers();
-
-                $this->Cal->setSeasonsAndHolyDaysOfObligation($this->holyDaysOfObligationFromAdvent());
-
-                $this->Cal->setYearCyclesAndVigils();
-
-                // For any celebrations that do not yet have a psalter_week property, make an attempt to calculate the value if applicable
-                $this->Cal->calculatePsalterWeek();
-
-                $this->addGroupMembersDifferingTemporale();
-
-                if ($this->CalendarParams->YearType === YearType::LITURGICAL) {
-                    // Save the state of the current Calendar calculation
-                    $this->Cal->sortLiturgicalEvents();
-                    $CalBackup           = clone( $this->Cal );
-                    $Messages            = $this->Messages;
-                    $DatedMessages       = $this->datedMessages;
-                    $this->Messages      = [];
-                    $this->datedMessages = [];
-
-                    // Calculate the calendar for the previous year
-                    $this->CalendarParams->Year--;
-                    $this->Cal = new LiturgicalEventCollection($this->CalendarParams);
-
-                    $this->calculateUniversalCalendar();
-
-                    if ($this->CalendarParams->NationalCalendar !== null && $this->NationalData !== null) {
-                        $this->applyNationalCalendar();
-                    }
-
-                    // :SATURDAY_MEMORIAL_BVM
-                    $this->calculateSaturdayMemorialBVM();
-
-                    if ($this->CalendarParams->DiocesanCalendar !== null && $this->DiocesanData !== null) {
-                        $this->applyDiocesanCalendar(
-                            $this->DiocesanData,
-                            $this->CalendarParams->DiocesanCalendar,
-                            $this->DioceseName ?? $this->CalendarParams->DiocesanCalendar,
-                            DiocesanLayerMode::SETTLED
-                        );
-                    }
-                    $this->applyDiocesanGroupMembers();
-
-                    $this->Cal->setSeasonsAndHolyDaysOfObligation($this->holyDaysOfObligationFromAdvent());
-                    $this->Cal->setYearCyclesAndVigils();
-                    $this->Cal->calculatePsalterWeek();
-                    $this->addGroupMembersDifferingTemporale();
-                    $this->Cal->sortLiturgicalEvents();
-
-                    // The liturgical year runs from the First Sunday of Advent of the previous civil year
-                    // to the day before the First Sunday of Advent of the requested one
-                    $firstDay     = $this->Cal->getLiturgicalEvent('Advent1')?->date;
-                    $dayAfterLast = $CalBackup->getLiturgicalEvent('Advent1')?->date;
-                    if (null === $firstDay || null === $dayAfterLast) {
-                        throw new \RuntimeException('Missing liturgical event: Advent1.');
-                    }
-                    $firstDay     = clone $firstDay;
-                    $dayAfterLast = clone $dayAfterLast;
-
-                    $this->Cal->purgeDataBeforeAdvent();
-                    $CalBackup->purgeDataAdventChristmas();
-
-                    // The messages of either civil year about one day must be about a day of the liturgical year, and
-                    // a celebration said to have been added must be in it
-                    [$this->Messages] = self::cropDatedMessages($this->Cal, $this->Messages, $this->datedMessages, $firstDay);
-                    [$Messages]       = self::cropDatedMessages($CalBackup, $Messages, $DatedMessages, null, $dayAfterLast);
-
-                    // Now we have to combine the two.
-                    // The backup (which represents the main portion) should be appended to the calendar that was just generated
-                    $this->Cal->merge($CalBackup);
-
-                    // Reset the year back to the original request before outputting results
-                    $this->CalendarParams->Year++;
-
-                    // Append the messages from the backup calendar (current year) to the current messages (previous year).
-                    // Only the messages of the wider region and national rows about one day are cropped to the liturgical
-                    //   year (see cropDatedMessages()); the other messages of either civil year are all kept.
-                    array_push($this->Messages, ...$Messages);
-
-                    $response = $this->prepareResponseBody($request, $response);
-                } else {
-                    $this->Cal->sortLiturgicalEvents();
-                    $response = $this->prepareResponseBody($request, $response);
-                }
-            }
+            $response = $this->prepareResponseBody($request, $response);
+        } else {
+            $response = $this->prepareResponseBody($request, $response);
         }
 
         return $response;
+    }
+
+    /**
+     * Calculates the Roman calendar, with its national, diocesan and group layers (for a liturgical year, from the two
+     * civil years it spans, with the messages about one day cropped to it), and answers with it.
+     *
+     * @param ServerRequestInterface $request The request.
+     * @param ResponseInterface $response The response so far.
+     * @return ResponseInterface
+     */
+    private function romanCalendarResponse(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
+    {
+        $this->Cal = new LiturgicalEventCollection($this->CalendarParams);
+
+        $this->calculateUniversalCalendar();
+
+        // Prepare the localization data for national and diocesan calendars, if applicable
+        $this->applyCalendarI18nData();
+
+        $this->applyRomanLayersAndCycles();
+
+        if ($this->CalendarParams->YearType === YearType::LITURGICAL) {
+            // Save the state of the current Calendar calculation
+            $this->Cal->sortLiturgicalEvents();
+            $CalBackup           = clone( $this->Cal );
+            $Messages            = $this->Messages;
+            $DatedMessages       = $this->datedMessages;
+            $this->Messages      = [];
+            $this->datedMessages = [];
+
+            // Calculate the calendar for the previous year
+            $this->CalendarParams->Year--;
+            $this->Cal = new LiturgicalEventCollection($this->CalendarParams);
+
+            $this->calculateUniversalCalendar();
+
+            $this->applyRomanLayersAndCycles();
+            $this->Cal->sortLiturgicalEvents();
+
+            // The liturgical year runs from the First Sunday of Advent of the previous civil year
+            // to the day before the First Sunday of Advent of the requested one
+            $firstDay     = $this->Cal->getLiturgicalEvent('Advent1')?->date;
+            $dayAfterLast = $CalBackup->getLiturgicalEvent('Advent1')?->date;
+            if (null === $firstDay || null === $dayAfterLast) {
+                throw new \RuntimeException('Missing liturgical event: Advent1.');
+            }
+            $firstDay     = clone $firstDay;
+            $dayAfterLast = clone $dayAfterLast;
+
+            $this->Cal->purgeDataBeforeAdvent();
+            $CalBackup->purgeDataAdventChristmas();
+
+            // The messages of either civil year about one day must be about a day of the liturgical year, and
+            // a celebration said to have been added must be in it
+            [$this->Messages] = self::cropDatedMessages($this->Cal, $this->Messages, $this->datedMessages, $firstDay);
+            [$Messages]       = self::cropDatedMessages($CalBackup, $Messages, $DatedMessages, null, $dayAfterLast);
+
+            // Now we have to combine the two.
+            // The backup (which represents the main portion) should be appended to the calendar that was just generated
+            $this->Cal->merge($CalBackup);
+
+            // Reset the year back to the original request before outputting results
+            $this->CalendarParams->Year++;
+
+            // Append the messages from the backup calendar (current year) to the current messages (previous year).
+            // Only the messages of the wider region and national rows about one day are cropped to the liturgical
+            //   year (see cropDatedMessages()); the other messages of either civil year are all kept.
+            array_push($this->Messages, ...$Messages);
+
+            $response = $this->prepareResponseBody($request, $response);
+        } else {
+            $this->Cal->sortLiturgicalEvents();
+            $response = $this->prepareResponseBody($request, $response);
+        }
+
+        return $response;
+    }
+
+    /**
+     * Roman rite: applies, over the universal calendar of one civil year, the national calendar, the Saturday memorial
+     * of the Blessed Virgin Mary, the diocesan calendar and the group members, then sets the seasons, holy days of
+     * obligation, year cycles, vigils and psalter weeks, and adds the temporale that group members differ on.
+     *
+     * @return void
+     */
+    private function applyRomanLayersAndCycles(): void
+    {
+        if ($this->CalendarParams->NationalCalendar !== null && $this->NationalData !== null) {
+            $this->applyNationalCalendar();
+        }
+
+        // :SATURDAY_MEMORIAL_BVM
+        $this->calculateSaturdayMemorialBVM();
+
+        if ($this->CalendarParams->DiocesanCalendar !== null && $this->DiocesanData !== null) {
+            $this->applyDiocesanCalendar(
+                $this->DiocesanData,
+                $this->CalendarParams->DiocesanCalendar,
+                $this->DioceseName ?? $this->CalendarParams->DiocesanCalendar,
+                DiocesanLayerMode::SETTLED
+            );
+        }
+        $this->applyDiocesanGroupMembers();
+
+        $this->Cal->setSeasonsAndHolyDaysOfObligation($this->holyDaysOfObligationFromAdvent());
+
+        $this->Cal->setYearCyclesAndVigils();
+
+        // For any celebrations that do not yet have a psalter_week property, make an attempt to calculate the value if applicable
+        $this->Cal->calculatePsalterWeek();
+
+        $this->addGroupMembersDifferingTemporale();
     }
 
     private static function escapeIcal(string $s): string
