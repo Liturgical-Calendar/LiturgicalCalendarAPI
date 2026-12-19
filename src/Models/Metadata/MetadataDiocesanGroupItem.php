@@ -4,8 +4,21 @@ namespace LiturgicalCalendar\Api\Models\Metadata;
 
 use LiturgicalCalendar\Api\Models\AbstractJsonRepresentation;
 
+/**
+ * A group of dioceses as `/calendars` announces it: by id, with its label in the negotiated locale.
+ */
 final class MetadataDiocesanGroupItem extends AbstractJsonRepresentation
 {
+    /** The id of the group, e.g. `it-lazio`: the key of `/calendar/group/{group_id}`. */
+    public string $id;
+
+    /** The ISO code of the nation the group belongs to. */
+    public string $nation;
+
+    /** The label of the group in the negotiated locale (falling back to English, then to the id). */
+    public string $label;
+
+    /** Deprecated: equal to `label`. Read `id` and `label`. */
     public string $group_name;
 
     /** @var string[] */
@@ -14,14 +27,21 @@ final class MetadataDiocesanGroupItem extends AbstractJsonRepresentation
     /**
      * Initializes a MetadataDiocesanGroupItem object.
      *
-     * @param string $group_name The unique identifier for the group of dioceses.
+     * @param string $id The id of the group of dioceses.
+     * @param string $nation The nation the group belongs to.
+     * @param string $label The label of the group in the negotiated locale.
      * @param string[] $dioceses The dioceses that belong to the group.
      */
     public function __construct(
-        string $group_name,
+        string $id,
+        string $nation,
+        string $label,
         array $dioceses
     ) {
-        $this->group_name = $group_name;
+        $this->id         = $id;
+        $this->nation     = $nation;
+        $this->label      = $label;
+        $this->group_name = $label;
         $this->dioceses   = $dioceses;
     }
 
@@ -30,14 +50,20 @@ final class MetadataDiocesanGroupItem extends AbstractJsonRepresentation
      *
      * Converts the object to an array that can be json encoded,
      * containing the following keys:
-     * - group_name: The unique identifier for the group of dioceses.
+     * - id: The id of the group of dioceses.
+     * - nation: The nation the group belongs to.
+     * - label: The label of the group in the negotiated locale.
+     * - group_name: Deprecated, equal to `label`.
      * - dioceses: The dioceses that belong to the group.
      *
-     * @return array{group_name:string,dioceses:string[]} The associative array containing the metadata about a group of dioceses.
+     * @return array{id:string,nation:string,label:string,group_name:string,dioceses:string[]} The associative array containing the metadata about a group of dioceses.
      */
     public function jsonSerialize(): array
     {
         return [
+            'id'         => $this->id,
+            'nation'     => $this->nation,
+            'label'      => $this->label,
             'group_name' => $this->group_name,
             'dioceses'   => $this->dioceses
         ];
@@ -46,17 +72,17 @@ final class MetadataDiocesanGroupItem extends AbstractJsonRepresentation
     /**
      * Creates an instance of MetadataDiocesanGroupItem from an associative array.
      *
-     * The array should have the following keys:
-     * - group_name (string): The unique identifier for the group of dioceses.
-     * - dioceses (string[]): The dioceses that belong to the group.
+     * The array should have the keys `id`, `nation`, `label` and `dioceses`; `group_name` is derived from `label`.
      *
-     * @param array{group_name:string,dioceses:string[]} $data
+     * @param array{id:string,nation:string,label:string,group_name?:string,dioceses:string[]} $data
      * @return static
      */
     protected static function fromArrayInternal(array $data): static
     {
         return new static(
-            $data['group_name'],
+            $data['id'],
+            $data['nation'],
+            $data['label'],
             $data['dioceses']
         );
     }
@@ -64,17 +90,17 @@ final class MetadataDiocesanGroupItem extends AbstractJsonRepresentation
     /**
      * Creates an instance of MetadataDiocesanGroupItem from a stdClass object.
      *
-     * The object should have the following properties:
-     * - group_name (string): The unique identifier for the group of dioceses.
-     * - dioceses (string[]): The dioceses that belong to the group.
+     * The object should have the properties `id`, `nation`, `label` and `dioceses`; `group_name` is derived from `label`.
      *
-     * @param \stdClass&object{group_name:string,dioceses:string[]} $data
+     * @param \stdClass&object{id:string,nation:string,label:string,group_name?:string,dioceses:string[]} $data
      * @return static
      */
     protected static function fromObjectInternal(\stdClass $data): static
     {
         return new static(
-            $data->group_name,
+            $data->id,
+            $data->nation,
+            $data->label,
             $data->dioceses
         );
     }

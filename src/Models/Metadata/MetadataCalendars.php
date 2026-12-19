@@ -24,11 +24,15 @@ use LiturgicalCalendar\Api\Models\AbstractJsonRepresentation;
  *         locales:string[],
  *         timezone:string,
  *         group?:string,
+ *         group_id?:string,
  *         settings?:\stdClass&object{epiphany?:string,ascension?:string,corpus_christi?:string,eternal_high_priest?:bool},
  *         rite:string
  *     }>,
  *     diocesan_calendars_keys:string[],
  *     diocesan_groups:array<\stdClass&object{
+ *         id:string,
+ *         nation:string,
+ *         label:string,
  *         group_name:string,
  *         dioceses:string[]
  *     }>,
@@ -73,11 +77,15 @@ use LiturgicalCalendar\Api\Models\AbstractJsonRepresentation;
  *         locales:string[],
  *         timezone:string,
  *         group?:string,
+ *         group_id?:string,
  *         settings?:array{epiphany?:string,ascension?:string,corpus_christi?:string,eternal_high_priest?:bool},
  *         rite:string
  *     }>,
  *     diocesan_calendars_keys:string[],
  *     diocesan_groups:array<array{
+ *         id:string,
+ *         nation:string,
+ *         label:string,
  *         group_name:string,
  *         dioceses:string[]
  *     }>,
@@ -204,7 +212,7 @@ final class MetadataCalendars extends AbstractJsonRepresentation
             ),
             'national_calendars_keys'  => $this->national_calendars_keys,
             'diocesan_calendars'       => array_map(
-                /** @return array{calendar_id:string,diocese:string,nation:string,locales:string[],timezone:string,group?:string,settings?:array{epiphany?:string,ascension?:string,corpus_christi?:string,eternal_high_priest?:bool},rite:string} */
+                /** @return array{calendar_id:string,diocese:string,nation:string,locales:string[],timezone:string,group?:string,group_id?:string,settings?:array{epiphany?:string,ascension?:string,corpus_christi?:string,eternal_high_priest?:bool},rite:string} */
                 function (MetadataDiocesanCalendarItem $dc): array {
                     return $dc->jsonSerialize();
                 },
@@ -212,7 +220,7 @@ final class MetadataCalendars extends AbstractJsonRepresentation
             ),
             'diocesan_calendars_keys'  => $this->diocesan_calendars_keys,
             'diocesan_groups'          => array_map(
-                /** @return array{group_name:string,dioceses:string[]} */
+                /** @return array{id:string,nation:string,label:string,group_name:string,dioceses:string[]} */
                 function (MetadataDiocesanGroupItem $dg): array {
                     return $dg->jsonSerialize();
                 },
@@ -344,9 +352,11 @@ final class MetadataCalendars extends AbstractJsonRepresentation
         $this->diocesan_calendars[]      = $metadata;
         $this->diocesan_calendars_keys[] = $metadata->calendar_id;
         if ($metadata->group !== null) {
-            $diocesanGroup = array_find($this->diocesan_groups, fn ($el) => $el->group_name === $metadata->group);
+            // A group is told apart by its id; `group` is only its label, and falls in for the id when none was announced.
+            $groupId       = $metadata->group_id ?? $metadata->group;
+            $diocesanGroup = array_find($this->diocesan_groups, fn ($el) => $el->id === $groupId);
             if ($diocesanGroup === null) {
-                $this->diocesan_groups[] = new MetadataDiocesanGroupItem($metadata->group, [$metadata->calendar_id]);
+                $this->diocesan_groups[] = new MetadataDiocesanGroupItem($groupId, $metadata->nation, $metadata->group, [$metadata->calendar_id]);
             } else {
                 $diocesanGroup->dioceses[] = $metadata->calendar_id;
             }

@@ -94,7 +94,13 @@
                                 "$ref": "./CommonDef.json#/definitions/Timezone"
                             },
                             "group": {
-                                "type": "string"
+                                "type": "string",
+                                "deprecated": true,
+                                "description": "The label of the group of dioceses the diocese belongs to, in the request's Accept-Language (falling back to English). Deprecated: read `group_id`, and the label from `diocesan_groups`."
+                            },
+                            "group_id": {
+                                "type": "string",
+                                "description": "The id of the group of dioceses the diocese belongs to, e.g. `it-lazio`: the key of `/calendar/group/{group_id}`."
                             },
                             "settings": {
                                 "$ref": "./CommonDef.json#/definitions/CalendarSettings"
@@ -127,8 +133,22 @@
                         "type": "object",
                         "additionalProperties": false,
                         "properties": {
+                            "id": {
+                                "type": "string",
+                                "pattern": "^[a-z]{2}(-[a-z0-9]+)+$",
+                                "description": "The id of the group: the lowercase nation code, then a kebab-case name. The key of `/calendar/group/{group_id}`."
+                            },
+                            "nation": {
+                                "$ref": "./CommonDef.json#/definitions/Nation"
+                            },
+                            "label": {
+                                "type": "string",
+                                "description": "The group's label in the request's Accept-Language, falling back to English, then to the id."
+                            },
                             "group_name": {
-                                "type": "string"
+                                "type": "string",
+                                "deprecated": true,
+                                "description": "Deprecated: equal to `label`."
                             },
                             "dioceses": {
                                 "type": "array",
@@ -137,7 +157,7 @@
                                 }
                             }
                         },
-                        "required": ["group_name", "dioceses"]
+                        "required": ["id", "nation", "label", "group_name", "dioceses"]
                     }
                 },
                 "wider_regions": {

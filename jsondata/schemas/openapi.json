@@ -2224,6 +2224,706 @@
         }
       }
     },
+    "/calendar/group/{group_id}": {
+      "get": {
+        "tags": [
+          "Main API endpoint"
+        ],
+        "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
+          {}
+        ],
+        "summary": "Retrieve liturgical events from the liturgical calendar for a given group of dioceses for each day of the current year",
+        "operationId": "retrieveDiocesanGroupCalendarGET",
+        "description": "By passing in the appropriate options, you can retrieve data for the liturgical calendar of a group of dioceses\n\nThe calendar of a group of dioceses: the calendar of the nation, with the celebrations proper to each member diocese shown beside it (a member's own celebration appears under its own key prefixed with the diocese id when it shares a day with another member's). The group, its members and its labels are defined by `jsondata/sourcedata/rite/roman/calendars/diocesan_groups/{group_id}.json`; `GET /calendars` announces every group by `id` and `label`. The calculated calendar's `settings.diocesan_group` echoes the group id. A member diocese that has no calendar, or no translation in the locale of the group, is left out with a message in `messages`.\n\nThere are no groups in the `ambrosian` rite: an Ambrosian request naming a group is answered with `400`. An unknown group id is answered with `404`.\n\n**Deprecated in favour of the explicit-rite form `/calendar/roman/group/{group_id}`,** which is canonical. This path keeps working unchanged and returns an identical response. Responses carry a `Link: <...>; rel=\"canonical\"` header naming the canonical URL.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AcceptLanguageHeader"
+          },
+          {
+            "$ref": "#/components/parameters/AcceptHeader"
+          },
+          {
+            "$ref": "#/components/parameters/DiocesanGroupIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/YearTypeParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/LitCal200"
+          },
+          "304": {
+            "description": "Not Modified: client should use cached results seeing that the response has not changed",
+            "headers": {
+              "Link": {
+                "$ref": "#/components/headers/CanonicalRiteLink"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest400"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound404"
+          },
+          "406": {
+            "$ref": "#/components/responses/NotAcceptable406"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType415"
+          },
+          "418": {
+            "$ref": "#/components/responses/IMATeapot418"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable503"
+          }
+        },
+        "deprecated": true
+      },
+      "post": {
+        "tags": [
+          "Main API endpoint"
+        ],
+        "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
+          {}
+        ],
+        "summary": "Retrieve liturgical events from the liturgical calendar for a given group of dioceses for each day of the current year",
+        "operationId": "retrieveDiocesanGroupCalendarPOST",
+        "description": "By passing in the appropriate options, you can retrieve data for the liturgical calendar of a group of dioceses\n\nThe calendar of a group of dioceses: the calendar of the nation, with the celebrations proper to each member diocese shown beside it (a member's own celebration appears under its own key prefixed with the diocese id when it shares a day with another member's). The group, its members and its labels are defined by `jsondata/sourcedata/rite/roman/calendars/diocesan_groups/{group_id}.json`; `GET /calendars` announces every group by `id` and `label`. The calculated calendar's `settings.diocesan_group` echoes the group id. A member diocese that has no calendar, or no translation in the locale of the group, is left out with a message in `messages`.\n\nThere are no groups in the `ambrosian` rite: an Ambrosian request naming a group is answered with `400`. An unknown group id is answered with `404`.\n\n**Deprecated in favour of the explicit-rite form `/calendar/roman/group/{group_id}`,** which is canonical. This path keeps working unchanged and returns an identical response. Responses carry a `Link: <...>; rel=\"canonical\"` header naming the canonical URL.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AcceptLanguageHeader"
+          },
+          {
+            "$ref": "#/components/parameters/AcceptHeader"
+          },
+          {
+            "$ref": "#/components/parameters/DiocesanGroupIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/CivilOrLiturgicalYear"
+              },
+              "examples": {
+                "LiturgicalYearCalendar": {
+                  "$ref": "#/components/examples/LiturgicalYearRequestBody"
+                },
+                "CivilYearCalendar": {
+                  "$ref": "#/components/examples/CivilYearRequestBody"
+                }
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CivilOrLiturgicalYear"
+              },
+              "examples": {
+                "LiturgicalYearCalendar": {
+                  "$ref": "#/components/examples/LiturgicalYearRequestBody"
+                },
+                "CivilYearCalendar": {
+                  "$ref": "#/components/examples/CivilYearRequestBody"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/LitCal200"
+          },
+          "304": {
+            "description": "Not Modified: client should use cached results seeing that the response has not changed",
+            "headers": {
+              "Link": {
+                "$ref": "#/components/headers/CanonicalRiteLink"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest400"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound404"
+          },
+          "406": {
+            "$ref": "#/components/responses/NotAcceptable406"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType415"
+          },
+          "418": {
+            "$ref": "#/components/responses/IMATeapot418"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable503"
+          }
+        },
+        "deprecated": true
+      }
+    },
+    "/calendar/roman/group/{group_id}": {
+      "get": {
+        "tags": [
+          "Main API endpoint"
+        ],
+        "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
+          {}
+        ],
+        "summary": "Retrieve liturgical events from the liturgical calendar for a given group of dioceses for each day of the current year",
+        "operationId": "retrieveRomanRiteDiocesanGroupCalendarGET",
+        "description": "By passing in the appropriate options, you can retrieve data for the liturgical calendar of a group of dioceses\n\nThe calendar of a group of dioceses: the calendar of the nation, with the celebrations proper to each member diocese shown beside it (a member's own celebration appears under its own key prefixed with the diocese id when it shares a day with another member's). The group, its members and its labels are defined by `jsondata/sourcedata/rite/roman/calendars/diocesan_groups/{group_id}.json`; `GET /calendars` announces every group by `id` and `label`. The calculated calendar's `settings.diocesan_group` echoes the group id. A member diocese that has no calendar, or no translation in the locale of the group, is left out with a message in `messages`.\n\nThere are no groups in the `ambrosian` rite: an Ambrosian request naming a group is answered with `400`. An unknown group id is answered with `404`.\n\nThis is the canonical form of this route: the rite is stated explicitly. The equivalent bare path (`/calendar/group/{group_id}`) returns an identical response, advertising this URL through an RFC 6596 `Link: <...>; rel=\"canonical\"` response header.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AcceptLanguageHeader"
+          },
+          {
+            "$ref": "#/components/parameters/AcceptHeader"
+          },
+          {
+            "$ref": "#/components/parameters/DiocesanGroupIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/YearTypeParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/LitCal200"
+          },
+          "304": {
+            "description": "Not Modified: client should use cached results seeing that the response has not changed"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest400"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound404"
+          },
+          "406": {
+            "$ref": "#/components/responses/NotAcceptable406"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType415"
+          },
+          "418": {
+            "$ref": "#/components/responses/IMATeapot418"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable503"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Main API endpoint"
+        ],
+        "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
+          {}
+        ],
+        "summary": "Retrieve liturgical events from the liturgical calendar for a given group of dioceses for each day of the current year",
+        "operationId": "retrieveRomanRiteDiocesanGroupCalendarPOST",
+        "description": "By passing in the appropriate options, you can retrieve data for the liturgical calendar of a group of dioceses\n\nThe calendar of a group of dioceses: the calendar of the nation, with the celebrations proper to each member diocese shown beside it (a member's own celebration appears under its own key prefixed with the diocese id when it shares a day with another member's). The group, its members and its labels are defined by `jsondata/sourcedata/rite/roman/calendars/diocesan_groups/{group_id}.json`; `GET /calendars` announces every group by `id` and `label`. The calculated calendar's `settings.diocesan_group` echoes the group id. A member diocese that has no calendar, or no translation in the locale of the group, is left out with a message in `messages`.\n\nThere are no groups in the `ambrosian` rite: an Ambrosian request naming a group is answered with `400`. An unknown group id is answered with `404`.\n\nThis is the canonical form of this route: the rite is stated explicitly. The equivalent bare path (`/calendar/group/{group_id}`) returns an identical response, advertising this URL through an RFC 6596 `Link: <...>; rel=\"canonical\"` response header.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AcceptLanguageHeader"
+          },
+          {
+            "$ref": "#/components/parameters/AcceptHeader"
+          },
+          {
+            "$ref": "#/components/parameters/DiocesanGroupIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/CivilOrLiturgicalYear"
+              },
+              "examples": {
+                "LiturgicalYearCalendar": {
+                  "$ref": "#/components/examples/LiturgicalYearRequestBody"
+                },
+                "CivilYearCalendar": {
+                  "$ref": "#/components/examples/CivilYearRequestBody"
+                }
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CivilOrLiturgicalYear"
+              },
+              "examples": {
+                "LiturgicalYearCalendar": {
+                  "$ref": "#/components/examples/LiturgicalYearRequestBody"
+                },
+                "CivilYearCalendar": {
+                  "$ref": "#/components/examples/CivilYearRequestBody"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/LitCal200"
+          },
+          "304": {
+            "description": "Not Modified: client should use cached results seeing that the response has not changed"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest400"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound404"
+          },
+          "406": {
+            "$ref": "#/components/responses/NotAcceptable406"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType415"
+          },
+          "418": {
+            "$ref": "#/components/responses/IMATeapot418"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable503"
+          }
+        }
+      }
+    },
+    "/calendar/group/{group_id}/{year}": {
+      "get": {
+        "tags": [
+          "Main API endpoint"
+        ],
+        "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
+          {}
+        ],
+        "summary": "Retrieve liturgical events from the liturgical calendar for a given group of dioceses for each day of a given year",
+        "operationId": "retrieveDiocesanGroupCalendarForYearGET",
+        "description": "By passing in the appropriate options, you can retrieve data for the liturgical calendar of a group of dioceses for any given year\n\nThe calendar of a group of dioceses: the calendar of the nation, with the celebrations proper to each member diocese shown beside it (a member's own celebration appears under its own key prefixed with the diocese id when it shares a day with another member's). The group, its members and its labels are defined by `jsondata/sourcedata/rite/roman/calendars/diocesan_groups/{group_id}.json`; `GET /calendars` announces every group by `id` and `label`. The calculated calendar's `settings.diocesan_group` echoes the group id. A member diocese that has no calendar, or no translation in the locale of the group, is left out with a message in `messages`.\n\nThere are no groups in the `ambrosian` rite: an Ambrosian request naming a group is answered with `400`. An unknown group id is answered with `404`.\n\n**Deprecated in favour of the explicit-rite form `/calendar/roman/group/{group_id}/{year}`,** which is canonical. This path keeps working unchanged and returns an identical response. Responses carry a `Link: <...>; rel=\"canonical\"` header naming the canonical URL.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AcceptLanguageHeader"
+          },
+          {
+            "$ref": "#/components/parameters/AcceptHeader"
+          },
+          {
+            "$ref": "#/components/parameters/DiocesanGroupIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/YearPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/YearTypeParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/LitCal200"
+          },
+          "304": {
+            "description": "Not Modified: client should use cached results seeing that the response has not changed",
+            "headers": {
+              "Link": {
+                "$ref": "#/components/headers/CanonicalRiteLink"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest400"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound404"
+          },
+          "406": {
+            "$ref": "#/components/responses/NotAcceptable406"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType415"
+          },
+          "418": {
+            "$ref": "#/components/responses/IMATeapot418"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable503"
+          }
+        },
+        "deprecated": true
+      },
+      "post": {
+        "tags": [
+          "Main API endpoint"
+        ],
+        "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
+          {}
+        ],
+        "summary": "Retrieve liturgical events from the liturgical calendar for a given group of dioceses for each day of a given year",
+        "operationId": "retrieveDiocesanGroupCalendarForYearPOST",
+        "description": "By passing in the appropriate options, you can retrieve data for the liturgical calendar of a group of dioceses for any given year\n\nThe calendar of a group of dioceses: the calendar of the nation, with the celebrations proper to each member diocese shown beside it (a member's own celebration appears under its own key prefixed with the diocese id when it shares a day with another member's). The group, its members and its labels are defined by `jsondata/sourcedata/rite/roman/calendars/diocesan_groups/{group_id}.json`; `GET /calendars` announces every group by `id` and `label`. The calculated calendar's `settings.diocesan_group` echoes the group id. A member diocese that has no calendar, or no translation in the locale of the group, is left out with a message in `messages`.\n\nThere are no groups in the `ambrosian` rite: an Ambrosian request naming a group is answered with `400`. An unknown group id is answered with `404`.\n\n**Deprecated in favour of the explicit-rite form `/calendar/roman/group/{group_id}/{year}`,** which is canonical. This path keeps working unchanged and returns an identical response. Responses carry a `Link: <...>; rel=\"canonical\"` header naming the canonical URL.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AcceptLanguageHeader"
+          },
+          {
+            "$ref": "#/components/parameters/AcceptHeader"
+          },
+          {
+            "$ref": "#/components/parameters/DiocesanGroupIdPathParam"
+          },
+          {
+            "in": "path",
+            "name": "year",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1970,
+              "maximum": 9999
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/CivilOrLiturgicalYear"
+              },
+              "examples": {
+                "LiturgicalYearCalendar": {
+                  "$ref": "#/components/examples/LiturgicalYearRequestBody"
+                },
+                "CivilYearCalendar": {
+                  "$ref": "#/components/examples/CivilYearRequestBody"
+                }
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CivilOrLiturgicalYear"
+              },
+              "examples": {
+                "LiturgicalYearCalendar": {
+                  "$ref": "#/components/examples/LiturgicalYearRequestBody"
+                },
+                "CivilYearCalendar": {
+                  "$ref": "#/components/examples/CivilYearRequestBody"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/LitCal200"
+          },
+          "304": {
+            "description": "Not Modified: client should use cached results seeing that the response has not changed",
+            "headers": {
+              "Link": {
+                "$ref": "#/components/headers/CanonicalRiteLink"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest400"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound404"
+          },
+          "406": {
+            "$ref": "#/components/responses/NotAcceptable406"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType415"
+          },
+          "418": {
+            "$ref": "#/components/responses/IMATeapot418"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable503"
+          }
+        },
+        "deprecated": true
+      }
+    },
+    "/calendar/roman/group/{group_id}/{year}": {
+      "get": {
+        "tags": [
+          "Main API endpoint"
+        ],
+        "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
+          {}
+        ],
+        "summary": "Retrieve liturgical events from the liturgical calendar for a given group of dioceses for each day of a given year",
+        "operationId": "retrieveRomanRiteDiocesanGroupCalendarForYearGET",
+        "description": "By passing in the appropriate options, you can retrieve data for the liturgical calendar of a group of dioceses for any given year\n\nThe calendar of a group of dioceses: the calendar of the nation, with the celebrations proper to each member diocese shown beside it (a member's own celebration appears under its own key prefixed with the diocese id when it shares a day with another member's). The group, its members and its labels are defined by `jsondata/sourcedata/rite/roman/calendars/diocesan_groups/{group_id}.json`; `GET /calendars` announces every group by `id` and `label`. The calculated calendar's `settings.diocesan_group` echoes the group id. A member diocese that has no calendar, or no translation in the locale of the group, is left out with a message in `messages`.\n\nThere are no groups in the `ambrosian` rite: an Ambrosian request naming a group is answered with `400`. An unknown group id is answered with `404`.\n\nThis is the canonical form of this route: the rite is stated explicitly. The equivalent bare path (`/calendar/group/{group_id}/{year}`) returns an identical response, advertising this URL through an RFC 6596 `Link: <...>; rel=\"canonical\"` response header.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AcceptLanguageHeader"
+          },
+          {
+            "$ref": "#/components/parameters/AcceptHeader"
+          },
+          {
+            "$ref": "#/components/parameters/DiocesanGroupIdPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/YearPathParam"
+          },
+          {
+            "$ref": "#/components/parameters/YearTypeParam"
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/LitCal200"
+          },
+          "304": {
+            "description": "Not Modified: client should use cached results seeing that the response has not changed"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest400"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound404"
+          },
+          "406": {
+            "$ref": "#/components/responses/NotAcceptable406"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType415"
+          },
+          "418": {
+            "$ref": "#/components/responses/IMATeapot418"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable503"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Main API endpoint"
+        ],
+        "security": [
+          {
+            "ProjectKey": []
+          },
+          {
+            "ClientKey": []
+          },
+          {}
+        ],
+        "summary": "Retrieve liturgical events from the liturgical calendar for a given group of dioceses for each day of a given year",
+        "operationId": "retrieveRomanRiteDiocesanGroupCalendarForYearPOST",
+        "description": "By passing in the appropriate options, you can retrieve data for the liturgical calendar of a group of dioceses for any given year\n\nThe calendar of a group of dioceses: the calendar of the nation, with the celebrations proper to each member diocese shown beside it (a member's own celebration appears under its own key prefixed with the diocese id when it shares a day with another member's). The group, its members and its labels are defined by `jsondata/sourcedata/rite/roman/calendars/diocesan_groups/{group_id}.json`; `GET /calendars` announces every group by `id` and `label`. The calculated calendar's `settings.diocesan_group` echoes the group id. A member diocese that has no calendar, or no translation in the locale of the group, is left out with a message in `messages`.\n\nThere are no groups in the `ambrosian` rite: an Ambrosian request naming a group is answered with `400`. An unknown group id is answered with `404`.\n\nThis is the canonical form of this route: the rite is stated explicitly. The equivalent bare path (`/calendar/group/{group_id}/{year}`) returns an identical response, advertising this URL through an RFC 6596 `Link: <...>; rel=\"canonical\"` response header.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AcceptLanguageHeader"
+          },
+          {
+            "$ref": "#/components/parameters/AcceptHeader"
+          },
+          {
+            "$ref": "#/components/parameters/DiocesanGroupIdPathParam"
+          },
+          {
+            "in": "path",
+            "name": "year",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1970,
+              "maximum": 9999
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ClientKey"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/CivilOrLiturgicalYear"
+              },
+              "examples": {
+                "LiturgicalYearCalendar": {
+                  "$ref": "#/components/examples/LiturgicalYearRequestBody"
+                },
+                "CivilYearCalendar": {
+                  "$ref": "#/components/examples/CivilYearRequestBody"
+                }
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CivilOrLiturgicalYear"
+              },
+              "examples": {
+                "LiturgicalYearCalendar": {
+                  "$ref": "#/components/examples/LiturgicalYearRequestBody"
+                },
+                "CivilYearCalendar": {
+                  "$ref": "#/components/examples/CivilYearRequestBody"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/LitCal200"
+          },
+          "304": {
+            "description": "Not Modified: client should use cached results seeing that the response has not changed"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest400"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiKeyRequired401"
+          },
+          "403": {
+            "$ref": "#/components/responses/ClientKeyBlocked403"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound404"
+          },
+          "406": {
+            "$ref": "#/components/responses/NotAcceptable406"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType415"
+          },
+          "418": {
+            "$ref": "#/components/responses/IMATeapot418"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable503"
+          }
+        }
+      }
+    },
     "/calendar/ambrosian": {
       "get": {
         "tags": [
@@ -20638,6 +21338,16 @@
         "description": "Identifier for a diocesan calendar",
         "schema": {
           "$ref": "./CommonDef.json#/definitions/DiocesanCalendarId"
+        }
+      },
+      "DiocesanGroupIdPathParam": {
+        "in": "path",
+        "name": "group_id",
+        "required": true,
+        "description": "Identifier for a group of dioceses: the lowercase nation code, then a kebab-case name (e.g. `it-lazio`). `GET /calendars` announces them in `diocesan_groups[].id`.",
+        "schema": {
+          "type": "string",
+          "pattern": "^[a-z]{2}(-[a-z0-9]+)+$"
         }
       },
       "LimitQueryParam": {

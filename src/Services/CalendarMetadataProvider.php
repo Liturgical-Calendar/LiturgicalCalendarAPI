@@ -72,7 +72,7 @@ final class CalendarMetadataProvider
     {
         $metadata = new MetadataCalendars();
         self::buildNationalCalendarData($metadata);
-        self::buildDiocesanCalendarData($metadata);
+        self::buildDiocesanCalendarData($metadata, $locale);
         self::buildWiderRegionData($metadata, $locale);
         self::buildLocales($metadata);
         self::buildAmbrosianCalendarData($metadata);
@@ -183,17 +183,18 @@ final class CalendarMetadataProvider
      * dioceses tree and (if present) the Ambrosian dioceses tree, tagging
      * each discovered diocese with the rite of the tree it was found in.
      *
+     * @param string|null $locale The negotiated locale used to resolve each diocesan group's label; `null` means English.
      * @return void
      */
-    private static function buildDiocesanCalendarData(MetadataCalendars $metadata): void
+    private static function buildDiocesanCalendarData(MetadataCalendars $metadata, ?string $locale): void
     {
-        self::scanDiocesanTree($metadata, JsonData::DIOCESAN_CALENDARS_FOLDER->path(), Rite::ROMAN);
+        self::scanDiocesanTree($metadata, JsonData::DIOCESAN_CALENDARS_FOLDER->path(), Rite::ROMAN, $locale);
 
         // The Ambrosian dioceses tree is optional (defensive): an absent
         // tree is a harmless no-op rather than a glob error.
         $ambrosianDiocesanFolder = JsonData::AMBROSIAN_DIOCESAN_CALENDARS_FOLDER->path();
         if (is_dir($ambrosianDiocesanFolder)) {
-            self::scanDiocesanTree($metadata, $ambrosianDiocesanFolder, Rite::AMBROSIAN);
+            self::scanDiocesanTree($metadata, $ambrosianDiocesanFolder, Rite::AMBROSIAN, $locale);
         }
     }
 
@@ -205,9 +206,10 @@ final class CalendarMetadataProvider
      * @param MetadataCalendars $metadata The metadata index to populate.
      * @param string $folderPath The root folder to scan (nation folders as immediate children, diocese folders beneath those).
      * @param Rite $rite The liturgical rite this tree's dioceses are tagged with.
+     * @param string|null $locale The negotiated locale used to resolve each diocesan group's label; `null` means English.
      * @return void
      */
-    private static function scanDiocesanTree(MetadataCalendars $metadata, string $folderPath, Rite $rite): void
+    private static function scanDiocesanTree(MetadataCalendars $metadata, string $folderPath, Rite $rite, ?string $locale): void
     {
         $groups         = new DiocesanGroupRepository();
         $countryFolders = self::globOrThrow($folderPath . '/*', GLOB_ONLYDIR, 'CalendarMetadataProvider::scanDiocesanTree');
@@ -240,14 +242,12 @@ final class CalendarMetadataProvider
                 // The rite is authoritative by which tree was scanned, not by
                 // re-reading the source file's own `rite` field.
                 $diocesanCalendarData->metadata->rite = $rite->value;
-                // `metadata.group` is a group id; /calendars still announces the group by its label, in the
-                // diocese's own first locale (Task 5 of the group work gives it the negotiated one).
+                // `metadata.group` in the source file is a group id. /calendars announces it twice: `group_id` is the id,
+                // `group` the label in the negotiated locale (deprecated: read `group_id`, and the label from `diocesan_groups`).
                 if (isset($diocesanCalendarData->metadata->group) && is_string($diocesanCalendarData->metadata->group)) {
-                    $diocesanCalendarData->metadata->group = self::diocesanGroupLabel(
-                        $groups,
-                        $diocesanCalendarData->metadata->group,
-                        $diocesanCalendarData->metadata->locales[0] ?? null
-                    );
+                    $groupId                                  = $diocesanCalendarData->metadata->group;
+                    $diocesanCalendarData->metadata->group_id = $groupId;
+                    $diocesanCalendarData->metadata->group    = self::diocesanGroupLabel($groups, $groupId, $locale);
                 }
                 $metadataDiocesanCalendarItem = MetadataDiocesanCalendarItem::fromObject($diocesanCalendarData->metadata);
                 $metadata->pushDiocesanCalendarMetadata($metadataDiocesanCalendarItem);

@@ -370,6 +370,15 @@ text instead — which is how a stale `locales` declaration surfaces.
     solemnity is not added, and a message refers the case to the Bishops' Conference under GNLY n. 60, naming the
     nearest free day before and after within the civil year (7 December 2025 is not moved: 8 December is impeded).
   - `dioceses/`: Diocesan calendars
+  - `diocesan_groups/`: Groups of dioceses, one `{group_id}.json` each, where the id is the lowercase nation code and a
+    kebab-case name (`it-lazio`). The file holds `id`, `nation`, `labels` (keyed like a wider region's, `en` required) and
+    `dioceses`, the members in the order they are shown. A member names its group in `metadata.group`, the id; the file
+    and its members must agree (`DiocesanGroupRepository::consistencyErrors()`), and a malformed file is reported by
+    `/validations` without taking `/calendars` down. `/calendars` announces a group by `id`, `nation` and `label`
+    (resolved from `Accept-Language` like a wider region's, falling back to `en`; `group_name` is its deprecated alias),
+    and a diocese by `group_id` (`group`, the label, is deprecated). `/calendar/group/{group_id}[/{year}]`, also under the
+    `roman` rite segment, serves the nation's calendar with each member's own celebrations beside it (the Ambrosian rite
+    has no groups: 400; an unknown group: 404).
   - `wider_regions/`: Layers shared by several national calendars (e.g. a continent, a language area). A region is
     identified by a lowercase kebab-case id (`europe`, `middle-east`) that names its folder. A national calendar
     declares which regions apply via `metadata.wider_regions`, an ordered list of ids, most general first (e.g.

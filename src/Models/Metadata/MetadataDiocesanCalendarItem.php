@@ -15,6 +15,7 @@ use LiturgicalCalendar\Api\Models\AbstractJsonRepresentation;
  *      locales:string[],
  *      timezone:string,
  *      group?:string,
+ *      group_id?:string,
  *      settings?:DiocesanCalendarSettingsObject,
  *      rite?:string
  * }
@@ -26,6 +27,7 @@ use LiturgicalCalendar\Api\Models\AbstractJsonRepresentation;
  *      locales:string[],
  *      timezone:string,
  *      group?:string,
+ *      group_id?:string,
  *      settings?:DiocesanCalendarSettingsArray,
  *      rite?:string
  * }
@@ -45,6 +47,8 @@ final class MetadataDiocesanCalendarItem extends AbstractJsonRepresentation
 
     public ?string $group;
 
+    public ?string $group_id;
+
     public ?MetadataDiocesanCalendarSettings $settings;
 
     public readonly Rite $rite;
@@ -57,9 +61,10 @@ final class MetadataDiocesanCalendarItem extends AbstractJsonRepresentation
      * @param string $nation The nation name.
      * @param string[] $locales The locales supported by the Diocesan Calendar.
      * @param string $timezone The timezone for the Diocesan Calendar.
-     * @param string|null $group The group name for the Diocesan Calendar, or null if none.
+     * @param string|null $group The label of the group of dioceses the Diocesan Calendar belongs to, in the negotiated locale, or null if none (deprecated: read `group_id`).
      * @param MetadataDiocesanCalendarSettings|null $settings The settings for the Diocesan Calendar, or null if none.
      * @param Rite $rite The liturgical rite of the Diocesan Calendar (defaults to Rite::ROMAN).
+     * @param string|null $group_id The id of the group of dioceses the Diocesan Calendar belongs to, or null if none.
      */
     public function __construct(
         string $calendar_id,
@@ -69,7 +74,8 @@ final class MetadataDiocesanCalendarItem extends AbstractJsonRepresentation
         string $timezone,
         ?string $group = null,
         ?MetadataDiocesanCalendarSettings $settings = null,
-        Rite $rite = Rite::ROMAN
+        Rite $rite = Rite::ROMAN,
+        ?string $group_id = null
     ) {
         $this->calendar_id = $calendar_id;
         $this->diocese     = $diocese;
@@ -77,6 +83,7 @@ final class MetadataDiocesanCalendarItem extends AbstractJsonRepresentation
         $this->locales     = $locales;
         $this->timezone    = $timezone;
         $this->group       = $group;
+        $this->group_id    = $group_id;
         $this->settings    = $settings;
         $this->rite        = $rite;
     }
@@ -91,11 +98,12 @@ final class MetadataDiocesanCalendarItem extends AbstractJsonRepresentation
      * - nation: The nation name.
      * - locales: The locales supported by the Diocesan Calendar.
      * - timezone: The timezone for the Diocesan Calendar.
-     * - group: The group name for the Diocesan Calendar, if applicable.
+     * - group: The label of the group of dioceses, in the negotiated locale, if applicable (deprecated).
+     * - group_id: The id of the group of dioceses, if applicable.
      * - settings: The settings for the Diocesan Calendar, if applicable.
      * - rite: The liturgical rite of the Diocesan Calendar.
      *
-     * @return array{calendar_id:string,diocese:string,nation:string,locales:string[],timezone:string,group?:string,settings?:array{epiphany?:string,ascension?:string,corpus_christi?:string,eternal_high_priest?:bool},rite:string} The associative array containing the Diocesan Calendar's metadata.
+     * @return array{calendar_id:string,diocese:string,nation:string,locales:string[],timezone:string,group?:string,group_id?:string,settings?:array{epiphany?:string,ascension?:string,corpus_christi?:string,eternal_high_priest?:bool},rite:string} The associative array containing the Diocesan Calendar's metadata.
      */
     public function jsonSerialize(): array
     {
@@ -108,6 +116,9 @@ final class MetadataDiocesanCalendarItem extends AbstractJsonRepresentation
         ];
         if (null !== $this->group) {
             $retArr['group'] = $this->group;
+        }
+        if (null !== $this->group_id) {
+            $retArr['group_id'] = $this->group_id;
         }
         if (null !== $this->settings) {
             $retArr['settings'] = $this->settings->jsonSerialize();
@@ -155,7 +166,8 @@ final class MetadataDiocesanCalendarItem extends AbstractJsonRepresentation
             $data['timezone'],
             $data['group'] ?? null,
             $settings,
-            $rite
+            $rite,
+            $data['group_id'] ?? null
         );
     }
 
@@ -198,7 +210,8 @@ final class MetadataDiocesanCalendarItem extends AbstractJsonRepresentation
             $data->timezone,
             $data->group ?? null,
             $settings,
-            $rite
+            $rite,
+            $data->group_id ?? null
         );
     }
 }
