@@ -254,6 +254,41 @@ final class CalendarMetadataProviderTest extends TestCase
         self::assertSame('Europe', self::region(CalendarMetadataProvider::create('sw_ke'), 'europe')->label);
     }
 
+    public function testDiocesanGroupsAreAnnouncedByIdAndLabelInTheRequestedLanguage(): void
+    {
+        $en    = CalendarMetadataProvider::create('en_us');
+        $group = $en->diocesan_groups[0];
+        self::assertCount(1, $en->diocesan_groups);
+        self::assertSame('it-lazio', $group->id);
+        self::assertSame('IT', $group->nation);
+        self::assertSame('Dioceses of Lazio', $group->label);
+        self::assertSame('Dioceses of Lazio', $group->group_name, 'group_name is a deprecated alias of label');
+        self::assertSame(['romamo_it', 'socaap_it'], $group->dioceses, 'the order of the group file');
+
+        $it = CalendarMetadataProvider::create('it_it');
+        self::assertSame('it-lazio', $it->diocesan_groups[0]->id);
+        self::assertSame('Diocesi del Lazio', $it->diocesan_groups[0]->label);
+        self::assertSame('Diocesi del Lazio', $it->diocesan_groups[0]->group_name);
+
+        // No preference, or a language the group has no label for: English.
+        self::assertSame('Dioceses of Lazio', CalendarMetadataProvider::create()->diocesan_groups[0]->label);
+        self::assertSame('Dioceses of Lazio', CalendarMetadataProvider::create('sw_ke')->diocesan_groups[0]->label);
+    }
+
+    public function testADioceseAnnouncesItsGroupByIdAndLabel(): void
+    {
+        foreach ([['en_us', 'Dioceses of Lazio'], ['it_it', 'Diocesi del Lazio']] as [$locale, $label]) {
+            $roma = array_find(CalendarMetadataProvider::create($locale)->diocesan_calendars, static fn ($d): bool => $d->calendar_id === 'romamo_it');
+            self::assertNotNull($roma);
+            self::assertSame('it-lazio', $roma->group_id);
+            self::assertSame($label, $roma->group);
+
+            $serialized = $roma->jsonSerialize();
+            self::assertSame('it-lazio', $serialized['group_id']);
+            self::assertSame($label, $serialized['group']);
+        }
+    }
+
     private static function region(MetadataCalendars $m, string $id): MetadataWiderRegionItem
     {
         foreach ($m->wider_regions as $r) {

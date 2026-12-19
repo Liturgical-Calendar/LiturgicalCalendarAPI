@@ -301,10 +301,13 @@ final class ReadingsGeneralRoman
      * Adds the readings from the specified file to the sanctorale.
      *
      * @param string $file The file to read the readings from.
+     * @param string $keyPrefix Prepended to every key of the file: a member of a group of dioceses keeps its readings
+     *                          under `{diocese_id}_{event_key}`, the key of its rows, so that members sharing a key each
+     *                          keep their own.
      */
-    public function addSanctoraleReadingsFromFile(string $file): void
+    public function addSanctoraleReadingsFromFile(string $file, string $keyPrefix = ''): void
     {
-        $this->sanctorale->addFromFile($file);
+        $this->sanctorale->addFromFile($file, $keyPrefix);
     }
 
     /**

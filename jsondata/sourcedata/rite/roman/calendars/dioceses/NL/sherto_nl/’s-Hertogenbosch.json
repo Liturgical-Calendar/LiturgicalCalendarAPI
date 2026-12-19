@@ -16,14 +16,11 @@
         },
         {
             "liturgical_event": {
-                "color": [ "white" ],
-                "grade": 4,
-                "common": [ "Proper" ],
-                "day": 27,
-                "month": 12,
-                "event_key": "HJohannesapostelenevangelistpatroonvanhetbisdom"
+                "event_key": "StJohnEvangelist",
+                "grade": 4
             },
             "metadata": {
+                "action": "makePatron",
                 "since_year": 1979,
                 "form_rownum": 0
             }

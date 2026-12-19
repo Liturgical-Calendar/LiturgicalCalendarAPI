@@ -93,6 +93,14 @@ final class LiturgicalEvent implements \JsonSerializable
      */
     public bool $only_where_applicable = false;
 
+    /**
+     * Whether the celebration is one member diocese's, in the calendar of a group of dioceses: it is shown beside the
+     * national calendar, labelled, and like a celebration kept only where it applies it takes no part in precedence
+     * ({@see self::takesNoPartInPrecedence()}), so it neither displaces a national celebration nor a Vigil Mass, nor
+     * keeps another member's celebration out. Set before the event is added to the collection; never serialized.
+     */
+    public bool $beside_group_member = false;
+
     /** The event's readings page on a bishops' conference site (#1074), set by CalendarHandler; null when no source covers the event. */
     public ?string $readings_source_url = null;
 
@@ -174,6 +182,39 @@ final class LiturgicalEvent implements \JsonSerializable
     }
 
     /**
+     * A copy of this event under another key and name, with an index of its own: everything else, readings, cycle,
+     * season and psalter week included, is this event's.
+     */
+    public function copyAs(string $eventKey, string $name): self
+    {
+        $copy            = clone $this;
+        $copy->event_idx = self::$internal_index++;
+        $copy->event_key = $eventKey;
+        $copy->name      = $name;
+        $copy->date      = clone $this->date;
+
+        return $copy;
+    }
+
+    /**
+     * The index the next event will take. With {@see self::restoreIndex()}, a calendar calculated only to be compared
+     * with another (a member of a group of dioceses) gives back the indexes it used, so that the indexes of the calendar
+     * served stay a sequence from 0.
+     */
+    public static function indexCheckpoint(): int
+    {
+        return self::$internal_index;
+    }
+
+    /**
+     * Gives back the indexes taken since {@see self::indexCheckpoint()}. The events created since must not be served.
+     */
+    public static function restoreIndex(int $checkpoint): void
+    {
+        self::$internal_index = $checkpoint;
+    }
+
+    /**
      * Sets the readings for this liturgical event.
      *
      * @param ReadingsAbstract|ReadingsMultipleSchemas|ReadingsChristmas|ReadingsWithEvening|ReadingsFestiveWithVigil|ReadingsCommons $readings The readings for this liturgical event.
@@ -182,6 +223,15 @@ final class LiturgicalEvent implements \JsonSerializable
     public function setReadings(ReadingsAbstract|ReadingsMultipleSchemas|ReadingsChristmas|ReadingsWithEvening|ReadingsFestiveWithVigil|ReadingsCommons $readings): void
     {
         $this->readings = $readings;
+    }
+
+    /**
+     * Whether the celebration stays out of the rank of its day and of every precedence check: one kept only where it
+     * applies, or a member diocese's in the calendar of a group of dioceses.
+     */
+    public function takesNoPartInPrecedence(): bool
+    {
+        return $this->only_where_applicable || $this->beside_group_member;
     }
 
     /**
@@ -425,7 +475,8 @@ final class LiturgicalEvent implements \JsonSerializable
      *   declares the property (e.g. PropriumDeTemporeEvent, PropriumDeSanctisEvent). If not provided (property absent) or null,
      *   defaults to null. Internal precedence input only; never serialized.
      * - only_where_applicable: whether the celebration is kept only in the churches it concerns, as a boolean; carried
-     *   over from a national or wider-region createNew row (LitCalItemCreateNewFixed, LitCalItemCreateNewMobile) only.
+     *   over from a wider-region, national or diocesan createNew row (LitCalItemCreateNewFixed, LitCalItemCreateNewMobile,
+     *   DiocesanLitCalItemCreateNewFixed, DiocesanLitCalItemCreateNewMobile) only.
      *   Defaults to false.
      *
      * @param \stdClass|LitCalItemCreateNewFixed|LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewFixed|DiocesanLitCalItemCreateNewMobile|DecreeItemCreateNewFixed|DecreeItemCreateNewMobile|PropriumDeTemporeEvent|PropriumDeSanctisEvent $obj
@@ -612,9 +663,13 @@ final class LiturgicalEvent implements \JsonSerializable
             $litEvent->is_bvm = $obj->is_bvm;
         }
 
-        // Carry over `only_where_applicable` from a national or wider-region createNew row. The diocesan rows read the
-        // property too, but the diocesan calendar does not act on it yet, so it is not carried over from them.
-        if ($obj instanceof LitCalItemCreateNewFixed || $obj instanceof LitCalItemCreateNewMobile) {
+        // Carry over `only_where_applicable` from a wider-region, national or diocesan createNew row
+        if (
+            $obj instanceof LitCalItemCreateNewFixed
+            || $obj instanceof LitCalItemCreateNewMobile
+            || $obj instanceof DiocesanLitCalItemCreateNewFixed
+            || $obj instanceof DiocesanLitCalItemCreateNewMobile
+        ) {
             $litEvent->only_where_applicable = $obj->only_where_applicable;
         }
 

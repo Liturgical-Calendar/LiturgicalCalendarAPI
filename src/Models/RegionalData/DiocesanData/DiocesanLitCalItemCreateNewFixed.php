@@ -27,8 +27,8 @@ final class DiocesanLitCalItemCreateNewFixed extends LiturgicalEventData
     public private(set) DateTime $date;
 
     /**
-     * Whether the celebration is kept only in the churches it concerns. Read from the source row so that it is not lost,
-     * but the diocesan calendar does not act on it yet: see LiturgicalEvent::fromObject().
+     * Whether the celebration is kept only in the churches it concerns: when the diocese is requested on its own, such a
+     * celebration takes no part in precedence (it is never refused, and never displaces anything).
      */
     public readonly bool $only_where_applicable;
 

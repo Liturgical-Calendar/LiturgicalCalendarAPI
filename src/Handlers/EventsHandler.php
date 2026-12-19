@@ -34,6 +34,7 @@ use LiturgicalCalendar\Api\Models\RegionalData\NationalData\LitCalItemSetPropert
 use LiturgicalCalendar\Api\Models\RegionalData\NationalData\LitCalItemSetPropertyName;
 use LiturgicalCalendar\Api\Models\RegionalData\DiocesanData\DiocesanLitCalItemCreateNewFixed;
 use LiturgicalCalendar\Api\Models\RegionalData\DiocesanData\DiocesanLitCalItemCreateNewMobile;
+use LiturgicalCalendar\Api\Models\RegionalData\DiocesanData\DiocesanLitCalItemMakePatron;
 use LiturgicalCalendar\Api\Models\RegionalData\DiocesanData\DiocesanLitCalItemSetPropertyCommon;
 use LiturgicalCalendar\Api\Models\RegionalData\DiocesanData\DiocesanLitCalItemSetPropertyGrade;
 use LiturgicalCalendar\Api\Models\RegionalData\DiocesanData\DiocesanLitCalItemSetPropertyName;
@@ -792,6 +793,20 @@ final class EventsHandler extends AbstractHandler
 
             foreach (self::$DiocesanData->litcal as $diocesanLitCalItem) {
                 $key = $diocesanLitCalItem->liturgical_event->event_key;
+                if ($diocesanLitCalItem->liturgical_event instanceof DiocesanLitCalItemMakePatron) {
+                    // The diocese makes an existing celebration its patronal celebration, as a nation does
+                    $existingLiturgicalEvent = self::catalogEvent($key);
+                    if (null === $existingLiturgicalEvent) {
+                        throw new \RuntimeException("Unknown event key '{$key}' when making it a patron in the diocesan calendar");
+                    }
+                    // Without a title of its own (an empty translation is none), the celebration keeps its name,
+                    // as in DiocesanLitCalItemMakePatron::hasOwnName()
+                    if (isset($DiocesanCalendarI18nData[$key]) && '' !== $DiocesanCalendarI18nData[$key]) {
+                        $existingLiturgicalEvent->applyName($DiocesanCalendarI18nData[$key]);
+                    }
+                    $existingLiturgicalEvent->applyGrade($diocesanLitCalItem->liturgical_event->grade);
+                    continue;
+                }
                 if (
                     false === $diocesanLitCalItem->liturgical_event instanceof DiocesanLitCalItemCreateNewFixed
                     && false === $diocesanLitCalItem->liturgical_event instanceof DiocesanLitCalItemCreateNewMobile
@@ -884,6 +899,10 @@ final class EventsHandler extends AbstractHandler
                 // Unprefixed: `/calendar` emits the plain diocesan name for an overridden key.
                 self::$liturgicalEvents->getEvent($key)?->applyName($name);
                 continue;
+            }
+
+            if ($diocesanLitCalItem->liturgical_event instanceof DiocesanLitCalItemMakePatron) {
+                throw new \ValueError('diocesan calendar item `' . $key . '`: the `makePatron` action is not supported for Ambrosian rite diocesan calendars');
             }
 
             $diocesanLitCalItem->setName('[ ' . self::$DiocesanData->metadata->diocese_name . ' ] ' . $name);
@@ -995,8 +1014,12 @@ final class EventsHandler extends AbstractHandler
 
         $this->validateRequestMethod($request);
 
-        $this->loadNationalAndWiderRegionData();
+        // The diocese first: it is what names the nation of a /events/diocese/{id} request, so loading the
+        // national layer before it left a diocesan catalog without the national celebrations (a diocese
+        // making Willibrord its patron could not find him). The diocese resolves the locale first, as in
+        // CalendarHandler; every diocesan locale is one its nation declares, so the national layer keeps it.
         $this->loadDiocesanData();
+        $this->loadNationalAndWiderRegionData();
         $this->setLocale();
         $this->processTemporaleEvents();
         $this->processSanctoraleEvents();

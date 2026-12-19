@@ -7,19 +7,25 @@ namespace LiturgicalCalendar\Tests\Params;
 use LiturgicalCalendar\Api\Enum\Ascension;
 use LiturgicalCalendar\Api\Enum\CorpusChristi;
 use LiturgicalCalendar\Api\Enum\Epiphany;
+use LiturgicalCalendar\Api\Enum\JsonData;
 use LiturgicalCalendar\Api\Enum\LitLocale;
 use LiturgicalCalendar\Api\Enum\Rite;
 use LiturgicalCalendar\Api\Enum\YearType;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
+use LiturgicalCalendar\Api\Http\Exception\NotFoundException;
+use LiturgicalCalendar\Api\Http\Exception\ServiceUnavailableException;
 use LiturgicalCalendar\Api\Http\Exception\ValidationException;
 use LiturgicalCalendar\Api\Params\CalendarParams;
 use LiturgicalCalendar\Api\Router;
+use LiturgicalCalendar\Tests\Support\ShadowProjectRootTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(CalendarParams::class)]
 final class CalendarParamsTest extends TestCase
 {
+    use ShadowProjectRootTrait;
+
     private static string $savedApiPath     = '';
     private static string $savedApiFilePath = '';
 
@@ -479,5 +485,70 @@ final class CalendarParamsTest extends TestCase
         $this->expectExceptionMessage('at most three');
 
         $params->initParamsFromRequestPath(['nation', 'IT', '2024', 'extra']);
+    }
+
+    public function testInitParamsFromRequestPathGroupFormat(): void
+    {
+        $params = new CalendarParams();
+        $params->initParamsFromRequestPath(['group', 'it-lazio', '2024']);
+
+        self::assertSame('it-lazio', $params->DiocesanGroup);
+        self::assertSame('IT', $params->NationalCalendar);
+        self::assertNull($params->DiocesanCalendar);
+        self::assertSame(2024, $params->Year);
+        self::assertSame(['romamo_it', 'socaap_it'], $params->diocesanGroup()?->dioceses);
+    }
+
+    public function testInitParamsFromRequestPathUnknownGroupIsNotFound(): void
+    {
+        $params = new CalendarParams();
+
+        $this->expectException(NotFoundException::class);
+        $this->expectExceptionMessage('it-nowhere');
+
+        $params->initParamsFromRequestPath(['group', 'it-nowhere']);
+    }
+
+    /**
+     * The client asked for the group, not for its nation: a group file naming a nation with no calendar is our error.
+     */
+    public function testAGroupOfAnUnknownNationIsADataErrorNotAClientError(): void
+    {
+        $saved = Router::$apiFilePath;
+        $root  = self::createShadowProjectRoot($saved, 'litcal-params-group');
+        try {
+            Router::$apiFilePath = $root . DIRECTORY_SEPARATOR;
+            file_put_contents(
+                strtr(JsonData::DIOCESAN_GROUP_FILE->path(), ['{group_id}' => 'xx-test']),
+                json_encode(['id' => 'xx-test', 'nation' => 'XX', 'labels' => ['en' => 'Test'], 'dioceses' => ['romamo_it']], JSON_THROW_ON_ERROR)
+            );
+
+            $this->expectException(ServiceUnavailableException::class);
+            $this->expectExceptionMessage('`XX`');
+            ( new CalendarParams() )->initParamsFromRequestPath(['group', 'xx-test']);
+        } finally {
+            Router::$apiFilePath = $saved;
+            self::removeTree($root);
+        }
+    }
+
+    public function testInitParamsFromRequestPathMalformedGroupIdIsNotFound(): void
+    {
+        $params = new CalendarParams();
+
+        $this->expectException(NotFoundException::class);
+
+        $params->initParamsFromRequestPath(['group', 'Diocesi del Lazio']);
+    }
+
+    public function testInitParamsFromRequestPathGroupUnderTheAmbrosianRiteIsRejected(): void
+    {
+        $params = new CalendarParams();
+        $params->setRite(Rite::AMBROSIAN);
+
+        $this->expectException(ValidationException::class);
+        $this->expectExceptionMessage('Roman rite');
+
+        $params->initParamsFromRequestPath(['group', 'it-lazio']);
     }
 }

@@ -12,7 +12,7 @@
             "metadata": {
                 "form_rownum": 0,
                 "since_year": 1973,
-                "until_year": 2023
+                "until_year": 2024
             }
         },
         {
@@ -27,7 +27,7 @@
             "metadata": {
                 "form_rownum": 1,
                 "since_year": 1973,
-                "until_year": 2023
+                "until_year": 2024
             }
         },
         {
@@ -56,7 +56,7 @@
             "metadata": {
                 "form_rownum": 2,
                 "since_year": 1973,
-                "until_year": 2023
+                "until_year": 2024
             }
         },
         {
@@ -71,22 +71,19 @@
             "metadata": {
                 "form_rownum": 3,
                 "since_year": 1973,
-                "until_year": 2023
+                "until_year": 2024
             }
         },
         {
             "liturgical_event": {
-                "color": [ "red", "white" ],
-                "grade": 3,
-                "common": [ "Martyrs:For One Martyr", "Pastors:For a Pope" ],
-                "day": 13,
-                "month": 4,
-                "event_key": "SanMartinoI"
+                "event_key": "StMartinPope",
+                "grade": 3
             },
             "metadata": {
+                "action": "makePatron",
                 "form_rownum": 2,
                 "since_year": 1973,
-                "until_year": 2023
+                "until_year": 2024
             }
         },
         {
@@ -101,7 +98,7 @@
             "metadata": {
                 "form_rownum": 3,
                 "since_year": 1973,
-                "until_year": 2023
+                "until_year": 2024
             }
         },
         {
@@ -116,22 +113,19 @@
             "metadata": {
                 "form_rownum": 4,
                 "since_year": 1973,
-                "until_year": 2023
+                "until_year": 2024
             }
         },
         {
             "liturgical_event": {
-                "color": [ "white" ],
-                "grade": 3,
-                "common": [ "Pastors:For a Pope" ],
-                "day": 30,
-                "month": 4,
-                "event_key": "SanPioV"
+                "event_key": "StPiusV",
+                "grade": 3
             },
             "metadata": {
+                "action": "makePatron",
                 "form_rownum": 5,
                 "since_year": 1973,
-                "until_year": 2023
+                "until_year": 2024
             }
         },
         {
@@ -160,7 +154,7 @@
             "metadata": {
                 "form_rownum": 6,
                 "since_year": 1973,
-                "until_year": 2023
+                "until_year": 2024
             }
         },
         {
@@ -175,37 +169,31 @@
             "metadata": {
                 "form_rownum": 5,
                 "since_year": 1973,
-                "until_year": 2023
+                "until_year": 2024
             }
         },
         {
             "liturgical_event": {
-                "color": [ "white" ],
-                "grade": 3,
-                "common": [ "Pastors:For a Pope" ],
-                "day": 25,
-                "month": 5,
-                "event_key": "SanGregorioVII"
+                "event_key": "StGregoryVII",
+                "grade": 3
             },
             "metadata": {
+                "action": "makePatron",
                 "form_rownum": 7,
                 "since_year": 1973,
-                "until_year": 2023
+                "until_year": 2024
             }
         },
         {
             "liturgical_event": {
-                "color": [ "red" ],
-                "grade": 3,
-                "common": [ "Martyrs:For Several Martyrs" ],
-                "day": 2,
-                "month": 6,
-                "event_key": "SantiMarcellinoePietro"
+                "event_key": "StsMarcellinusPeter",
+                "grade": 3
             },
             "metadata": {
+                "action": "makePatron",
                 "form_rownum": 8,
                 "since_year": 1973,
-                "until_year": 2023
+                "until_year": 2024
             }
         },
         {
@@ -234,22 +222,19 @@
             "metadata": {
                 "form_rownum": 6,
                 "since_year": 1973,
-                "until_year": 2023
+                "until_year": 2024
             }
         },
         {
             "liturgical_event": {
-                "color": [ "white" ],
-                "grade": 3,
-                "common": [ "Holy Men and Women:For Religious", "Holy Men and Women:For Holy Women" ],
-                "day": 23,
-                "month": 7,
-                "event_key": "SantaBrigida"
+                "event_key": "StBridget",
+                "grade": 3
             },
             "metadata": {
+                "action": "makePatron",
                 "form_rownum": 11,
                 "since_year": 1973,
-                "until_year": 2023
+                "until_year": 1999
             }
         },
         {
@@ -264,7 +249,7 @@
             "metadata": {
                 "form_rownum": 8,
                 "since_year": 1973,
-                "until_year": 2023
+                "until_year": 2024
             }
         },
         {
@@ -279,7 +264,7 @@
             "metadata": {
                 "form_rownum": 9,
                 "since_year": 1973,
-                "until_year": 2023
+                "until_year": 2024
             }
         },
         {
@@ -294,7 +279,7 @@
             "metadata": {
                 "form_rownum": 13,
                 "since_year": 1973,
-                "until_year": 2023
+                "until_year": 2024
             }
         },
         {
@@ -309,7 +294,7 @@
             "metadata": {
                 "form_rownum": 14,
                 "since_year": 1973,
-                "until_year": 2023
+                "until_year": 2024
             }
         },
         {
@@ -324,22 +309,19 @@
             "metadata": {
                 "form_rownum": 10,
                 "since_year": 1973,
-                "until_year": 2023
+                "until_year": 2024
             }
         },
         {
             "liturgical_event": {
-                "color": [ "red", "white" ],
-                "grade": 3,
-                "common": [ "Martyrs:For One Martyr", "Pastors:For a Pope" ],
-                "day": 23,
-                "month": 11,
-                "event_key": "SanClementeI"
+                "event_key": "StClementIPope",
+                "grade": 3
             },
             "metadata": {
+                "action": "makePatron",
                 "form_rownum": 15,
                 "since_year": 1973,
-                "until_year": 2023
+                "until_year": 2024
             }
         },
         {
@@ -354,37 +336,31 @@
             "metadata": {
                 "form_rownum": 11,
                 "since_year": 1973,
-                "until_year": 2023
+                "until_year": 2024
             }
         },
         {
             "liturgical_event": {
-                "color": [ "white" ],
-                "grade": 3,
-                "common": [ "Pastors:For a Pope" ],
-                "day": 11,
-                "month": 12,
-                "event_key": "SanDamasoI"
+                "event_key": "StDamasusIPope",
+                "grade": 3
             },
             "metadata": {
+                "action": "makePatron",
                 "form_rownum": 16,
                 "since_year": 1973,
-                "until_year": 2023
+                "until_year": 2024
             }
         },
         {
             "liturgical_event": {
-                "color": [ "white" ],
-                "grade": 3,
-                "common": [ "Pastors:For a Pope" ],
-                "day": 22,
-                "month": 10,
-                "event_key": "SanGiovanniPaoloII"
+                "event_key": "StJohnPaulII",
+                "grade": 3
             },
             "metadata": {
+                "action": "makePatron",
                 "form_rownum": 17,
                 "since_year": 2014,
-                "until_year": 2023
+                "until_year": 2024
             }
         },
         {
@@ -399,7 +375,7 @@
             "metadata": {
                 "form_rownum": 7,
                 "since_year": 1973,
-                "until_year": 2023
+                "until_year": 2024
             }
         },
         {
@@ -414,22 +390,19 @@
             "metadata": {
                 "form_rownum": 0,
                 "since_year": 1973,
-                "until_year": 2023
+                "until_year": 2024
             }
         },
         {
             "liturgical_event": {
-                "color": [ "red", "white" ],
-                "grade": 3,
-                "common": [ "Martyrs:For One Martyr", "Pastors:For a Pope" ],
-                "day": 14,
-                "month": 10,
-                "event_key": "SanCallistoI"
+                "event_key": "StCallistusIPope",
+                "grade": 3
             },
             "metadata": {
+                "action": "makePatron",
                 "form_rownum": 12,
                 "since_year": 1970,
-                "until_year": 2023
+                "until_year": 2024
             }
         },
         {
@@ -448,14 +421,11 @@
         },
         {
             "liturgical_event": {
-                "color": [ "white" ],
-                "grade": 6,
-                "common": [ "Proper" ],
-                "day": 29,
-                "month": 6,
-                "event_key": "SantiPietroePaoloApostoliPatroniChiesaRomana"
+                "event_key": "StsPeterPaulAp",
+                "grade": 6
             },
             "metadata": {
+                "action": "makePatron",
                 "form_rownum": 0,
                 "since_year": 1973
             }
@@ -532,14 +502,11 @@
         },
         {
             "liturgical_event": {
-                "color": [ "red" ],
-                "grade": 3,
-                "common": [ "Martyrs:For Several Martyrs" ],
-                "day": 30,
-                "month": 6,
-                "event_key": "SantiPrimiMartiriChiesaRomana"
+                "event_key": "FirstMartyrsRome",
+                "grade": 3
             },
             "metadata": {
+                "action": "makePatron",
                 "form_rownum": 10,
                 "since_year": 1973
             }
@@ -588,14 +555,11 @@
         },
         {
             "liturgical_event": {
-                "color": [ "white" ],
-                "grade": 4,
-                "common": [ "Dedication of a Church" ],
-                "day": 9,
-                "month": 11,
-                "event_key": "DedicazioneBasilicaLateranense"
+                "event_key": "DedicationLateran",
+                "grade": 5
             },
             "metadata": {
+                "action": "makePatron",
                 "form_rownum": 1,
                 "since_year": 1973
             }
@@ -635,6 +599,6 @@
         "nation": "IT",
         "locales": [ "it_IT" ],
         "timezone": "Europe\/Rome",
-        "group": "Diocesi del Lazio"
+        "group": "it-lazio"
     }
 }

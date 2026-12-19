@@ -7055,35 +7055,6 @@
             "liturgical_season_lcl": "Pasen"
         },
         {
-            "event_key": "EasterWeekday3Thursday",
-            "name": "Donderdag van de Derde week van Pasen",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "wit"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekdag",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-05-08T00:00:00+00:00",
-            "year": 2025,
-            "month": 5,
-            "month_short": "mei",
-            "month_long": "mei",
-            "day": 8,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "do",
-            "day_of_the_week_long": "donderdag",
-            "psalter_week": 3,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Pasen"
-        },
-        {
             "event_key": "rotter_nl_VerjaardagvandeWijdingvandekathedraal",
             "name": "[ Rotterdam ] Verjaardag van de Wijding van de kathedraal",
             "color": [
@@ -18368,6 +18339,12 @@
                 "date": "2025-11-07T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday3Thursday",
+                "date": "2025-05-08T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "suppressed_events_keys": [
@@ -18416,7 +18393,8 @@
             "OrdWeekday16Wednesday",
             "OrdWeekday18Saturday",
             "OrdWeekday31Thursday",
-            "OrdWeekday31Friday"
+            "OrdWeekday31Friday",
+            "EasterWeekday3Thursday"
         ],
         "reinstated_events": [],
         "reinstated_events_keys": [],
@@ -18519,7 +18497,7 @@
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> De FEEST 'HH. Cyrillus, monnik, en Methodius, bisschop, Patronen van Europa', die gewoonlijk op 14 februari wordt gevierd, werd in het jaar 2024 onderdrukt door de <i>viering met voorrang op hoogfeesten</i> 'Aswoensdag', en hoewel het zou worden verheven tot een patroonfeest voor de kalender NL, is het niet hersteld.",
         "De rang van de gedachtenis 'H. Petrus Canisius, priester en kerkleraar' is veranderd naar 'Gedachtenis' in de nationale kalender 'NL' sinds het jaar 1979 (source unknown #handleNationalCalendarEvents), van toepassing op het jaar 2024.",
         "De Gedachtenis 'H. Petrus Canisius, priester en kerkleraar' valt tussen 17 en 24 december, of tijdens het Octaaf van Kerstmis, of op de weekdagen van de veertigdagentijd in 2024, de rang is teruggebracht naar vrije gedachtenis.",
-        "rotter_nl: Het feest vrije gedachtenis '<i>[ Rotterdam ] Maria ter Weghe – Onze Lieve Vrouw van Haastrecht</i>', behorend tot de kalender van de Rotterdam en gewoonlijk gevierd op <b>20 oktober</b>, wordt onderdrukt door de Zondag <i>Negenentwintigste zondag door het jaar</i> in het jaar 2024.",
+        "De vrije gedachtenis '[ Rotterdam ] H. Swietbert, bisschop' valt tussen 17 en 24 december, of tijdens het Octaaf van Kerstmis, of op de weekdagen van de veertigdagentijd in 2024, de rang is teruggebracht naar vrije gedachtenis.",
         "In 2012 verleende paus Benedictus XVI de bevoegdheid aan de bisschoppelijke conferenties om het feest van Onze Heer Jezus Christus, de Eeuwige Hogepriester, in hun eigen liturgische kalenders in te voegen op de donderdag na Pinksteren: van toepassing op de kalender 'NL' in het jaar '2025' (<a href=\"https://notitiae.ipsissima-verba.org/pdf/notitiae-2012-335-368.pdf\" target=\"_blank\">notitiae-2012-335-368.pdf</a>).",
         "'Vierde zondag door het jaar' wordt vervangen door het FEEST VAN DE HEER van 'Opdracht van de Heer' in het jaar 2025.",
         "'Tweeëndertigste zondag door het jaar' wordt vervangen door het FEEST VAN DE HEER van 'Kerkwijding van de Lateraanse Basiliek' in het jaar 2025.",
@@ -18631,7 +18609,8 @@
         "De weekdag '<i>Zaterdag in de Achttiende week door het jaar</i>' wordt in het jaar 2025 vervangen door de FEEST '<i>H. Teresia Benedicta van het Kruis, maagd en martelares, patrones van Europa</i>'.",
         "De weekdag '<i>Donderdag in de Een­en­dertigste week door het jaar</i>' wordt in het jaar 2025 vervangen door de FEEST '<i>Alle HH. Verkondigers van het geloof in onze streken</i>'.",
         "De weekdag '<i>Vrijdag in de Een­en­dertigste week door het jaar</i>' wordt in het jaar 2025 vervangen door de HOOGFEEST '<i>H. Willibrord, bisschop, verkondiger van ons geloof, patroon van de Nederlandse kerkprovincie</i>'.",
-        "rotter_nl: Het feest FEEST '<i>H. Laurentius, diaken en martelaar, patroon van het bisdom</i>', behorend tot de kalender van de Rotterdam en gewoonlijk gevierd op <b>10 augustus</b>, wordt onderdrukt door de Zondag <i>Negentiende zondag door het jaar</i> in het jaar 2025.",
-        "rotter_nl: Het feest vrije gedachtenis '<i>H. Jeroen, priester en martelaar</i>', behorend tot de kalender van de Rotterdam en gewoonlijk gevierd op <b>17 augustus</b>, wordt onderdrukt door de Zondag <i>Twintigste zondag door het jaar</i> in het jaar 2025."
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> De FEEST 'H. Laurentius, diaken en martelaar, patroon van het bisdom', die gewoonlijk op 10 augustus wordt gevierd, werd in het jaar 2025 onderdrukt door de Zondag 'Negentiende zondag door het jaar', en hoewel het zou worden verheven tot een patroonfeest voor de kalender Rotterdam, is het niet hersteld.",
+        "rotter_nl: Het feest vrije gedachtenis '<i>H. Jeroen, priester en martelaar</i>', behorend tot de kalender van de Rotterdam en gewoonlijk gevierd op <b>17 augustus</b>, wordt onderdrukt door de Zondag <i>Twintigste zondag door het jaar</i> in het jaar 2025.",
+        "De weekdag '<i>Donderdag van de Derde week van Pasen</i>' wordt in het jaar 2025 vervangen door de FEEST '<i>[ Rotterdam ] Verjaardag van de Wijding van de kathedraal</i>'."
     ]
 }

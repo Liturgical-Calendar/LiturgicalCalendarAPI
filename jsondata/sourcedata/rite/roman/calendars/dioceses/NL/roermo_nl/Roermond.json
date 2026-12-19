@@ -2,14 +2,11 @@
     "litcal": [
         {
             "liturgical_event": {
-                "color": [ "white" ],
-                "grade": 6,
-                "common": [ "Proper" ],
-                "day": 8,
-                "month": 12,
-                "event_key": "OnbevlekteOntvangenisvandeHeiligeMaagdMariaPatroonsfeestvanhetbisdom"
+                "event_key": "ImmaculateConception",
+                "grade": 6
             },
             "metadata": {
+                "action": "makePatron",
                 "since_year": 1979,
                 "form_rownum": 0
             }
@@ -26,7 +23,7 @@
             "metadata": {
                 "since_year": 1979,
                 "form_rownum": 0,
-                "until_year": 2003
+                "until_year": 2004
             }
         },
         {

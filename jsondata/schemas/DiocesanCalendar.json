@@ -3,6 +3,35 @@
     "title": "DiocesanCalendar",
     "type": "object",
     "additionalProperties": false,
+    "allOf": [
+        {
+            "description": "The makePatron action is for Roman-rite dioceses only: the Ambrosian calendar has no such layer, and refuses it.",
+            "if": {
+                "required": ["metadata"],
+                "properties": {
+                    "metadata": {
+                        "required": ["rite"],
+                        "properties": {
+                            "rite": {
+                                "const": "ambrosian"
+                            }
+                        }
+                    }
+                }
+            },
+            "then": {
+                "properties": {
+                    "litcal": {
+                        "items": {
+                            "not": {
+                                "$ref": "#/definitions/DiocesanMakePatron"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    ],
     "properties": {
         "litcal": {
             "$ref": "#/definitions/LitCal"
@@ -49,6 +78,9 @@
                     },
                     {
                         "$ref": "#/definitions/DiocesanCreateNewMobile"
+                    },
+                    {
+                        "$ref": "#/definitions/DiocesanMakePatron"
                     }
                 ]
             },
@@ -88,7 +120,7 @@
                         },
                         "only_where_applicable": {
                             "type": "boolean",
-                            "description": "Celebrated only in the churches it concerns, such as the anniversary of the dedication of churches whose date is unknown, or an observance offered beside the celebration of the day, such as the Mass of a civic holiday (Thanksgiving Day, Remembrance Day): in either case shown in the calendar but takes no part in precedence. For diocesan data the property is accepted here but not yet honoured: a flagged diocesan celebration can still be refused at creation, and the output event does not carry the flag."
+                            "description": "Celebrated only in the churches it concerns, such as the anniversary of the dedication of churches whose date is unknown, or an observance offered beside the celebration of the day, such as the Mass of a civic holiday (Thanksgiving Day, Remembrance Day): in either case shown in the calendar but takes no part in precedence. When the diocese is requested on its own, a flagged celebration is never refused at creation and never displaces anything; the output event carries the flag."
                         }
                     },
                     "required": [
@@ -113,7 +145,8 @@
                         },
                         "until_year": {
                             "type": "integer",
-                            "maximum": 9999
+                            "maximum": 9999,
+                            "description": "The first year in which the row no longer applies (exclusive, as in every layer): a row with until_year 2024 applies up to 2023."
                         },
                         "action": {
                             "type": "string",
@@ -169,7 +202,7 @@
                         },
                         "only_where_applicable": {
                             "type": "boolean",
-                            "description": "Celebrated only in the churches it concerns, such as the anniversary of the dedication of churches whose date is unknown, or an observance offered beside the celebration of the day, such as the Mass of a civic holiday (Thanksgiving Day, Remembrance Day): in either case shown in the calendar but takes no part in precedence. For diocesan data the property is accepted here but not yet honoured: a flagged diocesan celebration can still be refused at creation, and the output event does not carry the flag."
+                            "description": "Celebrated only in the churches it concerns, such as the anniversary of the dedication of churches whose date is unknown, or an observance offered beside the celebration of the day, such as the Mass of a civic holiday (Thanksgiving Day, Remembrance Day): in either case shown in the calendar but takes no part in precedence. When the diocese is requested on its own, a flagged celebration is never refused at creation and never displaces anything; the output event carries the flag."
                         }
                     },
                     "required": [
@@ -193,7 +226,8 @@
                         },
                         "until_year": {
                             "type": "integer",
-                            "maximum": 9999
+                            "maximum": 9999,
+                            "description": "The first year in which the row no longer applies (exclusive, as in every layer): a row with until_year 2024 applies up to 2023."
                         },
                         "action": {
                             "type": "string",
@@ -217,6 +251,78 @@
                 "metadata"
             ],
             "title": "DiocesanCreateNewMobile"
+        },
+        "DiocesanMakePatron": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "Makes a celebration that already exists, of the General Roman Calendar or of the nation, the diocese's own patronal celebration: the same celebration is not a conflict, so the diocese names it rather than creating a second one on the same day. A name is given, in the diocese's i18n files under the event_key, only when the diocese adds a title of its own (such as patron of the diocese); without one the celebration keeps its name. When the diocese is requested on its own, the celebration takes that name and, if different, the grade given here; when the diocese is one member of a group, the patronal celebration is shown beside it, prefixed and labelled.",
+            "properties": {
+                "liturgical_event": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "event_key": {
+                            "$ref": "./CommonDef.json#/definitions/EventKey"
+                        },
+                        "grade": {
+                            "allOf": [
+                                {
+                                    "$ref": "./CommonDef.json#/definitions/LitGrade"
+                                },
+                                {
+                                    "maximum": 6,
+                                    "description": "A diocesan patronal celebration cannot have grade 7 (HIGHER_SOLEMNITY)."
+                                }
+                            ]
+                        },
+                        "name": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "event_key",
+                        "grade"
+                    ]
+                },
+                "metadata": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "form_rownum": {
+                            "type": "integer"
+                        },
+                        "since_year": {
+                            "type": "integer",
+                            "minimum": 1970
+                        },
+                        "until_year": {
+                            "type": "integer",
+                            "maximum": 9999,
+                            "description": "The first year in which the row no longer applies (exclusive, as in every layer): a row with until_year 2024 applies up to 2023."
+                        },
+                        "action": {
+                            "type": "string",
+                            "const": "makePatron"
+                        },
+                        "url": {
+                            "type": "string",
+                            "format": "uri",
+                            "pattern": "^https://",
+                            "description": "Must be an absolute https:// URL. Other URI schemes (javascript:, data:, ...) are rejected, since this value is interpolated into an href attribute in the calendar messages output. A %s sprintf placeholder may appear later in the URL."
+                        }
+                    },
+                    "required": [
+                        "action",
+                        "since_year",
+                        "form_rownum"
+                    ]
+                }
+            },
+            "required": [
+                "liturgical_event",
+                "metadata"
+            ],
+            "title": "DiocesanMakePatron"
         },
         "DiocesanSetPropertyGrade": {
             "type": "object",
@@ -254,7 +360,8 @@
                         },
                         "until_year": {
                             "type": "integer",
-                            "maximum": 9999
+                            "maximum": 9999,
+                            "description": "The first year in which the row no longer applies (exclusive, as in every layer): a row with until_year 2024 applies up to 2023."
                         },
                         "action": {
                             "type": "string",
@@ -317,7 +424,8 @@
                         },
                         "until_year": {
                             "type": "integer",
-                            "maximum": 9999
+                            "maximum": 9999,
+                            "description": "The first year in which the row no longer applies (exclusive, as in every layer): a row with until_year 2024 applies up to 2023."
                         },
                         "action": {
                             "type": "string",
@@ -384,7 +492,8 @@
                         },
                         "until_year": {
                             "type": "integer",
-                            "maximum": 9999
+                            "maximum": 9999,
+                            "description": "The first year in which the row no longer applies (exclusive, as in every layer): a row with until_year 2024 applies up to 2023."
                         },
                         "action": {
                             "type": "string",
@@ -440,7 +549,9 @@
                     "$ref": "./CommonDef.json#/definitions/Timezone"
                 },
                 "group": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "The id of the diocesan group this diocese belongs to (`{nation}-{name}`, e.g. `it-lazio`), the file `diocesan_groups/{group_id}.json`, which lists its members and carries its labels.",
+                    "pattern": "^[a-z]{2}(-[a-z0-9]+)+$"
                 },
                 "rite": {
                     "type": "string",

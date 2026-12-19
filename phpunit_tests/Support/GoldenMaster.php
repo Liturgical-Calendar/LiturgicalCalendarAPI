@@ -276,6 +276,13 @@ final class GoldenMaster
             'pathParams' => ['diocese', 'charlo_ca', '2025'],
         ],
         [
+            'label'      => 'group-it-lazio-2025',
+            'method'     => 'GET',
+            'uri'        => '/calendar/group/it-lazio/2025',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['group', 'it-lazio', '2025'],
+        ],
+        [
             'label'      => 'ambrosian-2025',
             'method'     => 'GET',
             'uri'        => '/calendar/ambrosian/2025',

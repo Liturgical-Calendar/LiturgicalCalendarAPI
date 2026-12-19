@@ -208,6 +208,9 @@ composer lint:locales
 # Missal naming convention and event_key identity (see "Missal folder conventions")
 composer lint:missals
 
+# Roman diocesan createNew rows that repeat a general or national celebration of their day
+composer lint:diocesan-duplicates
+
 # Sparse per-locale lectionary overrides against the base files
 composer lint:lectionary-overrides
 
@@ -366,7 +369,17 @@ text instead — which is how a stale `locales` declaration surfaces.
     on any other impeded day (Palm Sunday, Easter Sunday, Holy Week, the Octave of Easter, another solemnity), the
     solemnity is not added, and a message refers the case to the Bishops' Conference under GNLY n. 60, naming the
     nearest free day before and after within the civil year (7 December 2025 is not moved: 8 December is impeded).
-  - `dioceses/`: Diocesan calendars
+  - `dioceses/`: Diocesan calendars. A row's `until_year` is exclusive, as in every other layer: `"until_year": 2024`
+    means the row applies up to 2023 (until December 2026 the diocesan layer alone read it as inclusive).
+  - `diocesan_groups/`: Groups of dioceses, one `{group_id}.json` each, where the id is the lowercase nation code and a
+    kebab-case name (`it-lazio`). The file holds `id`, `nation`, `labels` (keyed like a wider region's, `en` required) and
+    `dioceses`, the members in the order they are shown. A member names its group in `metadata.group`, the id; the file
+    and its members must agree (`DiocesanGroupRepository::consistencyErrors()`), and a malformed file is reported by
+    `/validations` without taking `/calendars` down. `/calendars` announces a group by `id`, `nation` and `label`
+    (resolved from `Accept-Language` like a wider region's, falling back to `en`; `group_name` is its deprecated alias),
+    and a diocese by `group_id` (`group`, the label, is deprecated). `/calendar/group/{group_id}[/{year}]`, also under the
+    `roman` rite segment, serves the nation's calendar with each member's own celebrations beside it (the Ambrosian rite
+    has no groups: 400; an unknown group: 404).
   - `wider_regions/`: Layers shared by several national calendars (e.g. a continent, a language area). A region is
     identified by a lowercase kebab-case id (`europe`, `middle-east`) that names its folder. A national calendar
     declares which regions apply via `metadata.wider_regions`, an ordered list of ids, most general first (e.g.
@@ -418,6 +431,14 @@ same `month`/`day` in every one of them.** When two rows really are different sa
 one its own key (`StIsidoreFarmer`) and rename it in the structure file *and* in every `i18n/` and
 `lectionary/` sidecar of that missal — a sidecar key the structure file no longer declares is itself
 a lint failure, because that is what a half-finished rename looks like.
+
+**A diocese names a general or national celebration with `makePatron`, never a new key.** A Roman diocesan
+`createNew` row on the day of a celebration of the General Roman Calendar, a decree or its nation, in overlapping years,
+with that key or (after normalisation) its name, fails `composer lint:diocesan-duplicates` (CI job `missals_lint`); a
+merely similar name is a warning. Requested on its own, the diocese acts on the existing event under that event's key:
+it regrades it if the row ranks it differently, and renames it only when the diocese's `i18n/` gives it a title of its
+own; in a group it is shown beside as `{diocese_id}_{event_key}`, labelled. A name goes in the diocese's `i18n/`
+files under that key only when the diocese adds a title of its own (patron of the diocese); otherwise the name is kept.
 
 **Translations:** `i18n/`
 

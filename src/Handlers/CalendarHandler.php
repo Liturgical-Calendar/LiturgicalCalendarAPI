@@ -12,6 +12,7 @@ use LiturgicalCalendar\Api\Enum\Ascension;
 use LiturgicalCalendar\Api\Enum\CalEventAction;
 use LiturgicalCalendar\Api\Enum\CorpusChristi;
 use LiturgicalCalendar\Api\Enum\DateRelation;
+use LiturgicalCalendar\Api\Enum\DiocesanLayerMode;
 use LiturgicalCalendar\Api\Enum\Epiphany;
 use LiturgicalCalendar\Api\Enum\LitColor;
 use LiturgicalCalendar\Api\Enum\LitCommon;
@@ -47,9 +48,11 @@ use LiturgicalCalendar\Api\Models\PropriumDeSanctisMap;
 use LiturgicalCalendar\Api\Models\PropriumDeTemporeMap;
 use LiturgicalCalendar\Api\Models\PropriumDeTemporeEvent;
 use LiturgicalCalendar\Api\Models\RelativeLiturgicalDate;
+use LiturgicalCalendar\Api\Models\Calendar\GroupMemberSettingsLayer;
 use LiturgicalCalendar\Api\Models\Calendar\LitCommons;
 use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEvent;
 use LiturgicalCalendar\Api\Models\Lectionary\LectionarySources;
+use LiturgicalCalendar\Api\Models\Lectionary\ReadingsGeneralRoman;
 use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEventCollection;
 use LiturgicalCalendar\Api\Models\Calendar\Missal\AmbrosianMissalResolver;
 use LiturgicalCalendar\Api\Models\Calendar\Precedence\AmbrosianPrecedenceResolver;
@@ -75,6 +78,7 @@ use LiturgicalCalendar\Api\Models\ConditionalRule;
 use LiturgicalCalendar\Api\Models\RegionalData\DiocesanData\DiocesanData;
 use LiturgicalCalendar\Api\Models\RegionalData\DiocesanData\DiocesanLitCalItemCreateNewFixed;
 use LiturgicalCalendar\Api\Models\RegionalData\DiocesanData\DiocesanLitCalItemCreateNewMobile;
+use LiturgicalCalendar\Api\Models\RegionalData\DiocesanData\DiocesanLitCalItemMakePatron;
 use LiturgicalCalendar\Api\Models\RegionalData\DiocesanData\DiocesanLitCalItemSetPropertyCommon;
 use LiturgicalCalendar\Api\Models\RegionalData\DiocesanData\DiocesanLitCalItemSetPropertyGrade;
 use LiturgicalCalendar\Api\Models\RegionalData\DiocesanData\DiocesanLitCalItemSetPropertyName;
@@ -93,11 +97,13 @@ use LiturgicalCalendar\Api\Models\RegionalData\NationalData\LitCalItemSetPropert
 use LiturgicalCalendar\Api\Models\CatholicDiocesesLatinRite\CatholicDiocesesMap;
 use LiturgicalCalendar\Api\Params\CalendarParams;
 use LiturgicalCalendar\Api\Services\CalendarMetadataProvider;
+use LiturgicalCalendar\Api\Services\DiocesanGroupRepository;
 use LiturgicalCalendar\Api\Services\EngineCache\EngineCache;
 use LiturgicalCalendar\Api\Services\LocaleConfigurator;
 use LiturgicalCalendar\Api\Services\WiderRegionLayer;
 use LiturgicalCalendar\Api\Services\WiderRegionLayers;
 use LiturgicalCalendar\Api\Services\WiderRegionNaming;
+use Nyholm\Psr7\ServerRequest;
 use Nyholm\Psr7\Stream;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Message\ResponseInterface;
@@ -183,7 +189,27 @@ final class CalendarHandler extends AbstractHandler
     private static ?string $engineCacheDataVersion = null;
     private ?string $DioceseName                   = null;
     private ?DiocesanData $DiocesanData            = null;
-    private ?NationalData $NationalData            = null;
+
+    /**
+     * The members of the requested group of dioceses that have a calendar, in the order of the group file, which is
+     * authoritative for what is served ({@see self::loadDiocesanGroupMembers()}).
+     *
+     * @var list<array{id:string,name:string,nation:string,data:DiocesanData}>
+     */
+    private array $GroupMembers = [];
+
+    /** Whether the holy days of obligation of the group's members have been compared with the nation's. */
+    private bool $groupHolyDaysChecked = false;
+
+    /** @var list<string> The members of the requested group whose own calculation failed and has been reported. */
+    private array $groupMemberFailuresReported = [];
+
+    /**
+     * Set on the calendar of a single member calculated for a group ({@see self::calculateGroupMemberCalendar()}):
+     * the calculation is needed in-process, so the engine cache is neither read nor written.
+     */
+    private bool $engineCacheBypassed   = false;
+    private ?NationalData $NationalData = null;
     /** @var list<WiderRegionLayer> In the nation's declared order; built with the locale in applyCalendarI18nData(). */
     private array $WiderRegionLayers = [];
     private PropriumDeTemporeMap $PropriumDeTempore;
@@ -678,13 +704,7 @@ final class CalendarHandler extends AbstractHandler
             return;
         }
 
-        if (false === isset(self::$worldDiocesesLatinRite)) {
-            $worldDiocesesFile            = JsonData::FOLDER->path() . '/world_dioceses.json';
-            $worldDiocesesData            = Utilities::jsonFileToObject($worldDiocesesFile);
-            self::$worldDiocesesLatinRite = CatholicDiocesesMap::fromObject($worldDiocesesData);
-        }
-
-        $idTransform = self::$worldDiocesesLatinRite->dioceseNameAndNationFromId($this->CalendarParams->DiocesanCalendar);
+        $idTransform = self::worldDioceses()->dioceseNameAndNationFromId($this->CalendarParams->DiocesanCalendar);
         if (null === $idTransform) {
             $this->Messages[] = sprintf(
                 _('The name of the diocese could not be derived from the diocese ID "%s".'),
@@ -727,6 +747,284 @@ final class CalendarHandler extends AbstractHandler
 
         $diocesanDataJson   = Utilities::jsonFileToObject($diocesanDataFile);
         $this->DiocesanData = DiocesanData::fromObject($diocesanDataJson);
+    }
+
+    /**
+     * The Latin-rite dioceses of the world, read once per process.
+     */
+    private static function worldDioceses(): CatholicDiocesesMap
+    {
+        if (false === isset(self::$worldDiocesesLatinRite)) {
+            $worldDiocesesFile            = JsonData::FOLDER->path() . '/world_dioceses.json';
+            $worldDiocesesData            = Utilities::jsonFileToObject($worldDiocesesFile);
+            self::$worldDiocesesLatinRite = CatholicDiocesesMap::fromObject($worldDiocesesData);
+        }
+
+        return self::$worldDiocesesLatinRite;
+    }
+
+    /**
+     * The locale of a group of dioceses: the requested one if every member and the nation, whose calendar the group is,
+     * declare it ({@see DiocesanGroupRepository::sharedLocales()}), otherwise the first locale they share, as a diocese
+     * falls back to its first declared locale ({@see self::resolveCalendarLocale()}). When they share none, the nation's
+     * locale stays, and the group's consistency errors, reported in the calendar's messages and in `/validations`, say so.
+     */
+    private function resolveDiocesanGroupLocale(): void
+    {
+        $group = $this->CalendarParams->diocesanGroup();
+        if (null === $group || null === $this->NationalData) {
+            return;
+        }
+
+        $candidates = ( new DiocesanGroupRepository() )->sharedLocales($group);
+        if ([] !== $candidates) {
+            $this->CalendarParams->Locale = $this->resolveCalendarLocale($candidates);
+        }
+    }
+
+    /**
+     * Loads the calendars of the members of the requested group of dioceses, in the order of the group file.
+     *
+     * The group file decides who is served: a member that names another group, or none, is still served, and a diocese
+     * that names this group without being listed is not. Every disagreement between the file and its members is
+     * reported in a message ({@see DiocesanGroupRepository::consistencyErrors()}), and a listed diocese that has no
+     * calendar, or no translation in the group's locale, is left out with a message; none of them fails the request.
+     */
+    private function loadDiocesanGroupMembers(): void
+    {
+        $group = $this->CalendarParams->diocesanGroup();
+        if (null === $group) {
+            return;
+        }
+
+        $repository = new DiocesanGroupRepository();
+        // A listed diocese without a calendar is reported once, by the consistency errors
+        $missing = $repository->missingMembers($group);
+        foreach ($repository->consistencyErrors($group) as $error) {
+            $this->Messages[] = sprintf(
+                /**translators: 1: id of a group of dioceses, 2: what does not agree (in English) */
+                _('The diocesan group %1$s does not agree with the calendars of its members: %2$s.'),
+                '<b>' . $group->id . '</b>',
+                $error
+            );
+        }
+
+        foreach ($group->dioceses as $dioceseId) {
+            if (in_array($dioceseId, $missing, true)) {
+                continue;
+            }
+            $idTransform = self::worldDioceses()->dioceseNameAndNationFromId($dioceseId);
+            $dataFile    = null === $idTransform ? null : strtr(JsonData::DIOCESAN_CALENDAR_FILE->path(), [
+                '{nation}'       => strtoupper($idTransform['country_iso']),
+                '{diocese}'      => $dioceseId,
+                '{diocese_name}' => $idTransform['diocese_name']
+            ]);
+            if (null === $idTransform || null === $dataFile || false === is_file($dataFile)) {
+                $this->Messages[] = sprintf(
+                    /**translators: 1: id of a diocese, 2: id of a group of dioceses */
+                    _('The diocese %1$s is listed in the diocesan group %2$s, but has no calendar: it is left out of the calendar of the group.'),
+                    '<b>' . $dioceseId . '</b>',
+                    '<b>' . $group->id . '</b>'
+                );
+                continue;
+            }
+
+            $nation   = strtoupper($idTransform['country_iso']);
+            $i18nFile = strtr(
+                JsonData::DIOCESAN_CALENDAR_I18N_FILE->path(),
+                ['{nation}' => $nation, '{diocese}' => $dioceseId, '{locale}' => $this->CalendarParams->Locale]
+            );
+            if (false === is_file($i18nFile)) {
+                $this->Messages[] = sprintf(
+                    /**translators: 1: id of a diocese, 2: a locale, 3: id of a group of dioceses */
+                    _('The calendar of the diocese %1$s has no translation in the locale %2$s: it is left out of the calendar of the group %3$s.'),
+                    '<b>' . $dioceseId . '</b>',
+                    $this->CalendarParams->Locale,
+                    '<b>' . $group->id . '</b>'
+                );
+                continue;
+            }
+
+            $this->GroupMembers[] = [
+                'id'     => $dioceseId,
+                'name'   => $idTransform['diocese_name'],
+                'nation' => $nation,
+                'data'   => DiocesanData::fromObject(Utilities::jsonFileToObject($dataFile))
+            ];
+        }
+    }
+
+    /**
+     * Names the celebrations of a member of the group in the group's locale, and adds the member's lectionary.
+     *
+     * @param array{id:string,name:string,nation:string,data:DiocesanData} $member
+     */
+    private function applyGroupMemberI18nData(array $member): void
+    {
+        $tokens = ['{nation}' => $member['nation'], '{diocese}' => $member['id'], '{locale}' => $this->CalendarParams->Locale];
+        $names  = Utilities::jsonFileToArray(strtr(JsonData::DIOCESAN_CALENDAR_I18N_FILE->path(), $tokens));
+        if (array_filter(array_keys($names), 'is_string') !== array_keys($names) || array_filter($names, 'is_string') !== $names) {
+            throw new \Exception('We expected the translations of the diocese ' . $member['id'] . ' to map strings to strings.');
+        }
+        /** @var array<string,string> $names */
+        $member['data']->setNames($names);
+
+        // Under the prefixed key: members may share a key with different readings, and each keeps its own
+        $lectionaryFile = strtr(JsonData::DIOCESAN_CALENDAR_LECTIONARY_FILE->path(), $tokens);
+        if (file_exists($lectionaryFile) && is_readable($lectionaryFile)) {
+            $this->Cal::$lectionary->addSanctoraleReadingsFromFile($lectionaryFile, $member['id'] . '_');
+        }
+    }
+
+    /**
+     * Adds the celebrations of each member of the requested group beside those of the nation, in the order of the group
+     * file: labelled, prefixed, displacing nothing ({@see DiocesanLayerMode::BESIDE}).
+     */
+    private function applyDiocesanGroupMembers(): void
+    {
+        foreach ($this->GroupMembers as $member) {
+            $this->applyDiocesanCalendar($member['data'], $member['id'], $member['name'], DiocesanLayerMode::BESIDE);
+        }
+    }
+
+    /**
+     * For each member of the requested group whose own settings move a celebration of the Proper of Time, adds beside
+     * the others, for that member only, the celebrations of the Proper of Time that its own calendar keeps on another
+     * day ({@see GroupMemberSettingsLayer}). Called once per civil year calculated, after the year is complete, so that
+     * the member's calendar of the same civil year is compared with it. A member whose calendar cannot be calculated
+     * adds nothing, with a message: the client asked for the group, not for that diocese.
+     *
+     * The first time, it also reports every member whose holy days of obligation differ from the group's.
+     */
+    private function addGroupMembersDifferingTemporale(): void
+    {
+        if ([] === $this->GroupMembers) {
+            return;
+        }
+
+        $temporaleKeys = array_keys(iterator_to_array($this->PropriumDeTempore));
+        foreach ($this->GroupMembers as $member) {
+            $memberHolyDays = null;
+            $settings       = $member['data']->settingsFor($this->CalendarParams->Year);
+            if (GroupMemberSettingsLayer::settingsDiffer($this->CalendarParams, $settings)) {
+                $calculated = $this->calculateGroupMemberCalendar($member['id']);
+                if (null !== $calculated) {
+                    $layer = new GroupMemberSettingsLayer($member['id'], $member['name'], $temporaleKeys);
+                    foreach ($layer->differingTemporale($this->Cal, $calculated['events']) as $key => $event) {
+                        $this->Cal->addLiturgicalEvent($key, $event);
+                    }
+                    $memberHolyDays = $calculated['holyDays'];
+                }
+            }
+
+            if (false === $this->groupHolyDaysChecked) {
+                $memberHolyDays ??= $this->holyDaysOfObligationOfNation($member['nation']);
+                $differing        = null === $memberHolyDays
+                    ? []
+                    : GroupMemberSettingsLayer::differingHolyDays($this->CalendarParams->HolyDaysOfObligation, $memberHolyDays);
+                if ([] !== $differing) {
+                    $this->Messages[] = $member['id'] . ': ' . sprintf(
+                        /**translators: 1: Name of the diocese, 2: comma separated keys of the holy days of obligation */
+                        _('In the %1$s the holy days of obligation differ from those of the national calendar: %2$s.'),
+                        $member['name'],
+                        implode(', ', $differing)
+                    );
+                }
+            }
+        }
+        $this->groupHolyDaysChecked = true;
+    }
+
+    /**
+     * The holy days of obligation of a member that is not calculated on its own: a diocese has none of its own, so they
+     * are its nation's, which is the group's nation unless the group file lists a diocese of another nation.
+     *
+     * @return array<string,bool>|null null when that nation has no calendar.
+     */
+    private function holyDaysOfObligationOfNation(string $nation): ?array
+    {
+        if ($nation === $this->CalendarParams->NationalCalendar) {
+            return $this->CalendarParams->HolyDaysOfObligation;
+        }
+
+        $nationalFile = strtr(JsonData::NATIONAL_CALENDAR_FILE->path(), ['{nation}' => $nation]);
+        if (false === is_file($nationalFile)) {
+            return null;
+        }
+
+        return NationalData::fromObject(Utilities::jsonFileToObject($nationalFile))
+            ->settingsFor($this->CalendarParams->Year)->holydays_of_obligation;
+    }
+
+    /**
+     * The calendar of one member of the requested group, calculated on its own with its own settings, for the civil
+     * year being calculated, in the group's locale: a fresh handler for `/calendar/diocese/{id}/{year}`, which neither
+     * reads nor writes the engine cache. A member is never a group, so this does not recurse.
+     *
+     * The member's calculation leaves nothing behind that the group's could read: it runs on a lectionary of its own,
+     * and the event indexes it takes are given back (so the events it returns must be copied with
+     * {@see LiturgicalEvent::copyAs()} to be served). Whatever it throws is reported in a message, and null returned.
+     *
+     * @return array{events:array<LiturgicalEvent>,holyDays:array<string,bool>}|null
+     */
+    private function calculateGroupMemberCalendar(string $dioceseId): ?array
+    {
+        $year       = (string) $this->CalendarParams->Year;
+        $checkpoint = LiturgicalEvent::indexCheckpoint();
+        $lectionary = LiturgicalEventCollection::$lectionary;
+        $member     = new self(['diocese', $dioceseId, $year], Rite::ROMAN);
+        $member->setAllowedReturnTypes([ReturnTypeParam::JSON]);
+        $member->engineCacheBypassed = true;
+
+        $query   = ['year_type' => YearType::CIVIL->value, 'locale' => $this->CalendarParams->Locale];
+        $request = ( new ServerRequest('GET', '/calendar/diocese/' . $dioceseId . '/' . $year . '?' . http_build_query($query), ['Accept' => AcceptHeader::JSON->value]) )
+            ->withQueryParams($query);
+        $failure = null;
+        try {
+            // The member loads its own lectionary files; the group's lectionary must not see them
+            LiturgicalEventCollection::$lectionary = new ReadingsGeneralRoman(LitLocale::$PRIMARY_LANGUAGE, $this->CalendarParams->lectionaryOverridesLocale());
+            $response                              = $member->handle($request);
+            if ($response->getStatusCode() !== StatusCode::OK->value) {
+                throw new \RuntimeException('HTTP status ' . $response->getStatusCode());
+            }
+            $calculated = [
+                'events'   => $member->Cal->getLiturgicalEventsCollection(),
+                'holyDays' => $member->CalendarParams->HolyDaysOfObligation
+            ];
+        } catch (\Throwable $e) {
+            // Whatever the member throws must not fail the group
+            $failure    = $e;
+            $calculated = null;
+        } finally {
+            LiturgicalEvent::restoreIndex($checkpoint);
+            LiturgicalEventCollection::$lectionary = $lectionary;
+            // The member may have been served in another locale: the group's gettext, locale and formatters are its own
+            $this->prepareL10N();
+        }
+
+        if (null !== $failure) {
+            // Once per member, though a liturgical year calculates it once for each civil year
+            if (false === in_array($dioceseId, $this->groupMemberFailuresReported, true)) {
+                $this->groupMemberFailuresReported[] = $dioceseId;
+                $this->Messages[]                    = $dioceseId . ': ' . sprintf(
+                    /**translators: %s: id of a diocese */
+                    _('The calendar of the diocese %s could not be calculated with its own settings, so the celebrations they move are not shown for it.'),
+                    '<b>' . $dioceseId . '</b>'
+                );
+            }
+            // The reason can name paths of the server: it is logged, never published. Logging is best-effort:
+            // a logs folder that cannot be written must not cost the group its calendar.
+            try {
+                LoggerFactory::create('calendar', null, 30, false, true, false)->error(
+                    'The calendar of a member of a group of dioceses could not be calculated on its own',
+                    ['diocese' => $dioceseId, 'group' => $this->CalendarParams->DiocesanGroup, 'exception' => $failure]
+                );
+            } catch (\Throwable) {
+                // Nothing more can be done with the reason
+            }
+        }
+
+        return $calculated;
     }
 
     /**
@@ -1418,7 +1716,8 @@ final class CalendarHandler extends AbstractHandler
 
         foreach ($diocesanData->litcal as $litCalItem) {
             $meta = $litCalItem->metadata;
-            if ($year < $meta->since_year || ( null !== $meta->until_year && $year > $meta->until_year )) {
+            // until_year is exclusive, as in every layer: the row no longer applies from that year
+            if ($year < $meta->since_year || ( null !== $meta->until_year && $year >= $meta->until_year )) {
                 continue;
             }
 
@@ -1431,6 +1730,12 @@ final class CalendarHandler extends AbstractHandler
             ) {
                 $this->applyAmbrosianDiocesanSetProperty($liturgicalEvent);
                 continue;
+            }
+
+            if ($liturgicalEvent instanceof DiocesanLitCalItemMakePatron) {
+                throw new InternalServerErrorException(
+                    'The `makePatron` action is not supported for Ambrosian rite diocesan calendars. Offending event key: ' . $liturgicalEvent->event_key
+                );
             }
 
             if ($liturgicalEvent->isMobile()) {
@@ -4156,22 +4461,43 @@ final class CalendarHandler extends AbstractHandler
      * If the liturgical event coincides with another liturgical event, it is added to the calendar,
      * but the message is still added to the Messages array.
      *
-     * @param LitCalItem $litCalItem the data from the JSON file containing the information about the liturgical event
+     * @param LitCalItemMakePatron|DiocesanLitCalItemMakePatron $liturgicalEvent the row that makes the liturgical event a patron
+     * @param string $calendarName the calendar whose patron it is: the id of a national calendar, or the name of a diocese
+     * @param bool $dated whether the message is about the day of the liturgical event, so that it is dropped with a day
+     *                    outside the liturgical year ({@see self::$datedMessages}), as the messages of a diocese are
      * @return void
      */
-    private function handleMissingPatronEvent(LitCalItem $litCalItem): void
+    private function handleMissingPatronEvent(LitCalItemMakePatron|DiocesanLitCalItemMakePatron $liturgicalEvent, string $calendarName, bool $dated = false): void
     {
-        if ($this->Cal->isSuppressed($litCalItem->liturgical_event->event_key)) {
-            $suppressedEvent = $this->Cal->getSuppressedEventByKey($litCalItem->liturgical_event->event_key);
+        if ($this->Cal->isSuppressed($liturgicalEvent->event_key)) {
+            $suppressedEvent = $this->Cal->getSuppressedEventByKey($liturgicalEvent->event_key);
             if (null === $suppressedEvent) {
-                throw new ServiceUnavailableException('Suppressed event not found, we expected to find it by its key ' . $litCalItem->liturgical_event->event_key . '.');
+                throw new ServiceUnavailableException('Suppressed event not found, we expected to find it by its key ' . $liturgicalEvent->event_key . '.');
+            }
+
+            // A diocese that gives the celebration no title of its own keeps its name
+            $patronName = $liturgicalEvent instanceof DiocesanLitCalItemMakePatron && false === $liturgicalEvent->hasOwnName()
+                ? $suppressedEvent->name
+                : $liturgicalEvent->name;
+
+            // A patron raised to a Solemnity, on a Sunday of Advent, Lent or Easter, is transferred as any proper
+            // Solemnity is (General Norms for the Liturgical Year and the Calendar, n. 5)
+            $transferDate = $liturgicalEvent->grade->value >= LitGrade::SOLEMNITY->value
+                ? $this->sundayTransferDateFor($suppressedEvent->date)
+                : null;
+            if (null !== $transferDate) {
+                $this->Cal->addLiturgicalEvent(
+                    $liturgicalEvent->event_key,
+                    new LiturgicalEvent($patronName, $transferDate, $suppressedEvent->color, LitEventType::FIXED, $liturgicalEvent->grade, LitCommon::PROPRIO)
+                );
+                $this->Cal->reinstateEvent($liturgicalEvent->event_key, $transferDate);
+                $this->addSundayTransferMessage($patronName, $suppressedEvent->date, $transferDate);
+                return;
             }
 
             // Let's check if it was suppressed by a Solemnity, Feast, Memorial or Sunday,
             // so we can give some feedback and maybe even recreate the liturgical event if applicable
             if ($this->Cal->hasRankAtLeast($suppressedEvent->date, LitGrade::MEMORIAL) || LiturgicalEventCollection::dateIsSunday($suppressedEvent->date)) {
-                /** @var LitCalItemMakePatron $liturgicalEvent  */
-                $liturgicalEvent           = $litCalItem->liturgical_event;
                 $coincidingLiturgicalEvent = $this->Cal->determineSundaySolemnityOrFeast($suppressedEvent->date, $liturgicalEvent->event_key);
                 // If it was suppressed by a Feast or Memorial, we should be able to create it
                 // so we'll get the required properties back from the suppressed event;
@@ -4183,7 +4509,7 @@ final class CalendarHandler extends AbstractHandler
                     $this->Cal->addLiturgicalEvent(
                         $liturgicalEvent->event_key,
                         new LiturgicalEvent(
-                            $liturgicalEvent->name,
+                            $patronName,
                             $suppressedEvent->date,
                             $suppressedEvent->color,
                             LitEventType::FIXED,
@@ -4191,7 +4517,9 @@ final class CalendarHandler extends AbstractHandler
                             LitCommon::PROPRIO
                         )
                     );
-                    $this->Messages[] =  '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> ' . sprintf(
+                    // No longer suppressed: the metadata says it was reinstated
+                    $this->Cal->reinstateEvent($liturgicalEvent->event_key);
+                    $message = '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> ' . sprintf(
                         /**translators:
                          * 1. Grade of the liturgical event
                          * 2. Name of the liturgical event
@@ -4199,19 +4527,19 @@ final class CalendarHandler extends AbstractHandler
                          * 4. Grade of the superseding liturgical event
                          * 5. Name of the superseding liturgical event
                          * 6. Requested calendar year
-                         * 7. National or wider region calendar
+                         * 7. National or wider region calendar, or name of the diocese
                          */
                         _('The %1$s \'%2$s\', usually celebrated on %3$s, was suppressed by the %4$s \'%5$s\' in the year %6$d, however being elevated to a Patronal festivity for the Calendar %7$s, it has been reinstated.'),
                         $liturgicalEvent->grade->i18n($this->CalendarParams->Locale, false),
-                        $liturgicalEvent->name,
+                        $patronName,
                         $this->localeDateFormatter->formatLocalizedDate($suppressedEvent->date),
                         $coincidingLiturgicalEvent->grade_lcl,
                         $coincidingLiturgicalEvent->event->name,
                         $this->CalendarParams->Year,
-                        $this->CalendarParams->NationalCalendar
+                        $calendarName
                     );
                 } else {
-                    $this->Messages[] =  '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> ' . sprintf(
+                    $message = '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> ' . sprintf(
                         /**translators:
                          * 1. Grade of the liturgical event
                          * 2. Name of the liturgical event
@@ -4219,17 +4547,22 @@ final class CalendarHandler extends AbstractHandler
                          * 4. Grade of the superseding liturgical event
                          * 5. Name of the superseding liturgical event
                          * 6. Requested calendar year
-                         * 7. National or wider region calendar
+                         * 7. National or wider region calendar, or name of the diocese
                          */
                         _('The %1$s \'%2$s\', usually celebrated on %3$s, was suppressed by the %4$s \'%5$s\' in the year %6$d, and though it would be elevated to a Patronal festivity for the Calendar %7$s, it has not been reinstated.'),
                         $liturgicalEvent->grade->i18n($this->CalendarParams->Locale, false),
-                        $liturgicalEvent->name,
+                        $patronName,
                         $this->localeDateFormatter->formatLocalizedDate($suppressedEvent->date),
                         $coincidingLiturgicalEvent->grade_lcl,
                         $coincidingLiturgicalEvent->event->name,
                         $this->CalendarParams->Year,
-                        $this->CalendarParams->NationalCalendar
+                        $calendarName
                     );
+                }
+                if ($dated) {
+                    $this->addDatedMessage($suppressedEvent->date, null, $message);
+                } else {
+                    $this->Messages[] = $message;
                 }
             }
         }
@@ -4238,10 +4571,10 @@ final class CalendarHandler extends AbstractHandler
     /**
      * Checks if a LiturgicalEvent can be created on a given date
      * This means that the LiturgicalEvent is not superseded by a Solemnity or a Feast of higher rank
-     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent the row of data from the JSON file containing the information about the liturgical event
+     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewFixed|DiocesanLitCalItemCreateNewMobile $liturgicalEvent the row of data from the JSON file containing the information about the liturgical event
      * @return bool true if the liturgical event can be created, false if it is superseded by a Solemnity or a Feast
      */
-    private function liturgicalEventCanBeCreated(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent): bool
+    private function liturgicalEventCanBeCreated(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewFixed|DiocesanLitCalItemCreateNewMobile $liturgicalEvent): bool
     {
         // A celebration kept only where it applies takes no part in precedence, at any grade: it is shown, never refused
         if ($liturgicalEvent->only_where_applicable) {
@@ -4266,10 +4599,10 @@ final class CalendarHandler extends AbstractHandler
 
     /**
      * Checks if a LiturgicalEvent does not coincide with another LiturgicalEvent of equal or higher rank
-     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent the row of data from the JSON file containing the information about the liturgical event
+     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewFixed|DiocesanLitCalItemCreateNewMobile $liturgicalEvent the row of data from the JSON file containing the information about the liturgical event
      * @return bool true if the liturgical event does not coincide with another liturgical event of equal or higher rank, false if it does
      */
-    private function liturgicalEventDoesNotCoincide(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent): bool
+    private function liturgicalEventDoesNotCoincide(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewFixed|DiocesanLitCalItemCreateNewMobile $liturgicalEvent): bool
     {
         // A celebration kept only where it applies takes no part in precedence, at any grade: it is added beside what it meets
         if ($liturgicalEvent->only_where_applicable) {
@@ -4296,17 +4629,19 @@ final class CalendarHandler extends AbstractHandler
      * If the coinciding liturgical event is a Memorial, both are reduced in rank to optional memorials.
      * If the coinciding liturgical event is a Feast, a message is added to the Messages array.
      * A Solemnity is handled by {@see self::transferImpededProperSolemnity()}.
-     * @param LitCalItemCreateNewMobile|LitCalItemCreateNewFixed $liturgicalEvent the row of data from the JSON file containing the information about the liturgical event
+     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewFixed|DiocesanLitCalItemCreateNewMobile $liturgicalEvent the row of data from the JSON file containing the information about the liturgical event
+     * @param ?string $calendarId The calendar the row belongs to, for the message about two Feasts: the national calendar when null.
      * @return void
      */
-    private function handleLiturgicalEventCreationWithCoincidence(LitCalItemCreateNewMobile|LitCalItemCreateNewFixed $liturgicalEvent): void
+    private function handleLiturgicalEventCreationWithCoincidence(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewFixed|DiocesanLitCalItemCreateNewMobile $liturgicalEvent, ?string $calendarId = null): void
     {
         switch ($liturgicalEvent->grade) {
             case LitGrade::MEMORIAL:
                 //both memorials become optional memorials
                 $coincidingLiturgicalEvents = $this->Cal->getCalEventsFromDate($liturgicalEvent->date);
-                $coincidingMemorials        = array_filter($coincidingLiturgicalEvents, function ($el) {
-                    return $el->grade === LitGrade::MEMORIAL;
+                // A memorial kept only where it applies takes no part in precedence: it keeps its grade
+                $coincidingMemorials = array_filter($coincidingLiturgicalEvents, function ($el) {
+                    return $el->grade === LitGrade::MEMORIAL && false === $el->only_where_applicable;
                 });
                 foreach ($coincidingMemorials as $key => $value) {
                     $this->Cal->setProperty($key, 'grade', LitGrade::MEMORIAL_OPT);
@@ -4338,7 +4673,7 @@ final class CalendarHandler extends AbstractHandler
                 });
                 foreach ($coincidingFeasts as $key => $value) {
                     $this->Messages[] = '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> '
-                        . $this->CalendarParams->NationalCalendar . ': '
+                        . ( $calendarId ?? $this->CalendarParams->NationalCalendar ) . ': '
                         . sprintf(
                             /**translators: 1. LiturgicalEvent name, 2. LiturgicalEvent date, 3. Coinciding liturgical event name, 4. Requested calendar year */
                             _('The Feast \'%1$s\', usually celebrated on %2$s, coincides with another Feast \'%3$s\' in the year %4$d! Does something need to be done about this?'),
@@ -4369,29 +4704,10 @@ final class CalendarHandler extends AbstractHandler
     private function transferImpededProperSolemnity(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $solemnity): bool
     {
         $impededOn     = $solemnity->date;
-        $impedingEvent = $this->Cal->solemnityFromDate($impededOn);
-        if (null === $impedingEvent) {
-            throw new ServiceUnavailableException('No Solemnity found for ' . $impededOn->format('Y-m-d') . '; this was not expected, where did it go?');
-        }
+        $impedingEvent = $this->impedingSolemnity($impededOn);
 
-        // The Sunday bags hold neither Palm Sunday nor Easter Sunday
-        if ($this->Cal->isSundayAdventLentEaster($impededOn)) {
-            $transfer = $this->CalendarParams->ImpededSolemnityTransfer ?? ImpededSolemnityTransfer::MONDAY_AFTER;
-            $newDate  = $transfer->dateFor($impededOn);
-            if ($this->isFreeOfTableNn1To8($newDate)) {
-                $this->Messages[] = sprintf(
-                    /**translators: 1: Solemnity name, 2: Coinciding Solemnity name, 3: Requested calendar year, 4: Explicatory string for the transferral, 5: actual date for the transferral, 6: Reference to the norm that governs the transferral */
-                    _('The Solemnity \'%1$s\' falls on %2$s in the year %3$d, the celebration has been transferred to %4$s (%5$s) as per the %6$s.'),
-                    $solemnity->name,
-                    $impedingEvent->name,
-                    $this->CalendarParams->Year,
-                    $transfer === ImpededSolemnityTransfer::MONDAY_AFTER ? _('the following Monday') : _('the preceding Saturday'),
-                    $this->localeDateFormatter->formatLocalizedDate($newDate),
-                    _('General Norms for the Liturgical Year and the Calendar') . ', n. 5'
-                );
-                $solemnity->setDate($newDate);
-                return true;
-            }
+        if ($this->transferProperSolemnityFromASunday($solemnity)) {
+            return true;
         }
 
         $dayBefore        = $this->nearestDayFreeOfTableNn1To8($impededOn, false);
@@ -4414,6 +4730,82 @@ final class CalendarHandler extends AbstractHandler
                 null === $dayAfter ? '—' : '<b>' . $this->localeDateFormatter->formatLocalizedDate($dayAfter) . '</b>'
             );
         return false;
+    }
+
+    /**
+     * Transfers a proper Solemnity that falls on a Sunday of Advent, Lent or Easter, other than Palm Sunday and Easter
+     * Sunday, to the Monday after, or where the national calendar says so to the Saturday before (General Norms for the
+     * Liturgical Year and the Calendar, n. 5), when that day is free of the celebrations of nn. 1–8 of the Table of
+     * Liturgical Days. A diocese follows the setting of its nation.
+     *
+     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewFixed|DiocesanLitCalItemCreateNewMobile $solemnity The Solemnity, on the day it would have.
+     * @return bool true if the Solemnity has been transferred, and its date changed.
+     */
+    private function transferProperSolemnityFromASunday(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewFixed|DiocesanLitCalItemCreateNewMobile $solemnity): bool
+    {
+        $newDate = $this->sundayTransferDateFor($solemnity->date);
+        if (null === $newDate) {
+            return false;
+        }
+
+        $this->addSundayTransferMessage($solemnity->name, $solemnity->date, $newDate);
+        $solemnity->setDate($newDate);
+        return true;
+    }
+
+    /**
+     * The day a proper Solemnity falling on a Sunday of Advent, Lent or Easter is transferred to
+     * ({@see self::transferProperSolemnityFromASunday()}), or null when it is not such a Sunday or that day is not free.
+     *
+     * @param DateTime $impededOn The Sunday.
+     */
+    private function sundayTransferDateFor(DateTime $impededOn): ?DateTime
+    {
+        // The Sunday bags hold neither Palm Sunday nor Easter Sunday
+        if (false === $this->Cal->isSundayAdventLentEaster($impededOn)) {
+            return null;
+        }
+
+        $transfer = $this->CalendarParams->ImpededSolemnityTransfer ?? ImpededSolemnityTransfer::MONDAY_AFTER;
+        $newDate  = $transfer->dateFor($impededOn);
+        return $this->isFreeOfTableNn1To8($newDate) ? $newDate : null;
+    }
+
+    /**
+     * The note, about the day it is transferred to, that a proper Solemnity is moved off a Sunday of Advent, Lent or Easter.
+     *
+     * @param string $name The name of the Solemnity.
+     * @param DateTime $impededOn The Sunday.
+     * @param DateTime $newDate The day it is transferred to.
+     */
+    private function addSundayTransferMessage(string $name, DateTime $impededOn, DateTime $newDate): void
+    {
+        $transfer      = $this->CalendarParams->ImpededSolemnityTransfer ?? ImpededSolemnityTransfer::MONDAY_AFTER;
+        $impedingEvent = $this->impedingSolemnity($impededOn);
+        $this->addDatedMessage($newDate, null, sprintf(
+            /**translators: 1: Solemnity name, 2: Coinciding Solemnity name, 3: Requested calendar year, 4: Explicatory string for the transferral, 5: actual date for the transferral, 6: Reference to the norm that governs the transferral */
+            _('The Solemnity \'%1$s\' falls on %2$s in the year %3$d, the celebration has been transferred to %4$s (%5$s) as per the %6$s.'),
+            $name,
+            $impedingEvent->name,
+            $this->CalendarParams->Year,
+            $transfer === ImpededSolemnityTransfer::MONDAY_AFTER ? _('the following Monday') : _('the preceding Saturday'),
+            $this->localeDateFormatter->formatLocalizedDate($newDate),
+            _('General Norms for the Liturgical Year and the Calendar') . ', n. 5'
+        ));
+    }
+
+    /**
+     * The Sunday or Solemnity that impedes a proper Solemnity on a day that already ranks as a Solemnity or higher.
+     *
+     * @param DateTime $date The day.
+     */
+    private function impedingSolemnity(DateTime $date): LiturgicalEvent
+    {
+        $impedingEvent = $this->Cal->solemnityFromDate($date);
+        if (null === $impedingEvent) {
+            throw new ServiceUnavailableException('No Solemnity found for ' . $date->format('Y-m-d') . '; this was not expected, where did it go?');
+        }
+        return $impedingEvent;
     }
 
     /**
@@ -4459,10 +4851,10 @@ final class CalendarHandler extends AbstractHandler
      * ({@see CalendarHandler::calculateFeastsMarySaints()}). A Feast kept only where it applies is left: it takes no
      * part in precedence.
      *
-     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $celebration
+     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewFixed|DiocesanLitCalItemCreateNewMobile $celebration
      * @return void
      */
-    private function suppressFeastsImpededByHigherRankingCelebration(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $celebration): void
+    private function suppressFeastsImpededByHigherRankingCelebration(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewFixed|DiocesanLitCalItemCreateNewMobile $celebration): void
     {
         foreach ($this->Cal->getCalEventsFromDate($celebration->date) as $key => $impededEvent) {
             // A Feast kept only where it applies takes no part in precedence, and is never removed
@@ -4649,11 +5041,11 @@ final class CalendarHandler extends AbstractHandler
     /**
      * Adds a message that says that a regional or national liturgical event was left out of the calendar.
      *
-     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent
+     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewFixed|DiocesanLitCalItemCreateNewMobile $liturgicalEvent
      * @param string $dateStr the date, as it is shown in the messages about this event
      * @return void
      */
-    private function reportLiturgicalEventNotAdded(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent, string $dateStr): void
+    private function reportLiturgicalEventNotAdded(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewFixed|DiocesanLitCalItemCreateNewMobile $liturgicalEvent, string $dateStr): void
     {
         $this->addDatedMessage($liturgicalEvent->date, null, sprintf(
             /**translators:
@@ -4711,7 +5103,8 @@ final class CalendarHandler extends AbstractHandler
                             $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($liturgicalEvent->event_key);
                         } else {
                             $suppressedGrade = $this->Cal->getSuppressedEventByKey($liturgicalEvent->event_key)?->grade;
-                            $this->handleMissingPatronEvent($litEventItem);
+                            /** @var LitCalItemMakePatron $liturgicalEvent */
+                            $this->handleMissingPatronEvent($liturgicalEvent, (string) $this->CalendarParams->NationalCalendar);
                             $reinstatedLitEvent = $this->Cal->getLiturgicalEvent($liturgicalEvent->event_key);
                             if (null !== $reinstatedLitEvent) {
                                 $this->touchDay($reinstatedLitEvent->date);
@@ -5048,8 +5441,15 @@ final class CalendarHandler extends AbstractHandler
 
         // Once every row is applied, each day they touched follows the Table of Liturgical Days (#1155, #1168, #1174)
         $this->settleTouchedDays();
+        $this->recalculateWeekdaysAfterSettling();
+    }
 
-        // A day whose memorial was moved away or lowered in rank is a weekday again
+    /**
+     * Restores the weekdays that a layer's rows left without a celebration, once its days are settled: a day whose
+     * memorial was moved away or lowered in rank is a weekday again.
+     */
+    private function recalculateWeekdaysAfterSettling(): void
+    {
         $this->calculateWeekdaysEaster();
         $this->calculateWeekdaysOrdinaryTime();
 
@@ -5213,7 +5613,7 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
-     * Adds a message of a wider region or national row that is about one day ({@see self::$datedMessages}).
+     * Adds a message of a wider region, national or diocesan row that is about one day ({@see self::$datedMessages}).
      *
      * @param DateTime $date The day the message is about.
      * @param ?string $addedKey For a message that says a celebration has been added, the key of the celebration.
@@ -5665,32 +6065,42 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
-     * Apply the diocesan calendar specified in the calendar parameters.
+     * Applies the celebrations of a diocese to the calendar of its nation.
      *
-     * The diocesan calendar is applied by iterating over the litcal array of the diocesan calendar data.
-     * For each liturgical event found in the array, the following is done:
-     *  - If the 'sinceYear' property is undefined or null or empty, the liturgical event is created in any case.
-     *    Otherwise, the liturgical event is only created if the current year is greater or equal to the 'sinceYear' value.
-     *  - If the 'untilYear' property is undefined or null or empty, the liturgical event is created in any case.
-     *    Otherwise, the liturgical event is only created if the current year is less or equal to the 'untilYear' value.
-     *  - If the liturgical event has a 'strtotime' property, the date of the liturgical event is calculated using the interpretStrtotime method.
-     *    Otherwise, the date of the liturgical event is calculated using the format '!j-n-Y' and the day, month and year are taken from the liturgical event data.
-     *  - If the liturgical event has a grade greater than FEAST, and there is a coincidence with a different Solemnity on the same day, a message is added to the Messages array.
-     *  - If the liturgical event has a grade less or equal to FEAST and there is no coincidence with a Solemnity on the same day, the liturgical event is added to the calendar.
-     *  - If the liturgical event has a grade less or equal to FEAST and there is a coincidence with a Solemnity on the same day, the liturgical event is suppressed and a message is added to the Messages array.
+     * Each row applies to the requested year if its `since_year` and `until_year` allow it (a missing, null or zero value
+     * does not restrict it). A mobile row is dated by interpretStrtotime(), a fixed row by its day and month. The
+     * celebration is keyed `{diocese_id}_{event_key}` and named "[ Diocese ] name", so that it stands apart from the
+     * celebrations of the nation and of the General Roman Calendar. The rows are copied before they are dated and named:
+     * a liturgical year applies them once for each of its two civil years.
+     *
+     * How a celebration meets the others of its day depends on the mode ({@see DiocesanLayerMode}):
+     *  - `SETTLED` (the diocese is requested on its own): the rows are created like the rows of a nation, and once they
+     *    are all applied every day they touched is settled by the Table of Liturgical Days ({@see self::settleTouchedDays()});
+     *    see {@see self::createSettledDiocesanLiturgicalEvent()}.
+     *  - `BESIDE` (the diocese is one member of a group): the celebrations are shown beside the others and displace
+     *    nothing; see {@see self::addDiocesanLiturgicalEventBeside()}.
+     *
+     * A `makePatron` row names a celebration that already exists its patronal celebration: the same celebration is not a
+     * conflict. `SETTLED` renames (and regrades) the existing celebration ({@see self::makeSettledDiocesanPatron()});
+     * `BESIDE` shows the patronal celebration beside it ({@see self::addDiocesanPatronBeside()}).
+     *
+     * The `setProperty` action is not supported for Roman rite dioceses.
+     *
+     * @param DiocesanData $data The calendar data of the diocese.
+     * @param string $dioceseId The id of the diocese, which prefixes the keys of its celebrations.
+     * @param string $dioceseName The name of the diocese, which labels its celebrations.
+     * @param DiocesanLayerMode $mode Whether the celebrations are settled with the others, or shown beside them.
      */
-    private function applyDiocesanCalendar(): void
+    private function applyDiocesanCalendar(DiocesanData $data, string $dioceseId, string $dioceseName, DiocesanLayerMode $mode): void
     {
-        if ($this->DiocesanData === null) {
-            throw new ServiceUnavailableException(
-                "“And that must end us, that must be our cure:\nTo be no more. Sad cure! For who would lose,\n"
-                . "Though full of pain, this intellectual being,\nThose thoughts that wander through eternity,\n"
-                . "To perish, rather, swallowed up and lost\nIn the wide womb of uncreated night\n"
-                . 'Devoid of sense and motion?” (John Milton, Paradise Lost, Book III, lines 1022-1028)'
-            );
+        if ($mode === DiocesanLayerMode::SETTLED) {
+            // The days and celebrations of the national layer were settled with it: only the diocese's are settled now
+            $this->touchedDays   = [];
+            $this->properKeys    = [];
+            $this->properOrigins = [];
         }
 
-        foreach ($this->DiocesanData->litcal as $litCalItem) {
+        foreach ($data->litcal as $litCalItem) {
             if (
                 $litCalItem->liturgical_event instanceof DiocesanLitCalItemSetPropertyGrade
                 || $litCalItem->liturgical_event instanceof DiocesanLitCalItemSetPropertyName
@@ -5705,87 +6115,331 @@ final class CalendarHandler extends AbstractHandler
             // If sinceYear is undefined or null or empty, let's go ahead and create the event in any case.
             // Creation will be restricted only if explicitly defined by the sinceYear property.
             if (
-                (
+                false === (
                     $litCalItem->metadata->since_year === null
                     || $litCalItem->metadata->since_year === 0
                     || $this->CalendarParams->Year >= $litCalItem->metadata->since_year
                 )
-                &&
-                (
+                ||
+                false === (
                     $litCalItem->metadata->until_year === null
                     || $litCalItem->metadata->until_year === 0
-                    || $this->CalendarParams->Year <= $litCalItem->metadata->until_year
+                    // until_year is exclusive, as in every layer: the row no longer applies from that year
+                    || $this->CalendarParams->Year < $litCalItem->metadata->until_year
                 )
             ) {
-                if ($litCalItem->liturgical_event->isMobile()) {
-                    /** @var DiocesanLitCalItemCreateNewMobile $liturgicalEvent */
-                    $liturgicalEvent     = $litCalItem->liturgical_event;
-                    $currentLitEventDate = $this->interpretStrtotime($liturgicalEvent);
-                } else {
-                    /** @var DiocesanLitCalItemCreateNewFixed $liturgicalEvent */
-                    $liturgicalEvent     = $litCalItem->liturgical_event;
-                    $currentLitEventDate = DateTime::fromFormat($liturgicalEvent->day . '-' . $liturgicalEvent->month . '-' . $this->CalendarParams->Year);
+                continue;
+            }
 
-                    /**
-                    // Apply conditional rules if they exist
-                    if (!empty($liturgicalEvent->rules)) {
-                        $currentLitEventDate = $this->applyConditionalRules($currentLitEventDate, $liturgicalEvent->rules, $liturgicalEvent->event_key);
-                    }
-                    **/
+            if ($litCalItem->liturgical_event instanceof DiocesanLitCalItemMakePatron) {
+                if ($mode === DiocesanLayerMode::SETTLED) {
+                    $this->makeSettledDiocesanPatron($litCalItem->liturgical_event, $dioceseName);
+                } else {
+                    $this->addDiocesanPatronBeside($litCalItem->liturgical_event, $dioceseId, $dioceseName);
                 }
-                // When the date is false, interpretStrtotime() has already added a message that explains why.
-                if ($currentLitEventDate !== false) {
-                    $liturgicalEvent->setDate($currentLitEventDate);
-                    if ($liturgicalEvent->grade->value > LitGrade::FEAST->value) {
-                        if ($this->Cal->hasRankAtLeast($currentLitEventDate, LitGrade::SOLEMNITY) && $liturgicalEvent->event_key !== $this->Cal->solemnityKeyFromDate($currentLitEventDate)) {
-                            // There seems to be a coincidence with a different Solemnity on the same day!
-                            // Should we attempt to move to the next open slot?
-                            $coincidingSolemnity = $this->Cal->solemnityFromDate($currentLitEventDate);
-                            if (null === $coincidingSolemnity) {
-                                throw new ServiceUnavailableException('You tell me there\'s a solemnity on ' . $currentLitEventDate->format('Y-m-d') . ', but alas, no solemnity to be found! “What we see is merely a shadow of what is hidden.” (Plato, The Republic)');
-                            }
-                            $this->Messages[] = '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> '
-                                . $this->CalendarParams->DiocesanCalendar . ': '
-                                .  sprintf(
-                                    /**translators: 1: LiturgicalEvent name, 2: Name of the diocese, 3: LiturgicalEvent date, 4: Coinciding liturgical event name, 5: Requested calendar year */
-                                    _('The Solemnity \'%1$s\', proper to the calendar of the %2$s and usually celebrated on %3$s, coincides with the Sunday or Solemnity \'%4$s\' in the year %5$d! Does something need to be done about this?'),
-                                    '<i>' . $liturgicalEvent->name . '</i>',
-                                    $this->DioceseName,
-                                    '<b>' . $this->localeDateFormatter->formatLocalizedDate($currentLitEventDate) . '</b>',
-                                    '<i>' . $coincidingSolemnity->name . '</i>',
-                                    $this->CalendarParams->Year
-                                );
-                        }
-                        $liturgicalEvent->name = '[ ' . $this->DioceseName . ' ] ' . $liturgicalEvent->name;
-                        //$liturgicalEvent->type = LitEventType::FIXED;
-                        $this->Cal->addLiturgicalEvent(
-                            $this->CalendarParams->DiocesanCalendar . '_' . $liturgicalEvent->event_key,
-                            LiturgicalEvent::fromObject($liturgicalEvent)
-                        );
-                    } elseif ($liturgicalEvent->grade->value <= LitGrade::FEAST->value && !$this->Cal->hasRankAtLeast($currentLitEventDate, LitGrade::SOLEMNITY) && $this->Cal->dateIsNotSunday($currentLitEventDate)) {
-                        $liturgicalEvent->name = '[ ' . $this->DioceseName . ' ] ' . $liturgicalEvent->name;
-                        //$liturgicalEvent->type = LitEventType::FIXED;
-                        $this->Cal->addLiturgicalEvent(
-                            $this->CalendarParams->DiocesanCalendar . '_' . $liturgicalEvent->event_key,
-                            LiturgicalEvent::fromObject($liturgicalEvent)
-                        );
-                    } else {
-                        $coincidingEvent  = $this->Cal->determineSundaySolemnityOrFeast($currentLitEventDate, $liturgicalEvent->event_key);
-                        $this->Messages[] = $this->CalendarParams->DiocesanCalendar . ': ' . sprintf(
-                            /**translators: 1: LiturgicalEvent grade, 2: LiturgicalEvent name, 3: Name of the diocese, 4: LiturgicalEvent date, 5: Coinciding liturgical event name, 6: Requested calendar year */
-                            _('The %1$s \'%2$s\', proper to the calendar of the %3$s and usually celebrated on %4$s, is suppressed by the %5$s %6$s in the year %7$d.'),
-                            $liturgicalEvent->grade->i18n($this->CalendarParams->Locale, false),
-                            '<i>' . $liturgicalEvent->name . '</i>',
-                            $this->DioceseName,
-                            '<b>' . $this->localeDateFormatter->formatLocalizedDate($currentLitEventDate) . '</b>',
-                            $coincidingEvent->grade_lcl,
-                            '<i>' . $coincidingEvent->event->name . '</i>',
-                            $this->CalendarParams->Year
-                        );
-                    }
+                continue;
+            }
+
+            // A copy, dated and named for this year only: a liturgical year applies the rows once for each civil year
+            $liturgicalEvent = clone $litCalItem->liturgical_event;
+            if ($liturgicalEvent instanceof DiocesanLitCalItemCreateNewMobile) {
+                $currentLitEventDate = $this->interpretStrtotime($liturgicalEvent);
+            } else {
+                $currentLitEventDate = DateTime::fromFormat($liturgicalEvent->day . '-' . $liturgicalEvent->month . '-' . $this->CalendarParams->Year);
+
+                /**
+                // Apply conditional rules if they exist
+                if (!empty($liturgicalEvent->rules)) {
+                    $currentLitEventDate = $this->applyConditionalRules($currentLitEventDate, $liturgicalEvent->rules, $liturgicalEvent->event_key);
                 }
+                **/
+            }
+            // When the date is false, interpretStrtotime() has already added a message that explains why.
+            if ($currentLitEventDate === false) {
+                continue;
+            }
+            $liturgicalEvent->setDate($currentLitEventDate);
+
+            if ($mode === DiocesanLayerMode::SETTLED) {
+                $this->createSettledDiocesanLiturgicalEvent($liturgicalEvent, $dioceseId, $dioceseName);
+            } else {
+                $this->addDiocesanLiturgicalEventBeside($liturgicalEvent, $dioceseId, $dioceseName);
             }
         }
+
+        if ($mode === DiocesanLayerMode::SETTLED) {
+            // Once every row is applied, each day they touched follows the Table of Liturgical Days, as for a nation
+            $this->settleTouchedDays();
+            $this->recalculateWeekdaysAfterSettling();
+        }
+    }
+
+    /**
+     * Creates a celebration of a diocese requested on its own, as a row of a nation is created
+     * ({@see self::createNewRegionalOrNationalLiturgicalEvent()}), and records its day to be settled.
+     *
+     * - A celebration that its day does not admit (a memorial on a Feast, a Feast on a Solemnity) is not added, with a
+     *   message; one kept only where it applies is always added, and displaces nothing.
+     * - A Feast that meets another Feast is not added; two obligatory memorials are both reduced to optional memorials.
+     * - A Solemnity on a Sunday of Advent, Lent or Easter is transferred as its nation transfers its own (General Norms
+     *   for the Liturgical Year and the Calendar, n. 5). A Solemnity that cannot be transferred so, or meets another
+     *   Solemnity, is kept beside it with a note: dropping the principal patron of a diocese would be worse.
+     * - A Feast on a Sunday of Ordinary Time or Christmas Time is omitted, a Solemnity replaces it, and memorials and
+     *   weekdays give way, when the day is settled.
+     *
+     * @param DiocesanLitCalItemCreateNewFixed|DiocesanLitCalItemCreateNewMobile $liturgicalEvent The row, a copy, dated.
+     * @param string $dioceseId The id of the diocese.
+     * @param string $dioceseName The name of the diocese.
+     */
+    private function createSettledDiocesanLiturgicalEvent(
+        DiocesanLitCalItemCreateNewFixed|DiocesanLitCalItemCreateNewMobile $liturgicalEvent,
+        string $dioceseId,
+        string $dioceseName
+    ): void {
+        $sourceKey = $liturgicalEvent->event_key;
+        $plainName = $liturgicalEvent->name;
+        $key       = $dioceseId . '_' . $sourceKey;
+        $liturgicalEvent->setKey($key);
+        $liturgicalEvent->name = '[ ' . $dioceseName . ' ] ' . $plainName;
+
+        $this->properKeys[$key] = true;
+        $this->touchDay($liturgicalEvent->date);
+
+        if (false === $this->liturgicalEventCanBeCreated($liturgicalEvent)) {
+            $coincidingEvent = $this->Cal->determineSundaySolemnityOrFeast($liturgicalEvent->date, $key);
+            $this->addDatedMessage($liturgicalEvent->date, null, $dioceseId . ': ' . sprintf(
+                /**translators: 1: LiturgicalEvent grade, 2: LiturgicalEvent name, 3: Name of the diocese, 4: LiturgicalEvent date, 5: Grade of the coinciding liturgical event, 6: Coinciding liturgical event name, 7: Requested calendar year */
+                _('The %1$s \'%2$s\', proper to the calendar of the %3$s and usually celebrated on %4$s, is suppressed by the %5$s %6$s in the year %7$d.'),
+                $liturgicalEvent->grade->i18n($this->CalendarParams->Locale, false),
+                '<i>' . $plainName . '</i>',
+                $dioceseName,
+                '<b>' . $this->localeDateFormatter->formatLocalizedDate($liturgicalEvent->date) . '</b>',
+                $coincidingEvent->grade_lcl,
+                '<i>' . $coincidingEvent->event->name . '</i>',
+                $this->CalendarParams->Year
+            ));
+            return;
+        }
+
+        $doesNotCoincide = $this->liturgicalEventDoesNotCoincide($liturgicalEvent);
+        if (false === $doesNotCoincide && $liturgicalEvent->grade === LitGrade::SOLEMNITY) {
+            // The same Solemnity on its own day is not a conflict
+            if ($sourceKey !== $this->Cal->solemnityKeyFromDate($liturgicalEvent->date)) {
+                if ($this->transferProperSolemnityFromASunday($liturgicalEvent)) {
+                    // The day it is transferred to is settled like any other day a row touches
+                    $this->touchDay($liturgicalEvent->date);
+                } else {
+                    $this->addDiocesanSolemnityCoincidenceMessage($liturgicalEvent->date, $plainName, $dioceseId, $dioceseName);
+                }
+            }
+            $doesNotCoincide = true;
+        }
+
+        if ($doesNotCoincide) {
+            // A celebration kept only where it applies never removes anything from the calendar
+            if ($liturgicalEvent->grade->value >= LitGrade::FEAST_LORD->value && false === $liturgicalEvent->only_where_applicable) {
+                $this->suppressFeastsImpededByHigherRankingCelebration($liturgicalEvent);
+            }
+            $this->Cal->addLiturgicalEvent($key, LiturgicalEvent::fromObject($liturgicalEvent));
+        } else {
+            $grade = $liturgicalEvent->grade;
+            $this->handleLiturgicalEventCreationWithCoincidence($liturgicalEvent, $dioceseId);
+            // Only two coinciding memorials are both kept, as optional memorials
+            if ($grade !== LitGrade::MEMORIAL) {
+                $this->reportLiturgicalEventNotAdded($liturgicalEvent, $this->localeDateFormatter->formatLocalizedDate($liturgicalEvent->date));
+                return;
+            }
+        }
+
+        // A memorial that falls on a privileged weekday is reduced to a commemoration
+        $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($key);
+    }
+
+    /**
+     * Adds a celebration of a diocese that is one member of a group beside the celebrations of its day, displacing
+     * nothing.
+     *
+     *  - A Solemnity is always added; if it meets a different Sunday or Solemnity, a message says so.
+     *  - A Feast, a memorial or an optional memorial is added unless its day is a Sunday or a Solemnity, in which case
+     *    a message says it is suppressed.
+     *
+     * @param DiocesanLitCalItemCreateNewFixed|DiocesanLitCalItemCreateNewMobile $liturgicalEvent The row, a copy, dated.
+     * @param string $dioceseId The id of the diocese.
+     * @param string $dioceseName The name of the diocese.
+     */
+    private function addDiocesanLiturgicalEventBeside(
+        DiocesanLitCalItemCreateNewFixed|DiocesanLitCalItemCreateNewMobile $liturgicalEvent,
+        string $dioceseId,
+        string $dioceseName
+    ): void {
+        $currentLitEventDate = $liturgicalEvent->date;
+        if ($liturgicalEvent->grade->value > LitGrade::FEAST->value) {
+            if ($this->Cal->hasRankAtLeast($currentLitEventDate, LitGrade::SOLEMNITY) && $liturgicalEvent->event_key !== $this->Cal->solemnityKeyFromDate($currentLitEventDate)) {
+                // There seems to be a coincidence with a different Solemnity on the same day!
+                $this->addDiocesanSolemnityCoincidenceMessage($currentLitEventDate, $liturgicalEvent->name, $dioceseId, $dioceseName);
+            }
+            $liturgicalEvent->name = '[ ' . $dioceseName . ' ] ' . $liturgicalEvent->name;
+            $this->addGroupMemberEvent($dioceseId . '_' . $liturgicalEvent->event_key, LiturgicalEvent::fromObject($liturgicalEvent));
+        } elseif ($liturgicalEvent->grade->value <= LitGrade::FEAST->value && !$this->Cal->hasRankAtLeast($currentLitEventDate, LitGrade::SOLEMNITY) && $this->Cal->dateIsNotSunday($currentLitEventDate)) {
+            $liturgicalEvent->name = '[ ' . $dioceseName . ' ] ' . $liturgicalEvent->name;
+            $this->addGroupMemberEvent($dioceseId . '_' . $liturgicalEvent->event_key, LiturgicalEvent::fromObject($liturgicalEvent));
+        } else {
+            $coincidingEvent = $this->Cal->determineSundaySolemnityOrFeast($currentLitEventDate, $liturgicalEvent->event_key);
+            $this->addDatedMessage($currentLitEventDate, null, $dioceseId . ': ' . sprintf(
+                /**translators: 1: LiturgicalEvent grade, 2: LiturgicalEvent name, 3: Name of the diocese, 4: LiturgicalEvent date, 5: Grade of the coinciding liturgical event, 6: Coinciding liturgical event name, 7: Requested calendar year */
+                _('The %1$s \'%2$s\', proper to the calendar of the %3$s and usually celebrated on %4$s, is suppressed by the %5$s %6$s in the year %7$d.'),
+                $liturgicalEvent->grade->i18n($this->CalendarParams->Locale, false),
+                '<i>' . $liturgicalEvent->name . '</i>',
+                $dioceseName,
+                '<b>' . $this->localeDateFormatter->formatLocalizedDate($currentLitEventDate) . '</b>',
+                $coincidingEvent->grade_lcl,
+                '<i>' . $coincidingEvent->event->name . '</i>',
+                $this->CalendarParams->Year
+            ));
+        }
+    }
+
+    /**
+     * Makes a celebration that already exists the patronal celebration of a diocese requested on its own, as a nation's
+     * `makePatron` row does ({@see self::handleNationalCalendarEvents()}): the celebration takes the diocese's name for
+     * it and, if the row ranks it differently, the row's grade, and its day is settled with the others the diocese
+     * touched. A celebration suppressed this year is reinstated when a patron of its grade may be
+     * ({@see self::handleMissingPatronEvent()}).
+     *
+     * @param DiocesanLitCalItemMakePatron $patron The row, named from the diocese's translations.
+     * @param string $dioceseName The name of the diocese.
+     */
+    private function makeSettledDiocesanPatron(DiocesanLitCalItemMakePatron $patron, string $dioceseName): void
+    {
+        $key      = $patron->event_key;
+        $existing = $this->Cal->getLiturgicalEvent($key);
+        if (null !== $existing) {
+            $this->touchDay($existing->date);
+            if ($existing->grade !== $patron->grade) {
+                $this->Cal->setProperty($key, 'grade', $patron->grade);
+                $this->properKeys[$key] = true;
+            }
+            if ($patron->hasOwnName()) {
+                $this->Cal->setProperty($key, 'name', $patron->name);
+            }
+            $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($key);
+            return;
+        }
+
+        $suppressedGrade = $this->Cal->getSuppressedEventByKey($key)?->grade;
+        $this->handleMissingPatronEvent($patron, $dioceseName, true);
+        $reinstated = $this->Cal->getLiturgicalEvent($key);
+        if (null !== $reinstated) {
+            $this->touchDay($reinstated->date);
+            if ($suppressedGrade !== $patron->grade) {
+                $this->properKeys[$key] = true;
+            }
+        }
+    }
+
+    /**
+     * Shows the patronal celebration of a diocese that is one member of a group beside the celebration it names, which
+     * keeps its own name and grade: a group displaces nothing. The patronal celebration has the day, colour and common
+     * of the celebration it names, the row's grade, the key `{diocese_id}_{event_key}` and the name "[ Diocese ] " +
+     * the diocese's name for it; it is admitted beside the others as any other row of a member is
+     * ({@see self::addDiocesanLiturgicalEventBeside()}). The same celebration is not a conflict, so a patronal
+     * Solemnity on the Solemnity it names carries no note.
+     *
+     * A celebration that is neither in the calendar nor suppressed this year has nothing to be shown beside.
+     *
+     * @param DiocesanLitCalItemMakePatron $patron The row, named from the diocese's translations.
+     * @param string $dioceseId The id of the diocese.
+     * @param string $dioceseName The name of the diocese.
+     */
+    private function addDiocesanPatronBeside(DiocesanLitCalItemMakePatron $patron, string $dioceseId, string $dioceseName): void
+    {
+        $named = $this->Cal->getLiturgicalEvent($patron->event_key) ?? $this->Cal->getSuppressedEventByKey($patron->event_key);
+        if (null === $named) {
+            return;
+        }
+
+        $date = clone $named->date;
+        $name = $patron->hasOwnName() ? $patron->name : $named->name;
+        if ($patron->grade->value > LitGrade::FEAST->value) {
+            $admitted = true;
+            if ($this->Cal->hasRankAtLeast($date, LitGrade::SOLEMNITY) && $patron->event_key !== $this->Cal->solemnityKeyFromDate($date)) {
+                $this->addDiocesanSolemnityCoincidenceMessage($date, $name, $dioceseId, $dioceseName);
+            }
+        } else {
+            $admitted = false === $this->Cal->hasRankAtLeast($date, LitGrade::SOLEMNITY) && $this->Cal->dateIsNotSunday($date);
+        }
+
+        if (false === $admitted) {
+            $coincidingEvent = $this->Cal->determineSundaySolemnityOrFeast($date, $patron->event_key);
+            $this->addDatedMessage($date, null, $dioceseId . ': ' . sprintf(
+                /**translators: 1: LiturgicalEvent grade, 2: LiturgicalEvent name, 3: Name of the diocese, 4: LiturgicalEvent date, 5: Grade of the coinciding liturgical event, 6: Coinciding liturgical event name, 7: Requested calendar year */
+                _('The %1$s \'%2$s\', proper to the calendar of the %3$s and usually celebrated on %4$s, is suppressed by the %5$s %6$s in the year %7$d.'),
+                $patron->grade->i18n($this->CalendarParams->Locale, false),
+                '<i>' . $name . '</i>',
+                $dioceseName,
+                '<b>' . $this->localeDateFormatter->formatLocalizedDate($date) . '</b>',
+                $coincidingEvent->grade_lcl,
+                '<i>' . $coincidingEvent->event->name . '</i>',
+                $this->CalendarParams->Year
+            ));
+            return;
+        }
+
+        $this->addGroupMemberEvent(
+            $dioceseId . '_' . $patron->event_key,
+            new LiturgicalEvent(
+                '[ ' . $dioceseName . ' ] ' . $name,
+                $date,
+                $named->color,
+                $named->type,
+                $patron->grade,
+                $named->common
+            )
+        );
+    }
+
+    /**
+     * Adds a celebration of a member of the requested group beside the others. It takes no part in precedence
+     * ({@see LiturgicalEvent::$beside_group_member}): every member is admitted against the national calendar alone,
+     * whatever the members listed before it added, and no national celebration or Vigil Mass gives way to it.
+     *
+     * @param string $key The key, `{diocese_id}_{event_key}`.
+     * @param LiturgicalEvent $event The labelled celebration.
+     */
+    private function addGroupMemberEvent(string $key, LiturgicalEvent $event): void
+    {
+        $event->beside_group_member = true;
+        $this->Cal->addLiturgicalEvent($key, $event);
+    }
+
+    /**
+     * Adds the note, about its day, that a diocesan Solemnity meets a different Sunday or Solemnity, beside which it
+     * is kept.
+     *
+     * @param DateTime $date The day of the diocesan Solemnity.
+     * @param string $name The name of the diocesan Solemnity, without the label of the diocese.
+     * @param string $dioceseId The id of the diocese.
+     * @param string $dioceseName The name of the diocese.
+     */
+    private function addDiocesanSolemnityCoincidenceMessage(DateTime $date, string $name, string $dioceseId, string $dioceseName): void
+    {
+        $coincidingSolemnity = $this->Cal->solemnityFromDate($date);
+        if (null === $coincidingSolemnity) {
+            throw new ServiceUnavailableException('You tell me there\'s a solemnity on ' . $date->format('Y-m-d') . ', but alas, no solemnity to be found! “What we see is merely a shadow of what is hidden.” (Plato, The Republic)');
+        }
+        $message = '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> '
+            . $dioceseId . ': '
+            . sprintf(
+                /**translators: 1: LiturgicalEvent name, 2: Name of the diocese, 3: LiturgicalEvent date, 4: Coinciding liturgical event name, 5: Requested calendar year */
+                _('The Solemnity \'%1$s\', proper to the calendar of the %2$s and usually celebrated on %3$s, coincides with the Sunday or Solemnity \'%4$s\' in the year %5$d! Does something need to be done about this?'),
+                '<i>' . $name . '</i>',
+                $dioceseName,
+                '<b>' . $this->localeDateFormatter->formatLocalizedDate($date) . '</b>',
+                '<i>' . $coincidingSolemnity->name . '</i>',
+                $this->CalendarParams->Year
+            );
+        // About its day, so that it is dropped with a day outside the liturgical year ({@see self::$datedMessages})
+        $this->addDatedMessage($date, null, $message);
     }
 
     /**
@@ -6204,6 +6858,9 @@ final class CalendarHandler extends AbstractHandler
         if ($this->CalendarParams->DiocesanCalendar !== null) {
             $SerializeableLitCal->settings->diocesan_calendar = $this->CalendarParams->DiocesanCalendar;
         }
+        if ($this->CalendarParams->DiocesanGroup !== null) {
+            $SerializeableLitCal->settings->diocesan_group = $this->CalendarParams->DiocesanGroup;
+        }
 
         $SerializeableLitCal->metadata                            = new \stdClass();
         $SerializeableLitCal->metadata->version                   = self::API_VERSION;
@@ -6231,7 +6888,7 @@ final class CalendarHandler extends AbstractHandler
         $SerializeableLitCal->messages = $this->Messages;
 
         // Ensure cache folder exists, except for localhost
-        if (false === Router::isLocalhost()) {
+        if (false === Router::isLocalhost() && false === $this->engineCacheBypassed) {
             $this->ensureCachePathExists();
         }
 
@@ -6291,7 +6948,7 @@ final class CalendarHandler extends AbstractHandler
         }
 
         // write the response body to the cache file
-        if (false === Router::isLocalhost()) {
+        if (false === Router::isLocalhost() && false === $this->engineCacheBypassed) {
             if (false === EngineCache::writeAtomic($this->CacheFile, $responseBody)) {
                 throw new ServiceUnavailableException(sprintf('Could not write cache file: %s.', $this->CacheFile));
             }
@@ -6433,6 +7090,10 @@ final class CalendarHandler extends AbstractHandler
             if (file_exists($diocesanLectionaryFile) && is_readable($diocesanLectionaryFile)) {
                 $this->Cal::$lectionary->addSanctoraleReadingsFromFile($diocesanLectionaryFile);
             }
+        }
+
+        foreach ($this->GroupMembers as $member) {
+            $this->applyGroupMemberI18nData($member);
         }
 
         if ($this->CalendarParams->NationalCalendar !== null && $this->NationalData !== null) {
@@ -6831,6 +7492,7 @@ final class CalendarHandler extends AbstractHandler
 
         $this->loadDiocesanCalendarData();
         $this->loadNationalCalendarData();
+        $this->resolveDiocesanGroupLocale();
         $this->updateSettingsBasedOnNationalCalendar();
         $this->updateSettingsBasedOnDiocesanCalendar();
         $this->applyRiteFixedSettings();
@@ -6838,7 +7500,7 @@ final class CalendarHandler extends AbstractHandler
 
         // A cache entry deleted between the existence check and the read (the daily engine-cache-prune job, or a
         //   sibling version being retired) reads as null: that is a cache miss, so the response is regenerated.
-        $cachedBody = false === Router::isLocalhost() && $this->cacheFileIsAvailable()
+        $cachedBody = false === Router::isLocalhost() && false === $this->engineCacheBypassed && $this->cacheFileIsAvailable()
             ? EngineCache::readIfPresent($this->CacheFile)
             : null;
         // The entry is shared across clients, so this request's headers must be spliced in before it is served; when
@@ -6878,6 +7540,8 @@ final class CalendarHandler extends AbstractHandler
             $this->validateMinMaxYear();
 
             $this->prepareL10N();
+
+            $this->loadDiocesanGroupMembers();
 
             if ($this->CalendarParams->Rite === Rite::AMBROSIAN) {
                 // Ambrosian rite has no national calendar layer, but diocesan calendars are
@@ -6940,8 +7604,14 @@ final class CalendarHandler extends AbstractHandler
                 $this->calculateSaturdayMemorialBVM();
 
                 if ($this->CalendarParams->DiocesanCalendar !== null && $this->DiocesanData !== null) {
-                    $this->applyDiocesanCalendar();
+                    $this->applyDiocesanCalendar(
+                        $this->DiocesanData,
+                        $this->CalendarParams->DiocesanCalendar,
+                        $this->DioceseName ?? $this->CalendarParams->DiocesanCalendar,
+                        DiocesanLayerMode::SETTLED
+                    );
                 }
+                $this->applyDiocesanGroupMembers();
 
                 $this->Cal->setSeasonsAndHolyDaysOfObligation($this->holyDaysOfObligationFromAdvent());
 
@@ -6949,6 +7619,8 @@ final class CalendarHandler extends AbstractHandler
 
                 // For any celebrations that do not yet have a psalter_week property, make an attempt to calculate the value if applicable
                 $this->Cal->calculatePsalterWeek();
+
+                $this->addGroupMembersDifferingTemporale();
 
                 if ($this->CalendarParams->YearType === YearType::LITURGICAL) {
                     // Save the state of the current Calendar calculation
@@ -6973,12 +7645,19 @@ final class CalendarHandler extends AbstractHandler
                     $this->calculateSaturdayMemorialBVM();
 
                     if ($this->CalendarParams->DiocesanCalendar !== null && $this->DiocesanData !== null) {
-                        $this->applyDiocesanCalendar();
+                        $this->applyDiocesanCalendar(
+                            $this->DiocesanData,
+                            $this->CalendarParams->DiocesanCalendar,
+                            $this->DioceseName ?? $this->CalendarParams->DiocesanCalendar,
+                            DiocesanLayerMode::SETTLED
+                        );
                     }
+                    $this->applyDiocesanGroupMembers();
 
                     $this->Cal->setSeasonsAndHolyDaysOfObligation($this->holyDaysOfObligationFromAdvent());
                     $this->Cal->setYearCyclesAndVigils();
                     $this->Cal->calculatePsalterWeek();
+                    $this->addGroupMembersDifferingTemporale();
                     $this->Cal->sortLiturgicalEvents();
 
                     // The liturgical year runs from the First Sunday of Advent of the previous civil year

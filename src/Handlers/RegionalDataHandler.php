@@ -357,6 +357,7 @@ final class RegionalDataHandler extends AbstractHandler
         if (false === $payload instanceof DiocesanData) {
             throw new UnprocessableContentException('Payload is not an instance of DiocesanData');
         }
+        $this->assertPayloadRiteIsTheRoutesRite($payload);
 
         // Before creating a diocesan calendar, we verify that the diocese_id is a valid diocese identifier
         //  from our JSON database of Catholic dioceses of Latin Rite
@@ -1055,6 +1056,7 @@ final class RegionalDataHandler extends AbstractHandler
             $description = 'Payload is not an instance of DiocesanData';
             throw new UnprocessableContentException($description);
         }
+        $this->assertPayloadRiteIsTheRoutesRite($payload);
 
         $dioceseEntry = array_find($this->CalendarsMetadata->diocesan_calendars, function ($item) {
             return $item->calendar_id === $this->params->key;
@@ -2004,6 +2006,28 @@ final class RegionalDataHandler extends AbstractHandler
      *
      * If any of the checks fail, the method will produce an error response with a 400 status code.
      */
+    /**
+     * A diocesan calendar is stored in the tree of the route's rite, and read there as a calendar of that rite, so the
+     * rite it declares (Roman when it declares none) must be the route's. Otherwise an Ambrosian file could omit its rite
+     * and pass the schema with rows the Ambrosian calendar refuses (such as `makePatron`), or a Roman one be stored
+     * under the Ambrosian tree.
+     *
+     * @throws UnprocessableContentException When the two differ.
+     */
+    private function assertPayloadRiteIsTheRoutesRite(DiocesanData $payload): void
+    {
+        if ($payload->metadata->rite !== $this->rite) {
+            throw new UnprocessableContentException(sprintf(
+                'The payload declares the %s rite (`metadata.rite`%s), but is written to the %s rite: declare `"rite": "%s"`, or write it to the %s route.',
+                $payload->metadata->rite->value,
+                $payload->metadata->rite === Rite::ROMAN ? ', or none' : '',
+                $this->rite->value,
+                $this->rite->value,
+                $payload->metadata->rite->value
+            ));
+        }
+    }
+
     private function checkDiocesanCalendarConditions(RequestMethod $method, RegionalDataParams $params): void
     {
         if ($method === RequestMethod::PUT) {

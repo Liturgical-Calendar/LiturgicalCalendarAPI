@@ -115,8 +115,12 @@ final class DiocesanData extends AbstractJsonSrcData
         // Every locale must name every event. LitCalTranslation.json allows an empty map, which an
         // event-free national calendar needs (#990), so the schema no longer catches this; and a
         // missing name is otherwise only found when the calendar is generated, by setNames().
+        // A makePatron row needs a name only when the diocese gives the celebration a title of its own.
         $eventKeys = [];
         foreach ($this->litcal as $litcalItem) {
+            if ($litcalItem->liturgical_event instanceof DiocesanLitCalItemMakePatron) {
+                continue;
+            }
             $eventKeys[] = $litcalItem->getEventKey();
         }
         foreach ($i18nProps as $locale) {
@@ -143,6 +147,11 @@ final class DiocesanData extends AbstractJsonSrcData
     {
         foreach ($this->litcal as $litcalItem) {
             $name = $this->i18n->getTranslation($litcalItem->getEventKey(), $locale);
+            if (null === $name && $litcalItem->liturgical_event instanceof DiocesanLitCalItemMakePatron) {
+                // No title of its own: the celebration keeps its name
+                $litcalItem->setName('');
+                continue;
+            }
             if (null === $name) {
                 throw new \ValueError('translation not found for event key: ' . $litcalItem->getEventKey());
             }
@@ -159,8 +168,8 @@ final class DiocesanData extends AbstractJsonSrcData
      * calendar items and sets their name based on the translations available
      * for the specified event key.
      *
-     * If a translation is not available for a given event key, the method will
-     * set the name of the liturgical item to null.
+     * A `makePatron` item without a translation gets an empty name: the diocese gives the celebration no title of its
+     * own, and it keeps the name it has. Any other item without a translation is an error.
      *
      * @param array<string,string|null> $translations The translations to use for setting the names.
      */
@@ -168,6 +177,11 @@ final class DiocesanData extends AbstractJsonSrcData
     {
         foreach ($this->litcal as $litcalItem) {
             $name = $translations[$litcalItem->getEventKey()] ?? null;
+            if (null === $name && $litcalItem->liturgical_event instanceof DiocesanLitCalItemMakePatron) {
+                // No title of its own: the celebration keeps its name
+                $litcalItem->setName('');
+                continue;
+            }
             if (null === $name) {
                 throw new \ValueError('translation not found for event key: ' . $litcalItem->getEventKey());
             }

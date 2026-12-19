@@ -40,6 +40,18 @@ final class CheckableInventorySchemaRoleTest extends TestCase
         CheckableInventory::reset();
     }
 
+    public function testEveryDiocesanGroupFileIsAnItem(): void
+    {
+        $byId = [];
+        foreach (CheckableInventory::all() as $item) {
+            $byId[$item->id] = $item;
+        }
+
+        self::assertArrayHasKey('diocesangroup:roman:it-lazio', $byId);
+        self::assertSame(\LiturgicalCalendar\Api\Enum\LitSchema::DIOCESAN_GROUP, $byId['diocesangroup:roman:it-lazio']->schema);
+        self::assertSame(['exists', 'parses', 'validates'], $byId['diocesangroup:roman:it-lazio']->steps);
+    }
+
     public function testEveryCheckableItemUsesASourceSchema(): void
     {
         $items = CheckableInventory::all();

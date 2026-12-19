@@ -15,6 +15,7 @@ use LiturgicalCalendar\Api\Models\CatholicDiocesesLatinRite\CatholicDiocesesMap;
 use LiturgicalCalendar\Api\Models\Metadata\MetadataAmbrosianCalendarItem;
 use LiturgicalCalendar\Api\Models\Metadata\MetadataCalendars;
 use LiturgicalCalendar\Api\Models\Metadata\MetadataDiocesanCalendarItem;
+use LiturgicalCalendar\Api\Models\Metadata\MetadataDiocesanGroupItem;
 use LiturgicalCalendar\Api\Models\Metadata\MetadataNationalCalendarItem;
 use LiturgicalCalendar\Api\Models\Metadata\MetadataWiderRegionItem;
 use LiturgicalCalendar\Api\Models\RegionalData\WiderRegionLabels;
@@ -72,7 +73,7 @@ final class CalendarMetadataProvider
     {
         $metadata = new MetadataCalendars();
         self::buildNationalCalendarData($metadata);
-        self::buildDiocesanCalendarData($metadata);
+        self::buildDiocesanCalendarData($metadata, $locale);
         self::buildWiderRegionData($metadata, $locale);
         self::buildLocales($metadata);
         self::buildAmbrosianCalendarData($metadata);
@@ -183,17 +184,19 @@ final class CalendarMetadataProvider
      * dioceses tree and (if present) the Ambrosian dioceses tree, tagging
      * each discovered diocese with the rite of the tree it was found in.
      *
+     * @param string|null $locale The negotiated locale used to resolve each diocesan group's label; `null` means English.
      * @return void
      */
-    private static function buildDiocesanCalendarData(MetadataCalendars $metadata): void
+    private static function buildDiocesanCalendarData(MetadataCalendars $metadata, ?string $locale): void
     {
-        self::scanDiocesanTree($metadata, JsonData::DIOCESAN_CALENDARS_FOLDER->path(), Rite::ROMAN);
+        self::scanDiocesanTree($metadata, JsonData::DIOCESAN_CALENDARS_FOLDER->path(), Rite::ROMAN, $locale);
+        self::announceDiocesanGroups($metadata, $locale);
 
         // The Ambrosian dioceses tree is optional (defensive): an absent
         // tree is a harmless no-op rather than a glob error.
         $ambrosianDiocesanFolder = JsonData::AMBROSIAN_DIOCESAN_CALENDARS_FOLDER->path();
         if (is_dir($ambrosianDiocesanFolder)) {
-            self::scanDiocesanTree($metadata, $ambrosianDiocesanFolder, Rite::AMBROSIAN);
+            self::scanDiocesanTree($metadata, $ambrosianDiocesanFolder, Rite::AMBROSIAN, $locale);
         }
     }
 
@@ -205,10 +208,13 @@ final class CalendarMetadataProvider
      * @param MetadataCalendars $metadata The metadata index to populate.
      * @param string $folderPath The root folder to scan (nation folders as immediate children, diocese folders beneath those).
      * @param Rite $rite The liturgical rite this tree's dioceses are tagged with.
+     * @param string|null $locale The negotiated locale used to resolve each diocesan group's label; `null` means English.
      * @return void
      */
-    private static function scanDiocesanTree(MetadataCalendars $metadata, string $folderPath, Rite $rite): void
+    private static function scanDiocesanTree(MetadataCalendars $metadata, string $folderPath, Rite $rite, ?string $locale): void
     {
+        $groups         = new DiocesanGroupRepository();
+        $groupOf        = self::groupOfEachMember($groups);
         $countryFolders = self::globOrThrow($folderPath . '/*', GLOB_ONLYDIR, 'CalendarMetadataProvider::scanDiocesanTree');
 
         foreach ($countryFolders as $countryFolder) {
@@ -239,12 +245,107 @@ final class CalendarMetadataProvider
                 // The rite is authoritative by which tree was scanned, not by
                 // re-reading the source file's own `rite` field.
                 $diocesanCalendarData->metadata->rite = $rite->value;
-                $metadataDiocesanCalendarItem         = MetadataDiocesanCalendarItem::fromObject($diocesanCalendarData->metadata);
+                // A diocese belongs to the group whose file lists it, as `/calendar/group/{group_id}` serves it, whatever its
+                // own `metadata.group` says: where the two disagree `/validations` reports it, and discovery must not
+                // announce a membership the group calendar does not serve. /calendars announces the group twice: `group_id`
+                // is the id, `group` the label in the negotiated locale (deprecated: read `group_id`, and the label from
+                // `diocesan_groups`).
+                // Groups are of Roman-rite dioceses only, as the group calendar is calculated in the Roman rite.
+                unset($diocesanCalendarData->metadata->group);
+                if ($rite === Rite::ROMAN && isset($groupOf[$calendar_id])) {
+                    $groupId                                  = $groupOf[$calendar_id];
+                    $diocesanCalendarData->metadata->group_id = $groupId;
+                    $diocesanCalendarData->metadata->group    = self::diocesanGroupLabel($groups, $groupId, $locale);
+                }
+                $metadataDiocesanCalendarItem = MetadataDiocesanCalendarItem::fromObject($diocesanCalendarData->metadata);
                 $metadata->pushDiocesanCalendarMetadata($metadataDiocesanCalendarItem);
             }
         }
     }
 
+
+    /**
+     * Announces every group of dioceses from its own file, with its members in the file's order, as the group is served.
+     * A group whose file does not load is left out (`/validations` reports it); it must not take `/calendars` down.
+     */
+    private static function announceDiocesanGroups(MetadataCalendars $metadata, ?string $locale): void
+    {
+        $groups = new DiocesanGroupRepository();
+        try {
+            $ids = $groups->ids();
+        } catch (\RuntimeException) {
+            return;
+        }
+        foreach ($ids as $id) {
+            try {
+                $group = $groups->find($id);
+            } catch (\ValueError | \Exception) {
+                continue;
+            }
+            if ($group === null) {
+                continue;
+            }
+            // Only members that have a calendar are announced, as only they are served; a group left with none is not
+            // announced at all. The disagreement itself is reported by /validations.
+            $missing = $groups->missingMembers($group);
+            $members = array_values(array_filter($group->dioceses, static fn (string $member): bool => !in_array($member, $missing, true)));
+            if ($members === []) {
+                continue;
+            }
+            $metadata->pushDiocesanGroupMetadata(new MetadataDiocesanGroupItem(
+                $group->id,
+                $group->nation,
+                WiderRegionLabels::resolve($group->labels, $locale, $group->id),
+                $members
+            ));
+        }
+    }
+
+    /**
+     * The group of each diocese a group file lists, keyed by diocese id. A group whose file does not load is left out, as
+     * {@see self::announceDiocesanGroups()} leaves it out; a diocese two files list keeps the first, in the order of the ids
+     * (`/validations` reports both).
+     *
+     * @return array<string, string>
+     */
+    private static function groupOfEachMember(DiocesanGroupRepository $groups): array
+    {
+        $groupOf = [];
+        try {
+            $ids = $groups->ids();
+        } catch (\RuntimeException) {
+            // No group can be served without its folder either: /calendars announces none, and stays up
+            return [];
+        }
+        foreach ($ids as $id) {
+            try {
+                $group = $groups->find($id);
+            } catch (\ValueError | \Exception) {
+                continue;
+            }
+            foreach ($group->dioceses ?? [] as $member) {
+                $groupOf[$member] ??= $id;
+            }
+        }
+
+        return $groupOf;
+    }
+
+    /**
+     * The label of the diocesan group `$groupId` for `$locale`; a value that names no group file is returned as it is.
+     */
+    private static function diocesanGroupLabel(DiocesanGroupRepository $groups, string $groupId, ?string $locale): string
+    {
+        // A malformed group file must not take /calendars down: the id stands in for the label, and the file is
+        // reported by /validations.
+        try {
+            $group = $groups->find($groupId);
+        } catch (\ValueError | \Exception) {
+            return $groupId;
+        }
+
+        return $group === null ? $groupId : WiderRegionLabels::resolve($group->labels, $locale, $groupId);
+    }
 
     /**
      * Scans the {@see \LiturgicalCalendar\Api\Enum\JsonData::WIDER_REGIONS_FOLDER} directory and build an index of all Wider regions,

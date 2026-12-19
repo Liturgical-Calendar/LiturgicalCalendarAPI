@@ -21,9 +21,9 @@ use LiturgicalCalendar\Api\Models\AbstractJsonSrcData;
  */
 final class DiocesanLitCalItem extends AbstractJsonSrcData
 {
-    public readonly DiocesanLitCalItemCreateNewFixed|DiocesanLitCalItemCreateNewMobile|DiocesanLitCalItemSetPropertyGrade|DiocesanLitCalItemSetPropertyName|DiocesanLitCalItemSetPropertyCommon $liturgical_event;
+    public readonly DiocesanLitCalItemCreateNewFixed|DiocesanLitCalItemCreateNewMobile|DiocesanLitCalItemSetPropertyGrade|DiocesanLitCalItemSetPropertyName|DiocesanLitCalItemSetPropertyCommon|DiocesanLitCalItemMakePatron $liturgical_event;
 
-    public readonly DiocesanLitCalItemMetadata|DiocesanLitCalItemSetPropertyGradeMetadata|DiocesanLitCalItemSetPropertyNameMetadata|DiocesanLitCalItemSetPropertyCommonMetadata $metadata;
+    public readonly DiocesanLitCalItemMetadata|DiocesanLitCalItemSetPropertyGradeMetadata|DiocesanLitCalItemSetPropertyNameMetadata|DiocesanLitCalItemSetPropertyCommonMetadata|DiocesanLitCalItemMakePatronMetadata $metadata;
 
     private function __construct(\stdClass $liturgical_event, \stdClass $metadata)
     {
@@ -59,9 +59,15 @@ final class DiocesanLitCalItem extends AbstractJsonSrcData
             }
         }
 
+        if ($action === CalEventAction::MakePatron->value) {
+            $this->liturgical_event = DiocesanLitCalItemMakePatron::fromObject($liturgical_event);
+            $this->metadata         = DiocesanLitCalItemMakePatronMetadata::fromObject($metadata);
+            return;
+        }
+
         if ($action !== CalEventAction::CreateNew->value) {
             $actionLabel = is_string($action) ? $action : get_debug_type($action);
-            throw new \ValueError('unsupported `metadata->action` for a diocesan calendar item: ' . $actionLabel . '. Supported actions are `createNew`, `setProperty`.');
+            throw new \ValueError('unsupported `metadata->action` for a diocesan calendar item: ' . $actionLabel . '. Supported actions are `createNew`, `setProperty`, `makePatron`.');
         }
 
         if (property_exists($liturgical_event, 'strtotime')) {

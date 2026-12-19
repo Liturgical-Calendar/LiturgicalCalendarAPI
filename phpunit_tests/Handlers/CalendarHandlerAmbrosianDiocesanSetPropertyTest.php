@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Tests\Handlers;
 
+use LiturgicalCalendar\Api\Enum\DiocesanLayerMode;
 use LiturgicalCalendar\Api\Enum\LitGrade;
 use LiturgicalCalendar\Api\Enum\LitLocale;
 use LiturgicalCalendar\Api\Enum\Rite;
@@ -348,9 +349,7 @@ final class CalendarHandlerAmbrosianDiocesanSetPropertyTest extends TestCase
         $calProp->setAccessible(true);
         $calProp->setValue($handler, new LiturgicalEventCollection($params));
 
-        $diocesanProp = $handlerRef->getProperty('DiocesanData');
-        $diocesanProp->setAccessible(true);
-        $diocesanProp->setValue($handler, DiocesanData::fromArray([
+        $diocesanData = DiocesanData::fromArray([
             'litcal'   => [
                 [
                     'liturgical_event' => ['event_key' => 'StsProtaseGervase', 'grade' => 3],
@@ -364,23 +363,26 @@ final class CalendarHandlerAmbrosianDiocesanSetPropertyTest extends TestCase
                 'locales'      => ['it_IT'],
                 'timezone'     => 'Europe/Rome',
             ],
-        ]));
+        ]);
 
         $apply = $handlerRef->getMethod('applyDiocesanCalendar');
         $apply->setAccessible(true);
 
-        try {
-            $apply->invoke($handler);
-            self::fail('Expected the Roman diocesan path to reject a `setProperty` row.');
-        } catch (\ReflectionException $e) {
-            self::fail('Reflection failure rather than the expected rejection: ' . $e->getMessage());
-        } catch (InternalServerErrorException $e) {
-            self::assertStringContainsString(
-                'StsProtaseGervase',
-                $e->getMessage(),
-                'The rejection must name the offending event key, or the data author cannot find the bad row.'
-            );
-            self::assertSame(500, $e->getCode(), 'The rejection must surface as an HTTP 500.');
+        // Whether the diocese is requested on its own or as a member of a group
+        foreach (DiocesanLayerMode::cases() as $mode) {
+            try {
+                $apply->invoke($handler, $diocesanData, 'agrige_it', 'Agrigento', $mode);
+                self::fail('Expected the Roman diocesan path to reject a `setProperty` row (' . $mode->value . ').');
+            } catch (\ReflectionException $e) {
+                self::fail('Reflection failure rather than the expected rejection: ' . $e->getMessage());
+            } catch (InternalServerErrorException $e) {
+                self::assertStringContainsString(
+                    'StsProtaseGervase',
+                    $e->getMessage(),
+                    'The rejection must name the offending event key, or the data author cannot find the bad row.'
+                );
+                self::assertSame(500, $e->getCode(), 'The rejection must surface as an HTTP 500.');
+            }
         }
     }
 

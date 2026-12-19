@@ -18,6 +18,8 @@ use LiturgicalCalendar\Api\Database\Connection;
 use LiturgicalCalendar\Api\Enum\FrameFamily;
 use LiturgicalCalendar\Api\Enum\ICSErrorLevel;
 use LiturgicalCalendar\Api\Enum\LitSchema;
+use LiturgicalCalendar\Api\Models\RegionalData\DiocesanGroupData;
+use LiturgicalCalendar\Api\Services\DiocesanGroupRepository;
 use LiturgicalCalendar\Api\Enum\ProtocolErrorCode;
 use LiturgicalCalendar\Api\Enum\Route;
 use LiturgicalCalendar\Api\Enum\JsonData;
@@ -2578,6 +2580,66 @@ class Health implements MessageComponentInterface
     }
 
     /**
+     * What a diocesan calendar's declared `metadata.rite` says against the folder it is in, which decides its rite for
+     * discovery and the calendar. An Ambrosian calendar must declare `ambrosian`, so that the schema's refusal of
+     * `makePatron` in Ambrosian files reaches it; a Roman one may omit it. Empty for any other schema.
+     *
+     * @param mixed $data The decoded diocesan calendar, already valid against its schema.
+     * @param string $schema The path of the schema it was validated against.
+     * @param string $dataPath The path of the file.
+     * @return list<string>
+     */
+    private static function diocesanRiteErrors(mixed $data, string $schema, string $dataPath): array
+    {
+        if ($schema !== LitSchema::DIOCESAN->path() || false === $data instanceof \stdClass) {
+            return [];
+        }
+        $declared = ( $data->metadata ?? null ) instanceof \stdClass ? ( $data->metadata->rite ?? null ) : null;
+        // A source file may be named relative to the project root, as it is read: compare real paths, so that the file
+        // is judged by where it is, however it was named.
+        $file      = realpath(str_starts_with($dataPath, '/') ? $dataPath : Router::$apiFilePath . $dataPath);
+        $ambrosian = realpath(JsonData::AMBROSIAN_DIOCESAN_CALENDARS_FOLDER->path());
+        $roman     = realpath(JsonData::DIOCESAN_CALENDARS_FOLDER->path());
+        if (false === $file) {
+            return [];
+        }
+        if (false !== $ambrosian && str_starts_with($file, $ambrosian . DIRECTORY_SEPARATOR)) {
+            return $declared === Rite::AMBROSIAN->value
+                ? []
+                : ['it is an Ambrosian diocesan calendar whose `metadata.rite` is ' . ( is_string($declared) ? "`{$declared}`" : 'missing' ) . ', not `ambrosian`'];
+        }
+        if (false !== $roman && str_starts_with($file, $roman . DIRECTORY_SEPARATOR) && $declared === Rite::AMBROSIAN->value) {
+            return ['it is a Roman diocesan calendar whose `metadata.rite` is `ambrosian`'];
+        }
+
+        return [];
+    }
+
+    /**
+     * What the files of a diocesan group's members say against the group file: a member with no diocesan calendar,
+     * naming another group (or none) in `metadata.group`, or of another nation
+     * ({@see DiocesanGroupRepository::consistencyErrors()}). Empty for any other schema.
+     *
+     * @param mixed $data The decoded group file, already valid against its schema.
+     * @param string $schema The path of the schema it was validated against.
+     * @return list<string>
+     */
+    private static function diocesanGroupMemberErrors(mixed $data, string $schema): array
+    {
+        if ($schema !== LitSchema::DIOCESAN_GROUP->path() || false === $data instanceof \stdClass) {
+            return [];
+        }
+        try {
+            $repository = new DiocesanGroupRepository();
+            $group      = DiocesanGroupData::fromObject($data);
+
+            return [...$repository->consistencyErrors($group), ...$repository->crossGroupErrors($group), ...$repository->unlistedClaimantErrors($group)];
+        } catch (\Throwable $e) {
+            return ['the files of its members could not be read: ' . $e->getMessage()];
+        }
+    }
+
+    /**
      * Process the validation of data against a schema.
      *
      * @param ExecuteValidationSourceFolder|ExecuteValidationSourceFile|ExecuteValidationResource $validation The validation object.
@@ -2631,7 +2693,36 @@ class Health implements MessageComponentInterface
 
             if (null !== $schema) {
                 $validationResult = $this->validateDataAgainstSchema($jsonData, $schema);
-                if (gettype($validationResult) === 'boolean' && $validationResult === true) {
+                $memberErrors     = true === $validationResult ? self::diocesanGroupMemberErrors($jsonData, $schema) : [];
+                $riteErrors       = true === $validationResult ? self::diocesanRiteErrors($jsonData, $schema, $dataPath) : [];
+                if ([] !== $riteErrors) {
+                    // The schema cannot see where a file is: its declared rite must be the rite of its folder, which is the
+                    // rite discovery and the calendar give it (the schema refuses makePatron only where the rite is declared)
+                    $this->sendStepResult(
+                        $to,
+                        $validate,
+                        $target,
+                        Step::VALIDATES,
+                        Status::FAIL,
+                        "The Data file $dataPath validates against the Schema " . basename($schema) . ', but ' . implode('; ', $riteErrors),
+                        $riteErrors,
+                        $runToken,
+                        requestId: $requestId
+                    );
+                } elseif ([] !== $memberErrors) {
+                    // A group file can be well formed and still disagree with the files of its members: it is not valid
+                    $this->sendStepResult(
+                        $to,
+                        $validate,
+                        $target,
+                        Step::VALIDATES,
+                        Status::FAIL,
+                        "The Data file $dataPath validates against the Schema " . basename($schema) . ', but its members disagree with it: ' . implode('; ', $memberErrors),
+                        $memberErrors,
+                        $runToken,
+                        requestId: $requestId
+                    );
+                } elseif (gettype($validationResult) === 'boolean' && $validationResult === true) {
                     $this->sendStepResult(
                         $to,
                         $validate,

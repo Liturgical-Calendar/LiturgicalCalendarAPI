@@ -1,0 +1,9 @@
+{
+    "id": "it-lazio",
+    "nation": "IT",
+    "labels": {
+        "it": "Diocesi del Lazio",
+        "en": "Dioceses of Lazio"
+    },
+    "dioceses": [ "romamo_it", "socaap_it" ]
+}

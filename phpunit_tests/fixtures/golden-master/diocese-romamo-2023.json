@@ -2011,37 +2011,6 @@
             "liturgical_season_lcl": "Tempo Ordinario"
         },
         {
-            "event_key": "OrdWeekday1Tuesday",
-            "name": "Martedì della Prima Settimana del Tempo Ordinario",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "verde"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-01-10T00:00:00+00:00",
-            "year": 2023,
-            "month": 1,
-            "month_short": "gen",
-            "month_long": "gennaio",
-            "day": 10,
-            "day_of_the_week_iso8601": 2,
-            "day_of_the_week_short": "mar",
-            "day_of_the_week_long": "martedì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230110",
-            "liturgical_year": "ANNO I",
-            "psalter_week": 1,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
             "event_key": "romamo_it_SantAgatone",
             "name": "[ Diocesi di Roma ] Sant'Agatone, papa",
             "color": [
@@ -4455,9 +4424,9 @@
             "color_lcl": [
                 "bianco"
             ],
-            "grade": 2,
-            "grade_lcl": "memoria facoltativa",
-            "grade_abbr": "mf",
+            "grade": 1,
+            "grade_lcl": "commemorazione",
+            "grade_abbr": "mf*",
             "grade_display": null,
             "common": [
                 "Pastors:For a Pope"
@@ -4517,9 +4486,9 @@
             "color_lcl": [
                 "bianco"
             ],
-            "grade": 2,
-            "grade_lcl": "memoria facoltativa",
-            "grade_abbr": "mf",
+            "grade": 1,
+            "grade_lcl": "commemorazione",
+            "grade_abbr": "mf*",
             "grade_display": null,
             "common": [
                 "Pastors:For a Pope"
@@ -6552,36 +6521,6 @@
             "liturgical_season_lcl": "Pasqua"
         },
         {
-            "event_key": "EasterWeekday2Wednesday",
-            "name": "Mercoledì della Seconda Settimana di Pasqua",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bianco"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-04-19T00:00:00+00:00",
-            "year": 2023,
-            "month": 4,
-            "month_short": "apr",
-            "month_long": "aprile",
-            "day": 19,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "mer",
-            "day_of_the_week_long": "mercoledì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230419#193",
-            "psalter_week": 2,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Pasqua"
-        },
-        {
             "event_key": "romamo_it_SanLeoneIX",
             "name": "[ Diocesi di Roma ] San Leone IX, papa",
             "color": [
@@ -8225,36 +8164,6 @@
             "liturgical_season_lcl": "Pasqua"
         },
         {
-            "event_key": "EasterWeekday7Tuesday",
-            "name": "Martedì della Settima Settimana di Pasqua",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bianco"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-05-23T00:00:00+00:00",
-            "year": 2023,
-            "month": 5,
-            "month_short": "mag",
-            "month_long": "maggio",
-            "day": 23,
-            "day_of_the_week_iso8601": 2,
-            "day_of_the_week_short": "mar",
-            "day_of_the_week_long": "martedì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230523",
-            "psalter_week": 3,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Pasqua"
-        },
-        {
             "event_key": "romamo_it_SanGiovanniBattistadeRossi",
             "name": "[ Diocesi di Roma ] San Giovanni Battista de Rossi, sacerdote",
             "color": [
@@ -8349,136 +8258,8 @@
             "liturgical_season_lcl": "Pasqua"
         },
         {
-            "event_key": "EasterWeekday7Thursday",
-            "name": "Giovedì della Settima Settimana di Pasqua",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bianco"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-05-25T00:00:00+00:00",
-            "year": 2023,
-            "month": 5,
-            "month_short": "mag",
-            "month_long": "maggio",
-            "day": 25,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "gio",
-            "day_of_the_week_long": "giovedì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230525#239",
-            "psalter_week": 3,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Pasqua"
-        },
-        {
-            "event_key": "StBedeVenerable",
-            "name": "San Beda il Venerabile, sacerdote e dottore",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bianco"
-            ],
-            "grade": 2,
-            "grade_lcl": "memoria facoltativa",
-            "grade_abbr": "mf",
-            "grade_display": null,
-            "common": [
-                "Doctors",
-                "Holy Men and Women:For a Monk"
-            ],
-            "common_lcl": "Dal Comune dei Dottori della Chiesa; oppure Dal Comune dei Santi e delle Sante: Per un monaco",
-            "type": "fixed",
-            "date": "2023-05-25T00:00:00+00:00",
-            "year": 2023,
-            "month": 5,
-            "month_short": "mag",
-            "month_long": "maggio",
-            "day": 25,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "gio",
-            "day_of_the_week_long": "giovedì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230525#283",
-            "psalter_week": 3,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Pasqua"
-        },
-        {
             "event_key": "StGregoryVII",
             "name": "San Gregorio VII, papa",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bianco"
-            ],
-            "grade": 2,
-            "grade_lcl": "memoria facoltativa",
-            "grade_abbr": "mf",
-            "grade_display": null,
-            "common": [
-                "Pastors:For a Pope"
-            ],
-            "common_lcl": "Dal Comune dei Pastori: Per un papa",
-            "type": "fixed",
-            "date": "2023-05-25T00:00:00+00:00",
-            "year": 2023,
-            "month": 5,
-            "month_short": "mag",
-            "month_long": "maggio",
-            "day": 25,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "gio",
-            "day_of_the_week_long": "giovedì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230525#284",
-            "psalter_week": 3,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Pasqua"
-        },
-        {
-            "event_key": "StMaryMagdalenePazzi",
-            "name": "Santa Maria Maddalena de Pazzi, vergine",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bianco"
-            ],
-            "grade": 2,
-            "grade_lcl": "memoria facoltativa",
-            "grade_abbr": "mf",
-            "grade_display": null,
-            "common": [
-                "Virgins:For One Virgin",
-                "Holy Men and Women:For Religious"
-            ],
-            "common_lcl": "Dal Comune delle Vergini: Per una vergine; oppure Dal Comune dei Santi e delle Sante: Per i religiosi",
-            "type": "fixed",
-            "date": "2023-05-25T00:00:00+00:00",
-            "year": 2023,
-            "month": 5,
-            "month_short": "mag",
-            "month_long": "maggio",
-            "day": 25,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "gio",
-            "day_of_the_week_long": "giovedì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230525#285",
-            "psalter_week": 3,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Pasqua"
-        },
-        {
-            "event_key": "romamo_it_SanGregorioVII",
-            "name": "[ Diocesi di Roma ] San Gregorio VII, papa",
             "color": [
                 "white"
             ],
@@ -8503,7 +8284,7 @@
             "day_of_the_week_iso8601": 4,
             "day_of_the_week_short": "gio",
             "day_of_the_week_long": "giovedì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230525",
+            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230525#284",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
             "liturgical_season_lcl": "Pasqua"
@@ -8797,71 +8578,8 @@
             "liturgical_season_lcl": "Tempo Ordinario"
         },
         {
-            "event_key": "OrdWeekday8Friday",
-            "name": "Venerdì della Ottava Settimana del Tempo Ordinario",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "verde"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-06-02T00:00:00+00:00",
-            "year": 2023,
-            "month": 6,
-            "month_short": "giu",
-            "month_long": "giugno",
-            "day": 2,
-            "day_of_the_week_iso8601": 5,
-            "day_of_the_week_short": "ven",
-            "day_of_the_week_long": "venerdì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230602",
-            "liturgical_year": "ANNO I",
-            "psalter_week": 4,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
             "event_key": "StsMarcellinusPeter",
             "name": "Santi Marcellino e Pietro, martiri",
-            "color": [
-                "red"
-            ],
-            "color_lcl": [
-                "rosso"
-            ],
-            "grade": 2,
-            "grade_lcl": "memoria facoltativa",
-            "grade_abbr": "mf",
-            "grade_display": null,
-            "common": [
-                "Martyrs:For Several Martyrs"
-            ],
-            "common_lcl": "Dal Comune dei Martiri: Per più martiri",
-            "type": "fixed",
-            "date": "2023-06-02T00:00:00+00:00",
-            "year": 2023,
-            "month": 6,
-            "month_short": "giu",
-            "month_long": "giugno",
-            "day": 2,
-            "day_of_the_week_iso8601": 5,
-            "day_of_the_week_short": "ven",
-            "day_of_the_week_long": "venerdì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230602#647",
-            "psalter_week": 4,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
-            "event_key": "romamo_it_SantiMarcellinoePietro",
-            "name": "[ Diocesi di Roma ] Santi Marcellino e Pietro, martiri",
             "color": [
                 "red"
             ],
@@ -8886,7 +8604,7 @@
             "day_of_the_week_iso8601": 5,
             "day_of_the_week_short": "ven",
             "day_of_the_week_long": "venerdì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230602",
+            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230602#647",
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempo Ordinario"
@@ -9147,69 +8865,6 @@
             "day_of_the_week_long": "giovedì",
             "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230608",
             "liturgical_year": "ANNO I",
-            "psalter_week": 1,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
-            "event_key": "OrdWeekday9Friday",
-            "name": "Venerdì della Nona Settimana del Tempo Ordinario",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "verde"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-06-09T00:00:00+00:00",
-            "year": 2023,
-            "month": 6,
-            "month_short": "giu",
-            "month_long": "giugno",
-            "day": 9,
-            "day_of_the_week_iso8601": 5,
-            "day_of_the_week_short": "ven",
-            "day_of_the_week_long": "venerdì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230609",
-            "liturgical_year": "ANNO I",
-            "psalter_week": 1,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
-            "event_key": "StEphrem",
-            "name": "Sant'Efrem, diacono e dottore",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bianco"
-            ],
-            "grade": 2,
-            "grade_lcl": "memoria facoltativa",
-            "grade_abbr": "mf",
-            "grade_display": null,
-            "common": [
-                "Doctors"
-            ],
-            "common_lcl": "Dal Comune dei Dottori della Chiesa",
-            "type": "fixed",
-            "date": "2023-06-09T00:00:00+00:00",
-            "year": 2023,
-            "month": 6,
-            "month_short": "giu",
-            "month_long": "giugno",
-            "day": 9,
-            "day_of_the_week_iso8601": 5,
-            "day_of_the_week_short": "ven",
-            "day_of_the_week_long": "venerdì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230609#842",
             "psalter_week": 1,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempo Ordinario"
@@ -10183,42 +9838,8 @@
             "liturgical_season_lcl": "Tempo Ordinario"
         },
         {
-            "event_key": "romamo_it_SantiPietroePaoloApostoliPatroniChiesaRomana_vigil",
-            "name": "[ Diocesi di Roma ] Santi Pietro e Paolo, Apostoli, Patroni della Chiesa romana Messa della vigilia",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bianco"
-            ],
-            "grade": 6,
-            "grade_lcl": "SOLENNITÀ",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Proprio",
-            "type": "fixed",
-            "date": "2023-06-28T00:00:00+00:00",
-            "year": 2023,
-            "month": 6,
-            "month_short": "giu",
-            "month_long": "giugno",
-            "day": 28,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "mer",
-            "day_of_the_week_long": "mercoledì",
-            "liturgical_year": "ANNO A",
-            "is_vigil_mass": true,
-            "is_vigil_for": "romamo_it_SantiPietroePaoloApostoliPatroniChiesaRomana",
-            "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
             "event_key": "StsPeterPaulAp_vigil",
-            "name": "Santi Pietro e Paolo, Apostoli Messa della vigilia",
+            "name": "Santi Pietro e Paolo, Apostoli, Patroni della Chiesa romana Messa della vigilia",
             "color": [
                 "red"
             ],
@@ -10251,7 +9872,7 @@
         },
         {
             "event_key": "StsPeterPaulAp",
-            "name": "Santi Pietro e Paolo, Apostoli",
+            "name": "Santi Pietro e Paolo, Apostoli, Patroni della Chiesa romana",
             "color": [
                 "red"
             ],
@@ -10281,111 +9902,12 @@
             "has_vesper_i": true,
             "has_vesper_ii": true,
             "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
-            "event_key": "romamo_it_SantiPietroePaoloApostoliPatroniChiesaRomana",
-            "name": "[ Diocesi di Roma ] Santi Pietro e Paolo, Apostoli, Patroni della Chiesa romana",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bianco"
-            ],
-            "grade": 6,
-            "grade_lcl": "SOLENNITÀ",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Proprio",
-            "type": "fixed",
-            "date": "2023-06-29T00:00:00+00:00",
-            "year": 2023,
-            "month": 6,
-            "month_short": "giu",
-            "month_long": "giugno",
-            "day": 29,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "gio",
-            "day_of_the_week_long": "giovedì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230629",
-            "liturgical_year": "ANNO A",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
-            "has_vesper_ii": true,
-            "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
-            "event_key": "OrdWeekday12Friday",
-            "name": "Venerdì della Dodicesima Settimana del Tempo Ordinario",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "verde"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-06-30T00:00:00+00:00",
-            "year": 2023,
-            "month": 6,
-            "month_short": "giu",
-            "month_long": "giugno",
-            "day": 30,
-            "day_of_the_week_iso8601": 5,
-            "day_of_the_week_short": "ven",
-            "day_of_the_week_long": "venerdì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230630",
-            "liturgical_year": "ANNO I",
-            "psalter_week": 4,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempo Ordinario"
         },
         {
             "event_key": "FirstMartyrsRome",
             "name": "Santi Primi Martiri della Chiesa Romana",
-            "color": [
-                "red"
-            ],
-            "color_lcl": [
-                "rosso"
-            ],
-            "grade": 2,
-            "grade_lcl": "memoria facoltativa",
-            "grade_abbr": "mf",
-            "grade_display": null,
-            "common": [
-                "Martyrs:For Several Martyrs"
-            ],
-            "common_lcl": "Dal Comune dei Martiri: Per più martiri",
-            "type": "fixed",
-            "date": "2023-06-30T00:00:00+00:00",
-            "year": 2023,
-            "month": 6,
-            "month_short": "giu",
-            "month_long": "giugno",
-            "day": 30,
-            "day_of_the_week_iso8601": 5,
-            "day_of_the_week_short": "ven",
-            "day_of_the_week_long": "venerdì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230630#674",
-            "psalter_week": 4,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
-            "event_key": "romamo_it_SantiPrimiMartiriChiesaRomana",
-            "name": "[ Diocesi di Roma ] Santi Primi Martiri della Chiesa romana",
             "color": [
                 "red"
             ],
@@ -10410,7 +9932,7 @@
             "day_of_the_week_iso8601": 5,
             "day_of_the_week_short": "ven",
             "day_of_the_week_long": "venerdì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230630",
+            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230630#674",
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempo Ordinario"
@@ -15633,37 +15155,6 @@
             "liturgical_season_lcl": "Tempo Ordinario"
         },
         {
-            "event_key": "OrdWeekday27Saturday",
-            "name": "Sabato della Venti­settesima Settimana del Tempo Ordinario",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "verde"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-10-14T00:00:00+00:00",
-            "year": 2023,
-            "month": 10,
-            "month_short": "ott",
-            "month_long": "ottobre",
-            "day": 14,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "sab",
-            "day_of_the_week_long": "sabato",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20231014#785",
-            "liturgical_year": "ANNO I",
-            "psalter_week": 3,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
             "event_key": "StCallistusIPope",
             "name": "San Callisto I, papa e martire",
             "color": [
@@ -15673,73 +15164,6 @@
             "color_lcl": [
                 "bianco",
                 "rosso"
-            ],
-            "grade": 2,
-            "grade_lcl": "memoria facoltativa",
-            "grade_abbr": "mf",
-            "grade_display": null,
-            "common": [
-                "Martyrs:For One Martyr",
-                "Pastors:For a Pope"
-            ],
-            "common_lcl": "Dal Comune dei Martiri: Per un martire; oppure Dal Comune dei Pastori: Per un papa",
-            "type": "fixed",
-            "date": "2023-10-14T00:00:00+00:00",
-            "year": 2023,
-            "month": 10,
-            "month_short": "ott",
-            "month_long": "ottobre",
-            "day": 14,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "sab",
-            "day_of_the_week_long": "sabato",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20231014#479",
-            "psalter_week": 3,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
-            "event_key": "SatMemBVM14",
-            "name": "Memoria di Santa Maria in sabato",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bianco"
-            ],
-            "grade": 2,
-            "grade_lcl": "memoria facoltativa",
-            "grade_abbr": "mf",
-            "grade_display": null,
-            "common": [
-                "Blessed Virgin Mary"
-            ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
-            "type": "mobile",
-            "date": "2023-10-14T00:00:00+00:00",
-            "year": 2023,
-            "month": 10,
-            "month_short": "ott",
-            "month_long": "ottobre",
-            "day": 14,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "sab",
-            "day_of_the_week_long": "sabato",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20231014",
-            "psalter_week": 3,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
-            "event_key": "romamo_it_SanCallistoI",
-            "name": "[ Diocesi di Roma ] San Callisto I, papa e martire",
-            "color": [
-                "red",
-                "white"
-            ],
-            "color_lcl": [
-                "rosso",
-                "bianco"
             ],
             "grade": 3,
             "grade_lcl": "Memoria",
@@ -15760,7 +15184,7 @@
             "day_of_the_week_iso8601": 6,
             "day_of_the_week_short": "sab",
             "day_of_the_week_long": "sabato",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20231014",
+            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20231014#479",
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempo Ordinario"
@@ -16121,69 +15545,6 @@
             "liturgical_season_lcl": "Tempo Ordinario"
         },
         {
-            "event_key": "OrdWeekday28Saturday",
-            "name": "Sabato della Vent­ottesima Settimana del Tempo Ordinario",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "verde"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-10-21T00:00:00+00:00",
-            "year": 2023,
-            "month": 10,
-            "month_short": "ott",
-            "month_long": "ottobre",
-            "day": 21,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "sab",
-            "day_of_the_week_long": "sabato",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20231021",
-            "liturgical_year": "ANNO I",
-            "psalter_week": 4,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
-            "event_key": "SatMemBVM15",
-            "name": "Memoria di Santa Maria in sabato",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bianco"
-            ],
-            "grade": 2,
-            "grade_lcl": "memoria facoltativa",
-            "grade_abbr": "mf",
-            "grade_display": null,
-            "common": [
-                "Blessed Virgin Mary"
-            ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
-            "type": "mobile",
-            "date": "2023-10-21T00:00:00+00:00",
-            "year": 2023,
-            "month": 10,
-            "month_short": "ott",
-            "month_long": "ottobre",
-            "day": 21,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "sab",
-            "day_of_the_week_long": "sabato",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20231021",
-            "psalter_week": 4,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
             "event_key": "romamo_it_SanGaspareBufalo",
             "name": "[ Diocesi di Roma ] San Gaspare del Bufalo, presbitero",
             "color": [
@@ -16438,41 +15799,9 @@
             "day_of_the_week_short": "mar",
             "day_of_the_week_long": "martedì",
             "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20231025",
-            "liturgical_year": "ANNO A",
             "is_vigil_mass": true,
             "is_vigil_for": "romamo_it_AnniversarioDedicazionePropriaChiesa",
             "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
-            "event_key": "OrdWeekday29Wednesday",
-            "name": "Mercoledì della Venti­novesima Settimana del Tempo Ordinario",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "verde"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-10-25T00:00:00+00:00",
-            "year": 2023,
-            "month": 10,
-            "month_short": "ott",
-            "month_long": "ottobre",
-            "day": 25,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "mer",
-            "day_of_the_week_long": "mercoledì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20231025#776",
-            "liturgical_year": "ANNO I",
-            "psalter_week": 1,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempo Ordinario"
         },
@@ -16504,7 +15833,6 @@
             "day_of_the_week_short": "mer",
             "day_of_the_week_long": "mercoledì",
             "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20231025",
-            "liturgical_year": "ANNO A",
             "has_vigil_mass": true,
             "has_vesper_i": true,
             "has_vesper_ii": true,
@@ -17096,38 +16424,6 @@
             "liturgical_season_lcl": "Tempo Ordinario"
         },
         {
-            "event_key": "romamo_it_DedicazioneBasilicaLateranense",
-            "name": "[ Diocesi di Roma ] Dedicazione della basilica lateranense",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bianco"
-            ],
-            "grade": 4,
-            "grade_lcl": "FESTA",
-            "grade_abbr": "F",
-            "grade_display": null,
-            "common": [
-                "Dedication of a Church"
-            ],
-            "common_lcl": "Dal Comune della Dedicazione di una Chiesa",
-            "type": "fixed",
-            "date": "2023-11-09T00:00:00+00:00",
-            "year": 2023,
-            "month": 11,
-            "month_short": "nov",
-            "month_long": "novembre",
-            "day": 9,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "gio",
-            "day_of_the_week_long": "giovedì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20231109",
-            "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
             "event_key": "DedicationLateran",
             "name": "Dedicazione della Basilica lateranense",
             "color": [
@@ -17286,37 +16582,6 @@
             "has_vigil_mass": true,
             "has_vesper_i": true,
             "has_vesper_ii": true,
-            "psalter_week": 4,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
-            "event_key": "OrdWeekday32Monday",
-            "name": "Lunedì della Trenta­duesima Settimana del Tempo Ordinario",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "verde"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-11-13T00:00:00+00:00",
-            "year": 2023,
-            "month": 11,
-            "month_short": "nov",
-            "month_long": "novembre",
-            "day": 13,
-            "day_of_the_week_iso8601": 1,
-            "day_of_the_week_short": "lun",
-            "day_of_the_week_long": "lunedì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20231113",
-            "liturgical_year": "ANNO I",
             "psalter_week": 4,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempo Ordinario"
@@ -17869,37 +17134,6 @@
             "liturgical_season_lcl": "Tempo Ordinario"
         },
         {
-            "event_key": "OrdWeekday33Thursday",
-            "name": "Giovedì della Trenta­treesima Settimana del Tempo Ordinario",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "verde"
-            ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-11-23T00:00:00+00:00",
-            "year": 2023,
-            "month": 11,
-            "month_short": "nov",
-            "month_long": "novembre",
-            "day": 23,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "gio",
-            "day_of_the_week_long": "giovedì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20231123",
-            "liturgical_year": "ANNO I",
-            "psalter_week": 1,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
             "event_key": "StClementIPope",
             "name": "San Clemente I, papa e martire",
             "color": [
@@ -17909,74 +17143,6 @@
             "color_lcl": [
                 "bianco",
                 "rosso"
-            ],
-            "grade": 2,
-            "grade_lcl": "memoria facoltativa",
-            "grade_abbr": "mf",
-            "grade_display": null,
-            "common": [
-                "Martyrs:For One Martyr",
-                "Pastors:For a Pope"
-            ],
-            "common_lcl": "Dal Comune dei Martiri: Per un martire; oppure Dal Comune dei Pastori: Per un papa",
-            "type": "fixed",
-            "date": "2023-11-23T00:00:00+00:00",
-            "year": 2023,
-            "month": 11,
-            "month_short": "nov",
-            "month_long": "novembre",
-            "day": 23,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "gio",
-            "day_of_the_week_long": "giovedì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20231123#516",
-            "psalter_week": 1,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
-            "event_key": "StColumban",
-            "name": "San Colombano, abate",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bianco"
-            ],
-            "grade": 2,
-            "grade_lcl": "memoria facoltativa",
-            "grade_abbr": "mf",
-            "grade_display": null,
-            "common": [
-                "Pastors:For Missionaries",
-                "Holy Men and Women:For an Abbot"
-            ],
-            "common_lcl": "Dal Comune dei Pastori: Per i missionari; oppure Dal Comune dei Santi e delle Sante: Per un abate",
-            "type": "fixed",
-            "date": "2023-11-23T00:00:00+00:00",
-            "year": 2023,
-            "month": 11,
-            "month_short": "nov",
-            "month_long": "novembre",
-            "day": 23,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "gio",
-            "day_of_the_week_long": "giovedì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20231123#517",
-            "psalter_week": 1,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
-            "event_key": "romamo_it_SanClementeI",
-            "name": "[ Diocesi di Roma ] San Clemente I, papa e martire",
-            "color": [
-                "red",
-                "white"
-            ],
-            "color_lcl": [
-                "rosso",
-                "bianco"
             ],
             "grade": 3,
             "grade_lcl": "Memoria",
@@ -17997,7 +17163,7 @@
             "day_of_the_week_iso8601": 4,
             "day_of_the_week_short": "gio",
             "day_of_the_week_long": "giovedì",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20231123",
+            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20231123#516",
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempo Ordinario"
@@ -18831,12 +17997,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "romamo_it_SantiPietroePaoloApostoliPatroniChiesaRomana",
-                "date": "2023-06-29T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "romamo_it_AnniversarioDedicazionePropriaChiesa",
                 "date": "2023-10-25T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18891,7 +18051,6 @@
             "Assumption",
             "AllSaints",
             "AllSouls",
-            "romamo_it_SantiPietroePaoloApostoliPatroniChiesaRomana",
             "romamo_it_AnniversarioDedicazionePropriaChiesa"
         ],
         "feasts_lord": [
@@ -19274,12 +18433,6 @@
                 "date": "2023-10-04T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
-            },
-            {
-                "event_key": "romamo_it_DedicazioneBasilicaLateranense",
-                "date": "2023-11-09T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
             }
         ],
         "feasts_keys": [
@@ -19305,8 +18458,7 @@
             "StsCyrilMethodius",
             "StCatherineSiena",
             "StEdithStein",
-            "StFrancisAssisi",
-            "romamo_it_DedicazioneBasilicaLateranense"
+            "StFrancisAssisi"
         ],
         "memorials": [
             {
@@ -19646,13 +18798,13 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "romamo_it_SanGregorioVII",
+                "event_key": "StGregoryVII",
                 "date": "2023-05-25T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
             {
-                "event_key": "romamo_it_SantiMarcellinoePietro",
+                "event_key": "StsMarcellinusPeter",
                 "date": "2023-06-02T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
@@ -19676,7 +18828,7 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "romamo_it_SanClementeI",
+                "event_key": "StClementIPope",
                 "date": "2023-11-23T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
@@ -19688,13 +18840,13 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "romamo_it_SanCallistoI",
+                "event_key": "StCallistusIPope",
                 "date": "2023-10-14T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
             {
-                "event_key": "romamo_it_SantiPrimiMartiriChiesaRomana",
+                "event_key": "FirstMartyrsRome",
                 "date": "2023-06-30T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
@@ -19757,15 +18909,15 @@
             "MaryMotherChurch",
             "romamo_it_SanLeoneIX",
             "romamo_it_SanGiovanniBattistadeRossi",
-            "romamo_it_SanGregorioVII",
-            "romamo_it_SantiMarcellinoePietro",
+            "StGregoryVII",
+            "StsMarcellinusPeter",
             "romamo_it_BeataAnnaMariaTaigi",
             "romamo_it_SanGaspareBufalo",
             "romamo_it_SanNicolaI",
-            "romamo_it_SanClementeI",
+            "StClementIPope",
             "romamo_it_SantAgatone",
-            "romamo_it_SanCallistoI",
-            "romamo_it_SantiPrimiMartiriChiesaRomana"
+            "StCallistusIPope",
+            "FirstMartyrsRome"
         ],
         "suppressed_events": [
             {
@@ -19977,6 +19129,114 @@
                 "date": "2023-08-09T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday1Tuesday",
+                "date": "2023-01-10T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday2Wednesday",
+                "date": "2023-04-19T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday7Tuesday",
+                "date": "2023-05-23T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StBedeVenerable",
+                "date": "2023-05-25T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StMaryMagdalenePazzi",
+                "date": "2023-05-25T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday7Thursday",
+                "date": "2023-05-25T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday8Friday",
+                "date": "2023-06-02T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StEphrem",
+                "date": "2023-06-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday9Friday",
+                "date": "2023-06-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday12Friday",
+                "date": "2023-06-30T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "SatMemBVM14",
+                "date": "2023-10-14T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday27Saturday",
+                "date": "2023-10-14T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "SatMemBVM15",
+                "date": "2023-10-21T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday28Saturday",
+                "date": "2023-10-21T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday29Wednesday",
+                "date": "2023-10-25T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday32Monday",
+                "date": "2023-11-13T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StColumban",
+                "date": "2023-11-23T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday33Thursday",
+                "date": "2023-11-23T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "suppressed_events_keys": [
@@ -20014,7 +19274,25 @@
             "StAdalbert",
             "StChristopherMagallanes",
             "StAugustineZhaoRong",
-            "OrdWeekday18Wednesday"
+            "OrdWeekday18Wednesday",
+            "OrdWeekday1Tuesday",
+            "EasterWeekday2Wednesday",
+            "EasterWeekday7Tuesday",
+            "StBedeVenerable",
+            "StMaryMagdalenePazzi",
+            "EasterWeekday7Thursday",
+            "OrdWeekday8Friday",
+            "StEphrem",
+            "OrdWeekday9Friday",
+            "OrdWeekday12Friday",
+            "SatMemBVM14",
+            "OrdWeekday27Saturday",
+            "SatMemBVM15",
+            "OrdWeekday28Saturday",
+            "OrdWeekday29Wednesday",
+            "OrdWeekday32Monday",
+            "StColumban",
+            "OrdWeekday33Thursday"
         ],
         "reinstated_events": [],
         "reinstated_events_keys": [],
@@ -20110,15 +19388,7 @@
         "Non è stato trovato un file con i dati del santorale di: Messale Romano ed. 2020 pubblicata dalla CEI",
         "Il grado del memoria facoltativa 'San Nicola, vescovo' è stato cambiato in 'Memoria' nel calendario nazionale 'IT' a partire dall'anno 2017 (<a href=\"https://liturgico.chiesacattolica.it/memoria-di-san-nicola/\" target=\"_blank\">https://liturgico.chiesacattolica.it/memoria-di-san-nicola/</a>), applicabile all'anno 2022.",
         "La feria '<i>Martedì della Seconda Settimana dell'Avvento</i>' è soppiantata dalla Memoria '<i>San Nicola, vescovo</i>' nell'anno 2022.",
-        "romamo_it: La memoria facoltativa '<i>[ Diocesi di Roma ] Beato Gregorio X, papa</i>', propria del calendario del Diocesi di Roma e solitamente celebrata il <b>9 gennaio</b>, viene soppressa dalla Domenica <i>Battesimo del Signore</i> nell'anno 2022.",
-        "romamo_it: La Memoria '<i>San Martino I, papa e martire</i>', propria del calendario del Diocesi di Roma e solitamente celebrata il <b>13 aprile</b>, viene soppressa dalla <i>celebrazione con precedenza sulle solennità</i> <i>Mercoledì della Settimana Santa</i> nell'anno 2022.",
-        "romamo_it: La Memoria '<i>San Benedetto Giuseppe Labre</i>', propria del calendario del Diocesi di Roma e solitamente celebrata il <b>16 aprile</b>, viene soppressa dalla <i>celebrazione con precedenza sulle solennità</i> <i>Vigilia Pasquale</i> nell'anno 2022.",
-        "romamo_it: La Memoria '<i>[ Diocesi di Roma ] San Leone IX, papa</i>', propria del calendario del Diocesi di Roma e solitamente celebrata il <b>19 aprile</b>, viene soppressa dalla <i>celebrazione con precedenza sulle solennità</i> <i>Martedì dell'Ottava di Pasqua</i> nell'anno 2022.",
-        "romamo_it: La memoria facoltativa '<i>[ Diocesi di Roma ] Santi Giovanni e Paolo, martiri</i>', propria del calendario del Diocesi di Roma e solitamente celebrata il <b>26 giugno</b>, viene soppressa dalla Domenica <i>XIII Domenica del Tempo Ordinario</i> nell'anno 2022.",
-        "romamo_it: La Memoria '<i>[ Diocesi di Roma ] San Nicola I, papa</i>', propria del calendario del Diocesi di Roma e solitamente celebrata il <b>13 novembre</b>, viene soppressa dalla Domenica <i>XXXIII Domenica del Tempo Ordinario</i> nell'anno 2022.",
-        "romamo_it: La memoria facoltativa '<i>[ Diocesi di Roma ] San Gelasio I, papa</i>', propria del calendario del Diocesi di Roma e solitamente celebrata il <b>20 novembre</b>, viene soppressa dalla SOLENNITÀ <i>Cristo Re dell'Universo</i> nell'anno 2022.",
-        "romamo_it: La Memoria '<i>[ Diocesi di Roma ] San Damaso I, papa</i>', propria del calendario del Diocesi di Roma e solitamente celebrata il <b>11 dicembre</b>, viene soppressa dalla <i>celebrazione con precedenza sulle solennità</i> <i>Terza Domenica dell'Avvento (Gaudete)</i> nell'anno 2022.",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> romamo_it: La Solennità '<i>[ Diocesi di Roma ] Santi Pietro e Paolo, Apostoli, Patroni della Chiesa romana</i>', propria del calendario del Diocesi di Roma e solitamente celebrata il <b>29 giugno</b>, coincide con la Domenica o Solennità '<i>Santi Pietro e Paolo, Apostoli</i>' nell'anno 2022! Bisogna fare qualcosa a riguardo?",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> La Memoria 'San Damaso I, papa', solitamente celebrata il 11 dicembre, è stata soppressa dal <i>celebrazione con precedenza sulle solennità</i> 'Terza Domenica dell'Avvento (Gaudete)' nell'anno 2022, e sebbene sia stata elevata a festività patronale per il Calendario Diocesi di Roma, non è stata reintegrata.",
         "La Solennità 'San Giuseppe Sposo della Beata Vergine Maria' cade di Quarta Domenica della Quaresima nell'anno 2023, pertanto la celebrazione è stata trasferita al lunedì seguente (20 marzo) in accordo con il <a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1990/notitiae-26-(1990)/Notitiae-284-285-1990.pdf\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>.",
         "'XVIII Domenica del Tempo Ordinario' è soppiantata dalla FESTA DEL SIGNORE 'Trasfigurazione del Signore' nell'anno 2023.",
         "'X Domenica del Tempo Ordinario' è soppiantata dalla <i>celebrazione con precedenza sulle solennità</i> 'Santissimo Corpo e Sangue di Cristo' nell'anno 2023.",
@@ -20204,13 +19474,30 @@
         "Il grado del memoria facoltativa 'San Nicola, vescovo' è stato cambiato in 'Memoria' nel calendario nazionale 'IT' a partire dall'anno 2017 (<a href=\"https://liturgico.chiesacattolica.it/memoria-di-san-nicola/\" target=\"_blank\">https://liturgico.chiesacattolica.it/memoria-di-san-nicola/</a>), applicabile all'anno 2023.",
         "La feria '<i>Mercoledì della Diciottesima Settimana del Tempo Ordinario</i>' è soppiantata dalla FESTA '<i>Santa Teresa Benedetta della Croce, vergine e martire, patrona d'Europa</i>' nell'anno 2023.",
         "romamo_it: La Memoria '<i>San Vincenzo Pallotti, sacerdote</i>', propria del calendario del Diocesi di Roma e solitamente celebrata il <b>22 gennaio</b>, viene soppressa dalla Domenica <i>III Domenica del Tempo Ordinario</i> nell'anno 2023.",
-        "romamo_it: La Memoria '<i>San Martino I, papa e martire</i>', propria del calendario del Diocesi di Roma e solitamente celebrata il <b>13 aprile</b>, viene soppressa dalla <i>celebrazione con precedenza sulle solennità</i> <i>Giovedì dell'Ottava di Pasqua</i> nell'anno 2023.",
+        "La memoria facoltativa '[ Diocesi di Roma ] Santo Ilaro, papa' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2023, pertanto il grado è stato ridotto a Commemorazione.",
+        "La memoria facoltativa '[ Diocesi di Roma ] San Felice III, papa' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2023, pertanto il grado è stato ridotto a Commemorazione.",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> La Memoria 'San Martino I, papa e martire', solitamente celebrata il 13 aprile, è stata soppressa dal <i>celebrazione con precedenza sulle solennità</i> 'Giovedì dell'Ottava di Pasqua' nell'anno 2023, e sebbene sia stata elevata a festività patronale per il Calendario Diocesi di Roma, non è stata reintegrata.",
         "romamo_it: La Memoria '<i>San Benedetto Giuseppe Labre</i>', propria del calendario del Diocesi di Roma e solitamente celebrata il <b>16 aprile</b>, viene soppressa dalla <i>celebrazione con precedenza sulle solennità</i> <i>Seconda Domenica della Pasqua oppure Domenica della Divina Misericordia</i> nell'anno 2023.",
-        "romamo_it: La Memoria '<i>San Pio V, papa</i>', propria del calendario del Diocesi di Roma e solitamente celebrata il <b>30 aprile</b>, viene soppressa dalla <i>celebrazione con precedenza sulle solennità</i> <i>Quarta Domenica della Pasqua</i> nell'anno 2023.",
-        "romamo_it: La Memoria '<i>Santa Brigida, religiosa</i>', propria del calendario del Diocesi di Roma e solitamente celebrata il <b>23 luglio</b>, viene soppressa dalla Domenica <i>XVI Domenica del Tempo Ordinario</i> nell'anno 2023.",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> La Memoria 'San Pio V, papa', solitamente celebrata il 30 aprile, è stata soppressa dal <i>celebrazione con precedenza sulle solennità</i> 'Quarta Domenica della Pasqua' nell'anno 2023, e sebbene sia stata elevata a festività patronale per il Calendario Diocesi di Roma, non è stata reintegrata.",
         "romamo_it: La memoria facoltativa '<i>San Siricio, papa</i>', propria del calendario del Diocesi di Roma e solitamente celebrata il <b>26 novembre</b>, viene soppressa dalla SOLENNITÀ <i>Cristo Re dell'Universo</i> nell'anno 2023.",
-        "romamo_it: La Memoria '<i>San Giovanni Paolo II, papa</i>', propria del calendario del Diocesi di Roma e solitamente celebrata il <b>22 ottobre</b>, viene soppressa dalla Domenica <i>XXIX Domenica del Tempo Ordinario</i> nell'anno 2023.",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> romamo_it: La Solennità '<i>Santi Pietro e Paolo, Apostoli, Patroni della Chiesa romana</i>', propria del calendario del Diocesi di Roma e solitamente celebrata il <b>29 giugno</b>, coincide con la Domenica o Solennità '<i>Santi Pietro e Paolo, Apostoli</i>' nell'anno 2023! Bisogna fare qualcosa a riguardo?",
-        "romamo_it: La memoria facoltativa '<i>San Leonardo da Porto Maurizio, presbitero</i>', propria del calendario del Diocesi di Roma e solitamente celebrata il <b>26 novembre</b>, viene soppressa dalla SOLENNITÀ <i>Cristo Re dell'Universo</i> nell'anno 2023."
+        "romamo_it: La memoria facoltativa '<i>San Leonardo da Porto Maurizio, presbitero</i>', propria del calendario del Diocesi di Roma e solitamente celebrata il <b>26 novembre</b>, viene soppressa dalla SOLENNITÀ <i>Cristo Re dell'Universo</i> nell'anno 2023.",
+        "La feria '<i>Martedì della Prima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Diocesi di Roma ] Sant'Agatone, papa</i>' nell'anno 2023.",
+        "La feria '<i>Mercoledì della Seconda Settimana di Pasqua</i>' è soppiantata dalla Memoria '<i>[ Diocesi di Roma ] San Leone IX, papa</i>' nell'anno 2023.",
+        "La feria '<i>Martedì della Settima Settimana di Pasqua</i>' è soppiantata dalla Memoria '<i>[ Diocesi di Roma ] San Giovanni Battista de Rossi, sacerdote</i>' nell'anno 2023.",
+        "La memoria facoltativa '<i>San Beda il Venerabile, sacerdote e dottore</i>' è soppiantata dalla Memoria '<i>San Gregorio VII, papa</i>' nell'anno 2023.",
+        "La memoria facoltativa '<i>Santa Maria Maddalena de Pazzi, vergine</i>' è soppiantata dalla Memoria '<i>San Gregorio VII, papa</i>' nell'anno 2023.",
+        "La feria '<i>Giovedì della Settima Settimana di Pasqua</i>' è soppiantata dalla Memoria '<i>San Gregorio VII, papa</i>' nell'anno 2023.",
+        "La feria '<i>Venerdì della Ottava Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>Santi Marcellino e Pietro, martiri</i>' nell'anno 2023.",
+        "La memoria facoltativa '<i>Sant'Efrem, diacono e dottore</i>' è soppiantata dalla Memoria '<i>[ Diocesi di Roma ] Beata Anna Maria Taigi</i>' nell'anno 2023.",
+        "La feria '<i>Venerdì della Nona Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Diocesi di Roma ] Beata Anna Maria Taigi</i>' nell'anno 2023.",
+        "La feria '<i>Venerdì della Dodicesima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>Santi Primi Martiri della Chiesa Romana</i>' nell'anno 2023.",
+        "La memoria facoltativa '<i>Memoria di Santa Maria in sabato</i>' è soppiantata dalla Memoria '<i>San Callisto I, papa e martire</i>' nell'anno 2023.",
+        "La feria '<i>Sabato della Venti­settesima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>San Callisto I, papa e martire</i>' nell'anno 2023.",
+        "La memoria facoltativa '<i>Memoria di Santa Maria in sabato</i>' è soppiantata dalla Memoria '<i>[ Diocesi di Roma ] San Gaspare del Bufalo, presbitero</i>' nell'anno 2023.",
+        "La feria '<i>Sabato della Vent­ottesima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Diocesi di Roma ] San Gaspare del Bufalo, presbitero</i>' nell'anno 2023.",
+        "La feria '<i>Mercoledì della Venti­novesima Settimana del Tempo Ordinario</i>' è soppiantata dalla SOLENNITÀ '<i>[ Diocesi di Roma ] Anniversario della Dedicazione della propria chiesa</i>' nell'anno 2023.",
+        "La feria '<i>Lunedì della Trenta­duesima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Diocesi di Roma ] San Nicola I, papa</i>' nell'anno 2023.",
+        "La memoria facoltativa '<i>San Colombano, abate</i>' è soppiantata dalla Memoria '<i>San Clemente I, papa e martire</i>' nell'anno 2023.",
+        "La feria '<i>Giovedì della Trenta­treesima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>San Clemente I, papa e martire</i>' nell'anno 2023."
     ]
 }

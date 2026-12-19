@@ -13,6 +13,9 @@
                     "$ref": "#/definitions/DiocesanCalendarSettings"
                 },
                 {
+                    "$ref": "#/definitions/DiocesanGroupSettings"
+                },
+                {
                     "$ref": "#/definitions/DiocesanCalendarSettingsWithoutNationalCalendar"
                 },
                 {
@@ -446,7 +449,7 @@
                     "title": "Event Index",
                     "description": "A sequential index number assigned to each liturgical event in the calendar, starting from 0 for the first event that is calculated. This index helps to uniquely identify and reference each event within the liturgical calendar for that year, seeing that the `event_key` property might not be unique.",
                     "minimum": 0,
-                    "maximum": 2000
+                    "maximum": 65535
                 },
                 "event_key": {
                     "$ref": "./CommonDef.json#/definitions/EventKeyVigilMass"
@@ -667,7 +670,7 @@
                     "title": "Event Index",
                     "description": "A sequential index number assigned to each liturgical event in the calendar, starting from 0 for the first event that is calculated. This index helps to uniquely identify and reference each event within the liturgical calendar for that year, seeing that the `event_key` property might not be unique.",
                     "minimum": 0,
-                    "maximum": 2000
+                    "maximum": 65535
                 },
                 "event_key": {
                     "$ref": "./CommonDef.json#/definitions/EventKeyNonVigilMass"
@@ -1011,6 +1014,85 @@
                 "national_calendar",
                 "holydays_of_obligation",
                 "rite"
+            ]
+        },
+        "DiocesanGroupSettings": {
+            "type": "object",
+            "title": "Diocesan Group Settings",
+            "description": "the settings utilized (and possibly requested) to generate the calendar of a group of dioceses (`/calendar/group/{group_id}`): the settings of the group's nation, which `national_calendar` names. A member whose own settings differ adds the celebrations they move beside the others, labelled; the settings echoed here are never a member's.",
+            "additionalProperties": false,
+            "properties": {
+                "year": {
+                    "$ref": "./CommonDef.json#/definitions/Year"
+                },
+                "year_type": {
+                    "type": "string",
+                    "enum": [
+                        "CIVIL",
+                        "LITURGICAL"
+                    ]
+                },
+                "epiphany": {
+                    "$ref": "./CommonDef.json#/definitions/Epiphany"
+                },
+                "ascension": {
+                    "$ref": "./CommonDef.json#/definitions/Ascension"
+                },
+                "corpus_christi": {
+                    "$ref": "./CommonDef.json#/definitions/CorpusChristi"
+                },
+                "assumption": {
+                    "$ref": "./CommonDef.json#/definitions/SundayTransfer"
+                },
+                "all_saints": {
+                    "$ref": "./CommonDef.json#/definitions/SundayTransfer"
+                },
+                "impeded_solemnity_transfer": {
+                    "$ref": "./CommonDef.json#/definitions/ImpededSolemnityTransfer"
+                },
+                "locale": {
+                    "$ref": "./CommonDef.json#/definitions/Locale"
+                },
+                "return_type": {
+                    "type": "string",
+                    "enum": [
+                        "ICS",
+                        "JSON",
+                        "XML",
+                        "YML"
+                    ]
+                },
+                "eternal_high_priest": {
+                    "type": "boolean"
+                },
+                "holydays_of_obligation": {
+                    "$ref": "./CommonDef.json#/definitions/HolyDaysOfObligation"
+                },
+                "rite": {
+                    "$ref": "./CommonDef.json#/definitions/Rite"
+                },
+                "national_calendar": {
+                    "$ref": "./CommonDef.json#/definitions/Nation"
+                },
+                "diocesan_group": {
+                    "type": "string",
+                    "description": "the id of the group of dioceses: the lowercase nation code, then a kebab-case name",
+                    "pattern": "^[a-z]{2}(-[a-z0-9]+)+$"
+                }
+            },
+            "required": [
+                "year",
+                "epiphany",
+                "ascension",
+                "corpus_christi",
+                "locale",
+                "return_type",
+                "year_type",
+                "eternal_high_priest",
+                "national_calendar",
+                "holydays_of_obligation",
+                "rite",
+                "diocesan_group"
             ]
         },
         "DiocesanCalendarSettings": {

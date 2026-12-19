@@ -50,7 +50,9 @@ The user's decisions:
 
 - A refactor PR that changes output. PR 1 must leave every golden master fixture byte-identical.
 - A group calendar in which one member's settings change what the other members see.
-- Breaking existing event keys or `/calendars` fields clients read today.
+- Breaking existing event keys or `/calendars` fields clients read today. The one exception is deliberate: the diocesan
+  `createNew` rows converted to `makePatron` (below) lose their own key, because that key was the duplicate of a
+  celebration the calendar already holds; the pull request lists each changed key.
 
 ## Approaches considered (for the bags)
 
@@ -160,7 +162,8 @@ as feasts) is listed twice in a single-diocese calendar for now (*my call*). An 
 
 **A single diocese** (`/calendar/diocese/{id}`): its rows go through the same creation and settling as national rows,
 so a diocesan feast or solemnity displaces memorials and weekdays and obeys rules 1–4. Keys keep the `{diocese_id}_`
-prefix and names keep the "[ Diocese ]" label, so clients' keys do not change.
+prefix and names keep the "[ Diocese ]" label, so clients' keys do not change, except for the rows converted to
+`makePatron` (below), which act on the existing celebration under its own key.
 
 **A group** (`/calendar/group/{group_id}[/{year}]`): the national calendar, then each member diocese's celebrations
 beside it with today's diocesan behaviour (labelled, prefixed key, displacing nothing; feasts and memorials skipped on
@@ -183,8 +186,8 @@ nothing. This catches the celebrations that move with a setting (the Baptism of 
 Sunday of Easter with Ascension), not only the one the setting names. A member whose holy days of obligation differ
 gets a message saying which. No group request is refused for disagreeing settings.
 
-**Locales:** the group's locales are those all members declare; a group file whose members share none fails
-validation.
+**Locales:** the group's locales are those all members declare and the nation declares too, since a group calendar is
+the national calendar; a group file whose members share none, or share none the nation declares, fails validation.
 
 **Discovery:** `/calendars` `diocesan_groups` items gain `id`, `nation` and a resolved `label` (from Accept-Language);
 `group_name` stays, deprecated. On each `diocesan_calendars` item the existing `group` field keeps carrying the

@@ -282,7 +282,8 @@ final class AmbrosianTemporale implements TemporaleEngine
             return false;
         }
 
-        return null === $event->until_year || $year <= $event->until_year;
+        // until_year is exclusive, as in every layer
+        return null === $event->until_year || $year < $event->until_year;
     }
 
     /**
