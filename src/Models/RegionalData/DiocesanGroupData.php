@@ -48,7 +48,15 @@ final class DiocesanGroupData
             throw new \ValueError("Diocesan group `{$id}`: the id must begin with the lowercase nation code `" . strtolower($nation) . '-`');
         }
 
-        $rawLabels = $data->labels ?? null;
+        return new self($id, $nation, self::labelsOf($id, $data->labels ?? null), self::diocesesOf($id, $data->dioceses ?? null));
+    }
+
+    /**
+     * @return array<string,string>
+     * @throws \ValueError When the labels are not an object of non-empty labels, keyed by language, with an `en` label.
+     */
+    private static function labelsOf(string $id, mixed $rawLabels): array
+    {
         if (!$rawLabels instanceof \stdClass) {
             throw new \ValueError("Diocesan group `{$id}`: `labels` must be an object mapping a language to a label");
         }
@@ -66,8 +74,15 @@ final class DiocesanGroupData
         if (!isset($labels['en'])) {
             throw new \ValueError("Diocesan group `{$id}`: `labels` must have an `en` label");
         }
+        return $labels;
+    }
 
-        $rawDioceses = $data->dioceses ?? null;
+    /**
+     * @return list<string>
+     * @throws \ValueError When the dioceses are not a non-empty list of distinct, non-empty ids.
+     */
+    private static function diocesesOf(string $id, mixed $rawDioceses): array
+    {
         if (!is_array($rawDioceses) || $rawDioceses === []) {
             throw new \ValueError("Diocesan group `{$id}`: `dioceses` must be a non-empty list of diocese ids");
         }
@@ -78,7 +93,6 @@ final class DiocesanGroupData
             }
             $dioceses[] = $diocese;
         }
-
-        return new self($id, $nation, $labels, $dioceses);
+        return $dioceses;
     }
 }

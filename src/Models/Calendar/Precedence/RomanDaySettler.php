@@ -90,77 +90,116 @@ final class RomanDaySettler
             ARRAY_FILTER_USE_BOTH
         );
 
-        $actions = [];
+        return [
+            ...self::omitProperFeasts($proper, $sundays, $feastsOfTheLord, $remaining),
+            ...self::replaceBySolemnity($proper, $sundays, $feastsOfTheLord, $remaining),
+            ...self::suppressMemorials($remaining),
+            ...$this->removeWeekdays($date, $remaining),
+        ];
+    }
 
-        // Rule 1: a proper feast, of the Lord or not, gives way to a Sunday of Ordinary Time or Christmas Time, or to a
-        // feast of the Lord that is not proper
+    /**
+     * Rule 1: a proper feast, of the Lord or not, gives way to a Sunday of Ordinary Time or Christmas Time, or to a
+     * feast of the Lord that is not proper.
+     *
+     * @param array<string,LiturgicalEvent> $proper
+     * @param array<string,LiturgicalEvent> $sundays
+     * @param array<string,LiturgicalEvent> $feastsOfTheLord
+     * @param array<string,LiturgicalEvent> $remaining What is left of the day; the omitted feasts are taken out.
+     * @return list<SettleAction>
+     */
+    private static function omitProperFeasts(array $proper, array $sundays, array $feastsOfTheLord, array &$remaining): array
+    {
         $impeding = array_key_first($sundays) ?? array_key_first($feastsOfTheLord);
-        if (null !== $impeding) {
-            foreach ($proper as $key => $event) {
-                // A Sunday that a row regraded is proper itself, and never omitted for meeting itself
-                if ($key === $impeding) {
-                    continue;
-                }
-                if ($event->grade === LitGrade::FEAST || $event->grade === LitGrade::FEAST_LORD) {
-                    $actions[] = new SettleAction(SettleOutcome::OMITTED_BY_SUNDAY_OR_FEAST_OF_THE_LORD, $key, $impeding);
-                    unset($remaining[$key]);
-                }
-            }
+        if (null === $impeding) {
+            return [];
         }
-
-        // Rule 2: a proper solemnity replaces a Sunday of Ordinary Time or Christmas Time, or a feast of the Lord
-        $solemnity = null;
+        $actions = [];
         foreach ($proper as $key => $event) {
-            if ($event->grade->value >= LitGrade::SOLEMNITY->value) {
-                $solemnity = $key;
-                break;
+            // A Sunday that a row regraded is proper itself, and never omitted for meeting itself
+            if ($key !== $impeding && ( $event->grade === LitGrade::FEAST || $event->grade === LitGrade::FEAST_LORD )) {
+                $actions[] = new SettleAction(SettleOutcome::OMITTED_BY_SUNDAY_OR_FEAST_OF_THE_LORD, $key, $impeding);
+                unset($remaining[$key]);
             }
         }
-        if (null !== $solemnity) {
-            foreach (array_keys($sundays) as $key) {
-                // A Sunday regraded to a Solemnity is that Solemnity, and does not replace itself
-                if ($key === $solemnity) {
-                    continue;
-                }
+        return $actions;
+    }
+
+    /**
+     * Rule 2: a proper solemnity replaces a Sunday of Ordinary Time or Christmas Time, or a feast of the Lord.
+     *
+     * @param array<string,LiturgicalEvent> $proper
+     * @param array<string,LiturgicalEvent> $sundays
+     * @param array<string,LiturgicalEvent> $feastsOfTheLord
+     * @param array<string,LiturgicalEvent> $remaining What is left of the day; the replaced celebrations are taken out.
+     * @return list<SettleAction>
+     */
+    private static function replaceBySolemnity(array $proper, array $sundays, array $feastsOfTheLord, array &$remaining): array
+    {
+        $solemnity = array_find_key($proper, static fn (LiturgicalEvent $event): bool => $event->grade->value >= LitGrade::SOLEMNITY->value);
+        if (null === $solemnity) {
+            return [];
+        }
+        $actions = [];
+        foreach (array_keys($sundays) as $key) {
+            // A Sunday regraded to a Solemnity is that Solemnity, and does not replace itself
+            if ($key !== $solemnity) {
                 $actions[] = new SettleAction(SettleOutcome::SUNDAY_REPLACED_BY_SOLEMNITY, $key, $solemnity);
                 unset($remaining[$key]);
             }
-            foreach (array_keys($feastsOfTheLord) as $key) {
-                $actions[] = new SettleAction(SettleOutcome::FEAST_OF_THE_LORD_REPLACED_BY_SOLEMNITY, $key, $solemnity);
-                unset($remaining[$key]);
-            }
         }
+        foreach (array_keys($feastsOfTheLord) as $key) {
+            $actions[] = new SettleAction(SettleOutcome::FEAST_OF_THE_LORD_REPLACED_BY_SOLEMNITY, $key, $solemnity);
+            unset($remaining[$key]);
+        }
+        return $actions;
+    }
 
-        // Rule 3: a feast or higher suppresses memorials, optional memorials and commemorations; an obligatory memorial
-        // suppresses optional memorials and commemorations
-        $highest    = self::highestRanking($remaining);
+    /**
+     * Rule 3: a feast or higher suppresses memorials, optional memorials and commemorations; an obligatory memorial
+     * suppresses optional memorials and commemorations.
+     *
+     * @param array<string,LiturgicalEvent> $remaining What is left of the day; the suppressed celebrations are taken out.
+     * @return list<SettleAction>
+     */
+    private static function suppressMemorials(array &$remaining): array
+    {
+        $highest = self::highestRanking($remaining);
+        if (null === $highest) {
+            return [];
+        }
         $suppressed = match (true) {
-            null === $highest                                             => [],
             $remaining[$highest]->grade->value >= LitGrade::FEAST->value => [LitGrade::MEMORIAL, LitGrade::MEMORIAL_OPT, LitGrade::COMMEMORATION],
             $remaining[$highest]->grade === LitGrade::MEMORIAL           => [LitGrade::MEMORIAL_OPT, LitGrade::COMMEMORATION],
             default                                                       => []
         };
-        if (null !== $highest) {
-            foreach ($remaining as $key => $event) {
-                if ($key !== $highest && in_array($event->grade, $suppressed, true)) {
-                    $actions[] = new SettleAction(SettleOutcome::MEMORIAL_SUPPRESSED, $key, $highest);
-                    unset($remaining[$key]);
-                }
+        $actions = [];
+        foreach ($remaining as $key => $event) {
+            if ($key !== $highest && in_array($event->grade, $suppressed, true)) {
+                $actions[] = new SettleAction(SettleOutcome::MEMORIAL_SUPPRESSED, $key, $highest);
+                unset($remaining[$key]);
             }
         }
+        return $actions;
+    }
 
-        // Rule 4: a memorial or higher removes the weekday; only a feast or higher removes a privileged weekday
+    /**
+     * Rule 4: a memorial or higher removes the weekday; only a feast or higher removes a privileged weekday.
+     *
+     * @param array<string,LiturgicalEvent> $remaining What is left of the day.
+     * @return list<SettleAction>
+     */
+    private function removeWeekdays(DateTime $date, array $remaining): array
+    {
         $highest   = self::highestRanking($remaining);
         $threshold = $this->isPrivilegedWeekday($date) ? LitGrade::FEAST : LitGrade::MEMORIAL;
-        if (null !== $highest && $remaining[$highest]->grade->value >= $threshold->value) {
-            foreach ($remaining as $key => $event) {
-                if ($event->grade === LitGrade::WEEKDAY) {
-                    $actions[] = new SettleAction(SettleOutcome::WEEKDAY_REMOVED, $key, $highest);
-                }
-            }
+        if (null === $highest || $remaining[$highest]->grade->value < $threshold->value) {
+            return [];
         }
-
-        return $actions;
+        return array_values(array_map(
+            static fn (string $key): SettleAction => new SettleAction(SettleOutcome::WEEKDAY_REMOVED, $key, $highest),
+            array_keys(array_filter($remaining, static fn (LiturgicalEvent $event): bool => $event->grade === LitGrade::WEEKDAY))
+        ));
     }
 
     /**

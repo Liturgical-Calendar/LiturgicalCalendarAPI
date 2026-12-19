@@ -32,6 +32,20 @@ use LiturgicalCalendar\Api\Enum\SundayTransfer;
  */
 final class CalendarSettingsHistory
 {
+    /**
+     * The settings whose value is a case of an enum, with the enum.
+     *
+     * @var array<string,class-string<\BackedEnum>>
+     */
+    private const ENUM_SETTINGS = [
+        'epiphany'                   => Epiphany::class,
+        'ascension'                  => Ascension::class,
+        'corpus_christi'             => CorpusChristi::class,
+        'assumption'                 => SundayTransfer::class,
+        'all_saints'                 => SundayTransfer::class,
+        'impeded_solemnity_transfer' => ImpededSolemnityTransfer::class,
+    ];
+
     /** The settings a diocesan calendar can set for itself. */
     public const array DIOCESAN_SETTINGS = ['epiphany', 'ascension', 'corpus_christi', 'assumption', 'all_saints'];
 
@@ -104,35 +118,49 @@ final class CalendarSettingsHistory
     {
         $settings = [];
         foreach ($entry as $name => $value) {
-            $isValid = in_array($name, $allowedSettings, true);
-            if ($name === 'epiphany' && is_string($value) && Epiphany::tryFrom($value) !== null) {
-                $settings['epiphany'] = $value;
-            } elseif ($name === 'ascension' && is_string($value) && Ascension::tryFrom($value) !== null) {
-                $settings['ascension'] = $value;
-            } elseif ($name === 'corpus_christi' && is_string($value) && CorpusChristi::tryFrom($value) !== null) {
-                $settings['corpus_christi'] = $value;
-            } elseif (( $name === 'assumption' || $name === 'all_saints' ) && is_string($value) && SundayTransfer::tryFrom($value) !== null) {
-                $settings[$name] = $value;
-            } elseif ($name === 'impeded_solemnity_transfer' && is_string($value) && ImpededSolemnityTransfer::tryFrom($value) !== null) {
-                $settings['impeded_solemnity_transfer'] = $value;
-            } elseif ($name === 'eternal_high_priest' && is_bool($value)) {
-                $settings['eternal_high_priest'] = $value;
-            } elseif ($name === 'holydays_of_obligation' && ( is_array($value) || $value instanceof \stdClass )) {
-                $settings['holydays_of_obligation'] = [];
-                foreach ((array) $value as $eventKey => $isObserved) {
-                    if (is_string($eventKey) && is_bool($isObserved)) {
-                        $settings['holydays_of_obligation'][$eventKey] = $isObserved;
-                    } else {
-                        $isValid = false;
-                    }
-                }
-            } else {
-                $isValid = false;
-            }
-            if (false === $isValid) {
+            $setting = is_string($name) && in_array($name, $allowedSettings, true) ? self::settingValue($name, $value) : null;
+            if (null === $setting) {
                 throw new \ValueError("invalid setting {$name} in the settings_history entry with until_year {$untilYear}");
             }
+            $settings[$name] = $setting;
         }
+        /** @var PartialCalendarSettings $settings */
         return $settings;
+    }
+
+    /**
+     * A setting's value as the history keeps it: a case of the setting's enum, a boolean for `eternal_high_priest`, a map
+     * of event keys to booleans for `holydays_of_obligation`. Null when the value is not one the setting takes.
+     *
+     * @return string|bool|array<string,bool>|null
+     */
+    private static function settingValue(string $name, mixed $value): string|bool|array|null
+    {
+        if (isset(self::ENUM_SETTINGS[$name])) {
+            return is_string($value) && null !== ( self::ENUM_SETTINGS[$name] )::tryFrom($value) ? $value : null;
+        }
+        return match ($name) {
+            'eternal_high_priest'    => is_bool($value) ? $value : null,
+            'holydays_of_obligation' => self::holydaysOfObligation($value),
+            default                  => null,
+        };
+    }
+
+    /**
+     * @return array<string,bool>|null Null unless the value maps event keys to booleans.
+     */
+    private static function holydaysOfObligation(mixed $value): ?array
+    {
+        if (!is_array($value) && !$value instanceof \stdClass) {
+            return null;
+        }
+        $holydays = [];
+        foreach ((array) $value as $eventKey => $isObserved) {
+            if (!is_string($eventKey) || !is_bool($isObserved)) {
+                return null;
+            }
+            $holydays[$eventKey] = $isObserved;
+        }
+        return $holydays;
     }
 }

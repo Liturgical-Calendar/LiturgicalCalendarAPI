@@ -943,38 +943,13 @@ final class LiturgicalEventCollection
                 throw new \InvalidArgumentException(__METHOD__ . ": liturgical event `{$key}` disappeared from the collection between the key check and the lookup.");
             }
             if ($reflect->hasProperty($property)) {
-                $oldValue            = $litEvent->{$property};
-                $reflectProperty     = $reflect->getProperty($property);
-                $reflectPropertyType = $reflectProperty->getType();
+                $oldValue        = $litEvent->{$property};
+                $reflectProperty = $reflect->getProperty($property);
 
-                if (false === $reflectProperty->isPublic()) {
-                    throw new \InvalidArgumentException(__METHOD__ . ": property `{$property}` is not public.");
-                }
-
-                // Whether a celebration ranks its day at all is decided when it is added (addToRankedBag()): a later
-                // write would leave the ranked bags describing the other value
-                if ($property === 'only_where_applicable' || $property === 'beside_group_member') {
-                    throw new \InvalidArgumentException(__METHOD__ . ": property `{$property}` cannot change once the liturgical event is in the collection.");
-                }
-
-                $namedTypeCondition = (
-                    $reflectPropertyType instanceof \ReflectionNamedType
-                    && $reflectPropertyType->getName() === get_debug_type($newValue)
-                );
-                $unionTypeCondition = false;
-                if ($reflectPropertyType instanceof \ReflectionUnionType) {
-                    $memberTypeNames    = array_map(
-                        static fn (\ReflectionNamedType $memberType): string => $memberType->getName(),
-                        array_filter(
-                            $reflectPropertyType->getTypes(),
-                            static fn (\ReflectionType $memberType): bool => $memberType instanceof \ReflectionNamedType
-                        )
-                    );
-                    $unionTypeCondition = in_array(get_debug_type($newValue), $memberTypeNames, true);
-                }
+                self::assertWritableProperty($reflectProperty, $property);
 
                 if (
-                    ( $namedTypeCondition || $unionTypeCondition )
+                    self::propertyAcceptsValue($reflectProperty, $newValue)
                     && false === self::isEquivalentValue($oldValue, $newValue)
                 ) {
                     $litEvent->{$property} = $newValue;
@@ -996,6 +971,55 @@ final class LiturgicalEventCollection
             } else {
                 throw new \InvalidArgumentException(__METHOD__ . ": property `{$property}` does not exist on the LiturgicalEvent object.");
             }
+        }
+        return false;
+    }
+
+    /**
+     * Refuses a write to a property that {@see self::setProperty()} may not change: one that is not public, or one
+     * that decided, when the event was added, whether it ranks its day at all.
+     *
+     * @param \ReflectionProperty $reflectProperty The property of LiturgicalEvent about to be written.
+     * @param string $property The property name.
+     * @return void
+     * @throws \InvalidArgumentException When the property may not be written.
+     */
+    private static function assertWritableProperty(\ReflectionProperty $reflectProperty, string $property): void
+    {
+        if (false === $reflectProperty->isPublic()) {
+            throw new \InvalidArgumentException(__CLASS__ . "::setProperty: property `{$property}` is not public.");
+        }
+
+        // Whether a celebration ranks its day at all is decided when it is added (addToRankedBag()): a later
+        // write would leave the ranked bags describing the other value
+        if ($property === 'only_where_applicable' || $property === 'beside_group_member') {
+            throw new \InvalidArgumentException(__CLASS__ . "::setProperty: property `{$property}` cannot change once the liturgical event is in the collection.");
+        }
+    }
+
+    /**
+     * Whether the declared type of a property admits the type of a new value: the property's own named type,
+     * or one of the named members of its union type.
+     *
+     * @param \ReflectionProperty $reflectProperty The property of LiturgicalEvent about to be written.
+     * @param mixed $newValue The value to be written.
+     * @return bool
+     */
+    private static function propertyAcceptsValue(\ReflectionProperty $reflectProperty, mixed $newValue): bool
+    {
+        $reflectPropertyType = $reflectProperty->getType();
+        if ($reflectPropertyType instanceof \ReflectionNamedType) {
+            return $reflectPropertyType->getName() === get_debug_type($newValue);
+        }
+        if ($reflectPropertyType instanceof \ReflectionUnionType) {
+            $memberTypeNames = array_map(
+                static fn (\ReflectionNamedType $memberType): string => $memberType->getName(),
+                array_filter(
+                    $reflectPropertyType->getTypes(),
+                    static fn (\ReflectionType $memberType): bool => $memberType instanceof \ReflectionNamedType
+                )
+            );
+            return in_array(get_debug_type($newValue), $memberTypeNames, true);
         }
         return false;
     }
@@ -1288,6 +1312,20 @@ final class LiturgicalEventCollection
             // but we are calculating the calendar for a single civil year at a time
             return LitSeason::CHRISTMAS;
         }
+        return self::romanPaschalSeasonFor($litEvent, $anchors) ?? LitSeason::ORDINARY_TIME;
+    }
+
+    /**
+     * Roman rite: the season of the paschal cycle (Lent, the Easter Triduum or Easter) a liturgical event falls in,
+     * or null when it falls in none of them.
+     *
+     * @param LiturgicalEvent $litEvent The liturgical event.
+     * @param array{Advent1:DateTime,Christmas:DateTime,BaptismLord:DateTime,AshWednesday:DateTime,HolyThurs:DateTime,Easter:DateTime,Pentecost:DateTime} $anchors
+     * @return LitSeason|null
+     */
+    private static function romanPaschalSeasonFor(LiturgicalEvent $litEvent, array $anchors): ?LitSeason
+    {
+        $date = $litEvent->date;
         if ($date >= $anchors['AshWednesday'] && $date < $anchors['HolyThurs']) {
             return LitSeason::LENT;
         }
@@ -1299,7 +1337,7 @@ final class LiturgicalEventCollection
         if ($date >= $anchors['Easter'] && $date <= $anchors['Pentecost']) {
             return LitSeason::EASTER;
         }
-        return LitSeason::ORDINARY_TIME;
+        return null;
     }
 
     /**
@@ -1574,33 +1612,62 @@ final class LiturgicalEventCollection
             return;
         }
 
-        // A diocesan event (its key carries the diocese id) finds its readings under the bare key when the diocese is
-        // requested alone, under the prefixed key when it is a member of a group: either way it reads as a celebration
-        // of the Sanctorale, with no festive cycle, as it would for the diocese alone.
-        $sanctoraleKey = 0 === preg_match('/^[a-z]{6}_[a-z]{2}_/', $litEvent->event_key)
-            ? ( self::$lectionary->hasSanctoraleReadings($litEvent->event_key) ? $litEvent->event_key : null )
-            : self::diocesanSanctoraleKey($litEvent->event_key);
-        if (null !== $sanctoraleKey) {
-            // If the event is from the Sanctorale (this includes national and diocesan created events),
-            // we get the readings from the Sanctorale
-            $readings = $this->sanctoraleReadingsFor($sanctoraleKey, $litEvent);
-
-            if (self::dateIsNotSunday($litEvent->date) && $litEvent->grade === LitGrade::FEAST_LORD && $readings instanceof ReadingsFestive) {
-                // When Feasts of the Lord fall on weekdays, the Festive readings are reduced to Ferial readings
-                // (the second reading is appended as a second option for the first reading).
-                /** @var ReadingsFerial */
-                $readings = $readings->reduceToFerial();
-            }
-            $litEvent->setReadings($readings);
-        } else {
-            $this->setTemporaleCycleAndReadings($litEvent, $festiveCycle);
-        }
+        $this->setSanctoraleOrTemporaleReadings($litEvent, $festiveCycle);
 
         // We calculate Vigil Masses for all solemnities and Sundays
         // except for Ash Wednesday (Easter Triduum, Easter Sunday, and Easter Octave are already excluded)
         if ($litEvent->event_key !== 'AshWednesday') {
             $this->calculateVigilMass($litEvent);
         }
+    }
+
+    /**
+     * Roman rite: the readings of a Sunday, Feast of the Lord or Solemnity outside of the Easter Triduum and the
+     * Octave of Easter. A celebration with readings of its own in the Sanctorale takes them (reduced to ferial
+     * readings for a Feast of the Lord on a weekday); any other takes the festive cycle and the readings of the
+     * Temporale.
+     *
+     * @param LiturgicalEvent $litEvent The liturgical event.
+     * @param string $festiveCycle The festive cycle of the event's date.
+     * @return void
+     */
+    private function setSanctoraleOrTemporaleReadings(LiturgicalEvent $litEvent, string $festiveCycle): void
+    {
+        $sanctoraleKey = self::sanctoraleKeyFor($litEvent->event_key);
+        if (null === $sanctoraleKey) {
+            $this->setTemporaleCycleAndReadings($litEvent, $festiveCycle);
+            return;
+        }
+
+        // If the event is from the Sanctorale (this includes national and diocesan created events),
+        // we get the readings from the Sanctorale
+        $readings = $this->sanctoraleReadingsFor($sanctoraleKey, $litEvent);
+
+        if (self::dateIsNotSunday($litEvent->date) && $litEvent->grade === LitGrade::FEAST_LORD && $readings instanceof ReadingsFestive) {
+            // When Feasts of the Lord fall on weekdays, the Festive readings are reduced to Ferial readings
+            // (the second reading is appended as a second option for the first reading).
+            /** @var ReadingsFerial */
+            $readings = $readings->reduceToFerial();
+        }
+        $litEvent->setReadings($readings);
+    }
+
+    /**
+     * The key under which a liturgical event finds its readings in the Sanctorale, or null when it has none there.
+     *
+     * A diocesan event (its key carries the diocese id) finds its readings under the bare key when the diocese is
+     * requested alone, under the prefixed key when it is a member of a group: either way it reads as a celebration
+     * of the Sanctorale, with no festive cycle, as it would for the diocese alone.
+     *
+     * @param string $eventKey The key of the liturgical event.
+     * @return string|null
+     */
+    private static function sanctoraleKeyFor(string $eventKey): ?string
+    {
+        if (0 !== preg_match('/^[a-z]{6}_[a-z]{2}_/', $eventKey)) {
+            return self::diocesanSanctoraleKey($eventKey);
+        }
+        return self::$lectionary->hasSanctoraleReadings($eventKey) ? $eventKey : null;
     }
 
     /**
@@ -2547,13 +2614,7 @@ final class LiturgicalEventCollection
         // The suppressed and reinstated celebrations are cropped by their own dates, not by the keys of the
         // celebrations removed above: a record inside the liturgical year stays, even when its key is also used
         // outside it, and a record outside it never reaches the merge, where it could overwrite one inside it
-        foreach ([$this->suppressedEvents, $this->reinstatedEvents] as $map) {
-            foreach ($map->getEvents() as $key => $litEvent) {
-                if ($litEvent->date < $Advent1->date) {
-                    $map->removeEvent($key);
-                }
-            }
-        }
+        $this->cropSuppressedAndReinstatedEvents(static fn (DateTime $date): bool => $date < $Advent1->date);
     }
 
     /**
@@ -2605,9 +2666,21 @@ final class LiturgicalEventCollection
 
         // The suppressed and reinstated celebrations are cropped by their own dates (see purgeDataBeforeAdvent()):
         // from the First Sunday of Advent on, they belong to the next liturgical year
+        $this->cropSuppressedAndReinstatedEvents(static fn (DateTime $date): bool => $date >= $Advent1->date);
+    }
+
+    /**
+     * Removes from the suppressed and reinstated celebrations every record whose own date falls outside the
+     * liturgical year being kept, as the given predicate decides.
+     *
+     * @param \Closure(DateTime): bool $isOutside Whether a record's date lies outside the liturgical year being kept.
+     * @return void
+     */
+    private function cropSuppressedAndReinstatedEvents(\Closure $isOutside): void
+    {
         foreach ([$this->suppressedEvents, $this->reinstatedEvents] as $map) {
             foreach ($map->getEvents() as $key => $litEvent) {
-                if ($litEvent->date >= $Advent1->date) {
+                if ($isOutside($litEvent->date)) {
                     $map->removeEvent($key);
                 }
             }

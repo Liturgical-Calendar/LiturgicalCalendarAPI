@@ -36,27 +36,8 @@ final class DiocesanLitCalItem extends AbstractJsonSrcData
         $action = property_exists($metadata, 'action') ? $metadata->action : CalEventAction::CreateNew->value;
 
         if ($action === CalEventAction::SetProperty->value) {
-            if (false === property_exists($metadata, 'property')) {
-                throw new \ValueError('`metadata->property` is required for a `metadata->action` of `setProperty`');
-            }
-
-            switch ($metadata->property) {
-                case 'grade':
-                    $this->liturgical_event = DiocesanLitCalItemSetPropertyGrade::fromObject($liturgical_event);
-                    $this->metadata         = DiocesanLitCalItemSetPropertyGradeMetadata::fromObject($metadata);
-                    return;
-                case 'name':
-                    $this->liturgical_event = DiocesanLitCalItemSetPropertyName::fromObject($liturgical_event);
-                    $this->metadata         = DiocesanLitCalItemSetPropertyNameMetadata::fromObject($metadata);
-                    return;
-                case 'common':
-                    $this->liturgical_event = DiocesanLitCalItemSetPropertyCommon::fromObject($liturgical_event);
-                    $this->metadata         = DiocesanLitCalItemSetPropertyCommonMetadata::fromObject($metadata);
-                    return;
-                default:
-                    $propertyLabel = is_string($metadata->property) ? $metadata->property : get_debug_type($metadata->property);
-                    throw new \ValueError('unsupported `metadata->property` for a diocesan `setProperty` action: ' . $propertyLabel . '. Supported properties are `grade`, `name`, `common`.');
-            }
+            [$this->liturgical_event, $this->metadata] = self::setPropertyParts($liturgical_event, $metadata);
+            return;
         }
 
         if ($action === CalEventAction::MakePatron->value) {
@@ -76,6 +57,34 @@ final class DiocesanLitCalItem extends AbstractJsonSrcData
             $this->liturgical_event = DiocesanLitCalItemCreateNewFixed::fromObject($liturgical_event);
         }
         $this->metadata = DiocesanLitCalItemMetadata::fromObject($metadata);
+    }
+
+    /**
+     * The liturgical event and the metadata of a `setProperty` row, by the property it sets: `grade`, `name` or
+     * `common`.
+     *
+     * @param \stdClass $liturgical_event The row's liturgical event.
+     * @param \stdClass $metadata The row's metadata.
+     * @return array{0:DiocesanLitCalItemSetPropertyGrade,1:DiocesanLitCalItemSetPropertyGradeMetadata}|array{0:DiocesanLitCalItemSetPropertyName,1:DiocesanLitCalItemSetPropertyNameMetadata}|array{0:DiocesanLitCalItemSetPropertyCommon,1:DiocesanLitCalItemSetPropertyCommonMetadata}
+     * @throws \ValueError When the metadata names no property, or one a diocese cannot set.
+     */
+    private static function setPropertyParts(\stdClass $liturgical_event, \stdClass $metadata): array
+    {
+        if (false === property_exists($metadata, 'property')) {
+            throw new \ValueError('`metadata->property` is required for a `metadata->action` of `setProperty`');
+        }
+
+        switch ($metadata->property) {
+            case 'grade':
+                return [DiocesanLitCalItemSetPropertyGrade::fromObject($liturgical_event), DiocesanLitCalItemSetPropertyGradeMetadata::fromObject($metadata)];
+            case 'name':
+                return [DiocesanLitCalItemSetPropertyName::fromObject($liturgical_event), DiocesanLitCalItemSetPropertyNameMetadata::fromObject($metadata)];
+            case 'common':
+                return [DiocesanLitCalItemSetPropertyCommon::fromObject($liturgical_event), DiocesanLitCalItemSetPropertyCommonMetadata::fromObject($metadata)];
+            default:
+                $propertyLabel = is_string($metadata->property) ? $metadata->property : get_debug_type($metadata->property);
+                throw new \ValueError('unsupported `metadata->property` for a diocesan `setProperty` action: ' . $propertyLabel . '. Supported properties are `grade`, `name`, `common`.');
+        }
     }
 
     /**
