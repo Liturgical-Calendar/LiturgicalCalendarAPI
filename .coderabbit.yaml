@@ -19,6 +19,11 @@ reviews:
   path_filters:
     - "!jsondata/sourcedata/rite/roman/calendars/wider_regions/*/i18n/**"
     - "!jsondata/sourcedata/rite/roman/calendars/wider_regions/*/lectionary/**"
+    # Golden-master fixtures are generated calendar output, checked by the golden-master tests; diocesan translation
+    # files are the same flat event_key → text maps as the wider regions'. Excluding both keeps a PR that renames
+    # diocesan events and regenerates fixtures (#1206 touched 22 of them) under the 100-file limit.
+    - "!phpunit_tests/fixtures/golden-master/**"
+    - "!jsondata/sourcedata/rite/roman/calendars/dioceses/*/*/i18n/**"
   path_instructions:
     - path: "phpunit_tests/**"
       instructions: |

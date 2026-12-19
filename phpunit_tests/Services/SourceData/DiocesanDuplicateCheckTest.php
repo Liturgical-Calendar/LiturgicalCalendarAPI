@@ -24,8 +24,8 @@ final class DiocesanDuplicateCheckTest extends TestCase
 
     private static string $savedRoot = '';
 
-    /** @var array{failures:list<string>,warnings:list<string>,skipped:list<string>,checked:int} */
-    private static array $report;
+    /** @var array{failures:list<string>,warnings:list<string>,skipped:list<string>,checked:int}|null */
+    private static ?array $report = null;
 
     public static function setUpBeforeClass(): void
     {
@@ -73,13 +73,23 @@ final class DiocesanDuplicateCheckTest extends TestCase
             }
             file_put_contents($i18nFile, json_encode($i18n + $names, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
         }
+    }
 
-        self::$report = ( new DiocesanDuplicateCheck() )->run();
+    /**
+     * Runs the check on first use, inside a test method rather than in setUpBeforeClass(),
+     * because PHPUnit records no coverage for code that runs during class set-up.
+     *
+     * @return array{failures:list<string>,warnings:list<string>,skipped:list<string>,checked:int}
+     */
+    private static function report(): array
+    {
+        return self::$report ??= ( new DiocesanDuplicateCheck() )->run();
     }
 
     public static function tearDownAfterClass(): void
     {
         Router::$apiFilePath = self::$savedRoot;
+        self::$report        = null;
         if (self::$root !== '') {
             self::removeTree(self::$root);
             self::$root = '';
@@ -97,7 +107,7 @@ final class DiocesanDuplicateCheckTest extends TestCase
 
     public function testARowRepeatingADecreesCelebrationFails(): void
     {
-        $failures = self::about(self::$report['failures'], 'TestPopeJohnPaul');
+        $failures = self::about(self::report()['failures'], 'TestPopeJohnPaul');
         self::assertCount(1, $failures);
         self::assertStringContainsString('`StJohnPaulII` of the decrees', $failures[0]);
         self::assertStringContainsString('make it a `makePatron` row of `StJohnPaulII`', $failures[0]);
@@ -105,21 +115,21 @@ final class DiocesanDuplicateCheckTest extends TestCase
 
     public function testARowWhoseYearsDoNotOverlapPasses(): void
     {
-        self::assertSame([], self::about(self::$report['failures'], 'TestPopeJohnPaulOld'));
-        self::assertSame([], self::about(self::$report['warnings'], 'TestPopeJohnPaulOld'));
+        self::assertSame([], self::about(self::report()['failures'], 'TestPopeJohnPaulOld'));
+        self::assertSame([], self::about(self::report()['warnings'], 'TestPopeJohnPaulOld'));
     }
 
     public function testAGeneralKeyWithADiocesanSuffixFails(): void
     {
-        $failures = self::about(self::$report['failures'], 'StCajetan_charlo');
+        $failures = self::about(self::report()['failures'], 'StCajetan_charlo');
         self::assertCount(1, $failures);
         self::assertStringContainsString('has the key of `StCajetan`', $failures[0]);
     }
 
     public function testAMerelySimilarNameIsAWarning(): void
     {
-        self::assertSame([], self::about(self::$report['failures'], 'TestCajetanThiene'));
-        $warnings = self::about(self::$report['warnings'], 'TestCajetanThiene');
+        self::assertSame([], self::about(self::report()['failures'], 'TestCajetanThiene'));
+        $warnings = self::about(self::report()['warnings'], 'TestCajetanThiene');
         self::assertNotEmpty($warnings);
         self::assertStringContainsString('`StCajetan`', $warnings[0]);
     }
@@ -127,10 +137,10 @@ final class DiocesanDuplicateCheckTest extends TestCase
     public function testTheRealDataHasNoFailures(): void
     {
         $others = array_filter(
-            self::$report['failures'],
+            self::report()['failures'],
             static fn (string $message): bool => !str_contains($message, 'TestPopeJohnPaul') && !str_contains($message, 'StCajetan_charlo')
         );
         self::assertSame([], array_values($others));
-        self::assertGreaterThan(100, self::$report['checked']);
+        self::assertGreaterThan(100, self::report()['checked']);
     }
 }
