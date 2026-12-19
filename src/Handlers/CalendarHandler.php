@@ -4492,7 +4492,7 @@ final class CalendarHandler extends AbstractHandler
                     $liturgicalEvent->event_key,
                     new LiturgicalEvent($patronName, $transferDate, $suppressedEvent->color, LitEventType::FIXED, $liturgicalEvent->grade, LitCommon::PROPRIO)
                 );
-                $this->Cal->reinstateEvent($liturgicalEvent->event_key);
+                $this->Cal->reinstateEvent($liturgicalEvent->event_key, $transferDate);
                 $this->addSundayTransferMessage($patronName, $suppressedEvent->date, $transferDate);
                 return;
             }

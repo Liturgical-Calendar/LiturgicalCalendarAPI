@@ -143,7 +143,7 @@ final class CalendarHandlerDiocesanMakePatronTest extends AbstractHandlerTestCas
 
     /**
      * @param string $category `diocese` or `group`
-     * @return array{days:array<string,list<string>>,events:array<string,array<string,mixed>>,messages:list<string>,suppressed:list<string>,reinstated:list<string>}
+     * @return array{days:array<string,list<string>>,events:array<string,array<string,mixed>>,messages:list<string>,suppressed:list<string>,reinstated:list<string>,reinstatedOn:array<string,string>}
      */
     private function calendar(string $id, int $year, string $language, string $category = 'diocese', string $yearType = 'CIVIL'): array
     {
@@ -179,7 +179,16 @@ final class CalendarHandlerDiocesanMakePatronTest extends AbstractHandlerTestCas
         $suppressed = array_values(array_filter($metadata['suppressed_events_keys'], 'is_string'));
         /** @var list<string> $reinstated */
         $reinstated = array_values(array_filter($metadata['reinstated_events_keys'], 'is_string'));
-        return ['days' => $days, 'events' => $events, 'messages' => $messages, 'suppressed' => $suppressed, 'reinstated' => $reinstated];
+        self::assertIsArray($metadata['reinstated_events'] ?? null);
+        /** @var array<string,string> $reinstatedOn */
+        $reinstatedOn = [];
+        foreach ($metadata['reinstated_events'] as $event) {
+            self::assertIsArray($event);
+            self::assertIsString($event['event_key'] ?? null);
+            self::assertIsString($event['date'] ?? null);
+            $reinstatedOn[$event['event_key']] = substr($event['date'], 0, 10);
+        }
+        return ['days' => $days, 'events' => $events, 'messages' => $messages, 'suppressed' => $suppressed, 'reinstated' => $reinstated, 'reinstatedOn' => $reinstatedOn];
     }
 
     /**
@@ -241,6 +250,7 @@ final class CalendarHandlerDiocesanMakePatronTest extends AbstractHandlerTestCas
         self::assertSame(LitGrade::SOLEMNITY->value, $calendar['events']['StAndrewAp']['grade']);
         self::assertNotContains('StAndrewAp', $calendar['suppressed']);
         self::assertContains('StAndrewAp', $calendar['reinstated']);
+        self::assertSame('2025-12-01', $calendar['reinstatedOn']['StAndrewAp'] ?? null, 'reinstated on the day it is transferred to');
         self::assertNotEmpty(array_filter(
             $calendar['messages'],
             static fn (string $m): bool => str_contains($m, 'Andrew') && str_contains($m, 'transferred')

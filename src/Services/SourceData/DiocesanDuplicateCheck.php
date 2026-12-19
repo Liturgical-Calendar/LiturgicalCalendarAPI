@@ -97,9 +97,9 @@ final class DiocesanDuplicateCheck
                     continue;
                 }
                 $since = self::year($meta['since_year'] ?? null);
-                // until_year is exclusive; the years compared are inclusive, as the candidates' are
+                // A diocese's until_year is inclusive (CalendarHandler::applyDiocesanCalendar()), unlike the
+                // exclusive until_year of the nations, wider regions and decrees the candidates come from
                 $until = self::year($meta['until_year'] ?? null);
-                $until = null === $until ? null : $until - 1;
 
                 $days = $this->daysOf($event, $since, $until);
                 if (null === $days) {

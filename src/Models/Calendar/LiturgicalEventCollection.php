@@ -1108,12 +1108,17 @@ final class LiturgicalEventCollection
      * The event is removed from the suppressedEvents collection and added to the reinstatedEvents collection.
      *
      * @param string $key The key of the suppressed event.
+     * @param ?DateTime $date The day it is reinstated on, when it is not the day it was suppressed on (a transfer).
      */
-    public function reinstateEvent(string $key): void
+    public function reinstateEvent(string $key, ?DateTime $date = null): void
     {
         if ($this->suppressedEvents->hasKey($key)) {
             /** @var LiturgicalEvent $event */
             $event = $this->suppressedEvents->getEvent($key);
+            if (null !== $date) {
+                $event       = clone $event;
+                $event->date = clone $date;
+            }
             $this->reinstatedEvents->addEvent($event);
             $this->suppressedEvents->removeEvent($key);
         } else {
