@@ -7266,7 +7266,8 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
-     * Converts the calendar to pretty printed XML, against the LiturgicalCalendar XML schema.
+     * Converts the calendar to pretty printed XML whose root names the LiturgicalCalendar XML schema (xsi:schemaLocation);
+     * the document is not validated against it.
      *
      * @param \stdClass $SerializeableLitCal The calendar, its settings, metadata and messages.
      * @return string|false False when DOMDocument::saveXML() fails.
