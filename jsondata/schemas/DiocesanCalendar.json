@@ -145,7 +145,8 @@
                         },
                         "until_year": {
                             "type": "integer",
-                            "maximum": 9999
+                            "maximum": 9999,
+                            "description": "The first year in which the row no longer applies (exclusive, as in every layer): a row with until_year 2024 applies up to 2023."
                         },
                         "action": {
                             "type": "string",
@@ -225,7 +226,8 @@
                         },
                         "until_year": {
                             "type": "integer",
-                            "maximum": 9999
+                            "maximum": 9999,
+                            "description": "The first year in which the row no longer applies (exclusive, as in every layer): a row with until_year 2024 applies up to 2023."
                         },
                         "action": {
                             "type": "string",
@@ -295,7 +297,8 @@
                         },
                         "until_year": {
                             "type": "integer",
-                            "maximum": 9999
+                            "maximum": 9999,
+                            "description": "The first year in which the row no longer applies (exclusive, as in every layer): a row with until_year 2024 applies up to 2023."
                         },
                         "action": {
                             "type": "string",
@@ -357,7 +360,8 @@
                         },
                         "until_year": {
                             "type": "integer",
-                            "maximum": 9999
+                            "maximum": 9999,
+                            "description": "The first year in which the row no longer applies (exclusive, as in every layer): a row with until_year 2024 applies up to 2023."
                         },
                         "action": {
                             "type": "string",
@@ -420,7 +424,8 @@
                         },
                         "until_year": {
                             "type": "integer",
-                            "maximum": 9999
+                            "maximum": 9999,
+                            "description": "The first year in which the row no longer applies (exclusive, as in every layer): a row with until_year 2024 applies up to 2023."
                         },
                         "action": {
                             "type": "string",
@@ -487,7 +492,8 @@
                         },
                         "until_year": {
                             "type": "integer",
-                            "maximum": 9999
+                            "maximum": 9999,
+                            "description": "The first year in which the row no longer applies (exclusive, as in every layer): a row with until_year 2024 applies up to 2023."
                         },
                         "action": {
                             "type": "string",

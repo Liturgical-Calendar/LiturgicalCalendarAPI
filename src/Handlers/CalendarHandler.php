@@ -1719,7 +1719,8 @@ final class CalendarHandler extends AbstractHandler
 
         foreach ($diocesanData->litcal as $litCalItem) {
             $meta = $litCalItem->metadata;
-            if ($year < $meta->since_year || ( null !== $meta->until_year && $year > $meta->until_year )) {
+            // until_year is exclusive, as in every layer: the row no longer applies from that year
+            if ($year < $meta->since_year || ( null !== $meta->until_year && $year >= $meta->until_year )) {
                 continue;
             }
 
@@ -6126,7 +6127,8 @@ final class CalendarHandler extends AbstractHandler
                 false === (
                     $litCalItem->metadata->until_year === null
                     || $litCalItem->metadata->until_year === 0
-                    || $this->CalendarParams->Year <= $litCalItem->metadata->until_year
+                    // until_year is exclusive, as in every layer: the row no longer applies from that year
+                    || $this->CalendarParams->Year < $litCalItem->metadata->until_year
                 )
             ) {
                 continue;

@@ -296,6 +296,16 @@ final class CalendarHandlerDiocesanMakePatronTest extends AbstractHandlerTestCas
      * In a group: the celebration of the day keeps its name and grade, and the diocese's patronal celebration is shown
      * beside it, prefixed and labelled, displacing nothing.
      */
+    /**
+     * A diocesan row's `until_year` is exclusive, as in every layer: Rome's St Bridget row (`until_year` 1999) keeps her
+     * a memorial in 1998, and from 1999 the European feast of the co-patroness of Europe applies.
+     */
+    public function testADiocesanUntilYearIsExclusive(): void
+    {
+        self::assertSame(3, $this->calendar('romamo_it', 1998, 'it-IT')['events']['StBridget']['grade'] ?? null, 'the row applies in 1998');
+        self::assertSame(4, $this->calendar('romamo_it', 1999, 'it-IT')['events']['StBridget']['grade'] ?? null, 'the row no longer applies in 1999');
+    }
+
     public function testMakePatronInAGroupIsShownBesideLabelled(): void
     {
         $calendar = $this->calendar('ca-test', 2025, 'en-CA', 'group');

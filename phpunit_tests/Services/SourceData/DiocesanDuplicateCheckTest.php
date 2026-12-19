@@ -74,7 +74,7 @@ final class DiocesanDuplicateCheckTest extends TestCase
         // falls on 20 October
         $diocese['litcal'][]     = [
             'liturgical_event' => ['event_key' => 'TestPopeMobile', 'color' => ['white'], 'grade' => 2, 'common' => ['Proper'], 'strtotime' => 'monday after October 15'],
-            'metadata'         => ['since_year' => 2012, 'until_year' => 2014, 'form_rownum' => 99]
+            'metadata'         => ['since_year' => 2012, 'until_year' => 2015, 'form_rownum' => 99]
         ];
         $names['TestPopeMobile'] = 'Saint John Paul II, Pope';
         file_put_contents($dioceseFile, json_encode($diocese, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
