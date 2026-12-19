@@ -77,6 +77,18 @@ final class DiocesanDuplicateCheckTest extends TestCase
             'metadata'         => ['since_year' => 2012, 'until_year' => 2015, 'form_rownum' => 99]
         ];
         $names['TestPopeMobile'] = 'Saint John Paul II, Pope';
+        // Canada's Labour Day is itself dated by strtotime, from 2016
+        $diocese['litcal'][]    = [
+            'liturgical_event' => ['event_key' => 'TestLabourDay', 'color' => ['white'], 'grade' => 2, 'common' => ['Proper'], 'strtotime' => 'first monday of september'],
+            'metadata'         => ['since_year' => 2017, 'form_rownum' => 99]
+        ];
+        $names['TestLabourDay'] = 'Labour Day';
+        // St Cajetan on 7 August, in years beyond any horizon the check could assume
+        $diocese['litcal'][]        = [
+            'liturgical_event' => ['event_key' => 'TestCajetanFuture', 'color' => ['white'], 'grade' => 2, 'common' => ['Proper'], 'strtotime' => 'August 7'],
+            'metadata'         => ['since_year' => 2100, 'until_year' => 2102, 'form_rownum' => 99]
+        ];
+        $names['TestCajetanFuture'] = 'Saint Cajetan, Priest';
         file_put_contents($dioceseFile, json_encode($diocese, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
         foreach (['en_CA', 'fr_CA'] as $locale) {
             $i18nFile = strtr(JsonData::DIOCESAN_CALENDAR_I18N_FILE->path(), ['{nation}' => 'CA', '{diocese}' => 'charlo_ca', '{locale}' => $locale]);
@@ -168,11 +180,22 @@ final class DiocesanDuplicateCheckTest extends TestCase
         self::assertSame([], self::about(self::report()['failures'], 'TestPopeMobile'));
     }
 
+    public function testARowMatchingANationalCelebrationDatedByStrtotimeFails(): void
+    {
+        self::assertCount(1, self::about(self::report()['failures'], 'TestLabourDay'));
+        self::assertStringContainsString('`LabourDay`', self::about(self::report()['failures'], 'TestLabourDay')[0]);
+    }
+
+    public function testAMobileRowIsComparedInItsOwnYearsBeyond2099(): void
+    {
+        self::assertCount(1, self::about(self::report()['failures'], 'TestCajetanFuture'));
+    }
+
     public function testTheRealDataHasNoFailures(): void
     {
         $others = array_filter(
             self::report()['failures'],
-            static fn (string $message): bool => 0 === preg_match('/`(TestPopeJohnPaul|StCajetan_charlo|TestJaneFrances\w+|TestRaymondMoved)`/', $message)
+            static fn (string $message): bool => 0 === preg_match('/`(TestPopeJohnPaul|StCajetan_charlo|TestJaneFrances\w+|TestRaymondMoved|TestLabourDay|TestCajetanFuture)`/', $message)
         );
         self::assertSame([], array_values($others));
         self::assertGreaterThan(100, self::report()['checked']);

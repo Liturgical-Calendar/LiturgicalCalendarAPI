@@ -44,7 +44,7 @@
                     "type": "integer",
                     "minimum": 1800,
                     "maximum": 9999,
-                    "description": "Last year in which the event is celebrated. Optional; when absent the event is not year-gated. NOTE: honoured on exactly the same narrow path as since_year -- AmbrosianTemporale::placeEasterOffsetAnchor() via isInForce(), 5 of 43 Ambrosian keys and 0 Roman keys -- and ignored by every other Proprium de Tempore event. Should be greater than or equal to since_year; that cross-property relationship is not expressed by this schema."
+                    "description": "First year in which the event is no longer celebrated (exclusive, as until_year is in every layer: until_year 2030 means up to 2029). Optional; when absent the event is not year-gated. NOTE: honoured on exactly the same narrow path as since_year -- AmbrosianTemporale::placeEasterOffsetAnchor() via isInForce(), 5 of 43 Ambrosian keys and 0 Roman keys -- and ignored by every other Proprium de Tempore event. Should be greater than since_year; that cross-property relationship is not expressed by this schema."
                 }
             },
             "required": [

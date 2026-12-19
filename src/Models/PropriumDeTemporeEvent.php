@@ -43,7 +43,7 @@ final class PropriumDeTemporeEvent extends AbstractJsonSrcData
      */
     public readonly ?int $since_year;
     /**
-     * Last year in which the event is celebrated, if the source data gates it. Null when ungated.
+     * First year in which the event is no longer celebrated (exclusive), if the source data gates it. Null when ungated.
      */
     public readonly ?int $until_year;
 
@@ -58,7 +58,7 @@ final class PropriumDeTemporeEvent extends AbstractJsonSrcData
      * @param bool|null $is_aliturgical Whether the event is aliturgical (no Mass celebrated), if applicable.
      * @param bool|null $is_bvm Whether the event is a celebration of the Blessed Virgin Mary, if applicable.
      * @param int|null $since_year First year in which the event is celebrated, if the source data gates it.
-     * @param int|null $until_year Last year in which the event is celebrated, if the source data gates it.
+     * @param int|null $until_year First year in which the event is no longer celebrated (exclusive), if the source data gates it.
      */
     public function __construct(
         string $event_key,

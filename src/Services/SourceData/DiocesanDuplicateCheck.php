@@ -40,6 +40,7 @@ final class DiocesanDuplicateCheck
     /** The years a mobile row is dated in, when its own years do not bound them. */
     private const FIRST_YEAR = 1970;
     private const LAST_YEAR  = 2099;
+    private const MAX_YEAR   = 9999;
 
     /** @var array<string,array<mixed>> */
     private array $files = [];
@@ -109,17 +110,23 @@ final class DiocesanDuplicateCheck
                 ++$report['checked'];
 
                 $where = "{$id}: createNew row `{$key}`";
+                // A mobile row can meet the same celebration on several days (both dated by weekday): name it once
+                $named = [];
                 foreach ($days as [$day, $daySince, $dayUntil]) {
                     foreach ($byDay[$day] ?? [] as $candidate) {
                         if (false === self::overlap($daySince, $dayUntil, $candidate['since'], $candidate['until'])) {
+                            continue;
+                        }
+                        if (isset($named[$candidate['source'] . '|' . $candidate['key']])) {
                             continue;
                         }
                         $finding = $this->compare($key, $diocesanNames, $candidate);
                         if (null === $finding) {
                             continue;
                         }
-                        [$kind, $text] = $finding;
-                        $subject       = "{$where} ({$day}) {$text} `{$candidate['key']}` of the {$candidate['source']}";
+                        $named[$candidate['source'] . '|' . $candidate['key']] = true;
+                        [$kind, $text]                                         = $finding;
+                        $subject                                               = "{$where} ({$day}) {$text} `{$candidate['key']}` of the {$candidate['source']}";
                         if ('failure' === $kind) {
                             $report['failures'][] = "{$subject}: make it a `makePatron` row of `{$candidate['key']}`.";
                         } else {
@@ -350,21 +357,24 @@ final class DiocesanDuplicateCheck
             if (null === $key || false === in_array($action, ['createNew', 'makePatron'], true)) {
                 continue;
             }
-            $month = self::year($event['month'] ?? null);
-            $day   = self::year($event['day'] ?? null);
-            $date  = null !== $month && null !== $day ? "{$month}-{$day}" : ( 'makePatron' === $action ? $dated[$key] ?? null : null );
-            if (null === $date) {
-                continue;
+            $since = $missalYear ?? self::year($meta['since_year'] ?? null);
+            $until = self::year($meta['until_year'] ?? null);
+            $until = null === $until ? null : $until - 1;
+            // A makePatron row falls on the day of the celebration it names; any other row on its own day, a row dated by
+            // strtotime on each of its days in the year it falls there, as a diocesan row is
+            $days    = 'makePatron' === $action && null === self::year($event['month'] ?? null)
+                ? ( isset($dated[$key]) ? [[$dated[$key], $since, $until]] : [] )
+                : $this->daysOf($event, $since, $until) ?? [];
+            $nameKey = self::str($event['name_key'] ?? null) ?? $key;
+            foreach ($days as [$date, $from, $to]) {
+                $byDay[$date][] = [
+                    'key'    => $key,
+                    'source' => $label,
+                    'since'  => $from,
+                    'until'  => $to,
+                    'name'   => static fn (string $locale): ?string => self::str($i18n($locale)[$nameKey] ?? null)
+                ];
             }
-            $nameKey        = self::str($event['name_key'] ?? null) ?? $key;
-            $until          = self::year($meta['until_year'] ?? null);
-            $byDay[$date][] = [
-                'key'    => $key,
-                'source' => $label,
-                'since'  => $missalYear ?? self::year($meta['since_year'] ?? null),
-                'until'  => null === $until ? null : $until - 1,
-                'name'   => static fn (string $locale): ?string => self::str($i18n($locale)[$nameKey] ?? null)
-            ];
         }
     }
 
@@ -388,8 +398,9 @@ final class DiocesanDuplicateCheck
         }
 
         $days = [];
+        // An open-ended row is followed to LAST_YEAR (or its first year); explicit years are kept as the API supports them
         $from = max($since ?? self::FIRST_YEAR, self::FIRST_YEAR);
-        $to   = min($until ?? self::LAST_YEAR, self::LAST_YEAR);
+        $to   = min($until ?? max(self::LAST_YEAR, $from), self::MAX_YEAR);
         for ($year = $from; $year <= $to; $year++) {
             try {
                 // As CalendarHandler::handleMobileEventRelativeToCalendarDate() dates it
