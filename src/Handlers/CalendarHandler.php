@@ -48,6 +48,7 @@ use LiturgicalCalendar\Api\Models\PropriumDeSanctisMap;
 use LiturgicalCalendar\Api\Models\PropriumDeTemporeMap;
 use LiturgicalCalendar\Api\Models\PropriumDeTemporeEvent;
 use LiturgicalCalendar\Api\Models\RelativeLiturgicalDate;
+use LiturgicalCalendar\Api\Models\Calendar\GroupMemberSettingsLayer;
 use LiturgicalCalendar\Api\Models\Calendar\LitCommons;
 use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEvent;
 use LiturgicalCalendar\Api\Models\Lectionary\LectionarySources;
@@ -95,11 +96,13 @@ use LiturgicalCalendar\Api\Models\RegionalData\NationalData\LitCalItemSetPropert
 use LiturgicalCalendar\Api\Models\CatholicDiocesesLatinRite\CatholicDiocesesMap;
 use LiturgicalCalendar\Api\Params\CalendarParams;
 use LiturgicalCalendar\Api\Services\CalendarMetadataProvider;
+use LiturgicalCalendar\Api\Services\DiocesanGroupRepository;
 use LiturgicalCalendar\Api\Services\EngineCache\EngineCache;
 use LiturgicalCalendar\Api\Services\LocaleConfigurator;
 use LiturgicalCalendar\Api\Services\WiderRegionLayer;
 use LiturgicalCalendar\Api\Services\WiderRegionLayers;
 use LiturgicalCalendar\Api\Services\WiderRegionNaming;
+use Nyholm\Psr7\ServerRequest;
 use Nyholm\Psr7\Stream;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Message\ResponseInterface;
@@ -187,13 +190,22 @@ final class CalendarHandler extends AbstractHandler
     private ?DiocesanData $DiocesanData            = null;
 
     /**
-     * How the layer of a diocese requested on its own is applied: always `SETTLED`. A test seam only, until the group
-     * flow applies each member of a group `BESIDE` and tests that mode through it.
+     * The members of the requested group of dioceses that have a calendar, in the order of the group file, which is
+     * authoritative for what is served ({@see self::loadDiocesanGroupMembers()}).
      *
-     * @internal
+     * @var list<array{id:string,name:string,nation:string,data:DiocesanData}>
      */
-    private static DiocesanLayerMode $singleDioceseLayerMode = DiocesanLayerMode::SETTLED;
-    private ?NationalData $NationalData                      = null;
+    private array $GroupMembers = [];
+
+    /** Whether the holy days of obligation of the group's members have been compared with the nation's. */
+    private bool $groupHolyDaysChecked = false;
+
+    /**
+     * Set on the calendar of a single member calculated for a group ({@see self::calculateGroupMemberCalendar()}):
+     * the calculation is needed in-process, so the engine cache is neither read nor written.
+     */
+    private bool $engineCacheBypassed   = false;
+    private ?NationalData $NationalData = null;
     /** @var list<WiderRegionLayer> In the nation's declared order; built with the locale in applyCalendarI18nData(). */
     private array $WiderRegionLayers = [];
     private PropriumDeTemporeMap $PropriumDeTempore;
@@ -688,13 +700,7 @@ final class CalendarHandler extends AbstractHandler
             return;
         }
 
-        if (false === isset(self::$worldDiocesesLatinRite)) {
-            $worldDiocesesFile            = JsonData::FOLDER->path() . '/world_dioceses.json';
-            $worldDiocesesData            = Utilities::jsonFileToObject($worldDiocesesFile);
-            self::$worldDiocesesLatinRite = CatholicDiocesesMap::fromObject($worldDiocesesData);
-        }
-
-        $idTransform = self::$worldDiocesesLatinRite->dioceseNameAndNationFromId($this->CalendarParams->DiocesanCalendar);
+        $idTransform = self::worldDioceses()->dioceseNameAndNationFromId($this->CalendarParams->DiocesanCalendar);
         if (null === $idTransform) {
             $this->Messages[] = sprintf(
                 _('The name of the diocese could not be derived from the diocese ID "%s".'),
@@ -737,6 +743,218 @@ final class CalendarHandler extends AbstractHandler
 
         $diocesanDataJson   = Utilities::jsonFileToObject($diocesanDataFile);
         $this->DiocesanData = DiocesanData::fromObject($diocesanDataJson);
+    }
+
+    /**
+     * The Latin-rite dioceses of the world, read once per process.
+     */
+    private static function worldDioceses(): CatholicDiocesesMap
+    {
+        if (false === isset(self::$worldDiocesesLatinRite)) {
+            $worldDiocesesFile            = JsonData::FOLDER->path() . '/world_dioceses.json';
+            $worldDiocesesData            = Utilities::jsonFileToObject($worldDiocesesFile);
+            self::$worldDiocesesLatinRite = CatholicDiocesesMap::fromObject($worldDiocesesData);
+        }
+
+        return self::$worldDiocesesLatinRite;
+    }
+
+    /**
+     * The locale of a group of dioceses: the requested one if every member declares it (and so does the nation, whose
+     * calendar the group is), otherwise the first locale they share, as a diocese falls back to its first declared
+     * locale ({@see self::resolveCalendarLocale()}). When they share none with the nation, the nation's locale stays.
+     */
+    private function resolveDiocesanGroupLocale(): void
+    {
+        $group = $this->CalendarParams->diocesanGroup();
+        if (null === $group || null === $this->NationalData) {
+            return;
+        }
+
+        $nationalLocales = $this->NationalData->metadata->locales;
+        $candidates      = array_values(array_filter(
+            ( new DiocesanGroupRepository() )->sharedLocales($group),
+            static fn (string $locale): bool => in_array($locale, $nationalLocales, true)
+        ));
+        if ([] !== $candidates) {
+            $this->CalendarParams->Locale = $this->resolveCalendarLocale($candidates);
+        }
+    }
+
+    /**
+     * Loads the calendars of the members of the requested group of dioceses, in the order of the group file.
+     *
+     * The group file decides who is served: a member that names another group, or none, is still served, and a diocese
+     * that names this group without being listed is not. Every disagreement between the file and its members is
+     * reported in a message ({@see DiocesanGroupRepository::consistencyErrors()}), and a listed diocese that has no
+     * calendar, or no translation in the group's locale, is left out with a message; none of them fails the request.
+     */
+    private function loadDiocesanGroupMembers(): void
+    {
+        $group = $this->CalendarParams->diocesanGroup();
+        if (null === $group) {
+            return;
+        }
+
+        foreach (( new DiocesanGroupRepository() )->consistencyErrors($group) as $error) {
+            $this->Messages[] = sprintf(
+                /**translators: 1: id of a group of dioceses, 2: what does not agree (in English) */
+                _('The diocesan group %1$s does not agree with the calendars of its members: %2$s.'),
+                '<b>' . $group->id . '</b>',
+                $error
+            );
+        }
+
+        foreach ($group->dioceses as $dioceseId) {
+            $idTransform = self::worldDioceses()->dioceseNameAndNationFromId($dioceseId);
+            $dataFile    = null === $idTransform ? null : strtr(JsonData::DIOCESAN_CALENDAR_FILE->path(), [
+                '{nation}'       => strtoupper($idTransform['country_iso']),
+                '{diocese}'      => $dioceseId,
+                '{diocese_name}' => $idTransform['diocese_name']
+            ]);
+            if (null === $idTransform || null === $dataFile || false === is_file($dataFile)) {
+                $this->Messages[] = sprintf(
+                    /**translators: 1: id of a diocese, 2: id of a group of dioceses */
+                    _('The diocese %1$s is listed in the diocesan group %2$s, but has no calendar: it is left out of the calendar of the group.'),
+                    '<b>' . $dioceseId . '</b>',
+                    '<b>' . $group->id . '</b>'
+                );
+                continue;
+            }
+
+            $nation   = strtoupper($idTransform['country_iso']);
+            $i18nFile = strtr(
+                JsonData::DIOCESAN_CALENDAR_I18N_FILE->path(),
+                ['{nation}' => $nation, '{diocese}' => $dioceseId, '{locale}' => $this->CalendarParams->Locale]
+            );
+            if (false === is_file($i18nFile)) {
+                $this->Messages[] = sprintf(
+                    /**translators: 1: id of a diocese, 2: a locale, 3: id of a group of dioceses */
+                    _('The calendar of the diocese %1$s has no translation in the locale %2$s: it is left out of the calendar of the group %3$s.'),
+                    '<b>' . $dioceseId . '</b>',
+                    $this->CalendarParams->Locale,
+                    '<b>' . $group->id . '</b>'
+                );
+                continue;
+            }
+
+            $this->GroupMembers[] = [
+                'id'     => $dioceseId,
+                'name'   => $idTransform['diocese_name'],
+                'nation' => $nation,
+                'data'   => DiocesanData::fromObject(Utilities::jsonFileToObject($dataFile))
+            ];
+        }
+    }
+
+    /**
+     * Names the celebrations of a member of the group in the group's locale, and adds the member's lectionary.
+     *
+     * @param array{id:string,name:string,nation:string,data:DiocesanData} $member
+     */
+    private function applyGroupMemberI18nData(array $member): void
+    {
+        $tokens = ['{nation}' => $member['nation'], '{diocese}' => $member['id'], '{locale}' => $this->CalendarParams->Locale];
+        $names  = Utilities::jsonFileToArray(strtr(JsonData::DIOCESAN_CALENDAR_I18N_FILE->path(), $tokens));
+        if (array_filter(array_keys($names), 'is_string') !== array_keys($names) || array_filter($names, 'is_string') !== $names) {
+            throw new \Exception('We expected the translations of the diocese ' . $member['id'] . ' to map strings to strings.');
+        }
+        /** @var array<string,string> $names */
+        $member['data']->setNames($names);
+
+        $lectionaryFile = strtr(JsonData::DIOCESAN_CALENDAR_LECTIONARY_FILE->path(), $tokens);
+        if (file_exists($lectionaryFile) && is_readable($lectionaryFile)) {
+            $this->Cal::$lectionary->addSanctoraleReadingsFromFile($lectionaryFile);
+        }
+    }
+
+    /**
+     * Adds the celebrations of each member of the requested group beside those of the nation, in the order of the group
+     * file: labelled, prefixed, displacing nothing ({@see DiocesanLayerMode::BESIDE}).
+     */
+    private function applyDiocesanGroupMembers(): void
+    {
+        foreach ($this->GroupMembers as $member) {
+            $this->applyDiocesanCalendar($member['data'], $member['id'], $member['name'], DiocesanLayerMode::BESIDE);
+        }
+    }
+
+    /**
+     * For each member of the requested group whose own settings move a celebration of the Proper of Time, adds beside
+     * the others, for that member only, the celebrations of the Proper of Time that its own calendar keeps on another
+     * day ({@see GroupMemberSettingsLayer}). Called once per civil year calculated, after the year is complete, so that
+     * the member's calendar of the same civil year is compared with it.
+     *
+     * The first time, it also reports each member whose holy days of obligation differ from the nation's.
+     */
+    private function addGroupMembersDifferingTemporale(): void
+    {
+        if ([] === $this->GroupMembers) {
+            return;
+        }
+
+        $temporaleKeys = array_keys(iterator_to_array($this->PropriumDeTempore));
+        foreach ($this->GroupMembers as $member) {
+            $settings = $member['data']->settingsFor($this->CalendarParams->Year);
+            if (false === GroupMemberSettingsLayer::settingsDiffer($this->CalendarParams, $settings)) {
+                continue;
+            }
+
+            ['events' => $memberLitcal, 'holyDays' => $memberHolyDays] = $this->calculateGroupMemberCalendar($member['id']);
+
+            $layer = new GroupMemberSettingsLayer($member['id'], $member['name'], $temporaleKeys);
+            foreach ($layer->differingTemporale($this->Cal, $memberLitcal) as $key => $event) {
+                $this->Cal->addLiturgicalEvent($key, $event);
+            }
+
+            if (false === $this->groupHolyDaysChecked) {
+                $differing = GroupMemberSettingsLayer::differingHolyDays($this->CalendarParams->HolyDaysOfObligation, $memberHolyDays);
+                if ([] !== $differing) {
+                    $this->Messages[] = $member['id'] . ': ' . sprintf(
+                        /**translators: 1: Name of the diocese, 2: comma separated keys of the holy days of obligation */
+                        _('In the %1$s the holy days of obligation differ from those of the national calendar: %2$s.'),
+                        $member['name'],
+                        implode(', ', $differing)
+                    );
+                }
+            }
+        }
+        $this->groupHolyDaysChecked = true;
+    }
+
+    /**
+     * The calendar of one member of the requested group, calculated on its own with its own settings, for the civil
+     * year being calculated, in the group's locale: a fresh handler for `/calendar/diocese/{id}/{year}`, which neither
+     * reads nor writes the engine cache. A member is never a group, so this does not recurse. The event indexes it takes
+     * are given back; the events it returns must therefore be copied ({@see LiturgicalEvent::copyAs()}) to be served.
+     *
+     * @return array{events:array<LiturgicalEvent>,holyDays:array<string,bool>}
+     */
+    private function calculateGroupMemberCalendar(string $dioceseId): array
+    {
+        $year       = (string) $this->CalendarParams->Year;
+        $checkpoint = LiturgicalEvent::indexCheckpoint();
+        $member     = new self(['diocese', $dioceseId, $year], Rite::ROMAN);
+        $member->setAllowedReturnTypes([ReturnTypeParam::JSON]);
+        $member->engineCacheBypassed = true;
+
+        $query   = ['year_type' => YearType::CIVIL->value, 'locale' => $this->CalendarParams->Locale];
+        $request = ( new ServerRequest('GET', '/calendar/diocese/' . $dioceseId . '/' . $year . '?' . http_build_query($query), ['Accept' => AcceptHeader::JSON->value]) )
+            ->withQueryParams($query);
+        try {
+            $response = $member->handle($request);
+        } finally {
+            // The member's events are only compared: the indexes of the calendar served stay a sequence
+            LiturgicalEvent::restoreIndex($checkpoint);
+        }
+        if ($response->getStatusCode() !== StatusCode::OK->value) {
+            throw new ServiceUnavailableException(sprintf('The calendar of the diocese %s could not be calculated for its group.', $dioceseId));
+        }
+
+        return [
+            'events'   => $member->Cal->getLiturgicalEventsCollection(),
+            'holyDays' => $member->CalendarParams->HolyDaysOfObligation
+        ];
     }
 
     /**
@@ -6522,6 +6740,9 @@ final class CalendarHandler extends AbstractHandler
         if ($this->CalendarParams->DiocesanCalendar !== null) {
             $SerializeableLitCal->settings->diocesan_calendar = $this->CalendarParams->DiocesanCalendar;
         }
+        if ($this->CalendarParams->DiocesanGroup !== null) {
+            $SerializeableLitCal->settings->diocesan_group = $this->CalendarParams->DiocesanGroup;
+        }
 
         $SerializeableLitCal->metadata                            = new \stdClass();
         $SerializeableLitCal->metadata->version                   = self::API_VERSION;
@@ -6549,7 +6770,7 @@ final class CalendarHandler extends AbstractHandler
         $SerializeableLitCal->messages = $this->Messages;
 
         // Ensure cache folder exists, except for localhost
-        if (false === Router::isLocalhost()) {
+        if (false === Router::isLocalhost() && false === $this->engineCacheBypassed) {
             $this->ensureCachePathExists();
         }
 
@@ -6609,7 +6830,7 @@ final class CalendarHandler extends AbstractHandler
         }
 
         // write the response body to the cache file
-        if (false === Router::isLocalhost()) {
+        if (false === Router::isLocalhost() && false === $this->engineCacheBypassed) {
             if (false === EngineCache::writeAtomic($this->CacheFile, $responseBody)) {
                 throw new ServiceUnavailableException(sprintf('Could not write cache file: %s.', $this->CacheFile));
             }
@@ -6751,6 +6972,10 @@ final class CalendarHandler extends AbstractHandler
             if (file_exists($diocesanLectionaryFile) && is_readable($diocesanLectionaryFile)) {
                 $this->Cal::$lectionary->addSanctoraleReadingsFromFile($diocesanLectionaryFile);
             }
+        }
+
+        foreach ($this->GroupMembers as $member) {
+            $this->applyGroupMemberI18nData($member);
         }
 
         if ($this->CalendarParams->NationalCalendar !== null && $this->NationalData !== null) {
@@ -7149,6 +7374,7 @@ final class CalendarHandler extends AbstractHandler
 
         $this->loadDiocesanCalendarData();
         $this->loadNationalCalendarData();
+        $this->resolveDiocesanGroupLocale();
         $this->updateSettingsBasedOnNationalCalendar();
         $this->updateSettingsBasedOnDiocesanCalendar();
         $this->applyRiteFixedSettings();
@@ -7156,7 +7382,7 @@ final class CalendarHandler extends AbstractHandler
 
         // A cache entry deleted between the existence check and the read (the daily engine-cache-prune job, or a
         //   sibling version being retired) reads as null: that is a cache miss, so the response is regenerated.
-        $cachedBody = false === Router::isLocalhost() && $this->cacheFileIsAvailable()
+        $cachedBody = false === Router::isLocalhost() && false === $this->engineCacheBypassed && $this->cacheFileIsAvailable()
             ? EngineCache::readIfPresent($this->CacheFile)
             : null;
         // The entry is shared across clients, so this request's headers must be spliced in before it is served; when
@@ -7196,6 +7422,8 @@ final class CalendarHandler extends AbstractHandler
             $this->validateMinMaxYear();
 
             $this->prepareL10N();
+
+            $this->loadDiocesanGroupMembers();
 
             if ($this->CalendarParams->Rite === Rite::AMBROSIAN) {
                 // Ambrosian rite has no national calendar layer, but diocesan calendars are
@@ -7262,9 +7490,10 @@ final class CalendarHandler extends AbstractHandler
                         $this->DiocesanData,
                         $this->CalendarParams->DiocesanCalendar,
                         $this->DioceseName ?? $this->CalendarParams->DiocesanCalendar,
-                        self::$singleDioceseLayerMode
+                        DiocesanLayerMode::SETTLED
                     );
                 }
+                $this->applyDiocesanGroupMembers();
 
                 $this->Cal->setSeasonsAndHolyDaysOfObligation($this->holyDaysOfObligationFromAdvent());
 
@@ -7272,6 +7501,8 @@ final class CalendarHandler extends AbstractHandler
 
                 // For any celebrations that do not yet have a psalter_week property, make an attempt to calculate the value if applicable
                 $this->Cal->calculatePsalterWeek();
+
+                $this->addGroupMembersDifferingTemporale();
 
                 if ($this->CalendarParams->YearType === YearType::LITURGICAL) {
                     // Save the state of the current Calendar calculation
@@ -7300,13 +7531,15 @@ final class CalendarHandler extends AbstractHandler
                             $this->DiocesanData,
                             $this->CalendarParams->DiocesanCalendar,
                             $this->DioceseName ?? $this->CalendarParams->DiocesanCalendar,
-                            self::$singleDioceseLayerMode
+                            DiocesanLayerMode::SETTLED
                         );
                     }
+                    $this->applyDiocesanGroupMembers();
 
                     $this->Cal->setSeasonsAndHolyDaysOfObligation($this->holyDaysOfObligationFromAdvent());
                     $this->Cal->setYearCyclesAndVigils();
                     $this->Cal->calculatePsalterWeek();
+                    $this->addGroupMembersDifferingTemporale();
                     $this->Cal->sortLiturgicalEvents();
 
                     // The liturgical year runs from the First Sunday of Advent of the previous civil year

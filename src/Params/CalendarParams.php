@@ -11,11 +11,14 @@ use LiturgicalCalendar\Api\Enum\Rite;
 use LiturgicalCalendar\Api\Enum\SundayTransfer;
 use LiturgicalCalendar\Api\Enum\ImpededSolemnityTransfer;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
+use LiturgicalCalendar\Api\Http\Exception\NotFoundException;
 use LiturgicalCalendar\Api\Http\Exception\ServiceUnavailableException;
 use LiturgicalCalendar\Api\Http\Exception\ValidationException;
 use LiturgicalCalendar\Api\Models\Metadata\MetadataCalendars;
 use LiturgicalCalendar\Api\Models\Metadata\MetadataDiocesanCalendarItem;
+use LiturgicalCalendar\Api\Models\RegionalData\DiocesanGroupData;
 use LiturgicalCalendar\Api\Services\CalendarMetadataProvider;
+use LiturgicalCalendar\Api\Services\DiocesanGroupRepository;
 use LiturgicalCalendar\Api\Services\LikelySubtags;
 
 /**
@@ -46,12 +49,19 @@ class CalendarParams implements ParamsInterface
     /** Whether the request named a year; without one, `Year` is the current year. */
     public bool $YearExplicit = false;
     public string $Locale;
-    public YearType $YearType             = YearType::LITURGICAL;
-    public ?ReturnTypeParam $ReturnType   = null;
-    public ?string $NationalCalendar      = null;
-    public ?string $DiocesanCalendar      = null;
-    public Rite $Rite                     = Rite::ROMAN;
-    private ?MetadataCalendars $calendars = null;
+    public YearType $YearType           = YearType::LITURGICAL;
+    public ?ReturnTypeParam $ReturnType = null;
+    public ?string $NationalCalendar    = null;
+    public ?string $DiocesanCalendar    = null;
+
+    /**
+     * The group of dioceses requested at `/calendar/group/{group_id}`: the calendar of its nation, with the celebrations
+     * of each member beside it. Part of the params, so a group never shares an engine cache entry with its nation.
+     */
+    public ?string $DiocesanGroup                 = null;
+    public Rite $Rite                             = Rite::ROMAN;
+    private ?DiocesanGroupData $diocesanGroupData = null;
+    private ?MetadataCalendars $calendars         = null;
 
     public Epiphany $Epiphany           = Epiphany::JAN6;
     public Ascension $Ascension         = Ascension::THURSDAY;
@@ -611,8 +621,8 @@ class CalendarParams implements ParamsInterface
     /**
      * Initialize the CalendarParams object from the path parameters of the request.
      * Expected path parameters are:
-     * 1) nation or diocese or year: a string indicating whether a national or diocesan calendar is requested, or an integer indicating the year for which the General Roman calendar should be calculated
-     * 2) (when 1 is a string) a string indicating the national or diocesan calendar to produce
+     * 1) nation, diocese, group or year: a string indicating whether a national or diocesan calendar or a group of dioceses is requested, or an integer indicating the year for which the General Roman calendar should be calculated
+     * 2) (when 1 is a string) a string indicating the national or diocesan calendar or the group of dioceses to produce
      * 3) (when 1 is a string) an integer indicating the year for which the national or diocesan calendar should be calculated
      * @param string[] $requestPathParams
      */
@@ -633,14 +643,16 @@ class CalendarParams implements ParamsInterface
             } elseif ($numPathParts > 3) {
                 throw new ValidationException('Expected at least one and at most three path parameters, instead found ' . $numPathParts);
             } else {
-                if (false === in_array($requestPathParams[0], ['nation', 'diocese'])) {
+                if (false === in_array($requestPathParams[0], ['nation', 'diocese', 'group'])) {
                     throw new ValidationException("Invalid value `{$requestPathParams[0]}` for path parameter in position 1,"
-                        . ' the first parameter should have a value of either `nation` or `diocese`');
+                        . ' the first parameter should have a value of `nation`, `diocese` or `group`');
                 } else {
                     if ($requestPathParams[0] === 'nation') {
                         $params['national_calendar'] = (string) $requestPathParams[1];
                     } elseif ($requestPathParams[0] === 'diocese') {
                         $params['diocesan_calendar'] = (string) $requestPathParams[1];
+                    } else {
+                        $this->validateDiocesanGroupPathParam((string) $requestPathParams[1]);
                     }
                 }
                 if ($numPathParts === 3) {
@@ -664,6 +676,48 @@ class CalendarParams implements ParamsInterface
                 $this->setParams($params);
             }
         }
+    }
+
+    /**
+     * Validate the group id of a `/calendar/group/{group_id}` path, and set the group's nation as the national calendar.
+     *
+     * Groups belong to the Roman rite only. The group file is authoritative for what is served; whether its members
+     * agree with it is reported by the handler, not refused here.
+     *
+     * @throws ValidationException When the requested rite is not the Roman rite (400).
+     * @throws NotFoundException When there is no group with that id, or the id is not a group id (404).
+     * @throws ServiceUnavailableException When the group file cannot be read (503).
+     */
+    private function validateDiocesanGroupPathParam(string $value): void
+    {
+        if ($this->Rite !== Rite::ROMAN) {
+            throw new ValidationException(
+                "Diocesan groups belong to the Roman rite; there is no group `{$value}` in the {$this->Rite->value} rite."
+            );
+        }
+
+        try {
+            $group = ( new DiocesanGroupRepository() )->find($value);
+        } catch (\ValueError | \RuntimeException $e) {
+            throw new ServiceUnavailableException("The file of the diocesan group `{$value}` could not be read.", $e);
+        }
+
+        if (null === $group) {
+            throw new NotFoundException("There is no diocesan group `{$value}`.");
+        }
+
+        $this->validateNationalCalendarParam($group->nation);
+        $this->DiocesanCalendar  = null;
+        $this->DiocesanGroup     = $group->id;
+        $this->diocesanGroupData = $group;
+    }
+
+    /**
+     * The group of dioceses requested, or null when the request is not for a group.
+     */
+    public function diocesanGroup(): ?DiocesanGroupData
+    {
+        return $this->diocesanGroupData;
     }
 
     /**

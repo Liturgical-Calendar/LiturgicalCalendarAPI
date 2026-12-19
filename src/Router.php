@@ -93,7 +93,15 @@ class Router
     public static string $apiPath;
     public static string $apiFilePath;
     private const MIN_YEAR = 1969;  // exlusive minimum (first year supported is 1970)
-    private const MAX_YEAR = 10000; // exclusive maximum (last year supported is 9999)
+
+    /**
+     * The first segment of a `/calendar/{category}/{id}[/{year}]` path: the path categories, and `group` for a group of
+     * dioceses (`/calendar/group/{group_id}`). A group is served by `/calendar` only, so it is not a {@see PathCategory}.
+     *
+     * @var list<string>
+     */
+    private const CALENDAR_PATH_CATEGORIES = ['nation', 'diocese', 'widerregion', 'group'];
+    private const MAX_YEAR                 = 10000; // exclusive maximum (last year supported is 9999)
 
     private RequestHandlerInterface $handler;
     private Psr17Factory $psr17Factory;
@@ -395,12 +403,12 @@ class Router
                         RequestMethod::GET,
                         RequestMethod::POST
                     ]);
-                } elseif (count($requestPathParts) === 2 && in_array($requestPathParts[0], PathCategory::values(), true)) {
+                } elseif (count($requestPathParts) === 2 && in_array($requestPathParts[0], self::CALENDAR_PATH_CATEGORIES, true)) {
                     $calendarHandler->setAllowedRequestMethods([
                         RequestMethod::GET,
                         RequestMethod::POST
                     ]);
-                } elseif (count($requestPathParts) === 3 && in_array($requestPathParts[0], PathCategory::values(), true) && is_numeric($requestPathParts[2]) && $requestPathParts[2] > self::MIN_YEAR && $requestPathParts[2] < self::MAX_YEAR) {
+                } elseif (count($requestPathParts) === 3 && in_array($requestPathParts[0], self::CALENDAR_PATH_CATEGORIES, true) && is_numeric($requestPathParts[2]) && $requestPathParts[2] > self::MIN_YEAR && $requestPathParts[2] < self::MAX_YEAR) {
                     $calendarHandler->setAllowedRequestMethods([
                         RequestMethod::GET,
                         RequestMethod::POST

@@ -11,6 +11,7 @@ use LiturgicalCalendar\Api\Enum\LitLocale;
 use LiturgicalCalendar\Api\Enum\Rite;
 use LiturgicalCalendar\Api\Enum\YearType;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
+use LiturgicalCalendar\Api\Http\Exception\NotFoundException;
 use LiturgicalCalendar\Api\Http\Exception\ValidationException;
 use LiturgicalCalendar\Api\Params\CalendarParams;
 use LiturgicalCalendar\Api\Router;
@@ -479,5 +480,47 @@ final class CalendarParamsTest extends TestCase
         $this->expectExceptionMessage('at most three');
 
         $params->initParamsFromRequestPath(['nation', 'IT', '2024', 'extra']);
+    }
+
+    public function testInitParamsFromRequestPathGroupFormat(): void
+    {
+        $params = new CalendarParams();
+        $params->initParamsFromRequestPath(['group', 'it-lazio', '2024']);
+
+        self::assertSame('it-lazio', $params->DiocesanGroup);
+        self::assertSame('IT', $params->NationalCalendar);
+        self::assertNull($params->DiocesanCalendar);
+        self::assertSame(2024, $params->Year);
+        self::assertSame(['romamo_it', 'socaap_it'], $params->diocesanGroup()?->dioceses);
+    }
+
+    public function testInitParamsFromRequestPathUnknownGroupIsNotFound(): void
+    {
+        $params = new CalendarParams();
+
+        $this->expectException(NotFoundException::class);
+        $this->expectExceptionMessage('it-nowhere');
+
+        $params->initParamsFromRequestPath(['group', 'it-nowhere']);
+    }
+
+    public function testInitParamsFromRequestPathMalformedGroupIdIsNotFound(): void
+    {
+        $params = new CalendarParams();
+
+        $this->expectException(NotFoundException::class);
+
+        $params->initParamsFromRequestPath(['group', 'Diocesi del Lazio']);
+    }
+
+    public function testInitParamsFromRequestPathGroupUnderTheAmbrosianRiteIsRejected(): void
+    {
+        $params = new CalendarParams();
+        $params->setRite(Rite::AMBROSIAN);
+
+        $this->expectException(ValidationException::class);
+        $this->expectExceptionMessage('Roman rite');
+
+        $params->initParamsFromRequestPath(['group', 'it-lazio']);
     }
 }

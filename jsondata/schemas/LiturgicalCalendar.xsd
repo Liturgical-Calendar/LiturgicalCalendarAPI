@@ -277,6 +277,7 @@
               </xs:element>
               <xs:element name="NationalCalendar" minOccurs="0" type="xs:string" />
               <xs:element name="DiocesanCalendar" minOccurs="0" type="xs:string" />
+              <xs:element name="DiocesanGroup" minOccurs="0" type="xs:string" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>

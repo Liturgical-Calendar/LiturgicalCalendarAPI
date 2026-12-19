@@ -174,6 +174,39 @@ final class LiturgicalEvent implements \JsonSerializable
     }
 
     /**
+     * A copy of this event under another key and name, with an index of its own: everything else, readings, cycle,
+     * season and psalter week included, is this event's.
+     */
+    public function copyAs(string $eventKey, string $name): self
+    {
+        $copy            = clone $this;
+        $copy->event_idx = self::$internal_index++;
+        $copy->event_key = $eventKey;
+        $copy->name      = $name;
+        $copy->date      = clone $this->date;
+
+        return $copy;
+    }
+
+    /**
+     * The index the next event will take. With {@see self::restoreIndex()}, a calendar calculated only to be compared
+     * with another (a member of a group of dioceses) gives back the indexes it used, so that the indexes of the calendar
+     * served stay a sequence from 0.
+     */
+    public static function indexCheckpoint(): int
+    {
+        return self::$internal_index;
+    }
+
+    /**
+     * Gives back the indexes taken since {@see self::indexCheckpoint()}. The events created since must not be served.
+     */
+    public static function restoreIndex(int $checkpoint): void
+    {
+        self::$internal_index = $checkpoint;
+    }
+
+    /**
      * Sets the readings for this liturgical event.
      *
      * @param ReadingsAbstract|ReadingsMultipleSchemas|ReadingsChristmas|ReadingsWithEvening|ReadingsFestiveWithVigil|ReadingsCommons $readings The readings for this liturgical event.
