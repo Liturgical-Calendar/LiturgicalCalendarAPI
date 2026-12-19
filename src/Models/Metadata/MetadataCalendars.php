@@ -337,9 +337,6 @@ final class MetadataCalendars extends AbstractJsonRepresentation
      * diocesan calendars and its corresponding calendar_id to the list of diocesan
      * calendar keys.
      *
-     * If the MetadataDiocesanCalendarItem has a "group" property, it adds the
-     * calendar_id to the group of dioceses that it belongs to.
-     *
      * Roman-rite dioceses are additionally pushed onto their national
      * calendar's `dioceses` list. Ambrosian-rite dioceses are skipped for
      * that step: the Ambrosian comune has no national parent.
@@ -351,16 +348,6 @@ final class MetadataCalendars extends AbstractJsonRepresentation
     {
         $this->diocesan_calendars[]      = $metadata;
         $this->diocesan_calendars_keys[] = $metadata->calendar_id;
-        if ($metadata->group !== null) {
-            // A group is told apart by its id; `group` is only its label, and falls in for the id when none was announced.
-            $groupId       = $metadata->group_id ?? $metadata->group;
-            $diocesanGroup = array_find($this->diocesan_groups, fn ($el) => $el->id === $groupId);
-            if ($diocesanGroup === null) {
-                $this->diocesan_groups[] = new MetadataDiocesanGroupItem($groupId, $metadata->nation, $metadata->group, [$metadata->calendar_id]);
-            } else {
-                $diocesanGroup->dioceses[] = $metadata->calendar_id;
-            }
-        }
         // Push the diocese to the nation that it belongs to. Ambrosian
         // dioceses have no national parent (the Ambrosian comune is reached
         // only via the `ambrosian` rite segment on the calendar route), so
@@ -374,6 +361,15 @@ final class MetadataCalendars extends AbstractJsonRepresentation
                 }
             }
         }
+    }
+
+    /**
+     * Adds a group of dioceses, as announced by `/calendars`. Groups are announced from their own files, not
+     * collected from their members, so that a group is announced exactly as `/calendar/group/{group_id}` serves it.
+     */
+    public function pushDiocesanGroupMetadata(MetadataDiocesanGroupItem $group): void
+    {
+        $this->diocesan_groups[] = $group;
     }
 
     public function pushWiderRegionMetadata(MetadataWiderRegionItem $metadata): void

@@ -263,7 +263,7 @@ final class CalendarMetadataProviderTest extends TestCase
         self::assertSame('IT', $group->nation);
         self::assertSame('Dioceses of Lazio', $group->label);
         self::assertSame('Dioceses of Lazio', $group->group_name, 'group_name is a deprecated alias of label');
-        self::assertEqualsCanonicalizing(['romamo_it', 'socaap_it'], $group->dioceses);
+        self::assertSame(['romamo_it', 'socaap_it'], $group->dioceses, 'the order of the group file');
 
         $it = CalendarMetadataProvider::create('it_it');
         self::assertSame('it-lazio', $it->diocesan_groups[0]->id);

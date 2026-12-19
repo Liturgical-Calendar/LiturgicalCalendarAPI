@@ -443,6 +443,40 @@ final class CalendarHandlerDiocesanGroupTest extends AbstractHandlerTestCase
         self::assertSame('2024-01-06', self::dateOf($epiphanes[0]));
     }
 
+    /**
+     * A group is calculated with its nation's settings: the parameters that would select or change a calendar, or
+     * set a movable feast, are ignored. Asking for another nation, another diocese or another Epiphany changes nothing.
+     */
+    public function testAGroupIgnoresTheCalendarSelectingAndMovableFeastParameters(): void
+    {
+        $params = ['year_type' => 'CIVIL', 'diocesan_calendar' => 'romamo_it', 'national_calendar' => 'US', 'epiphany' => 'SUNDAY_JAN2_JAN8'];
+        $plain  = $this->calendar(['group', 'it-lazio', '2025']);
+
+        $viaQuery = $this->calendar(['group', 'it-lazio', '2025'], $params);
+
+        $handler = new CalendarHandler(['group', 'it-lazio', '2025'], Rite::ROMAN);
+        $handler->setAllowedReturnTypes([ReturnTypeParam::JSON, ReturnTypeParam::XML, ReturnTypeParam::ICS]);
+        $viaBody = $this->decodeJsonBody($handler->handle($this->requestFor('POST', '/calendar/group/it-lazio/2025', [], $params)));
+        self::assertIsArray($viaBody['settings'] ?? null);
+
+        foreach ([$viaQuery['settings'], $viaBody['settings']] as $settings) {
+            self::assertSame('IT', $settings['national_calendar']);
+            self::assertArrayNotHasKey('diocesan_calendar', $settings);
+            self::assertSame($plain['settings']['epiphany'], $settings['epiphany']);
+            self::assertSame('it-lazio', $settings['diocesan_group']);
+        }
+        self::assertSame($plain['days'], $viaQuery['days']);
+    }
+
+    /** The bare path is the deprecated alias: it advertises the `/roman/` form as canonical, the group included. */
+    public function testTheBareGroupPathAdvertisesTheRomanFormAsCanonical(): void
+    {
+        $url = Router::canonicalRiteUrl('calendar', 'GET', false, Rite::ROMAN, ['group', 'it-lazio', '2025'], 'year_type=CIVIL');
+        self::assertNotNull($url);
+        self::assertStringEndsWith('/calendar/roman/group/it-lazio/2025?year_type=CIVIL', $url);
+        self::assertNull(Router::canonicalRiteUrl('calendar', 'GET', true, Rite::ROMAN, ['group', 'it-lazio']));
+    }
+
     public function testAnUnknownGroupIs404(): void
     {
         $this->expectException(NotFoundException::class);

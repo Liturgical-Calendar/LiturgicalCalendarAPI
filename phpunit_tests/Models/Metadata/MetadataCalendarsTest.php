@@ -268,10 +268,10 @@ final class MetadataCalendarsTest extends TestCase
         );
         $mc->pushDiocesanCalendarMetadata($diocese);
         self::assertSame(['romadi_it'], $mc->diocesan_calendars_keys);
-        self::assertCount(1, $mc->diocesan_groups);
-        self::assertSame('CEI', $mc->diocesan_groups[0]->group_name);
+        // Groups are announced from their own files, never collected from their members.
+        self::assertSame([], $mc->diocesan_groups);
+        $mc->pushDiocesanGroupMetadata(new MetadataDiocesanGroupItem('it-cei', 'IT', 'CEI', ['romadi_it', 'milanodi_it']));
         self::assertSame('it-cei', $mc->diocesan_groups[0]->id);
-        self::assertSame('IT', $mc->diocesan_groups[0]->nation);
         // The IT national calendar should have romadi_it pushed into its dioceses list.
         self::assertContains('romadi_it', $mc->national_calendars[0]->dioceses);
 
@@ -286,8 +286,7 @@ final class MetadataCalendarsTest extends TestCase
             group_id: 'it-cei'
         );
         $mc->pushDiocesanCalendarMetadata($milano);
-        self::assertCount(1, $mc->diocesan_groups);
-        self::assertContains('milanodi_it', $mc->diocesan_groups[0]->dioceses);
+        self::assertSame(['romadi_it', 'milanodi_it'], $mc->diocesan_groups[0]->dioceses);
 
         // Wider region push.
         $wr = MetadataWiderRegionItem::fromArray(['name' => 'EU', 'locales' => ['it'], 'api_path' => 'p']);

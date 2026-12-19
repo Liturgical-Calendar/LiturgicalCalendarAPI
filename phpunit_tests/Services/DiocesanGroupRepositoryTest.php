@@ -213,8 +213,11 @@ final class DiocesanGroupRepositoryTest extends TestCase
         file_put_contents($file, '{"id":"it-lazio","nation":"IT","labels":{},"dioceses":[]}');
 
         try {
-            $names = array_map(static fn ($g): string => $g->group_name, CalendarMetadataProvider::create()->diocesan_groups);
-            self::assertSame(['it-lazio'], $names);
+            $metadata = CalendarMetadataProvider::create();
+            self::assertSame([], $metadata->diocesan_groups, 'a group whose file does not load is not announced');
+            $roma = array_find($metadata->diocesan_calendars, static fn ($d): bool => $d->calendar_id === 'romamo_it');
+            self::assertNotNull($roma);
+            self::assertSame('it-lazio', $roma->group_id, 'the member still names its group');
         } finally {
             file_put_contents($file, $original);
         }

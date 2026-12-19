@@ -15,6 +15,7 @@ use LiturgicalCalendar\Api\Models\CatholicDiocesesLatinRite\CatholicDiocesesMap;
 use LiturgicalCalendar\Api\Models\Metadata\MetadataAmbrosianCalendarItem;
 use LiturgicalCalendar\Api\Models\Metadata\MetadataCalendars;
 use LiturgicalCalendar\Api\Models\Metadata\MetadataDiocesanCalendarItem;
+use LiturgicalCalendar\Api\Models\Metadata\MetadataDiocesanGroupItem;
 use LiturgicalCalendar\Api\Models\Metadata\MetadataNationalCalendarItem;
 use LiturgicalCalendar\Api\Models\Metadata\MetadataWiderRegionItem;
 use LiturgicalCalendar\Api\Models\RegionalData\WiderRegionLabels;
@@ -189,6 +190,7 @@ final class CalendarMetadataProvider
     private static function buildDiocesanCalendarData(MetadataCalendars $metadata, ?string $locale): void
     {
         self::scanDiocesanTree($metadata, JsonData::DIOCESAN_CALENDARS_FOLDER->path(), Rite::ROMAN, $locale);
+        self::announceDiocesanGroups($metadata, $locale);
 
         // The Ambrosian dioceses tree is optional (defensive): an absent
         // tree is a harmless no-op rather than a glob error.
@@ -255,6 +257,31 @@ final class CalendarMetadataProvider
         }
     }
 
+
+    /**
+     * Announces every group of dioceses from its own file, with its members in the file's order, as the group is served.
+     * A group whose file does not load is left out (`/validations` reports it); it must not take `/calendars` down.
+     */
+    private static function announceDiocesanGroups(MetadataCalendars $metadata, ?string $locale): void
+    {
+        $groups = new DiocesanGroupRepository();
+        foreach ($groups->ids() as $id) {
+            try {
+                $group = $groups->find($id);
+            } catch (\ValueError | \Exception) {
+                continue;
+            }
+            if ($group === null) {
+                continue;
+            }
+            $metadata->pushDiocesanGroupMetadata(new MetadataDiocesanGroupItem(
+                $group->id,
+                $group->nation,
+                WiderRegionLabels::resolve($group->labels, $locale, $group->id),
+                $group->dioceses
+            ));
+        }
+    }
 
     /**
      * The label of the diocesan group `$groupId` for `$locale`; a value that names no group file is returned as it is.
