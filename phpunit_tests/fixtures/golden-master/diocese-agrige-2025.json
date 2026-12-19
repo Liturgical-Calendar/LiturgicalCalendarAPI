@@ -607,7 +607,7 @@
         },
         {
             "event_key": "StLucySyracuse",
-            "name": "Santa Lucia",
+            "name": "Santa Lucia, vergine e martire",
             "color": [
                 "white",
                 "red"
@@ -3115,7 +3115,7 @@
         },
         {
             "event_key": "StAgatha",
-            "name": "Sant'Agata",
+            "name": "Sant'Agata, vergine e martire",
             "color": [
                 "white",
                 "red"
@@ -11386,7 +11386,7 @@
         },
         {
             "event_key": "StAlphonsusMariaDeLiguori",
-            "name": "Sant'Alfonso Maria de' Liguori",
+            "name": "Sant'Alfonso Maria de Liguori, vescovo e dottore",
             "color": [
                 "white"
             ],

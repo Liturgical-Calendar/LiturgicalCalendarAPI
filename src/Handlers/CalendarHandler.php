@@ -4189,6 +4189,10 @@ final class CalendarHandler extends AbstractHandler
             // Let's check if it was suppressed by a Solemnity, Feast, Memorial or Sunday,
             // so we can give some feedback and maybe even recreate the liturgical event if applicable
             if ($this->Cal->hasRankAtLeast($suppressedEvent->date, LitGrade::MEMORIAL) || LiturgicalEventCollection::dateIsSunday($suppressedEvent->date)) {
+                // A diocese that gives the celebration no title of its own keeps its name
+                $patronName                = $liturgicalEvent instanceof DiocesanLitCalItemMakePatron && false === $liturgicalEvent->hasOwnName()
+                    ? $suppressedEvent->name
+                    : $liturgicalEvent->name;
                 $coincidingLiturgicalEvent = $this->Cal->determineSundaySolemnityOrFeast($suppressedEvent->date, $liturgicalEvent->event_key);
                 // If it was suppressed by a Feast or Memorial, we should be able to create it
                 // so we'll get the required properties back from the suppressed event;
@@ -4200,7 +4204,7 @@ final class CalendarHandler extends AbstractHandler
                     $this->Cal->addLiturgicalEvent(
                         $liturgicalEvent->event_key,
                         new LiturgicalEvent(
-                            $liturgicalEvent->name,
+                            $patronName,
                             $suppressedEvent->date,
                             $suppressedEvent->color,
                             LitEventType::FIXED,
@@ -4216,11 +4220,11 @@ final class CalendarHandler extends AbstractHandler
                          * 4. Grade of the superseding liturgical event
                          * 5. Name of the superseding liturgical event
                          * 6. Requested calendar year
-                         * 7. National or wider region calendar
+                         * 7. National or wider region calendar, or name of the diocese
                          */
                         _('The %1$s \'%2$s\', usually celebrated on %3$s, was suppressed by the %4$s \'%5$s\' in the year %6$d, however being elevated to a Patronal festivity for the Calendar %7$s, it has been reinstated.'),
                         $liturgicalEvent->grade->i18n($this->CalendarParams->Locale, false),
-                        $liturgicalEvent->name,
+                        $patronName,
                         $this->localeDateFormatter->formatLocalizedDate($suppressedEvent->date),
                         $coincidingLiturgicalEvent->grade_lcl,
                         $coincidingLiturgicalEvent->event->name,
@@ -4236,11 +4240,11 @@ final class CalendarHandler extends AbstractHandler
                          * 4. Grade of the superseding liturgical event
                          * 5. Name of the superseding liturgical event
                          * 6. Requested calendar year
-                         * 7. National or wider region calendar
+                         * 7. National or wider region calendar, or name of the diocese
                          */
                         _('The %1$s \'%2$s\', usually celebrated on %3$s, was suppressed by the %4$s \'%5$s\' in the year %6$d, and though it would be elevated to a Patronal festivity for the Calendar %7$s, it has not been reinstated.'),
                         $liturgicalEvent->grade->i18n($this->CalendarParams->Locale, false),
-                        $liturgicalEvent->name,
+                        $patronName,
                         $this->localeDateFormatter->formatLocalizedDate($suppressedEvent->date),
                         $coincidingLiturgicalEvent->grade_lcl,
                         $coincidingLiturgicalEvent->event->name,
@@ -5989,7 +5993,9 @@ final class CalendarHandler extends AbstractHandler
                 $this->Cal->setProperty($key, 'grade', $patron->grade);
                 $this->properKeys[$key] = true;
             }
-            $this->Cal->setProperty($key, 'name', $patron->name);
+            if ($patron->hasOwnName()) {
+                $this->Cal->setProperty($key, 'name', $patron->name);
+            }
             $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($key);
             return;
         }
@@ -6027,35 +6033,36 @@ final class CalendarHandler extends AbstractHandler
         }
 
         $date = clone $named->date;
+        $name = $patron->hasOwnName() ? $patron->name : $named->name;
         if ($patron->grade->value > LitGrade::FEAST->value) {
             $admitted = true;
             if ($this->Cal->hasRankAtLeast($date, LitGrade::SOLEMNITY) && $patron->event_key !== $this->Cal->solemnityKeyFromDate($date)) {
-                $this->addDiocesanSolemnityCoincidenceMessage($date, $patron->name, $dioceseId, $dioceseName, false);
+                $this->addDiocesanSolemnityCoincidenceMessage($date, $name, $dioceseId, $dioceseName, false);
             }
         } else {
             $admitted = false === $this->Cal->hasRankAtLeast($date, LitGrade::SOLEMNITY) && $this->Cal->dateIsNotSunday($date);
         }
 
         if (false === $admitted) {
-            $coincidingEvent  = $this->Cal->determineSundaySolemnityOrFeast($date, $patron->event_key);
-            $this->Messages[] = $dioceseId . ': ' . sprintf(
-                /**translators: 1: LiturgicalEvent grade, 2: LiturgicalEvent name, 3: Name of the diocese, 4: LiturgicalEvent date, 5: Coinciding liturgical event name, 6: Requested calendar year */
+            $coincidingEvent = $this->Cal->determineSundaySolemnityOrFeast($date, $patron->event_key);
+            $this->addDatedMessage($date, null, $dioceseId . ': ' . sprintf(
+                /**translators: 1: LiturgicalEvent grade, 2: LiturgicalEvent name, 3: Name of the diocese, 4: LiturgicalEvent date, 5: Grade of the coinciding liturgical event, 6: Coinciding liturgical event name, 7: Requested calendar year */
                 _('The %1$s \'%2$s\', proper to the calendar of the %3$s and usually celebrated on %4$s, is suppressed by the %5$s %6$s in the year %7$d.'),
                 $patron->grade->i18n($this->CalendarParams->Locale, false),
-                '<i>' . $patron->name . '</i>',
+                '<i>' . $name . '</i>',
                 $dioceseName,
                 '<b>' . $this->localeDateFormatter->formatLocalizedDate($date) . '</b>',
                 $coincidingEvent->grade_lcl,
                 '<i>' . $coincidingEvent->event->name . '</i>',
                 $this->CalendarParams->Year
-            );
+            ));
             return;
         }
 
         $this->Cal->addLiturgicalEvent(
             $dioceseId . '_' . $patron->event_key,
             new LiturgicalEvent(
-                '[ ' . $dioceseName . ' ] ' . $patron->name,
+                '[ ' . $dioceseName . ' ] ' . $name,
                 $date,
                 $named->color,
                 $named->type,

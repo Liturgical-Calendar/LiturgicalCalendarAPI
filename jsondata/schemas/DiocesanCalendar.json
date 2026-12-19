@@ -224,7 +224,7 @@
         "DiocesanMakePatron": {
             "type": "object",
             "additionalProperties": false,
-            "description": "Makes a celebration that already exists, of the General Roman Calendar or of the nation, the diocese's own patronal celebration: the same celebration is not a conflict, so the diocese names it rather than creating a second one on the same day. The name is taken from the diocese's i18n files, under the event_key. When the diocese is requested on its own, the celebration takes that name and, if different, the grade given here; when the diocese is one member of a group, the patronal celebration is shown beside it, prefixed and labelled.",
+            "description": "Makes a celebration that already exists, of the General Roman Calendar or of the nation, the diocese's own patronal celebration: the same celebration is not a conflict, so the diocese names it rather than creating a second one on the same day. A name is given, in the diocese's i18n files under the event_key, only when the diocese adds a title of its own (such as patron of the diocese); without one the celebration keeps its name. When the diocese is requested on its own, the celebration takes that name and, if different, the grade given here; when the diocese is one member of a group, the patronal celebration is shown beside it, prefixed and labelled.",
             "properties": {
                 "liturgical_event": {
                     "type": "object",

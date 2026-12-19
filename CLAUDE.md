@@ -423,10 +423,11 @@ one its own key (`StIsidoreFarmer`) and rename it in the structure file *and* in
 a lint failure, because that is what a half-finished rename looks like.
 
 **A diocese names a general or national celebration with `makePatron`, never a new key.** A Roman diocesan
-`createNew` row on the day of a celebration of the General Roman Calendar or of its nation, with that key or (after
-normalisation) its name, fails `composer lint:diocesan-duplicates` (CI job `missals_lint`); a merely similar name is a
-warning. Requested on its own, the diocese renames (and regrades) the existing event under its own key; in a group it
-is shown beside as `{diocese_id}_{event_key}`, labelled. The name lives in the diocese's `i18n/` files under that key.
+`createNew` row on the day of a celebration of the General Roman Calendar, a decree or its nation, in overlapping years,
+with that key or (after normalisation) its name, fails `composer lint:diocesan-duplicates` (CI job `missals_lint`); a
+merely similar name is a warning. Requested on its own, the diocese renames (and regrades) the existing event under its
+own key; in a group it is shown beside as `{diocese_id}_{event_key}`, labelled. A name goes in the diocese's `i18n/`
+files under that key only when the diocese adds a title of its own (patron of the diocese); otherwise the name is kept.
 
 **Translations:** `i18n/`
 

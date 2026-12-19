@@ -1,0 +1,432 @@
+<?php
+
+namespace LiturgicalCalendar\Api\Services\SourceData;
+
+use LiturgicalCalendar\Api\Enum\JsonData;
+
+/**
+ * Finds Roman rite diocesan rows that repeat, under a key of their own, a celebration that the General Roman Calendar,
+ * a decree of the Dicastery or the diocese's nation already has on the same day.
+ *
+ * The same celebration is not a conflict: a diocese whose patron is St Lawrence names the existing `StLawrenceDeacon`
+ * with a `makePatron` row. A `createNew` row for the same saint on the same day makes a second celebration instead.
+ *
+ * For every `createNew` row of a Roman diocesan calendar, the celebrations of its day (or, for a row dated by a
+ * `strtotime` string, of every day it can fall on) are gathered from the sanctorale missals of the General Roman
+ * Calendar, the nation's own missal, the decrees, the nation's wider regions and the nation itself (a `makePatron` row
+ * of the nation is dated by the celebration it names). Only celebrations whose years overlap the row's are compared.
+ *
+ *  - A failure: the row's key is the key of one of them (a diocese prefix, a lowercase suffix such as `_rotter` and a
+ *    `_N` suffix ignored on both sides), or its name in a locale of the diocese is the name of one of them in that
+ *    language after {@see self::normaliseName()}.
+ *  - A warning: the normalised names are merely similar (one contains the other, or they are at least 70% alike).
+ *  - Skipped: a row dated relative to another celebration (a `strtotime` object), whose date is not known here.
+ *
+ * Run by `scripts/lint-diocesan-duplicates.php` (`composer lint:diocesan-duplicates`) against `Router::$apiFilePath`.
+ *
+ * @phpstan-type Candidate array{key:string,source:string,since:?int,until:?int,name:\Closure(string):?string}
+ * @phpstan-type Report array{failures:list<string>,warnings:list<string>,skipped:list<string>,checked:int}
+ */
+final class DiocesanDuplicateCheck
+{
+    private const GENERAL_MISSALS = ['propriumdesanctis_1970' => 1970, 'propriumdesanctis_2002' => 2002, 'propriumdesanctis_2008' => 2008];
+
+    /** The years a mobile row is dated in, when its own years do not bound them. */
+    private const FIRST_YEAR = 1970;
+    private const LAST_YEAR  = 2099;
+
+    /** @var array<string,array<mixed>> */
+    private array $files = [];
+
+    /**
+     * @return Report
+     */
+    public function run(): array
+    {
+        $report = ['failures' => [], 'warnings' => [], 'skipped' => [], 'checked' => 0];
+
+        $general = $this->generalCandidates();
+        $dated   = [];
+        foreach ($general as $day => $candidates) {
+            foreach ($candidates as $candidate) {
+                $dated[$candidate['key']] ??= $day;
+            }
+        }
+
+        $files = glob(JsonData::DIOCESAN_CALENDARS_FOLDER->path() . '/*/*/*.json') ?: [];
+        sort($files);
+        foreach ($files as $dioceseFile) {
+            $diocese  = $this->read($dioceseFile);
+            $metadata = self::arr($diocese['metadata'] ?? null);
+            $nation   = self::str($metadata['nation'] ?? null);
+            if (null === $nation) {
+                continue;
+            }
+            $id      = self::str($metadata['diocese_id'] ?? null) ?? basename(dirname($dioceseFile));
+            $locales = array_values(array_filter(self::arr($metadata['locales'] ?? null), 'is_string'));
+
+            $byDay = $general;
+            foreach ($this->nationalCandidates($nation, $dated) as $day => $candidates) {
+                foreach ($candidates as $candidate) {
+                    $byDay[$day][] = $candidate;
+                }
+            }
+
+            /** @var array<string,array<mixed>> $diocesanNames */
+            $diocesanNames = [];
+            foreach ($locales as $locale) {
+                $diocesanNames[$locale] = $this->read(strtr(JsonData::DIOCESAN_CALENDAR_I18N_FILE->path(), ['{nation}' => $nation, '{diocese}' => $id, '{locale}' => $locale]));
+            }
+
+            foreach (self::arr($diocese['litcal'] ?? null) as $row) {
+                $row   = self::arr($row);
+                $event = self::arr($row['liturgical_event'] ?? null);
+                $meta  = self::arr($row['metadata'] ?? null);
+                $key   = self::str($event['event_key'] ?? null);
+                if (null === $key || 'createNew' !== ( self::str($meta['action'] ?? null) ?? 'createNew' )) {
+                    continue;
+                }
+                $since = self::year($meta['since_year'] ?? null);
+                $until = self::year($meta['until_year'] ?? null);
+
+                $days = $this->daysOf($event, $since, $until);
+                if (null === $days) {
+                    $report['skipped'][] = "{$id}: createNew row `{$key}` is dated relative to another celebration, and was not compared.";
+                    continue;
+                }
+                ++$report['checked'];
+
+                $where = "{$id}: createNew row `{$key}`";
+                foreach ($days as $day) {
+                    foreach ($byDay[$day] ?? [] as $candidate) {
+                        if (false === self::overlap($since, $until, $candidate['since'], $candidate['until'])) {
+                            continue;
+                        }
+                        $finding = $this->compare($key, $diocesanNames, $candidate);
+                        if (null === $finding) {
+                            continue;
+                        }
+                        [$kind, $text] = $finding;
+                        $subject       = "{$where} ({$day}) {$text} `{$candidate['key']}` of the {$candidate['source']}";
+                        if ('failure' === $kind) {
+                            $report['failures'][] = "{$subject}: make it a `makePatron` row of `{$candidate['key']}`.";
+                        } else {
+                            $report['warnings'][] = "{$subject}: if it is the same celebration, make it a `makePatron` row of `{$candidate['key']}`.";
+                        }
+                    }
+                }
+            }
+        }
+
+        $report['failures'] = array_values(array_unique($report['failures']));
+        $report['warnings'] = array_values(array_unique($report['warnings']));
+        return $report;
+    }
+
+    /**
+     * @param array<string,array<mixed>> $diocesanNames
+     * @param Candidate $candidate
+     * @return array{0:'failure'|'warning',1:string}|null
+     */
+    private function compare(string $key, array $diocesanNames, array $candidate): ?array
+    {
+        if (self::normaliseKey($key) === self::normaliseKey($candidate['key'])) {
+            return ['failure', 'has the key of'];
+        }
+        foreach ($diocesanNames as $locale => $names) {
+            $ownName   = self::str($names[$key] ?? null);
+            $otherName = ( $candidate['name'] )($locale);
+            if (null === $ownName || null === $otherName) {
+                continue;
+            }
+            $own   = self::normaliseName($ownName);
+            $other = self::normaliseName($otherName);
+            if ('' === $own || '' === $other) {
+                continue;
+            }
+            if ($own === $other) {
+                return ['failure', "is named '{$ownName}' ({$locale}), as is '{$otherName}'"];
+            }
+            similar_text($own, $other, $percent);
+            if (str_contains($own, $other) || str_contains($other, $own) || $percent >= 70.0) {
+                return ['warning', "'{$ownName}' ({$locale}) resembles '{$otherName}'"];
+            }
+        }
+        return null;
+    }
+
+    /**
+     * The celebrations of the General Roman Calendar and of the decrees, by "month-day".
+     *
+     * @return array<string,list<Candidate>>
+     */
+    private function generalCandidates(): array
+    {
+        $missalsFolder = JsonData::MISSALS_FOLDER->path();
+        $byDay         = [];
+        $seen          = [];
+        foreach (self::GENERAL_MISSALS as $folder => $year) {
+            foreach ($this->rows($this->read(strtr(JsonData::MISSAL_FILE->path(), ['{missal_folder}' => $folder]))) as [$event]) {
+                $key   = self::str($event['event_key'] ?? null);
+                $month = self::year($event['month'] ?? null);
+                $day   = self::year($event['day'] ?? null);
+                if (null === $key || null === $month || null === $day || isset($seen[$key])) {
+                    continue;
+                }
+                $seen[$key]                 = true;
+                $byDay["{$month}-{$day}"][] = [
+                    'key'    => $key,
+                    'source' => "General Roman Calendar ({$folder})",
+                    'since'  => $year,
+                    'until'  => null,
+                    'name'   => function (string $locale) use ($key, $missalsFolder): ?string {
+                        foreach (array_reverse(array_keys(self::GENERAL_MISSALS)) as $edition) {
+                            $name = self::str($this->read("{$missalsFolder}/{$edition}/i18n/" . explode('_', $locale)[0] . '.json')[$key] ?? null);
+                            if (null !== $name) {
+                                return $name;
+                            }
+                        }
+                        return null;
+                    }
+                ];
+            }
+        }
+
+        foreach ($this->rows($this->read(JsonData::DECREES_FILE->path())) as [$event, $meta]) {
+            $key   = self::str($event['event_key'] ?? null);
+            $month = self::year($event['month'] ?? null);
+            $day   = self::year($event['day'] ?? null);
+            if (null === $key || null === $month || null === $day || 'createNew' !== self::str($meta['action'] ?? null)) {
+                continue;
+            }
+            $until                      = self::year($meta['until_year'] ?? null);
+            $byDay["{$month}-{$day}"][] = [
+                'key'    => $key,
+                'source' => 'decrees',
+                'since'  => self::year($meta['since_year'] ?? null),
+                'until'  => null === $until ? null : $until - 1,
+                'name'   => fn (string $locale): ?string => self::str(
+                    $this->read(strtr(JsonData::DECREES_I18N_FILE->path(), ['{locale}' => explode('_', $locale)[0]]))[$key] ?? null
+                )
+            ];
+        }
+
+        return $byDay;
+    }
+
+    /**
+     * The celebrations of a nation's missal, wider regions and own calendar, by "month-day".
+     *
+     * @param array<string,string> $dated The "month-day" of each general celebration, by key.
+     * @return array<string,list<Candidate>>
+     */
+    private function nationalCandidates(string $nation, array $dated): array
+    {
+        $byDay    = [];
+        $national = $this->read(strtr(JsonData::NATIONAL_CALENDAR_FILE->path(), ['{nation}' => $nation]));
+        $metadata = self::arr($national['metadata'] ?? null);
+
+        $missalsFolder = JsonData::MISSALS_FOLDER->path();
+        foreach (self::arr($metadata['missals'] ?? null) as $missal) {
+            $missal = self::str($missal);
+            $folder = "propriumdesanctis_{$missal}";
+            if (null === $missal || false === is_dir("{$missalsFolder}/{$folder}")) {
+                continue;
+            }
+            $year = preg_match('/(\d{4})$/', $missal, $m) ? (int) $m[1] : null;
+            $this->addLayer(
+                $byDay,
+                $this->read(strtr(JsonData::MISSAL_FILE->path(), ['{missal_folder}' => $folder])),
+                $folder,
+                fn (string $locale): array => $this->read("{$missalsFolder}/{$folder}/i18n/{$locale}.json"),
+                $dated,
+                $year
+            );
+        }
+
+        foreach (self::arr($metadata['wider_regions'] ?? null) as $region) {
+            $region = self::str($region);
+            if (null === $region) {
+                continue;
+            }
+            $this->addLayer(
+                $byDay,
+                $this->read(strtr(JsonData::WIDER_REGION_FILE->path(), ['{wider_region}' => $region])),
+                "wider region {$region}",
+                fn (string $locale): array => $this->read(strtr(JsonData::WIDER_REGION_I18N_FILE->path(), ['{wider_region}' => $region, '{locale}' => $locale])),
+                $dated,
+                null
+            );
+        }
+
+        $this->addLayer(
+            $byDay,
+            $national,
+            "national calendar {$nation}",
+            fn (string $locale): array => $this->read(strtr(JsonData::NATIONAL_CALENDAR_I18N_FILE->path(), ['{nation}' => $nation, '{locale}' => $locale])),
+            $dated,
+            null
+        );
+
+        return $byDay;
+    }
+
+    /**
+     * Adds the dated rows of a layer: its `createNew` rows (every row of a missal), and its `makePatron` rows on the day
+     * of the celebration they name. A layer's `until_year` is exclusive.
+     *
+     * @param array<string,list<Candidate>> $byDay
+     * @param array<mixed> $source
+     * @param \Closure(string):array<mixed> $i18n
+     * @param array<string,string> $dated
+     */
+    private function addLayer(array &$byDay, array $source, string $label, \Closure $i18n, array $dated, ?int $missalYear): void
+    {
+        foreach ($this->rows($source) as [$event, $meta]) {
+            $key    = self::str($event['event_key'] ?? null);
+            $action = null === $missalYear ? ( self::str($meta['action'] ?? null) ?? 'createNew' ) : 'createNew';
+            if (null === $key || false === in_array($action, ['createNew', 'makePatron'], true)) {
+                continue;
+            }
+            $month = self::year($event['month'] ?? null);
+            $day   = self::year($event['day'] ?? null);
+            $date  = null !== $month && null !== $day ? "{$month}-{$day}" : ( 'makePatron' === $action ? $dated[$key] ?? null : null );
+            if (null === $date) {
+                continue;
+            }
+            $nameKey        = self::str($event['name_key'] ?? null) ?? $key;
+            $until          = self::year($meta['until_year'] ?? null);
+            $byDay[$date][] = [
+                'key'    => $key,
+                'source' => $label,
+                'since'  => $missalYear ?? self::year($meta['since_year'] ?? null),
+                'until'  => null === $until ? null : $until - 1,
+                'name'   => static fn (string $locale): ?string => self::str($i18n($locale)[$nameKey] ?? null)
+            ];
+        }
+    }
+
+    /**
+     * The "month-day" keys a diocesan row can fall on; null when it is dated relative to another celebration.
+     *
+     * @param array<mixed> $event
+     * @return list<string>|null
+     */
+    private function daysOf(array $event, ?int $since, ?int $until): ?array
+    {
+        $month = self::year($event['month'] ?? null);
+        $day   = self::year($event['day'] ?? null);
+        if (null !== $month && null !== $day) {
+            return ["{$month}-{$day}"];
+        }
+        $strtotime = $event['strtotime'] ?? null;
+        if (false === is_string($strtotime)) {
+            return null;
+        }
+
+        $days = [];
+        $from = max($since ?? self::FIRST_YEAR, self::FIRST_YEAR);
+        $to   = min($until ?? self::LAST_YEAR, self::LAST_YEAR);
+        for ($year = $from; $year <= $to; $year++) {
+            try {
+                // As CalendarHandler::handleMobileEventRelativeToCalendarDate() dates it
+                if (preg_match('/^(.+?)\s+(before|after)\s+(.+)$/', $strtotime, $parts)) {
+                    $date = new \DateTimeImmutable($parts[3] . ' ' . $year, new \DateTimeZone('UTC'));
+                    $date = $date->modify(( 'before' === $parts[2] ? 'previous ' : 'next ' ) . $parts[1]);
+                } else {
+                    $date = new \DateTimeImmutable($strtotime . ' ' . $year, new \DateTimeZone('UTC'));
+                }
+            } catch (\Exception) {
+                return null;
+            }
+            $days[$date->format('n-j')] = true;
+        }
+        return array_keys($days);
+    }
+
+    /**
+     * The rows of a source file, each as its event and its metadata: a missal is a bare list of events, a calendar or
+     * the decrees a list of rows with `liturgical_event` and `metadata`.
+     *
+     * @param array<mixed> $data
+     * @return list<array{0:array<mixed>,1:array<mixed>}>
+     */
+    private function rows(array $data): array
+    {
+        $rows = array_is_list($data) ? $data : self::arr($data['litcal'] ?? null);
+        $out  = [];
+        foreach ($rows as $row) {
+            $row = self::arr($row);
+            if (array_key_exists('liturgical_event', $row)) {
+                $out[] = [self::arr($row['liturgical_event']), self::arr($row['metadata'] ?? null)];
+            } else {
+                $out[] = [$row, []];
+            }
+        }
+        return $out;
+    }
+
+    /**
+     * @return array<mixed>
+     */
+    private function read(string $file): array
+    {
+        if (false === array_key_exists($file, $this->files)) {
+            $data               = is_file($file) ? json_decode((string) file_get_contents($file), true) : null;
+            $this->files[$file] = is_array($data) ? $data : [];
+        }
+        return $this->files[$file];
+    }
+
+    /**
+     * Whether two ranges of years, each bounded or not, share a year. Both ends are inclusive.
+     */
+    private static function overlap(?int $sinceA, ?int $untilA, ?int $sinceB, ?int $untilB): bool
+    {
+        return max($sinceA ?? PHP_INT_MIN, $sinceB ?? PHP_INT_MIN) <= min($untilA ?? PHP_INT_MAX, $untilB ?? PHP_INT_MAX);
+    }
+
+    /**
+     * A key without a diocese prefix (`romamo_it_`), a lowercase suffix (`_rotter`, `_vigil`) or a number suffix (`_2`).
+     */
+    public static function normaliseKey(string $key): string
+    {
+        $key = preg_replace('/^[a-z]{6}_[a-z]{2}_/', '', $key) ?? $key;
+        return preg_replace('/(?:_[a-z]+|_\d+)+$/', '', $key) ?? $key;
+    }
+
+    /**
+     * The name of a person or mystery without its titles (what follows the first comma, and any parenthesis), a leading
+     * honorific ("St", "San", "H.", ...), case, accents or punctuation.
+     */
+    public static function normaliseName(string $name): string
+    {
+        $name       = preg_replace('/\([^)]*\)/u', '', $name) ?? $name;
+        $name       = explode(',', $name)[0];
+        $decomposed = \Normalizer::normalize($name, \Normalizer::FORM_D);
+        $name       = is_string($decomposed) ? $decomposed : $name;
+        $name       = preg_replace('/\p{Mn}+/u', '', $name) ?? $name;
+        $name       = mb_strtolower($name);
+        $name       = preg_replace('/[^\p{L}\p{N}]+/u', ' ', $name) ?? $name;
+        $name       = preg_replace('/^(?:(?:h|hh|z|zz|st|sts|s|ss|saint|saints|sainte|san|santo|santa|sant|santi|sante|beato|beata|beati|bl|blessed|heilige|o)\s+)+/u', '', trim($name)) ?? $name;
+        return trim($name);
+    }
+
+    /**
+     * @return array<mixed>
+     */
+    private static function arr(mixed $value): array
+    {
+        return is_array($value) ? $value : [];
+    }
+
+    private static function str(mixed $value): ?string
+    {
+        return is_string($value) ? $value : null;
+    }
+
+    private static function year(mixed $value): ?int
+    {
+        return is_int($value) && 0 !== $value ? $value : null;
+    }
+}

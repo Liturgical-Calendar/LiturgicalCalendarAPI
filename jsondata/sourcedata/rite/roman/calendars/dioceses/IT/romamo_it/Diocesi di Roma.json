@@ -353,14 +353,11 @@
         },
         {
             "liturgical_event": {
-                "color": [ "white" ],
-                "grade": 3,
-                "common": [ "Pastors:For a Pope" ],
-                "day": 22,
-                "month": 10,
-                "event_key": "SanGiovanniPaoloII"
+                "event_key": "StJohnPaulII",
+                "grade": 3
             },
             "metadata": {
+                "action": "makePatron",
                 "form_rownum": 17,
                 "since_year": 2014,
                 "until_year": 2023

@@ -14,7 +14,8 @@ use LiturgicalCalendar\Api\Models\LiturgicalEventData;
  * its nation names that celebration, rather than creating a second one on the same day.
  *
  * Diocesan calendars keep their names in the per-locale i18n tree, keyed by the `event_key` this item targets;
- * `DiocesanData::setNames()` stamps the inherited `$name` property from it.
+ * `DiocesanData::setNames()` stamps the inherited `$name` property from it. A name is given only when the diocese adds a
+ * title of its own (such as "patron of the diocese"); without one, `$name` is empty and the celebration keeps its name.
  */
 final class DiocesanLitCalItemMakePatron extends LiturgicalEventData
 {
@@ -27,6 +28,14 @@ final class DiocesanLitCalItemMakePatron extends LiturgicalEventData
         }
         parent::__construct($event_key);
         $this->grade = $grade;
+    }
+
+    /**
+     * Whether the diocese gives the celebration a name of its own; if not, it keeps the name it has.
+     */
+    public function hasOwnName(): bool
+    {
+        return isset($this->name) && '' !== $this->name;
     }
 
     /**

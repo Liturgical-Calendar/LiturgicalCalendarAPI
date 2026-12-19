@@ -9907,7 +9907,7 @@
         },
         {
             "event_key": "FirstMartyrsRome",
-            "name": "Santi Primi Martiri della Chiesa romana",
+            "name": "Santi Primi Martiri della Chiesa Romana",
             "color": [
                 "red"
             ],
@@ -16427,7 +16427,7 @@
         },
         {
             "event_key": "DedicationLateran",
-            "name": "Dedicazione della basilica lateranense",
+            "name": "Dedicazione della Basilica lateranense",
             "color": [
                 "white"
             ],
@@ -19483,7 +19483,6 @@
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> La Memoria 'San Pio V, papa', solitamente celebrata il 30 aprile, è stata soppressa dal <i>celebrazione con precedenza sulle solennità</i> 'Quarta Domenica della Pasqua' nell'anno 2023, e sebbene sia stata elevata a festività patronale per il Calendario Diocesi di Roma, non è stata reintegrata.",
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> La Memoria 'Santa Brigida, religiosa', solitamente celebrata il 23 luglio, è stata soppressa dal Domenica 'XVI Domenica del Tempo Ordinario' nell'anno 2023, e sebbene sia stata elevata a festività patronale per il Calendario Diocesi di Roma, non è stata reintegrata.",
         "romamo_it: La memoria facoltativa '<i>San Siricio, papa</i>', propria del calendario del Diocesi di Roma e solitamente celebrata il <b>26 novembre</b>, viene soppressa dalla SOLENNITÀ <i>Cristo Re dell'Universo</i> nell'anno 2023.",
-        "romamo_it: La Memoria '<i>San Giovanni Paolo II, papa</i>', propria del calendario del Diocesi di Roma e solitamente celebrata il <b>22 ottobre</b>, viene soppressa dalla Domenica <i>XXIX Domenica del Tempo Ordinario</i> nell'anno 2023.",
         "romamo_it: La memoria facoltativa '<i>San Leonardo da Porto Maurizio, presbitero</i>', propria del calendario del Diocesi di Roma e solitamente celebrata il <b>26 novembre</b>, viene soppressa dalla SOLENNITÀ <i>Cristo Re dell'Universo</i> nell'anno 2023.",
         "La feria '<i>Martedì della Prima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Diocesi di Roma ] Sant'Agatone, papa</i>' nell'anno 2023.",
         "La feria '<i>Mercoledì della Seconda Settimana di Pasqua</i>' è soppiantata dalla Memoria '<i>[ Diocesi di Roma ] San Leone IX, papa</i>' nell'anno 2023.",
@@ -19494,7 +19493,7 @@
         "La feria '<i>Venerdì della Ottava Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>Santi Marcellino e Pietro, martiri</i>' nell'anno 2023.",
         "La memoria facoltativa '<i>Sant'Efrem, diacono e dottore</i>' è soppiantata dalla Memoria '<i>[ Diocesi di Roma ] Beata Anna Maria Taigi</i>' nell'anno 2023.",
         "La feria '<i>Venerdì della Nona Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Diocesi di Roma ] Beata Anna Maria Taigi</i>' nell'anno 2023.",
-        "La feria '<i>Venerdì della Dodicesima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>Santi Primi Martiri della Chiesa romana</i>' nell'anno 2023.",
+        "La feria '<i>Venerdì della Dodicesima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>Santi Primi Martiri della Chiesa Romana</i>' nell'anno 2023.",
         "La memoria facoltativa '<i>Memoria di Santa Maria in sabato</i>' è soppiantata dalla Memoria '<i>San Callisto I, papa e martire</i>' nell'anno 2023.",
         "La feria '<i>Sabato della Venti­settesima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>San Callisto I, papa e martire</i>' nell'anno 2023.",
         "La memoria facoltativa '<i>Memoria di Santa Maria in sabato</i>' è soppiantata dalla Memoria '<i>[ Diocesi di Roma ] San Gaspare del Bufalo, presbitero</i>' nell'anno 2023.",
