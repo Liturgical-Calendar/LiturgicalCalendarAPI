@@ -526,13 +526,15 @@ final class LiturgicalEvent implements \JsonSerializable
      * Parses the RFC 3339 (ISO 8601) date-time string of a source object, refusing any string that does not
      * round-trip to itself.
      *
+     * The result is the API's own DateTime, the type the constructor and the serializers expect.
+     *
      * @param string $date The date-time string.
-     * @return \DateTime
+     * @return DateTime
      * @throws \InvalidArgumentException When the string is not a valid RFC 3339 date-time.
      */
-    private static function parseRfc3339Date(string $date): \DateTime
+    private static function parseRfc3339Date(string $date): DateTime
     {
-        $parsed = \DateTime::createFromFormat(\DateTime::ATOM, $date);
+        $parsed = DateTime::createFromFormat(\DateTime::ATOM, $date);
         if (false === $parsed || $parsed->format(\DateTime::ATOM) !== $date) {
             throw new \InvalidArgumentException('Property `date` must be a valid RFC 3339 (ISO 8601) date-time string');
         }
@@ -716,7 +718,7 @@ final class LiturgicalEvent implements \JsonSerializable
         // When we read data from a JSON file, $obj will be an instance of stdClass,
         // and we need to cast the values to types that will be accepted by the LiturgicalEvent constructor
         if ($obj instanceof \stdClass) {
-            // TODO: Will the date ever be a string? Will any JSON src file contain a date as a string?
+            // No source file carries a date today, but a string date is accepted and must be RFC 3339
             if (is_string($obj->date)) {
                 $obj->date = self::parseRfc3339Date($obj->date);
             }
@@ -831,7 +833,7 @@ final class LiturgicalEvent implements \JsonSerializable
      *
      * @param array{
      *     name: string,
-     *     date: DateTime|integer,
+     *     date: DateTime|string,
      *     grade: LitGrade|integer,
      *     color?: LitColor|LitColor[]|string|string[],
      *     type?: LitEventType|string,
@@ -859,13 +861,8 @@ final class LiturgicalEvent implements \JsonSerializable
             throw new \InvalidArgumentException('Invalid grade provided to create LiturgicalEvent');
         }
 
-        // TODO: Will the date ever be a string? Will any JSON src file contain a date as a string?
         if (is_string($arr['date'])) {
-            $parsed = \DateTime::createFromFormat(\DateTime::ATOM, $arr['date']);
-            if (false === $parsed || $parsed->format(\DateTime::ATOM) !== $arr['date']) {
-                throw new \InvalidArgumentException('Property `date` must be a valid RFC 3339 (ISO 8601) date-time string');
-            }
-            $arr['date'] = $parsed;
+            $arr['date'] = self::parseRfc3339Date($arr['date']);
         }
 
         $colors = LitColor::GREEN;
