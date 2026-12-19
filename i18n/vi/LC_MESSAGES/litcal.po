@@ -8,10 +8,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-19 00:35+0000\n"
-"PO-Revision-Date: 2026-12-17 08:46+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"PO-Revision-Date: 2026-12-19 03:49+0000\n"
+"Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Vietnamese <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/vi/>\n"
 "Language: vi\n"
@@ -1330,9 +1330,8 @@ msgstr ""
 "năm %4$d! Có cần làm gì về điều này không?"
 
 #: src/Handlers/CalendarHandler.php:4388
-#, fuzzy
 msgid "the preceding Saturday"
-msgstr "Thứ Bảy trước Chúa Nhật Lễ Lá"
+msgstr "Thứ Bảy trước đó"
 
 #. translators:
 #.  1. Name of the impeded Solemnity
@@ -1554,13 +1553,11 @@ msgstr "Không thể tìm thấy tệp dữ liệu sanctorale cho %s"
 #.  4. Name of the Sunday
 #.
 #: src/Handlers/CalendarHandler.php:5123
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "The %1$s '%2$s' is omitted in the year %3$d, because it falls on the Sunday "
 "'%4$s'."
-msgstr ""
-"%1$s '%2$s' đã không được thêm vào lịch vào %3$s vì nó xung đột với một sự "
-"kiện phụng vụ hiện có trong năm %4$d."
+msgstr "Năm %3$d, không cử hành %1$s '%2$s' vì trùng với Chúa Nhật '%4$s'."
 
 #. translators:
 #.  1. Grade or rank of the omitted liturgical event
@@ -1570,13 +1567,11 @@ msgstr ""
 #.  5. Name of the Feast of the Lord
 #.
 #: src/Handlers/CalendarHandler.php:5138
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "The %1$s '%2$s' is omitted in the year %3$d, because it falls on the %4$s "
 "'%5$s'."
-msgstr ""
-"%1$s '%2$s' đã được nâng lên bậc %3$s kể từ năm %4$d, áp dụng cho năm %5$d "
-"(%6$s)."
+msgstr "Năm %3$d, không cử hành %1$s '%2$s' vì trùng với %4$s '%5$s'."
 
 #. translators:
 #.  1. Name of the Sunday
@@ -1585,9 +1580,9 @@ msgstr ""
 #.  4. Requested calendar year
 #.
 #: src/Handlers/CalendarHandler.php:5155
-#, fuzzy, php-format
+#, php-format
 msgid "The Sunday '%1$s' is replaced by the %2$s '%3$s' in the year %4$d."
-msgstr "'%1$s' bị thay thế bởi %2$s '%3$s' trong năm %4$d."
+msgstr "Năm %4$d, Chúa Nhật '%1$s' được thay thế bằng %2$s '%3$s'."
 
 #. translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. New liturgical event name, 4: Requested calendar year, 5. Old date, 6. New date
 #: src/Handlers/CalendarHandler.php:5348
