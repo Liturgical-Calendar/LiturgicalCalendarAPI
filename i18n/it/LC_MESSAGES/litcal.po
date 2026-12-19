@@ -9,10 +9,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-19 18:29+0000\n"
-"PO-Revision-Date: 2026-12-19 03:49+0000\n"
-"Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
+"PO-Revision-Date: 2026-12-19 22:59+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Italian <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/it/>\n"
 "Language: it\n"
@@ -721,6 +721,7 @@ msgid ""
 "The diocesan group %1$s does not agree with the calendars of its members: "
 "%2$s."
 msgstr ""
+"Il gruppo diocesano %1$s non concorda con i calendari dei suoi membri: %2$s."
 
 #. translators: 1: id of a diocese, 2: id of a group of dioceses
 #: src/Handlers/CalendarHandler.php:825
@@ -729,6 +730,8 @@ msgid ""
 "The diocese %1$s is listed in the diocesan group %2$s, but has no calendar: "
 "it is left out of the calendar of the group."
 msgstr ""
+"La diocesi %1$s è indicata nel gruppo diocesano %2$s, ma non ha un "
+"calendario: quindi è esclusa dal calendario del gruppo."
 
 #. translators: 1: id of a diocese, 2: a locale, 3: id of a group of dioceses
 #: src/Handlers/CalendarHandler.php:840
@@ -737,6 +740,8 @@ msgid ""
 "The calendar of the diocese %1$s has no translation in the locale %2$s: it "
 "is left out of the calendar of the group %3$s."
 msgstr ""
+"Il calendario della diocesi %1$s non ha una traduzione nella localizzazione "
+"%2$s: perciò è escluso dal calendario del gruppo %3$s."
 
 #. translators: 1: Name of the diocese, 2: comma separated keys of the holy days of obligation
 #: src/Handlers/CalendarHandler.php:928
@@ -745,6 +750,8 @@ msgid ""
 "In the %1$s the holy days of obligation differ from those of the national "
 "calendar: %2$s."
 msgstr ""
+"Nella %1$s i giorni di obbligo differiscono da quelli del calendario "
+"nazionale: %2$s."
 
 #. translators: %s: id of a diocese
 #: src/Handlers/CalendarHandler.php:1011
@@ -753,6 +760,9 @@ msgid ""
 "The calendar of the diocese %s could not be calculated with its own "
 "settings, so the celebrations they move are not shown for it."
 msgstr ""
+"Il calendario della diocesi %s non è stato calcolato con le sue "
+"impostazioni, quindi non vengono mostrate per essa le celebrazioni che "
+"spostano."
 
 #: src/Handlers/CalendarHandler.php:1409
 #, php-format
