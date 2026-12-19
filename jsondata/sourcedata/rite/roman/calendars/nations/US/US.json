@@ -51,9 +51,10 @@
             "liturgical_event": {
                 "event_key": "ThanksgivingDay",
                 "color": [ "white" ],
-                "grade": 3,
+                "grade": 2,
                 "strtotime": "fourth thursday of november",
-                "common": []
+                "common": [],
+                "only_where_applicable": true
             },
             "metadata": {
                 "action": "createNew",

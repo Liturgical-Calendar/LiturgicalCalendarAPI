@@ -9,6 +9,7 @@ use LiturgicalCalendar\Api\Enum\CorpusChristi;
 use LiturgicalCalendar\Api\Enum\LitLocale;
 use LiturgicalCalendar\Api\Enum\Rite;
 use LiturgicalCalendar\Api\Enum\SundayTransfer;
+use LiturgicalCalendar\Api\Enum\ImpededSolemnityTransfer;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
 use LiturgicalCalendar\Api\Http\Exception\ServiceUnavailableException;
 use LiturgicalCalendar\Api\Http\Exception\ValidationException;
@@ -62,6 +63,12 @@ class CalendarParams implements ParamsInterface
 
     /** Set by a national or diocesan calendar, not by a request parameter. null is the fixed date. */
     public ?SundayTransfer $AllSaints = null;
+
+    /**
+     * Set by a national calendar, not by a request parameter: where a proper Solemnity on a Sunday of Advent, Lent or
+     * Easter is transferred. null is the Monday after.
+     */
+    public ?ImpededSolemnityTransfer $ImpededSolemnityTransfer = null;
 
 
     /**

@@ -91,17 +91,27 @@ once, then does the same after a single diocese's rows:
    omitted that year with a message. Patrons that are feasts are no longer reinstated there.
 2. A proper **solemnity** on such a Sunday replaces the Sunday.
 3. **Memorials** are removed only if the day ends with a feast or solemnity (#1168); removal at creation time
-   (`suppressMemorialsImpededByRegionalOrNationalLiturgicalEvent`, #1157) goes away.
+   (`suppressMemorialsImpededByRegionalOrNationalLiturgicalEvent`, #1157) goes away. When the day ends with an
+   obligatory memorial, its **optional memorials and commemorations** are removed: only optional memorials allow other
+   optional memorials and the weekday beside them. Two obligatory memorials that meet are both reduced to optional
+   memorials when the second is created, and both stay.
 4. A **weekday** is removed when the day ends with an obligatory memorial, a feast or a solemnity (#1174); it stays
-   beside optional memorials and commemorations, which keeps the privileged weekdays of Advent and Lent.
+   beside optional memorials and commemorations, which keeps the privileged weekdays of Advent and Lent. A privileged
+   weekday (Table, n. 9: Lent, Advent from 17 December, the Octave of Christmas) gives way only to a feast or higher, in
+   the General Roman Calendar too (the Chair of St Peter removes the weekday of Lent).
 5. Smaller fixes from #1155: removing a celebration also clears `feastsLord`; "has been added" is said only when the
    celebration really was added.
 
 **The data property.** A `createNew` liturgical event may carry `"only_where_applicable": true`, meaning it is
-celebrated only in the churches it concerns. Such a celebration is added as today but takes no part in settling: it
-never removes or omits anything and is never omitted by rule 1. Set on `DedicationUnknown` (FR, CA, PL) and
-`VerjaardagWijdingKerken` (NL). Schemas (`NationalCalendar.json`, `WiderRegionCalendar.json`, `DiocesanCalendar.json`)
-admit it; the output event carries it when true (`LitCal.json`, XSD, OpenAPI).
+celebrated only in the churches it concerns, or that it is an observance offered beside the celebration of the day,
+such as a civic holiday's Mass. Such a celebration is added as today but takes no part in settling: it never removes or
+omits anything, is never omitted by rule 1, and is never refused at creation. Set on `DedicationUnknown` (FR, CA, PL),
+`VerjaardagWijdingKerken` (NL), `ThanksgivingDay` (US), and `LabourDay` and `RemembranceDay` (CA); the civic
+observances are optional memorials, which the USCCB and CCCB calendars print beside the memorial of the day.
+Schemas (`NationalCalendar.json`, `WiderRegionCalendar.json`, `DiocesanCalendar.json`) admit it; the output event carries it when true (`LitCal.json`, XSD, OpenAPI).
+For diocesan data the property is accepted by the schema but honoured only from PR 3: until then a flagged diocesan
+celebration can still be refused at creation (on a Sunday, say), and the created diocesan event does not carry the flag
+in the output.
 
 Fixtures change on purpose. The PR lists every changed case with the rule that changed it, for the user to check.
 

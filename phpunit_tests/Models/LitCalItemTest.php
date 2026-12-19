@@ -8,6 +8,7 @@ use LiturgicalCalendar\Api\Enum\CalEventAction;
 use LiturgicalCalendar\Api\Models\LitCalItem;
 use LiturgicalCalendar\Api\Models\RegionalData\NationalData\LitCalItemCreateNewFixed;
 use LiturgicalCalendar\Api\Models\RegionalData\NationalData\LitCalItemCreateNewMetadata;
+use LiturgicalCalendar\Api\Models\RegionalData\NationalData\LitCalItemCreateNewMobile;
 use LiturgicalCalendar\Api\Models\RegionalData\NationalData\LitCalItemMoveEvent;
 use LiturgicalCalendar\Api\Models\RegionalData\NationalData\LitCalItemMoveEventMetadata;
 use LiturgicalCalendar\Api\Models\RegionalData\NationalData\LitCalItemSetPropertyName;
@@ -195,5 +196,107 @@ final class LitCalItemTest extends TestCase
     {
         $this->expectException(\ValueError::class);
         LitCalItem::fromArray(['metadata' => ['action' => 'moveEvent']]);
+    }
+
+    public function testCreateNewFixedCarriesOnlyWhereApplicable(): void
+    {
+        $item = LitCalItem::fromObject((object) [
+            'liturgical_event' => (object) [
+                'event_key'             => 'VerjaardagWijdingKerken',
+                'day'                   => 25,
+                'month'                 => 10,
+                'color'                 => ['white'],
+                'grade'                 => 6,
+                'common'                => ['Proper'],
+                'only_where_applicable' => true,
+            ],
+            'metadata'         => (object) ['action' => 'createNew', 'since_year' => 1979],
+        ]);
+        self::assertInstanceOf(LitCalItemCreateNewFixed::class, $item->liturgical_event);
+        self::assertTrue($item->liturgical_event->only_where_applicable);
+    }
+
+    public function testCreateNewMobileCarriesOnlyWhereApplicable(): void
+    {
+        $item = LitCalItem::fromObject((object) [
+            'liturgical_event' => (object) [
+                'event_key'             => 'DedicationUnknown',
+                'strtotime'             => 'last sunday of october',
+                'color'                 => ['white'],
+                'grade'                 => 6,
+                'common'                => ['Dedication of a Church'],
+                'only_where_applicable' => true,
+            ],
+            'metadata'         => (object) ['action' => 'createNew', 'since_year' => 1975],
+        ]);
+        self::assertInstanceOf(LitCalItemCreateNewMobile::class, $item->liturgical_event);
+        self::assertTrue($item->liturgical_event->only_where_applicable);
+    }
+
+    public function testCreateNewFromArrayCarriesOnlyWhereApplicable(): void
+    {
+        $fixed = LitCalItem::fromArray([
+            'liturgical_event' => [
+                'event_key'             => 'DedicationUnknown',
+                'day'                   => 25,
+                'month'                 => 10,
+                'color'                 => ['white'],
+                'grade'                 => 6,
+                'common'                => [],
+                'only_where_applicable' => true,
+            ],
+            'metadata'         => ['action' => 'createNew', 'since_year' => 2025],
+        ]);
+        self::assertInstanceOf(LitCalItemCreateNewFixed::class, $fixed->liturgical_event);
+        self::assertTrue($fixed->liturgical_event->only_where_applicable);
+
+        $mobile = LitCalItem::fromArray([
+            'liturgical_event' => [
+                'event_key'             => 'DedicationUnknown',
+                'strtotime'             => 'last sunday of october',
+                'color'                 => ['white'],
+                'grade'                 => 6,
+                'common'                => [],
+                'only_where_applicable' => true,
+            ],
+            'metadata'         => ['action' => 'createNew', 'since_year' => 1975],
+        ]);
+        self::assertInstanceOf(LitCalItemCreateNewMobile::class, $mobile->liturgical_event);
+        self::assertTrue($mobile->liturgical_event->only_where_applicable);
+    }
+
+    public function testCreateNewWithoutOnlyWhereApplicableIsNotFlagged(): void
+    {
+        $item = LitCalItem::fromObject((object) [
+            'liturgical_event' => (object) [
+                'event_key' => 'OurLadyOfFatima',
+                'day'       => 13,
+                'month'     => 5,
+                'color'     => ['white'],
+                'grade'     => 3,
+                'common'    => ['Blessed Virgin Mary'],
+            ],
+            'metadata'         => (object) ['action' => 'createNew', 'since_year' => 2002],
+        ]);
+        self::assertInstanceOf(LitCalItemCreateNewFixed::class, $item->liturgical_event);
+        self::assertFalse($item->liturgical_event->only_where_applicable);
+    }
+
+    public function testCreateNewRejectsANonBooleanOnlyWhereApplicable(): void
+    {
+        $this->expectException(\ValueError::class);
+        $this->expectExceptionMessage('only_where_applicable');
+        LitCalItem::fromObject((object) [
+            'liturgical_event' => (object) [
+                'event_key'             => 'DedicationUnknown',
+                'day'                   => 25,
+                'month'                 => 10,
+                'color'                 => ['white'],
+                'grade'                 => 6,
+                'common'                => [],
+                'only_where_applicable' => 'yes',
+            ],
+            'metadata'         => (object) ['action' => 'createNew', 'since_year' => 2025],
+        ]);
     }
 }

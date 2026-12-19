@@ -579,36 +579,6 @@
             "liturgical_season_lcl": "Advent"
         },
         {
-            "event_key": "AdventWeekday2Thursday",
-            "name": "Thursday of the 2nd Week of Advent",
-            "color": [
-                "purple"
-            ],
-            "color_lcl": [
-                "purple"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2024-12-12T00:00:00+00:00",
-            "year": 2024,
-            "month": 12,
-            "month_short": "Dec",
-            "month_long": "December",
-            "day": 12,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "Thu",
-            "day_of_the_week_long": "Thursday",
-            "readings_source_url": "https://bible.usccb.org/bible/readings/121224.cfm",
-            "psalter_week": 2,
-            "liturgical_season": "ADVENT",
-            "liturgical_season_lcl": "Advent"
-        },
-        {
             "event_key": "OurLadyOfGuadalupe",
             "name": "[ USA ] Our Lady of Guadalupe",
             "color": [
@@ -1635,36 +1605,6 @@
             "liturgical_season_lcl": "Christmas"
         },
         {
-            "event_key": "ChristmasWeekdayJan4",
-            "name": "Saturday - Christmas Weekday",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "white"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-01-04T00:00:00+00:00",
-            "year": 2025,
-            "month": 1,
-            "month_short": "Jan",
-            "month_long": "January",
-            "day": 4,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "Sat",
-            "day_of_the_week_long": "Saturday",
-            "readings_source_url": "https://bible.usccb.org/bible/readings/010425.cfm",
-            "psalter_week": 0,
-            "liturgical_season": "CHRISTMAS",
-            "liturgical_season_lcl": "Christmas"
-        },
-        {
             "event_key": "StElizabethSeton",
             "name": "[ US ] Saint Elizabeth Ann Seton, Religious",
             "color": [
@@ -2524,37 +2464,6 @@
             "day_of_the_week_long": "Tuesday",
             "readings_source_url": "https://bible.usccb.org/bible/readings/012125.cfm",
             "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Ordinary Time"
-        },
-        {
-            "event_key": "OrdWeekday2Wednesday",
-            "name": "Wednesday of the 2nd Week of Ordinary Time",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "green"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-01-22T00:00:00+00:00",
-            "year": 2025,
-            "month": 1,
-            "month_short": "Jan",
-            "month_long": "January",
-            "day": 22,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "Wed",
-            "day_of_the_week_long": "Wednesday",
-            "readings_source_url": "https://bible.usccb.org/bible/readings/012225.cfm",
-            "liturgical_year": "YEAR I",
-            "psalter_week": 2,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Ordinary Time"
         },
@@ -10207,9 +10116,9 @@
             "color_lcl": [
                 "white"
             ],
-            "grade": 3,
-            "grade_lcl": "Memorial",
-            "grade_abbr": "M",
+            "grade": 2,
+            "grade_lcl": "optional memorial",
+            "grade_abbr": "m",
             "grade_display": "National Holiday",
             "common": [
                 "Proper"
@@ -10226,7 +10135,7 @@
             "day_of_the_week_short": "Fri",
             "day_of_the_week_long": "Friday",
             "readings_source_url": "https://bible.usccb.org/bible/readings/070425.cfm",
-            "psalter_week": 0,
+            "psalter_week": 1,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Ordinary Time"
         },
@@ -10740,37 +10649,6 @@
             "has_vigil_mass": true,
             "has_vesper_i": true,
             "has_vesper_ii": true,
-            "psalter_week": 3,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Ordinary Time"
-        },
-        {
-            "event_key": "OrdWeekday15Monday",
-            "name": "Monday of the 15th Week of Ordinary Time",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "green"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-07-14T00:00:00+00:00",
-            "year": 2025,
-            "month": 7,
-            "month_short": "Jul",
-            "month_long": "July",
-            "day": 14,
-            "day_of_the_week_iso8601": 1,
-            "day_of_the_week_short": "Mon",
-            "day_of_the_week_long": "Monday",
-            "readings_source_url": "https://bible.usccb.org/bible/readings/071425.cfm",
-            "liturgical_year": "YEAR I",
             "psalter_week": 3,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Ordinary Time"
@@ -13773,37 +13651,6 @@
             "day_of_the_week_long": "Monday",
             "readings_source_url": "https://bible.usccb.org/bible/readings/090825.cfm",
             "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Ordinary Time"
-        },
-        {
-            "event_key": "OrdWeekday23Tuesday",
-            "name": "Tuesday of the 23rd Week of Ordinary Time",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "green"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-09-09T00:00:00+00:00",
-            "year": 2025,
-            "month": 9,
-            "month_short": "Sep",
-            "month_long": "September",
-            "day": 9,
-            "day_of_the_week_iso8601": 2,
-            "day_of_the_week_short": "Tue",
-            "day_of_the_week_long": "Tuesday",
-            "readings_source_url": "https://bible.usccb.org/bible/readings/090925.cfm",
-            "liturgical_year": "YEAR I",
-            "psalter_week": 3,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Ordinary Time"
         },
@@ -16873,37 +16720,6 @@
             "liturgical_season_lcl": "Ordinary Time"
         },
         {
-            "event_key": "OrdWeekday32Thursday",
-            "name": "Thursday of the 32nd Week of Ordinary Time",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "green"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-11-13T00:00:00+00:00",
-            "year": 2025,
-            "month": 11,
-            "month_short": "Nov",
-            "month_long": "November",
-            "day": 13,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "Thu",
-            "day_of_the_week_long": "Thursday",
-            "readings_source_url": "https://bible.usccb.org/bible/readings/111325.cfm",
-            "liturgical_year": "YEAR I",
-            "psalter_week": 4,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Ordinary Time"
-        },
-        {
             "event_key": "StFrancesXCabrini",
             "name": "[ US ] Saint Frances Xavier Cabrini, Virgin",
             "color": [
@@ -17622,9 +17438,9 @@
             "color_lcl": [
                 "white"
             ],
-            "grade": 3,
-            "grade_lcl": "Memorial",
-            "grade_abbr": "M",
+            "grade": 2,
+            "grade_lcl": "optional memorial",
+            "grade_abbr": "m",
             "grade_display": null,
             "common": [],
             "common_lcl": "",
@@ -17639,9 +17455,10 @@
             "day_of_the_week_short": "Thu",
             "day_of_the_week_long": "Thursday",
             "readings_source_url": "https://bible.usccb.org/bible/readings/112725.cfm",
-            "psalter_week": 0,
+            "psalter_week": 2,
             "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Ordinary Time"
+            "liturgical_season_lcl": "Ordinary Time",
+            "only_where_applicable": true
         },
         {
             "event_key": "OrdWeekday34Friday",
@@ -18917,12 +18734,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "IndependenceDay",
-                "date": "2025-07-04T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "KateriTekakwitha",
                 "date": "2025-07-14T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18937,12 +18748,6 @@
             {
                 "event_key": "StFrancesXCabrini",
                 "date": "2025-11-13T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "ThanksgivingDay",
-                "date": "2025-11-27T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -19016,86 +18821,12 @@
             "StPioPietrelcina",
             "MaryMotherChurch",
             "StElizabethSeton",
-            "IndependenceDay",
             "KateriTekakwitha",
             "StPeterClaver",
             "StFrancesXCabrini",
-            "ThanksgivingDay",
             "PrayerUnborn"
         ],
         "suppressed_events": [
-            {
-                "event_key": "NativityVirginMary",
-                "date": "2024-09-08T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsArchangels",
-                "date": "2024-09-29T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAgnes",
-                "date": "2024-01-21T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StThomasAquinas",
-                "date": "2024-01-28T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsCyrilMethodius",
-                "date": "2024-02-14T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJohnBaptistDeLaSalle",
-                "date": "2024-04-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StPhilipNeri",
-                "date": "2024-05-26T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJeanVianney",
-                "date": "2024-08-04T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StClare",
-                "date": "2024-08-11T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "OurLadyOfSorrows",
-                "date": "2024-09-15T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StLeoGreat",
-                "date": "2024-11-10T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StElizabethHungary",
-                "date": "2024-11-17T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
             {
                 "event_key": "AdventWeekday1Tuesday",
                 "date": "2024-12-03T00:00:00+00:00",
@@ -19116,127 +18847,7 @@
             },
             {
                 "event_key": "AdventWeekday2Saturday",
-                "date": "2025-12-13T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAndrewDungLac",
-                "date": "2024-11-24T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StRayPenyafort",
-                "date": "2024-01-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "OurLadyOfLourdes",
-                "date": "2024-02-11T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StPatrick",
-                "date": "2024-03-17T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StFrancisPaola",
-                "date": "2024-04-02T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StIsidore",
-                "date": "2024-04-04T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StVincentFerrer",
-                "date": "2024-04-05T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAnselm",
-                "date": "2025-04-21T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StPeterChanel",
-                "date": "2024-04-28T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsNereusAchilleus",
-                "date": "2024-05-12T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StPancras",
-                "date": "2024-05-12T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StBernardineSiena",
-                "date": "2024-05-20T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsMarcellinusPeter",
-                "date": "2024-06-02T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StEphrem",
-                "date": "2025-06-09T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "FirstMartyrsRome",
-                "date": "2024-06-30T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StLawrenceBrindisi",
-                "date": "2024-07-21T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StLouis",
-                "date": "2024-08-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJosephCalasanz",
-                "date": "2024-08-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StBruno",
-                "date": "2024-10-06T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StMartinPorres",
-                "date": "2024-11-03T00:00:00+00:00",
+                "date": "2024-12-14T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -19247,20 +18858,14 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StLouisGrignionMontfort",
-                "date": "2024-04-28T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "JuanDiego",
                 "date": "2024-12-09T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
             {
-                "event_key": "StPaulCross",
-                "date": "2024-10-19T00:00:00+00:00",
+                "event_key": "AdventWeekday2Thursday",
+                "date": "2024-12-12T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -19289,18 +18894,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StAndrewAp",
-                "date": "2025-11-30T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "HolyInnocents",
-                "date": "2025-12-28T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StsTimothyTitus",
                 "date": "2025-01-26T00:00:00+00:00",
                 "timezone_type": 3,
@@ -19319,24 +18912,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "AdventWeekday1Wednesday",
-                "date": "2025-12-03T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAmbrose",
-                "date": "2025-12-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJohnCross",
-                "date": "2025-12-14T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StFrancesRome",
                 "date": "2025-03-09T00:00:00+00:00",
                 "timezone_type": 3,
@@ -19351,6 +18926,12 @@
             {
                 "event_key": "StMartinPope",
                 "date": "2025-04-13T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StAnselm",
+                "date": "2025-04-21T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -19387,6 +18968,12 @@
             {
                 "event_key": "StMaryMagdalenePazzi",
                 "date": "2025-05-25T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StEphrem",
+                "date": "2025-06-09T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -19463,12 +19050,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StPeterCanisius",
-                "date": "2025-12-21T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StAdalbert",
                 "date": "2025-04-23T00:00:00+00:00",
                 "timezone_type": 3,
@@ -19485,70 +19066,64 @@
                 "date": "2025-09-28T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "ChristmasWeekdayJan4",
+                "date": "2025-01-04T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday2Wednesday",
+                "date": "2025-01-22T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday15Monday",
+                "date": "2025-07-14T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday23Tuesday",
+                "date": "2025-09-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday32Thursday",
+                "date": "2025-11-13T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "suppressed_events_keys": [
-            "NativityVirginMary",
-            "StsArchangels",
-            "StAgnes",
-            "StThomasAquinas",
-            "StsCyrilMethodius",
-            "StJohnBaptistDeLaSalle",
-            "StPhilipNeri",
-            "StJeanVianney",
-            "StClare",
-            "OurLadyOfSorrows",
-            "StLeoGreat",
-            "StElizabethHungary",
             "AdventWeekday1Tuesday",
             "AdventWeekday1Saturday",
             "AdventWeekday2Friday",
             "AdventWeekday2Saturday",
-            "StAndrewDungLac",
-            "StRayPenyafort",
-            "OurLadyOfLourdes",
-            "StPatrick",
-            "StFrancisPaola",
-            "StIsidore",
-            "StVincentFerrer",
-            "StAnselm",
-            "StPeterChanel",
-            "StsNereusAchilleus",
-            "StPancras",
-            "StBernardineSiena",
-            "StsMarcellinusPeter",
-            "StEphrem",
-            "FirstMartyrsRome",
-            "StLawrenceBrindisi",
-            "StLouis",
-            "StJosephCalasanz",
-            "StBruno",
-            "StMartinPorres",
             "StThomasBecket",
-            "StLouisGrignionMontfort",
             "JuanDiego",
-            "StPaulCross",
+            "AdventWeekday2Thursday",
             "StMarkEvangelist",
             "StLawrenceDeacon",
             "StBartholomewAp",
             "StMatthewEvangelist",
-            "StAndrewAp",
-            "HolyInnocents",
             "StsTimothyTitus",
             "StPolycarp",
             "StJustinMartyr",
-            "AdventWeekday1Wednesday",
-            "StAmbrose",
-            "StJohnCross",
             "StFrancesRome",
             "StTuribius",
             "StMartinPope",
+            "StAnselm",
             "StGeorge",
             "StFidelisSigmaringen",
             "StJohnIPope",
             "StBedeVenerable",
             "StGregoryVII",
             "StMaryMagdalenePazzi",
+            "StEphrem",
             "StRomuald",
             "StPaulinusNola",
             "StsJohnFisherThomasMore",
@@ -19561,10 +19136,14 @@
             "StGertrudeGreat",
             "StClementIPope",
             "StColumban",
-            "StPeterCanisius",
             "StAdalbert",
             "StApollinaris",
-            "StsLawrenceRuiz"
+            "StsLawrenceRuiz",
+            "ChristmasWeekdayJan4",
+            "OrdWeekday2Wednesday",
+            "OrdWeekday15Monday",
+            "OrdWeekday23Tuesday",
+            "OrdWeekday32Thursday"
         ],
         "reinstated_events": [
             {
@@ -19678,10 +19257,9 @@
         "The optional memorial '<i>Saint Vincent, Deacon and Martyr</i>' is transferred from January 22nd to January 23rd as per the 2011 Roman Missal issued by the USCCB, to make room for '<i>National Day of Prayer for the Unborn</i>': applicable to the year 2024.",
         "The liturgical event 'StPaulCross' has been moved to October 20th since the year 1970 in the national calendar 'US', but this could not take place in the year 2024 since the new date October 20th seems to be a Sunday or a liturgical event of greater rank.",
         "The grade of the optional memorial 'Saints John de Brébeuf and Isaac Jogues, Priests, and Companions, Martyrs' has been changed to 'Memorial' in the national calendar 'US' since the year 1970 (source unknown #handleNationalCalendarEvents), applicable to the year 2024.",
-        "The Memorial '[ USA ] Thanksgiving' has been added on <i>fourth thursday of november</i> since the year 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2024.",
         "The optional memorial 'Saint Camillus de Lellis, Priest' has been moved from July 14th to July 18th since the year 1970 in the national calendar 'US', applicable to the year 2024.",
         "The optional memorial '<i>Saint Elizabeth of Portugal</i>' is transferred from July 4th to July 5th as per the 2011 Roman Missal issued by the USCCB, to make room for '<i>Independence Day</i>': applicable to the year 2024.",
-        "The Memorial '[ USA ] Day of Prayer for the Legal Protection of Unborn Children' has been added on January 22nd since the year 2011 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2024.",
+        "The weekday '<i>Thursday of the 2nd Week of Advent</i>' is superseded by the FEAST '<i>[ USA ] Our Lady of Guadalupe</i>' in the year 2024.",
         "boston_us: The FEAST '<i>Dedication of the Cathedral of the Holy Cross</i>', proper to the calendar of the Archdiocese of Boston (Massachusetts) and usually celebrated on <b>December 8th</b>, is suppressed by the <i>celebration with precedence over solemnities</i> <i>Second Sunday of Advent</i> in the year 2024.",
         "'4th Sunday of Ordinary Time' is superseded by the FEAST OF THE LORD 'Presentation of the Lord' in the year 2025.",
         "'32nd Sunday of Ordinary Time' is superseded by the FEAST OF THE LORD 'The Dedication of the Lateran Basilica' in the year 2025.",
@@ -19785,10 +19363,15 @@
         "The optional memorial '<i>Saint Vincent, Deacon and Martyr</i>' is transferred from January 22nd to January 23rd as per the 2011 Roman Missal issued by the USCCB, to make room for '<i>National Day of Prayer for the Unborn</i>': applicable to the year 2025.",
         "The optional memorial 'Saint Paul of the Cross, Priest' has been moved from October 19th to October 20th since the year 1970 in the national calendar 'US', applicable to the year 2025.",
         "The grade of the celebration 'StsJeanBrebeuf' has been changed to 'Memorial' in the national calendar 'US' since the year 1970 (source unknown #handleNationalCalendarEvents), but could not be applied to the year 2025 because the celebration was not found.",
-        "The Memorial '[ USA ] Thanksgiving' has been added on <i>fourth thursday of november</i> since the year 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
+        "The optional memorial '[ USA ] Thanksgiving' has been added on <i>fourth thursday of november</i> since the year 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
         "The optional memorial '<i>Saint Camillus de Lellis, Priest</i>' is transferred from July 14th to July 18th as per the 2011 Roman Missal issued by the USCCB, to make room for '<i>Blessed Kateri Tekakwitha</i>': applicable to the year 2025.",
         "The optional memorial '<i>Saint Elizabeth of Portugal</i>' is transferred from July 4th to July 5th as per the 2011 Roman Missal issued by the USCCB, to make room for '<i>Independence Day</i>': applicable to the year 2025.",
         "The Memorial '[ USA ] Day of Prayer for the Legal Protection of Unborn Children' has been added on January 22nd since the year 2011 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
+        "The weekday '<i>Saturday - Christmas Weekday</i>' is superseded by the Memorial '<i>[ US ] Saint Elizabeth Ann Seton, Religious</i>' in the year 2025.",
+        "The weekday '<i>Wednesday of the 2nd Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ USA ] Day of Prayer for the Legal Protection of Unborn Children</i>' in the year 2025.",
+        "The weekday '<i>Monday of the 15th Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Blessed Kateri Tekakwitha, Virgin</i>' in the year 2025.",
+        "The weekday '<i>Tuesday of the 23rd Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Saint Peter Claver, Priest</i>' in the year 2025.",
+        "The weekday '<i>Thursday of the 32nd Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Saint Frances Xavier Cabrini, Virgin</i>' in the year 2025.",
         "boston_us: The FEAST '<i>Dedication of the Cathedral of the Holy Cross</i>', proper to the calendar of the Archdiocese of Boston (Massachusetts) and usually celebrated on <b>December 8th</b>, is suppressed by the SOLEMNITY <i>The Immaculate Conception of the Blessed Virgin Mary, Patronal feastday of the United States of America</i> in the year 2025."
     ]
 }

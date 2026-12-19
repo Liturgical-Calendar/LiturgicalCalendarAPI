@@ -709,36 +709,6 @@
             "liturgical_season_lcl": "Advent"
         },
         {
-            "event_key": "AdventWeekday3Monday",
-            "name": "Monday of the 3rd Week of Advent",
-            "color": [
-                "purple"
-            ],
-            "color_lcl": [
-                "purple"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2022-12-12T00:00:00+00:00",
-            "year": 2022,
-            "month": 12,
-            "month_short": "Dec",
-            "month_long": "December",
-            "day": 12,
-            "day_of_the_week_iso8601": 1,
-            "day_of_the_week_short": "Mon",
-            "day_of_the_week_long": "Monday",
-            "readings_source_url": "https://bible.usccb.org/bible/readings/121222.cfm",
-            "psalter_week": 3,
-            "liturgical_season": "ADVENT",
-            "liturgical_season_lcl": "Advent"
-        },
-        {
             "event_key": "OurLadyOfGuadalupe",
             "name": "[ USA ] Our Lady of Guadalupe",
             "color": [
@@ -1723,36 +1693,6 @@
             "liturgical_season_lcl": "Christmas"
         },
         {
-            "event_key": "ChristmasWeekdayJan4",
-            "name": "Wednesday - Christmas Weekday",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "white"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-01-04T00:00:00+00:00",
-            "year": 2023,
-            "month": 1,
-            "month_short": "Jan",
-            "month_long": "January",
-            "day": 4,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "Wed",
-            "day_of_the_week_long": "Wednesday",
-            "readings_source_url": "https://bible.usccb.org/bible/readings/010423.cfm",
-            "psalter_week": 0,
-            "liturgical_season": "CHRISTMAS",
-            "liturgical_season_lcl": "Christmas"
-        },
-        {
             "event_key": "StElizabethSeton",
             "name": "[ US ] Saint Elizabeth Ann Seton, Religious",
             "color": [
@@ -1780,36 +1720,6 @@
             "day_of_the_week_short": "Wed",
             "day_of_the_week_long": "Wednesday",
             "readings_source_url": "https://bible.usccb.org/bible/readings/010423.cfm",
-            "psalter_week": 0,
-            "liturgical_season": "CHRISTMAS",
-            "liturgical_season_lcl": "Christmas"
-        },
-        {
-            "event_key": "ChristmasWeekdayJan5",
-            "name": "Thursday - Christmas Weekday",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "white"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-01-05T00:00:00+00:00",
-            "year": 2023,
-            "month": 1,
-            "month_short": "Jan",
-            "month_long": "January",
-            "day": 5,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "Thu",
-            "day_of_the_week_long": "Thursday",
-            "readings_source_url": "https://bible.usccb.org/bible/readings/010523.cfm",
             "psalter_week": 0,
             "liturgical_season": "CHRISTMAS",
             "liturgical_season_lcl": "Christmas"
@@ -2674,69 +2584,6 @@
             "has_vigil_mass": true,
             "has_vesper_i": true,
             "has_vesper_ii": true,
-            "psalter_week": 3,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Ordinary Time"
-        },
-        {
-            "event_key": "OrdWeekday3Monday",
-            "name": "Monday of the 3rd Week of Ordinary Time",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "green"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-01-23T00:00:00+00:00",
-            "year": 2023,
-            "month": 1,
-            "month_short": "Jan",
-            "month_long": "January",
-            "day": 23,
-            "day_of_the_week_iso8601": 1,
-            "day_of_the_week_short": "Mon",
-            "day_of_the_week_long": "Monday",
-            "readings_source_url": "https://bible.usccb.org/bible/readings/012323.cfm",
-            "liturgical_year": "YEAR I",
-            "psalter_week": 3,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Ordinary Time"
-        },
-        {
-            "event_key": "StVincentDeacon",
-            "name": "Saint Vincent, Deacon and Martyr",
-            "color": [
-                "red"
-            ],
-            "color_lcl": [
-                "red"
-            ],
-            "grade": 2,
-            "grade_lcl": "optional memorial",
-            "grade_abbr": "m",
-            "grade_display": null,
-            "common": [
-                "Martyrs:For One Martyr"
-            ],
-            "common_lcl": "From the Common of Martyrs: For One Martyr",
-            "type": "fixed",
-            "date": "2023-01-23T00:00:00+00:00",
-            "year": 2023,
-            "month": 1,
-            "month_short": "Jan",
-            "month_long": "January",
-            "day": 23,
-            "day_of_the_week_iso8601": 1,
-            "day_of_the_week_short": "Mon",
-            "day_of_the_week_long": "Monday",
-            "readings_source_url": "https://bible.usccb.org/bible/readings/0123-memorial-vincent.cfm",
             "psalter_week": 3,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Ordinary Time"
@@ -10388,9 +10235,9 @@
             "color_lcl": [
                 "white"
             ],
-            "grade": 3,
-            "grade_lcl": "Memorial",
-            "grade_abbr": "M",
+            "grade": 2,
+            "grade_lcl": "optional memorial",
+            "grade_abbr": "m",
             "grade_display": "National Holiday",
             "common": [
                 "Proper"
@@ -10407,7 +10254,7 @@
             "day_of_the_week_short": "Tue",
             "day_of_the_week_long": "Tuesday",
             "readings_source_url": "https://bible.usccb.org/bible/readings/070423.cfm",
-            "psalter_week": 0,
+            "psalter_week": 1,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Ordinary Time"
         },
@@ -10888,37 +10735,6 @@
             "day_of_the_week_short": "Thu",
             "day_of_the_week_long": "Thursday",
             "readings_source_url": "https://bible.usccb.org/bible/readings/0713-memorial-henry.cfm",
-            "psalter_week": 2,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Ordinary Time"
-        },
-        {
-            "event_key": "OrdWeekday14Friday",
-            "name": "Friday of the 14th Week of Ordinary Time",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "green"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-07-14T00:00:00+00:00",
-            "year": 2023,
-            "month": 7,
-            "month_short": "Jul",
-            "month_long": "July",
-            "day": 14,
-            "day_of_the_week_iso8601": 5,
-            "day_of_the_week_short": "Fri",
-            "day_of_the_week_long": "Friday",
-            "readings_source_url": "https://bible.usccb.org/bible/readings/071423.cfm",
-            "liturgical_year": "YEAR I",
             "psalter_week": 2,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Ordinary Time"
@@ -13732,37 +13548,6 @@
             "liturgical_season_lcl": "Ordinary Time"
         },
         {
-            "event_key": "OrdWeekday22Saturday",
-            "name": "Saturday of the 22nd Week of Ordinary Time",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "green"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-09-09T00:00:00+00:00",
-            "year": 2023,
-            "month": 9,
-            "month_short": "Sep",
-            "month_long": "September",
-            "day": 9,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "Sat",
-            "day_of_the_week_long": "Saturday",
-            "readings_source_url": "https://bible.usccb.org/bible/readings/090923.cfm",
-            "liturgical_year": "YEAR I",
-            "psalter_week": 2,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Ordinary Time"
-        },
-        {
             "event_key": "StPeterClaver",
             "name": "[ US ] Saint Peter Claver, Priest",
             "color": [
@@ -15731,37 +15516,6 @@
             "liturgical_season_lcl": "Ordinary Time"
         },
         {
-            "event_key": "OrdWeekday28Thursday",
-            "name": "Thursday of the 28th Week of Ordinary Time",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "green"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-10-19T00:00:00+00:00",
-            "year": 2023,
-            "month": 10,
-            "month_short": "Oct",
-            "month_long": "October",
-            "day": 19,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "Thu",
-            "day_of_the_week_long": "Thursday",
-            "readings_source_url": "https://bible.usccb.org/bible/readings/101923.cfm",
-            "liturgical_year": "YEAR I",
-            "psalter_week": 4,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Ordinary Time"
-        },
-        {
             "event_key": "StsJeanBrebeuf",
             "name": "Saints John de Brébeuf and Isaac Jogues, Priests, and Companions, Martyrs",
             "color": [
@@ -16892,37 +16646,6 @@
             "liturgical_season_lcl": "Ordinary Time"
         },
         {
-            "event_key": "OrdWeekday32Monday",
-            "name": "Monday of the 32nd Week of Ordinary Time",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "green"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekday",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-11-13T00:00:00+00:00",
-            "year": 2023,
-            "month": 11,
-            "month_short": "Nov",
-            "month_long": "November",
-            "day": 13,
-            "day_of_the_week_iso8601": 1,
-            "day_of_the_week_short": "Mon",
-            "day_of_the_week_long": "Monday",
-            "readings_source_url": "https://bible.usccb.org/bible/readings/111323.cfm",
-            "liturgical_year": "YEAR I",
-            "psalter_week": 4,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Ordinary Time"
-        },
-        {
             "event_key": "StFrancesXCabrini",
             "name": "[ US ] Saint Frances Xavier Cabrini, Virgin",
             "color": [
@@ -17613,9 +17336,9 @@
             "color_lcl": [
                 "white"
             ],
-            "grade": 3,
-            "grade_lcl": "Memorial",
-            "grade_abbr": "M",
+            "grade": 2,
+            "grade_lcl": "optional memorial",
+            "grade_abbr": "m",
             "grade_display": null,
             "common": [],
             "common_lcl": "",
@@ -17630,9 +17353,10 @@
             "day_of_the_week_short": "Thu",
             "day_of_the_week_long": "Thursday",
             "readings_source_url": "https://bible.usccb.org/bible/readings/112323.cfm",
-            "psalter_week": 0,
+            "psalter_week": 1,
             "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Ordinary Time"
+            "liturgical_season_lcl": "Ordinary Time",
+            "only_where_applicable": true
         },
         {
             "event_key": "StAndrewDungLac",
@@ -19246,12 +18970,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "IndependenceDay",
-                "date": "2023-07-04T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "KateriTekakwitha",
                 "date": "2023-07-14T00:00:00+00:00",
                 "timezone_type": 3,
@@ -19272,12 +18990,6 @@
             {
                 "event_key": "StsJeanBrebeuf",
                 "date": "2023-10-19T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "ThanksgivingDay",
-                "date": "2023-11-23T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -19348,69 +19060,13 @@
             "MaryMotherChurch",
             "StElizabethSeton",
             "StJohnNeumann",
-            "IndependenceDay",
             "KateriTekakwitha",
             "StPeterClaver",
             "StFrancesXCabrini",
             "StsJeanBrebeuf",
-            "ThanksgivingDay",
             "PrayerUnborn"
         ],
         "suppressed_events": [
-            {
-                "event_key": "StThomasAp",
-                "date": "2022-07-03T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsBasilGreg",
-                "date": "2022-01-02T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsPaulMiki",
-                "date": "2022-02-06T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StStanislaus",
-                "date": "2023-04-11T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StBoniface",
-                "date": "2022-06-05T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StIgnatiusLoyola",
-                "date": "2022-07-31T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StPiusX",
-                "date": "2022-08-21T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAugustineHippo",
-                "date": "2022-08-28T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "GuardianAngels",
-                "date": "2022-10-02T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
             {
                 "event_key": "AdventWeekday1Saturday",
                 "date": "2022-12-03T00:00:00+00:00",
@@ -19419,7 +19075,7 @@
             },
             {
                 "event_key": "AdventWeekday2Wednesday",
-                "date": "2023-12-13T00:00:00+00:00",
+                "date": "2022-12-07T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -19436,96 +19092,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StMaximilianKolbe",
-                "date": "2022-08-14T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StMartinPope",
-                "date": "2023-04-13T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAnselm",
-                "date": "2022-04-21T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StGeorge",
-                "date": "2023-04-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StFidelisSigmaringen",
-                "date": "2022-04-24T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJosephWorker",
-                "date": "2022-05-01T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StNorbert",
-                "date": "2022-06-06T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StRomuald",
-                "date": "2022-06-19T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StSixtusIIPope",
-                "date": "2022-08-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StCajetan",
-                "date": "2022-08-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StDenis",
-                "date": "2022-10-09T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJohnLeonardi",
-                "date": "2022-10-09T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StHedwig",
-                "date": "2022-10-16T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StMargaretAlacoque",
-                "date": "2022-10-16T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJohnCapistrano",
-                "date": "2022-10-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StJohnDamascene",
                 "date": "2022-12-04T00:00:00+00:00",
                 "timezone_type": 3,
@@ -19538,26 +19104,8 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StAdalbert",
-                "date": "2023-04-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StRitaCascia",
-                "date": "2022-05-22T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StSharbelMakhluf",
-                "date": "2022-07-24T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StVincentDeacon",
-                "date": "2022-01-22T00:00:00+00:00",
+                "event_key": "AdventWeekday3Monday",
+                "date": "2022-12-12T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -19582,6 +19130,12 @@
             {
                 "event_key": "StJohnBaptistDeLaSalle",
                 "date": "2023-04-07T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StStanislaus",
+                "date": "2023-04-11T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -19628,24 +19182,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StFrancisXavier",
-                "date": "2023-12-03T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AdventWeekday1Thursday",
-                "date": "2023-12-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AdventWeekday2Thursday",
-                "date": "2023-12-14T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StFrancisPaola",
                 "date": "2023-04-02T00:00:00+00:00",
                 "timezone_type": 3,
@@ -19660,6 +19196,18 @@
             {
                 "event_key": "StVincentFerrer",
                 "date": "2023-04-05T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StMartinPope",
+                "date": "2023-04-13T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StGeorge",
+                "date": "2023-04-23T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -19700,8 +19248,8 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StSylvesterIPope",
-                "date": "2023-12-31T00:00:00+00:00",
+                "event_key": "StAdalbert",
+                "date": "2023-04-23T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -19716,47 +19264,69 @@
                 "date": "2023-07-09T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "ChristmasWeekdayJan4",
+                "date": "2023-01-04T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "ChristmasWeekdayJan5",
+                "date": "2023-01-05T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StVincentDeacon",
+                "date": "2023-01-23T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday3Monday",
+                "date": "2023-01-23T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday14Friday",
+                "date": "2023-07-14T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday22Saturday",
+                "date": "2023-09-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday28Thursday",
+                "date": "2023-10-19T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday32Monday",
+                "date": "2023-11-13T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "suppressed_events_keys": [
-            "StThomasAp",
-            "StsBasilGreg",
-            "StsPaulMiki",
-            "StStanislaus",
-            "StBoniface",
-            "StIgnatiusLoyola",
-            "StPiusX",
-            "StAugustineHippo",
-            "GuardianAngels",
             "AdventWeekday1Saturday",
             "AdventWeekday2Wednesday",
             "AdventWeekday3Tuesday",
             "AdventWeekday3Wednesday",
-            "StMaximilianKolbe",
-            "StMartinPope",
-            "StAnselm",
-            "StGeorge",
-            "StFidelisSigmaringen",
-            "StJosephWorker",
-            "StNorbert",
-            "StRomuald",
-            "StSixtusIIPope",
-            "StCajetan",
-            "StDenis",
-            "StJohnLeonardi",
-            "StHedwig",
-            "StMargaretAlacoque",
-            "StJohnCapistrano",
             "StJohnDamascene",
             "StDamasusIPope",
-            "StAdalbert",
-            "StRitaCascia",
-            "StSharbelMakhluf",
-            "StVincentDeacon",
+            "AdventWeekday3Monday",
             "ChairStPeter",
             "StMatthiasAp",
             "StAgatha",
             "StJohnBaptistDeLaSalle",
+            "StStanislaus",
             "StBarnabasAp",
             "StBernardClairvaux",
             "StMonica",
@@ -19764,21 +19334,28 @@
             "StThereseChildJesus",
             "StTeresaJesus",
             "StJosaphat",
-            "StFrancisXavier",
-            "AdventWeekday1Thursday",
-            "AdventWeekday2Thursday",
             "StFrancisPaola",
             "StIsidore",
             "StVincentFerrer",
+            "StMartinPope",
+            "StGeorge",
             "StPiusV",
             "OurLadyOfMountCarmel",
             "StBridget",
             "StPeterChrysologus",
             "StsPontianHippolytus",
             "StRobertBellarmine",
-            "StSylvesterIPope",
+            "StAdalbert",
             "StChristopherMagallanes",
-            "StAugustineZhaoRong"
+            "StAugustineZhaoRong",
+            "ChristmasWeekdayJan4",
+            "ChristmasWeekdayJan5",
+            "StVincentDeacon",
+            "OrdWeekday3Monday",
+            "OrdWeekday14Friday",
+            "OrdWeekday22Saturday",
+            "OrdWeekday28Thursday",
+            "OrdWeekday32Monday"
         ],
         "reinstated_events": [
             {
@@ -19886,11 +19463,9 @@
         "The liturgical event 'StVincentDeacon' has been moved to January 23rd since the year 2011 in the national calendar 'US', but this could not take place in the year 2022 since the new date January 23rd seems to be a Sunday or a liturgical event of greater rank.",
         "The optional memorial '<i>Saint Paul of the Cross, Priest</i>' is transferred from October 19th to October 20th as per the 2011 Roman Missal issued by the USCCB, to make room for '<i>Saint John Brebeuf (elevated to memorial)</i>': applicable to the year 2022.",
         "The grade of the optional memorial 'Saints John de Brébeuf and Isaac Jogues, Priests, and Companions, Martyrs' has been changed to 'Memorial' in the national calendar 'US' since the year 1970 (source unknown #handleNationalCalendarEvents), applicable to the year 2022.",
-        "The Memorial '[ USA ] Thanksgiving' coincides with another Memorial 'Saint Andrew Dũng-Lạc, Priest, and Companions, Martyrs' in the year 2022. They are both reduced in rank to optional memorials.",
-        "The optional memorial '[ USA ] Thanksgiving' has been added on <i>fourth thursday of november</i> since the year 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2022.",
         "The optional memorial '<i>Saint Camillus de Lellis, Priest</i>' is transferred from July 14th to July 18th as per the 2011 Roman Missal issued by the USCCB, to make room for '<i>Blessed Kateri Tekakwitha</i>': applicable to the year 2022.",
         "The optional memorial '<i>Saint Elizabeth of Portugal</i>' is transferred from July 4th to July 5th as per the 2011 Roman Missal issued by the USCCB, to make room for '<i>Independence Day</i>': applicable to the year 2022.",
-        "The Memorial '[ USA ] Day of Prayer for the Legal Protection of Unborn Children' has been added on January 22nd since the year 2011 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2022.",
+        "The weekday '<i>Monday of the 3rd Week of Advent</i>' is superseded by the FEAST '<i>[ USA ] Our Lady of Guadalupe</i>' in the year 2022.",
         "The Solemnity 'Saint Joseph Husband of the Blessed Virgin Mary' falls on Fourth Sunday of Lent in the year 2023, the celebration has been transferred to the following Monday (March 20th) as per the <a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1990/notitiae-26-(1990)/Notitiae-284-285-1990.pdf\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>.",
         "'18th Sunday of Ordinary Time' is superseded by the FEAST OF THE LORD 'The Transfiguration of the Lord' in the year 2023.",
         "'10th Sunday of Ordinary Time' is superseded by the <i>celebration with precedence over solemnities</i> 'Corpus Christi' in the year 2023.",
@@ -19976,10 +19551,18 @@
         "The optional memorial 'Saint Vincent, Deacon and Martyr' has been moved from January 22nd to January 23rd since the year 2011 in the national calendar 'US', applicable to the year 2023.",
         "The optional memorial '<i>Saint Paul of the Cross, Priest</i>' is transferred from October 19th to October 20th as per the 2011 Roman Missal issued by the USCCB, to make room for '<i>Saint John Brebeuf (elevated to memorial)</i>': applicable to the year 2023.",
         "The grade of the optional memorial 'Saints John de Brébeuf and Isaac Jogues, Priests, and Companions, Martyrs' has been changed to 'Memorial' in the national calendar 'US' since the year 1970 (source unknown #handleNationalCalendarEvents), applicable to the year 2023.",
-        "The Memorial '[ USA ] Thanksgiving' has been added on <i>fourth thursday of november</i> since the year 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2023.",
+        "The optional memorial '[ USA ] Thanksgiving' has been added on <i>fourth thursday of november</i> since the year 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2023.",
         "The optional memorial '<i>Saint Camillus de Lellis, Priest</i>' is transferred from July 14th to July 18th as per the 2011 Roman Missal issued by the USCCB, to make room for '<i>Blessed Kateri Tekakwitha</i>': applicable to the year 2023.",
         "The optional memorial '<i>Saint Elizabeth of Portugal</i>' is transferred from July 4th to July 5th as per the 2011 Roman Missal issued by the USCCB, to make room for '<i>Independence Day</i>': applicable to the year 2023.",
         "The liturgical event 'PrayerUnborn' has been moved from January 22nd to January 23rd due to conditional rules in the year 2023.",
-        "The Memorial '[ USA ] Day of Prayer for the Legal Protection of Unborn Children' has been added on January 23rd since the year 2011 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2023."
+        "The Memorial '[ USA ] Day of Prayer for the Legal Protection of Unborn Children' has been added on January 23rd since the year 2011 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2023.",
+        "The weekday '<i>Wednesday - Christmas Weekday</i>' is superseded by the Memorial '<i>[ US ] Saint Elizabeth Ann Seton, Religious</i>' in the year 2023.",
+        "The weekday '<i>Thursday - Christmas Weekday</i>' is superseded by the Memorial '<i>[ US ] Saint John Neumann, Bishop</i>' in the year 2023.",
+        "In the year 2023, the optional memorial '<i>Saint Vincent, Deacon and Martyr</i>' has been suppressed by the Memorial '<i>[ USA ] Day of Prayer for the Legal Protection of Unborn Children</i>', added on January 23rd since the year 2011 (unknown #createNewRegionalOrNationalLiturgicalEvent).",
+        "The weekday '<i>Monday of the 3rd Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ USA ] Day of Prayer for the Legal Protection of Unborn Children</i>' in the year 2023.",
+        "The weekday '<i>Friday of the 14th Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Blessed Kateri Tekakwitha, Virgin</i>' in the year 2023.",
+        "The weekday '<i>Saturday of the 22nd Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Saint Peter Claver, Priest</i>' in the year 2023.",
+        "The weekday '<i>Thursday of the 28th Week of Ordinary Time</i>' is superseded by the Memorial '<i>Saints John de Brébeuf and Isaac Jogues, Priests, and Companions, Martyrs</i>' in the year 2023.",
+        "The weekday '<i>Monday of the 32nd Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Saint Frances Xavier Cabrini, Virgin</i>' in the year 2023."
     ]
 }

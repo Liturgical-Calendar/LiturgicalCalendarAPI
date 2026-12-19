@@ -7322,97 +7322,6 @@
             "liturgical_season_lcl": "Uskrs"
         },
         {
-            "event_key": "EasterWeekday5Friday",
-            "name": "Petak Peta vazmenog tjedna",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bijela"
-            ],
-            "grade": 0,
-            "grade_lcl": "svagdan",
-            "grade_abbr": "sv",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-05-12T00:00:00+00:00",
-            "year": 2023,
-            "month": 5,
-            "month_short": "svi",
-            "month_long": "svibnja",
-            "day": 12,
-            "day_of_the_week_iso8601": 5,
-            "day_of_the_week_short": "pet",
-            "day_of_the_week_long": "petak",
-            "psalter_week": 1,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Uskrs"
-        },
-        {
-            "event_key": "StsNereusAchilleus",
-            "name": "Sveti Nerej i Ahil, mučenici",
-            "color": [
-                "red"
-            ],
-            "color_lcl": [
-                "crvena"
-            ],
-            "grade": 2,
-            "grade_lcl": "neobvezatni spomendan",
-            "grade_abbr": "sp",
-            "grade_display": null,
-            "common": [
-                "Martyrs:For Several Martyrs"
-            ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za više mučenika",
-            "type": "fixed",
-            "date": "2023-05-12T00:00:00+00:00",
-            "year": 2023,
-            "month": 5,
-            "month_short": "svi",
-            "month_long": "svibnja",
-            "day": 12,
-            "day_of_the_week_iso8601": 5,
-            "day_of_the_week_short": "pet",
-            "day_of_the_week_long": "petak",
-            "psalter_week": 1,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Uskrs"
-        },
-        {
-            "event_key": "StPancras",
-            "name": "Sveti Pankracije, mučenik",
-            "color": [
-                "red"
-            ],
-            "color_lcl": [
-                "crvena"
-            ],
-            "grade": 2,
-            "grade_lcl": "neobvezatni spomendan",
-            "grade_abbr": "sp",
-            "grade_display": null,
-            "common": [
-                "Martyrs:For One Martyr"
-            ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za jednog mučenika",
-            "type": "fixed",
-            "date": "2023-05-12T00:00:00+00:00",
-            "year": 2023,
-            "month": 5,
-            "month_short": "svi",
-            "month_long": "svibnja",
-            "day": 12,
-            "day_of_the_week_iso8601": 5,
-            "day_of_the_week_short": "pet",
-            "day_of_the_week_long": "petak",
-            "psalter_week": 1,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Uskrs"
-        },
-        {
             "event_key": "StLeopoldMandic",
             "name": "sveti Leopold Mandić, prezbiter",
             "color": [
@@ -10906,39 +10815,6 @@
             "liturgical_season_lcl": "Vrijeme kroz godinu"
         },
         {
-            "event_key": "StBridget_vigil",
-            "name": "sveta Brigita, redovnica, zaštitnica Europe Misa bdijenja",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bijela"
-            ],
-            "grade": 4,
-            "grade_lcl": "BLAGDAN",
-            "grade_abbr": "B",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Vlastiti",
-            "type": "fixed",
-            "date": "2023-07-22T00:00:00+00:00",
-            "year": 2023,
-            "month": 7,
-            "month_short": "srp",
-            "month_long": "srpnja",
-            "day": 22,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "sub",
-            "day_of_the_week_long": "subota",
-            "is_vigil_mass": true,
-            "is_vigil_for": "StBridget",
-            "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Vrijeme kroz godinu"
-        },
-        {
             "event_key": "OrdSunday16_vigil",
             "name": "Šesnaesta nedjelja «kroz godinu» Misa bdijenja",
             "color": [
@@ -10967,40 +10843,6 @@
             "is_vigil_mass": true,
             "is_vigil_for": "OrdSunday16",
             "psalter_week": 4,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Vrijeme kroz godinu"
-        },
-        {
-            "event_key": "StBridget",
-            "name": "sveta Brigita, redovnica, zaštitnica Europe",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bijela"
-            ],
-            "grade": 4,
-            "grade_lcl": "BLAGDAN",
-            "grade_abbr": "B",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Vlastiti",
-            "type": "fixed",
-            "date": "2023-07-23T00:00:00+00:00",
-            "year": 2023,
-            "month": 7,
-            "month_short": "srp",
-            "month_long": "srpnja",
-            "day": 23,
-            "day_of_the_week_iso8601": 7,
-            "day_of_the_week_short": "ned",
-            "day_of_the_week_long": "nedjelja",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
-            "has_vesper_ii": true,
-            "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Vrijeme kroz godinu"
         },
@@ -11845,36 +11687,6 @@
             "day_of_the_week_short": "uto",
             "day_of_the_week_long": "utorak",
             "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Vrijeme kroz godinu"
-        },
-        {
-            "event_key": "OrdWeekday18Wednesday",
-            "name": "Srijeda Osamnaesta tjedna kroz godinu",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "zelena"
-            ],
-            "grade": 0,
-            "grade_lcl": "svagdan",
-            "grade_abbr": "sv",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-08-09T00:00:00+00:00",
-            "year": 2023,
-            "month": 8,
-            "month_short": "kol",
-            "month_long": "kolovoza",
-            "day": 9,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "sri",
-            "day_of_the_week_long": "srijeda",
-            "liturgical_year": "GODINA I",
-            "psalter_week": 2,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Vrijeme kroz godinu"
         },
@@ -13251,36 +13063,6 @@
             "day_of_the_week_iso8601": 3,
             "day_of_the_week_short": "sri",
             "day_of_the_week_long": "srijeda",
-            "liturgical_year": "GODINA I",
-            "psalter_week": 2,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Vrijeme kroz godinu"
-        },
-        {
-            "event_key": "OrdWeekday22Thursday",
-            "name": "četvrtak Dvadeset druga tjedna kroz godinu",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "zelena"
-            ],
-            "grade": 0,
-            "grade_lcl": "svagdan",
-            "grade_abbr": "sv",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-09-07T00:00:00+00:00",
-            "year": 2023,
-            "month": 9,
-            "month_short": "ruj",
-            "month_long": "rujna",
-            "day": 7,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "čet",
-            "day_of_the_week_long": "četvrtak",
             "liturgical_year": "GODINA I",
             "psalter_week": 2,
             "liturgical_season": "ORDINARY_TIME",
@@ -16473,36 +16255,6 @@
             "liturgical_season_lcl": "Vrijeme kroz godinu"
         },
         {
-            "event_key": "OrdWeekday32Tuesday",
-            "name": "Utorak Trideset druga tjedna kroz godinu",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "zelena"
-            ],
-            "grade": 0,
-            "grade_lcl": "svagdan",
-            "grade_abbr": "sv",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2023-11-14T00:00:00+00:00",
-            "year": 2023,
-            "month": 11,
-            "month_short": "stu",
-            "month_long": "studenoga",
-            "day": 14,
-            "day_of_the_week_iso8601": 2,
-            "day_of_the_week_short": "uto",
-            "day_of_the_week_long": "utorak",
-            "liturgical_year": "GODINA I",
-            "psalter_week": 4,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Vrijeme kroz godinu"
-        },
-        {
             "event_key": "StNikolasTavelic",
             "name": "sveti Nikola Tavelić, prezbiter i mučenik",
             "color": [
@@ -18309,12 +18061,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StBridget",
-                "date": "2023-07-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StCatherineSiena",
                 "date": "2023-04-29T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18348,7 +18094,6 @@
             "StMaryMagdalene",
             "StBenedict",
             "StsCyrilMethodius",
-            "StBridget",
             "StCatherineSiena",
             "StEdithStein"
         ],
@@ -18750,66 +18495,6 @@
         ],
         "suppressed_events": [
             {
-                "event_key": "StThomasAp",
-                "date": "2022-07-03T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsBasilGreg",
-                "date": "2022-01-02T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsPaulMiki",
-                "date": "2022-02-06T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StStanislaus",
-                "date": "2023-04-11T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StPhilipNeri",
-                "date": "2022-05-26T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StBoniface",
-                "date": "2022-06-05T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StIgnatiusLoyola",
-                "date": "2022-07-31T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StPiusX",
-                "date": "2022-08-21T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAugustineHippo",
-                "date": "2022-08-28T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "GuardianAngels",
-                "date": "2022-10-02T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "AdventWeekday1Saturday",
                 "date": "2022-12-03T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18817,7 +18502,7 @@
             },
             {
                 "event_key": "AdventWeekday2Wednesday",
-                "date": "2023-12-13T00:00:00+00:00",
+                "date": "2022-12-07T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -18834,96 +18519,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StMaximilianKolbe",
-                "date": "2022-08-14T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StMartinPope",
-                "date": "2023-04-13T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAnselm",
-                "date": "2022-04-21T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StGeorge",
-                "date": "2023-04-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StFidelisSigmaringen",
-                "date": "2022-04-24T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJosephWorker",
-                "date": "2022-05-01T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StNorbert",
-                "date": "2022-06-06T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StRomuald",
-                "date": "2022-06-19T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StSixtusIIPope",
-                "date": "2022-08-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StCajetan",
-                "date": "2022-08-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StDenis",
-                "date": "2022-10-09T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJohnLeonardi",
-                "date": "2022-10-09T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StHedwig",
-                "date": "2022-10-16T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StMargaretAlacoque",
-                "date": "2022-10-16T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJohnCapistrano",
-                "date": "2022-10-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StJohnDamascene",
                 "date": "2022-12-04T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18932,24 +18527,6 @@
             {
                 "event_key": "StDamasusIPope",
                 "date": "2022-12-11T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAdalbert",
-                "date": "2023-04-23T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StRitaCascia",
-                "date": "2022-05-22T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StSharbelMakhluf",
-                "date": "2022-07-24T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -18974,6 +18551,12 @@
             {
                 "event_key": "StJohnBaptistDeLaSalle",
                 "date": "2023-04-07T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StStanislaus",
+                "date": "2023-04-11T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -19020,24 +18603,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StFrancisXavier",
-                "date": "2023-12-03T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AdventWeekday1Thursday",
-                "date": "2023-12-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "AdventWeekday2Thursday",
-                "date": "2023-12-14T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StVincentDeacon",
                 "date": "2023-01-22T00:00:00+00:00",
                 "timezone_type": 3,
@@ -19058,6 +18623,18 @@
             {
                 "event_key": "StVincentFerrer",
                 "date": "2023-04-05T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StMartinPope",
+                "date": "2023-04-13T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StGeorge",
+                "date": "2023-04-23T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -19104,8 +18681,8 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StSylvesterIPope",
-                "date": "2023-12-31T00:00:00+00:00",
+                "event_key": "StAdalbert",
+                "date": "2023-04-23T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -19120,47 +18697,56 @@
                 "date": "2023-07-09T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "StsNereusAchilleus",
+                "date": "2023-05-12T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StPancras",
+                "date": "2023-05-12T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday5Friday",
+                "date": "2023-05-12T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday18Wednesday",
+                "date": "2023-08-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday22Thursday",
+                "date": "2023-09-07T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday32Tuesday",
+                "date": "2023-11-14T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "suppressed_events_keys": [
-            "StThomasAp",
-            "StsBasilGreg",
-            "StsPaulMiki",
-            "StStanislaus",
-            "StPhilipNeri",
-            "StBoniface",
-            "StIgnatiusLoyola",
-            "StPiusX",
-            "StAugustineHippo",
-            "GuardianAngels",
             "AdventWeekday1Saturday",
             "AdventWeekday2Wednesday",
             "AdventWeekday3Tuesday",
             "AdventWeekday3Wednesday",
-            "StMaximilianKolbe",
-            "StMartinPope",
-            "StAnselm",
-            "StGeorge",
-            "StFidelisSigmaringen",
-            "StJosephWorker",
-            "StNorbert",
-            "StRomuald",
-            "StSixtusIIPope",
-            "StCajetan",
-            "StDenis",
-            "StJohnLeonardi",
-            "StHedwig",
-            "StMargaretAlacoque",
-            "StJohnCapistrano",
             "StJohnDamascene",
             "StDamasusIPope",
-            "StAdalbert",
-            "StRitaCascia",
-            "StSharbelMakhluf",
             "ChairStPeter",
             "StMatthiasAp",
             "StAgatha",
             "StJohnBaptistDeLaSalle",
+            "StStanislaus",
             "StBarnabasAp",
             "StBernardClairvaux",
             "StMonica",
@@ -19168,13 +18754,12 @@
             "StThereseChildJesus",
             "StTeresaJesus",
             "StJosaphat",
-            "StFrancisXavier",
-            "AdventWeekday1Thursday",
-            "AdventWeekday2Thursday",
             "StVincentDeacon",
             "StFrancisPaola",
             "StIsidore",
             "StVincentFerrer",
+            "StMartinPope",
+            "StGeorge",
             "StPiusV",
             "StJohnIPope",
             "OurLadyOfMountCarmel",
@@ -19182,9 +18767,15 @@
             "StPeterChrysologus",
             "StsPontianHippolytus",
             "StRobertBellarmine",
-            "StSylvesterIPope",
+            "StAdalbert",
             "StChristopherMagallanes",
-            "StAugustineZhaoRong"
+            "StAugustineZhaoRong",
+            "StsNereusAchilleus",
+            "StPancras",
+            "EasterWeekday5Friday",
+            "OrdWeekday18Wednesday",
+            "OrdWeekday22Thursday",
+            "OrdWeekday32Tuesday"
         ],
         "reinstated_events": [],
         "reinstated_events_keys": []
@@ -19276,18 +18867,7 @@
         "'<i>Sveta Terezija od Djeteta Isusa, djevica</i>' proglašena je Učiteljicom Crkve od godine 1998, primjenjivo za godinu 2022 (<a href=\"https://www.vatican.va/content/john-paul-ii/la/apost_letters/1997/documents/hf_jp-ii_apl_19101997_divini-amoris.html\" target=\"_blank\">Dekret Dikasterija za bogoštovlje i disciplinu sakramenata</a>).",
         "'<i>Sveti Irenej, biskup i mučenik</i>' je proglašen naučiteljem Crkve od godine 2022, što vrijedi za godinu 2022 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2022/01/21/0048/00099.html\" target=\"_blank\">Dekret Dikasterija za bogoštovlje i disciplinu sakramenata</a>).",
         "Did not find any Missals for region HR",
-        "neobvezatni spomendan 'blaženi Alojzije Stepinac, biskup i mučenik' nije dodan u kalendar na 10 veljače jer se sukobljava s postojećim liturgijskim događajem u godini 2022.",
-        "neobvezatni spomendan 'blažena Ozana Kotorska, djevica' dodan je 27 travnja od godine 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), primjenjivo na godinu 2022.",
-        "neobvezatni spomendan 'blaženi Ivan Merz' dodan je 10 svibnja od godine 2003 (unknown #createNewRegionalOrNationalLiturgicalEvent), primjenjivo na godinu 2022.",
-        "Spomendan 'sveti Leopold Mandić, prezbiter' dodan je 12 svibnja od godine 1983 (unknown #createNewRegionalOrNationalLiturgicalEvent), primjenjivo na godinu 2022.",
-        "neobvezatni spomendan 'blažena Marija od Propetog Isusa Petković, djevica' dodan je 9 srpnja od godine 2003 (unknown #createNewRegionalOrNationalLiturgicalEvent), primjenjivo na godinu 2022.",
-        "neobvezatni spomendan 'Blažena Djevica Marija Bistrička, Kraljica Hrvata' dodan je 13 srpnja od godine 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), primjenjivo na godinu 2022.",
-        "neobvezatni spomendan 'blaženi Augustin Kažotić, biskup' dodan je 3 kolovoza od godine 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), primjenjivo na godinu 2022.",
-        "neobvezatni spomendan 'blaženi Miroslav Bulešić, prezbiter i mučenik' nije dodan u kalendar na 24 kolovoza jer se sukobljava s postojećim liturgijskim događajem u godini 2022.",
-        "Spomendan 'sveti Marko Križevčanin, prezbiter i mučenik' dodan je 7 rujna od godine 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), primjenjivo na godinu 2022.",
         "Stupanj Spomendan 'Sveti Jeronim, prezbiter i crkveni naučitelj' promijenjen je u 'Spomendan' u nacionalnom kalendaru 'HR' od godine 1970 (source unknown #handleNationalCalendarEvents), primjenjivo na godinu 2022.",
-        "neobvezatni spomendan 'blaženi Gracija Kotorski, redovnik' dodan je 8 studenoga od godine 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), primjenjivo na godinu 2022.",
-        "Spomendan 'sveti Nikola Tavelić, prezbiter i mučenik' dodan je 14 studenoga od godine 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), primjenjivo na godinu 2022.",
         "Svetkovina 'Sveti Josip, zaručnik Blažene Djevice Marije' pada na Četvrta korizmena nedjelja u godini 2023, slavlje je premješteno na sljedeći ponedjeljak (20 ožujka) prema <a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1990/notitiae-26-(1990)/Notitiae-284-285-1990.pdf\" target=\"_blank\">Dekret Dikasterija za bogoštovlje i disciplinu sakramenata</a>.",
         "'Osamnaesta nedjelja «kroz godinu»' je zamijenjen s GOSPODNJI BLAGDAN 'Preobraženje Gospodinovo' u godini 2023.",
         "BLAGDAN 'Katedra svetog Petra apostola', dodan u Editio Typica 1970 Rimskog misala od godine 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolska konstitucija Missale Romanum</a>) i obično slavljen 22 veljače, ukida se <i>slavlje s prednošću nad svetkovinom</i> 'Pepelnica' u godini 2023.",
@@ -19368,7 +18948,7 @@
         "'<i>Sveta Katarina Sijenska, djevica</i>' proglašena je Učiteljicom Crkve od godine 1971, primjenjivo za godinu 2023 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_letters/documents/hf_p-vi_apl_19701004_mirabilis-in-ecclesia.html\" target=\"_blank\">Dekret Dikasterija za bogoštovlje i disciplinu sakramenata</a>).",
         "'<i>Sveti Irenej, biskup i mučenik</i>' je proglašen naučiteljem Crkve od godine 2022, što vrijedi za godinu 2023 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2022/01/21/0048/00099.html\" target=\"_blank\">Dekret Dikasterija za bogoštovlje i disciplinu sakramenata</a>).",
         "Did not find any Missals for region HR",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> BLAGDAN 'sveta Brigita, redovnica, zaštitnica Europe', obično slavljen 23 srpnja, ukinut je od Nedjelja 'Šesnaesta nedjelja «kroz godinu»' godine 2023, no budući da je uzdignut na razinu zaštitničke proslave za kalendar HR, ponovno je uspostavljen.",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> BLAGDAN 'sveta Brigita, redovnica, zaštitnica Europe', obično slavljen 23 srpnja, ukinut je od Nedjelja 'Šesnaesta nedjelja «kroz godinu»' godine 2023, iako bi bio uzdignut na razinu zaštitničke proslave za kalendar HR, nije ponovno uspostavljen.",
         "Spomendan 'blaženi Alojzije Stepinac, biskup i mučenik' poklapa se s drugim spomendanom 'Sveta Skolastika, djevica' godine 2023. Oba su spuštena u rang neobaveznih spomendana.",
         "neobvezatni spomendan 'blaženi Alojzije Stepinac, biskup i mučenik' dodan je 10 veljače od godine 1998 (unknown #createNewRegionalOrNationalLiturgicalEvent), primjenjivo na godinu 2023.",
         "neobvezatni spomendan 'blažena Ozana Kotorska, djevica' dodan je 27 travnja od godine 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), primjenjivo na godinu 2023.",
@@ -19381,6 +18961,12 @@
         "Spomendan 'sveti Marko Križevčanin, prezbiter i mučenik' dodan je 7 rujna od godine 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), primjenjivo na godinu 2023.",
         "Stupanj Spomendan 'Sveti Jeronim, prezbiter i crkveni naučitelj' promijenjen je u 'Spomendan' u nacionalnom kalendaru 'HR' od godine 1970 (source unknown #handleNationalCalendarEvents), primjenjivo na godinu 2023.",
         "neobvezatni spomendan 'blaženi Gracija Kotorski, redovnik' dodan je 8 studenoga od godine 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), primjenjivo na godinu 2023.",
-        "Spomendan 'sveti Nikola Tavelić, prezbiter i mučenik' dodan je 14 studenoga od godine 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), primjenjivo na godinu 2023."
+        "Spomendan 'sveti Nikola Tavelić, prezbiter i mučenik' dodan je 14 studenoga od godine 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), primjenjivo na godinu 2023.",
+        "Godine 2023, neobvezatni spomendan '<i>Sveti Nerej i Ahil, mučenici</i>' je ukinut od strane Spomendan '<i>sveti Leopold Mandić, prezbiter</i>', dodan 12 svibnja godine 1983 (unknown #createNewRegionalOrNationalLiturgicalEvent).",
+        "Godine 2023, neobvezatni spomendan '<i>Sveti Pankracije, mučenik</i>' je ukinut od strane Spomendan '<i>sveti Leopold Mandić, prezbiter</i>', dodan 12 svibnja godine 1983 (unknown #createNewRegionalOrNationalLiturgicalEvent).",
+        "svagdan '<i>Petak Peta vazmenog tjedna</i>' je zamijenjen s Spomendan '<i>sveti Leopold Mandić, prezbiter</i>' u godini 2023.",
+        "svagdan '<i>Srijeda Osamnaesta tjedna kroz godinu</i>' je zamijenjen s BLAGDAN '<i>sveta Terezija Benedikta od Križa, djevica i mučenica, zaštitnica Europe</i>' u godini 2023.",
+        "svagdan '<i>četvrtak Dvadeset druga tjedna kroz godinu</i>' je zamijenjen s Spomendan '<i>sveti Marko Križevčanin, prezbiter i mučenik</i>' u godini 2023.",
+        "svagdan '<i>Utorak Trideset druga tjedna kroz godinu</i>' je zamijenjen s Spomendan '<i>sveti Nikola Tavelić, prezbiter i mučenik</i>' u godini 2023."
     ]
 }

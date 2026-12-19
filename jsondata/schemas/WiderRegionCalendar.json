@@ -98,6 +98,10 @@
                 },
                 "name": {
                     "type": "string"
+                },
+                "only_where_applicable": {
+                    "type": "boolean",
+                    "description": "Celebrated only in the churches it concerns, such as the anniversary of the dedication of churches whose date is unknown, or an observance offered beside the celebration of the day, such as the Mass of a civic holiday (Thanksgiving Day, Remembrance Day): in either case shown in the calendar but takes no part in precedence."
                 }
             },
             "required": [

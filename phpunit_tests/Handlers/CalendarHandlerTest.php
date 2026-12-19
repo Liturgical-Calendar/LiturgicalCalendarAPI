@@ -286,12 +286,14 @@ final class CalendarHandlerTest extends AbstractHandlerTestCase
     /**
      * When January 22 falls on a Sunday (e.g. 2023), the National Day of
      * Prayer for the Unborn moves forward to January 23 (GIRM 373 US
-     * adaptation) and the optional memorial of St Vincent Deacon — suppressed
-     * by the Sunday on January 22 — is recreated on January 23 alongside it,
-     * as confirmed by the USCCB ordo for 2023. A hardcoded special case used
-     * to leave St Vincent out entirely in these years.
+     * adaptation). The optional memorial of St Vincent Deacon, suppressed by
+     * the Sunday on January 22, is recreated on January 23, and is then
+     * suppressed again by the Day of Prayer, an obligatory memorial. The USCCB
+     * Liturgical Calendar for 2023 prints the Day of Prayer as the celebration
+     * of the day, with the footnote: "One of the Optional Memorials for this
+     * day may be celebrated only within the Liturgy of the Hours."
      */
-    public function testMovedEventIsRecreatedAlongsideTransferredDayOfPrayer(): void
+    public function testStVincentIsSuppressedBesideTheTransferredDayOfPrayer(): void
     {
         $this->purgeEngineCache('json');
 
@@ -309,7 +311,10 @@ final class CalendarHandlerTest extends AbstractHandlerTestCase
         }
 
         self::assertSame('2023-01-23', $dates['PrayerUnborn'] ?? null, 'Day of Prayer must move to Jan 23 when Jan 22 is a Sunday');
-        self::assertSame('2023-01-23', $dates['StVincentDeacon'] ?? null, 'St Vincent must be recreated on Jan 23 alongside the Day of Prayer');
+        self::assertArrayNotHasKey('StVincentDeacon', $dates, 'St Vincent gives way to the Day of Prayer, an obligatory memorial');
+        self::assertIsArray($body['metadata']['suppressed_events'] ?? null);
+        $suppressed = array_column($body['metadata']['suppressed_events'], 'date', 'event_key');
+        self::assertSame('2023-01-23', substr((string) ( $suppressed['StVincentDeacon'] ?? '' ), 0, 10), 'St Vincent is recreated on Jan 23, then suppressed there');
     }
 
     /**

@@ -357,8 +357,15 @@ text instead — which is how a stale `locales` declaration surfaces.
 - `calendars/`: Regional calendar definitions
   - `nations/`: National calendars. `settings` holds the current settings; the optional `settings_history` gives the
     values some of them had before a liturgical year (`until_year`, exclusive), and each setting is looked up on its
-    own. Dioceses can have one too, for every setting except `eternal_high_priest` and `holydays_of_obligation`.
-    `assumption` and `all_saints` are optional: `SUNDAY_AFTER` puts the solemnity on the Sunday after its date.
+    own. Dioceses can have one too, for every setting except `eternal_high_priest`, `holydays_of_obligation` and
+    `impeded_solemnity_transfer`, which is national only. `assumption` and `all_saints` are optional: `SUNDAY_AFTER`
+    puts the solemnity on the Sunday after its date. `impeded_solemnity_transfer` is optional too: a proper solemnity
+    on a Sunday of Advent, Lent or Easter, other than Palm Sunday and Easter Sunday, moves to the Monday after
+    (`MONDAY_AFTER`, the default) or the Saturday before (`SATURDAY_BEFORE`), only when that day is free of the
+    celebrations of nn. 1–8 of the Table of Liturgical Days (no Sunday, nothing ranked Feast or higher). Otherwise, and
+    on any other impeded day (Palm Sunday, Easter Sunday, Holy Week, the Octave of Easter, another solemnity), the
+    solemnity is not added, and a message refers the case to the Bishops' Conference under GNLY n. 60, naming the
+    nearest free day before and after within the civil year (7 December 2025 is not moved: 8 December is impeded).
   - `dioceses/`: Diocesan calendars
   - `wider_regions/`: Layers shared by several national calendars (e.g. a continent, a language area). A region is
     identified by a lowercase kebab-case id (`europe`, `middle-east`) that names its folder. A national calendar

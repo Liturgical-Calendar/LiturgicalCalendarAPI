@@ -307,6 +307,38 @@
             "liturgical_season_lcl": "Adventstijd"
         },
         {
+            "event_key": "Advent2_vigil",
+            "name": "Tweede zondag van de advent Vigiliemis",
+            "color": [
+                "purple"
+            ],
+            "color_lcl": [
+                "paars"
+            ],
+            "grade": 7,
+            "grade_lcl": "viering met voorrang op hoogfeesten",
+            "grade_abbr": "S✝",
+            "grade_display": "",
+            "common": [],
+            "common_lcl": "",
+            "type": "mobile",
+            "date": "2024-12-07T00:00:00+00:00",
+            "year": 2024,
+            "month": 12,
+            "month_short": "dec",
+            "month_long": "december",
+            "day": 7,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "za",
+            "day_of_the_week_long": "zaterdag",
+            "liturgical_year": "JAAR C",
+            "is_vigil_mass": true,
+            "is_vigil_for": "Advent2",
+            "psalter_week": 2,
+            "liturgical_season": "ADVENT",
+            "liturgical_season_lcl": "Adventstijd"
+        },
+        {
             "event_key": "roermo_nl_OnbevlekteOntvangenisvandeHeiligeMaagdMariaPatroonsfeestvanhetbisdom_vigil",
             "name": "[ Roermond ] [ Roermond ] Onbevlekte Ontvangenis van de Heilige Maagd Maria, Patroonsfeest van het bisdom Vigiliemis",
             "color": [
@@ -337,38 +369,6 @@
             "is_vigil_mass": true,
             "is_vigil_for": "roermo_nl_OnbevlekteOntvangenisvandeHeiligeMaagdMariaPatroonsfeestvanhetbisdom",
             "psalter_week": 0,
-            "liturgical_season": "ADVENT",
-            "liturgical_season_lcl": "Adventstijd"
-        },
-        {
-            "event_key": "Advent2_vigil",
-            "name": "Tweede zondag van de advent Vigiliemis",
-            "color": [
-                "purple"
-            ],
-            "color_lcl": [
-                "paars"
-            ],
-            "grade": 7,
-            "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
-            "grade_display": "",
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2024-12-07T00:00:00+00:00",
-            "year": 2024,
-            "month": 12,
-            "month_short": "dec",
-            "month_long": "december",
-            "day": 7,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "za",
-            "day_of_the_week_long": "zaterdag",
-            "liturgical_year": "JAAR C",
-            "is_vigil_mass": true,
-            "is_vigil_for": "Advent2",
-            "psalter_week": 2,
             "liturgical_season": "ADVENT",
             "liturgical_season_lcl": "Adventstijd"
         },
@@ -8534,35 +8534,6 @@
             "liturgical_season_lcl": "Pasen"
         },
         {
-            "event_key": "EasterWeekday7Wednesday",
-            "name": "Woensdag van de Zevende week van Pasen",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "wit"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekdag",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-06-04T00:00:00+00:00",
-            "year": 2025,
-            "month": 6,
-            "month_short": "jun",
-            "month_long": "juni",
-            "day": 4,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "wo",
-            "day_of_the_week_long": "woensdag",
-            "psalter_week": 3,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Pasen"
-        },
-        {
             "event_key": "HLidwina",
             "name": "H. Lidwina, maagd",
             "color": [
@@ -10187,36 +10158,6 @@
             "liturgical_season_lcl": "Gewone tijd"
         },
         {
-            "event_key": "OrdWeekday14Wednesday",
-            "name": "Woensdag in de Veertiende week door het jaar",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "groen"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekdag",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-07-09T00:00:00+00:00",
-            "year": 2025,
-            "month": 7,
-            "month_short": "jul",
-            "month_long": "juli",
-            "day": 9,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "wo",
-            "day_of_the_week_long": "woensdag",
-            "liturgical_year": "JAAR I",
-            "psalter_week": 2,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
-        },
-        {
             "event_key": "MartelarenGorcum",
             "name": "HH. Martelaren van Gorcum",
             "color": [
@@ -10865,36 +10806,6 @@
             "day_of_the_week_short": "di",
             "day_of_the_week_long": "dinsdag",
             "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
-        },
-        {
-            "event_key": "OrdWeekday16Wednesday",
-            "name": "Woensdag in de Zestiende week door het jaar",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "groen"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekdag",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-07-23T00:00:00+00:00",
-            "year": 2025,
-            "month": 7,
-            "month_short": "jul",
-            "month_long": "juli",
-            "day": 23,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "wo",
-            "day_of_the_week_long": "woensdag",
-            "liturgical_year": "JAAR I",
-            "psalter_week": 4,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Gewone tijd"
         },
@@ -11738,36 +11649,6 @@
             "day_of_the_week_short": "vr",
             "day_of_the_week_long": "vrijdag",
             "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
-        },
-        {
-            "event_key": "OrdWeekday18Saturday",
-            "name": "Zaterdag in de Achttiende week door het jaar",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "groen"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekdag",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-08-09T00:00:00+00:00",
-            "year": 2025,
-            "month": 8,
-            "month_short": "aug",
-            "month_long": "augustus",
-            "day": 9,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "za",
-            "day_of_the_week_long": "zaterdag",
-            "liturgical_year": "JAAR I",
-            "psalter_week": 2,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Gewone tijd"
         },
@@ -15620,7 +15501,8 @@
             "is_vigil_for": "VerjaardagWijdingKerken",
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
+            "liturgical_season_lcl": "Gewone tijd",
+            "only_where_applicable": true
         },
         {
             "event_key": "OrdWeekday29Saturday",
@@ -15648,6 +15530,37 @@
             "day_of_the_week_short": "za",
             "day_of_the_week_long": "zaterdag",
             "liturgical_year": "JAAR I",
+            "psalter_week": 1,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Gewone tijd"
+        },
+        {
+            "event_key": "SatMemBVM17",
+            "name": "Maria op zaterdag",
+            "color": [
+                "white"
+            ],
+            "color_lcl": [
+                "wit"
+            ],
+            "grade": 2,
+            "grade_lcl": "vrije gedachtenis",
+            "grade_abbr": "m",
+            "grade_display": null,
+            "common": [
+                "Blessed Virgin Mary"
+            ],
+            "common_lcl": "Gemeenschappelijke voor de H. Maagd Maria",
+            "type": "mobile",
+            "date": "2025-10-25T00:00:00+00:00",
+            "year": 2025,
+            "month": 10,
+            "month_short": "okt",
+            "month_long": "oktober",
+            "day": 25,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "za",
+            "day_of_the_week_long": "zaterdag",
             "psalter_week": 1,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Gewone tijd"
@@ -15684,7 +15597,8 @@
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
+            "liturgical_season_lcl": "Gewone tijd",
+            "only_where_applicable": true
         },
         {
             "event_key": "OrdSunday30_vigil",
@@ -16189,36 +16103,6 @@
             "liturgical_season_lcl": "Gewone tijd"
         },
         {
-            "event_key": "OrdWeekday31Thursday",
-            "name": "Donderdag in de Een­en­dertigste week door het jaar",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "groen"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekdag",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-11-06T00:00:00+00:00",
-            "year": 2025,
-            "month": 11,
-            "month_short": "nov",
-            "month_long": "november",
-            "day": 6,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "do",
-            "day_of_the_week_long": "donderdag",
-            "liturgical_year": "JAAR I",
-            "psalter_week": 3,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
-        },
-        {
             "event_key": "Verkondigers",
             "name": "Alle HH. Verkondigers van het geloof in onze streken",
             "color": [
@@ -16279,36 +16163,6 @@
             "is_vigil_mass": true,
             "is_vigil_for": "Willibrord",
             "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
-        },
-        {
-            "event_key": "OrdWeekday31Friday",
-            "name": "Vrijdag in de Een­en­dertigste week door het jaar",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "groen"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekdag",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-11-07T00:00:00+00:00",
-            "year": 2025,
-            "month": 11,
-            "month_short": "nov",
-            "month_long": "november",
-            "day": 7,
-            "day_of_the_week_iso8601": 5,
-            "day_of_the_week_short": "vr",
-            "day_of_the_week_long": "vrijdag",
-            "liturgical_year": "JAAR I",
-            "psalter_week": 3,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Gewone tijd"
         },
@@ -16377,7 +16231,7 @@
             "liturgical_season_lcl": "Gewone tijd"
         },
         {
-            "event_key": "SatMemBVM17",
+            "event_key": "SatMemBVM18",
             "name": "Maria op zaterdag",
             "color": [
                 "white"
@@ -16692,7 +16546,7 @@
             "liturgical_season_lcl": "Gewone tijd"
         },
         {
-            "event_key": "SatMemBVM18",
+            "event_key": "SatMemBVM19",
             "name": "Maria op zaterdag",
             "color": [
                 "white"
@@ -17316,7 +17170,7 @@
             "liturgical_season_lcl": "Gewone tijd"
         },
         {
-            "event_key": "SatMemBVM19",
+            "event_key": "SatMemBVM20",
             "name": "Maria op zaterdag",
             "color": [
                 "white"
@@ -17771,12 +17625,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "VerjaardagWijdingKerken",
-                "date": "2025-10-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "Willibrord",
                 "date": "2025-11-07T00:00:00+00:00",
                 "timezone_type": 3,
@@ -17833,7 +17681,6 @@
             "Assumption",
             "AllSaints",
             "AllSouls",
-            "VerjaardagWijdingKerken",
             "Willibrord"
         ],
         "feasts_lord": [
@@ -18662,78 +18509,6 @@
         ],
         "suppressed_events": [
             {
-                "event_key": "NativityVirginMary",
-                "date": "2024-09-08T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsArchangels",
-                "date": "2024-09-29T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAgnes",
-                "date": "2024-01-21T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StThomasAquinas",
-                "date": "2024-01-28T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsCyrilMethodius",
-                "date": "2024-02-14T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJohnBaptistDeLaSalle",
-                "date": "2024-04-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StPhilipNeri",
-                "date": "2024-05-26T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJeanVianney",
-                "date": "2024-08-04T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StClare",
-                "date": "2024-08-11T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "OurLadyOfSorrows",
-                "date": "2024-09-15T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StLeoGreat",
-                "date": "2024-11-10T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StElizabethHungary",
-                "date": "2024-11-17T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "AdventWeekday1Tuesday",
                 "date": "2024-12-03T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18753,133 +18528,7 @@
             },
             {
                 "event_key": "AdventWeekday2Saturday",
-                "date": "2025-12-13T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAndrewDungLac",
-                "date": "2024-11-24T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StRayPenyafort",
-                "date": "2024-01-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "OurLadyOfLourdes",
-                "date": "2024-02-11T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StPatrick",
-                "date": "2024-03-17T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StFrancisPaola",
-                "date": "2024-04-02T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StIsidore",
-                "date": "2024-04-04T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StVincentFerrer",
-                "date": "2024-04-05T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAnselm",
-                "date": "2025-04-21T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StPeterChanel",
-                "date": "2024-04-28T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsNereusAchilleus",
-                "date": "2024-05-12T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StPancras",
-                "date": "2024-05-12T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StBernardineSiena",
-                "date": "2024-05-20T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StsMarcellinusPeter",
-                "date": "2024-06-02T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StEphrem",
-                "date": "2025-06-09T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "FirstMartyrsRome",
-                "date": "2024-06-30T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StCamillusDeLellis",
-                "date": "2024-07-14T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StLawrenceBrindisi",
-                "date": "2024-07-21T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StLouis",
-                "date": "2024-08-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJosephCalasanz",
-                "date": "2024-08-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StBruno",
-                "date": "2024-10-06T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StMartinPorres",
-                "date": "2024-11-03T00:00:00+00:00",
+                "date": "2024-12-14T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -18890,20 +18539,8 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StLouisGrignionMontfort",
-                "date": "2024-04-28T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "JuanDiego",
                 "date": "2024-12-09T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAugustineZhaoRong",
-                "date": "2025-07-09T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -18932,18 +18569,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StAndrewAp",
-                "date": "2025-11-30T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "HolyInnocents",
-                "date": "2025-12-28T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StsTimothyTitus",
                 "date": "2025-01-26T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18962,24 +18587,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "AdventWeekday1Wednesday",
-                "date": "2025-12-03T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StAmbrose",
-                "date": "2025-12-07T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "StJohnCross",
-                "date": "2025-12-14T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StFrancesRome",
                 "date": "2025-03-09T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18994,6 +18601,12 @@
             {
                 "event_key": "StMartinPope",
                 "date": "2025-04-13T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StAnselm",
+                "date": "2025-04-21T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -19030,6 +18643,12 @@
             {
                 "event_key": "StMaryMagdalenePazzi",
                 "date": "2025-05-25T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StEphrem",
+                "date": "2025-06-09T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -19106,12 +18725,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StPeterCanisius",
-                "date": "2025-12-21T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StAdalbert",
                 "date": "2025-04-23T00:00:00+00:00",
                 "timezone_type": 3,
@@ -19128,71 +18741,75 @@
                 "date": "2025-09-28T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "EasterWeekday7Wednesday",
+                "date": "2025-06-04T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StAugustineZhaoRong",
+                "date": "2025-07-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday14Wednesday",
+                "date": "2025-07-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday16Wednesday",
+                "date": "2025-07-23T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday18Saturday",
+                "date": "2025-08-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday31Thursday",
+                "date": "2025-11-06T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday31Friday",
+                "date": "2025-11-07T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "suppressed_events_keys": [
-            "NativityVirginMary",
-            "StsArchangels",
-            "StAgnes",
-            "StThomasAquinas",
-            "StsCyrilMethodius",
-            "StJohnBaptistDeLaSalle",
-            "StPhilipNeri",
-            "StJeanVianney",
-            "StClare",
-            "OurLadyOfSorrows",
-            "StLeoGreat",
-            "StElizabethHungary",
             "AdventWeekday1Tuesday",
             "AdventWeekday1Saturday",
             "AdventWeekday2Friday",
             "AdventWeekday2Saturday",
-            "StAndrewDungLac",
-            "StRayPenyafort",
-            "OurLadyOfLourdes",
-            "StPatrick",
-            "StFrancisPaola",
-            "StIsidore",
-            "StVincentFerrer",
-            "StAnselm",
-            "StPeterChanel",
-            "StsNereusAchilleus",
-            "StPancras",
-            "StBernardineSiena",
-            "StsMarcellinusPeter",
-            "StEphrem",
-            "FirstMartyrsRome",
-            "StCamillusDeLellis",
-            "StLawrenceBrindisi",
-            "StLouis",
-            "StJosephCalasanz",
-            "StBruno",
-            "StMartinPorres",
             "StThomasBecket",
-            "StLouisGrignionMontfort",
             "JuanDiego",
-            "StAugustineZhaoRong",
             "StMarkEvangelist",
             "StLawrenceDeacon",
             "StBartholomewAp",
             "StMatthewEvangelist",
-            "StAndrewAp",
-            "HolyInnocents",
             "StsTimothyTitus",
             "StPolycarp",
             "StJustinMartyr",
-            "AdventWeekday1Wednesday",
-            "StAmbrose",
-            "StJohnCross",
             "StFrancesRome",
             "StTuribius",
             "StMartinPope",
+            "StAnselm",
             "StGeorge",
             "StFidelisSigmaringen",
             "StJohnIPope",
             "StBedeVenerable",
             "StGregoryVII",
             "StMaryMagdalenePazzi",
+            "StEphrem",
             "StPaulinusNola",
             "StsJohnFisherThomasMore",
             "StCyrilAlexandria",
@@ -19205,10 +18822,16 @@
             "StGertrudeGreat",
             "StClementIPope",
             "StColumban",
-            "StPeterCanisius",
             "StAdalbert",
             "StApollinaris",
-            "StsLawrenceRuiz"
+            "StsLawrenceRuiz",
+            "EasterWeekday7Wednesday",
+            "StAugustineZhaoRong",
+            "OrdWeekday14Wednesday",
+            "OrdWeekday16Wednesday",
+            "OrdWeekday18Saturday",
+            "OrdWeekday31Thursday",
+            "OrdWeekday31Friday"
         ],
         "reinstated_events": [],
         "reinstated_events_keys": [],
@@ -19311,13 +18934,6 @@
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> De FEEST 'HH. Cyrillus, monnik, en Methodius, bisschop, Patronen van Europa', die gewoonlijk op 14 februari wordt gevierd, werd in het jaar 2024 onderdrukt door de <i>viering met voorrang op hoogfeesten</i> 'Aswoensdag', en hoewel het zou worden verheven tot een patroonfeest voor de kalender NL, is het niet hersteld.",
         "De rang van de gedachtenis 'H. Petrus Canisius, priester en kerkleraar' is veranderd naar 'Gedachtenis' in de nationale kalender 'NL' sinds het jaar 1979 (source unknown #handleNationalCalendarEvents), van toepassing op het jaar 2024.",
         "De Gedachtenis 'H. Petrus Canisius, priester en kerkleraar' valt tussen 17 en 24 december, of tijdens het Octaaf van Kerstmis, of op de weekdagen van de veertigdagentijd in 2024, de rang is teruggebracht naar vrije gedachtenis.",
-        "De FEEST 'H. Lidwina, maagd' is toegevoegd op 4 juni vanaf 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent), van toepassing in het jaar 2024.",
-        "In het jaar 2024, de vrije gedachtenis '<i>HH. Augustinus Zhao Rong, priester, en gezellen, martelaren</i>' is vervangen door de FEEST '<i>HH. Martelaren van Gorcum</i>', toegevoegd op 9 juli vanaf het jaar 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent).",
-        "De FEEST 'HH. Martelaren van Gorcum' is toegevoegd op 9 juli vanaf 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent), van toepassing in het jaar 2024.",
-        "De Gedachtenis 'Z. Titus Brandsma, priester en martelaar' is toegevoegd op 27 juli vanaf 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent), van toepassing in het jaar 2024.",
-        "De HOOGFEEST 'Verjaardag van de Wijding van alle kerken waarvan de wijdingsdatum niet bekend is' is toegevoegd op 25 oktober vanaf 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent), van toepassing in het jaar 2024.",
-        "De FEEST 'Alle HH. Verkondigers van het geloof in onze streken' is toegevoegd op 6 november vanaf 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent), van toepassing in het jaar 2024.",
-        "De HOOGFEEST 'H. Willibrord, bisschop, verkondiger van ons geloof, patroon van de Nederlandse kerkprovincie' is toegevoegd op 7 november vanaf 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent), van toepassing in het jaar 2024.",
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> roermo_nl: De plechtigheid '<i>[ Roermond ] Onbevlekte Ontvangenis van de Heilige Maagd Maria, Patroonsfeest van het bisdom</i>', eigen aan de kalender van de Roermond en meestal gevierd op <b>8 december</b>, valt samen met de zondag of plechtigheid '<i>Tweede zondag van de advent</i>' in het jaar 2024! Moet hier iets aan gedaan worden?",
         "roermo_nl: Het feest vrije gedachtenis '<i>[ Roermond ] H. Hubertus, bisschop</i>', behorend tot de kalender van de Roermond en gewoonlijk gevierd op <b>3 november</b>, wordt onderdrukt door de Zondag <i>Eenendertigste zondag door het jaar</i> in het jaar 2024.",
         "In 2012 verleende paus Benedictus XVI de bevoegdheid aan de bisschoppelijke conferenties om het feest van Onze Heer Jezus Christus, de Eeuwige Hogepriester, in hun eigen liturgische kalenders in te voegen op de donderdag na Pinksteren: van toepassing op de kalender 'NL' in het jaar '2025' (<a href=\"https://notitiae.ipsissima-verba.org/pdf/notitiae-2012-335-368.pdf\" target=\"_blank\">notitiae-2012-335-368.pdf</a>).",
@@ -19419,12 +19035,18 @@
         "Een sanctorale data bestand voor Romeins Missaal ed. 1978 goedgekeurd door de Nederlandse bisschoppenconferentie is niet gevonden",
         "De graad van de viering 'StPeterCanisius' is veranderd naar 'Gedachtenis' in de nationale kalender 'NL' sinds het jaar 1979 (source unknown #handleNationalCalendarEvents), maar kon niet worden toegepast op het jaar 2025 omdat de viering niet werd gevonden.",
         "De FEEST 'H. Lidwina, maagd' is toegevoegd op 4 juni vanaf 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent), van toepassing in het jaar 2025.",
-        "In het jaar 2025, de vrije gedachtenis '<i>HH. Augustinus Zhao Rong, priester, en gezellen, martelaren</i>' is vervangen door de FEEST '<i>HH. Martelaren van Gorcum</i>', toegevoegd op 9 juli vanaf het jaar 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent).",
         "De FEEST 'HH. Martelaren van Gorcum' is toegevoegd op 9 juli vanaf 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent), van toepassing in het jaar 2025.",
         "De Gedachtenis 'Z. Titus Brandsma, priester en martelaar' is niet toegevoegd aan de kalender op 27 juli omdat het conflicteert met een bestaand liturgisch evenement in het jaar 2025.",
         "De HOOGFEEST 'Verjaardag van de Wijding van alle kerken waarvan de wijdingsdatum niet bekend is' is toegevoegd op 25 oktober vanaf 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent), van toepassing in het jaar 2025.",
         "De FEEST 'Alle HH. Verkondigers van het geloof in onze streken' is toegevoegd op 6 november vanaf 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent), van toepassing in het jaar 2025.",
         "De HOOGFEEST 'H. Willibrord, bisschop, verkondiger van ons geloof, patroon van de Nederlandse kerkprovincie' is toegevoegd op 7 november vanaf 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent), van toepassing in het jaar 2025.",
+        "De weekdag '<i>Woensdag van de Zevende week van Pasen</i>' wordt in het jaar 2025 vervangen door de FEEST '<i>H. Lidwina, maagd</i>'.",
+        "In het jaar 2025, de vrije gedachtenis '<i>HH. Augustinus Zhao Rong, priester, en gezellen, martelaren</i>' is vervangen door de FEEST '<i>HH. Martelaren van Gorcum</i>', toegevoegd op 9 juli vanaf het jaar 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent).",
+        "De weekdag '<i>Woensdag in de Veertiende week door het jaar</i>' wordt in het jaar 2025 vervangen door de FEEST '<i>HH. Martelaren van Gorcum</i>'.",
+        "De weekdag '<i>Woensdag in de Zestiende week door het jaar</i>' wordt in het jaar 2025 vervangen door de FEEST '<i>H. Birgitta, kloosterlinge, patrones van Europa</i>'.",
+        "De weekdag '<i>Zaterdag in de Achttiende week door het jaar</i>' wordt in het jaar 2025 vervangen door de FEEST '<i>H. Teresia Benedicta van het Kruis, maagd en martelares, patrones van Europa</i>'.",
+        "De weekdag '<i>Donderdag in de Een­en­dertigste week door het jaar</i>' wordt in het jaar 2025 vervangen door de FEEST '<i>Alle HH. Verkondigers van het geloof in onze streken</i>'.",
+        "De weekdag '<i>Vrijdag in de Een­en­dertigste week door het jaar</i>' wordt in het jaar 2025 vervangen door de HOOGFEEST '<i>H. Willibrord, bisschop, verkondiger van ons geloof, patroon van de Nederlandse kerkprovincie</i>'.",
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> roermo_nl: De plechtigheid '<i>Onbevlekte Ontvangenis van de Heilige Maagd Maria, Patroonsfeest van het bisdom</i>', eigen aan de kalender van de Roermond en meestal gevierd op <b>8 december</b>, valt samen met de zondag of plechtigheid '<i>Onbevlekte Ontvangenis van de heilige Maagd Maria</i>' in het jaar 2025! Moet hier iets aan gedaan worden?",
         "roermo_nl: Het feest vrije gedachtenis '<i>H. Gerlach, kluizenaar</i>', behorend tot de kalender van de Roermond en gewoonlijk gevierd op <b>5 januari</b>, wordt onderdrukt door de <i>viering met voorrang op hoogfeesten</i> <i>Openbaring des Heren</i> in het jaar 2025.",
         "roermo_nl: Het feest vrije gedachtenis '<i>H. Karel van Sint Andries (Karel Houben), priester</i>', behorend tot de kalender van de Roermond en gewoonlijk gevierd op <b>5 januari</b>, wordt onderdrukt door de <i>viering met voorrang op hoogfeesten</i> <i>Openbaring des Heren</i> in het jaar 2025."
