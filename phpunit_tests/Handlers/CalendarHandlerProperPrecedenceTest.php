@@ -205,7 +205,8 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             static fn (string $key): bool => !str_ends_with($key, '_vigil')
         )));
         self::assertArrayNotHasKey('MartelarenGorcum', $calendar['events']);
-        self::assertSomeMessageContains($calendar['messages'], 'is omitted in the year 2023', 'Sunday');
+        // The calendar of the Netherlands speaks Dutch: "is omitted in the year 2023, because it falls on the Sunday"
+        self::assertSomeMessageContains($calendar['messages'], 'In het jaar 2023 vervalt de viering van', 'Gorcum', 'omdat die samenvalt met de zondag');
         // The calendar of the Netherlands speaks Dutch: a Feast that is omitted is not said to have been added
         self::assertNoMessageContains($calendar['messages'], 'Gorcum', 'is toegevoegd op', 'in het jaar 2023');
     }
@@ -422,7 +423,8 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         self::assertSame(LitGrade::SOLEMNITY->value, $calendar['events']['Willibrord']['grade']);
         self::assertArrayNotHasKey('OrdSunday32', $calendar['events']);
         self::assertContains('OrdSunday32', $calendar['suppressed']);
-        self::assertSomeMessageContains($calendar['messages'], 'The Sunday', 'is replaced by the', 'Willibrord', '2027');
+        // The calendar of the Netherlands speaks Dutch: "the Sunday … is replaced by the Solemnity … in the year 2027"
+        self::assertSomeMessageContains($calendar['messages'], 'In het jaar 2027 wordt de zondag', 'vervangen door', 'Willibrord');
     }
 
     /** Rule 2 (#1155): a national Solemnity on a Feast of the Lord of the General Roman Calendar replaces it. */
