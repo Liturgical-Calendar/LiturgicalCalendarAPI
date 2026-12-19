@@ -10,9 +10,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-19 00:35+0000\n"
-"PO-Revision-Date: 2026-12-17 08:46+0000\n"
+"PO-Revision-Date: 2026-12-19 03:49+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Portuguese <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/pt/>\n"
@@ -1338,9 +1338,8 @@ msgstr ""
 "'%3$s' no ano %4$d! Algo precisa ser feito sobre isso?"
 
 #: src/Handlers/CalendarHandler.php:4388
-#, fuzzy
 msgid "the preceding Saturday"
-msgstr "o sábado anterior ao Domingo de Ramos"
+msgstr "o sábado anterior"
 
 #. translators:
 #.  1. Name of the impeded Solemnity
@@ -1358,6 +1357,11 @@ msgid ""
 "the Table of Liturgical Days (%4$s or %5$s); the Bishops' Conference or the "
 "diocesan Bishop determines which."
 msgstr ""
+"A Solenidade '%1$s' cai em '%2$s' no ano %3$d. Pelas Normas Gerais para o "
+"Ano Litúrgico e o Calendário, n. 60, uma solenidade impedida é transferida "
+"para o dia mais próximo livre das celebrações indicadas nos nn. 1–8 da "
+"Tabela dos Dias Litúrgicos (%4$s ou %5$s); a Conferência dos Bispos ou o "
+"Bispo diocesano determina qual."
 
 #: src/Handlers/CalendarHandler.php:4523
 #, php-format
@@ -1564,13 +1568,11 @@ msgstr "Não foi possível encontrar um arquivo de dados sanctorale para %s"
 #.  4. Name of the Sunday
 #.
 #: src/Handlers/CalendarHandler.php:5123
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "The %1$s '%2$s' is omitted in the year %3$d, because it falls on the Sunday "
 "'%4$s'."
-msgstr ""
-"O %1$s '%2$s' não foi adicionado ao calendário em %3$s porque conflita com "
-"um evento litúrgico existente no ano %4$d."
+msgstr "A %1$s '%2$s' é omitida no ano %3$d, porque cai no domingo '%4$s'."
 
 #. translators:
 #.  1. Grade or rank of the omitted liturgical event
@@ -1580,13 +1582,11 @@ msgstr ""
 #.  5. Name of the Feast of the Lord
 #.
 #: src/Handlers/CalendarHandler.php:5138
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "The %1$s '%2$s' is omitted in the year %3$d, because it falls on the %4$s "
 "'%5$s'."
-msgstr ""
-"O %1$s '%2$s' foi elevado ao grau de %3$s desde o ano %4$d, aplicável ao ano "
-"%5$d (%6$s)."
+msgstr "A %1$s '%2$s' é omitida no ano %3$d, porque cai no %4$s '%5$s'."
 
 #. translators:
 #.  1. Name of the Sunday
@@ -1595,9 +1595,9 @@ msgstr ""
 #.  4. Requested calendar year
 #.
 #: src/Handlers/CalendarHandler.php:5155
-#, fuzzy, php-format
+#, php-format
 msgid "The Sunday '%1$s' is replaced by the %2$s '%3$s' in the year %4$d."
-msgstr "'%1$s' é substituído pelo %2$s '%3$s' no ano %4$d."
+msgstr "O domingo '%1$s' é substituído pelo %2$s '%3$s' no ano %4$d."
 
 #. translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. New liturgical event name, 4: Requested calendar year, 5. Old date, 6. New date
 #: src/Handlers/CalendarHandler.php:5348
