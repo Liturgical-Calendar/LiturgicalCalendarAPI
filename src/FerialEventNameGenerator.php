@@ -126,8 +126,8 @@ class FerialEventNameGenerator
      * LocaleConfigurator (#745) — which resets for Latin and pins the catalog for
      * translated locales, overriding any state a prior request left in this worker —
      * then binds the gettext text domain. Latin reads the Latin catalogue like any other
-     * language (#1223); Latin day names and ordinals are still emitted from hardcoded
-     * tables elsewhere in this class.
+     * language (#1223); Latin day names and ordinals are forms, taken from LatinUtils as
+     * in CalendarHandler.
      */
     private function initializeGettext(): void
     {

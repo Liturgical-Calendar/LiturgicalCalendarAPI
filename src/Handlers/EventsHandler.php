@@ -352,9 +352,9 @@ final class EventsHandler extends AbstractHandler
      *
      * The model receives the resolved `runtimeLocale`, not the raw request locale,
      * so that it matches what CalendarHandler::prepareL10N() hands to
-     * LiturgicalEvent::setLocale() (#749). It matters for Latin: the model branches
-     * on the strict primary-language form 'la', so the raw 'la_VA' would miss the
-     * Latin branch of the Masses for Various Needs commons.
+     * LiturgicalEvent::setLocale() (#749), so both derive their labels from the same
+     * locale. The labels themselves, Latin included, come from the gettext catalogue
+     * LocaleConfigurator selected.
      */
     private function setLocale(): void
     {

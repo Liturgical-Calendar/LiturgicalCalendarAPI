@@ -49,7 +49,7 @@ final class LitMassVariousNeedsLatinTest extends TestCase
             'IN_ANNIVERSARIIS_MATRIMONII_IN_L_ANNIVERSARIO'       => [LitMassVariousNeeds::IN_ANNIVERSARIIS_MATRIMONII_IN_L_ANNIVERSARIO, 'In anniversariis matrimonii: In L anniversario'],
             'PRO_FAMILIA'                                         => [LitMassVariousNeeds::PRO_FAMILIA, 'Pro familia'],
             'PRO_RELIGIOSIS'                                      => [LitMassVariousNeeds::PRO_RELIGIOSIS, 'Pro religiosis'],
-            'IN_XXV_VEL_L_ANNIVERSARIO_PROFESSIONIS_RELIGIOSAE'   => [LitMassVariousNeeds::IN_XXV_VEL_L_ANNIVERSARIO_PROFESSIONIS_RELIGIOSAE, 'In XXV vel L anniversario professionis religiosae'],
+            'IN_XXV_VEL_L_ANNIVERSARIO_PROFESSIONIS_RELIGIOSAE'   => [LitMassVariousNeeds::IN_XXV_VEL_L_ANNIVERSARIO_PROFESSIONIS_RELIGIOSAE, 'In XXV vel L anniversario professionis religiosæ'],
             'PRO_VOCATIONIBUS_AD_VITAM_RELIGIOSAM'                => [LitMassVariousNeeds::PRO_VOCATIONIBUS_AD_VITAM_RELIGIOSAM, 'Pro vocationibus ad vitam religiosam'],
             'PRO_CONCORDIA_FOVENDA'                               => [LitMassVariousNeeds::PRO_CONCORDIA_FOVENDA, 'Pro concordia fovenda'],
             'PRO_RECONCILIATIONE'                                 => [LitMassVariousNeeds::PRO_RECONCILIATIONE, 'Pro reconciliatione'],

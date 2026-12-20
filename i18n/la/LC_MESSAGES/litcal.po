@@ -426,7 +426,7 @@ msgstr "Pro religiosis"
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:176
 msgid "On the Twenty-Fifth or Fiftieth Anniversary of Religious Profession"
-msgstr "In XXV vel L anniversario professionis religiosae"
+msgstr "In XXV vel L anniversario professionis religiosæ"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:178
