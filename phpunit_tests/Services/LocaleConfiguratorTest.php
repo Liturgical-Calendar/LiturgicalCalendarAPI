@@ -169,7 +169,7 @@ final class LocaleConfiguratorTest extends TestCase
         fclose($pipes[2]);
         self::assertSame(0, proc_close($process), $stderr);
 
-        self::assertSame('Beatæ Mariæ Virginis', json_decode($stdout, true, 512, JSON_THROW_ON_ERROR));
+        self::assertSame('De Communi beatæ Mariæ Virginis', json_decode($stdout, true, 512, JSON_THROW_ON_ERROR));
     }
 
     private function bindCatalogue(): void

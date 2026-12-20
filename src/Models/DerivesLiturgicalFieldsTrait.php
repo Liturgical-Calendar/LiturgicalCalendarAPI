@@ -154,7 +154,7 @@ trait DerivesLiturgicalFieldsTrait
         $common = $this->common;
 
         if ($common instanceof LitCommons) {
-            $this->common_lcl = $common->fullTranslate(self::$locale);
+            $this->common_lcl = $common->fullTranslate();
             return;
         }
 

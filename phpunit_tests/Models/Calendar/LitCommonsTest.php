@@ -87,14 +87,14 @@ final class LitCommonsTest extends TestCase
         self::assertNotNull($commons);
         $this->useGettextLocale(LitLocale::LATIN_PRIMARY_LANGUAGE);
         // From the Latin catalogue, which Latin requests read since #1223.
-        self::assertSame('Proprium', $commons->fullTranslate(LitLocale::LATIN_PRIMARY_LANGUAGE));
+        self::assertSame('Proprium', $commons->fullTranslate());
     }
 
     public function testFullTranslateNoneReturnsEmptyString(): void
     {
         $commons = LitCommons::create([]);
         self::assertNotNull($commons);
-        self::assertSame('', $commons->fullTranslate(LitLocale::LATIN_PRIMARY_LANGUAGE));
+        self::assertSame('', $commons->fullTranslate());
     }
 
     public function testFullTranslateCommonBuildsFromTheCommonPhrase(): void
@@ -103,6 +103,6 @@ final class LitCommonsTest extends TestCase
         self::assertNotNull($commons);
         $this->useGettextLocale(LitLocale::LATIN_PRIMARY_LANGUAGE);
         // Missale Romanum (2002): "De Communi martyrum".
-        self::assertSame('De Communi martyrum', $commons->fullTranslate(LitLocale::LATIN_PRIMARY_LANGUAGE));
+        self::assertSame('De Communi martyrum', $commons->fullTranslate());
     }
 }

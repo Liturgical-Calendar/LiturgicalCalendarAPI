@@ -44,6 +44,21 @@ final class LitCommonTest extends TestCase
         self::assertSame('', LitCommon::NONE->translate());
     }
 
+    /**
+     * A general common's label is its whole phrase: a bare name ("Martyrs") is not printed anywhere, and offering it
+     * to translators would ask for a string the output never shows.
+     */
+    public function testAGeneralCommonTranslatesToItsWholePhrase(): void
+    {
+        foreach (LitCommon::COMMUNES_GENERALIS as $common) {
+            if (LitCommon::PROPRIO === $common) {
+                continue;
+            }
+            self::assertSame($common->fromTheCommon(), $common->translate(), $common->name);
+        }
+        self::assertSame('Proper', LitCommon::PROPRIO->translate());
+    }
+
     public function testEveryGeneralCommonButTheProperHasBothPhrases(): void
     {
         // Without a catalogue gettext returns the msgid: the wording of The Roman Missal (2011).

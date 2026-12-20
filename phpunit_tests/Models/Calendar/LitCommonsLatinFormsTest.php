@@ -45,7 +45,7 @@ final class LitCommonsLatinFormsTest extends TestCase
     {
         foreach ([LitLocale::LATIN_PRIMARY_LANGUAGE, LitLocale::LATIN] as $latin) {
             $this->useGettextLocale($latin);
-            self::assertSame(self::MARTYRS_OR_PASTORS, $this->multipleCommons()->fullTranslate($latin), "{$latin} (#865)");
+            self::assertSame(self::MARTYRS_OR_PASTORS, $this->multipleCommons()->fullTranslate(), "{$latin} (#865)");
         }
     }
 
@@ -56,6 +56,6 @@ final class LitCommonsLatinFormsTest extends TestCase
     public function testNonLatinLocaleIsNotRenderedInLatin(): void
     {
         $this->useGettextLocale('en_US');
-        self::assertSame('From the Common of Martyrs, or from the Common of Pastors', $this->multipleCommons()->fullTranslate('en_US'));
+        self::assertSame('From the Common of Martyrs, or from the Common of Pastors', $this->multipleCommons()->fullTranslate());
     }
 }

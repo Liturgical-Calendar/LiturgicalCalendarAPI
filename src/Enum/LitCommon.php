@@ -120,71 +120,65 @@ enum LitCommon: string
         return match ($this) {
             /**translators: context = from the Proper of the festivity (as opposed to a Common) */
             LitCommon::PROPRIO => _('Proper'),
-            /**translators: context = from the Common of the Dedication of a Church */
-            LitCommon::DEDICATIONIS_ECCLESIAE => _('Dedication of a Church'),
-            /**translators: context = from the Common of the Blessed Virgin Mary */
-            LitCommon::BEATAE_MARIAE_VIRGINIS => _('Blessed Virgin Mary'),
-            /**translators: context = from the Common of Martyrs */
-            LitCommon::MARTYRUM => _('Martyrs'),
-            /**translators: context = from the Common of Pastors */
-            LitCommon::PASTORUM => _('Pastors'),
-            /**translators: context = from the Common of Doctors */
-            LitCommon::DOCTORUM => _('Doctors'),
-            /**translators: context = from the Common of Virgins */
-            LitCommon::VIRGINUM => _('Virgins'),
-            /**translators: context = from the Common of Holy Men and Women */
-            LitCommon::SANCTORUM_ET_SANCTARUM => _('Holy Men and Women'),
-            /**translators: context = from the Common of Martyrs: For One Martyr */
+            // A general common reads as its whole phrase, which is translated in fromTheCommon().
+            LitCommon::DEDICATIONIS_ECCLESIAE,
+            LitCommon::BEATAE_MARIAE_VIRGINIS,
+            LitCommon::MARTYRUM,
+            LitCommon::PASTORUM,
+            LitCommon::DOCTORUM,
+            LitCommon::VIRGINUM,
+            LitCommon::SANCTORUM_ET_SANCTARUM => $this->fromTheCommon(),
+            /**translators: after "From the Common of Martyrs: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire") */
             LitCommon::PRO_UNO_MARTYRE => _('For One Martyr'),
-            /**translators: context = from the Common of Martyrs: For Several Martyrs */
+            /**translators: after "From the Common of Martyrs: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire") */
             LitCommon::PRO_PLURIBUS_MARTYRIBUS => _('For Several Martyrs'),
-            /**translators: context = from the Common of Martyrs: For Missionary Martyrs */
+            /**translators: after "From the Common of Martyrs: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire") */
             LitCommon::PRO_MISSIONARIIS_MARTYRIBUS => _('For Missionary Martyrs'),
-            /**translators: context = from the Common of Martyrs: For One Missionary Martyr */
+            /**translators: after "From the Common of Martyrs: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire") */
             LitCommon::PRO_UNO_MISSIONARIO_MARTYRE => _('For One Missionary Martyr'),
-            /**translators: context = from the Common of Martyrs: For Several Missionary Martyrs */
+            /**translators: after "From the Common of Martyrs: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire") */
             LitCommon::PRO_PLURIBUS_MISSIONARIIS_MARTYRIBUS => _('For Several Missionary Martyrs'),
-            /**translators: context = from the Common of Martyrs: For a Virgin Martyr */
+            /**translators: after "From the Common of Martyrs: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire") */
             LitCommon::PRO_VIRGINE_MARTYRE => _('For a Virgin Martyr'),
-            /**translators: context = from the Common of Martyrs: For a Holy Woman Martyr */
+            /**translators: after "From the Common of Martyrs: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire") */
             LitCommon::PRO_SANCTA_MULIERE_MARTYRE => _('For a Holy Woman Martyr'),
-            /**translators: context = from the Common of Pastors: For a Pope */
+            /**translators: after "From the Common of Pastors: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire") */
             LitCommon::PRO_PAPA => _('For a Pope'),
-            /**translators: context = from the Common of Pastors: For a Bishop */
+            /**translators: after "From the Common of Pastors: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire") */
             LitCommon::PRO_EPISCOPO => _('For a Bishop'),
-            /**translators: context = from the Common of Pastors: For One Pastor */
+            /**translators: after "From the Common of Pastors: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire") */
             LitCommon::PRO_UNO_PASTORE => _('For One Pastor'),
-            /**translators: context = from the Common of Pastors: For Several Pastors */
+            /**translators: after "From the Common of Pastors: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire") */
             LitCommon::PRO_PLURIBUS_PASTORIBUS => _('For Several Pastors'),
-            /**translators: context = from the Common of Pastors: For Founders of a Church */
+            /**translators: after "From the Common of Pastors: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire") */
             LitCommon::PRO_FUNDATORIBUS_ECCLESIARUM => _('For Founders of a Church'),
-            /**translators: context = from the Common of Pastors: For One Founder */
+            /**translators: after "From the Common of Pastors: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire") */
             LitCommon::PRO_UNO_FUNDATORE => _('For One Founder'),
-            /**translators: context = from the Common of Pastors: For Several Founders */
+            /**translators: after "From the Common of Pastors: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire") */
             LitCommon::PRO_PLURIBUS_FUNDATORIBUS => _('For Several Founders'),
-            /**translators: context = from the Common of Pastors: For Missionaries */
+            /**translators: after "From the Common of Pastors: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire") */
             LitCommon::PRO_MISSIONARIIS => _('For Missionaries'),
-            /**translators: context = from the Common of Virgins: For One Virgin */
+            /**translators: after "From the Common of Virgins: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire") */
             LitCommon::PRO_UNA_VIRGINE => _('For One Virgin'),
-            /**translators: context = from the Common of Virgins: For Several Virgins */
+            /**translators: after "From the Common of Virgins: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire") */
             LitCommon::PRO_PLURIBUS_VIRGINIBUS => _('For Several Virgins'),
-            /**translators: context = from the Common of Holy Men and Women: For Several Saints */
+            /**translators: after "From the Common of Holy Men and Women: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire") */
             LitCommon::PRO_PLURIBUS_SANCTIS => _('For Several Saints'),
-            /**translators: context = from the Common of Holy Men and Women: For One Saint */
+            /**translators: after "From the Common of Holy Men and Women: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire") */
             LitCommon::PRO_UNO_SANCTO => _('For One Saint'),
-            /**translators: context = from the Common of Holy Men and Women: For an Abbot */
+            /**translators: after "From the Common of Holy Men and Women: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire") */
             LitCommon::PRO_ABBATE => _('For an Abbot'),
-            /**translators: context = from the Common of Holy Men and Women: For a Monk */
+            /**translators: after "From the Common of Holy Men and Women: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire") */
             LitCommon::PRO_MONACHO => _('For a Monk'),
-            /**translators: context = from the Common of Holy Men and Women: For a Nun */
+            /**translators: after "From the Common of Holy Men and Women: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire") */
             LitCommon::PRO_MONIALI => _('For a Nun'),
             /**translators: after "From the Common of Holy Men and Women: ", as the Roman Missal in your language prints it. Its own context because the Mass for Religious shares the English, and a Missal may write the two differently (Latin and Italian lowercase this one). */
             LitCommon::PRO_RELIGIOSIS => pgettext('Common of Holy Men and Women', 'For Religious'),
-            /**translators: context = from the Common of Holy Men and Women: For Those Who Practiced Works of Mercy */
+            /**translators: after "From the Common of Holy Men and Women: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire") */
             LitCommon::PRO_IIS_QUI_OPERA_MISERICORDIAE_EXERCUERUNT => _('For Those Who Practiced Works of Mercy'),
-            /**translators: context = from the Common of Holy Men and Women: For Educators */
+            /**translators: after "From the Common of Holy Men and Women: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire") */
             LitCommon::PRO_EDUCATORIBUS => _('For Educators'),
-            /**translators: context = from the Common of Holy Men and Women: For Holy Women */
+            /**translators: after "From the Common of Holy Men and Women: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire") */
             LitCommon::PRO_SANCTIS_MULIERIBUS => _('For Holy Women'),
             LitCommon::NONE => LitCommon::NONE->value
         };

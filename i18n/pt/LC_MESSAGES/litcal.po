@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 18:59+0100\n"
+"POT-Creation-Date: 2026-12-20 19:12+0100\n"
 "PO-Revision-Date: 2026-12-20 13:44+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Portuguese <https://translate.johnromanodorazio.com/projects/"
@@ -63,239 +63,204 @@ msgstr "preto"
 msgid "Proper"
 msgstr "Próprio"
 
-#. translators: context = from the Common of the Dedication of a Church
-#: src/Enum/LitCommon.php:124
-msgid "Dedication of a Church"
-msgstr "Dedicação de uma Igreja"
-
-#. translators: context = from the Common of the Blessed Virgin Mary
-#: src/Enum/LitCommon.php:126
-msgid "Blessed Virgin Mary"
-msgstr "Bem-Aventurada Virgem Maria"
-
-#. translators: context = from the Common of Martyrs
-#: src/Enum/LitCommon.php:128
-msgid "Martyrs"
-msgstr "Mártires"
-
-#. translators: context = from the Common of Pastors
-#: src/Enum/LitCommon.php:130
-msgid "Pastors"
-msgstr "Pastores"
-
-#. translators: context = from the Common of Doctors
+#. translators: after "From the Common of Martyrs: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
 #: src/Enum/LitCommon.php:132
-msgid "Doctors"
-msgstr "Doutores"
-
-#. translators: context = from the Common of Virgins
-#: src/Enum/LitCommon.php:134
-msgid "Virgins"
-msgstr "Virgens"
-
-#. translators: context = from the Common of Holy Men and Women
-#: src/Enum/LitCommon.php:136
-msgid "Holy Men and Women"
-msgstr "Homens e Mulheres Santos"
-
-#. translators: context = from the Common of Martyrs: For One Martyr
-#: src/Enum/LitCommon.php:138
 msgid "For One Martyr"
 msgstr "Para um Mártir"
 
-#. translators: context = from the Common of Martyrs: For Several Martyrs
-#: src/Enum/LitCommon.php:140
+#. translators: after "From the Common of Martyrs: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
+#: src/Enum/LitCommon.php:134
 msgid "For Several Martyrs"
 msgstr "Para Vários Mártires"
 
-#. translators: context = from the Common of Martyrs: For Missionary Martyrs
-#: src/Enum/LitCommon.php:142
+#. translators: after "From the Common of Martyrs: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
+#: src/Enum/LitCommon.php:136
 msgid "For Missionary Martyrs"
 msgstr "Para Mártires Missionários"
 
-#. translators: context = from the Common of Martyrs: For One Missionary Martyr
-#: src/Enum/LitCommon.php:144
+#. translators: after "From the Common of Martyrs: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
+#: src/Enum/LitCommon.php:138
 msgid "For One Missionary Martyr"
 msgstr "Para Um Missionário Mártir"
 
-#. translators: context = from the Common of Martyrs: For Several Missionary Martyrs
-#: src/Enum/LitCommon.php:146
+#. translators: after "From the Common of Martyrs: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
+#: src/Enum/LitCommon.php:140
 msgid "For Several Missionary Martyrs"
 msgstr "Para Vários Mártires Missionários"
 
-#. translators: context = from the Common of Martyrs: For a Virgin Martyr
-#: src/Enum/LitCommon.php:148
+#. translators: after "From the Common of Martyrs: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
+#: src/Enum/LitCommon.php:142
 msgid "For a Virgin Martyr"
 msgstr "Para uma Virgem Mártir"
 
-#. translators: context = from the Common of Martyrs: For a Holy Woman Martyr
-#: src/Enum/LitCommon.php:150
+#. translators: after "From the Common of Martyrs: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
+#: src/Enum/LitCommon.php:144
 msgid "For a Holy Woman Martyr"
 msgstr "Para uma Santa Mártir"
 
-#. translators: context = from the Common of Pastors: For a Pope
-#: src/Enum/LitCommon.php:152
+#. translators: after "From the Common of Pastors: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
+#: src/Enum/LitCommon.php:146
 msgid "For a Pope"
 msgstr "Para um Papa"
 
-#. translators: context = from the Common of Pastors: For a Bishop
-#: src/Enum/LitCommon.php:154
+#. translators: after "From the Common of Pastors: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
+#: src/Enum/LitCommon.php:148
 msgid "For a Bishop"
 msgstr "Para um Bispo"
 
-#. translators: context = from the Common of Pastors: For One Pastor
-#: src/Enum/LitCommon.php:156
+#. translators: after "From the Common of Pastors: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
+#: src/Enum/LitCommon.php:150
 msgid "For One Pastor"
 msgstr "Para um Pastor"
 
-#. translators: context = from the Common of Pastors: For Several Pastors
-#: src/Enum/LitCommon.php:158
+#. translators: after "From the Common of Pastors: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
+#: src/Enum/LitCommon.php:152
 msgid "For Several Pastors"
 msgstr "Para Vários Pastores"
 
-#. translators: context = from the Common of Pastors: For Founders of a Church
-#: src/Enum/LitCommon.php:160
+#. translators: after "From the Common of Pastors: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
+#: src/Enum/LitCommon.php:154
 msgid "For Founders of a Church"
 msgstr "Para Fundadores de uma Igreja"
 
-#. translators: context = from the Common of Pastors: For One Founder
-#: src/Enum/LitCommon.php:162
+#. translators: after "From the Common of Pastors: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
+#: src/Enum/LitCommon.php:156
 msgid "For One Founder"
 msgstr "Para um Fundador"
 
-#. translators: context = from the Common of Pastors: For Several Founders
-#: src/Enum/LitCommon.php:164
+#. translators: after "From the Common of Pastors: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
+#: src/Enum/LitCommon.php:158
 msgid "For Several Founders"
 msgstr "Para Vários Fundadores"
 
-#. translators: context = from the Common of Pastors: For Missionaries
-#: src/Enum/LitCommon.php:166
+#. translators: after "From the Common of Pastors: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
+#: src/Enum/LitCommon.php:160
 msgid "For Missionaries"
 msgstr "Para Missionários"
 
-#. translators: context = from the Common of Virgins: For One Virgin
-#: src/Enum/LitCommon.php:168
+#. translators: after "From the Common of Virgins: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
+#: src/Enum/LitCommon.php:162
 msgid "For One Virgin"
 msgstr "Para uma Virgem"
 
-#. translators: context = from the Common of Virgins: For Several Virgins
-#: src/Enum/LitCommon.php:170
+#. translators: after "From the Common of Virgins: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
+#: src/Enum/LitCommon.php:164
 msgid "For Several Virgins"
 msgstr "Para Várias Virgens"
 
-#. translators: context = from the Common of Holy Men and Women: For Several Saints
-#: src/Enum/LitCommon.php:172
+#. translators: after "From the Common of Holy Men and Women: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
+#: src/Enum/LitCommon.php:166
 msgid "For Several Saints"
 msgstr "Para Vários Santos"
 
-#. translators: context = from the Common of Holy Men and Women: For One Saint
-#: src/Enum/LitCommon.php:174
+#. translators: after "From the Common of Holy Men and Women: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
+#: src/Enum/LitCommon.php:168
 msgid "For One Saint"
 msgstr "Para Um Santo"
 
-#. translators: context = from the Common of Holy Men and Women: For an Abbot
-#: src/Enum/LitCommon.php:176
+#. translators: after "From the Common of Holy Men and Women: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
+#: src/Enum/LitCommon.php:170
 msgid "For an Abbot"
 msgstr "Para um Abade"
 
-#. translators: context = from the Common of Holy Men and Women: For a Monk
-#: src/Enum/LitCommon.php:178
+#. translators: after "From the Common of Holy Men and Women: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
+#: src/Enum/LitCommon.php:172
 msgid "For a Monk"
 msgstr "Para um Monge"
 
-#. translators: context = from the Common of Holy Men and Women: For a Nun
-#: src/Enum/LitCommon.php:180
+#. translators: after "From the Common of Holy Men and Women: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
+#: src/Enum/LitCommon.php:174
 msgid "For a Nun"
 msgstr "Para uma Freira"
 
 #. translators: after "From the Common of Holy Men and Women: ", as the Roman Missal in your language prints it. Its own context because the Mass for Religious shares the English, and a Missal may write the two differently (Latin and Italian lowercase this one).
-#: src/Enum/LitCommon.php:182
+#: src/Enum/LitCommon.php:176
 msgctxt "Common of Holy Men and Women"
 msgid "For Religious"
 msgstr "Para Religiosos"
 
-#. translators: context = from the Common of Holy Men and Women: For Those Who Practiced Works of Mercy
-#: src/Enum/LitCommon.php:184
+#. translators: after "From the Common of Holy Men and Women: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
+#: src/Enum/LitCommon.php:178
 msgid "For Those Who Practiced Works of Mercy"
 msgstr "Para Aqueles que Praticaram Obras de Misericórdia"
 
-#. translators: context = from the Common of Holy Men and Women: For Educators
-#: src/Enum/LitCommon.php:186
+#. translators: after "From the Common of Holy Men and Women: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
+#: src/Enum/LitCommon.php:180
 msgid "For Educators"
 msgstr "Para Educadores"
 
-#. translators: context = from the Common of Holy Men and Women: For Holy Women
-#: src/Enum/LitCommon.php:188
+#. translators: after "From the Common of Holy Men and Women: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
+#: src/Enum/LitCommon.php:182
 msgid "For Holy Women"
 msgstr "Para Mulheres Santas"
 
 #. translators: introduces the texts of a Mass: copy the wording of the Roman Missal in your language
-#: src/Enum/LitCommon.php:205
+#: src/Enum/LitCommon.php:199
 msgid "From the Common of the Dedication of a Church"
 msgstr "Do Comum da Dedicação de uma Igreja"
 
 #. translators: introduces the texts of a Mass: copy the wording of the Roman Missal in your language
-#: src/Enum/LitCommon.php:207
+#: src/Enum/LitCommon.php:201
 msgid "From the Common of the Blessed Virgin Mary"
 msgstr "Do Comum da Bem-Aventurada Virgem Maria"
 
 #. translators: introduces the texts of a Mass: copy the wording of the Roman Missal in your language
-#: src/Enum/LitCommon.php:209
+#: src/Enum/LitCommon.php:203
 msgid "From the Common of Martyrs"
 msgstr "Do Comum de Mártires"
 
 #. translators: introduces the texts of a Mass: copy the wording of the Roman Missal in your language
-#: src/Enum/LitCommon.php:211
+#: src/Enum/LitCommon.php:205
 msgid "From the Common of Pastors"
 msgstr "Do Comum de Pastores"
 
 #. translators: introduces the texts of a Mass: copy the wording of the Roman Missal in your language
-#: src/Enum/LitCommon.php:213
+#: src/Enum/LitCommon.php:207
 msgid "From the Common of Doctors of the Church"
 msgstr "Do Comum de Doutores"
 
 #. translators: introduces the texts of a Mass: copy the wording of the Roman Missal in your language
-#: src/Enum/LitCommon.php:215
+#: src/Enum/LitCommon.php:209
 msgid "From the Common of Virgins"
 msgstr "Do Comum de Virgens"
 
 #. translators: introduces the texts of a Mass: copy the wording of the Roman Missal in your language
-#: src/Enum/LitCommon.php:217
+#: src/Enum/LitCommon.php:211
 msgid "From the Common of Holy Men and Women"
 msgstr "Do Comum de Homens e Mulheres Santos"
 
 #. translators: an alternative to the Common named before it, e.g. "From the Common of Martyrs: For a Virgin Martyr, or from the Common of the Dedication of a Church": copy the wording of the Roman Missal in your language
-#: src/Enum/LitCommon.php:233
+#: src/Enum/LitCommon.php:227
 msgid "or from the Common of the Dedication of a Church"
 msgstr "ou Do Comum da Dedicação de uma Igreja"
 
 #. translators: an alternative to the Common named before it, e.g. "From the Common of Virgins: For One Virgin, or from the Common of the Blessed Virgin Mary": copy the wording of the Roman Missal in your language
-#: src/Enum/LitCommon.php:235
+#: src/Enum/LitCommon.php:229
 msgid "or from the Common of the Blessed Virgin Mary"
 msgstr "ou Do Comum da Bem-Aventurada Virgem Maria"
 
 #. translators: an alternative to the Common named before it, e.g. "From the Common of Pastors: For a Bishop, or from the Common of Martyrs": copy the wording of the Roman Missal in your language
-#: src/Enum/LitCommon.php:237
+#: src/Enum/LitCommon.php:231
 msgid "or from the Common of Martyrs"
 msgstr "ou Do Comum de Mártires"
 
 #. translators: an alternative to the Common named before it, e.g. "From the Common of Martyrs: For One Martyr, or from the Common of Pastors": copy the wording of the Roman Missal in your language
-#: src/Enum/LitCommon.php:239
+#: src/Enum/LitCommon.php:233
 msgid "or from the Common of Pastors"
 msgstr "ou Do Comum de Pastores"
 
 #. translators: an alternative to the Common named before it, e.g. "From the Common of Pastors: For a Bishop, or from the Common of Doctors of the Church": copy the wording of the Roman Missal in your language
-#: src/Enum/LitCommon.php:241
+#: src/Enum/LitCommon.php:235
 msgid "or from the Common of Doctors of the Church"
 msgstr "ou Do Comum de Doutores"
 
 #. translators: an alternative to the Common named before it, e.g. "From the Common of Martyrs: For a Virgin Martyr, or from the Common of Virgins": copy the wording of the Roman Missal in your language
-#: src/Enum/LitCommon.php:243
+#: src/Enum/LitCommon.php:237
 msgid "or from the Common of Virgins"
 msgstr "ou Do Comum de Virgens"
 
 #. translators: an alternative to the Common named before it, e.g. "From the Common of Pastors: For One Pastor, or from the Common of Holy Men and Women": copy the wording of the Roman Missal in your language
-#: src/Enum/LitCommon.php:245
+#: src/Enum/LitCommon.php:239
 msgid "or from the Common of Holy Men and Women"
 msgstr "ou Do Comum de Homens e Mulheres Santos"
 
@@ -1805,7 +1770,7 @@ msgid "%s - Christmas Weekday"
 msgstr "%s - Dia de Semana do Natal"
 
 #. translators: between two alternative Commons, before "or from the Common of …"; a comma in the Roman Missal
-#: src/Models/Calendar/LitCommons.php:204
+#: src/Models/Calendar/LitCommons.php:202
 msgctxt "separator before an alternative Common"
 msgid ", "
 msgstr "; "
@@ -1919,6 +1884,27 @@ msgstr "ou"
 #: src/Models/Calendar/Temporale/RomanTemporale.php:202
 msgid "Divine Mercy Sunday"
 msgstr "Domingo da Divina Misericórdia"
+
+#~ msgid "Dedication of a Church"
+#~ msgstr "Dedicação de uma Igreja"
+
+#~ msgid "Blessed Virgin Mary"
+#~ msgstr "Bem-Aventurada Virgem Maria"
+
+#~ msgid "Martyrs"
+#~ msgstr "Mártires"
+
+#~ msgid "Pastors"
+#~ msgstr "Pastores"
+
+#~ msgid "Doctors"
+#~ msgstr "Doutores"
+
+#~ msgid "Virgins"
+#~ msgstr "Virgens"
+
+#~ msgid "Holy Men and Women"
+#~ msgstr "Homens e Mulheres Santos"
 
 #~ msgctxt "(SING_FEMM)"
 #~ msgid "of the"

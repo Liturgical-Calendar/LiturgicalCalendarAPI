@@ -33,7 +33,7 @@ final class LitCommonsPhrasesTest extends TestCase
     private function translateIn(string $locale, LitCommons $commons): string
     {
         $this->useGettextLocale($locale);
-        return $commons->fullTranslate($locale);
+        return $commons->fullTranslate();
     }
 
     /**
@@ -65,6 +65,16 @@ final class LitCommonsPhrasesTest extends TestCase
             'it, Holy Men and Women'    => ['it', ['Holy Men and Women:For Religious'], 'Dal Comune dei santi: per i religiosi'],
             'hr, one common'            => ['hr', ['Martyrs'], 'Iz zajedničkog obrasca za mučenike'],
             'hu, one common'            => ['hu', ['Martyrs'], 'A vértanúk közös miséiből'],
+            'hr, alternatives'          => [
+                'hr',
+                ['Martyrs:For a Virgin Martyr', 'Virgins:For One Virgin'],
+                'Iz zajedničkog obrasca za mučenike: Za djevicu mučenicu, ili iz zajedničkog obrasca za djevice: Za jednu djevicu',
+            ],
+            'hu, alternatives'          => [
+                'hu',
+                ['Martyrs:For a Virgin Martyr', 'Virgins:For One Virgin'],
+                'A vértanúk közös miséiből: Egy szűz vértanúért, vagy a szüzek közös miséiből: Egy szűzért',
+            ],
         ];
     }
 

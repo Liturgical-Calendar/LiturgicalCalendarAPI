@@ -87,8 +87,10 @@ left empty, and that the Latin special cases in the code shrink to what is genui
 
 - `LitCommon` gains one method returning the full phrase for each general common, with a translators' note:
   `_('From the Common of the Dedication of a Church')`, `_('From the Common of the Blessed Virgin Mary')`,
-  `_('From the Common of Martyrs')`, `_('From the Common of Pastors')`, `_('From the Common of Doctors')`,
-  `_('From the Common of Virgins')`, `_('From the Common of Holy Men and Women')`. English output is unchanged.
+  `_('From the Common of Martyrs')`, `_('From the Common of Pastors')`, `_('From the Common of Doctors of the Church')`,
+  `_('From the Common of Virgins')`, `_('From the Common of Holy Men and Women')`. The English follows The Roman Missal
+  (2011), so "Doctors" becomes "Doctors of the Church". `LitCommon::translate()` returns this phrase for a general
+  common, so the bare names ("Martyrs") leave the catalogue: nothing prints them.
 - `LitCommons::fullTranslate()` uses it; the specific part (`': ' . For One Martyr`) stays.
 - Alternatives follow the Missal: Missale Romanum 2002 prints "De Communi martyrum: pro virgine martyre, vel de
   Communi virginum: pro una virgine", a comma and a lowercase continuation. Case cannot be changed in code (German
@@ -111,8 +113,10 @@ left empty, and that the Latin special cases in the code shrink to what is genui
     "De Communi doctorum Ecclesiæ", "De Communi virginum", "De Communi sanctorum". This corrects today's "De Commune",
     "Doctorum" and "Sanctorum et Sanctarum".
 - `.pot`, every `.po` and the compiled `.mo` files are updated in the PR, following the Weblate procedure below.
-- Golden masters: identical text in every language except Croatian, Hungarian and Latin, where the label changes to the
-  new phrases. `LitCommonsLatinFormsTest` is updated to the new Latin.
+- Golden masters: identical text in every language except Croatian, Hungarian, Latin, Italian and English. Croatian,
+  Hungarian and Latin change to the new phrases; Italian and English change to their Missals' wording (the comma and
+  lowercase continuation, Italian's lowercase names and specific commons, English's "Doctors of the Church"), following
+  the rule that liturgical texts match the printed source. `LitCommonsLatinFormsTest` is updated to the new Latin.
 
 ### Weblate procedure (PRs that edit `i18n/`)
 

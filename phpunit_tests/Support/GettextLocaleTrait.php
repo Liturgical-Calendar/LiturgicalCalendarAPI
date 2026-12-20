@@ -19,7 +19,7 @@ trait GettextLocaleTrait
     private string|false $gettextSavedLocale    = false;
     private string $gettextSavedIcuDefault      = 'en';
     private string $gettextSavedTextDomain      = 'messages';
-    private string $gettextSavedApiFilePath     = '';
+    private ?string $gettextSavedApiFilePath    = null;
     private string $gettextSavedPrimaryLanguage = LitLocale::LATIN_PRIMARY_LANGUAGE;
     private string $gettextSavedRuntimeLocale   = 'en_US';
     private bool $gettextSaved                  = false;
@@ -27,7 +27,7 @@ trait GettextLocaleTrait
     private function useGettextLocale(string $locale): void
     {
         if (false === $this->gettextSaved) {
-            $this->gettextSavedApiFilePath     = isset(Router::$apiFilePath) ? Router::$apiFilePath : '';
+            $this->gettextSavedApiFilePath     = isset(Router::$apiFilePath) ? Router::$apiFilePath : null;
             $this->gettextSavedLanguage        = getenv('LANGUAGE');
             $this->gettextSavedLocale          = setlocale(LC_ALL, '0');
             $this->gettextSavedIcuDefault      = \Locale::getDefault();
@@ -48,7 +48,11 @@ trait GettextLocaleTrait
         if (false === $this->gettextSaved) {
             return;
         }
-        Router::$apiFilePath = $this->gettextSavedApiFilePath;
+        // A typed static cannot be made uninitialised again: one that started unset keeps the project root, which is
+        // what Router would have resolved, rather than an empty path that would resolve against the working directory.
+        if ($this->gettextSavedApiFilePath !== null) {
+            Router::$apiFilePath = $this->gettextSavedApiFilePath;
+        }
         if ($this->gettextSavedLocale !== false) {
             setlocale(LC_ALL, $this->gettextSavedLocale);
         }

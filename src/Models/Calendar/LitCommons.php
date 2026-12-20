@@ -3,7 +3,6 @@
 namespace LiturgicalCalendar\Api\Models\Calendar;
 
 use LiturgicalCalendar\Api\Enum\LitCommon;
-use LiturgicalCalendar\Api\Enum\LitLocale;
 use LiturgicalCalendar\Api\Enum\LitMassVariousNeeds;
 
 final class LitCommons implements \JsonSerializable
@@ -172,10 +171,9 @@ final class LitCommons implements \JsonSerializable
      * Returns a translated human readable string of the Commons (or the Proper), in the language gettext was set to
      * by {@see \LiturgicalCalendar\Api\Services\LocaleConfigurator::configure()}, Latin included.
      *
-     * @param string $locale unused since Latin reads the Latin catalogue; kept for the callers
      * @return string the translated human readable string
      */
-    public function fullTranslate(string $locale = LitLocale::LATIN_PRIMARY_LANGUAGE): string
+    public function fullTranslate(): string
     {
         if (count($this->commons) === 0) {
             return '';
