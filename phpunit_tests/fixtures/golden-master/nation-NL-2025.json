@@ -366,41 +366,8 @@
             "liturgical_year": "JAAR C",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": false,
+            "has_vesper_ii": true,
             "psalter_week": 2,
-            "liturgical_season": "ADVENT",
-            "liturgical_season_lcl": "Adventstijd"
-        },
-        {
-            "event_key": "ImmaculateConception_vigil",
-            "name": "Onbevlekte Ontvangenis van de heilige Maagd Maria Vigiliemis",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "wit"
-            ],
-            "grade": 6,
-            "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Eigen",
-            "type": "fixed",
-            "date": "2024-12-08T00:00:00+00:00",
-            "year": 2024,
-            "month": 12,
-            "month_short": "dec",
-            "month_long": "december",
-            "day": 8,
-            "day_of_the_week_iso8601": 7,
-            "day_of_the_week_short": "zo",
-            "day_of_the_week_long": "zondag",
-            "is_vigil_mass": true,
-            "is_vigil_for": "ImmaculateConception",
-            "psalter_week": 0,
             "liturgical_season": "ADVENT",
             "liturgical_season_lcl": "Adventstijd"
         },
@@ -431,8 +398,8 @@
             "day_of_the_week_iso8601": 1,
             "day_of_the_week_short": "ma",
             "day_of_the_week_long": "maandag",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vigil_mass": false,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "ADVENT",
@@ -18417,6 +18384,7 @@
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> De FEEST 'HH. Cyrillus, monnik, en Methodius, bisschop, Patronen van Europa', die gewoonlijk op 14 februari wordt gevierd, werd in het jaar 2024 onderdrukt door de <i>viering met voorrang op hoogfeesten</i> 'Aswoensdag', en hoewel het zou worden verheven tot een patroonfeest voor de kalender NL, is het niet hersteld.",
         "De rang van de gedachtenis 'H. Petrus Canisius, priester en kerkleraar' is veranderd naar 'Gedachtenis' in de nationale kalender 'NL' sinds het jaar 1979 (source unknown #handleNationalCalendarEvents), van toepassing op het jaar 2024.",
         "De Gedachtenis 'H. Petrus Canisius, priester en kerkleraar' valt tussen 17 en 24 december, of tijdens het Octaaf van Kerstmis, of op de weekdagen van de veertigdagentijd in 2024, de rang is teruggebracht naar vrije gedachtenis.",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the HOOGFEEST 'Onbevlekte Ontvangenis van de heilige Maagd Maria' coincides with the <i>viering met voorrang op hoogfeesten</i> 'Tweede zondag van de advent' in the year 2024. The last has precedence: it will keep Vespers II and the evening Mass, whereas 'Onbevlekte Ontvangenis van de heilige Maagd Maria' will have neither a Vigil Mass nor Vespers I. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
         "In 2012 verleende paus Benedictus XVI de bevoegdheid aan de bisschoppelijke conferenties om het feest van Onze Heer Jezus Christus, de Eeuwige Hogepriester, in hun eigen liturgische kalenders in te voegen op de donderdag na Pinksteren: van toepassing op de kalender 'NL' in het jaar '2025' (<a href=\"https://notitiae.ipsissima-verba.org/pdf/notitiae-2012-335-368.pdf\" target=\"_blank\">notitiae-2012-335-368.pdf</a>).",
         "'Vierde zondag door het jaar' wordt vervangen door het FEEST VAN DE HEER van 'Opdracht van de Heer' in het jaar 2025.",
         "'Tweeëndertigste zondag door het jaar' wordt vervangen door het FEEST VAN DE HEER van 'Kerkwijding van de Lateraanse Basiliek' in het jaar 2025.",

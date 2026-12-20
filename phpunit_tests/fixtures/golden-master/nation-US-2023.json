@@ -5260,42 +5260,8 @@
             "liturgical_year": "YEAR A",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": false,
+            "has_vesper_ii": true,
             "psalter_week": 4,
-            "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Lent"
-        },
-        {
-            "event_key": "StJoseph_vigil",
-            "name": "Saint Joseph Husband of the Blessed Virgin Mary Vigil Mass",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "white"
-            ],
-            "grade": 6,
-            "grade_lcl": "SOLEMNITY",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Proper",
-            "type": "fixed",
-            "date": "2023-03-19T00:00:00+00:00",
-            "year": 2023,
-            "month": 3,
-            "month_short": "Mar",
-            "month_long": "March",
-            "day": 19,
-            "day_of_the_week_iso8601": 7,
-            "day_of_the_week_short": "Sun",
-            "day_of_the_week_long": "Sunday",
-            "readings_source_url": "https://bible.usccb.org/bible/readings/032023.cfm",
-            "is_vigil_mass": true,
-            "is_vigil_for": "StJoseph",
-            "psalter_week": 0,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Lent"
         },
@@ -5327,8 +5293,8 @@
             "day_of_the_week_short": "Mon",
             "day_of_the_week_long": "Monday",
             "readings_source_url": "https://bible.usccb.org/bible/readings/032023.cfm",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vigil_mass": false,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "LENT",
@@ -5550,7 +5516,7 @@
             "readings_source_url": "https://bible.usccb.org/bible/readings/032523.cfm",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": true,
+            "has_vesper_ii": false,
             "psalter_week": 0,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Lent"
@@ -9706,6 +9672,39 @@
             "liturgical_season_lcl": "Ordinary Time"
         },
         {
+            "event_key": "OrdSunday12_vigil",
+            "name": "12th Sunday of Ordinary Time Vigil Mass",
+            "color": [
+                "green"
+            ],
+            "color_lcl": [
+                "green"
+            ],
+            "grade": 5,
+            "grade_lcl": "FEAST OF THE LORD",
+            "grade_abbr": "F✝",
+            "grade_display": "",
+            "common": [],
+            "common_lcl": "",
+            "type": "mobile",
+            "date": "2023-06-24T00:00:00+00:00",
+            "year": 2023,
+            "month": 6,
+            "month_short": "Jun",
+            "month_long": "June",
+            "day": 24,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "Sat",
+            "day_of_the_week_long": "Saturday",
+            "readings_source_url": "https://bible.usccb.org/bible/readings/062523.cfm",
+            "liturgical_year": "YEAR A",
+            "is_vigil_mass": true,
+            "is_vigil_for": "OrdSunday12",
+            "psalter_week": 4,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Ordinary Time"
+        },
+        {
             "event_key": "OrdSunday12",
             "name": "12th Sunday of Ordinary Time",
             "color": [
@@ -9732,7 +9731,7 @@
             "day_of_the_week_long": "Sunday",
             "readings_source_url": "https://bible.usccb.org/bible/readings/062523.cfm",
             "liturgical_year": "YEAR A",
-            "has_vigil_mass": false,
+            "has_vigil_mass": true,
             "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 4,
@@ -19563,6 +19562,9 @@
         "The weekday '<i>Friday of the 14th Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Blessed Kateri Tekakwitha, Virgin</i>' in the year 2023.",
         "The weekday '<i>Saturday of the 22nd Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Saint Peter Claver, Priest</i>' in the year 2023.",
         "The weekday '<i>Thursday of the 28th Week of Ordinary Time</i>' is superseded by the Memorial '<i>Saints John de Brébeuf and Isaac Jogues, Priests, and Companions, Martyrs</i>' in the year 2023.",
-        "The weekday '<i>Monday of the 32nd Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Saint Frances Xavier Cabrini, Virgin</i>' in the year 2023."
+        "The weekday '<i>Monday of the 32nd Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Saint Frances Xavier Cabrini, Virgin</i>' in the year 2023.",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the <i>celebration with precedence over solemnities</i> 'Fifth Sunday of Lent' coincides with the SOLEMNITY 'Annunciation of the Lord' in the year 2023. The first has precedence: it will have Vespers I and a Vigil Mass, whereas 'Annunciation of the Lord' will have neither Vespers II nor an evening Mass. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the SOLEMNITY 'Saint Joseph Husband of the Blessed Virgin Mary' coincides with the <i>celebration with precedence over solemnities</i> 'Fourth Sunday of Lent' in the year 2023. The last has precedence: it will keep Vespers II and the evening Mass, whereas 'Saint Joseph Husband of the Blessed Virgin Mary' will have neither a Vigil Mass nor Vespers I. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the Sunday '12th Sunday of Ordinary Time' coincides with the SOLEMNITY 'The Nativity of Saint John the Baptist' in the year 2023. The evening Mass is the Vigil Mass of '12th Sunday of Ordinary Time', the day of precept, whereas Vespers are Vespers II of 'The Nativity of Saint John the Baptist', which ranks higher. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)"
     ]
 }

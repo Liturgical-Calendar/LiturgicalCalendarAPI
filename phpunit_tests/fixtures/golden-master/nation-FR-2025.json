@@ -366,41 +366,8 @@
             "liturgical_year": "ANNÉE C",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": false,
+            "has_vesper_ii": true,
             "psalter_week": 2,
-            "liturgical_season": "ADVENT",
-            "liturgical_season_lcl": "Avent"
-        },
-        {
-            "event_key": "ImmaculateConception_vigil",
-            "name": "Immaculée Conception de la Bienheureuse Vierge Marie Messe de la Veille",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "blanc"
-            ],
-            "grade": 6,
-            "grade_lcl": "SOLENNITÉ",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Propre",
-            "type": "fixed",
-            "date": "2024-12-08T00:00:00+00:00",
-            "year": 2024,
-            "month": 12,
-            "month_short": "déc.",
-            "month_long": "décembre",
-            "day": 8,
-            "day_of_the_week_iso8601": 7,
-            "day_of_the_week_short": "dim.",
-            "day_of_the_week_long": "dimanche",
-            "is_vigil_mass": true,
-            "is_vigil_for": "ImmaculateConception",
-            "psalter_week": 0,
             "liturgical_season": "ADVENT",
             "liturgical_season_lcl": "Avent"
         },
@@ -431,8 +398,8 @@
             "day_of_the_week_iso8601": 1,
             "day_of_the_week_short": "lun.",
             "day_of_the_week_long": "lundi",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vigil_mass": false,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "ADVENT",
@@ -18592,6 +18559,7 @@
         "Le grade de la célébration 'StLouis' a été modifié en 'Mémoire' dans le calendrier national 'FR' depuis l'année 2022 (source unknown #handleNationalCalendarEvents), mais n'a pas pu être appliqué pour l'année 2024 car la célébration n'a pas été trouvée.",
         "Le mémoire facultative 'Saint Joseph de Calasanz, prêtre' a été déplacé de 25 août à 26 août depuis l'année 2022 dans le calendrier national 'FR', applicable à l'année 2024.",
         "Le nom de Mémoire 'Sainte Thérèse de l'Enfant Jésus, vierge et docteur de l'Église' a été changé en 'Sainte Thérèse de l'Enfant-Jésus, vierge et docteur de l'Église, patronne secondaire de la France' dans le calendrier national 'FR' depuis l'année 1998, applicable à l'année 2024.",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the SOLENNITÉ 'Immaculée Conception de la Bienheureuse Vierge Marie' coincides with the <i>célébration qui prime sur les solennités</i> '2ème Dimanche de l'Avent' in the year 2024. The last has precedence: it will keep Vespers II and the evening Mass, whereas 'Immaculée Conception de la Bienheureuse Vierge Marie' will have neither a Vigil Mass nor Vespers I. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
         "'4ème dimanche du temps ordinaire' est supplanté par le FÊTE DU SEIGNEUR 'Présentation du Seigneur au Temple' en l'année 2025.",
         "'32ème dimanche du temps ordinaire' est supplanté par le FÊTE DU SEIGNEUR 'Dédicace de la Basilique du Latran' en l'année 2025.",
         "'31ème dimanche du temps ordinaire' est supplanté par le SOLENNITÉ 'Commémoration de tous les fidèles défunts' en l'année 2025.",

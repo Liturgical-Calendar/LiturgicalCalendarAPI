@@ -1208,6 +1208,38 @@
             "holy_day_of_obligation": true
         },
         {
+            "event_key": "HolyFamily_vigil",
+            "name": "S. Familiæ Iesu, Mariæ et Joseph Missa in Vigilia",
+            "color": [
+                "white"
+            ],
+            "color_lcl": [
+                "albus"
+            ],
+            "grade": 5,
+            "grade_lcl": "FESTUM DOMINI",
+            "grade_abbr": "F✝",
+            "grade_display": null,
+            "common": [],
+            "common_lcl": "",
+            "type": "mobile",
+            "date": "2004-12-25T00:00:00+00:00",
+            "year": 2004,
+            "month": 12,
+            "month_short": "Dec.",
+            "month_long": "December",
+            "day": 25,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "Sabb.",
+            "day_of_the_week_long": "Sabbato",
+            "liturgical_year": "ANNUM A",
+            "is_vigil_mass": true,
+            "is_vigil_for": "HolyFamily",
+            "psalter_week": 0,
+            "liturgical_season": "CHRISTMAS",
+            "liturgical_season_lcl": "Tempus Nativitatis"
+        },
+        {
             "event_key": "HolyFamily",
             "name": "S. Familiæ Iesu, Mariæ et Joseph",
             "color": [
@@ -1233,7 +1265,7 @@
             "day_of_the_week_short": "Dom.",
             "day_of_the_week_long": "Dominica",
             "liturgical_year": "ANNUM A",
-            "has_vigil_mass": false,
+            "has_vigil_mass": true,
             "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 0,
@@ -1520,6 +1552,37 @@
             "holy_day_of_obligation": true
         },
         {
+            "event_key": "Christmas2_vigil",
+            "name": "Dominica II Post Nativitatem Missa in Vigilia",
+            "color": [
+                "white"
+            ],
+            "color_lcl": [
+                "albus"
+            ],
+            "grade": 5,
+            "grade_lcl": "FESTUM DOMINI",
+            "grade_abbr": "F✝",
+            "grade_display": null,
+            "common": [],
+            "common_lcl": "",
+            "type": "mobile",
+            "date": "2005-01-01T00:00:00+00:00",
+            "year": 2005,
+            "month": 1,
+            "month_short": "Ian.",
+            "month_long": "Ianuarius",
+            "day": 1,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "Sabb.",
+            "day_of_the_week_long": "Sabbato",
+            "is_vigil_mass": true,
+            "is_vigil_for": "Christmas2",
+            "psalter_week": 0,
+            "liturgical_season": "CHRISTMAS",
+            "liturgical_season_lcl": "Tempus Nativitatis"
+        },
+        {
             "event_key": "Christmas2",
             "name": "Dominica II Post Nativitatem",
             "color": [
@@ -1544,7 +1607,7 @@
             "day_of_the_week_iso8601": 7,
             "day_of_the_week_short": "Dom.",
             "day_of_the_week_long": "Dominica",
-            "has_vigil_mass": false,
+            "has_vigil_mass": true,
             "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 0,
@@ -5059,7 +5122,7 @@
             "day_of_the_week_long": "Sabbato",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": true,
+            "has_vesper_ii": false,
             "psalter_week": 0,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Tempus Quadragesima",
@@ -5605,41 +5668,8 @@
             "liturgical_year": "ANNUM A",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": false,
+            "has_vesper_ii": true,
             "psalter_week": 2,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
-        },
-        {
-            "event_key": "Annunciation_vigil",
-            "name": "In Annuntiatione Domini Missa in Vigilia",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "albus"
-            ],
-            "grade": 6,
-            "grade_lcl": "SOLLEMNITAS",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Proprio",
-            "type": "fixed",
-            "date": "2005-04-03T00:00:00+00:00",
-            "year": 2005,
-            "month": 4,
-            "month_short": "Apr.",
-            "month_long": "Aprilis",
-            "day": 3,
-            "day_of_the_week_iso8601": 7,
-            "day_of_the_week_short": "Dom.",
-            "day_of_the_week_long": "Dominica",
-            "is_vigil_mass": true,
-            "is_vigil_for": "Annunciation",
-            "psalter_week": 0,
             "liturgical_season": "EASTER",
             "liturgical_season_lcl": "Tempus Paschale"
         },
@@ -5670,8 +5700,8 @@
             "day_of_the_week_iso8601": 1,
             "day_of_the_week_short": "Fer. II",
             "day_of_the_week_long": "Feria II",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vigil_mass": false,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "EASTER",
@@ -11697,6 +11727,7 @@
             "day_of_the_week_iso8601": 6,
             "day_of_the_week_short": "Sabb.",
             "day_of_the_week_long": "Sabbato",
+            "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempus per annum"
@@ -11760,7 +11791,7 @@
             "day_of_the_week_long": "Dominica",
             "liturgical_year": "ANNUM A",
             "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 3,
             "liturgical_season": "ORDINARY_TIME",
@@ -12142,7 +12173,7 @@
             "liturgical_year": "ANNUM A",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": true,
+            "has_vesper_ii": false,
             "psalter_week": 4,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempus per annum"
@@ -18484,6 +18515,8 @@
         "'<i>Sanctæ Teresiæ a Iesu, virginis</i>' has been declared a Doctor of the Church since the year 1971, applicable to the year 2004 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_letters/documents/hf_p-vi_apl_19700927_multiformis-sapientia.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
         "'<i>Sanctæ Catharinæ Senensis, virginis</i>' has been declared a Doctor of the Church since the year 1971, applicable to the year 2004 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_letters/documents/hf_p-vi_apl_19701004_mirabilis-in-ecclesia.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
         "'<i>Sanctæ Teresiæ a Iesu Infante, virginis</i>' has been declared a Doctor of the Church since the year 1998, applicable to the year 2004 (<a href=\"https://www.vatican.va/content/john-paul-ii/la/apost_letters/1997/documents/hf_jp-ii_apl_19101997_divini-amoris.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the Die Domini 'S. Familiæ Iesu, Mariæ et Joseph' coincides with the <i>celebratio altioris ordinis quam sollemnitatis</i> 'In Nativitate Domini' in the year 2004. The evening Mass is the Vigil Mass of 'S. Familiæ Iesu, Mariæ et Joseph', the day of precept, whereas Vespers are Vespers II of 'In Nativitate Domini', which ranks higher. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;\">TO BE DECIDED BY THE ORDINARY</span> 'In Nativitate Domini' and 'S. Familiæ Iesu, Mariæ et Joseph', the day after, are both of precept in the year 2004. No universal norm settles which Mass is celebrated on that evening: this calendar follows the general indications given above, and the local Ordinary indicates the practice to follow in the diocese at the beginning of the year, departing from them if pastoral reasons call for it. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf\" target=\"_blank\">Notitiae 10 (1974) 222-223, n. 4</a>)",
         "The Solemnity 'In Annuntiatione Domini' falls on Feria VI in Passione Domini in the year 2005, the celebration has been transferred to the Monday following the Second Sunday of Easter (4 Aprilis) as per the <a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/2000/notitiae-42-(2006)/Notitiae-475-476-2006.pdf\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>.",
         "'In Nativitate Domini' falls on a Sunday in the year 2005, therefore the Feast 'S. Familiæ Iesu, Mariæ et Joseph' is celebrated on 30 December rather than on the Sunday after Christmas.",
         "The FESTUM 'Sancti Thomæ, Apostoli', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 3 Iulius, is suppressed by the Die Domini 'Dominica XIV «Per Annum»' in the year 2005.",
@@ -18553,6 +18586,14 @@
         "The optional memorial 'Sanctæ Ioannæ Franciscæ de Chantal, religiosæ' has been transferred from Dec. 12 to Aug. 12 since the year 2002 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_lt.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2005.",
         "'<i>Sanctæ Teresiæ a Iesu, virginis</i>' has been declared a Doctor of the Church since the year 1971, applicable to the year 2005 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_letters/documents/hf_p-vi_apl_19700927_multiformis-sapientia.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
         "'<i>Sanctæ Catharinæ Senensis, virginis</i>' has been declared a Doctor of the Church since the year 1971, applicable to the year 2005 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_letters/documents/hf_p-vi_apl_19701004_mirabilis-in-ecclesia.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
-        "'<i>Sanctæ Teresiæ a Iesu Infante, virginis</i>' has been declared a Doctor of the Church since the year 1998, applicable to the year 2005 (<a href=\"https://www.vatican.va/content/john-paul-ii/la/apost_letters/1997/documents/hf_jp-ii_apl_19101997_divini-amoris.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>)."
+        "'<i>Sanctæ Teresiæ a Iesu Infante, virginis</i>' has been declared a Doctor of the Church since the year 1998, applicable to the year 2005 (<a href=\"https://www.vatican.va/content/john-paul-ii/la/apost_letters/1997/documents/hf_jp-ii_apl_19101997_divini-amoris.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the Die Domini 'Dominica II Post Nativitatem' coincides with the SOLLEMNITAS 'SOLLEMNITAS SANCTÆ DEI GENITRICIS MARIÆ' in the year 2005. The evening Mass is the Vigil Mass of 'Dominica II Post Nativitatem', the day of precept, whereas Vespers are Vespers II of 'SOLLEMNITAS SANCTÆ DEI GENITRICIS MARIÆ', which ranks higher. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;\">TO BE DECIDED BY THE ORDINARY</span> 'SOLLEMNITAS SANCTÆ DEI GENITRICIS MARIÆ' and 'Dominica II Post Nativitatem', the day after, are both of precept in the year 2005. No universal norm settles which Mass is celebrated on that evening: this calendar follows the general indications given above, and the local Ordinary indicates the practice to follow in the diocese at the beginning of the year, departing from them if pastoral reasons call for it. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf\" target=\"_blank\">Notitiae 10 (1974) 222-223, n. 4</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica in Palmis' coincides with the SOLLEMNITAS 'Sancti Ioseph Sponsi Beatæ Mariæ Virginis' in the year 2005. The first has precedence: it will have Vespers I and a Vigil Mass, whereas 'Sancti Ioseph Sponsi Beatæ Mariæ Virginis' will have neither Vespers II nor an evening Mass. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;\">TO BE DECIDED BY THE ORDINARY</span> 'Sancti Ioseph Sponsi Beatæ Mariæ Virginis' and 'Dominica in Palmis', the day after, are both of precept in the year 2005. No universal norm settles which Mass is celebrated on that evening: this calendar follows the general indications given above, and the local Ordinary indicates the practice to follow in the diocese at the beginning of the year, departing from them if pastoral reasons call for it. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf\" target=\"_blank\">Notitiae 10 (1974) 222-223, n. 4</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the SOLLEMNITAS 'In Annuntiatione Domini' coincides with the <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica II in Paschæ vel Dominica Divinæ Misericordiæ' in the year 2005. The last has precedence: it will keep Vespers II and the evening Mass, whereas 'In Annuntiatione Domini' will have neither a Vigil Mass nor Vespers I. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the SOLLEMNITAS 'In Assumptione Beatæ Mariæ Virginis' coincides with the Die Domini 'Dominica XX «Per Annum»' in the year 2005. The first has precedence: it will have Vespers I and a Vigil Mass, whereas 'Dominica XX «Per Annum»' will have neither Vespers II nor an evening Mass. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;\">TO BE DECIDED BY THE ORDINARY</span> 'Dominica XX «Per Annum»' and 'In Assumptione Beatæ Mariæ Virginis', the day after, are both of precept in the year 2005. No universal norm settles which Mass is celebrated on that evening: this calendar follows the general indications given above, and the local Ordinary indicates the practice to follow in the diocese at the beginning of the year, departing from them if pastoral reasons call for it. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf\" target=\"_blank\">Notitiae 10 (1974) 222-223, n. 4</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the Die Domini 'Dominica XIX «Per Annum»' coincides with the FESTUM DOMINI 'In Transfiguratione Domini' in the year 2005. The evening Mass is the Vigil Mass of 'Dominica XIX «Per Annum»', the day of precept, whereas Vespers are Vespers II of 'In Transfiguratione Domini', which ranks higher. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)"
     ]
 }

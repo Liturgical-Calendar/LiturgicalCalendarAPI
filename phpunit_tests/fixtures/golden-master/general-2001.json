@@ -1019,7 +1019,7 @@
             "liturgical_year": "ANNUM C",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": true,
+            "has_vesper_ii": false,
             "psalter_week": 4,
             "liturgical_season": "ADVENT",
             "liturgical_season_lcl": "Tempus Adventus"
@@ -1646,7 +1646,7 @@
             "day_of_the_week_long": "Dominica",
             "liturgical_year": "ANNUM C",
             "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "CHRISTMAS",
@@ -4735,44 +4735,10 @@
             "liturgical_year": "ANNUM C",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": false,
+            "has_vesper_ii": true,
             "psalter_week": 3,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Tempus Quadragesima"
-        },
-        {
-            "event_key": "StJoseph_vigil",
-            "name": "Sancti Ioseph Sponsi Beatæ Mariæ Virginis Missa in Vigilia",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "albus"
-            ],
-            "grade": 6,
-            "grade_lcl": "SOLLEMNITAS",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Proprio",
-            "type": "fixed",
-            "date": "2001-03-18T00:00:00+00:00",
-            "year": 2001,
-            "month": 3,
-            "month_short": "Mart.",
-            "month_long": "Martius",
-            "day": 18,
-            "day_of_the_week_iso8601": 7,
-            "day_of_the_week_short": "Dom.",
-            "day_of_the_week_long": "Dominica",
-            "is_vigil_mass": true,
-            "is_vigil_for": "StJoseph",
-            "psalter_week": 0,
-            "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima",
-            "holy_day_of_obligation": true
         },
         {
             "event_key": "StJoseph",
@@ -4801,8 +4767,8 @@
             "day_of_the_week_iso8601": 1,
             "day_of_the_week_short": "Fer. II",
             "day_of_the_week_long": "Feria II",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vigil_mass": false,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "LENT",
@@ -5049,41 +5015,8 @@
             "liturgical_year": "ANNUM C",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": false,
+            "has_vesper_ii": true,
             "psalter_week": 4,
-            "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
-        },
-        {
-            "event_key": "Annunciation_vigil",
-            "name": "In Annuntiatione Domini Missa in Vigilia",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "albus"
-            ],
-            "grade": 6,
-            "grade_lcl": "SOLLEMNITAS",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Proprio",
-            "type": "fixed",
-            "date": "2001-03-25T00:00:00+00:00",
-            "year": 2001,
-            "month": 3,
-            "month_short": "Mart.",
-            "month_long": "Martius",
-            "day": 25,
-            "day_of_the_week_iso8601": 7,
-            "day_of_the_week_short": "Dom.",
-            "day_of_the_week_long": "Dominica",
-            "is_vigil_mass": true,
-            "is_vigil_for": "Annunciation",
-            "psalter_week": 0,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Tempus Quadragesima"
         },
@@ -5114,8 +5047,8 @@
             "day_of_the_week_iso8601": 1,
             "day_of_the_week_short": "Fer. II",
             "day_of_the_week_long": "Feria II",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vigil_mass": false,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "LENT",
@@ -17944,6 +17877,8 @@
         "The memoria ad libitum 'Sancti Ioannis de Kęty, presbyteri' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2000, rank reduced to Commemoration.",
         "The memoria ad libitum 'Sancti Thomæ Becket, episcopi et martyris' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2000, rank reduced to Commemoration.",
         "The memoria ad libitum 'Sancti Silvestri I, papæ', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 31 December, is suppressed by the Die Domini 'S. Familiæ Iesu, Mariæ et Joseph' in the year 2000.",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the <i>celebratio altioris ordinis quam sollemnitatis</i> 'In Nativitate Domini' coincides with the <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica Quarta Adventus' in the year 2000. The first has precedence: it will have Vespers I and a Vigil Mass, whereas 'Dominica Quarta Adventus' will have neither Vespers II nor an evening Mass. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;\">TO BE DECIDED BY THE ORDINARY</span> 'Dominica Quarta Adventus' and 'In Nativitate Domini', the day after, are both of precept in the year 2000. No universal norm settles which Mass is celebrated on that evening: this calendar follows the general indications given above, and the local Ordinary indicates the practice to follow in the diocese at the beginning of the year, departing from them if pastoral reasons call for it. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf\" target=\"_blank\">Notitiae 10 (1974) 222-223, n. 4</a>)",
         "The Solemnity 'In Annuntiatione Domini' falls on Dominica IV in Quadragesima in the year 2001, the celebration has been transferred to the following Monday (26 Martius) as per the <a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1990/notitiae-26-(1990)/Notitiae-284-285-1990.pdf\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>.",
         "'Dominica XII «Per Annum»' is superseded by the SOLLEMNITAS 'In Nativitate Sancti Ioannis Baptistæ' in the year 2001.",
         "The FESTUM 'Sanctorum Simonis et Iudæ, apostolorum', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on 28 October, is suppressed by the Die Domini 'Dominica XXX «Per Annum»' in the year 2001.",
@@ -17992,6 +17927,11 @@
         "The memoria ad libitum 'Sancti Thomæ Becket, episcopi et martyris' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2001, rank reduced to Commemoration.",
         "The memoria ad libitum 'Sancti Silvestri I, papæ' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2001, rank reduced to Commemoration.",
         "'<i>Sanctæ Teresiæ a Iesu, virginis</i>' has been declared a Doctor of the Church since the year 1971, applicable to the year 2001 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_letters/documents/hf_p-vi_apl_19700927_multiformis-sapientia.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
-        "'<i>Sanctæ Teresiæ a Iesu Infante, virginis</i>' has been declared a Doctor of the Church since the year 1998, applicable to the year 2001 (<a href=\"https://www.vatican.va/content/john-paul-ii/la/apost_letters/1997/documents/hf_jp-ii_apl_19101997_divini-amoris.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>)."
+        "'<i>Sanctæ Teresiæ a Iesu Infante, virginis</i>' has been declared a Doctor of the Church since the year 1998, applicable to the year 2001 (<a href=\"https://www.vatican.va/content/john-paul-ii/la/apost_letters/1997/documents/hf_jp-ii_apl_19101997_divini-amoris.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the SOLLEMNITAS 'Sancti Ioseph Sponsi Beatæ Mariæ Virginis' coincides with the <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica III in Quadragesima' in the year 2001. The last has precedence: it will keep Vespers II and the evening Mass, whereas 'Sancti Ioseph Sponsi Beatæ Mariæ Virginis' will have neither a Vigil Mass nor Vespers I. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;\">TO BE DECIDED BY THE ORDINARY</span> 'Dominica III in Quadragesima' and 'Sancti Ioseph Sponsi Beatæ Mariæ Virginis', the day after, are both of precept in the year 2001. No universal norm settles which Mass is celebrated on that evening: this calendar follows the general indications given above, and the local Ordinary indicates the practice to follow in the diocese at the beginning of the year, departing from them if pastoral reasons call for it. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf\" target=\"_blank\">Notitiae 10 (1974) 222-223, n. 4</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the SOLLEMNITAS 'In Annuntiatione Domini' coincides with the <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica IV in Quadragesima' in the year 2001. The last has precedence: it will keep Vespers II and the evening Mass, whereas 'In Annuntiatione Domini' will have neither a Vigil Mass nor Vespers I. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the Die Domini 'In Festo Baptismatis Domini' coincides with the <i>celebratio altioris ordinis quam sollemnitatis</i> 'In Epiphania Domini' in the year 2001. The evening Mass is the Vigil Mass of 'In Festo Baptismatis Domini', the day of precept, whereas Vespers are Vespers II of 'In Epiphania Domini', which ranks higher. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;\">TO BE DECIDED BY THE ORDINARY</span> 'In Epiphania Domini' and 'In Festo Baptismatis Domini', the day after, are both of precept in the year 2001. No universal norm settles which Mass is celebrated on that evening: this calendar follows the general indications given above, and the local Ordinary indicates the practice to follow in the diocese at the beginning of the year, departing from them if pastoral reasons call for it. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf\" target=\"_blank\">Notitiae 10 (1974) 222-223, n. 4</a>)"
     ]
 }

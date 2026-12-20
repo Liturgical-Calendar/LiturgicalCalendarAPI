@@ -111,7 +111,7 @@ final class LiturgicalEventCollection
     /** @var array<string,string> Translation map */
     private readonly array $T;
 
-    /** @var string[] */
+    /** @var list<array{date:DateTime,message:string}> The messages, each with the day of the celebration it is about. */
     private array $Messages;
 
     private \IntlDateFormatter $dayOfTheWeek;
@@ -125,6 +125,30 @@ final class LiturgicalEventCollection
 
     /** @var string[] */
     public const array WEEKDAY_CYCLE = [ 'I', 'II' ];
+
+    /**
+     * The Commemoration of All the Faithful Departed ranks with the Solemnities in the Table of Liturgical Days, yet on a
+     * Saturday its evening is Evening Prayer I of the Sunday that follows (Notitiae 20 [1984] 605): it never takes
+     * Evening Prayer I away from the next day.
+     */
+    private const string ALL_SOULS_YIELDS_ITS_EVENING = 'AllSouls';
+
+    /**
+     * The celebrations with a Vigil Mass of their own, said even when its evening is a Sunday
+     * (Notitiae 10 [1974] 223, n. 3, which names these four from the Missal of 1970).
+     *
+     * @var string[]
+     */
+    private const array PROPER_VIGIL_MASSES = ['Christmas', 'NativityJohnBaptist', 'StsPeterPaulAp', 'Assumption'];
+
+    /**
+     * The celebrations that gained a Vigil Mass of their own in the third typical edition of the Roman Missal (2002),
+     * from the year it was promulgated: the Epiphany ("Ad Missam in Vigilia"). The Ascension gained one too, but its
+     * eve is never a day of precept before it: it is a Wednesday, or a Saturday when the Ascension is kept on Sunday.
+     *
+     * @var array<string,int>
+     */
+    private const array PROPER_VIGIL_MASSES_SINCE = ['Epiphany' => 2002];
 
     /** @var string[] */
     private const array SOLEMNITIES_LORD_BVM = [
@@ -403,6 +427,31 @@ final class LiturgicalEventCollection
                 throw new \InvalidArgumentException('Trying to add a non feast: ' . $key . ' to Feasts of the Lord, liturgical event has grade: ' . $litEvent->grade->i18n($this->CalendarParams->Locale, false, false));
             }
         }
+    }
+
+    /**
+     * The messages about decisions taken while calculating the calendar (the Vigil Masses that coincide with another
+     * celebration), in the order they were taken, for the response's `messages`. Each carries the day of the
+     * celebration whose vigil it is about, so that a liturgical year calculated from two civil years keeps only the
+     * messages about its own days.
+     *
+     * @return list<array{date:DateTime,message:string}>
+     */
+    public function getMessages(): array
+    {
+        return $this->Messages;
+    }
+
+    /**
+     * Adds a message about the vigil of a celebration.
+     *
+     * @param LiturgicalEvent $litEvent The celebration whose vigil the message is about.
+     * @param string $message The message.
+     * @return void
+     */
+    private function addVigilMessage(LiturgicalEvent $litEvent, string $message): void
+    {
+        $this->Messages[] = ['date' => clone $litEvent->date, 'message' => $message];
     }
 
     /**
@@ -2005,112 +2054,214 @@ final class LiturgicalEventCollection
 
         $eventForWhichIsVigilMass->has_vigil_mass = true;
         $eventForWhichIsVigilMass->has_vesper_i   = true;
-        $eventForWhichIsVigilMass->has_vesper_ii  = true;
+        // Evening Prayer II may already have gone to the day after, when that day's vigil was decided first
+        $eventForWhichIsVigilMass->has_vesper_ii ??= true;
     }
 
     /**
-     * Determines if a coinciding event takes precedence over a vigil event.
+     * Whether a celebration keeps Evening Prayer I when the day before is itself a celebration with an evening of its
+     * own (GNLY n. 61): the one ranked higher keeps it, and, ranked alike, a Solemnity of the Lord or of the Blessed
+     * Virgin Mary over one that is not, otherwise the current day.
      *
-     * This function evaluates whether the grade of a coinciding event is greater than
-     * the grade of the given liturgical event or if the coinciding event is a Solemnity of
-     * the Lord or the Blessed Virgin Mary, while the given liturgical event is not.
+     * The Commemoration of All the Faithful Departed always gives its evening to the Sunday that follows it: Evening
+     * Prayer is I Vespers of the Sunday (Notitiae 20 [1984] 605, with LH IV, 1250 for Vespers of the dead with the people).
      *
-     * @param LiturgicalEvent $litEvent The LiturgicalEvent object for which precedence is being evaluated.
-     * @param StdClassLiturgicalEvent $coincidingEvent The coinciding liturgical event object.
-     * @return bool True if the coinciding event takes precedence, false otherwise.
+     * @param LiturgicalEvent $litEvent The celebration whose Vigil Mass and Evening Prayer I fall on the coinciding day.
+     * @param StdClassLiturgicalEvent $coincidingEvent The celebration of the day before.
+     * @return bool True if the celebration keeps Evening Prayer I, false if the day before keeps Evening Prayer II.
      */
-    private function coincidingLiturgicalEventTakesPrecedenceOverVigil(LiturgicalEvent $litEvent, \stdClass $coincidingEvent): bool
+    private function nextDayKeepsEveningPrayer(LiturgicalEvent $litEvent, \stdClass $coincidingEvent): bool
     {
-        return (
-            $litEvent->grade < $coincidingEvent->event->grade ||
-            ( $this->isSolemnityLordBVM($coincidingEvent->key) && !$this->isSolemnityLordBVM($litEvent->event_key) )
-        );
+        if ($coincidingEvent->key === self::ALL_SOULS_YIELDS_ITS_EVENING) {
+            return true;
+        }
+
+        $next    = $litEvent->grade->value;
+        $current = $coincidingEvent->event->grade->value;
+        if ($next !== $current) {
+            return $next > $current;
+        }
+
+        return $this->isSolemnityLordBVM($litEvent->event_key) && false === $this->isSolemnityLordBVM($coincidingEvent->key);
     }
 
     /**
-     * Determines if a vigil event takes precedence over a coinciding event.
+     * Whether a celebration has its Vigil Mass on the evening of the day before, when that day is itself a celebration
+     * with an evening of its own.
      *
-     * This function evaluates whether the grade of the vigil event is greater than
-     * the grade of the coinciding event or if the vigil event is a Solemnity of
-     * the Lord or the Blessed Virgin Mary, while the coinciding event is not.
+     * The evening Mass belongs to the day of precept, whatever the grades of the two days (Notitiae 20 [1984] 603,
+     * after can. 1248 § 1): a Sunday, or a holy day of obligation. When neither is of precept, the Mass follows Evening
+     * Prayer (Notitiae 10 [1974] 223, n. 2). When both are, it is the Mass of the Sunday, as on Saturday 8 December
+     * 1984, the Immaculate Conception, before the Second Sunday of Advent, and on Saturday 29 June 1985, Saints Peter
+     * and Paul, before the Thirteenth Sunday (Notitiae 20 [1984] 604); but a proper Vigil Mass is said on the evening of
+     * a Sunday (Notitiae 10 [1974] 223, n. 3), as for the Assumption on a Monday.
      *
-     * @param LiturgicalEvent $litEvent The LiturgicalEvent object of the vigil event.
-     * @param StdClassLiturgicalEvent $coincidingEvent The coinciding event object.
-     * @return bool True if the vigil event takes precedence, false otherwise.
+     * @param LiturgicalEvent $litEvent The celebration whose Vigil Mass falls on the coinciding day.
+     * @param StdClassLiturgicalEvent $coincidingEvent The celebration of the day before.
+     * @param bool $nextKeepsEveningPrayer Whether the celebration keeps Evening Prayer I.
+     * @return bool True if the evening Mass is the Vigil Mass of the celebration, false if it is the Mass of the day before.
      */
-    private function vigilTakesPrecedenceOverCoincidingLiturgicalEvent(LiturgicalEvent $litEvent, \stdClass $coincidingEvent): bool
+    private function nextDayHasEveningMass(LiturgicalEvent $litEvent, \stdClass $coincidingEvent, bool $nextKeepsEveningPrayer): bool
     {
-        return (
-            $litEvent->grade > $coincidingEvent->event->grade ||
-            ( $this->isSolemnityLordBVM($litEvent->event_key) && !$this->isSolemnityLordBVM($coincidingEvent->key) )
-        );
-    }
+        $nextIsOfPrecept    = self::isDayOfPrecept($litEvent);
+        $currentIsOfPrecept = self::isDayOfPrecept($coincidingEvent->event);
 
-    /**
-     * Handles the coincidence of a vigil event with another liturgical event.
-     *
-     * This function determines whether the vigil event or the coinciding liturgical event
-     * takes precedence based on the provided parameters. It updates the event
-     * properties and appends messages to the Messages array to reflect the outcome.
-     * If the vigil event takes precedence, it confirms a Vigil Mass and I Vespers.
-     * If the coinciding event takes precedence, the vigil is removed, and II Vespers
-     * is confirmed for the coinciding event.
-     *
-     * @param LiturgicalEvent $litEvent The LiturgicalEvent object being evaluated.
-     * @param string $litEventGradeLcl The grade of the liturgical event.
-     * @param \stdClass&object{event:LiturgicalEvent,grade_lcl:string} $coincidingEvent The coinciding liturgical event object.
-     * @param bool|string $vigilTakesPrecedence Indicates if the vigil takes precedence or a special case string.
-     * @return void
-     */
-    private function handleVigilLiturgicalEventCoincidence(LiturgicalEvent $litEvent, string $litEventGradeLcl, \stdClass $coincidingEvent, bool|string $vigilTakesPrecedence): void
-    {
-        if (gettype($vigilTakesPrecedence) === 'string') {
-            if ($vigilTakesPrecedence === 'YEAR2022') {
-                $litEvent->has_vigil_mass              = true;
-                $litEvent->has_vesper_i                = true;
-                $coincidingEvent->event->has_vesper_ii = false;
+        if ($nextIsOfPrecept !== $currentIsOfPrecept) {
+            return $nextIsOfPrecept;
+        }
 
-                $this->Messages[] = '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> ' . sprintf(
-                    _('The Vigil Mass for the %1$s \'%2$s\' coincides with the %3$s \'%4$s\' in the year %5$d. As per %6$s, the first has precedence, therefore the Vigil Mass is confirmed as are I Vespers.'),
-                    $litEventGradeLcl,
-                    $litEvent->name,
-                    $coincidingEvent->grade_lcl,
-                    $coincidingEvent->event->name,
-                    $this->CalendarParams->Year,
-                    '<a href="https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/2020/notitiae-56-(2020)/Notitiae-597-NS-005-2020.pdf" target="_blank">' . _('Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments') . '</a>'
-                );
+        if ($nextIsOfPrecept) {
+            if (self::dateIsSunday($litEvent->date)) {
+                return true;
             }
-        } else {
-            $litEvent->has_vigil_mass              = $vigilTakesPrecedence;
-            $litEvent->has_vesper_i                = $vigilTakesPrecedence;
-            $coincidingEvent->event->has_vesper_ii = !$vigilTakesPrecedence;
-            if ($vigilTakesPrecedence) {
-                $this->Messages[] = '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> ' . sprintf(
-                    _('The Vigil Mass for the %1$s \'%2$s\' coincides with the %3$s \'%4$s\' in the year %5$d. Since the first Solemnity has precedence, it will have Vespers I and a vigil Mass, whereas the last Solemnity will not have either Vespers II or an evening Mass.'),
-                    $litEventGradeLcl,
-                    $litEvent->name,
-                    $coincidingEvent->grade_lcl,
-                    $coincidingEvent->event->name,
-                    $this->CalendarParams->Year
-                );
-            } else {
-                $this->liturgicalEvents->removeEvent($litEvent->event_key . '_vigil');
-                $this->Messages[] = '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> ' . sprintf(
-                    _('The Vigil Mass for the %1$s \'%2$s\' coincides with the %3$s \'%4$s\' in the year %5$d. This last Solemnity takes precedence, therefore it will maintain Vespers II and an evening Mass, while the first Solemnity will not have a Vigil Mass or Vespers I.'),
-                    $litEventGradeLcl,
-                    $litEvent->name,
-                    $coincidingEvent->grade_lcl,
-                    $coincidingEvent->event->name,
-                    $this->CalendarParams->Year
-                );
+            if (self::dateIsSunday($coincidingEvent->event->date)) {
+                return $this->hasProperVigilMass($litEvent->event_key);
             }
         }
+
+        return $nextKeepsEveningPrayer;
+    }
+
+    /**
+     * Whether a celebration has a Vigil Mass of its own in the Roman Missal, said even on the evening of a Sunday
+     * (Notitiae 10 [1974] 223, n. 3), in the year calculated. A diocesan celebration is recognized by the key it has
+     * without the diocese prefix.
+     *
+     * @param string $eventKey The key of the celebration.
+     * @return bool
+     */
+    private function hasProperVigilMass(string $eventKey): bool
+    {
+        $key = preg_match('/^[a-z]{6}_[a-z]{2}_/', $eventKey) ? substr($eventKey, 10) : $eventKey;
+        return in_array($key, self::PROPER_VIGIL_MASSES, true)
+            || $this->CalendarParams->Year >= ( self::PROPER_VIGIL_MASSES_SINCE[$key] ?? PHP_INT_MAX );
+    }
+
+    /**
+     * Whether the faithful are bound to take part in Mass on the day of a celebration: every Sunday, and every holy day
+     * of obligation.
+     *
+     * @param LiturgicalEvent $litEvent The celebration.
+     * @return bool
+     */
+    private static function isDayOfPrecept(LiturgicalEvent $litEvent): bool
+    {
+        return $litEvent->holy_day_of_obligation || self::dateIsSunday($litEvent->date);
+    }
+
+    /**
+     * Gives the evening of the day before a celebration to one or the other: the evening Mass, and Evening Prayer,
+     * which need not go to the same day. The Vigil Mass is removed when the evening Mass is that of the day before.
+     *
+     * @param LiturgicalEvent $litEvent The celebration whose Vigil Mass falls on the coinciding day.
+     * @param string $litEventGradeLcl The localized grade of the celebration.
+     * @param StdClassLiturgicalEvent $coincidingEvent The celebration of the day before.
+     * @param bool $eveningMass Whether the evening Mass is the Vigil Mass of the celebration.
+     * @param bool $eveningPrayer Whether Evening Prayer is I Vespers of the celebration.
+     * @param bool $leftToTheOrdinary Whether both days are of precept: such an evening "solvi non potest per normam
+     *                                universalem", and the Ordinary indicates the practice to follow
+     *                                (Notitiae 10 [1974] 222-223, n. 4).
+     * @return void
+     */
+    private function giveVigilEvening(
+        LiturgicalEvent $litEvent,
+        string $litEventGradeLcl,
+        \stdClass $coincidingEvent,
+        bool $eveningMass,
+        bool $eveningPrayer,
+        bool $leftToTheOrdinary = false
+    ): void {
+        $litEvent->has_vigil_mass              = $eveningMass;
+        $litEvent->has_vesper_i                = $eveningPrayer;
+        $coincidingEvent->event->has_vesper_ii = !$eveningPrayer;
+        if (false === $eveningMass) {
+            $this->liturgicalEvents->removeEvent($litEvent->event_key . '_vigil');
+        }
+
+        $intro = sprintf(
+            _('The Vigil Mass for the %1$s \'%2$s\' coincides with the %3$s \'%4$s\' in the year %5$d.'),
+            $litEventGradeLcl,
+            $litEvent->name,
+            $coincidingEvent->grade_lcl,
+            $coincidingEvent->event->name,
+            $this->CalendarParams->Year
+        );
+
+        if ($eveningMass && $eveningPrayer) {
+            $outcome = sprintf(
+                _('The first has precedence: it will have Vespers I and a Vigil Mass, whereas \'%s\' will have neither Vespers II nor an evening Mass.'),
+                $coincidingEvent->event->name
+            );
+        } elseif (false === $eveningMass && false === $eveningPrayer) {
+            $outcome = sprintf(
+                _('The last has precedence: it will keep Vespers II and the evening Mass, whereas \'%s\' will have neither a Vigil Mass nor Vespers I.'),
+                $litEvent->name
+            );
+        } elseif ($eveningMass) {
+            $outcome = sprintf(
+                _('The evening Mass is the Vigil Mass of \'%1$s\', the day of precept, whereas Vespers are Vespers II of \'%2$s\', which ranks higher.'),
+                $litEvent->name,
+                $coincidingEvent->event->name
+            );
+        } else {
+            $outcome = sprintf(
+                _('Vespers are Vespers I of \'%1$s\', which ranks higher, whereas the evening Mass is that of \'%2$s\', the day of precept.'),
+                $litEvent->name,
+                $coincidingEvent->event->name
+            );
+        }
+
+        $this->addVigilMessage($litEvent, '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> '
+            . $intro . ' ' . $outcome . ' (' . sprintf(
+                '<a href="%s" target="_blank">Notitiae 20 (1984) 603-605</a>',
+                'https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf'
+            ) . ')');
+
+        if ($leftToTheOrdinary) {
+            $this->addVigilMessage($litEvent, '<span style="padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;">'
+                . _('TO BE DECIDED BY THE ORDINARY') . '</span> ' . sprintf(
+                    /**translators: 1: name of the celebration whose evening it is, 2: name of the celebration of the following day, 3: year */
+                    _('\'%1$s\' and \'%2$s\', the day after, are both of precept in the year %3$d. No universal norm settles which Mass is celebrated on that evening: this calendar follows the general indications given above, and the local Ordinary indicates the practice to follow in the diocese at the beginning of the year, departing from them if pastoral reasons call for it.'),
+                    $coincidingEvent->event->name,
+                    $litEvent->name,
+                    $this->CalendarParams->Year
+                ) . ' (' . sprintf(
+                    '<a href="%s" target="_blank">Notitiae 10 (1974) 222-223, n. 4</a>',
+                    'https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf'
+                ) . ')');
+        }
+    }
+
+    /**
+     * The Vigil Mass and Evening Prayer I of the celebrations named by the 2022 decree of the Dicastery stand, whatever
+     * coincides with them.
+     *
+     * @param LiturgicalEvent $litEvent The celebration named by the decree.
+     * @param string $litEventGradeLcl The localized grade of the celebration.
+     * @param StdClassLiturgicalEvent $coincidingEvent The celebration of the day before.
+     * @return void
+     */
+    private function keepVigilByDecree2022(LiturgicalEvent $litEvent, string $litEventGradeLcl, \stdClass $coincidingEvent): void
+    {
+        $litEvent->has_vigil_mass              = true;
+        $litEvent->has_vesper_i                = true;
+        $coincidingEvent->event->has_vesper_ii = false;
+
+        $this->addVigilMessage($litEvent, '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> ' . sprintf(
+            _('The Vigil Mass for the %1$s \'%2$s\' coincides with the %3$s \'%4$s\' in the year %5$d. As per %6$s, the first has precedence, therefore the Vigil Mass is confirmed as are I Vespers.'),
+            $litEventGradeLcl,
+            $litEvent->name,
+            $coincidingEvent->grade_lcl,
+            $coincidingEvent->event->name,
+            $this->CalendarParams->Year,
+            '<a href="https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/2020/notitiae-56-(2020)/Notitiae-597-NS-005-2020.pdf" target="_blank">' . _('Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments') . '</a>'
+        ));
     }
 
     /**
      * Given a liturgical event, calculate whether it should have a vigil or not, and eventually create the Vigil Mass liturgical event.
      *
-     * If the Vigil coincides with another Solemnity, make a note of it and handle it accordingly.
+     * If the Vigil falls on a Solemnity, a Feast of the Lord or a Sunday, the evening goes to one day or the other.
      *
      * @param LiturgicalEvent $litEvent The liturgical event object.
      */
@@ -2134,9 +2285,9 @@ final class LiturgicalEventCollection
         }
 
         $this->createVigilMassFor($litEvent, $VigilDate);
-        //if however the Vigil coincides with another Solemnity let's make a note of it!
-        if ($this->inSolemnities($VigilDate)) {
-            $coincidingEvent = $this->solemnityCoincidingWithVigil($litEvent, $VigilDate);
+        //if however the Vigil coincides with a day that has an evening of its own, let's make a note of it!
+        if ($this->inSolemnities($VigilDate) || $this->inFeastsLord($VigilDate)) {
+            $coincidingEvent = $this->celebrationCoincidingWithVigil($litEvent, $VigilDate);
             $this->resolveVigilCoincidence($litEvent, $litEventGradeLcl, $coincidingEvent);
         }
     }
@@ -2165,27 +2316,28 @@ final class LiturgicalEventCollection
     }
 
     /**
-     * The Solemnity that falls on the day of the Vigil Mass of a liturgical event.
+     * The celebration with an evening of its own that falls on the day of the Vigil Mass of a liturgical event:
+     * a Solemnity, or else a Feast of the Lord or a Sunday of Ordinary Time or of Christmas Time.
      *
-     * @param LiturgicalEvent $litEvent The liturgical event whose Vigil Mass coincides with a Solemnity.
+     * @param LiturgicalEvent $litEvent The liturgical event whose Vigil Mass coincides with the celebration.
      * @param DateTime $VigilDate The date of the Vigil Mass.
      * @return StdClassLiturgicalEvent
      */
-    private function solemnityCoincidingWithVigil(LiturgicalEvent $litEvent, DateTime $VigilDate): \stdClass
+    private function celebrationCoincidingWithVigil(LiturgicalEvent $litEvent, DateTime $VigilDate): \stdClass
     {
         /** @var StdClassLiturgicalEvent $coincidingEvent */
         $coincidingEvent            = new \stdClass();
         $coincidingEvent->grade_lcl = '';
-        $coincidingEvent->key       = $this->solemnityKeyFromDate($VigilDate);
+        $coincidingEvent->key       = $this->solemnityKeyFromDate($VigilDate) ?? $this->feastsLord->getEventKeyByDate($VigilDate);
         if (null === $coincidingEvent->key) {
-            throw new \Exception('Could not find the Solemnity key that seems to coincide with the Vigil Mass for ' . $litEvent->event_key);
+            throw new \Exception('Could not find the celebration that seems to coincide with the Vigil Mass for ' . $litEvent->event_key);
         }
 
         $coincidingLitEvent = $this->liturgicalEvents->getEvent($coincidingEvent->key);
 
         if (null === $coincidingLitEvent) {
             throw new \Exception(
-                'Could not find the Solemnity ' . $coincidingEvent->key . ' that seems to coincide with the Vigil Mass for ' . $litEvent->event_key
+                'Could not find the celebration ' . $coincidingEvent->key . ' that seems to coincide with the Vigil Mass for ' . $litEvent->event_key
             );
         }
 
@@ -2195,23 +2347,56 @@ final class LiturgicalEventCollection
     }
 
     /**
-     * Decides between a Vigil Mass and the Solemnity that falls on the same day.
+     * Gives the evening of the day before a celebration either to the celebration, which then has its Vigil Mass and
+     * Evening Prayer I, or to the day before, or the evening Mass to one and Evening Prayer to the other.
      *
-     * @param LiturgicalEvent $litEvent The liturgical event whose Vigil Mass coincides with a Solemnity.
+     * A celebration kept only where it applies takes nothing away from the day before, and gives way to a Solemnity.
+     * A Higher Solemnity keeps its
+     * evening, unless the day before is itself one that has no Vigil Mass (Holy Week, the Octave of Easter). The
+     * celebrations named by the 2022 decree of the Dicastery keep theirs when ranked alike. Otherwise Evening Prayer
+     * goes by rank ({@see self::nextDayKeepsEveningPrayer()}) and the evening Mass by precept
+     * ({@see self::nextDayHasEveningMass()}).
+     *
+     * @param LiturgicalEvent $litEvent The liturgical event whose Vigil Mass coincides with the celebration.
      * @param string $litEventGradeLcl The localized grade of the liturgical event.
-     * @param StdClassLiturgicalEvent $coincidingEvent The coinciding Solemnity.
+     * @param StdClassLiturgicalEvent $coincidingEvent The celebration of the day before.
      * @return void
      */
     private function resolveVigilCoincidence(LiturgicalEvent $litEvent, string $litEventGradeLcl, \stdClass $coincidingEvent): void
     {
         if ($litEvent->takesNoPartInPrecedence()) {
-            $this->yieldVigilKeptOnlyWhereApplicable($litEvent, $litEventGradeLcl, $coincidingEvent);
-        } elseif ($litEvent->grade !== LitGrade::HIGHER_SOLEMNITY) {
-            //suppress warning messages for known situations, like the Octave of Easter
-            $this->resolveVigilCoincidenceByPrecedence($litEvent, $litEventGradeLcl, $coincidingEvent);
-        } elseif ($this->liturgicalEventCanHaveVigil($coincidingEvent)) {
-            $this->handleVigilLiturgicalEventCoincidence($litEvent, $litEventGradeLcl, $coincidingEvent, true);
+            // It yields to a Solemnity; before a Feast of the Lord or a Sunday its Vigil Mass stands beside the other
+            // day's evening, which keeps all it has
+            if ($coincidingEvent->event->grade->value >= LitGrade::SOLEMNITY->value) {
+                $this->yieldVigilKeptOnlyWhereApplicable($litEvent, $litEventGradeLcl, $coincidingEvent);
+            }
+            return;
         }
+
+        if ($litEvent->grade === LitGrade::HIGHER_SOLEMNITY) {
+            if ($this->liturgicalEventCanHaveVigil($coincidingEvent)) {
+                // Evening Prayer is the Higher Solemnity's (GNLY n. 61); the Mass goes by precept, so a Sunday keeps
+                // it unless the Higher Solemnity has a Vigil Mass of its own (Christmas, the Epiphany since 2002)
+                $eveningMass       = $this->nextDayHasEveningMass($litEvent, $coincidingEvent, true);
+                $leftToTheOrdinary = self::isDayOfPrecept($litEvent) && self::isDayOfPrecept($coincidingEvent->event);
+                $this->giveVigilEvening($litEvent, $litEventGradeLcl, $coincidingEvent, $eveningMass, true, $leftToTheOrdinary);
+            }
+            return;
+        }
+
+        $key           = $litEvent->event_key;
+        $rankedAlike   = $litEvent->grade === $coincidingEvent->event->grade
+            && $this->isSolemnityLordBVM($key) === $this->isSolemnityLordBVM($coincidingEvent->key);
+        $namedByDecree = $this->CalendarParams->Year === 2022 && ( $key === 'SacredHeart' || $key === 'Lent3' || $key === 'Assumption' );
+        if ($rankedAlike && $namedByDecree) {
+            $this->keepVigilByDecree2022($litEvent, $litEventGradeLcl, $coincidingEvent);
+            return;
+        }
+
+        $eveningPrayer     = $this->nextDayKeepsEveningPrayer($litEvent, $coincidingEvent);
+        $eveningMass       = $this->nextDayHasEveningMass($litEvent, $coincidingEvent, $eveningPrayer);
+        $leftToTheOrdinary = self::isDayOfPrecept($litEvent) && self::isDayOfPrecept($coincidingEvent->event);
+        $this->giveVigilEvening($litEvent, $litEventGradeLcl, $coincidingEvent, $eveningMass, $eveningPrayer, $leftToTheOrdinary);
     }
 
     /**
@@ -2229,44 +2414,14 @@ final class LiturgicalEventCollection
         $this->liturgicalEvents->removeEvent($litEvent->event_key . '_vigil');
         $litEvent->has_vigil_mass = false;
         $litEvent->has_vesper_i   = false;
-        $this->Messages[]         = '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> ' . sprintf(
+        $this->addVigilMessage($litEvent, '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> ' . sprintf(
             _('The Vigil Mass for the %1$s \'%2$s\' coincides with the %3$s \'%4$s\' in the year %5$d. This last Solemnity takes precedence, therefore it will maintain Vespers II and an evening Mass, while the first Solemnity will not have a Vigil Mass or Vespers I.'),
             $litEventGradeLcl,
             $litEvent->name,
             $coincidingEvent->grade_lcl,
             $coincidingEvent->event->name,
             $this->CalendarParams->Year
-        );
-    }
-
-    /**
-     * Decides between the Vigil Mass of a celebration ranked below a Higher Solemnity and the Solemnity it coincides with,
-     * by precedence, by the 2022 decree of the Dicastery, or else flags the case as one to ask the Dicastery about.
-     *
-     * @param LiturgicalEvent $litEvent The liturgical event whose Vigil Mass coincides with a Solemnity.
-     * @param string $litEventGradeLcl The localized grade of the liturgical event.
-     * @param StdClassLiturgicalEvent $coincidingEvent The coinciding Solemnity.
-     * @return void
-     */
-    private function resolveVigilCoincidenceByPrecedence(LiturgicalEvent $litEvent, string $litEventGradeLcl, \stdClass $coincidingEvent): void
-    {
-        $key = $litEvent->event_key;
-        if ($this->coincidingLiturgicalEventTakesPrecedenceOverVigil($litEvent, $coincidingEvent)) {
-            $this->handleVigilLiturgicalEventCoincidence($litEvent, $litEventGradeLcl, $coincidingEvent, false);
-        } elseif ($this->vigilTakesPrecedenceOverCoincidingLiturgicalEvent($litEvent, $coincidingEvent)) {
-            $this->handleVigilLiturgicalEventCoincidence($litEvent, $litEventGradeLcl, $coincidingEvent, true);
-        } elseif ($this->CalendarParams->Year === 2022 && ( $key === 'SacredHeart' || $key === 'Lent3' || $key === 'Assumption' )) {
-            $this->handleVigilLiturgicalEventCoincidence($litEvent, $litEventGradeLcl, $coincidingEvent, 'YEAR2022');
-        } else {
-            $this->Messages[] = '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> ' . sprintf(
-                _('The Vigil Mass for the %1$s \'%2$s\' coincides with the %3$s \'%4$s\' in the year %5$d. We should ask the Dicastery for Divine Worship and the Discipline of the Sacraments what to do about this!'),
-                $litEventGradeLcl,
-                $litEvent->name,
-                $coincidingEvent->grade_lcl,
-                $coincidingEvent->event->name,
-                $this->CalendarParams->Year
-            );
-        }
+        ));
     }
 
     /**

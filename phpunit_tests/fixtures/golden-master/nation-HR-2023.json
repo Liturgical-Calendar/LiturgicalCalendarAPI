@@ -5152,44 +5152,10 @@
             "liturgical_year": "GODINA A",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": false,
+            "has_vesper_ii": true,
             "psalter_week": 4,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Korizma"
-        },
-        {
-            "event_key": "StJoseph_vigil",
-            "name": "sveti Josip, zaručnik Blažene Djevice Marije, zaštitnik Hrvatske Misa bdijenja",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bijela"
-            ],
-            "grade": 6,
-            "grade_lcl": "SVETKOVINA",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Vlastiti",
-            "type": "fixed",
-            "date": "2023-03-19T00:00:00+00:00",
-            "year": 2023,
-            "month": 3,
-            "month_short": "ožu",
-            "month_long": "ožujka",
-            "day": 19,
-            "day_of_the_week_iso8601": 7,
-            "day_of_the_week_short": "ned",
-            "day_of_the_week_long": "nedjelja",
-            "is_vigil_mass": true,
-            "is_vigil_for": "StJoseph",
-            "psalter_week": 0,
-            "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Korizma",
-            "holy_day_of_obligation": true
         },
         {
             "event_key": "StJoseph",
@@ -5218,8 +5184,8 @@
             "day_of_the_week_iso8601": 1,
             "day_of_the_week_short": "pon",
             "day_of_the_week_long": "ponedjeljak",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vigil_mass": false,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "LENT",
@@ -5435,7 +5401,7 @@
             "day_of_the_week_long": "subota",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": true,
+            "has_vesper_ii": false,
             "psalter_week": 0,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Korizma"
@@ -9439,6 +9405,38 @@
             "liturgical_season_lcl": "Vrijeme kroz godinu"
         },
         {
+            "event_key": "OrdSunday12_vigil",
+            "name": "Dvanaesta nedjelja «kroz godinu» Misa bdijenja",
+            "color": [
+                "green"
+            ],
+            "color_lcl": [
+                "zelena"
+            ],
+            "grade": 5,
+            "grade_lcl": "GOSPODNJI BLAGDAN",
+            "grade_abbr": "B✝",
+            "grade_display": "",
+            "common": [],
+            "common_lcl": "",
+            "type": "mobile",
+            "date": "2023-06-24T00:00:00+00:00",
+            "year": 2023,
+            "month": 6,
+            "month_short": "lip",
+            "month_long": "lipnja",
+            "day": 24,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "sub",
+            "day_of_the_week_long": "subota",
+            "liturgical_year": "GODINA A",
+            "is_vigil_mass": true,
+            "is_vigil_for": "OrdSunday12",
+            "psalter_week": 4,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Vrijeme kroz godinu"
+        },
+        {
             "event_key": "OrdSunday12",
             "name": "Dvanaesta nedjelja «kroz godinu»",
             "color": [
@@ -9464,7 +9462,7 @@
             "day_of_the_week_short": "ned",
             "day_of_the_week_long": "nedjelja",
             "liturgical_year": "GODINA A",
-            "has_vigil_mass": false,
+            "has_vigil_mass": true,
             "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 4,
@@ -18967,6 +18965,10 @@
         "svagdan '<i>Petak Peta vazmenog tjedna</i>' je zamijenjen s Spomendan '<i>sveti Leopold Mandić, prezbiter</i>' u godini 2023.",
         "svagdan '<i>Srijeda Osamnaesta tjedna kroz godinu</i>' je zamijenjen s BLAGDAN '<i>sveta Terezija Benedikta od Križa, djevica i mučenica, zaštitnica Europe</i>' u godini 2023.",
         "svagdan '<i>četvrtak Dvadeset druga tjedna kroz godinu</i>' je zamijenjen s Spomendan '<i>sveti Marko Križevčanin, prezbiter i mučenik</i>' u godini 2023.",
-        "svagdan '<i>Utorak Trideset druga tjedna kroz godinu</i>' je zamijenjen s Spomendan '<i>sveti Nikola Tavelić, prezbiter i mučenik</i>' u godini 2023."
+        "svagdan '<i>Utorak Trideset druga tjedna kroz godinu</i>' je zamijenjen s Spomendan '<i>sveti Nikola Tavelić, prezbiter i mučenik</i>' u godini 2023.",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the <i>slavlje s prednošću nad svetkovinom</i> 'Peta korizmena nedjelja' coincides with the SVETKOVINA 'Navještenje Gospodinovo (Blagovijest)' in the year 2023. The first has precedence: it will have Vespers I and a Vigil Mass, whereas 'Navještenje Gospodinovo (Blagovijest)' will have neither Vespers II nor an evening Mass. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the SVETKOVINA 'sveti Josip, zaručnik Blažene Djevice Marije, zaštitnik Hrvatske' coincides with the <i>slavlje s prednošću nad svetkovinom</i> 'Četvrta korizmena nedjelja' in the year 2023. The last has precedence: it will keep Vespers II and the evening Mass, whereas 'sveti Josip, zaručnik Blažene Djevice Marije, zaštitnik Hrvatske' will have neither a Vigil Mass nor Vespers I. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;\">TO BE DECIDED BY THE ORDINARY</span> 'Četvrta korizmena nedjelja' and 'sveti Josip, zaručnik Blažene Djevice Marije, zaštitnik Hrvatske', the day after, are both of precept in the year 2023. No universal norm settles which Mass is celebrated on that evening: this calendar follows the general indications given above, and the local Ordinary indicates the practice to follow in the diocese at the beginning of the year, departing from them if pastoral reasons call for it. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf\" target=\"_blank\">Notitiae 10 (1974) 222-223, n. 4</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the Nedjelja 'Dvanaesta nedjelja «kroz godinu»' coincides with the SVETKOVINA 'Rođenje svetog Ivana Krstitelja' in the year 2023. The evening Mass is the Vigil Mass of 'Dvanaesta nedjelja «kroz godinu»', the day of precept, whereas Vespers are Vespers II of 'Rođenje svetog Ivana Krstitelja', which ranks higher. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)"
     ]
 }

@@ -5108,41 +5108,8 @@
             "liturgical_year": "ANNÉE A",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": false,
+            "has_vesper_ii": true,
             "psalter_week": 4,
-            "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Carême"
-        },
-        {
-            "event_key": "StJoseph_vigil",
-            "name": "Saint Joseph, époux de la Bienheureuse Vierge Marie Messe de la Veille",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "blanc"
-            ],
-            "grade": 6,
-            "grade_lcl": "SOLENNITÉ",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Propre",
-            "type": "fixed",
-            "date": "2023-03-19T00:00:00+00:00",
-            "year": 2023,
-            "month": 3,
-            "month_short": "mars",
-            "month_long": "mars",
-            "day": 19,
-            "day_of_the_week_iso8601": 7,
-            "day_of_the_week_short": "dim.",
-            "day_of_the_week_long": "dimanche",
-            "is_vigil_mass": true,
-            "is_vigil_for": "StJoseph",
-            "psalter_week": 0,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Carême"
         },
@@ -5173,8 +5140,8 @@
             "day_of_the_week_iso8601": 1,
             "day_of_the_week_short": "lun.",
             "day_of_the_week_long": "lundi",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vigil_mass": false,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "LENT",
@@ -5389,7 +5356,7 @@
             "day_of_the_week_long": "samedi",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": true,
+            "has_vesper_ii": false,
             "psalter_week": 0,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Carême"
@@ -9440,6 +9407,38 @@
             "liturgical_season_lcl": "Temps ordinaire"
         },
         {
+            "event_key": "OrdSunday12_vigil",
+            "name": "12ème dimanche du temps ordinaire Messe de la Veille",
+            "color": [
+                "green"
+            ],
+            "color_lcl": [
+                "vert"
+            ],
+            "grade": 5,
+            "grade_lcl": "FÊTE DU SEIGNEUR",
+            "grade_abbr": "F✝",
+            "grade_display": "",
+            "common": [],
+            "common_lcl": "",
+            "type": "mobile",
+            "date": "2023-06-24T00:00:00+00:00",
+            "year": 2023,
+            "month": 6,
+            "month_short": "juin",
+            "month_long": "juin",
+            "day": 24,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "sam.",
+            "day_of_the_week_long": "samedi",
+            "liturgical_year": "ANNÉE A",
+            "is_vigil_mass": true,
+            "is_vigil_for": "OrdSunday12",
+            "psalter_week": 4,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Temps ordinaire"
+        },
+        {
             "event_key": "OrdSunday12",
             "name": "12ème dimanche du temps ordinaire",
             "color": [
@@ -9465,7 +9464,7 @@
             "day_of_the_week_short": "dim.",
             "day_of_the_week_long": "dimanche",
             "liturgical_year": "ANNÉE A",
-            "has_vigil_mass": false,
+            "has_vigil_mass": true,
             "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 4,
@@ -18945,6 +18944,9 @@
         "Le SOLENNITÉ 'Dédicace des églises consacrées dont on ne connaît pas la date de consécration' a été ajouté le <i>last sunday of october</i> depuis l'année 1972 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2023.",
         "Le jour de la semaine '<i>Mardi de la Huitième Semaine du Temps Ordinaire</i>' est supplanté par le Mémoire '<i>Sainte Jeanne d'Arc, vierge, patronne secondaire de la France</i>' en l'année 2023.",
         "Le jour de la semaine '<i>Mercredi de la Dix-huitième Semaine du Temps Ordinaire</i>' est supplanté par le FÊTE '<i>Sainte Thérèse-Bénédicte de la Croix, vierge et martyre, patronne de l'Europe</i>' en l'année 2023.",
-        "Le jour de la semaine '<i>Vendredi de la Vingtième Semaine du Temps Ordinaire</i>' est supplanté par le Mémoire '<i>Saint Louis</i>' en l'année 2023."
+        "Le jour de la semaine '<i>Vendredi de la Vingtième Semaine du Temps Ordinaire</i>' est supplanté par le Mémoire '<i>Saint Louis</i>' en l'année 2023.",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the <i>célébration qui prime sur les solennités</i> '5ème Dimanche de Carême' coincides with the SOLENNITÉ 'L'Annonciation du Seigneur' in the year 2023. The first has precedence: it will have Vespers I and a Vigil Mass, whereas 'L'Annonciation du Seigneur' will have neither Vespers II nor an evening Mass. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the SOLENNITÉ 'Saint Joseph, époux de la Bienheureuse Vierge Marie' coincides with the <i>célébration qui prime sur les solennités</i> '4ème Dimanche de Carême' in the year 2023. The last has precedence: it will keep Vespers II and the evening Mass, whereas 'Saint Joseph, époux de la Bienheureuse Vierge Marie' will have neither a Vigil Mass nor Vespers I. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the Dimanche '12ème dimanche du temps ordinaire' coincides with the SOLENNITÉ 'La Nativité de Saint Jean-Baptiste' in the year 2023. The evening Mass is the Vigil Mass of '12ème dimanche du temps ordinaire', the day of precept, whereas Vespers are Vespers II of 'La Nativité de Saint Jean-Baptiste', which ranks higher. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)"
     ]
 }
