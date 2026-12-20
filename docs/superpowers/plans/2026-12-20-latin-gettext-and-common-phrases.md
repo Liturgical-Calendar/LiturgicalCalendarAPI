@@ -151,6 +151,7 @@ text domain if the test bound it.
 
 - Modify: `src/Enum/LitCommon.php` (add `fromTheCommon()`, remove `possessive()` and `LATIN`)
 - Modify: `src/Models/Calendar/LitCommons.php` (`fullTranslate()`, `i18n()`, remove `getPossessive()`)
+- Modify: `src/Services/LocaleConfigurator.php` (the no-locale Latin fallback throws; see Interfaces)
 - Test: `phpunit_tests/Models/Calendar/LitCommonsLatinFormsTest.php`, new `phpunit_tests/Models/Calendar/LitCommonsPhrasesTest.php`
 
 **Interfaces:**
@@ -163,6 +164,10 @@ text domain if the test bound it.
 - Produces: `LitCommons::i18n(LitCommon $litCommon): string` returns `$litCommon->translate()` for every locale (the
   `$locale` parameter goes; update callers). `fullTranslate(string $locale)` keeps its signature.
 - Before removing `LitCommon::LATIN`, `grep -rn "LitCommon::LATIN" src phpunit_tests` must show no other consumer.
+- Modify: `src/Services/LocaleConfigurator.php`. With `LitCommon::LATIN` gone, Latin with no candidate
+  `LC_MESSAGES` locale throws `ServiceUnavailableException` instead of falling back to English (spec, PR 1, decided in
+  review of PR 1). Update `testLatinWithoutACandidateLocaleFallsBackToEnglishAndWarnsOnce` and its fixture to expect
+  the exception, RED first.
 
 - [ ] **Step 1: Tests.** `LitCommonsPhrasesTest` runs under a configured locale (`LocaleConfigurator::configure()` +
   `bindtextdomain('litcal', …)`; restore in `tearDown()` as `LocaleConfiguratorTest` does) with a data provider:

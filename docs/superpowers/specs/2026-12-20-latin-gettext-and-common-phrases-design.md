@@ -65,7 +65,11 @@ left empty, and that the Latin special cases in the code shrink to what is genui
   candidate the builder finds reliable), and `putenv('LANGUAGE=la')`. Tested: with `LC_MESSAGES=en_US.UTF-8` and
   `LANGUAGE=la`, `_('Vigil Mass')` returns "Missa in Vigilia" while `LC_NUMERIC` and `LC_TIME` stay `C`.
 - If no candidate locale can be set, fall back to today's behaviour (English messages for Latin), never an error, and
-  log a warning once.
+  log a warning once. This holds only while every Latin label is still hard-coded: messages were English before, so
+  nothing turns English. The first PR that removes a Latin branch (PR 2, which removes `LitCommon::LATIN`) changes the
+  fallback to a `ServiceUnavailableException`, as for any other language whose system locale is missing, because from
+  then on an English fallback would produce exactly the silent Latin-to-English change the anti-goals rule out. (Decided
+  in review of PR 1.)
 - Every route that renders gettext strings for Latin must go through `configure()`. Checked: `CalendarHandler`,
   `EventsHandler` and `FerialEventNameGenerator` already do, so they pick the change up. `EasterHandler` calls
   `setlocale()` itself but renders no gettext strings (its Latin months come from `LatinUtils`), so it stays as is.
