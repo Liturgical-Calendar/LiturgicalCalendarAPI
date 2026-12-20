@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 18:45+0100\n"
+"POT-Creation-Date: 2026-12-20 18:59+0100\n"
 "PO-Revision-Date: 2026-12-20 15:36+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Slovak <https://translate.johnromanodorazio.com/projects/"
@@ -19,23 +19,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "X-Generator: Weblate 2026.8.1\n"
-
-#: phpunit_tests/Services/LocaleConfiguratorTest.php:104
-#: phpunit_tests/Services/LocaleConfiguratorTest.php:119
-#: phpunit_tests/Services/LocaleConfiguratorTest.php:124
-#: src/Models/Calendar/LiturgicalEventCollection.php:206
-msgid "Vigil Mass"
-msgstr "Omšová vigília"
-
-#: phpunit_tests/Services/LocaleConfiguratorTest.php:105
-msgid "No such msgid 7f3a"
-msgstr ""
-
-#. translators: context = from the Common of the Blessed Virgin Mary
-#: phpunit_tests/fixtures/latin-codeset-fresh-process.php:27
-#: src/Enum/LitCommon.php:126
-msgid "Blessed Virgin Mary"
-msgstr "Blahoslavená Panna Mária"
 
 #. translators: context = liturgical color
 #: src/Enum/LitColor.php:32
@@ -81,6 +64,11 @@ msgstr "Vlastné"
 #: src/Enum/LitCommon.php:124
 msgid "Dedication of a Church"
 msgstr "Posviacka kostola"
+
+#. translators: context = from the Common of the Blessed Virgin Mary
+#: src/Enum/LitCommon.php:126
+msgid "Blessed Virgin Mary"
+msgstr "Blahoslavená Panna Mária"
 
 #. translators: context = from the Common of Martyrs
 #: src/Enum/LitCommon.php:128
@@ -1812,6 +1800,10 @@ msgstr "; "
 #: src/Models/Calendar/LiturgicalEventCollection.php:205
 msgid "YEAR"
 msgstr "ROK"
+
+#: src/Models/Calendar/LiturgicalEventCollection.php:206
+msgid "Vigil Mass"
+msgstr "Omšová vigília"
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2182
 #, php-format
