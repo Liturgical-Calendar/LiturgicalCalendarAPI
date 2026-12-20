@@ -12,7 +12,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-20 12:32+0000\n"
 "PO-Revision-Date: 2026-12-20 13:44+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: German <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/de/>\n"
 "Language: de\n"
@@ -1802,7 +1802,8 @@ msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
 "year %5$d."
 msgstr ""
-"Die Vigilmesse für den %1$s '%2$s' fällt mit dem %3$s '%4$s' im Jahr %5$d."
+"Die Vigilmesse für den %1$s '%2$s' fällt im Jahr %5$d mit dem %3$s '%4$s' "
+"zusammen."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2192
 #, php-format
@@ -1828,8 +1829,8 @@ msgid ""
 "The evening Mass is the Vigil Mass of '%1$s', the day of precept, whereas "
 "Vespers are Vespers II of '%2$s', which ranks higher."
 msgstr ""
-"Die Abendmesse ist die Vigilmesse von '%1$s', dem Tag des Gebots; während "
-"die Vesper die II. Vesper von '%2$s' ist, die höher rangiert."
+"Die Abendmesse ist die Vigilmesse von '%1$s', dem gebotenen Feiertag, "
+"während die Vesper die II. Vesper von '%2$s' ist, der höherrangigen Feier."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2208
 #, php-format
@@ -1837,12 +1838,12 @@ msgid ""
 "Vespers are Vespers I of '%1$s', which ranks higher, whereas the evening "
 "Mass is that of '%2$s', the day of precept."
 msgstr ""
-"Die Vesper ist die I. Vesper von '%1$s', die höher rangiert, während die "
-"Abendmesse die von '%2$s' ist, dem Tag des Gebots."
+"Die Vesper ist die I. Vesper von '%1$s', der höherrangigen Feier, während "
+"die Abendmesse die von '%2$s' ist, dem gebotenen Feiertag."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2222
 msgid "TO BE DECIDED BY THE ORDINARY"
-msgstr "VOM ORDINARIAT ZU ENTSCHEIDEN"
+msgstr "ENTSCHEIDUNG DES ORTSORDINARIUS"
 
 #. translators: 1: name of the celebration whose evening it is, 2: name of the celebration of the following day, 3: year
 #: src/Models/Calendar/LiturgicalEventCollection.php:2224
@@ -1854,12 +1855,11 @@ msgid ""
 "indicates the practice to follow in the diocese at the beginning of the "
 "year, departing from them if pastoral reasons call for it."
 msgstr ""
-"'%1$s' und '%2$s', der Tag danach, sind beide Tage des Gebots im Jahr %3$d. "
-"Es gibt keine allgemeingültige Regel, die festlegt, welche Messe an diesem "
-"Abend gefeiert wird: Dieser Kalender folgt den allgemeinen Hinweisen, die "
-"oben gegeben wurden, und das zuständige Ordinariat nennt die im Bistum zu "
-"Beginn des Jahres zu befolgende Praxis; davon wird abgewichen, wenn "
-"pastorale Gründe es erforderlich machen."
+"'%1$s' und '%2$s', der Tag danach, sind im Jahr %3$d beide gebotene "
+"Feiertage. Keine allgemeine Norm legt fest, welche Messe an diesem Abend "
+"gefeiert wird: Dieser Kalender folgt den oben gegebenen allgemeinen "
+"Hinweisen, und der Ortsordinarius gibt zu Beginn des Jahres die im Bistum zu "
+"befolgende Praxis an, wobei er aus pastoralen Gründen davon abweichen kann."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2251
 #, php-format
