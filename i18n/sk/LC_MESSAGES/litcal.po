@@ -7,9 +7,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-20 12:32+0000\n"
-"PO-Revision-Date: 2026-12-19 23:00+0000\n"
+"PO-Revision-Date: 2026-12-20 13:44+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Slovak <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/sk/>\n"
@@ -1763,21 +1763,20 @@ msgid "Vigil Mass"
 msgstr "Omšová vigília"
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2182
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
 "year %5$d."
-msgstr "%1$s '%2$s' je nahradený %3$s '%4$s' v roku %5$d."
+msgstr "Vigilná omša pre %1$s '%2$s' sa zhoduje s %3$s '%4$s' v roku %5$d."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2192
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "The first has precedence: it will have Vespers I and a Vigil Mass, whereas "
 "'%s' will have neither Vespers II nor an evening Mass."
 msgstr ""
-"Vigilná omša pre %1$s '%2$s' sa zhoduje s %3$s '%4$s' v roku %5$d. Keďže "
-"prvá slávnosť má prednosť, bude mať prvé vešpery a vigilnú omšu, zatiaľ čo "
-"posledná slávnosť nebude mať ani druhé vešpery, ani večernú omšu."
+"Prvá má prednosť: bude mať Vešpery I a vigilnú omšu, kým '%s' nebude mať ani "
+"Vešpery II, ani večernú omšu."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2197
 #, php-format
@@ -1785,6 +1784,8 @@ msgid ""
 "The last has precedence: it will keep Vespers II and the evening Mass, "
 "whereas '%s' will have neither a Vigil Mass nor Vespers I."
 msgstr ""
+"Posledná má prednosť: zachová Vešpery II a večernú omšu, kým '%s' nebude mať "
+"ani vigilnú omšu, ani Vešpery I."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2202
 #, php-format
@@ -1792,6 +1793,8 @@ msgid ""
 "The evening Mass is the Vigil Mass of '%1$s', the day of precept, whereas "
 "Vespers are Vespers II of '%2$s', which ranks higher."
 msgstr ""
+"Večerná omša je vigilná omša svätyne '%1$s', modlitbový deň, kým Vešpery sú "
+"Vešpery II svätyne '%2$s', ktoré majú vyššie postavenie."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2208
 #, php-format
@@ -1799,10 +1802,12 @@ msgid ""
 "Vespers are Vespers I of '%1$s', which ranks higher, whereas the evening "
 "Mass is that of '%2$s', the day of precept."
 msgstr ""
+"Vešpery sú Vešpery I svätyne '%1$s', ktoré majú vyššie postavenie, kým "
+"večerná omša je omša '%2$s', modlitbový deň."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2222
 msgid "TO BE DECIDED BY THE ORDINARY"
-msgstr ""
+msgstr "TREBA ROZHODNŤT' DIECÉZNYM ORDINIARIOM"
 
 #. translators: 1: name of the celebration whose evening it is, 2: name of the celebration of the following day, 3: year
 #: src/Models/Calendar/LiturgicalEventCollection.php:2224
@@ -1814,6 +1819,11 @@ msgid ""
 "indicates the practice to follow in the diocese at the beginning of the "
 "year, departing from them if pastoral reasons call for it."
 msgstr ""
+"'%1$s' a '%2$s', ďalší deň, sú obidve dni prikázané v roku %3$d. Neexistuje "
+"univerzálna norma, ktorá omša sa slávi práve v ten večerný čas: tento "
+"kalendár sa riadi všeobecnými pokynmi uvedenými vyššie a miestny ordinár "
+"určuje, akú prax sa má dodržať v diecéze na začiatku roka, odchýliac sa od "
+"nich, ak to vyžadujú pastoračné dôvody."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2251
 #, php-format
