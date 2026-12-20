@@ -7,11 +7,19 @@ namespace LiturgicalCalendar\Tests\Enum;
 use LiturgicalCalendar\Api\Enum\LitColor;
 use LiturgicalCalendar\Api\Enum\LitLocale;
 use PHPUnit\Framework\Attributes\CoversClass;
+use LiturgicalCalendar\Tests\Support\GettextLocaleTrait;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(LitColor::class)]
 final class LitColorAmbrosianTest extends TestCase
 {
+    use GettextLocaleTrait;
+
+    protected function tearDown(): void
+    {
+        $this->restoreGettextLocale();
+    }
+
     public function testMorelloAndBlackCasesExist(): void
     {
         $this->assertSame('morello', LitColor::MORELLO->value);
@@ -34,6 +42,7 @@ final class LitColorAmbrosianTest extends TestCase
 
     public function testI18nLatin(): void
     {
+        $this->useGettextLocale(LitLocale::LATIN);
         $this->assertSame('violaceus', LitColor::MORELLO->i18n(LitLocale::LATIN));
         $this->assertSame('niger', LitColor::BLACK->i18n(LitLocale::LATIN));
     }

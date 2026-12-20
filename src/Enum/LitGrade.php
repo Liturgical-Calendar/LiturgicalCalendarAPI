@@ -116,7 +116,10 @@ enum LitGrade: int
     /**
      * Translates a liturgical grade value into a localized string, optionally wrapped in HTML tags.
      *
-     * @param string $locale The locale to use for the translation.
+     * The label comes from the catalogue of the language gettext is set to, Latin included
+     * (LocaleConfigurator::configure()); `$locale` is kept for the callers, which pass the request's locale.
+     *
+     * @param string $locale The request's locale.
      * @param bool $html Optional parameter to determine if the output should be wrapped in HTML tags.
      *                   Defaults to true.
      * @param bool $abbreviate Optional parameter to determine if the output should be abbreviated.
@@ -125,7 +128,6 @@ enum LitGrade: int
      */
     public function i18n(string $locale, bool $html = true, bool $abbreviate = false): string
     {
-        $isLatin = LitLocale::isLatin($locale);
 
         [
             'grade'     => $grade,
@@ -134,65 +136,65 @@ enum LitGrade: int
         ] = match ($this) {
             LitGrade::WEEKDAY => [
                 /**translators: liturgical rank. Keep lowercase  */
-                'grade'     => ( $isLatin ? 'feria'             : _('weekday') ),
+                'grade'     => _('weekday'),
                 /**translators: liturgical rank 'WEEKDAY' in abbreviated form */
-                'gradeAbbr' => ( $isLatin ? 'f'                 : _('w') ),
+                'gradeAbbr' => _('w'),
                 'tags'      => ['<I>','</I>']
             ],
             LitGrade::COMMEMORATION => [
                 /**translators: liturgical rank. Keep lowercase  */
-                'grade'     => ( $isLatin ? 'commemoratio'      : _('commemoration') ),
+                'grade'     => _('commemoration'),
                 /**translators: liturgical rank 'COMMEMORATION' in abbreviated form */
-                'gradeAbbr' => ( $isLatin ? 'm*'                : _('m*') ),
+                'gradeAbbr' => _('m*'),
                 'tags'      => ['<I>','</I>']
             ],
             LitGrade::MEMORIAL_OPT => [
                 /**translators: liturgical rank. Keep lowercase  */
-                'grade'     => ( $isLatin ? 'memoria ad libitum' : _('optional memorial') ),
+                'grade'     => _('optional memorial'),
                 /**translators: liturgical rank 'OPTIONAL MEMORIAL' in abbreviated form */
-                'gradeAbbr' => ( $isLatin ? 'm'                  : _('m') ),
+                'gradeAbbr' => _('m'),
                 'tags'      => ['','']
             ],
             LitGrade::MEMORIAL => [
                 /**translators: liturgical rank. Keep Capitalized  */
-                'grade'     => ( $isLatin ? 'Memoria obligatoria' : _('Memorial') ),
+                'grade'     => _('Memorial'),
                 /**translators: liturgical rank 'MEMORIAL' in abbreviated form */
-                'gradeAbbr' => ( $isLatin ? 'M'                   : _('M') ),
+                'gradeAbbr' => _('M'),
                 'tags'      => ['','']
             ],
             LitGrade::FEAST => [
                 /**translators: liturgical rank. Keep UPPERCASE  */
-                'grade'     => ( $isLatin ? 'FESTUM'            : _('FEAST') ),
+                'grade'     => _('FEAST'),
                 /**translators: liturgical rank 'FEAST' in abbreviated form */
-                'gradeAbbr' => ( $isLatin ? 'F'                 : _('F') ),
+                'gradeAbbr' => _('F'),
                 'tags'      => ['','']
             ],
             LitGrade::FEAST_LORD => [
                 /**translators: liturgical rank. Keep UPPERCASE  */
-                'grade'     => ( $isLatin ? 'FESTUM DOMINI'     : _('FEAST OF THE LORD') ),
+                'grade'     => _('FEAST OF THE LORD'),
                 /**translators: liturgical rank 'FEAST OF THE LORD' in abbreviated form */
-                'gradeAbbr' => ( $isLatin ? 'F✝'                : _('F✝') ),
+                'gradeAbbr' => _('F✝'),
                 'tags'      => ['<B>','</B>']
             ],
             LitGrade::SOLEMNITY => [
                 /**translators: liturgical rank. Keep UPPERCASE  */
-                'grade'     => ( $isLatin ? 'SOLLEMNITAS'       : _('SOLEMNITY') ),
+                'grade'     => _('SOLEMNITY'),
                 /**translators: liturgical rank 'SOLEMNITY' in abbreviated form */
-                'gradeAbbr' => ( $isLatin ? 'S'                 : _('S') ),
+                'gradeAbbr' => _('S'),
                 'tags'      => ['<B>','</B>']
             ],
             LitGrade::HIGHER_SOLEMNITY => [
                 /**translators: liturgical rank. Keep lowercase  */
-                'grade'     => ( $isLatin ? 'celebratio altioris ordinis quam sollemnitatis' : _('celebration with precedence over solemnities') ),
+                'grade'     => _('celebration with precedence over solemnities'),
                 /**translators: liturgical rank 'HIGHER SOLEMNITY' in abbreviated form */
-                'gradeAbbr' => ( $isLatin ? 'S✝'                : _('S✝') ),
+                'gradeAbbr' => _('S✝'),
                 'tags'      => ['<B><I>','</I></B>']
             ],
             LitGrade::INVALID => [
                 /**translators: liturgical rank. Keep lowercase  */
-                'grade'     => ( $isLatin ? 'ignotus'         : 'invalid value' ),
+                'grade'     => 'invalid value',
                 /**translators: liturgical rank 'INVALID' in abbreviated form */
-                'gradeAbbr' => ( $isLatin ? 'ign'               : '???' ),
+                'gradeAbbr' => '???',
                 'tags'      => ['','']
             ],
         };

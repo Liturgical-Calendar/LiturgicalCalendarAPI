@@ -17,31 +17,29 @@ enum LitColor: string
     /**
      * Translates a liturgical color to the specified locale.
      *
-     * This method returns the translation of a given liturgical color based on
-     * the specified locale. If the locale is Latin, it returns the Latin
-     * translation; otherwise, it returns the translation in the current locale.
+     * The label comes from the catalogue of the language gettext is set to, Latin included
+     * (LocaleConfigurator::configure()); `$locale` is kept for the callers, which pass the request's locale.
      *
-     * @param string $locale The locale for the translation.
+     * @param string $locale The request's locale.
      * @return string The translated liturgical color.
      */
     public function i18n(string $locale): string
     {
-        $isLatin = LitLocale::isLatin($locale);
         return match ($this) {
             /**translators: context = liturgical color */
-            LitColor::GREEN  => ( $isLatin ? 'viridis' : _('green') ),
+            LitColor::GREEN  => _('green'),
             /**translators: context = liturgical color */
-            LitColor::PURPLE => ( $isLatin ? 'purpura' : _('purple') ),
+            LitColor::PURPLE => _('purple'),
             /**translators: context = liturgical color */
-            LitColor::WHITE  => ( $isLatin ? 'albus'   : _('white') ),
+            LitColor::WHITE  => _('white'),
             /**translators: context = liturgical color */
-            LitColor::RED    => ( $isLatin ? 'ruber'   : _('red') ),
+            LitColor::RED    => _('red'),
             /**translators: context = liturgical color */
-            LitColor::ROSE   => ( $isLatin ? 'rosea'   : _('rose') ),
-            /**translators: context = liturgical color (Ambrosian "morello"/violet) */
-            LitColor::MORELLO => ( $isLatin ? 'violaceus' : _('morello') ),
+            LitColor::ROSE   => _('rose'),
+            /**translators: context = liturgical color of the Ambrosian rite in Advent and Lent ("morello" in the Italian Ambrosian Missal; Latin "violaceus", Missale Ambrosianum 1981, n. 321 d) */
+            LitColor::MORELLO => _('morello'),
             /**translators: context = liturgical color */
-            LitColor::BLACK   => ( $isLatin ? 'niger'     : _('black') ),
+            LitColor::BLACK   => _('black'),
         };
     }
 }

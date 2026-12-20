@@ -7,11 +7,19 @@ namespace LiturgicalCalendar\Tests\Enum;
 use LiturgicalCalendar\Api\Enum\LitGrade;
 use LiturgicalCalendar\Api\Enum\LitLocale;
 use PHPUnit\Framework\Attributes\CoversClass;
+use LiturgicalCalendar\Tests\Support\GettextLocaleTrait;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(LitGrade::class)]
 final class LitGradeTest extends TestCase
 {
+    use GettextLocaleTrait;
+
+    protected function tearDown(): void
+    {
+        $this->restoreGettextLocale();
+    }
+
     public function testNumericPrecedenceValues(): void
     {
         self::assertSame(7, LitGrade::HIGHER_SOLEMNITY->value);
@@ -27,6 +35,7 @@ final class LitGradeTest extends TestCase
 
     public function testI18nLatinAbbreviatedAndFull(): void
     {
+        $this->useGettextLocale(LitLocale::LATIN);
         self::assertSame('feria', LitGrade::WEEKDAY->i18n(LitLocale::LATIN, html: false));
         self::assertSame('f', LitGrade::WEEKDAY->i18n(LitLocale::LATIN, html: false, abbreviate: true));
         self::assertSame('SOLLEMNITAS', LitGrade::SOLEMNITY->i18n(LitLocale::LATIN, html: false));
@@ -36,11 +45,12 @@ final class LitGradeTest extends TestCase
         self::assertSame('FESTUM DOMINI', LitGrade::FEAST_LORD->i18n(LitLocale::LATIN, html: false));
         self::assertSame('memoria ad libitum', LitGrade::MEMORIAL_OPT->i18n(LitLocale::LATIN, html: false));
         self::assertSame('commemoratio', LitGrade::COMMEMORATION->i18n(LitLocale::LATIN, html: false));
-        self::assertSame('ignotus', LitGrade::INVALID->i18n(LitLocale::LATIN, html: false));
+        self::assertSame('invalid value', LitGrade::INVALID->i18n(LitLocale::LATIN, html: false));
     }
 
     public function testHtmlWrapping(): void
     {
+        $this->useGettextLocale(LitLocale::LATIN);
         // WEEKDAY wraps in <I>...</I>.
         self::assertSame('<I>feria</I>', LitGrade::WEEKDAY->i18n(LitLocale::LATIN));
         // SOLEMNITY wraps in <B>...</B>.
@@ -63,6 +73,7 @@ final class LitGradeTest extends TestCase
 
     public function testHigherSolemnityAbbreviatedLatin(): void
     {
+        $this->useGettextLocale(LitLocale::LATIN);
         self::assertSame('S✝', LitGrade::HIGHER_SOLEMNITY->i18n(LitLocale::LATIN, html: false, abbreviate: true));
     }
 }
