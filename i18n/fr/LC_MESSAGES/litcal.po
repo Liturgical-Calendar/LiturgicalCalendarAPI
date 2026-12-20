@@ -13,7 +13,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-20 12:32+0000\n"
 "PO-Revision-Date: 2026-12-20 13:44+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: French <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/fr/>\n"
 "Language: fr\n"
@@ -1828,7 +1828,8 @@ msgid ""
 "Vespers are Vespers II of '%2$s', which ranks higher."
 msgstr ""
 "La messe du soir est la Messe de la Veillée de '%1$s', le jour de précepte, "
-"tandis que les Vêpres sont les Vêpres II de '%2$s', qui ont priorité."
+"tandis que les Vêpres sont les Vêpres II de '%2$s', qui est de rang "
+"supérieur."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2208
 #, php-format
@@ -1836,12 +1837,12 @@ msgid ""
 "Vespers are Vespers I of '%1$s', which ranks higher, whereas the evening "
 "Mass is that of '%2$s', the day of precept."
 msgstr ""
-"Les Vêpres sont les Vêpres I de '%1$s', qui ont priorité, tandis que la "
-"messe du soir est celle de '%2$s', le jour de précepte."
+"Les Vêpres sont les Vêpres I de '%1$s', qui est de rang supérieur, tandis "
+"que la messe du soir est celle de '%2$s', le jour de précepte."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2222
 msgid "TO BE DECIDED BY THE ORDINARY"
-msgstr "À DÉCIDER PAR L'AUTORITÉ ORDINAIRE"
+msgstr "À DÉCIDER PAR L'ORDINAIRE"
 
 #. translators: 1: name of the celebration whose evening it is, 2: name of the celebration of the following day, 3: year
 #: src/Models/Calendar/LiturgicalEventCollection.php:2224
@@ -1853,11 +1854,11 @@ msgid ""
 "indicates the practice to follow in the diocese at the beginning of the "
 "year, departing from them if pastoral reasons call for it."
 msgstr ""
-"'%1$s' et '%2$s', le jour suivant, sont tous deux des jours de précepte "
-"l'année %3$d. Aucun normé universel ne précise quelle Messe est célébrée en "
+"'%1$s' et '%2$s', le jour suivant, sont tous deux des jours de précepte en "
+"l'année %3$d. Aucune norme universelle ne précise quelle Messe est célébrée "
 "ce soir-là : ce calendrier suit les indications générales données ci-dessus, "
-"et l'autorité ordinaire locale indique la pratique à suivre dans le diocèse "
-"au début de l'année, en s'en écartant si des raisons pastorales le demandent."
+"et l'Ordinaire du lieu indique la pratique à suivre dans le diocèse au début "
+"de l'année, en s'en écartant si des raisons pastorales le demandent."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2251
 #, php-format
