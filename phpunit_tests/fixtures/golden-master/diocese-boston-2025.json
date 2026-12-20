@@ -176,7 +176,7 @@
                 "Pastors:For One Pastor",
                 "Doctors"
             ],
-            "common_lcl": "From the Common of Pastors: For One Pastor; or From the Common of Doctors",
+            "common_lcl": "From the Common of Pastors: For One Pastor, or from the Common of Doctors of the Church",
             "type": "fixed",
             "date": "2024-12-04T00:00:00+00:00",
             "year": 2024,
@@ -594,7 +594,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "From the Common of Martyrs: For a Virgin Martyr; or From the Common of Virgins: For One Virgin",
+            "common_lcl": "From the Common of Martyrs: For a Virgin Martyr, or from the Common of Virgins: For One Virgin",
             "type": "fixed",
             "date": "2024-12-13T00:00:00+00:00",
             "year": 2024,
@@ -910,7 +910,7 @@
                 "Pastors:For One Pastor",
                 "Doctors"
             ],
-            "common_lcl": "From the Common of Pastors: For One Pastor; or From the Common of Doctors",
+            "common_lcl": "From the Common of Pastors: For One Pastor, or from the Common of Doctors of the Church",
             "type": "fixed",
             "date": "2024-12-21T00:00:00+00:00",
             "year": 2024,
@@ -1040,7 +1040,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "From the Common of Pastors: For One Pastor; or From the Common of Holy Men and Women: For Those Who Practiced Works of Mercy",
+            "common_lcl": "From the Common of Pastors: For One Pastor, or from the Common of Holy Men and Women: For Those Who Practiced Works of Mercy",
             "type": "fixed",
             "date": "2024-12-23T00:00:00+00:00",
             "year": 2024,
@@ -1996,7 +1996,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "From the Common of Pastors: For a Bishop; or From the Common of Doctors",
+            "common_lcl": "From the Common of Pastors: For a Bishop, or from the Common of Doctors of the Church",
             "type": "fixed",
             "date": "2025-01-13T00:00:00+00:00",
             "year": 2025,
@@ -2317,7 +2317,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "From the Common of Martyrs: For One Martyr; or From the Common of Pastors: For a Pope",
+            "common_lcl": "From the Common of Martyrs: For One Martyr, or from the Common of Pastors: For a Pope",
             "type": "fixed",
             "date": "2025-01-20T00:00:00+00:00",
             "year": 2025,
@@ -2384,7 +2384,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "From the Common of Martyrs: For a Virgin Martyr; or From the Common of Virgins: For One Virgin",
+            "common_lcl": "From the Common of Martyrs: For a Virgin Martyr, or from the Common of Virgins: For One Virgin",
             "type": "fixed",
             "date": "2025-01-21T00:00:00+00:00",
             "year": 2025,
@@ -2515,7 +2515,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "From the Common of Pastors: For a Bishop; or From the Common of Doctors",
+            "common_lcl": "From the Common of Pastors: For a Bishop, or from the Common of Doctors of the Church",
             "type": "fixed",
             "date": "2025-01-24T00:00:00+00:00",
             "year": 2025,
@@ -2678,7 +2678,7 @@
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "From the Common of Virgins: For One Virgin; or From the Common of Holy Men and Women: For Educators",
+            "common_lcl": "From the Common of Virgins: For One Virgin, or from the Common of Holy Men and Women: For Educators",
             "type": "fixed",
             "date": "2025-01-27T00:00:00+00:00",
             "year": 2025,
@@ -2711,7 +2711,7 @@
                 "Pastors:For One Pastor",
                 "Doctors"
             ],
-            "common_lcl": "From the Common of Pastors: For One Pastor; or From the Common of Doctors",
+            "common_lcl": "From the Common of Pastors: For One Pastor, or from the Common of Doctors of the Church",
             "type": "fixed",
             "date": "2025-01-28T00:00:00+00:00",
             "year": 2025,
@@ -2806,7 +2806,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "From the Common of Pastors: For One Pastor; or From the Common of Holy Men and Women: For Educators",
+            "common_lcl": "From the Common of Pastors: For One Pastor, or from the Common of Holy Men and Women: For Educators",
             "type": "fixed",
             "date": "2025-01-31T00:00:00+00:00",
             "year": 2025,
@@ -3004,7 +3004,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "From the Common of Martyrs: For One Martyr; or From the Common of Pastors: For a Bishop",
+            "common_lcl": "From the Common of Martyrs: For One Martyr, or from the Common of Pastors: For a Bishop",
             "type": "fixed",
             "date": "2025-02-03T00:00:00+00:00",
             "year": 2025,
@@ -3037,7 +3037,7 @@
                 "Pastors:For a Bishop",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "From the Common of Pastors: For a Bishop; or From the Common of Pastors: For Missionaries",
+            "common_lcl": "From the Common of Pastors: For a Bishop, or from the Common of Pastors: For Missionaries",
             "type": "fixed",
             "date": "2025-02-03T00:00:00+00:00",
             "year": 2025,
@@ -3103,7 +3103,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "From the Common of Martyrs: For a Virgin Martyr; or From the Common of Virgins: For One Virgin",
+            "common_lcl": "From the Common of Martyrs: For a Virgin Martyr, or from the Common of Virgins: For One Virgin",
             "type": "fixed",
             "date": "2025-02-05T00:00:00+00:00",
             "year": 2025,
@@ -3393,7 +3393,7 @@
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For a Nun"
             ],
-            "common_lcl": "From the Common of Virgins: For One Virgin; or From the Common of Holy Men and Women: For a Nun",
+            "common_lcl": "From the Common of Virgins: For One Virgin, or from the Common of Holy Men and Women: For a Nun",
             "type": "fixed",
             "date": "2025-02-10T00:00:00+00:00",
             "year": 2025,
@@ -3900,7 +3900,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "From the Common of Pastors: For a Bishop; or From the Common of Doctors",
+            "common_lcl": "From the Common of Pastors: For a Bishop, or from the Common of Doctors of the Church",
             "type": "fixed",
             "date": "2025-02-21T00:00:00+00:00",
             "year": 2025,
@@ -4156,7 +4156,7 @@
                 "Holy Men and Women:For an Abbot",
                 "Doctors"
             ],
-            "common_lcl": "From the Common of Holy Men and Women: For an Abbot; or From the Common of Doctors",
+            "common_lcl": "From the Common of Holy Men and Women: For an Abbot, or from the Common of Doctors of the Church",
             "type": "fixed",
             "date": "2025-02-27T00:00:00+00:00",
             "year": 2025,
@@ -4628,7 +4628,7 @@
                 "Holy Men and Women:For Religious",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "From the Common of Holy Men and Women: For Religious; or From the Common of Holy Men and Women: For Those Who Practiced Works of Mercy",
+            "common_lcl": "From the Common of Holy Men and Women: For Religious, or from the Common of Holy Men and Women: For Those Who Practiced Works of Mercy",
             "type": "fixed",
             "date": "2025-03-08T00:00:00+00:00",
             "year": 2025,
@@ -5005,7 +5005,7 @@
                 "Pastors:For a Bishop",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "From the Common of Pastors: For a Bishop; or From the Common of Pastors: For Missionaries",
+            "common_lcl": "From the Common of Pastors: For a Bishop, or from the Common of Pastors: For Missionaries",
             "type": "fixed",
             "date": "2025-03-17T00:00:00+00:00",
             "year": 2025,
@@ -5068,7 +5068,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "From the Common of Pastors: For a Bishop; or From the Common of Doctors",
+            "common_lcl": "From the Common of Pastors: For a Bishop, or from the Common of Doctors of the Church",
             "type": "fixed",
             "date": "2025-03-18T00:00:00+00:00",
             "year": 2025,
@@ -5799,7 +5799,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "From the Common of Pastors: For a Bishop; or From the Common of Doctors",
+            "common_lcl": "From the Common of Pastors: For a Bishop, or from the Common of Doctors of the Church",
             "type": "fixed",
             "date": "2025-04-04T00:00:00+00:00",
             "year": 2025,
@@ -5991,7 +5991,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "From the Common of Pastors: For One Pastor; or From the Common of Holy Men and Women: For Educators",
+            "common_lcl": "From the Common of Pastors: For One Pastor, or from the Common of Holy Men and Women: For Educators",
             "type": "fixed",
             "date": "2025-04-07T00:00:00+00:00",
             "year": 2025,
@@ -6146,7 +6146,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "From the Common of Martyrs: For One Martyr; or From the Common of Pastors: For a Bishop",
+            "common_lcl": "From the Common of Martyrs: For One Martyr, or from the Common of Pastors: For a Bishop",
             "type": "fixed",
             "date": "2025-04-11T00:00:00+00:00",
             "year": 2025,
@@ -6804,7 +6804,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "From the Common of Martyrs: For One Martyr; or From the Common of Pastors: For Missionaries",
+            "common_lcl": "From the Common of Martyrs: For One Martyr, or from the Common of Pastors: For Missionaries",
             "type": "fixed",
             "date": "2025-04-28T00:00:00+00:00",
             "year": 2025,
@@ -7336,7 +7336,7 @@
                 "Pastors:For One Pastor",
                 "Doctors"
             ],
-            "common_lcl": "From the Common of Pastors: For One Pastor; or From the Common of Doctors",
+            "common_lcl": "From the Common of Pastors: For One Pastor, or from the Common of Doctors of the Church",
             "type": "fixed",
             "date": "2025-05-10T00:00:00+00:00",
             "year": 2025,
@@ -7905,7 +7905,7 @@
                 "Pastors:For Missionaries",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "From the Common of Pastors: For Missionaries; or From the Common of Holy Men and Women: For Religious",
+            "common_lcl": "From the Common of Pastors: For Missionaries, or from the Common of Holy Men and Women: For Religious",
             "type": "fixed",
             "date": "2025-05-20T00:00:00+00:00",
             "year": 2025,
@@ -8251,7 +8251,7 @@
                 "Pastors:For a Bishop",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "From the Common of Pastors: For a Bishop; or From the Common of Pastors: For Missionaries",
+            "common_lcl": "From the Common of Pastors: For a Bishop, or from the Common of Pastors: For Missionaries",
             "type": "fixed",
             "date": "2025-05-27T00:00:00+00:00",
             "year": 2025,
@@ -8638,7 +8638,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "From the Common of Martyrs: For One Martyr; or From the Common of Pastors: For Missionaries",
+            "common_lcl": "From the Common of Martyrs: For One Martyr, or from the Common of Pastors: For Missionaries",
             "type": "fixed",
             "date": "2025-06-05T00:00:00+00:00",
             "year": 2025,
@@ -8701,7 +8701,7 @@
                 "Pastors:For a Bishop",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "From the Common of Pastors: For a Bishop; or From the Common of Holy Men and Women: For Religious",
+            "common_lcl": "From the Common of Pastors: For a Bishop, or from the Common of Holy Men and Women: For Religious",
             "type": "fixed",
             "date": "2025-06-06T00:00:00+00:00",
             "year": 2025,
@@ -8958,7 +8958,7 @@
                 "Doctors",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "From the Common of Pastors: For One Pastor; or From the Common of Doctors; or From the Common of Holy Men and Women: For Religious",
+            "common_lcl": "From the Common of Pastors: For One Pastor, or from the Common of Doctors of the Church, or from the Common of Holy Men and Women: For Religious",
             "type": "fixed",
             "date": "2025-06-13T00:00:00+00:00",
             "year": 2025,
@@ -9930,7 +9930,7 @@
                 "Pastors:For One Pastor",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "From the Common of Pastors: For One Pastor; or From the Common of Pastors: For Missionaries",
+            "common_lcl": "From the Common of Pastors: For One Pastor, or from the Common of Pastors: For Missionaries",
             "type": "fixed",
             "date": "2025-07-01T00:00:00+00:00",
             "year": 2025,
@@ -10153,7 +10153,7 @@
                 "Holy Men and Women:For Religious",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "From the Common of Pastors: For One Pastor; or From the Common of Holy Men and Women: For Religious; or From the Common of Holy Men and Women: For Educators",
+            "common_lcl": "From the Common of Pastors: For One Pastor, or from the Common of Holy Men and Women: For Religious, or from the Common of Holy Men and Women: For Educators",
             "type": "fixed",
             "date": "2025-07-05T00:00:00+00:00",
             "year": 2025,
@@ -10635,7 +10635,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "From the Common of Pastors: For a Bishop; or From the Common of Doctors",
+            "common_lcl": "From the Common of Pastors: For a Bishop, or from the Common of Doctors of the Church",
             "type": "fixed",
             "date": "2025-07-15T00:00:00+00:00",
             "year": 2025,
@@ -10987,7 +10987,7 @@
                 "Doctors",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "From the Common of Pastors: For One Pastor; or From the Common of Doctors; or From the Common of Holy Men and Women: For Religious",
+            "common_lcl": "From the Common of Pastors: For One Pastor, or from the Common of Doctors of the Church, or from the Common of Holy Men and Women: For Religious",
             "type": "fixed",
             "date": "2025-07-21T00:00:00+00:00",
             "year": 2025,
@@ -11083,7 +11083,7 @@
                 "Holy Men and Women:For Religious",
                 "Holy Men and Women:For Holy Women"
             ],
-            "common_lcl": "From the Common of Holy Men and Women: For Religious; or From the Common of Holy Men and Women: For Holy Women",
+            "common_lcl": "From the Common of Holy Men and Women: For Religious, or from the Common of Holy Men and Women: For Holy Women",
             "type": "fixed",
             "date": "2025-07-23T00:00:00+00:00",
             "year": 2025,
@@ -11147,7 +11147,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For a Monk"
             ],
-            "common_lcl": "From the Common of Pastors: For One Pastor; or From the Common of Holy Men and Women: For a Monk",
+            "common_lcl": "From the Common of Pastors: For One Pastor, or from the Common of Holy Men and Women: For a Monk",
             "type": "fixed",
             "date": "2025-07-24T00:00:00+00:00",
             "year": 2025,
@@ -11405,7 +11405,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "From the Common of Pastors: For a Bishop; or From the Common of Doctors",
+            "common_lcl": "From the Common of Pastors: For a Bishop, or from the Common of Doctors of the Church",
             "type": "fixed",
             "date": "2025-07-30T00:00:00+00:00",
             "year": 2025,
@@ -11470,7 +11470,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "From the Common of Pastors: For a Bishop; or From the Common of Doctors",
+            "common_lcl": "From the Common of Pastors: For a Bishop, or from the Common of Doctors of the Church",
             "type": "fixed",
             "date": "2025-08-01T00:00:00+00:00",
             "year": 2025,
@@ -11566,7 +11566,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "From the Common of Pastors: For One Pastor; or From the Common of Holy Men and Women: For Religious",
+            "common_lcl": "From the Common of Pastors: For One Pastor, or from the Common of Holy Men and Women: For Religious",
             "type": "fixed",
             "date": "2025-08-02T00:00:00+00:00",
             "year": 2025,
@@ -11888,7 +11888,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "From the Common of Pastors: For One Pastor; or From the Common of Holy Men and Women: For Religious",
+            "common_lcl": "From the Common of Pastors: For One Pastor, or from the Common of Holy Men and Women: For Religious",
             "type": "fixed",
             "date": "2025-08-07T00:00:00+00:00",
             "year": 2025,
@@ -11986,7 +11986,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "From the Common of Martyrs: For a Virgin Martyr; or From the Common of Virgins: For One Virgin",
+            "common_lcl": "From the Common of Martyrs: For a Virgin Martyr, or from the Common of Virgins: For One Virgin",
             "type": "fixed",
             "date": "2025-08-09T00:00:00+00:00",
             "year": 2025,
@@ -12118,7 +12118,7 @@
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For a Nun"
             ],
-            "common_lcl": "From the Common of Virgins: For One Virgin; or From the Common of Holy Men and Women: For a Nun",
+            "common_lcl": "From the Common of Virgins: For One Virgin, or from the Common of Holy Men and Women: For a Nun",
             "type": "fixed",
             "date": "2025-08-11T00:00:00+00:00",
             "year": 2025,
@@ -12247,7 +12247,7 @@
                 "Martyrs:For Several Martyrs",
                 "Pastors:For Several Pastors"
             ],
-            "common_lcl": "From the Common of Martyrs: For Several Martyrs; or From the Common of Pastors: For Several Pastors",
+            "common_lcl": "From the Common of Martyrs: For Several Martyrs, or from the Common of Pastors: For Several Pastors",
             "type": "fixed",
             "date": "2025-08-13T00:00:00+00:00",
             "year": 2025,
@@ -12609,7 +12609,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "From the Common of Pastors: For One Pastor; or From the Common of Holy Men and Women: For Religious",
+            "common_lcl": "From the Common of Pastors: For One Pastor, or from the Common of Holy Men and Women: For Religious",
             "type": "fixed",
             "date": "2025-08-19T00:00:00+00:00",
             "year": 2025,
@@ -12963,7 +12963,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "From the Common of Pastors: For One Pastor; or From the Common of Holy Men and Women: For Educators",
+            "common_lcl": "From the Common of Pastors: For One Pastor, or from the Common of Holy Men and Women: For Educators",
             "type": "fixed",
             "date": "2025-08-25T00:00:00+00:00",
             "year": 2025,
@@ -13409,7 +13409,7 @@
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "From the Common of Virgins: For One Virgin; or From the Common of Holy Men and Women: For Those Who Practiced Works of Mercy",
+            "common_lcl": "From the Common of Virgins: For One Virgin, or from the Common of Holy Men and Women: For Those Who Practiced Works of Mercy",
             "type": "fixed",
             "date": "2025-09-05T00:00:00+00:00",
             "year": 2025,
@@ -13604,7 +13604,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "From the Common of Pastors: For One Pastor; or From the Common of Holy Men and Women: For Those Who Practiced Works of Mercy",
+            "common_lcl": "From the Common of Pastors: For One Pastor, or from the Common of Holy Men and Women: For Those Who Practiced Works of Mercy",
             "type": "fixed",
             "date": "2025-09-09T00:00:00+00:00",
             "year": 2025,
@@ -13897,7 +13897,7 @@
                 "Martyrs:For Several Martyrs",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "From the Common of Martyrs: For Several Martyrs; or From the Common of Pastors: For a Bishop",
+            "common_lcl": "From the Common of Martyrs: For Several Martyrs, or from the Common of Pastors: For a Bishop",
             "type": "fixed",
             "date": "2025-09-16T00:00:00+00:00",
             "year": 2025,
@@ -13961,7 +13961,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "From the Common of Pastors: For a Bishop; or From the Common of Doctors",
+            "common_lcl": "From the Common of Pastors: For a Bishop, or from the Common of Doctors of the Church",
             "type": "fixed",
             "date": "2025-09-17T00:00:00+00:00",
             "year": 2025,
@@ -13994,7 +13994,7 @@
                 "Virgins:For One Virgin",
                 "Doctors"
             ],
-            "common_lcl": "From the Common of Virgins: For One Virgin; or From the Common of Doctors",
+            "common_lcl": "From the Common of Virgins: For One Virgin, or from the Common of Doctors of the Church",
             "type": "fixed",
             "date": "2025-09-17T00:00:00+00:00",
             "year": 2025,
@@ -14091,7 +14091,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "From the Common of Martyrs: For One Martyr; or From the Common of Pastors: For a Bishop",
+            "common_lcl": "From the Common of Martyrs: For One Martyr, or from the Common of Pastors: For a Bishop",
             "type": "fixed",
             "date": "2025-09-19T00:00:00+00:00",
             "year": 2025,
@@ -14254,7 +14254,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "From the Common of Pastors: For One Pastor; or From the Common of Holy Men and Women: For Religious",
+            "common_lcl": "From the Common of Pastors: For One Pastor, or from the Common of Holy Men and Women: For Religious",
             "type": "fixed",
             "date": "2025-09-23T00:00:00+00:00",
             "year": 2025,
@@ -14800,7 +14800,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For a Monk"
             ],
-            "common_lcl": "From the Common of Pastors: For One Pastor; or From the Common of Holy Men and Women: For a Monk",
+            "common_lcl": "From the Common of Pastors: For One Pastor, or from the Common of Holy Men and Women: For a Monk",
             "type": "fixed",
             "date": "2025-10-06T00:00:00+00:00",
             "year": 2025,
@@ -14991,7 +14991,7 @@
                 "Pastors:For Missionaries",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "From the Common of Pastors: For Missionaries; or From the Common of Holy Men and Women: For Those Who Practiced Works of Mercy",
+            "common_lcl": "From the Common of Pastors: For Missionaries, or from the Common of Holy Men and Women: For Those Who Practiced Works of Mercy",
             "type": "fixed",
             "date": "2025-10-09T00:00:00+00:00",
             "year": 2025,
@@ -15281,7 +15281,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "From the Common of Martyrs: For One Martyr; or From the Common of Pastors: For a Pope",
+            "common_lcl": "From the Common of Martyrs: For One Martyr, or from the Common of Pastors: For a Pope",
             "type": "fixed",
             "date": "2025-10-14T00:00:00+00:00",
             "year": 2025,
@@ -15377,7 +15377,7 @@
                 "Holy Men and Women:For Religious",
                 "Holy Men and Women:For Holy Women"
             ],
-            "common_lcl": "From the Common of Holy Men and Women: For Religious; or From the Common of Holy Men and Women: For Holy Women",
+            "common_lcl": "From the Common of Holy Men and Women: For Religious, or from the Common of Holy Men and Women: For Holy Women",
             "type": "fixed",
             "date": "2025-10-16T00:00:00+00:00",
             "year": 2025,
@@ -15763,7 +15763,7 @@
                 "Pastors:For Missionaries",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "From the Common of Pastors: For Missionaries; or From the Common of Holy Men and Women: For Religious",
+            "common_lcl": "From the Common of Pastors: For Missionaries, or from the Common of Holy Men and Women: For Religious",
             "type": "fixed",
             "date": "2025-10-23T00:00:00+00:00",
             "year": 2025,
@@ -15827,7 +15827,7 @@
                 "Pastors:For a Bishop",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "From the Common of Pastors: For a Bishop; or From the Common of Pastors: For Missionaries",
+            "common_lcl": "From the Common of Pastors: For a Bishop, or from the Common of Pastors: For Missionaries",
             "type": "fixed",
             "date": "2025-10-24T00:00:00+00:00",
             "year": 2025,
@@ -16669,7 +16669,7 @@
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "From the Common of Virgins: For One Virgin; or From the Common of Holy Men and Women: For Those Who Practiced Works of Mercy",
+            "common_lcl": "From the Common of Virgins: For One Virgin, or from the Common of Holy Men and Women: For Those Who Practiced Works of Mercy",
             "type": "fixed",
             "date": "2025-11-13T00:00:00+00:00",
             "year": 2025,
@@ -16764,7 +16764,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "From the Common of Pastors: For a Bishop; or From the Common of Doctors",
+            "common_lcl": "From the Common of Pastors: For a Bishop, or from the Common of Doctors of the Church",
             "type": "fixed",
             "date": "2025-11-15T00:00:00+00:00",
             "year": 2025,
@@ -17119,7 +17119,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "From the Common of Martyrs: For a Virgin Martyr; or From the Common of Virgins: For One Virgin",
+            "common_lcl": "From the Common of Martyrs: For a Virgin Martyr, or from the Common of Virgins: For One Virgin",
             "type": "fixed",
             "date": "2025-11-22T00:00:00+00:00",
             "year": 2025,
@@ -17284,7 +17284,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "From the Common of Martyrs: For a Virgin Martyr; or From the Common of Virgins: For One Virgin",
+            "common_lcl": "From the Common of Martyrs: For a Virgin Martyr, or from the Common of Virgins: For One Virgin",
             "type": "fixed",
             "date": "2025-11-25T00:00:00+00:00",
             "year": 2025,

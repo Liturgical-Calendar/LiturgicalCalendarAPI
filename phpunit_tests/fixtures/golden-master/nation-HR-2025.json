@@ -171,7 +171,7 @@
                 "Pastors:For One Pastor",
                 "Doctors"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za jednog pastira; ili Iz Zajedničkog of Naučitelji",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za jednog pastira, ili iz zajedničkog obrasca za crkvene naučitelje",
             "type": "fixed",
             "date": "2024-12-04T00:00:00+00:00",
             "year": 2024,
@@ -260,7 +260,7 @@
             "common": [
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za biskupa",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za biskupa",
             "type": "fixed",
             "date": "2024-12-06T00:00:00+00:00",
             "year": 2024,
@@ -451,7 +451,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Iz Zajedničkog of the Blažena Djevica Marija",
+            "common_lcl": "Iz zajedničkog obrasca za Blaženu Djevicu Mariju",
             "type": "fixed",
             "date": "2024-12-10T00:00:00+00:00",
             "year": 2024,
@@ -511,7 +511,7 @@
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za papu",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za papu",
             "type": "fixed",
             "date": "2024-12-11T00:00:00+00:00",
             "year": 2024,
@@ -571,7 +571,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Iz Zajedničkog of the Blažena Djevica Marija",
+            "common_lcl": "Iz zajedničkog obrasca za Blaženu Djevicu Mariju",
             "type": "fixed",
             "date": "2024-12-12T00:00:00+00:00",
             "year": 2024,
@@ -605,7 +605,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za djevicu mučenicu; ili Iz Zajedničkog of Djevice: Za jednu djevicu",
+            "common_lcl": "Iz zajedničkog obrasca za mučenike: Za djevicu mučenicu, ili iz zajedničkog obrasca za djevice: Za jednu djevicu",
             "type": "fixed",
             "date": "2024-12-13T00:00:00+00:00",
             "year": 2024,
@@ -911,7 +911,7 @@
                 "Pastors:For One Pastor",
                 "Doctors"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za jednog pastira; ili Iz Zajedničkog of Naučitelji",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za jednog pastira, ili iz zajedničkog obrasca za crkvene naučitelje",
             "type": "fixed",
             "date": "2024-12-21T00:00:00+00:00",
             "year": 2024,
@@ -1037,7 +1037,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za jednog pastira; ili Iz Zajedničkog of Sveci i Svetice: Za one koji su vršili djela milosrđa",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za jednog pastira, ili iz zajedničkog obrasca za svete muževe i žene: Za one koji su vršili djela milosrđa",
             "type": "fixed",
             "date": "2024-12-23T00:00:00+00:00",
             "year": 2024,
@@ -1378,7 +1378,7 @@
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za papu",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za papu",
             "type": "fixed",
             "date": "2024-12-31T00:00:00+00:00",
             "year": 2024,
@@ -1718,7 +1718,7 @@
             "common": [
                 "Pastors:For One Pastor"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za jednog pastira",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za jednog pastira",
             "type": "fixed",
             "date": "2025-01-07T00:00:00+00:00",
             "year": 2025,
@@ -1961,7 +1961,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za biskupa; ili Iz Zajedničkog of Naučitelji",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za biskupa, ili iz zajedničkog obrasca za crkvene naučitelje",
             "type": "fixed",
             "date": "2025-01-13T00:00:00+00:00",
             "year": 2025,
@@ -2143,7 +2143,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Iz Zajedničkog of the Blažena Djevica Marija",
+            "common_lcl": "Iz zajedničkog obrasca za Blaženu Djevicu Mariju",
             "type": "mobile",
             "date": "2025-01-18T00:00:00+00:00",
             "year": 2025,
@@ -2272,7 +2272,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za jednog mučenika; ili Iz Zajedničkog of Pastiri: Za papu",
+            "common_lcl": "Iz zajedničkog obrasca za mučenike: Za jednog mučenika, ili iz zajedničkog obrasca za pastire: Za papu",
             "type": "fixed",
             "date": "2025-01-20T00:00:00+00:00",
             "year": 2025,
@@ -2303,7 +2303,7 @@
             "common": [
                 "Martyrs:For One Martyr"
             ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za jednog mučenika",
+            "common_lcl": "Iz zajedničkog obrasca za mučenike: Za jednog mučenika",
             "type": "fixed",
             "date": "2025-01-20T00:00:00+00:00",
             "year": 2025,
@@ -2337,7 +2337,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za djevicu mučenicu; ili Iz Zajedničkog of Djevice: Za jednu djevicu",
+            "common_lcl": "Iz zajedničkog obrasca za mučenike: Za djevicu mučenicu, ili iz zajedničkog obrasca za djevice: Za jednu djevicu",
             "type": "fixed",
             "date": "2025-01-21T00:00:00+00:00",
             "year": 2025,
@@ -2398,7 +2398,7 @@
             "common": [
                 "Martyrs:For One Martyr"
             ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za jednog mučenika",
+            "common_lcl": "Iz zajedničkog obrasca za mučenike: Za jednog mučenika",
             "type": "fixed",
             "date": "2025-01-22T00:00:00+00:00",
             "year": 2025,
@@ -2460,7 +2460,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za biskupa; ili Iz Zajedničkog of Naučitelji",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za biskupa, ili iz zajedničkog obrasca za crkvene naučitelje",
             "type": "fixed",
             "date": "2025-01-24T00:00:00+00:00",
             "year": 2025,
@@ -2618,7 +2618,7 @@
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "Iz Zajedničkog of Djevice: Za jednu djevicu; ili Iz Zajedničkog of Sveci i Svetice: Za odgojitelje",
+            "common_lcl": "Iz zajedničkog obrasca za djevice: Za jednu djevicu, ili iz zajedničkog obrasca za svete muževe i žene: Za odgojitelje",
             "type": "fixed",
             "date": "2025-01-27T00:00:00+00:00",
             "year": 2025,
@@ -2650,7 +2650,7 @@
                 "Pastors:For One Pastor",
                 "Doctors"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za jednog pastira; ili Iz Zajedničkog of Naučitelji",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za jednog pastira, ili iz zajedničkog obrasca za crkvene naučitelje",
             "type": "fixed",
             "date": "2025-01-28T00:00:00+00:00",
             "year": 2025,
@@ -2742,7 +2742,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za jednog pastira; ili Iz Zajedničkog of Sveci i Svetice: Za odgojitelje",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za jednog pastira, ili iz zajedničkog obrasca za svete muževe i žene: Za odgojitelje",
             "type": "fixed",
             "date": "2025-01-31T00:00:00+00:00",
             "year": 2025,
@@ -2803,7 +2803,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Iz Zajedničkog of the Blažena Djevica Marija",
+            "common_lcl": "Iz zajedničkog obrasca za Blaženu Djevicu Mariju",
             "type": "mobile",
             "date": "2025-02-01T00:00:00+00:00",
             "year": 2025,
@@ -2934,7 +2934,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za jednog mučenika; ili Iz Zajedničkog of Pastiri: Za biskupa",
+            "common_lcl": "Iz zajedničkog obrasca za mučenike: Za jednog mučenika, ili iz zajedničkog obrasca za pastire: Za biskupa",
             "type": "fixed",
             "date": "2025-02-03T00:00:00+00:00",
             "year": 2025,
@@ -2966,7 +2966,7 @@
                 "Pastors:For a Bishop",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za biskupa; ili Iz Zajedničkog of Pastiri: Za misionare",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za biskupa, ili iz zajedničkog obrasca za pastire: Za misionare",
             "type": "fixed",
             "date": "2025-02-03T00:00:00+00:00",
             "year": 2025,
@@ -3030,7 +3030,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za djevicu mučenicu; ili Iz Zajedničkog of Djevice: Za jednu djevicu",
+            "common_lcl": "Iz zajedničkog obrasca za mučenike: Za djevicu mučenicu, ili iz zajedničkog obrasca za djevice: Za jednu djevicu",
             "type": "fixed",
             "date": "2025-02-05T00:00:00+00:00",
             "year": 2025,
@@ -3061,7 +3061,7 @@
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za više mučenika",
+            "common_lcl": "Iz zajedničkog obrasca za mučenike: Za više mučenika",
             "type": "fixed",
             "date": "2025-02-06T00:00:00+00:00",
             "year": 2025,
@@ -3152,7 +3152,7 @@
             "common": [
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "Iz Zajedničkog of Sveci i Svetice: Za odgojitelje",
+            "common_lcl": "Iz zajedničkog obrasca za svete muževe i žene: Za odgojitelje",
             "type": "fixed",
             "date": "2025-02-08T00:00:00+00:00",
             "year": 2025,
@@ -3183,7 +3183,7 @@
             "common": [
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Iz Zajedničkog of Djevice: Za jednu djevicu",
+            "common_lcl": "Iz zajedničkog obrasca za djevice: Za jednu djevicu",
             "type": "fixed",
             "date": "2025-02-08T00:00:00+00:00",
             "year": 2025,
@@ -3214,7 +3214,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Iz Zajedničkog of the Blažena Djevica Marija",
+            "common_lcl": "Iz zajedničkog obrasca za Blaženu Djevicu Mariju",
             "type": "mobile",
             "date": "2025-02-08T00:00:00+00:00",
             "year": 2025,
@@ -3341,7 +3341,7 @@
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For a Nun"
             ],
-            "common_lcl": "Iz Zajedničkog of Djevice: Za jednu djevicu; ili Iz Zajedničkog of Sveci i Svetice: Za redovnicu",
+            "common_lcl": "Iz zajedničkog obrasca za djevice: Za jednu djevicu, ili iz zajedničkog obrasca za svete muževe i žene: Za redovnicu",
             "type": "fixed",
             "date": "2025-02-10T00:00:00+00:00",
             "year": 2025,
@@ -3373,7 +3373,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za jednog mučenika; ili Iz Zajedničkog of Pastiri: Za biskupa",
+            "common_lcl": "Iz zajedničkog obrasca za mučenike: Za jednog mučenika, ili iz zajedničkog obrasca za pastire: Za biskupa",
             "type": "fixed",
             "date": "2025-02-10T00:00:00+00:00",
             "year": 2025,
@@ -3434,7 +3434,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Iz Zajedničkog of the Blažena Djevica Marija",
+            "common_lcl": "Iz zajedničkog obrasca za Blaženu Djevicu Mariju",
             "type": "fixed",
             "date": "2025-02-11T00:00:00+00:00",
             "year": 2025,
@@ -3586,7 +3586,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Iz Zajedničkog of the Blažena Djevica Marija",
+            "common_lcl": "Iz zajedničkog obrasca za Blaženu Djevicu Mariju",
             "type": "mobile",
             "date": "2025-02-15T00:00:00+00:00",
             "year": 2025,
@@ -3712,7 +3712,7 @@
             "common": [
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Iz Zajedničkog of Sveci i Svetice: Za redovnike",
+            "common_lcl": "Iz zajedničkog obrasca za svete muževe i žene: Za redovnike",
             "type": "fixed",
             "date": "2025-02-17T00:00:00+00:00",
             "year": 2025,
@@ -3864,7 +3864,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za biskupa; ili Iz Zajedničkog of Naučitelji",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za biskupa, ili iz zajedničkog obrasca za crkvene naučitelje",
             "type": "fixed",
             "date": "2025-02-21T00:00:00+00:00",
             "year": 2025,
@@ -4112,7 +4112,7 @@
                 "Holy Men and Women:For an Abbot",
                 "Doctors"
             ],
-            "common_lcl": "Iz Zajedničkog of Sveci i Svetice: Za opata; ili Iz Zajedničkog of Naučitelji",
+            "common_lcl": "Iz zajedničkog obrasca za svete muževe i žene: Za opata, ili iz zajedničkog obrasca za crkvene naučitelje",
             "type": "fixed",
             "date": "2025-02-27T00:00:00+00:00",
             "year": 2025,
@@ -4203,7 +4203,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Iz Zajedničkog of the Blažena Djevica Marija",
+            "common_lcl": "Iz zajedničkog obrasca za Blaženu Djevicu Mariju",
             "type": "mobile",
             "date": "2025-03-01T00:00:00+00:00",
             "year": 2025,
@@ -4359,7 +4359,7 @@
             "common": [
                 "Holy Men and Women:For One Saint"
             ],
-            "common_lcl": "Iz Zajedničkog of Sveci i Svetice: Za jednog sveca",
+            "common_lcl": "Iz zajedničkog obrasca za svete muževe i žene: Za jednog sveca",
             "type": "fixed",
             "date": "2025-03-04T00:00:00+00:00",
             "year": 2025,
@@ -4538,7 +4538,7 @@
                 "Holy Men and Women:For Religious",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Iz Zajedničkog of Sveci i Svetice: Za redovnike; ili Iz Zajedničkog of Sveci i Svetice: Za one koji su vršili djela milosrđa",
+            "common_lcl": "Iz zajedničkog obrasca za svete muževe i žene: Za redovnike, ili iz zajedničkog obrasca za svete muževe i žene: Za one koji su vršili djela milosrđa",
             "type": "fixed",
             "date": "2025-03-08T00:00:00+00:00",
             "year": 2025,
@@ -4903,7 +4903,7 @@
                 "Pastors:For a Bishop",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za biskupa; ili Iz Zajedničkog of Pastiri: Za misionare",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za biskupa, ili iz zajedničkog obrasca za pastire: Za misionare",
             "type": "fixed",
             "date": "2025-03-17T00:00:00+00:00",
             "year": 2025,
@@ -4964,7 +4964,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za biskupa; ili Iz Zajedničkog of Naučitelji",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za biskupa, ili iz zajedničkog obrasca za crkvene naučitelje",
             "type": "fixed",
             "date": "2025-03-18T00:00:00+00:00",
             "year": 2025,
@@ -5584,7 +5584,7 @@
             "common": [
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Iz Zajedničkog of Sveci i Svetice: Za redovnike",
+            "common_lcl": "Iz zajedničkog obrasca za svete muževe i žene: Za redovnike",
             "type": "fixed",
             "date": "2025-04-02T00:00:00+00:00",
             "year": 2025,
@@ -5674,7 +5674,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za biskupa; ili Iz Zajedničkog of Naučitelji",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za biskupa, ili iz zajedničkog obrasca za crkvene naučitelje",
             "type": "fixed",
             "date": "2025-04-04T00:00:00+00:00",
             "year": 2025,
@@ -5734,7 +5734,7 @@
             "common": [
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za misionare",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za misionare",
             "type": "fixed",
             "date": "2025-04-05T00:00:00+00:00",
             "year": 2025,
@@ -5860,7 +5860,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za jednog pastira; ili Iz Zajedničkog of Sveci i Svetice: Za odgojitelje",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za jednog pastira, ili iz zajedničkog obrasca za svete muževe i žene: Za odgojitelje",
             "type": "fixed",
             "date": "2025-04-07T00:00:00+00:00",
             "year": 2025,
@@ -6010,7 +6010,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za jednog mučenika; ili Iz Zajedničkog of Pastiri: Za biskupa",
+            "common_lcl": "Iz zajedničkog obrasca za mučenike: Za jednog mučenika, ili iz zajedničkog obrasca za pastire: Za biskupa",
             "type": "fixed",
             "date": "2025-04-11T00:00:00+00:00",
             "year": 2025,
@@ -6647,7 +6647,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za jednog mučenika; ili Iz Zajedničkog of Pastiri: Za misionare",
+            "common_lcl": "Iz zajedničkog obrasca za mučenike: Za jednog mučenika, ili iz zajedničkog obrasca za pastire: Za misionare",
             "type": "fixed",
             "date": "2025-04-28T00:00:00+00:00",
             "year": 2025,
@@ -6678,7 +6678,7 @@
             "common": [
                 "Pastors:For One Pastor"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za jednog pastira",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za jednog pastira",
             "type": "fixed",
             "date": "2025-04-28T00:00:00+00:00",
             "year": 2025,
@@ -6769,7 +6769,7 @@
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za papu",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za papu",
             "type": "fixed",
             "date": "2025-04-30T00:00:00+00:00",
             "year": 2025,
@@ -7162,7 +7162,7 @@
                 "Pastors:For One Pastor",
                 "Doctors"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za jednog pastira; ili Iz Zajedničkog of Naučitelji",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za jednog pastira, ili iz zajedničkog obrasca za crkvene naučitelje",
             "type": "fixed",
             "date": "2025-05-10T00:00:00+00:00",
             "year": 2025,
@@ -7193,7 +7193,7 @@
             "common": [
                 "Holy Men and Women:For One Saint"
             ],
-            "common_lcl": "Iz Zajedničkog of Sveci i Svetice: Za jednog sveca",
+            "common_lcl": "Iz zajedničkog obrasca za svete muževe i žene: Za jednog sveca",
             "type": "fixed",
             "date": "2025-05-10T00:00:00+00:00",
             "year": 2025,
@@ -7289,7 +7289,7 @@
             "common": [
                 "Pastors:For One Pastor"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za jednog pastira",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za jednog pastira",
             "type": "fixed",
             "date": "2025-05-12T00:00:00+00:00",
             "year": 2025,
@@ -7349,7 +7349,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Iz Zajedničkog of the Blažena Djevica Marija",
+            "common_lcl": "Iz zajedničkog obrasca za Blaženu Djevicu Mariju",
             "type": "fixed",
             "date": "2025-05-13T00:00:00+00:00",
             "year": 2025,
@@ -7622,7 +7622,7 @@
                 "Pastors:For Missionaries",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za misionare; ili Iz Zajedničkog of Sveci i Svetice: Za redovnike",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za misionare, ili iz zajedničkog obrasca za svete muževe i žene: Za redovnike",
             "type": "fixed",
             "date": "2025-05-20T00:00:00+00:00",
             "year": 2025,
@@ -7682,7 +7682,7 @@
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za više mučenika",
+            "common_lcl": "Iz zajedničkog obrasca za mučenike: Za više mučenika",
             "type": "fixed",
             "date": "2025-05-21T00:00:00+00:00",
             "year": 2025,
@@ -7742,7 +7742,7 @@
             "common": [
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Iz Zajedničkog of Sveci i Svetice: Za redovnike",
+            "common_lcl": "Iz zajedničkog obrasca za svete muževe i žene: Za redovnike",
             "type": "fixed",
             "date": "2025-05-22T00:00:00+00:00",
             "year": 2025,
@@ -7957,7 +7957,7 @@
                 "Pastors:For a Bishop",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za biskupa; ili Iz Zajedničkog of Pastiri: Za misionare",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za biskupa, ili iz zajedničkog obrasca za pastire: Za misionare",
             "type": "fixed",
             "date": "2025-05-27T00:00:00+00:00",
             "year": 2025,
@@ -8238,7 +8238,7 @@
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za više mučenika",
+            "common_lcl": "Iz zajedničkog obrasca za mučenike: Za više mučenika",
             "type": "fixed",
             "date": "2025-06-02T00:00:00+00:00",
             "year": 2025,
@@ -8332,7 +8332,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za jednog mučenika; ili Iz Zajedničkog of Pastiri: Za misionare",
+            "common_lcl": "Iz zajedničkog obrasca za mučenike: Za jednog mučenika, ili iz zajedničkog obrasca za pastire: Za misionare",
             "type": "fixed",
             "date": "2025-06-05T00:00:00+00:00",
             "year": 2025,
@@ -8393,7 +8393,7 @@
                 "Pastors:For a Bishop",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za biskupa; ili Iz Zajedničkog of Sveci i Svetice: Za redovnike",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za biskupa, ili iz zajedničkog obrasca za svete muževe i žene: Za redovnike",
             "type": "fixed",
             "date": "2025-06-06T00:00:00+00:00",
             "year": 2025,
@@ -8642,7 +8642,7 @@
                 "Doctors",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za jednog pastira; ili Iz Zajedničkog of Naučitelji; ili Iz Zajedničkog of Sveci i Svetice: Za redovnike",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za jednog pastira, ili iz zajedničkog obrasca za crkvene naučitelje, ili iz zajedničkog obrasca za svete muževe i žene: Za redovnike",
             "type": "fixed",
             "date": "2025-06-13T00:00:00+00:00",
             "year": 2025,
@@ -8703,7 +8703,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Iz Zajedničkog of the Blažena Djevica Marija",
+            "common_lcl": "Iz zajedničkog obrasca za Blaženu Djevicu Mariju",
             "type": "mobile",
             "date": "2025-06-14T00:00:00+00:00",
             "year": 2025,
@@ -9396,7 +9396,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Iz Zajedničkog of the Blažena Djevica Marija",
+            "common_lcl": "Iz zajedničkog obrasca za Blaženu Djevicu Mariju",
             "type": "mobile",
             "date": "2025-06-28T00:00:00+00:00",
             "year": 2025,
@@ -9524,7 +9524,7 @@
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za više mučenika",
+            "common_lcl": "Iz zajedničkog obrasca za mučenike: Za više mučenika",
             "type": "fixed",
             "date": "2025-06-30T00:00:00+00:00",
             "year": 2025,
@@ -9676,7 +9676,7 @@
             "common": [
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Iz Zajedničkog of Sveci i Svetice: Za one koji su vršili djela milosrđa",
+            "common_lcl": "Iz zajedničkog obrasca za svete muževe i žene: Za one koji su vršili djela milosrđa",
             "type": "fixed",
             "date": "2025-07-04T00:00:00+00:00",
             "year": 2025,
@@ -9739,7 +9739,7 @@
                 "Holy Men and Women:For Religious",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za jednog pastira; ili Iz Zajedničkog of Sveci i Svetice: Za redovnike; ili Iz Zajedničkog of Sveci i Svetice: Za odgojitelje",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za jednog pastira, ili iz zajedničkog obrasca za svete muževe i žene: Za redovnike, ili iz zajedničkog obrasca za svete muževe i žene: Za odgojitelje",
             "type": "fixed",
             "date": "2025-07-05T00:00:00+00:00",
             "year": 2025,
@@ -9770,7 +9770,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Iz Zajedničkog of the Blažena Djevica Marija",
+            "common_lcl": "Iz zajedničkog obrasca za Blaženu Djevicu Mariju",
             "type": "mobile",
             "date": "2025-07-05T00:00:00+00:00",
             "year": 2025,
@@ -9956,7 +9956,7 @@
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za više mučenika",
+            "common_lcl": "Iz zajedničkog obrasca za mučenike: Za više mučenika",
             "type": "fixed",
             "date": "2025-07-09T00:00:00+00:00",
             "year": 2025,
@@ -9988,7 +9988,7 @@
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Iz Zajedničkog of Djevice: Za jednu djevicu; ili Iz Zajedničkog of Sveci i Svetice: Za redovnike",
+            "common_lcl": "Iz zajedničkog obrasca za djevice: Za jednu djevicu, ili iz zajedničkog obrasca za svete muževe i žene: Za redovnike",
             "type": "fixed",
             "date": "2025-07-09T00:00:00+00:00",
             "year": 2025,
@@ -10110,7 +10110,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Iz Zajedničkog of the Blažena Djevica Marija",
+            "common_lcl": "Iz zajedničkog obrasca za Blaženu Djevicu Mariju",
             "type": "mobile",
             "date": "2025-07-12T00:00:00+00:00",
             "year": 2025,
@@ -10236,7 +10236,7 @@
             "common": [
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Iz Zajedničkog of Sveci i Svetice: Za one koji su vršili djela milosrđa",
+            "common_lcl": "Iz zajedničkog obrasca za svete muževe i žene: Za one koji su vršili djela milosrđa",
             "type": "fixed",
             "date": "2025-07-14T00:00:00+00:00",
             "year": 2025,
@@ -10268,7 +10268,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za biskupa; ili Iz Zajedničkog of Naučitelji",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za biskupa, ili iz zajedničkog obrasca za crkvene naučitelje",
             "type": "fixed",
             "date": "2025-07-15T00:00:00+00:00",
             "year": 2025,
@@ -10329,7 +10329,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Iz Zajedničkog of the Blažena Djevica Marija",
+            "common_lcl": "Iz zajedničkog obrasca za Blaženu Djevicu Mariju",
             "type": "fixed",
             "date": "2025-07-16T00:00:00+00:00",
             "year": 2025,
@@ -10450,7 +10450,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Iz Zajedničkog of the Blažena Djevica Marija",
+            "common_lcl": "Iz zajedničkog obrasca za Blaženu Djevicu Mariju",
             "type": "mobile",
             "date": "2025-07-19T00:00:00+00:00",
             "year": 2025,
@@ -10578,7 +10578,7 @@
                 "Doctors",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za jednog pastira; ili Iz Zajedničkog of Naučitelji; ili Iz Zajedničkog of Sveci i Svetice: Za redovnike",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za jednog pastira, ili iz zajedničkog obrasca za crkvene naučitelje, ili iz zajedničkog obrasca za svete muževe i žene: Za redovnike",
             "type": "fixed",
             "date": "2025-07-21T00:00:00+00:00",
             "year": 2025,
@@ -10641,7 +10641,7 @@
                 "Holy Men and Women:For Religious",
                 "Holy Men and Women:For Holy Women"
             ],
-            "common_lcl": "Iz Zajedničkog of Sveci i Svetice: Za redovnike; ili Iz Zajedničkog of Sveci i Svetice: Za svete žene",
+            "common_lcl": "Iz zajedničkog obrasca za svete muževe i žene: Za redovnike, ili iz zajedničkog obrasca za svete muževe i žene: Za svete žene",
             "type": "fixed",
             "date": "2025-07-23T00:00:00+00:00",
             "year": 2025,
@@ -10703,7 +10703,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For a Monk"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za jednog pastira; ili Iz Zajedničkog of Sveci i Svetice: Za redovnika",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za jednog pastira, ili iz zajedničkog obrasca za svete muževe i žene: Za redovnika",
             "type": "fixed",
             "date": "2025-07-24T00:00:00+00:00",
             "year": 2025,
@@ -10953,7 +10953,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za biskupa; ili Iz Zajedničkog of Naučitelji",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za biskupa, ili iz zajedničkog obrasca za crkvene naučitelje",
             "type": "fixed",
             "date": "2025-07-30T00:00:00+00:00",
             "year": 2025,
@@ -11016,7 +11016,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za biskupa; ili Iz Zajedničkog of Naučitelji",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za biskupa, ili iz zajedničkog obrasca za crkvene naučitelje",
             "type": "fixed",
             "date": "2025-08-01T00:00:00+00:00",
             "year": 2025,
@@ -11077,7 +11077,7 @@
             "common": [
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za biskupa",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za biskupa",
             "type": "fixed",
             "date": "2025-08-02T00:00:00+00:00",
             "year": 2025,
@@ -11109,7 +11109,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za jednog pastira; ili Iz Zajedničkog of Sveci i Svetice: Za redovnike",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za jednog pastira, ili iz zajedničkog obrasca za svete muževe i žene: Za redovnike",
             "type": "fixed",
             "date": "2025-08-02T00:00:00+00:00",
             "year": 2025,
@@ -11140,7 +11140,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Iz Zajedničkog of the Blažena Djevica Marija",
+            "common_lcl": "Iz zajedničkog obrasca za Blaženu Djevicu Mariju",
             "type": "mobile",
             "date": "2025-08-02T00:00:00+00:00",
             "year": 2025,
@@ -11236,7 +11236,7 @@
             "common": [
                 "Pastors:For One Pastor"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za jednog pastira",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za jednog pastira",
             "type": "fixed",
             "date": "2025-08-04T00:00:00+00:00",
             "year": 2025,
@@ -11297,7 +11297,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Iz Zajedničkog of the Blažena Djevica Marija",
+            "common_lcl": "Iz zajedničkog obrasca za Blaženu Djevicu Mariju",
             "type": "fixed",
             "date": "2025-08-05T00:00:00+00:00",
             "year": 2025,
@@ -11389,7 +11389,7 @@
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za više mučenika",
+            "common_lcl": "Iz zajedničkog obrasca za mučenike: Za više mučenika",
             "type": "fixed",
             "date": "2025-08-07T00:00:00+00:00",
             "year": 2025,
@@ -11421,7 +11421,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za jednog pastira; ili Iz Zajedničkog of Sveci i Svetice: Za redovnike",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za jednog pastira, ili iz zajedničkog obrasca za svete muževe i žene: Za redovnike",
             "type": "fixed",
             "date": "2025-08-07T00:00:00+00:00",
             "year": 2025,
@@ -11486,7 +11486,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za djevicu mučenicu; ili Iz Zajedničkog of Djevice: Za jednu djevicu",
+            "common_lcl": "Iz zajedničkog obrasca za mučenike: Za djevicu mučenicu, ili iz zajedničkog obrasca za djevice: Za jednu djevicu",
             "type": "fixed",
             "date": "2025-08-09T00:00:00+00:00",
             "year": 2025,
@@ -11583,7 +11583,7 @@
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For a Nun"
             ],
-            "common_lcl": "Iz Zajedničkog of Djevice: Za jednu djevicu; ili Iz Zajedničkog of Sveci i Svetice: Za redovnicu",
+            "common_lcl": "Iz zajedničkog obrasca za djevice: Za jednu djevicu, ili iz zajedničkog obrasca za svete muževe i žene: Za redovnicu",
             "type": "fixed",
             "date": "2025-08-11T00:00:00+00:00",
             "year": 2025,
@@ -11644,7 +11644,7 @@
             "common": [
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Iz Zajedničkog of Sveci i Svetice: Za redovnike",
+            "common_lcl": "Iz zajedničkog obrasca za svete muževe i žene: Za redovnike",
             "type": "fixed",
             "date": "2025-08-12T00:00:00+00:00",
             "year": 2025,
@@ -11708,7 +11708,7 @@
                 "Martyrs:For Several Martyrs",
                 "Pastors:For Several Pastors"
             ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za više mučenika; ili Iz Zajedničkog of Pastiri: Za više pastira",
+            "common_lcl": "Iz zajedničkog obrasca za mučenike: Za više mučenika, ili iz zajedničkog obrasca za pastire: Za više pastira",
             "type": "fixed",
             "date": "2025-08-13T00:00:00+00:00",
             "year": 2025,
@@ -11871,7 +11871,7 @@
             "common": [
                 "Holy Men and Women:For One Saint"
             ],
-            "common_lcl": "Iz Zajedničkog of Sveci i Svetice: Za jednog sveca",
+            "common_lcl": "Iz zajedničkog obrasca za svete muževe i žene: Za jednog sveca",
             "type": "fixed",
             "date": "2025-08-16T00:00:00+00:00",
             "year": 2025,
@@ -11902,7 +11902,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Iz Zajedničkog of the Blažena Djevica Marija",
+            "common_lcl": "Iz zajedničkog obrasca za Blaženu Djevicu Mariju",
             "type": "mobile",
             "date": "2025-08-16T00:00:00+00:00",
             "year": 2025,
@@ -12059,7 +12059,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za jednog pastira; ili Iz Zajedničkog of Sveci i Svetice: Za redovnike",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za jednog pastira, ili iz zajedničkog obrasca za svete muževe i žene: Za redovnike",
             "type": "fixed",
             "date": "2025-08-19T00:00:00+00:00",
             "year": 2025,
@@ -12121,7 +12121,7 @@
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za papu",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za papu",
             "type": "fixed",
             "date": "2025-08-21T00:00:00+00:00",
             "year": 2025,
@@ -12213,7 +12213,7 @@
             "common": [
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Iz Zajedničkog of Djevice: Za jednu djevicu",
+            "common_lcl": "Iz zajedničkog obrasca za djevice: Za jednu djevicu",
             "type": "fixed",
             "date": "2025-08-23T00:00:00+00:00",
             "year": 2025,
@@ -12244,7 +12244,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Iz Zajedničkog of the Blažena Djevica Marija",
+            "common_lcl": "Iz zajedničkog obrasca za Blaženu Djevicu Mariju",
             "type": "mobile",
             "date": "2025-08-23T00:00:00+00:00",
             "year": 2025,
@@ -12370,7 +12370,7 @@
             "common": [
                 "Holy Men and Women:For One Saint"
             ],
-            "common_lcl": "Iz Zajedničkog of Sveci i Svetice: Za jednog sveca",
+            "common_lcl": "Iz zajedničkog obrasca za svete muževe i žene: Za jednog sveca",
             "type": "fixed",
             "date": "2025-08-25T00:00:00+00:00",
             "year": 2025,
@@ -12402,7 +12402,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za jednog pastira; ili Iz Zajedničkog of Sveci i Svetice: Za odgojitelje",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za jednog pastira, ili iz zajedničkog obrasca za svete muževe i žene: Za odgojitelje",
             "type": "fixed",
             "date": "2025-08-25T00:00:00+00:00",
             "year": 2025,
@@ -12463,7 +12463,7 @@
             "common": [
                 "Holy Men and Women:For Holy Women"
             ],
-            "common_lcl": "Iz Zajedničkog of Sveci i Svetice: Za svete žene",
+            "common_lcl": "Iz zajedničkog obrasca za svete muževe i žene: Za svete žene",
             "type": "fixed",
             "date": "2025-08-27T00:00:00+00:00",
             "year": 2025,
@@ -12586,7 +12586,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Iz Zajedničkog of the Blažena Djevica Marija",
+            "common_lcl": "Iz zajedničkog obrasca za Blaženu Djevicu Mariju",
             "type": "mobile",
             "date": "2025-08-30T00:00:00+00:00",
             "year": 2025,
@@ -12834,7 +12834,7 @@
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Iz Zajedničkog of Djevice: Za jednu djevicu; ili Iz Zajedničkog of Sveci i Svetice: Za one koji su vršili djela milosrđa",
+            "common_lcl": "Iz zajedničkog obrasca za djevice: Za jednu djevicu, ili iz zajedničkog obrasca za svete muževe i žene: Za one koji su vršili djela milosrđa",
             "type": "fixed",
             "date": "2025-09-05T00:00:00+00:00",
             "year": 2025,
@@ -12895,7 +12895,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Iz Zajedničkog of the Blažena Djevica Marija",
+            "common_lcl": "Iz zajedničkog obrasca za Blaženu Djevicu Mariju",
             "type": "mobile",
             "date": "2025-09-06T00:00:00+00:00",
             "year": 2025,
@@ -13053,7 +13053,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za jednog pastira; ili Iz Zajedničkog of Sveci i Svetice: Za one koji su vršili djela milosrđa",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za jednog pastira, ili iz zajedničkog obrasca za svete muževe i žene: Za one koji su vršili djela milosrđa",
             "type": "fixed",
             "date": "2025-09-09T00:00:00+00:00",
             "year": 2025,
@@ -13337,7 +13337,7 @@
                 "Martyrs:For Several Martyrs",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za više mučenika; ili Iz Zajedničkog of Pastiri: Za biskupa",
+            "common_lcl": "Iz zajedničkog obrasca za mučenike: Za više mučenika, ili iz zajedničkog obrasca za pastire: Za biskupa",
             "type": "fixed",
             "date": "2025-09-16T00:00:00+00:00",
             "year": 2025,
@@ -13399,7 +13399,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za biskupa; ili Iz Zajedničkog of Naučitelji",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za biskupa, ili iz zajedničkog obrasca za crkvene naučitelje",
             "type": "fixed",
             "date": "2025-09-17T00:00:00+00:00",
             "year": 2025,
@@ -13431,7 +13431,7 @@
                 "Virgins:For One Virgin",
                 "Doctors"
             ],
-            "common_lcl": "Iz Zajedničkog of Djevice: Za jednu djevicu; ili Iz Zajedničkog of Naučitelji",
+            "common_lcl": "Iz zajedničkog obrasca za djevice: Za jednu djevicu, ili iz zajedničkog obrasca za crkvene naučitelje",
             "type": "fixed",
             "date": "2025-09-17T00:00:00+00:00",
             "year": 2025,
@@ -13525,7 +13525,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za jednog mučenika; ili Iz Zajedničkog of Pastiri: Za biskupa",
+            "common_lcl": "Iz zajedničkog obrasca za mučenike: Za jednog mučenika, ili iz zajedničkog obrasca za pastire: Za biskupa",
             "type": "fixed",
             "date": "2025-09-19T00:00:00+00:00",
             "year": 2025,
@@ -13683,7 +13683,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za jednog pastira; ili Iz Zajedničkog of Sveci i Svetice: Za redovnike",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za jednog pastira, ili iz zajedničkog obrasca za svete muževe i žene: Za redovnike",
             "type": "fixed",
             "date": "2025-09-23T00:00:00+00:00",
             "year": 2025,
@@ -13804,7 +13804,7 @@
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za više mučenika",
+            "common_lcl": "Iz zajedničkog obrasca za mučenike: Za više mučenika",
             "type": "fixed",
             "date": "2025-09-26T00:00:00+00:00",
             "year": 2025,
@@ -14212,7 +14212,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For a Monk"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za jednog pastira; ili Iz Zajedničkog of Sveci i Svetice: Za redovnika",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za jednog pastira, ili iz zajedničkog obrasca za svete muževe i žene: Za redovnika",
             "type": "fixed",
             "date": "2025-10-06T00:00:00+00:00",
             "year": 2025,
@@ -14334,7 +14334,7 @@
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za više mučenika",
+            "common_lcl": "Iz zajedničkog obrasca za mučenike: Za više mučenika",
             "type": "fixed",
             "date": "2025-10-09T00:00:00+00:00",
             "year": 2025,
@@ -14366,7 +14366,7 @@
                 "Pastors:For Missionaries",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za misionare; ili Iz Zajedničkog of Sveci i Svetice: Za one koji su vršili djela milosrđa",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za misionare, ili iz zajedničkog obrasca za svete muževe i žene: Za one koji su vršili djela milosrđa",
             "type": "fixed",
             "date": "2025-10-09T00:00:00+00:00",
             "year": 2025,
@@ -14457,7 +14457,7 @@
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za papu",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za papu",
             "type": "fixed",
             "date": "2025-10-11T00:00:00+00:00",
             "year": 2025,
@@ -14488,7 +14488,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Iz Zajedničkog of the Blažena Djevica Marija",
+            "common_lcl": "Iz zajedničkog obrasca za Blaženu Djevicu Mariju",
             "type": "mobile",
             "date": "2025-10-11T00:00:00+00:00",
             "year": 2025,
@@ -14647,7 +14647,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za jednog mučenika; ili Iz Zajedničkog of Pastiri: Za papu",
+            "common_lcl": "Iz zajedničkog obrasca za mučenike: Za jednog mučenika, ili iz zajedničkog obrasca za pastire: Za papu",
             "type": "fixed",
             "date": "2025-10-14T00:00:00+00:00",
             "year": 2025,
@@ -14740,7 +14740,7 @@
                 "Holy Men and Women:For Religious",
                 "Holy Men and Women:For Holy Women"
             ],
-            "common_lcl": "Iz Zajedničkog of Sveci i Svetice: Za redovnike; ili Iz Zajedničkog of Sveci i Svetice: Za svete žene",
+            "common_lcl": "Iz zajedničkog obrasca za svete muževe i žene: Za redovnike, ili iz zajedničkog obrasca za svete muževe i žene: Za svete žene",
             "type": "fixed",
             "date": "2025-10-16T00:00:00+00:00",
             "year": 2025,
@@ -14771,7 +14771,7 @@
             "common": [
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Iz Zajedničkog of Djevice: Za jednu djevicu",
+            "common_lcl": "Iz zajedničkog obrasca za djevice: Za jednu djevicu",
             "type": "fixed",
             "date": "2025-10-16T00:00:00+00:00",
             "year": 2025,
@@ -15021,7 +15021,7 @@
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za papu",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za papu",
             "type": "fixed",
             "date": "2025-10-22T00:00:00+00:00",
             "year": 2025,
@@ -15083,7 +15083,7 @@
                 "Pastors:For Missionaries",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za misionare; ili Iz Zajedničkog of Sveci i Svetice: Za redovnike",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za misionare, ili iz zajedničkog obrasca za svete muževe i žene: Za redovnike",
             "type": "fixed",
             "date": "2025-10-23T00:00:00+00:00",
             "year": 2025,
@@ -15145,7 +15145,7 @@
                 "Pastors:For a Bishop",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za biskupa; ili Iz Zajedničkog of Pastiri: Za misionare",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za biskupa, ili iz zajedničkog obrasca za pastire: Za misionare",
             "type": "fixed",
             "date": "2025-10-24T00:00:00+00:00",
             "year": 2025,
@@ -15206,7 +15206,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Iz Zajedničkog of the Blažena Djevica Marija",
+            "common_lcl": "Iz zajedničkog obrasca za Blaženu Djevicu Mariju",
             "type": "mobile",
             "date": "2025-10-25T00:00:00+00:00",
             "year": 2025,
@@ -15585,7 +15585,7 @@
             "common": [
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Iz Zajedničkog of Sveci i Svetice: Za redovnike",
+            "common_lcl": "Iz zajedničkog obrasca za svete muževe i žene: Za redovnike",
             "type": "fixed",
             "date": "2025-11-03T00:00:00+00:00",
             "year": 2025,
@@ -15616,7 +15616,7 @@
             "common": [
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za biskupa",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za biskupa",
             "type": "fixed",
             "date": "2025-11-04T00:00:00+00:00",
             "year": 2025,
@@ -15767,7 +15767,7 @@
             "common": [
                 "Holy Men and Women:For a Monk"
             ],
-            "common_lcl": "Iz Zajedničkog of Sveci i Svetice: Za redovnika",
+            "common_lcl": "Iz zajedničkog obrasca za svete muževe i žene: Za redovnika",
             "type": "fixed",
             "date": "2025-11-08T00:00:00+00:00",
             "year": 2025,
@@ -15798,7 +15798,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Iz Zajedničkog of the Blažena Djevica Marija",
+            "common_lcl": "Iz zajedničkog obrasca za Blaženu Djevicu Mariju",
             "type": "mobile",
             "date": "2025-11-08T00:00:00+00:00",
             "year": 2025,
@@ -16021,7 +16021,7 @@
             "common": [
                 "Martyrs:For One Martyr"
             ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za jednog mučenika",
+            "common_lcl": "Iz zajedničkog obrasca za mučenike: Za jednog mučenika",
             "type": "fixed",
             "date": "2025-11-14T00:00:00+00:00",
             "year": 2025,
@@ -16083,7 +16083,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Iz Zajedničkog of Pastiri: Za biskupa; ili Iz Zajedničkog of Naučitelji",
+            "common_lcl": "Iz zajedničkog obrasca za pastire: Za biskupa, ili iz zajedničkog obrasca za crkvene naučitelje",
             "type": "fixed",
             "date": "2025-11-15T00:00:00+00:00",
             "year": 2025,
@@ -16114,7 +16114,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Iz Zajedničkog of the Blažena Djevica Marija",
+            "common_lcl": "Iz zajedničkog obrasca za Blaženu Djevicu Mariju",
             "type": "mobile",
             "date": "2025-11-15T00:00:00+00:00",
             "year": 2025,
@@ -16210,7 +16210,7 @@
             "common": [
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Iz Zajedničkog of Sveci i Svetice: Za one koji su vršili djela milosrđa",
+            "common_lcl": "Iz zajedničkog obrasca za svete muževe i žene: Za one koji su vršili djela milosrđa",
             "type": "fixed",
             "date": "2025-11-17T00:00:00+00:00",
             "year": 2025,
@@ -16396,7 +16396,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za djevicu mučenicu; ili Iz Zajedničkog of Djevice: Za jednu djevicu",
+            "common_lcl": "Iz zajedničkog obrasca za mučenike: Za djevicu mučenicu, ili iz zajedničkog obrasca za djevice: Za jednu djevicu",
             "type": "fixed",
             "date": "2025-11-22T00:00:00+00:00",
             "year": 2025,
@@ -16556,7 +16556,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Iz Zajedničkog of Mučenici: Za djevicu mučenicu; ili Iz Zajedničkog of Djevice: Za jednu djevicu",
+            "common_lcl": "Iz zajedničkog obrasca za mučenike: Za djevicu mučenicu, ili iz zajedničkog obrasca za djevice: Za jednu djevicu",
             "type": "fixed",
             "date": "2025-11-25T00:00:00+00:00",
             "year": 2025,
@@ -16707,7 +16707,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Iz Zajedničkog of the Blažena Djevica Marija",
+            "common_lcl": "Iz zajedničkog obrasca za Blaženu Djevicu Mariju",
             "type": "mobile",
             "date": "2025-11-29T00:00:00+00:00",
             "year": 2025,

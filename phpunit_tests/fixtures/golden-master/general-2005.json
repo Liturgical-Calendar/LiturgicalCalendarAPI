@@ -110,7 +110,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2004-11-30T00:00:00+00:00",
             "year": 2004,
@@ -199,7 +199,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2004-12-03T00:00:00+00:00",
             "year": 2004,
@@ -260,7 +260,7 @@
                 "Pastors:For One Pastor",
                 "Doctors"
             ],
-            "common_lcl": "De Commune Pastorum: Pro uno pastore; vel De Commune Doctorum",
+            "common_lcl": "De Communi pastorum: pro uno pastore, vel de Communi doctorum Ecclesiæ",
             "type": "fixed",
             "date": "2004-12-04T00:00:00+00:00",
             "year": 2004,
@@ -385,7 +385,7 @@
             "common": [
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "De Commune Pastorum: Pro episcopo",
+            "common_lcl": "De Communi pastorum: pro episcopo",
             "type": "fixed",
             "date": "2004-12-06T00:00:00+00:00",
             "year": 2004,
@@ -416,7 +416,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2004-12-07T00:00:00+00:00",
             "year": 2004,
@@ -447,7 +447,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2004-12-07T00:00:00+00:00",
             "year": 2004,
@@ -481,7 +481,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2004-12-08T00:00:00+00:00",
             "year": 2004,
@@ -603,7 +603,7 @@
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "De Commune Pastorum: Pro papa",
+            "common_lcl": "De Communi pastorum: pro papa",
             "type": "fixed",
             "date": "2004-12-11T00:00:00+00:00",
             "year": 2004,
@@ -706,7 +706,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "De Commune Martyrum: Pro virgine martyre; vel De Commune Virginum: Pro una virgine",
+            "common_lcl": "De Communi martyrum: pro virgine martyre, vel de Communi virginum: pro una virgine",
             "type": "fixed",
             "date": "2004-12-13T00:00:00+00:00",
             "year": 2004,
@@ -737,7 +737,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2004-12-14T00:00:00+00:00",
             "year": 2004,
@@ -1008,7 +1008,7 @@
                 "Pastors:For One Pastor",
                 "Doctors"
             ],
-            "common_lcl": "De Commune Pastorum: Pro uno pastore; vel De Commune Doctorum",
+            "common_lcl": "De Communi pastorum: pro uno pastore, vel de Communi doctorum Ecclesiæ",
             "type": "fixed",
             "date": "2004-12-21T00:00:00+00:00",
             "year": 2004,
@@ -1098,7 +1098,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "De Commune Pastorum: Pro uno pastore; vel De Commune Sanctorum et Sanctarum: Pro iis qui opera misericordiae exercuerunt",
+            "common_lcl": "De Communi pastorum: pro uno pastore, vel de Communi sanctorum: pro iis qui opera misericordiæ exercuerunt",
             "type": "fixed",
             "date": "2004-12-23T00:00:00+00:00",
             "year": 2004,
@@ -1288,7 +1288,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2004-12-27T00:00:00+00:00",
             "year": 2004,
@@ -1319,7 +1319,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2004-12-28T00:00:00+00:00",
             "year": 2004,
@@ -1382,7 +1382,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "De Commune Martyrum: Pro uno martyre; vel De Commune Pastorum: Pro episcopo",
+            "common_lcl": "De Communi martyrum: pro uno martyre, vel de Communi pastorum: pro episcopo",
             "type": "fixed",
             "date": "2004-12-29T00:00:00+00:00",
             "year": 2004,
@@ -1471,7 +1471,7 @@
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "De Commune Pastorum: Pro papa",
+            "common_lcl": "De Communi pastorum: pro papa",
             "type": "fixed",
             "date": "2004-12-31T00:00:00+00:00",
             "year": 2004,
@@ -1659,7 +1659,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-01-03T00:00:00+00:00",
             "year": 2005,
@@ -1842,7 +1842,7 @@
             "common": [
                 "Pastors:For One Pastor"
             ],
-            "common_lcl": "De Commune Pastorum: Pro uno pastore",
+            "common_lcl": "De Communi pastorum: pro uno pastore",
             "type": "fixed",
             "date": "2005-01-07T00:00:00+00:00",
             "year": 2005,
@@ -2088,7 +2088,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "De Commune Pastorum: Pro episcopo; vel De Commune Doctorum",
+            "common_lcl": "De Communi pastorum: pro episcopo, vel de Communi doctorum Ecclesiæ",
             "type": "fixed",
             "date": "2005-01-13T00:00:00+00:00",
             "year": 2005,
@@ -2179,7 +2179,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "De Commune Beatæ Mariæ Virginis",
+            "common_lcl": "De Communi beatæ Mariæ Virginis",
             "type": "mobile",
             "date": "2005-01-15T00:00:00+00:00",
             "year": 2005,
@@ -2275,7 +2275,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-01-17T00:00:00+00:00",
             "year": 2005,
@@ -2399,7 +2399,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "De Commune Martyrum: Pro uno martyre; vel De Commune Pastorum: Pro papa",
+            "common_lcl": "De Communi martyrum: pro uno martyre, vel de Communi pastorum: pro papa",
             "type": "fixed",
             "date": "2005-01-20T00:00:00+00:00",
             "year": 2005,
@@ -2430,7 +2430,7 @@
             "common": [
                 "Martyrs:For One Martyr"
             ],
-            "common_lcl": "De Commune Martyrum: Pro uno martyre",
+            "common_lcl": "De Communi martyrum: pro uno martyre",
             "type": "fixed",
             "date": "2005-01-20T00:00:00+00:00",
             "year": 2005,
@@ -2464,7 +2464,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "De Commune Martyrum: Pro virgine martyre; vel De Commune Virginum: Pro una virgine",
+            "common_lcl": "De Communi martyrum: pro virgine martyre, vel de Communi virginum: pro una virgine",
             "type": "fixed",
             "date": "2005-01-21T00:00:00+00:00",
             "year": 2005,
@@ -2525,7 +2525,7 @@
             "common": [
                 "Martyrs:For One Martyr"
             ],
-            "common_lcl": "De Commune Martyrum: Pro uno martyre",
+            "common_lcl": "De Communi martyrum: pro uno martyre",
             "type": "fixed",
             "date": "2005-01-22T00:00:00+00:00",
             "year": 2005,
@@ -2556,7 +2556,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "De Commune Beatæ Mariæ Virginis",
+            "common_lcl": "De Communi beatæ Mariæ Virginis",
             "type": "mobile",
             "date": "2005-01-22T00:00:00+00:00",
             "year": 2005,
@@ -2653,7 +2653,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "De Commune Pastorum: Pro episcopo; vel De Commune Doctorum",
+            "common_lcl": "De Communi pastorum: pro episcopo, vel de Communi doctorum Ecclesiæ",
             "type": "fixed",
             "date": "2005-01-24T00:00:00+00:00",
             "year": 2005,
@@ -2684,7 +2684,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-01-25T00:00:00+00:00",
             "year": 2005,
@@ -2715,7 +2715,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-01-26T00:00:00+00:00",
             "year": 2005,
@@ -2777,7 +2777,7 @@
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "De Commune Virginum: Pro una virgine; vel De Commune Sanctorum et Sanctarum: Pro educatoribus",
+            "common_lcl": "De Communi virginum: pro una virgine, vel de Communi sanctorum: pro educatoribus",
             "type": "fixed",
             "date": "2005-01-27T00:00:00+00:00",
             "year": 2005,
@@ -2809,7 +2809,7 @@
                 "Pastors:For One Pastor",
                 "Doctors"
             ],
-            "common_lcl": "De Commune Pastorum: Pro uno pastore; vel De Commune Doctorum",
+            "common_lcl": "De Communi pastorum: pro uno pastore, vel de Communi doctorum Ecclesiæ",
             "type": "fixed",
             "date": "2005-01-28T00:00:00+00:00",
             "year": 2005,
@@ -2870,7 +2870,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "De Commune Beatæ Mariæ Virginis",
+            "common_lcl": "De Communi beatæ Mariæ Virginis",
             "type": "mobile",
             "date": "2005-01-29T00:00:00+00:00",
             "year": 2005,
@@ -2967,7 +2967,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "De Commune Pastorum: Pro uno pastore; vel De Commune Sanctorum et Sanctarum: Pro educatoribus",
+            "common_lcl": "De Communi pastorum: pro uno pastore, vel de Communi sanctorum: pro educatoribus",
             "type": "fixed",
             "date": "2005-01-31T00:00:00+00:00",
             "year": 2005,
@@ -3028,7 +3028,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-02-02T00:00:00+00:00",
             "year": 2005,
@@ -3092,7 +3092,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "De Commune Martyrum: Pro uno martyre; vel De Commune Pastorum: Pro episcopo",
+            "common_lcl": "De Communi martyrum: pro uno martyre, vel de Communi pastorum: pro episcopo",
             "type": "fixed",
             "date": "2005-02-03T00:00:00+00:00",
             "year": 2005,
@@ -3124,7 +3124,7 @@
                 "Pastors:For a Bishop",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "De Commune Pastorum: Pro episcopo; vel De Commune Pastorum: Pro missionariis",
+            "common_lcl": "De Communi pastorum: pro episcopo, vel de Communi pastorum: pro missionariis",
             "type": "fixed",
             "date": "2005-02-03T00:00:00+00:00",
             "year": 2005,
@@ -3188,7 +3188,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "De Commune Martyrum: Pro virgine martyre; vel De Commune Virginum: Pro una virgine",
+            "common_lcl": "De Communi martyrum: pro virgine martyre, vel de Communi virginum: pro una virgine",
             "type": "fixed",
             "date": "2005-02-05T00:00:00+00:00",
             "year": 2005,
@@ -3344,7 +3344,7 @@
             "common": [
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "De Commune Sanctorum et Sanctarum: Pro educatoribus",
+            "common_lcl": "De Communi sanctorum: pro educatoribus",
             "type": "fixed",
             "date": "2005-02-08T00:00:00+00:00",
             "year": 2005,
@@ -3375,7 +3375,7 @@
             "common": [
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "De Commune Virginum: Pro una virgine",
+            "common_lcl": "De Communi virginum: pro una virgine",
             "type": "fixed",
             "date": "2005-02-08T00:00:00+00:00",
             "year": 2005,
@@ -3465,7 +3465,7 @@
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For a Nun"
             ],
-            "common_lcl": "De Commune Virginum: Pro una virgine; vel De Commune Sanctorum et Sanctarum: Pro moniali",
+            "common_lcl": "De Communi virginum: pro una virgine, vel de Communi sanctorum: pro moniali",
             "type": "fixed",
             "date": "2005-02-10T00:00:00+00:00",
             "year": 2005,
@@ -3525,7 +3525,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "De Commune Beatæ Mariæ Virginis",
+            "common_lcl": "De Communi beatæ Mariæ Virginis",
             "type": "fixed",
             "date": "2005-02-11T00:00:00+00:00",
             "year": 2005,
@@ -3679,7 +3679,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-02-14T00:00:00+00:00",
             "year": 2005,
@@ -3797,7 +3797,7 @@
             "common": [
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "De Commune Sanctorum et Sanctarum: Pro religiosis",
+            "common_lcl": "De Communi sanctorum: pro religiosis",
             "type": "fixed",
             "date": "2005-02-17T00:00:00+00:00",
             "year": 2005,
@@ -3981,7 +3981,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "De Commune Pastorum: Pro episcopo; vel De Commune Doctorum",
+            "common_lcl": "De Communi pastorum: pro episcopo, vel de Communi doctorum Ecclesiæ",
             "type": "fixed",
             "date": "2005-02-21T00:00:00+00:00",
             "year": 2005,
@@ -4012,7 +4012,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-02-22T00:00:00+00:00",
             "year": 2005,
@@ -4075,7 +4075,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "De Commune Martyrum: Pro uno martyre; vel De Commune Pastorum: Pro episcopo",
+            "common_lcl": "De Communi martyrum: pro uno martyre, vel de Communi pastorum: pro episcopo",
             "type": "fixed",
             "date": "2005-02-23T00:00:00+00:00",
             "year": 2005,
@@ -4403,7 +4403,7 @@
             "common": [
                 "Holy Men and Women:For One Saint"
             ],
-            "common_lcl": "De Commune Sanctorum et Sanctarum: Pro uno sancto",
+            "common_lcl": "De Communi sanctorum: pro uno sancto",
             "type": "fixed",
             "date": "2005-03-04T00:00:00+00:00",
             "year": 2005,
@@ -4561,7 +4561,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-03-07T00:00:00+00:00",
             "year": 2005,
@@ -4622,7 +4622,7 @@
                 "Holy Men and Women:For Religious",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "De Commune Sanctorum et Sanctarum: Pro religiosis; vel De Commune Sanctorum et Sanctarum: Pro iis qui opera misericordiae exercuerunt",
+            "common_lcl": "De Communi sanctorum: pro religiosis, vel de Communi sanctorum: pro iis qui opera misericordiæ exercuerunt",
             "type": "fixed",
             "date": "2005-03-08T00:00:00+00:00",
             "year": 2005,
@@ -4683,7 +4683,7 @@
                 "Holy Men and Women:For Religious",
                 "Holy Men and Women:For Holy Women"
             ],
-            "common_lcl": "De Commune Sanctorum et Sanctarum: Pro religiosis; vel De Commune Sanctorum et Sanctarum: Pro sanctis mulieribus",
+            "common_lcl": "De Communi sanctorum: pro religiosis, vel de Communi sanctorum: pro sanctis mulieribus",
             "type": "fixed",
             "date": "2005-03-09T00:00:00+00:00",
             "year": 2005,
@@ -4983,7 +4983,7 @@
                 "Pastors:For a Bishop",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "De Commune Pastorum: Pro episcopo; vel De Commune Pastorum: Pro missionariis",
+            "common_lcl": "De Communi pastorum: pro episcopo, vel de Communi pastorum: pro missionariis",
             "type": "fixed",
             "date": "2005-03-17T00:00:00+00:00",
             "year": 2005,
@@ -5044,7 +5044,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "De Commune Pastorum: Pro episcopo; vel De Commune Doctorum",
+            "common_lcl": "De Communi pastorum: pro episcopo, vel de Communi doctorum Ecclesiæ",
             "type": "fixed",
             "date": "2005-03-18T00:00:00+00:00",
             "year": 2005,
@@ -5075,7 +5075,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-03-18T00:00:00+00:00",
             "year": 2005,
@@ -5109,7 +5109,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-03-19T00:00:00+00:00",
             "year": 2005,
@@ -5689,7 +5689,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-04-04T00:00:00+00:00",
             "year": 2005,
@@ -5752,7 +5752,7 @@
             "common": [
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "De Commune Pastorum: Pro missionariis",
+            "common_lcl": "De Communi pastorum: pro missionariis",
             "type": "fixed",
             "date": "2005-04-05T00:00:00+00:00",
             "year": 2005,
@@ -5813,7 +5813,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "De Commune Pastorum: Pro uno pastore; vel De Commune Sanctorum et Sanctarum: Pro educatoribus",
+            "common_lcl": "De Communi pastorum: pro uno pastore, vel de Communi sanctorum: pro educatoribus",
             "type": "fixed",
             "date": "2005-04-07T00:00:00+00:00",
             "year": 2005,
@@ -5970,7 +5970,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "De Commune Martyrum: Pro uno martyre; vel De Commune Pastorum: Pro episcopo",
+            "common_lcl": "De Communi martyrum: pro uno martyre, vel de Communi pastorum: pro episcopo",
             "type": "fixed",
             "date": "2005-04-11T00:00:00+00:00",
             "year": 2005,
@@ -6062,7 +6062,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "De Commune Martyrum: Pro uno martyre; vel De Commune Pastorum: Pro papa",
+            "common_lcl": "De Communi martyrum: pro uno martyre, vel de Communi pastorum: pro papa",
             "type": "fixed",
             "date": "2005-04-13T00:00:00+00:00",
             "year": 2005,
@@ -6362,7 +6362,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "De Commune Pastorum: Pro episcopo; vel De Commune Doctorum",
+            "common_lcl": "De Communi pastorum: pro episcopo, vel de Communi doctorum Ecclesiæ",
             "type": "fixed",
             "date": "2005-04-21T00:00:00+00:00",
             "year": 2005,
@@ -6451,7 +6451,7 @@
             "common": [
                 "Martyrs:For One Martyr"
             ],
-            "common_lcl": "De Commune Martyrum: Pro uno martyre",
+            "common_lcl": "De Communi martyrum: pro uno martyre",
             "type": "fixed",
             "date": "2005-04-23T00:00:00+00:00",
             "year": 2005,
@@ -6485,7 +6485,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "De Commune Martyrum: Pro uno martyre; vel De Commune Pastorum: Pro episcopo",
+            "common_lcl": "De Communi martyrum: pro uno martyre, vel de Communi pastorum: pro episcopo",
             "type": "fixed",
             "date": "2005-04-23T00:00:00+00:00",
             "year": 2005,
@@ -6581,7 +6581,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-04-25T00:00:00+00:00",
             "year": 2005,
@@ -6702,7 +6702,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "De Commune Martyrum: Pro uno martyre; vel De Commune Pastorum: Pro missionariis",
+            "common_lcl": "De Communi martyrum: pro uno martyre, vel de Communi pastorum: pro missionariis",
             "type": "fixed",
             "date": "2005-04-28T00:00:00+00:00",
             "year": 2005,
@@ -6733,7 +6733,7 @@
             "common": [
                 "Pastors:For One Pastor"
             ],
-            "common_lcl": "De Commune Pastorum: Pro uno pastore",
+            "common_lcl": "De Communi pastorum: pro uno pastore",
             "type": "fixed",
             "date": "2005-04-28T00:00:00+00:00",
             "year": 2005,
@@ -6764,7 +6764,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-04-29T00:00:00+00:00",
             "year": 2005,
@@ -6824,7 +6824,7 @@
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "De Commune Pastorum: Pro papa",
+            "common_lcl": "De Communi pastorum: pro papa",
             "type": "fixed",
             "date": "2005-04-30T00:00:00+00:00",
             "year": 2005,
@@ -6920,7 +6920,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-05-02T00:00:00+00:00",
             "year": 2005,
@@ -6951,7 +6951,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-05-03T00:00:00+00:00",
             "year": 2005,
@@ -7317,7 +7317,7 @@
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "De Commune Martyrum: Pro pluribus martyribus",
+            "common_lcl": "De Communi martyrum: pro pluribus martyribus",
             "type": "fixed",
             "date": "2005-05-12T00:00:00+00:00",
             "year": 2005,
@@ -7348,7 +7348,7 @@
             "common": [
                 "Martyrs:For One Martyr"
             ],
-            "common_lcl": "De Commune Martyrum: Pro uno martyre",
+            "common_lcl": "De Communi martyrum: pro uno martyre",
             "type": "fixed",
             "date": "2005-05-12T00:00:00+00:00",
             "year": 2005,
@@ -7408,7 +7408,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "De Commune Beatæ Mariæ Virginis",
+            "common_lcl": "De Communi beatæ Mariæ Virginis",
             "type": "fixed",
             "date": "2005-05-13T00:00:00+00:00",
             "year": 2005,
@@ -7439,7 +7439,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-05-14T00:00:00+00:00",
             "year": 2005,
@@ -7628,7 +7628,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "De Commune Martyrum: Pro uno martyre; vel De Commune Pastorum: Pro papa",
+            "common_lcl": "De Communi martyrum: pro uno martyre, vel de Communi pastorum: pro papa",
             "type": "fixed",
             "date": "2005-05-18T00:00:00+00:00",
             "year": 2005,
@@ -7720,7 +7720,7 @@
                 "Pastors:For Missionaries",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "De Commune Pastorum: Pro missionariis; vel De Commune Sanctorum et Sanctarum: Pro religiosis",
+            "common_lcl": "De Communi pastorum: pro missionariis, vel de Communi sanctorum: pro religiosis",
             "type": "fixed",
             "date": "2005-05-20T00:00:00+00:00",
             "year": 2005,
@@ -7781,7 +7781,7 @@
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "De Commune Martyrum: Pro pluribus martyribus",
+            "common_lcl": "De Communi martyrum: pro pluribus martyribus",
             "type": "fixed",
             "date": "2005-05-21T00:00:00+00:00",
             "year": 2005,
@@ -7812,7 +7812,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "De Commune Beatæ Mariæ Virginis",
+            "common_lcl": "De Communi beatæ Mariæ Virginis",
             "type": "mobile",
             "date": "2005-05-21T00:00:00+00:00",
             "year": 2005,
@@ -7999,7 +7999,7 @@
                 "Doctors",
                 "Holy Men and Women:For a Monk"
             ],
-            "common_lcl": "De Commune Doctorum; vel De Commune Sanctorum et Sanctarum: Pro monacho",
+            "common_lcl": "De Communi doctorum Ecclesiæ, vel de Communi sanctorum: pro monacho",
             "type": "fixed",
             "date": "2005-05-25T00:00:00+00:00",
             "year": 2005,
@@ -8030,7 +8030,7 @@
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "De Commune Pastorum: Pro papa",
+            "common_lcl": "De Communi pastorum: pro papa",
             "type": "fixed",
             "date": "2005-05-25T00:00:00+00:00",
             "year": 2005,
@@ -8062,7 +8062,7 @@
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "De Commune Virginum: Pro una virgine; vel De Commune Sanctorum et Sanctarum: Pro religiosis",
+            "common_lcl": "De Communi virginum: pro una virgine, vel de Communi sanctorum: pro religiosis",
             "type": "fixed",
             "date": "2005-05-25T00:00:00+00:00",
             "year": 2005,
@@ -8191,7 +8191,7 @@
                 "Pastors:For a Bishop",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "De Commune Pastorum: Pro episcopo; vel De Commune Pastorum: Pro missionariis",
+            "common_lcl": "De Communi pastorum: pro episcopo, vel de Communi pastorum: pro missionariis",
             "type": "fixed",
             "date": "2005-05-27T00:00:00+00:00",
             "year": 2005,
@@ -8252,7 +8252,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "De Commune Beatæ Mariæ Virginis",
+            "common_lcl": "De Communi beatæ Mariæ Virginis",
             "type": "mobile",
             "date": "2005-05-28T00:00:00+00:00",
             "year": 2005,
@@ -8378,7 +8378,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-05-31T00:00:00+00:00",
             "year": 2005,
@@ -8409,7 +8409,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-06-01T00:00:00+00:00",
             "year": 2005,
@@ -8470,7 +8470,7 @@
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "De Commune Martyrum: Pro pluribus martyribus",
+            "common_lcl": "De Communi martyrum: pro pluribus martyribus",
             "type": "fixed",
             "date": "2005-06-02T00:00:00+00:00",
             "year": 2005,
@@ -8691,7 +8691,7 @@
                 "Pastors:For a Bishop",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "De Commune Pastorum: Pro episcopo; vel De Commune Sanctorum et Sanctarum: Pro religiosis",
+            "common_lcl": "De Communi pastorum: pro episcopo, vel de Communi sanctorum: pro religiosis",
             "type": "fixed",
             "date": "2005-06-06T00:00:00+00:00",
             "year": 2005,
@@ -8812,7 +8812,7 @@
             "common": [
                 "Doctors"
             ],
-            "common_lcl": "De Commune Doctorum",
+            "common_lcl": "De Communi doctorum Ecclesiæ",
             "type": "fixed",
             "date": "2005-06-09T00:00:00+00:00",
             "year": 2005,
@@ -8873,7 +8873,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-06-11T00:00:00+00:00",
             "year": 2005,
@@ -8971,7 +8971,7 @@
                 "Doctors",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "De Commune Pastorum: Pro uno pastore; vel De Commune Doctorum; vel De Commune Sanctorum et Sanctarum: Pro religiosis",
+            "common_lcl": "De Communi pastorum: pro uno pastore, vel de Communi doctorum Ecclesiæ, vel de Communi sanctorum: pro religiosis",
             "type": "fixed",
             "date": "2005-06-13T00:00:00+00:00",
             "year": 2005,
@@ -9152,7 +9152,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "De Commune Beatæ Mariæ Virginis",
+            "common_lcl": "De Communi beatæ Mariæ Virginis",
             "type": "mobile",
             "date": "2005-06-18T00:00:00+00:00",
             "year": 2005,
@@ -9278,7 +9278,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-06-21T00:00:00+00:00",
             "year": 2005,
@@ -9339,7 +9339,7 @@
             "common": [
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "De Commune Pastorum: Pro episcopo",
+            "common_lcl": "De Communi pastorum: pro episcopo",
             "type": "fixed",
             "date": "2005-06-22T00:00:00+00:00",
             "year": 2005,
@@ -9370,7 +9370,7 @@
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "De Commune Martyrum: Pro pluribus martyribus",
+            "common_lcl": "De Communi martyrum: pro pluribus martyribus",
             "type": "fixed",
             "date": "2005-06-22T00:00:00+00:00",
             "year": 2005,
@@ -9431,7 +9431,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-06-23T00:00:00+00:00",
             "year": 2005,
@@ -9464,7 +9464,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-06-24T00:00:00+00:00",
             "year": 2005,
@@ -9528,7 +9528,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "De Commune Beatæ Mariæ Virginis",
+            "common_lcl": "De Communi beatæ Mariæ Virginis",
             "type": "mobile",
             "date": "2005-06-25T00:00:00+00:00",
             "year": 2005,
@@ -9655,7 +9655,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "De Commune Pastorum: Pro episcopo; vel De Commune Doctorum",
+            "common_lcl": "De Communi pastorum: pro episcopo, vel de Communi doctorum Ecclesiæ",
             "type": "fixed",
             "date": "2005-06-27T00:00:00+00:00",
             "year": 2005,
@@ -9688,7 +9688,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-06-28T00:00:00+00:00",
             "year": 2005,
@@ -9719,7 +9719,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-06-28T00:00:00+00:00",
             "year": 2005,
@@ -9753,7 +9753,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-06-29T00:00:00+00:00",
             "year": 2005,
@@ -9818,7 +9818,7 @@
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "De Commune Martyrum: Pro pluribus martyribus",
+            "common_lcl": "De Communi martyrum: pro pluribus martyribus",
             "type": "fixed",
             "date": "2005-06-30T00:00:00+00:00",
             "year": 2005,
@@ -9909,7 +9909,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "De Commune Beatæ Mariæ Virginis",
+            "common_lcl": "De Communi beatæ Mariæ Virginis",
             "type": "mobile",
             "date": "2005-07-02T00:00:00+00:00",
             "year": 2005,
@@ -10035,7 +10035,7 @@
             "common": [
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "De Commune Sanctorum et Sanctarum: Pro iis qui opera misericordiae exercuerunt",
+            "common_lcl": "De Communi sanctorum: pro iis qui opera misericordiæ exercuerunt",
             "type": "fixed",
             "date": "2005-07-04T00:00:00+00:00",
             "year": 2005,
@@ -10098,7 +10098,7 @@
                 "Holy Men and Women:For Religious",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "De Commune Pastorum: Pro uno pastore; vel De Commune Sanctorum et Sanctarum: Pro religiosis; vel De Commune Sanctorum et Sanctarum: Pro educatoribus",
+            "common_lcl": "De Communi pastorum: pro uno pastore, vel de Communi sanctorum: pro religiosis, vel de Communi sanctorum: pro educatoribus",
             "type": "fixed",
             "date": "2005-07-05T00:00:00+00:00",
             "year": 2005,
@@ -10162,7 +10162,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "De Commune Martyrum: Pro virgine martyre; vel De Commune Virginum: Pro una virgine",
+            "common_lcl": "De Communi martyrum: pro virgine martyre, vel de Communi virginum: pro una virgine",
             "type": "fixed",
             "date": "2005-07-06T00:00:00+00:00",
             "year": 2005,
@@ -10283,7 +10283,7 @@
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "De Commune Martyrum: Pro pluribus martyribus",
+            "common_lcl": "De Communi martyrum: pro pluribus martyribus",
             "type": "fixed",
             "date": "2005-07-09T00:00:00+00:00",
             "year": 2005,
@@ -10314,7 +10314,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "De Commune Beatæ Mariæ Virginis",
+            "common_lcl": "De Communi beatæ Mariæ Virginis",
             "type": "mobile",
             "date": "2005-07-09T00:00:00+00:00",
             "year": 2005,
@@ -10410,7 +10410,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-07-11T00:00:00+00:00",
             "year": 2005,
@@ -10501,7 +10501,7 @@
             "common": [
                 "Holy Men and Women:For One Saint"
             ],
-            "common_lcl": "De Commune Sanctorum et Sanctarum: Pro uno sancto",
+            "common_lcl": "De Communi sanctorum: pro uno sancto",
             "type": "fixed",
             "date": "2005-07-13T00:00:00+00:00",
             "year": 2005,
@@ -10562,7 +10562,7 @@
             "common": [
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "De Commune Sanctorum et Sanctarum: Pro iis qui opera misericordiae exercuerunt",
+            "common_lcl": "De Communi sanctorum: pro iis qui opera misericordiæ exercuerunt",
             "type": "fixed",
             "date": "2005-07-14T00:00:00+00:00",
             "year": 2005,
@@ -10594,7 +10594,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "De Commune Pastorum: Pro episcopo; vel De Commune Doctorum",
+            "common_lcl": "De Communi pastorum: pro episcopo, vel de Communi doctorum Ecclesiæ",
             "type": "fixed",
             "date": "2005-07-15T00:00:00+00:00",
             "year": 2005,
@@ -10655,7 +10655,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "De Commune Beatæ Mariæ Virginis",
+            "common_lcl": "De Communi beatæ Mariæ Virginis",
             "type": "fixed",
             "date": "2005-07-16T00:00:00+00:00",
             "year": 2005,
@@ -10686,7 +10686,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "De Commune Beatæ Mariæ Virginis",
+            "common_lcl": "De Communi beatæ Mariæ Virginis",
             "type": "mobile",
             "date": "2005-07-16T00:00:00+00:00",
             "year": 2005,
@@ -10875,7 +10875,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "De Commune Martyrum: Pro uno martyre; vel De Commune Pastorum: Pro episcopo",
+            "common_lcl": "De Communi martyrum: pro uno martyre, vel de Communi pastorum: pro episcopo",
             "type": "fixed",
             "date": "2005-07-20T00:00:00+00:00",
             "year": 2005,
@@ -10938,7 +10938,7 @@
                 "Doctors",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "De Commune Pastorum: Pro uno pastore; vel De Commune Doctorum; vel De Commune Sanctorum et Sanctarum: Pro religiosis",
+            "common_lcl": "De Communi pastorum: pro uno pastore, vel de Communi doctorum Ecclesiæ, vel de Communi sanctorum: pro religiosis",
             "type": "fixed",
             "date": "2005-07-21T00:00:00+00:00",
             "year": 2005,
@@ -10969,7 +10969,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-07-22T00:00:00+00:00",
             "year": 2005,
@@ -11031,7 +11031,7 @@
                 "Holy Men and Women:For Religious",
                 "Holy Men and Women:For Holy Women"
             ],
-            "common_lcl": "De Commune Sanctorum et Sanctarum: Pro religiosis; vel De Commune Sanctorum et Sanctarum: Pro sanctis mulieribus",
+            "common_lcl": "De Communi sanctorum: pro religiosis, vel de Communi sanctorum: pro sanctis mulieribus",
             "type": "fixed",
             "date": "2005-07-23T00:00:00+00:00",
             "year": 2005,
@@ -11062,7 +11062,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "De Commune Beatæ Mariæ Virginis",
+            "common_lcl": "De Communi beatæ Mariæ Virginis",
             "type": "mobile",
             "date": "2005-07-23T00:00:00+00:00",
             "year": 2005,
@@ -11158,7 +11158,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-07-25T00:00:00+00:00",
             "year": 2005,
@@ -11189,7 +11189,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-07-26T00:00:00+00:00",
             "year": 2005,
@@ -11280,7 +11280,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-07-29T00:00:00+00:00",
             "year": 2005,
@@ -11342,7 +11342,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "De Commune Pastorum: Pro episcopo; vel De Commune Doctorum",
+            "common_lcl": "De Communi pastorum: pro episcopo, vel de Communi doctorum Ecclesiæ",
             "type": "fixed",
             "date": "2005-07-30T00:00:00+00:00",
             "year": 2005,
@@ -11373,7 +11373,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "De Commune Beatæ Mariæ Virginis",
+            "common_lcl": "De Communi beatæ Mariæ Virginis",
             "type": "mobile",
             "date": "2005-07-30T00:00:00+00:00",
             "year": 2005,
@@ -11470,7 +11470,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "De Commune Pastorum: Pro episcopo; vel De Commune Doctorum",
+            "common_lcl": "De Communi pastorum: pro episcopo, vel de Communi doctorum Ecclesiæ",
             "type": "fixed",
             "date": "2005-08-01T00:00:00+00:00",
             "year": 2005,
@@ -11531,7 +11531,7 @@
             "common": [
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "De Commune Pastorum: Pro episcopo",
+            "common_lcl": "De Communi pastorum: pro episcopo",
             "type": "fixed",
             "date": "2005-08-02T00:00:00+00:00",
             "year": 2005,
@@ -11563,7 +11563,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "De Commune Pastorum: Pro uno pastore; vel De Commune Sanctorum et Sanctarum: Pro religiosis",
+            "common_lcl": "De Communi pastorum: pro uno pastore, vel de Communi sanctorum: pro religiosis",
             "type": "fixed",
             "date": "2005-08-02T00:00:00+00:00",
             "year": 2005,
@@ -11624,7 +11624,7 @@
             "common": [
                 "Pastors:For One Pastor"
             ],
-            "common_lcl": "De Commune Pastorum: Pro uno pastore",
+            "common_lcl": "De Communi pastorum: pro uno pastore",
             "type": "fixed",
             "date": "2005-08-04T00:00:00+00:00",
             "year": 2005,
@@ -11685,7 +11685,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "De Commune Beatæ Mariæ Virginis",
+            "common_lcl": "De Communi beatæ Mariæ Virginis",
             "type": "fixed",
             "date": "2005-08-05T00:00:00+00:00",
             "year": 2005,
@@ -11716,7 +11716,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-08-06T00:00:00+00:00",
             "year": 2005,
@@ -11813,7 +11813,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-08-08T00:00:00+00:00",
             "year": 2005,
@@ -11877,7 +11877,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "De Commune Martyrum: Pro virgine martyre; vel De Commune Virginum: Pro una virgine",
+            "common_lcl": "De Communi martyrum: pro virgine martyre, vel de Communi virginum: pro una virgine",
             "type": "fixed",
             "date": "2005-08-09T00:00:00+00:00",
             "year": 2005,
@@ -11910,7 +11910,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-08-10T00:00:00+00:00",
             "year": 2005,
@@ -11942,7 +11942,7 @@
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For a Nun"
             ],
-            "common_lcl": "De Commune Virginum: Pro una virgine; vel De Commune Sanctorum et Sanctarum: Pro moniali",
+            "common_lcl": "De Communi virginum: pro una virgine, vel de Communi sanctorum: pro moniali",
             "type": "fixed",
             "date": "2005-08-11T00:00:00+00:00",
             "year": 2005,
@@ -12003,7 +12003,7 @@
             "common": [
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "De Commune Sanctorum et Sanctarum: Pro religiosis",
+            "common_lcl": "De Communi sanctorum: pro religiosis",
             "type": "fixed",
             "date": "2005-08-12T00:00:00+00:00",
             "year": 2005,
@@ -12067,7 +12067,7 @@
                 "Martyrs:For Several Martyrs",
                 "Pastors:For Several Pastors"
             ],
-            "common_lcl": "De Commune Martyrum: Pro pluribus martyribus; vel De Commune Pastorum: Pro pluribus pastoribus",
+            "common_lcl": "De Communi martyrum: pro pluribus martyribus, vel de Communi pastorum: pro pluribus pastoribus",
             "type": "fixed",
             "date": "2005-08-13T00:00:00+00:00",
             "year": 2005,
@@ -12098,7 +12098,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "De Commune Beatæ Mariæ Virginis",
+            "common_lcl": "De Communi beatæ Mariæ Virginis",
             "type": "mobile",
             "date": "2005-08-13T00:00:00+00:00",
             "year": 2005,
@@ -12194,7 +12194,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-08-14T00:00:00+00:00",
             "year": 2005,
@@ -12228,7 +12228,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-08-15T00:00:00+00:00",
             "year": 2005,
@@ -12293,7 +12293,7 @@
             "common": [
                 "Holy Men and Women:For One Saint"
             ],
-            "common_lcl": "De Commune Sanctorum et Sanctarum: Pro uno sancto",
+            "common_lcl": "De Communi sanctorum: pro uno sancto",
             "type": "fixed",
             "date": "2005-08-16T00:00:00+00:00",
             "year": 2005,
@@ -12415,7 +12415,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "De Commune Pastorum: Pro uno pastore; vel De Commune Sanctorum et Sanctarum: Pro religiosis",
+            "common_lcl": "De Communi pastorum: pro uno pastore, vel de Communi sanctorum: pro religiosis",
             "type": "fixed",
             "date": "2005-08-19T00:00:00+00:00",
             "year": 2005,
@@ -12446,7 +12446,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-08-20T00:00:00+00:00",
             "year": 2005,
@@ -12542,7 +12542,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-08-22T00:00:00+00:00",
             "year": 2005,
@@ -12603,7 +12603,7 @@
             "common": [
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "De Commune Virginum: Pro una virgine",
+            "common_lcl": "De Communi virginum: pro una virgine",
             "type": "fixed",
             "date": "2005-08-23T00:00:00+00:00",
             "year": 2005,
@@ -12634,7 +12634,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-08-24T00:00:00+00:00",
             "year": 2005,
@@ -12695,7 +12695,7 @@
             "common": [
                 "Holy Men and Women:For One Saint"
             ],
-            "common_lcl": "De Commune Sanctorum et Sanctarum: Pro uno sancto",
+            "common_lcl": "De Communi sanctorum: pro uno sancto",
             "type": "fixed",
             "date": "2005-08-25T00:00:00+00:00",
             "year": 2005,
@@ -12727,7 +12727,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "De Commune Pastorum: Pro uno pastore; vel De Commune Sanctorum et Sanctarum: Pro educatoribus",
+            "common_lcl": "De Communi pastorum: pro uno pastore, vel de Communi sanctorum: pro educatoribus",
             "type": "fixed",
             "date": "2005-08-25T00:00:00+00:00",
             "year": 2005,
@@ -12788,7 +12788,7 @@
             "common": [
                 "Holy Men and Women:For Holy Women"
             ],
-            "common_lcl": "De Commune Sanctorum et Sanctarum: Pro sanctis mulieribus",
+            "common_lcl": "De Communi sanctorum: pro sanctis mulieribus",
             "type": "fixed",
             "date": "2005-08-27T00:00:00+00:00",
             "year": 2005,
@@ -12884,7 +12884,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-08-29T00:00:00+00:00",
             "year": 2005,
@@ -13035,7 +13035,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-09-03T00:00:00+00:00",
             "year": 2005,
@@ -13221,7 +13221,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-09-08T00:00:00+00:00",
             "year": 2005,
@@ -13283,7 +13283,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "De Commune Pastorum: Pro uno pastore; vel De Commune Sanctorum et Sanctarum: Pro iis qui opera misericordiae exercuerunt",
+            "common_lcl": "De Communi pastorum: pro uno pastore, vel de Communi sanctorum: pro iis qui opera misericordiæ exercuerunt",
             "type": "fixed",
             "date": "2005-09-09T00:00:00+00:00",
             "year": 2005,
@@ -13344,7 +13344,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "De Commune Beatæ Mariæ Virginis",
+            "common_lcl": "De Communi beatæ Mariæ Virginis",
             "type": "mobile",
             "date": "2005-09-10T00:00:00+00:00",
             "year": 2005,
@@ -13470,7 +13470,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-09-12T00:00:00+00:00",
             "year": 2005,
@@ -13501,7 +13501,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-09-13T00:00:00+00:00",
             "year": 2005,
@@ -13532,7 +13532,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-09-14T00:00:00+00:00",
             "year": 2005,
@@ -13563,7 +13563,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-09-15T00:00:00+00:00",
             "year": 2005,
@@ -13597,7 +13597,7 @@
                 "Martyrs:For Several Martyrs",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "De Commune Martyrum: Pro pluribus martyribus; vel De Commune Pastorum: Pro episcopo",
+            "common_lcl": "De Communi martyrum: pro pluribus martyribus, vel de Communi pastorum: pro episcopo",
             "type": "fixed",
             "date": "2005-09-16T00:00:00+00:00",
             "year": 2005,
@@ -13659,7 +13659,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "De Commune Pastorum: Pro episcopo; vel De Commune Doctorum",
+            "common_lcl": "De Communi pastorum: pro episcopo, vel de Communi doctorum Ecclesiæ",
             "type": "fixed",
             "date": "2005-09-17T00:00:00+00:00",
             "year": 2005,
@@ -13690,7 +13690,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "De Commune Beatæ Mariæ Virginis",
+            "common_lcl": "De Communi beatæ Mariæ Virginis",
             "type": "mobile",
             "date": "2005-09-17T00:00:00+00:00",
             "year": 2005,
@@ -13819,7 +13819,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "De Commune Martyrum: Pro uno martyre; vel De Commune Pastorum: Pro episcopo",
+            "common_lcl": "De Communi martyrum: pro uno martyre, vel de Communi pastorum: pro episcopo",
             "type": "fixed",
             "date": "2005-09-19T00:00:00+00:00",
             "year": 2005,
@@ -13850,7 +13850,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-09-20T00:00:00+00:00",
             "year": 2005,
@@ -13881,7 +13881,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-09-21T00:00:00+00:00",
             "year": 2005,
@@ -14002,7 +14002,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "De Commune Beatæ Mariæ Virginis",
+            "common_lcl": "De Communi beatæ Mariæ Virginis",
             "type": "mobile",
             "date": "2005-09-24T00:00:00+00:00",
             "year": 2005,
@@ -14128,7 +14128,7 @@
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "De Commune Martyrum: Pro pluribus martyribus",
+            "common_lcl": "De Communi martyrum: pro pluribus martyribus",
             "type": "fixed",
             "date": "2005-09-26T00:00:00+00:00",
             "year": 2005,
@@ -14159,7 +14159,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-09-27T00:00:00+00:00",
             "year": 2005,
@@ -14220,7 +14220,7 @@
             "common": [
                 "Martyrs:For One Martyr"
             ],
-            "common_lcl": "De Commune Martyrum: Pro uno martyre",
+            "common_lcl": "De Communi martyrum: pro uno martyre",
             "type": "fixed",
             "date": "2005-09-28T00:00:00+00:00",
             "year": 2005,
@@ -14251,7 +14251,7 @@
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "De Commune Martyrum: Pro pluribus martyribus",
+            "common_lcl": "De Communi martyrum: pro pluribus martyribus",
             "type": "fixed",
             "date": "2005-09-28T00:00:00+00:00",
             "year": 2005,
@@ -14282,7 +14282,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-09-29T00:00:00+00:00",
             "year": 2005,
@@ -14313,7 +14313,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-09-30T00:00:00+00:00",
             "year": 2005,
@@ -14344,7 +14344,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-10-01T00:00:00+00:00",
             "year": 2005,
@@ -14470,7 +14470,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-10-04T00:00:00+00:00",
             "year": 2005,
@@ -14562,7 +14562,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For a Monk"
             ],
-            "common_lcl": "De Commune Pastorum: Pro uno pastore; vel De Commune Sanctorum et Sanctarum: Pro monacho",
+            "common_lcl": "De Communi pastorum: pro uno pastore, vel de Communi sanctorum: pro monacho",
             "type": "fixed",
             "date": "2005-10-06T00:00:00+00:00",
             "year": 2005,
@@ -14593,7 +14593,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-10-07T00:00:00+00:00",
             "year": 2005,
@@ -14654,7 +14654,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "De Commune Beatæ Mariæ Virginis",
+            "common_lcl": "De Communi beatæ Mariæ Virginis",
             "type": "mobile",
             "date": "2005-10-08T00:00:00+00:00",
             "year": 2005,
@@ -14903,7 +14903,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "De Commune Martyrum: Pro uno martyre; vel De Commune Pastorum: Pro papa",
+            "common_lcl": "De Communi martyrum: pro uno martyre, vel de Communi pastorum: pro papa",
             "type": "fixed",
             "date": "2005-10-14T00:00:00+00:00",
             "year": 2005,
@@ -14934,7 +14934,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-10-15T00:00:00+00:00",
             "year": 2005,
@@ -15032,7 +15032,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-10-17T00:00:00+00:00",
             "year": 2005,
@@ -15063,7 +15063,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-10-18T00:00:00+00:00",
             "year": 2005,
@@ -15124,7 +15124,7 @@
             "common": [
                 "Martyrs:For Missionary Martyrs"
             ],
-            "common_lcl": "De Commune Martyrum: Pro missionariis martyribus",
+            "common_lcl": "De Communi martyrum: pro missionariis martyribus",
             "type": "fixed",
             "date": "2005-10-19T00:00:00+00:00",
             "year": 2005,
@@ -15155,7 +15155,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-10-19T00:00:00+00:00",
             "year": 2005,
@@ -15276,7 +15276,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "De Commune Beatæ Mariæ Virginis",
+            "common_lcl": "De Communi beatæ Mariæ Virginis",
             "type": "mobile",
             "date": "2005-10-22T00:00:00+00:00",
             "year": 2005,
@@ -15403,7 +15403,7 @@
                 "Pastors:For a Bishop",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "De Commune Pastorum: Pro episcopo; vel De Commune Pastorum: Pro missionariis",
+            "common_lcl": "De Communi pastorum: pro episcopo, vel de Communi pastorum: pro missionariis",
             "type": "fixed",
             "date": "2005-10-24T00:00:00+00:00",
             "year": 2005,
@@ -15524,7 +15524,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-10-28T00:00:00+00:00",
             "year": 2005,
@@ -15585,7 +15585,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "De Commune Beatæ Mariæ Virginis",
+            "common_lcl": "De Communi beatæ Mariæ Virginis",
             "type": "mobile",
             "date": "2005-10-29T00:00:00+00:00",
             "year": 2005,
@@ -15711,7 +15711,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-10-31T00:00:00+00:00",
             "year": 2005,
@@ -15745,7 +15745,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-11-01T00:00:00+00:00",
             "year": 2005,
@@ -15780,7 +15780,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-11-02T00:00:00+00:00",
             "year": 2005,
@@ -15843,7 +15843,7 @@
             "common": [
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "De Commune Sanctorum et Sanctarum: Pro religiosis",
+            "common_lcl": "De Communi sanctorum: pro religiosis",
             "type": "fixed",
             "date": "2005-11-03T00:00:00+00:00",
             "year": 2005,
@@ -15874,7 +15874,7 @@
             "common": [
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "De Commune Pastorum: Pro episcopo",
+            "common_lcl": "De Communi pastorum: pro episcopo",
             "type": "fixed",
             "date": "2005-11-04T00:00:00+00:00",
             "year": 2005,
@@ -15935,7 +15935,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "De Commune Beatæ Mariæ Virginis",
+            "common_lcl": "De Communi beatæ Mariæ Virginis",
             "type": "mobile",
             "date": "2005-11-05T00:00:00+00:00",
             "year": 2005,
@@ -16091,7 +16091,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-11-09T00:00:00+00:00",
             "year": 2005,
@@ -16122,7 +16122,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-11-10T00:00:00+00:00",
             "year": 2005,
@@ -16153,7 +16153,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-11-11T00:00:00+00:00",
             "year": 2005,
@@ -16186,7 +16186,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-11-12T00:00:00+00:00",
             "year": 2005,
@@ -16343,7 +16343,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "De Commune Pastorum: Pro episcopo; vel De Commune Doctorum",
+            "common_lcl": "De Communi pastorum: pro episcopo, vel de Communi doctorum Ecclesiæ",
             "type": "fixed",
             "date": "2005-11-15T00:00:00+00:00",
             "year": 2005,
@@ -16404,7 +16404,7 @@
             "common": [
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "De Commune Sanctorum et Sanctarum: Pro iis qui opera misericordiae exercuerunt",
+            "common_lcl": "De Communi sanctorum: pro iis qui opera misericordiæ exercuerunt",
             "type": "fixed",
             "date": "2005-11-16T00:00:00+00:00",
             "year": 2005,
@@ -16436,7 +16436,7 @@
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For a Nun"
             ],
-            "common_lcl": "De Commune Virginum: Pro una virgine; vel De Commune Sanctorum et Sanctarum: Pro moniali",
+            "common_lcl": "De Communi virginum: pro una virgine, vel de Communi sanctorum: pro moniali",
             "type": "fixed",
             "date": "2005-11-16T00:00:00+00:00",
             "year": 2005,
@@ -16467,7 +16467,7 @@
             "common": [
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "De Commune Sanctorum et Sanctarum: Pro iis qui opera misericordiae exercuerunt",
+            "common_lcl": "De Communi sanctorum: pro iis qui opera misericordiæ exercuerunt",
             "type": "fixed",
             "date": "2005-11-17T00:00:00+00:00",
             "year": 2005,
@@ -16528,7 +16528,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-11-18T00:00:00+00:00",
             "year": 2005,
@@ -16589,7 +16589,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "De Commune Beatæ Mariæ Virginis",
+            "common_lcl": "De Communi beatæ Mariæ Virginis",
             "type": "mobile",
             "date": "2005-11-19T00:00:00+00:00",
             "year": 2005,
@@ -16685,7 +16685,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-11-21T00:00:00+00:00",
             "year": 2005,
@@ -16719,7 +16719,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "De Commune Martyrum: Pro virgine martyre; vel De Commune Virginum: Pro una virgine",
+            "common_lcl": "De Communi martyrum: pro virgine martyre, vel de Communi virginum: pro una virgine",
             "type": "fixed",
             "date": "2005-11-22T00:00:00+00:00",
             "year": 2005,
@@ -16783,7 +16783,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "De Commune Martyrum: Pro uno martyre; vel De Commune Pastorum: Pro papa",
+            "common_lcl": "De Communi martyrum: pro uno martyre, vel de Communi pastorum: pro papa",
             "type": "fixed",
             "date": "2005-11-23T00:00:00+00:00",
             "year": 2005,
@@ -16815,7 +16815,7 @@
                 "Pastors:For Missionaries",
                 "Holy Men and Women:For an Abbot"
             ],
-            "common_lcl": "De Commune Pastorum: Pro missionariis; vel De Commune Sanctorum et Sanctarum: Pro abbate",
+            "common_lcl": "De Communi pastorum: pro missionariis, vel de Communi sanctorum: pro abbate",
             "type": "fixed",
             "date": "2005-11-23T00:00:00+00:00",
             "year": 2005,
@@ -16846,7 +16846,7 @@
             "common": [
                 "Proper"
             ],
-            "common_lcl": "Proprio",
+            "common_lcl": "Proprium",
             "type": "fixed",
             "date": "2005-11-24T00:00:00+00:00",
             "year": 2005,
@@ -16910,7 +16910,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "De Commune Martyrum: Pro virgine martyre; vel De Commune Virginum: Pro una virgine",
+            "common_lcl": "De Communi martyrum: pro virgine martyre, vel de Communi virginum: pro una virgine",
             "type": "fixed",
             "date": "2005-11-25T00:00:00+00:00",
             "year": 2005,
@@ -16971,7 +16971,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "De Commune Beatæ Mariæ Virginis",
+            "common_lcl": "De Communi beatæ Mariæ Virginis",
             "type": "mobile",
             "date": "2005-11-26T00:00:00+00:00",
             "year": 2005,

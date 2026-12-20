@@ -176,7 +176,7 @@
                 "Pastors:For One Pastor",
                 "Doctors"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un pastore; oppure Dal Comune dei Dottori della Chiesa",
+            "common_lcl": "Dal Comune dei pastori: per un pastore, o dal Comune dei dottori della Chiesa",
             "type": "fixed",
             "date": "2024-12-04T00:00:00+00:00",
             "year": 2024,
@@ -238,7 +238,7 @@
             "common": [
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un vescovo",
+            "common_lcl": "Dal Comune dei pastori: per un vescovo",
             "type": "fixed",
             "date": "2024-12-06T00:00:00+00:00",
             "year": 2024,
@@ -403,7 +403,7 @@
             "common": [
                 "Holy Men and Women:For One Saint"
             ],
-            "common_lcl": "Dal Comune dei Santi e delle Sante: Per un santo",
+            "common_lcl": "Dal Comune dei santi: per un santo",
             "type": "fixed",
             "date": "2024-12-09T00:00:00+00:00",
             "year": 2024,
@@ -465,7 +465,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
+            "common_lcl": "Dal Comune della beata Vergine Maria",
             "type": "fixed",
             "date": "2024-12-10T00:00:00+00:00",
             "year": 2024,
@@ -527,7 +527,7 @@
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un papa",
+            "common_lcl": "Dal Comune dei pastori: per un papa",
             "type": "fixed",
             "date": "2024-12-11T00:00:00+00:00",
             "year": 2024,
@@ -589,7 +589,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
+            "common_lcl": "Dal Comune della beata Vergine Maria",
             "type": "fixed",
             "date": "2024-12-12T00:00:00+00:00",
             "year": 2024,
@@ -624,7 +624,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Dal Comune dei Martiri: Per una vergine martire; oppure Dal Comune delle Vergini: Per una vergine",
+            "common_lcl": "Dal Comune dei martiri: per una vergine martire, o dal Comune delle vergini: per una vergine",
             "type": "fixed",
             "date": "2024-12-13T00:00:00+00:00",
             "year": 2024,
@@ -940,7 +940,7 @@
                 "Pastors:For One Pastor",
                 "Doctors"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un pastore; oppure Dal Comune dei Dottori della Chiesa",
+            "common_lcl": "Dal Comune dei pastori: per un pastore, o dal Comune dei dottori della Chiesa",
             "type": "fixed",
             "date": "2024-12-21T00:00:00+00:00",
             "year": 2024,
@@ -1070,7 +1070,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un pastore; oppure Dal Comune dei Santi e delle Sante: Per gli operatori di misericordia",
+            "common_lcl": "Dal Comune dei pastori: per un pastore, o dal Comune dei santi: per gli operatori di misericordia",
             "type": "fixed",
             "date": "2024-12-23T00:00:00+00:00",
             "year": 2024,
@@ -1421,7 +1421,7 @@
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un papa",
+            "common_lcl": "Dal Comune dei pastori: per un papa",
             "type": "fixed",
             "date": "2024-12-31T00:00:00+00:00",
             "year": 2024,
@@ -1552,7 +1552,7 @@
             "common": [
                 "Pastors"
             ],
-            "common_lcl": "Dal Comune dei Pastori",
+            "common_lcl": "Dal Comune dei pastori",
             "type": "fixed",
             "date": "2025-01-03T00:00:00+00:00",
             "year": 2025,
@@ -1746,7 +1746,7 @@
             "common": [
                 "Pastors"
             ],
-            "common_lcl": "Dal Comune dei Pastori",
+            "common_lcl": "Dal Comune dei pastori",
             "type": "fixed",
             "date": "2025-01-07T00:00:00+00:00",
             "year": 2025,
@@ -1997,7 +1997,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un vescovo; oppure Dal Comune dei Dottori della Chiesa",
+            "common_lcl": "Dal Comune dei pastori: per un vescovo, o dal Comune dei dottori della Chiesa",
             "type": "fixed",
             "date": "2025-01-13T00:00:00+00:00",
             "year": 2025,
@@ -2185,7 +2185,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
+            "common_lcl": "Dal Comune della beata Vergine Maria",
             "type": "mobile",
             "date": "2025-01-18T00:00:00+00:00",
             "year": 2025,
@@ -2318,7 +2318,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Dal Comune dei Martiri: Per un martire; oppure Dal Comune dei Pastori: Per un papa",
+            "common_lcl": "Dal Comune dei martiri: per un martire, o dal Comune dei pastori: per un papa",
             "type": "fixed",
             "date": "2025-01-20T00:00:00+00:00",
             "year": 2025,
@@ -2350,7 +2350,7 @@
             "common": [
                 "Martyrs:For One Martyr"
             ],
-            "common_lcl": "Dal Comune dei Martiri: Per un martire",
+            "common_lcl": "Dal Comune dei martiri: per un martire",
             "type": "fixed",
             "date": "2025-01-20T00:00:00+00:00",
             "year": 2025,
@@ -2385,7 +2385,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Dal Comune dei Martiri: Per una vergine martire; oppure Dal Comune delle Vergini: Per una vergine",
+            "common_lcl": "Dal Comune dei martiri: per una vergine martire, o dal Comune delle vergini: per una vergine",
             "type": "fixed",
             "date": "2025-01-21T00:00:00+00:00",
             "year": 2025,
@@ -2448,7 +2448,7 @@
             "common": [
                 "Martyrs:For One Martyr"
             ],
-            "common_lcl": "Dal Comune dei Martiri: Per un martire",
+            "common_lcl": "Dal Comune dei martiri: per un martire",
             "type": "fixed",
             "date": "2025-01-22T00:00:00+00:00",
             "year": 2025,
@@ -2512,7 +2512,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un vescovo; oppure Dal Comune dei Dottori della Chiesa",
+            "common_lcl": "Dal Comune dei pastori: per un vescovo, o dal Comune dei dottori della Chiesa",
             "type": "fixed",
             "date": "2025-01-24T00:00:00+00:00",
             "year": 2025,
@@ -2675,7 +2675,7 @@
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "Dal Comune delle Vergini: Per una vergine; oppure Dal Comune dei Santi e delle Sante: Per gli educatori",
+            "common_lcl": "Dal Comune delle vergini: per una vergine, o dal Comune dei santi: per gli educatori",
             "type": "fixed",
             "date": "2025-01-27T00:00:00+00:00",
             "year": 2025,
@@ -2708,7 +2708,7 @@
                 "Pastors:For One Pastor",
                 "Doctors"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un pastore; oppure Dal Comune dei Dottori della Chiesa",
+            "common_lcl": "Dal Comune dei pastori: per un pastore, o dal Comune dei dottori della Chiesa",
             "type": "fixed",
             "date": "2025-01-28T00:00:00+00:00",
             "year": 2025,
@@ -2802,7 +2802,7 @@
             "common": [
                 "Pastors"
             ],
-            "common_lcl": "Dal Comune dei Pastori",
+            "common_lcl": "Dal Comune dei pastori",
             "type": "fixed",
             "date": "2025-01-30T00:00:00+00:00",
             "year": 2025,
@@ -2835,7 +2835,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un pastore; oppure Dal Comune dei Santi e delle Sante: Per gli educatori",
+            "common_lcl": "Dal Comune dei pastori: per un pastore, o dal Comune dei santi: per gli educatori",
             "type": "fixed",
             "date": "2025-01-31T00:00:00+00:00",
             "year": 2025,
@@ -2898,7 +2898,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
+            "common_lcl": "Dal Comune della beata Vergine Maria",
             "type": "mobile",
             "date": "2025-02-01T00:00:00+00:00",
             "year": 2025,
@@ -3033,7 +3033,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Dal Comune dei Martiri: Per un martire; oppure Dal Comune dei Pastori: Per un vescovo",
+            "common_lcl": "Dal Comune dei martiri: per un martire, o dal Comune dei pastori: per un vescovo",
             "type": "fixed",
             "date": "2025-02-03T00:00:00+00:00",
             "year": 2025,
@@ -3066,7 +3066,7 @@
                 "Pastors:For a Bishop",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un vescovo; oppure Dal Comune dei Pastori: Per i missionari",
+            "common_lcl": "Dal Comune dei pastori: per un vescovo, o dal Comune dei pastori: per i missionari",
             "type": "fixed",
             "date": "2025-02-03T00:00:00+00:00",
             "year": 2025,
@@ -3132,7 +3132,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Dal Comune dei Martiri: Per una vergine martire; oppure Dal Comune delle Vergini: Per una vergine",
+            "common_lcl": "Dal Comune dei martiri: per una vergine martire, o dal Comune delle vergini: per una vergine",
             "type": "fixed",
             "date": "2025-02-05T00:00:00+00:00",
             "year": 2025,
@@ -3164,7 +3164,7 @@
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "Dal Comune dei Martiri: Per più martiri",
+            "common_lcl": "Dal Comune dei martiri: per più martiri",
             "type": "fixed",
             "date": "2025-02-06T00:00:00+00:00",
             "year": 2025,
@@ -3258,7 +3258,7 @@
             "common": [
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "Dal Comune dei Santi e delle Sante: Per gli educatori",
+            "common_lcl": "Dal Comune dei santi: per gli educatori",
             "type": "fixed",
             "date": "2025-02-08T00:00:00+00:00",
             "year": 2025,
@@ -3290,7 +3290,7 @@
             "common": [
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Dal Comune delle Vergini: Per una vergine",
+            "common_lcl": "Dal Comune delle vergini: per una vergine",
             "type": "fixed",
             "date": "2025-02-08T00:00:00+00:00",
             "year": 2025,
@@ -3322,7 +3322,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
+            "common_lcl": "Dal Comune della beata Vergine Maria",
             "type": "mobile",
             "date": "2025-02-08T00:00:00+00:00",
             "year": 2025,
@@ -3422,7 +3422,7 @@
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For a Nun"
             ],
-            "common_lcl": "Dal Comune delle Vergini: Per una vergine; oppure Dal Comune dei Santi e delle Sante: Per una monaca",
+            "common_lcl": "Dal Comune delle vergini: per una vergine, o dal Comune dei santi: per una monaca",
             "type": "fixed",
             "date": "2025-02-10T00:00:00+00:00",
             "year": 2025,
@@ -3485,7 +3485,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
+            "common_lcl": "Dal Comune della beata Vergine Maria",
             "type": "fixed",
             "date": "2025-02-11T00:00:00+00:00",
             "year": 2025,
@@ -3642,7 +3642,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
+            "common_lcl": "Dal Comune della beata Vergine Maria",
             "type": "mobile",
             "date": "2025-02-15T00:00:00+00:00",
             "year": 2025,
@@ -3772,7 +3772,7 @@
             "common": [
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Dal Comune dei Santi e delle Sante: Per i religiosi",
+            "common_lcl": "Dal Comune dei santi: per i religiosi",
             "type": "fixed",
             "date": "2025-02-17T00:00:00+00:00",
             "year": 2025,
@@ -3929,7 +3929,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un vescovo; oppure Dal Comune dei Dottori della Chiesa",
+            "common_lcl": "Dal Comune dei pastori: per un vescovo, o dal Comune dei dottori della Chiesa",
             "type": "fixed",
             "date": "2025-02-21T00:00:00+00:00",
             "year": 2025,
@@ -4223,7 +4223,7 @@
                 "Holy Men and Women:For an Abbot",
                 "Doctors"
             ],
-            "common_lcl": "Dal Comune dei Santi e delle Sante: Per un abate; oppure Dal Comune dei Dottori della Chiesa",
+            "common_lcl": "Dal Comune dei santi: per un abate, o dal Comune dei dottori della Chiesa",
             "type": "fixed",
             "date": "2025-02-27T00:00:00+00:00",
             "year": 2025,
@@ -4317,7 +4317,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
+            "common_lcl": "Dal Comune della beata Vergine Maria",
             "type": "mobile",
             "date": "2025-03-01T00:00:00+00:00",
             "year": 2025,
@@ -4478,7 +4478,7 @@
             "common": [
                 "Holy Men and Women:For One Saint"
             ],
-            "common_lcl": "Dal Comune dei Santi e delle Sante: Per un santo",
+            "common_lcl": "Dal Comune dei santi: per un santo",
             "type": "fixed",
             "date": "2025-03-04T00:00:00+00:00",
             "year": 2025,
@@ -4663,7 +4663,7 @@
                 "Holy Men and Women:For Religious",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Dal Comune dei Santi e delle Sante: Per i religiosi; oppure Dal Comune dei Santi e delle Sante: Per gli operatori di misericordia",
+            "common_lcl": "Dal Comune dei santi: per i religiosi, o dal Comune dei santi: per gli operatori di misericordia",
             "type": "fixed",
             "date": "2025-03-08T00:00:00+00:00",
             "year": 2025,
@@ -4912,7 +4912,7 @@
             "common": [
                 "Pastors"
             ],
-            "common_lcl": "Dal Comune dei Pastori",
+            "common_lcl": "Dal Comune dei pastori",
             "type": "fixed",
             "date": "2025-03-14T00:00:00+00:00",
             "year": 2025,
@@ -5072,7 +5072,7 @@
                 "Pastors:For a Bishop",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un vescovo; oppure Dal Comune dei Pastori: Per i missionari",
+            "common_lcl": "Dal Comune dei pastori: per un vescovo, o dal Comune dei pastori: per i missionari",
             "type": "fixed",
             "date": "2025-03-17T00:00:00+00:00",
             "year": 2025,
@@ -5135,7 +5135,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un vescovo; oppure Dal Comune dei Dottori della Chiesa",
+            "common_lcl": "Dal Comune dei pastori: per un vescovo, o dal Comune dei dottori della Chiesa",
             "type": "fixed",
             "date": "2025-03-18T00:00:00+00:00",
             "year": 2025,
@@ -5773,7 +5773,7 @@
             "common": [
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Dal Comune dei Santi e delle Sante: Per i religiosi",
+            "common_lcl": "Dal Comune dei santi: per i religiosi",
             "type": "fixed",
             "date": "2025-04-02T00:00:00+00:00",
             "year": 2025,
@@ -5835,7 +5835,7 @@
             "common": [
                 "Martyrs"
             ],
-            "common_lcl": "Dal Comune dei Martiri",
+            "common_lcl": "Dal Comune dei martiri",
             "type": "fixed",
             "date": "2025-04-03T00:00:00+00:00",
             "year": 2025,
@@ -5898,7 +5898,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un vescovo; oppure Dal Comune dei Dottori della Chiesa",
+            "common_lcl": "Dal Comune dei pastori: per un vescovo, o dal Comune dei dottori della Chiesa",
             "type": "fixed",
             "date": "2025-04-04T00:00:00+00:00",
             "year": 2025,
@@ -5960,7 +5960,7 @@
             "common": [
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per i missionari",
+            "common_lcl": "Dal Comune dei pastori: per i missionari",
             "type": "fixed",
             "date": "2025-04-05T00:00:00+00:00",
             "year": 2025,
@@ -6090,7 +6090,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un pastore; oppure Dal Comune dei Santi e delle Sante: Per gli educatori",
+            "common_lcl": "Dal Comune dei pastori: per un pastore, o dal Comune dei santi: per gli educatori",
             "type": "fixed",
             "date": "2025-04-07T00:00:00+00:00",
             "year": 2025,
@@ -6245,7 +6245,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Dal Comune dei Martiri: Per un martire; oppure Dal Comune dei Pastori: Per un vescovo",
+            "common_lcl": "Dal Comune dei martiri: per un martire, o dal Comune dei pastori: per un vescovo",
             "type": "fixed",
             "date": "2025-04-11T00:00:00+00:00",
             "year": 2025,
@@ -6903,7 +6903,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Dal Comune dei Martiri: Per un martire; oppure Dal Comune dei Pastori: Per i missionari",
+            "common_lcl": "Dal Comune dei martiri: per un martire, o dal Comune dei pastori: per i missionari",
             "type": "fixed",
             "date": "2025-04-28T00:00:00+00:00",
             "year": 2025,
@@ -6935,7 +6935,7 @@
             "common": [
                 "Pastors:For One Pastor"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un pastore",
+            "common_lcl": "Dal Comune dei pastori: per un pastore",
             "type": "fixed",
             "date": "2025-04-28T00:00:00+00:00",
             "year": 2025,
@@ -7029,7 +7029,7 @@
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un papa",
+            "common_lcl": "Dal Comune dei pastori: per un papa",
             "type": "fixed",
             "date": "2025-04-30T00:00:00+00:00",
             "year": 2025,
@@ -7254,7 +7254,7 @@
             "common": [
                 "Martyrs"
             ],
-            "common_lcl": "Dal Comune dei Martiri",
+            "common_lcl": "Dal Comune dei martiri",
             "type": "fixed",
             "date": "2025-05-05T00:00:00+00:00",
             "year": 2025,
@@ -7346,7 +7346,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
+            "common_lcl": "Dal Comune della beata Vergine Maria",
             "type": "fixed",
             "date": "2025-05-08T00:00:00+00:00",
             "year": 2025,
@@ -7439,7 +7439,7 @@
                 "Pastors:For One Pastor",
                 "Doctors"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un pastore; oppure Dal Comune dei Dottori della Chiesa",
+            "common_lcl": "Dal Comune dei pastori: per un pastore, o dal Comune dei dottori della Chiesa",
             "type": "fixed",
             "date": "2025-05-10T00:00:00+00:00",
             "year": 2025,
@@ -7568,7 +7568,7 @@
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "Dal Comune dei Martiri: Per più martiri",
+            "common_lcl": "Dal Comune dei martiri: per più martiri",
             "type": "fixed",
             "date": "2025-05-12T00:00:00+00:00",
             "year": 2025,
@@ -7600,7 +7600,7 @@
             "common": [
                 "Martyrs:For One Martyr"
             ],
-            "common_lcl": "Dal Comune dei Martiri: Per un martire",
+            "common_lcl": "Dal Comune dei martiri: per un martire",
             "type": "fixed",
             "date": "2025-05-12T00:00:00+00:00",
             "year": 2025,
@@ -7662,7 +7662,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
+            "common_lcl": "Dal Comune della beata Vergine Maria",
             "type": "fixed",
             "date": "2025-05-13T00:00:00+00:00",
             "year": 2025,
@@ -7944,7 +7944,7 @@
                 "Pastors:For Missionaries",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per i missionari; oppure Dal Comune dei Santi e delle Sante: Per i religiosi",
+            "common_lcl": "Dal Comune dei pastori: per i missionari, o dal Comune dei santi: per i religiosi",
             "type": "fixed",
             "date": "2025-05-20T00:00:00+00:00",
             "year": 2025,
@@ -8006,7 +8006,7 @@
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "Dal Comune dei Martiri: Per più martiri",
+            "common_lcl": "Dal Comune dei martiri: per più martiri",
             "type": "fixed",
             "date": "2025-05-21T00:00:00+00:00",
             "year": 2025,
@@ -8068,7 +8068,7 @@
             "common": [
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Dal Comune dei Santi e delle Sante: Per i religiosi",
+            "common_lcl": "Dal Comune dei santi: per i religiosi",
             "type": "fixed",
             "date": "2025-05-22T00:00:00+00:00",
             "year": 2025,
@@ -8290,7 +8290,7 @@
                 "Pastors:For a Bishop",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un vescovo; oppure Dal Comune dei Pastori: Per i missionari",
+            "common_lcl": "Dal Comune dei pastori: per un vescovo, o dal Comune dei pastori: per i missionari",
             "type": "fixed",
             "date": "2025-05-27T00:00:00+00:00",
             "year": 2025,
@@ -8382,7 +8382,7 @@
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un papa",
+            "common_lcl": "Dal Comune dei pastori: per un papa",
             "type": "fixed",
             "date": "2025-05-29T00:00:00+00:00",
             "year": 2025,
@@ -8573,7 +8573,7 @@
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "Dal Comune dei Martiri: Per più martiri",
+            "common_lcl": "Dal Comune dei martiri: per più martiri",
             "type": "fixed",
             "date": "2025-06-02T00:00:00+00:00",
             "year": 2025,
@@ -8670,7 +8670,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Dal Comune dei Martiri: Per un martire; oppure Dal Comune dei Pastori: Per i missionari",
+            "common_lcl": "Dal Comune dei martiri: per un martire, o dal Comune dei pastori: per i missionari",
             "type": "fixed",
             "date": "2025-06-05T00:00:00+00:00",
             "year": 2025,
@@ -8733,7 +8733,7 @@
                 "Pastors:For a Bishop",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un vescovo; oppure Dal Comune dei Santi e delle Sante: Per i religiosi",
+            "common_lcl": "Dal Comune dei pastori: per un vescovo, o dal Comune dei santi: per i religiosi",
             "type": "fixed",
             "date": "2025-06-06T00:00:00+00:00",
             "year": 2025,
@@ -8989,7 +8989,7 @@
                 "Doctors",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un pastore; oppure Dal Comune dei Dottori della Chiesa; oppure Dal Comune dei Santi e delle Sante: Per i religiosi",
+            "common_lcl": "Dal Comune dei pastori: per un pastore, o dal Comune dei dottori della Chiesa, o dal Comune dei santi: per i religiosi",
             "type": "fixed",
             "date": "2025-06-13T00:00:00+00:00",
             "year": 2025,
@@ -9052,7 +9052,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
+            "common_lcl": "Dal Comune della beata Vergine Maria",
             "type": "mobile",
             "date": "2025-06-14T00:00:00+00:00",
             "year": 2025,
@@ -9276,7 +9276,7 @@
             "common": [
                 "Holy Men and Women:For an Abbot"
             ],
-            "common_lcl": "Dal Comune dei Santi e delle Sante: Per un abate",
+            "common_lcl": "Dal Comune dei santi: per un abate",
             "type": "fixed",
             "date": "2025-06-19T00:00:00+00:00",
             "year": 2025,
@@ -9761,7 +9761,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
+            "common_lcl": "Dal Comune della beata Vergine Maria",
             "type": "mobile",
             "date": "2025-06-28T00:00:00+00:00",
             "year": 2025,
@@ -9892,7 +9892,7 @@
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "Dal Comune dei Martiri: Per più martiri",
+            "common_lcl": "Dal Comune dei martiri: per più martiri",
             "type": "fixed",
             "date": "2025-06-30T00:00:00+00:00",
             "year": 2025,
@@ -10049,7 +10049,7 @@
             "common": [
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Dal Comune dei Santi e delle Sante: Per gli operatori di misericordia",
+            "common_lcl": "Dal Comune dei santi: per gli operatori di misericordia",
             "type": "fixed",
             "date": "2025-07-04T00:00:00+00:00",
             "year": 2025,
@@ -10114,7 +10114,7 @@
                 "Holy Men and Women:For Religious",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un pastore; oppure Dal Comune dei Santi e delle Sante: Per i religiosi; oppure Dal Comune dei Santi e delle Sante: Per gli educatori",
+            "common_lcl": "Dal Comune dei pastori: per un pastore, o dal Comune dei santi: per i religiosi, o dal Comune dei santi: per gli educatori",
             "type": "fixed",
             "date": "2025-07-05T00:00:00+00:00",
             "year": 2025,
@@ -10146,7 +10146,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
+            "common_lcl": "Dal Comune della beata Vergine Maria",
             "type": "mobile",
             "date": "2025-07-05T00:00:00+00:00",
             "year": 2025,
@@ -10338,7 +10338,7 @@
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "Dal Comune dei Martiri: Per più martiri",
+            "common_lcl": "Dal Comune dei martiri: per più martiri",
             "type": "fixed",
             "date": "2025-07-09T00:00:00+00:00",
             "year": 2025,
@@ -10464,7 +10464,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
+            "common_lcl": "Dal Comune della beata Vergine Maria",
             "type": "mobile",
             "date": "2025-07-12T00:00:00+00:00",
             "year": 2025,
@@ -10594,7 +10594,7 @@
             "common": [
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Dal Comune dei Santi e delle Sante: Per gli operatori di misericordia",
+            "common_lcl": "Dal Comune dei santi: per gli operatori di misericordia",
             "type": "fixed",
             "date": "2025-07-14T00:00:00+00:00",
             "year": 2025,
@@ -10627,7 +10627,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un vescovo; oppure Dal Comune dei Dottori della Chiesa",
+            "common_lcl": "Dal Comune dei pastori: per un vescovo, o dal Comune dei dottori della Chiesa",
             "type": "fixed",
             "date": "2025-07-15T00:00:00+00:00",
             "year": 2025,
@@ -10690,7 +10690,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
+            "common_lcl": "Dal Comune della beata Vergine Maria",
             "type": "fixed",
             "date": "2025-07-16T00:00:00+00:00",
             "year": 2025,
@@ -10815,7 +10815,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
+            "common_lcl": "Dal Comune della beata Vergine Maria",
             "type": "mobile",
             "date": "2025-07-19T00:00:00+00:00",
             "year": 2025,
@@ -10947,7 +10947,7 @@
                 "Doctors",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un pastore; oppure Dal Comune dei Dottori della Chiesa; oppure Dal Comune dei Santi e delle Sante: Per i religiosi",
+            "common_lcl": "Dal Comune dei pastori: per un pastore, o dal Comune dei dottori della Chiesa, o dal Comune dei santi: per i religiosi",
             "type": "fixed",
             "date": "2025-07-21T00:00:00+00:00",
             "year": 2025,
@@ -11012,7 +11012,7 @@
                 "Holy Men and Women:For Religious",
                 "Holy Men and Women:For Holy Women"
             ],
-            "common_lcl": "Dal Comune dei Santi e delle Sante: Per i religiosi; oppure Dal Comune dei Santi e delle Sante: Per le sante",
+            "common_lcl": "Dal Comune dei santi: per i religiosi, o dal Comune dei santi: per le sante",
             "type": "fixed",
             "date": "2025-07-23T00:00:00+00:00",
             "year": 2025,
@@ -11076,7 +11076,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For a Monk"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un pastore; oppure Dal Comune dei Santi e delle Sante: Per un monaco",
+            "common_lcl": "Dal Comune dei pastori: per un pastore, o dal Comune dei santi: per un monaco",
             "type": "fixed",
             "date": "2025-07-24T00:00:00+00:00",
             "year": 2025,
@@ -11334,7 +11334,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un vescovo; oppure Dal Comune dei Dottori della Chiesa",
+            "common_lcl": "Dal Comune dei pastori: per un vescovo, o dal Comune dei dottori della Chiesa",
             "type": "fixed",
             "date": "2025-07-30T00:00:00+00:00",
             "year": 2025,
@@ -11399,7 +11399,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un vescovo; oppure Dal Comune dei Dottori della Chiesa",
+            "common_lcl": "Dal Comune dei pastori: per un vescovo, o dal Comune dei dottori della Chiesa",
             "type": "fixed",
             "date": "2025-08-01T00:00:00+00:00",
             "year": 2025,
@@ -11462,7 +11462,7 @@
             "common": [
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un vescovo",
+            "common_lcl": "Dal Comune dei pastori: per un vescovo",
             "type": "fixed",
             "date": "2025-08-02T00:00:00+00:00",
             "year": 2025,
@@ -11495,7 +11495,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un pastore; oppure Dal Comune dei Santi e delle Sante: Per i religiosi",
+            "common_lcl": "Dal Comune dei pastori: per un pastore, o dal Comune dei santi: per i religiosi",
             "type": "fixed",
             "date": "2025-08-02T00:00:00+00:00",
             "year": 2025,
@@ -11527,7 +11527,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
+            "common_lcl": "Dal Comune della beata Vergine Maria",
             "type": "mobile",
             "date": "2025-08-02T00:00:00+00:00",
             "year": 2025,
@@ -11626,7 +11626,7 @@
             "common": [
                 "Pastors:For One Pastor"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un pastore",
+            "common_lcl": "Dal Comune dei pastori: per un pastore",
             "type": "fixed",
             "date": "2025-08-04T00:00:00+00:00",
             "year": 2025,
@@ -11689,7 +11689,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
+            "common_lcl": "Dal Comune della beata Vergine Maria",
             "type": "fixed",
             "date": "2025-08-05T00:00:00+00:00",
             "year": 2025,
@@ -11784,7 +11784,7 @@
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "Dal Comune dei Martiri: Per più martiri",
+            "common_lcl": "Dal Comune dei martiri: per più martiri",
             "type": "fixed",
             "date": "2025-08-07T00:00:00+00:00",
             "year": 2025,
@@ -11817,7 +11817,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un pastore; oppure Dal Comune dei Santi e delle Sante: Per i religiosi",
+            "common_lcl": "Dal Comune dei pastori: per un pastore, o dal Comune dei santi: per i religiosi",
             "type": "fixed",
             "date": "2025-08-07T00:00:00+00:00",
             "year": 2025,
@@ -11884,7 +11884,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Dal Comune dei Martiri: Per una vergine martire; oppure Dal Comune delle Vergini: Per una vergine",
+            "common_lcl": "Dal Comune dei martiri: per una vergine martire, o dal Comune delle vergini: per una vergine",
             "type": "fixed",
             "date": "2025-08-09T00:00:00+00:00",
             "year": 2025,
@@ -11984,7 +11984,7 @@
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For a Nun"
             ],
-            "common_lcl": "Dal Comune delle Vergini: Per una vergine; oppure Dal Comune dei Santi e delle Sante: Per una monaca",
+            "common_lcl": "Dal Comune delle vergini: per una vergine, o dal Comune dei santi: per una monaca",
             "type": "fixed",
             "date": "2025-08-11T00:00:00+00:00",
             "year": 2025,
@@ -12047,7 +12047,7 @@
             "common": [
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Dal Comune dei Santi e delle Sante: Per i religiosi",
+            "common_lcl": "Dal Comune dei santi: per i religiosi",
             "type": "fixed",
             "date": "2025-08-12T00:00:00+00:00",
             "year": 2025,
@@ -12113,7 +12113,7 @@
                 "Martyrs:For Several Martyrs",
                 "Pastors:For Several Pastors"
             ],
-            "common_lcl": "Dal Comune dei Martiri: Per più martiri; oppure Dal Comune dei Pastori: Per più pastori",
+            "common_lcl": "Dal Comune dei martiri: per più martiri, o dal Comune dei pastori: per più pastori",
             "type": "fixed",
             "date": "2025-08-13T00:00:00+00:00",
             "year": 2025,
@@ -12280,7 +12280,7 @@
             "common": [
                 "Holy Men and Women:For One Saint"
             ],
-            "common_lcl": "Dal Comune dei Santi e delle Sante: Per un santo",
+            "common_lcl": "Dal Comune dei santi: per un santo",
             "type": "fixed",
             "date": "2025-08-16T00:00:00+00:00",
             "year": 2025,
@@ -12312,7 +12312,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
+            "common_lcl": "Dal Comune della beata Vergine Maria",
             "type": "mobile",
             "date": "2025-08-16T00:00:00+00:00",
             "year": 2025,
@@ -12344,7 +12344,7 @@
             "common": [
                 "Holy Men and Women"
             ],
-            "common_lcl": "Dal Comune dei Santi e delle Sante",
+            "common_lcl": "Dal Comune dei santi",
             "type": "fixed",
             "date": "2025-08-16T00:00:00+00:00",
             "year": 2025,
@@ -12506,7 +12506,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un pastore; oppure Dal Comune dei Santi e delle Sante: Per i religiosi",
+            "common_lcl": "Dal Comune dei pastori: per un pastore, o dal Comune dei santi: per i religiosi",
             "type": "fixed",
             "date": "2025-08-19T00:00:00+00:00",
             "year": 2025,
@@ -12570,7 +12570,7 @@
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un papa",
+            "common_lcl": "Dal Comune dei pastori: per un papa",
             "type": "fixed",
             "date": "2025-08-21T00:00:00+00:00",
             "year": 2025,
@@ -12665,7 +12665,7 @@
             "common": [
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Dal Comune delle Vergini: Per una vergine",
+            "common_lcl": "Dal Comune delle vergini: per una vergine",
             "type": "fixed",
             "date": "2025-08-23T00:00:00+00:00",
             "year": 2025,
@@ -12697,7 +12697,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
+            "common_lcl": "Dal Comune della beata Vergine Maria",
             "type": "mobile",
             "date": "2025-08-23T00:00:00+00:00",
             "year": 2025,
@@ -12827,7 +12827,7 @@
             "common": [
                 "Holy Men and Women:For One Saint"
             ],
-            "common_lcl": "Dal Comune dei Santi e delle Sante: Per un santo",
+            "common_lcl": "Dal Comune dei santi: per un santo",
             "type": "fixed",
             "date": "2025-08-25T00:00:00+00:00",
             "year": 2025,
@@ -12860,7 +12860,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un pastore; oppure Dal Comune dei Santi e delle Sante: Per gli educatori",
+            "common_lcl": "Dal Comune dei pastori: per un pastore, o dal Comune dei santi: per gli educatori",
             "type": "fixed",
             "date": "2025-08-25T00:00:00+00:00",
             "year": 2025,
@@ -12923,7 +12923,7 @@
             "common": [
                 "Holy Men and Women:For Holy Women"
             ],
-            "common_lcl": "Dal Comune dei Santi e delle Sante: Per le sante",
+            "common_lcl": "Dal Comune dei santi: per le sante",
             "type": "fixed",
             "date": "2025-08-27T00:00:00+00:00",
             "year": 2025,
@@ -13050,7 +13050,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
+            "common_lcl": "Dal Comune della beata Vergine Maria",
             "type": "mobile",
             "date": "2025-08-30T00:00:00+00:00",
             "year": 2025,
@@ -13307,7 +13307,7 @@
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Dal Comune delle Vergini: Per una vergine; oppure Dal Comune dei Santi e delle Sante: Per gli operatori di misericordia",
+            "common_lcl": "Dal Comune delle vergini: per una vergine, o dal Comune dei santi: per gli operatori di misericordia",
             "type": "fixed",
             "date": "2025-09-05T00:00:00+00:00",
             "year": 2025,
@@ -13339,7 +13339,7 @@
             "common": [
                 "Dedication of a Church"
             ],
-            "common_lcl": "Dal Comune della Dedicazione di una Chiesa",
+            "common_lcl": "Dal Comune della dedicazione della chiesa",
             "type": "fixed",
             "date": "2025-09-06T00:00:00+00:00",
             "year": 2025,
@@ -13502,7 +13502,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un pastore; oppure Dal Comune dei Santi e delle Sante: Per gli operatori di misericordia",
+            "common_lcl": "Dal Comune dei pastori: per un pastore, o dal Comune dei santi: per gli operatori di misericordia",
             "type": "fixed",
             "date": "2025-09-09T00:00:00+00:00",
             "year": 2025,
@@ -13795,7 +13795,7 @@
                 "Martyrs:For Several Martyrs",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Dal Comune dei Martiri: Per più martiri; oppure Dal Comune dei Pastori: Per un vescovo",
+            "common_lcl": "Dal Comune dei martiri: per più martiri, o dal Comune dei pastori: per un vescovo",
             "type": "fixed",
             "date": "2025-09-16T00:00:00+00:00",
             "year": 2025,
@@ -13859,7 +13859,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un vescovo; oppure Dal Comune dei Dottori della Chiesa",
+            "common_lcl": "Dal Comune dei pastori: per un vescovo, o dal Comune dei dottori della Chiesa",
             "type": "fixed",
             "date": "2025-09-17T00:00:00+00:00",
             "year": 2025,
@@ -13892,7 +13892,7 @@
                 "Virgins:For One Virgin",
                 "Doctors"
             ],
-            "common_lcl": "Dal Comune delle Vergini: Per una vergine; oppure Dal Comune dei Dottori della Chiesa",
+            "common_lcl": "Dal Comune delle vergini: per una vergine, o dal Comune dei dottori della Chiesa",
             "type": "fixed",
             "date": "2025-09-17T00:00:00+00:00",
             "year": 2025,
@@ -13989,7 +13989,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Dal Comune dei Martiri: Per un martire; oppure Dal Comune dei Pastori: Per un vescovo",
+            "common_lcl": "Dal Comune dei martiri: per un martire, o dal Comune dei pastori: per un vescovo",
             "type": "fixed",
             "date": "2025-09-19T00:00:00+00:00",
             "year": 2025,
@@ -14152,7 +14152,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un pastore; oppure Dal Comune dei Santi e delle Sante: Per i religiosi",
+            "common_lcl": "Dal Comune dei pastori: per un pastore, o dal Comune dei santi: per i religiosi",
             "type": "fixed",
             "date": "2025-09-23T00:00:00+00:00",
             "year": 2025,
@@ -14215,7 +14215,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
+            "common_lcl": "Dal Comune della beata Vergine Maria",
             "type": "fixed",
             "date": "2025-09-24T00:00:00+00:00",
             "year": 2025,
@@ -14247,7 +14247,7 @@
             "common": [
                 "Martyrs"
             ],
-            "common_lcl": "Dal Comune dei Martiri",
+            "common_lcl": "Dal Comune dei martiri",
             "type": "fixed",
             "date": "2025-09-24T00:00:00+00:00",
             "year": 2025,
@@ -14341,7 +14341,7 @@
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "Dal Comune dei Martiri: Per più martiri",
+            "common_lcl": "Dal Comune dei martiri: per più martiri",
             "type": "fixed",
             "date": "2025-09-26T00:00:00+00:00",
             "year": 2025,
@@ -14762,7 +14762,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For a Monk"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un pastore; oppure Dal Comune dei Santi e delle Sante: Per un monaco",
+            "common_lcl": "Dal Comune dei pastori: per un pastore, o dal Comune dei santi: per un monaco",
             "type": "fixed",
             "date": "2025-10-06T00:00:00+00:00",
             "year": 2025,
@@ -14888,7 +14888,7 @@
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "Dal Comune dei Martiri: Per più martiri",
+            "common_lcl": "Dal Comune dei martiri: per più martiri",
             "type": "fixed",
             "date": "2025-10-09T00:00:00+00:00",
             "year": 2025,
@@ -14921,7 +14921,7 @@
                 "Pastors:For Missionaries",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per i missionari; oppure Dal Comune dei Santi e delle Sante: Per gli operatori di misericordia",
+            "common_lcl": "Dal Comune dei pastori: per i missionari, o dal Comune dei santi: per gli operatori di misericordia",
             "type": "fixed",
             "date": "2025-10-09T00:00:00+00:00",
             "year": 2025,
@@ -15015,7 +15015,7 @@
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un papa",
+            "common_lcl": "Dal Comune dei pastori: per un papa",
             "type": "fixed",
             "date": "2025-10-11T00:00:00+00:00",
             "year": 2025,
@@ -15047,7 +15047,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
+            "common_lcl": "Dal Comune della beata Vergine Maria",
             "type": "mobile",
             "date": "2025-10-11T00:00:00+00:00",
             "year": 2025,
@@ -15211,7 +15211,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Dal Comune dei Martiri: Per un martire; oppure Dal Comune dei Pastori: Per un papa",
+            "common_lcl": "Dal Comune dei martiri: per un martire, o dal Comune dei pastori: per un papa",
             "type": "fixed",
             "date": "2025-10-14T00:00:00+00:00",
             "year": 2025,
@@ -15307,7 +15307,7 @@
                 "Holy Men and Women:For Religious",
                 "Holy Men and Women:For Holy Women"
             ],
-            "common_lcl": "Dal Comune dei Santi e delle Sante: Per i religiosi; oppure Dal Comune dei Santi e delle Sante: Per le sante",
+            "common_lcl": "Dal Comune dei santi: per i religiosi, o dal Comune dei santi: per le sante",
             "type": "fixed",
             "date": "2025-10-16T00:00:00+00:00",
             "year": 2025,
@@ -15339,7 +15339,7 @@
             "common": [
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Dal Comune delle Vergini: Per una vergine",
+            "common_lcl": "Dal Comune delle vergini: per una vergine",
             "type": "fixed",
             "date": "2025-10-16T00:00:00+00:00",
             "year": 2025,
@@ -15597,7 +15597,7 @@
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un papa",
+            "common_lcl": "Dal Comune dei pastori: per un papa",
             "type": "fixed",
             "date": "2025-10-22T00:00:00+00:00",
             "year": 2025,
@@ -15661,7 +15661,7 @@
                 "Pastors:For Missionaries",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per i missionari; oppure Dal Comune dei Santi e delle Sante: Per i religiosi",
+            "common_lcl": "Dal Comune dei pastori: per i missionari, o dal Comune dei santi: per i religiosi",
             "type": "fixed",
             "date": "2025-10-23T00:00:00+00:00",
             "year": 2025,
@@ -15725,7 +15725,7 @@
                 "Pastors:For a Bishop",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un vescovo; oppure Dal Comune dei Pastori: Per i missionari",
+            "common_lcl": "Dal Comune dei pastori: per un vescovo, o dal Comune dei pastori: per i missionari",
             "type": "fixed",
             "date": "2025-10-24T00:00:00+00:00",
             "year": 2025,
@@ -15757,7 +15757,7 @@
             "common": [
                 "Dedication of a Church"
             ],
-            "common_lcl": "Dal Comune della Dedicazione di una Chiesa",
+            "common_lcl": "Dal Comune della dedicazione della chiesa",
             "type": "fixed",
             "date": "2025-10-24T00:00:00+00:00",
             "year": 2025,
@@ -15823,7 +15823,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
+            "common_lcl": "Dal Comune della beata Vergine Maria",
             "type": "mobile",
             "date": "2025-10-25T00:00:00+00:00",
             "year": 2025,
@@ -15855,7 +15855,7 @@
             "common": [
                 "Dedication of a Church"
             ],
-            "common_lcl": "Dal Comune della Dedicazione di una Chiesa",
+            "common_lcl": "Dal Comune della dedicazione della chiesa",
             "type": "fixed",
             "date": "2025-10-25T00:00:00+00:00",
             "year": 2025,
@@ -16219,7 +16219,7 @@
             "common": [
                 "Martyrs"
             ],
-            "common_lcl": "Dal Comune dei Martiri",
+            "common_lcl": "Dal Comune dei martiri",
             "type": "fixed",
             "date": "2025-11-03T00:00:00+00:00",
             "year": 2025,
@@ -16251,7 +16251,7 @@
             "common": [
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un vescovo",
+            "common_lcl": "Dal Comune dei pastori: per un vescovo",
             "type": "fixed",
             "date": "2025-11-04T00:00:00+00:00",
             "year": 2025,
@@ -16283,7 +16283,7 @@
             "common": [
                 "Holy Men and Women"
             ],
-            "common_lcl": "Dal Comune dei Santi e delle Sante",
+            "common_lcl": "Dal Comune dei santi",
             "type": "fixed",
             "date": "2025-11-05T00:00:00+00:00",
             "year": 2025,
@@ -16408,7 +16408,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
+            "common_lcl": "Dal Comune della beata Vergine Maria",
             "type": "mobile",
             "date": "2025-11-08T00:00:00+00:00",
             "year": 2025,
@@ -16701,7 +16701,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Dal Comune dei Pastori: Per un vescovo; oppure Dal Comune dei Dottori della Chiesa",
+            "common_lcl": "Dal Comune dei pastori: per un vescovo, o dal Comune dei dottori della Chiesa",
             "type": "fixed",
             "date": "2025-11-15T00:00:00+00:00",
             "year": 2025,
@@ -16733,7 +16733,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
+            "common_lcl": "Dal Comune della beata Vergine Maria",
             "type": "mobile",
             "date": "2025-11-15T00:00:00+00:00",
             "year": 2025,
@@ -16832,7 +16832,7 @@
             "common": [
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Dal Comune dei Santi e delle Sante: Per gli operatori di misericordia",
+            "common_lcl": "Dal Comune dei santi: per gli operatori di misericordia",
             "type": "fixed",
             "date": "2025-11-17T00:00:00+00:00",
             "year": 2025,
@@ -16927,7 +16927,7 @@
             "common": [
                 "Martyrs"
             ],
-            "common_lcl": "Dal Comune dei Martiri",
+            "common_lcl": "Dal Comune dei martiri",
             "type": "fixed",
             "date": "2025-11-19T00:00:00+00:00",
             "year": 2025,
@@ -17025,7 +17025,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Dal Comune dei Martiri: Per una vergine martire; oppure Dal Comune delle Vergini: Per una vergine",
+            "common_lcl": "Dal Comune dei martiri: per una vergine martire, o dal Comune delle vergini: per una vergine",
             "type": "fixed",
             "date": "2025-11-22T00:00:00+00:00",
             "year": 2025,
@@ -17156,7 +17156,7 @@
             "common": [
                 "Pastors"
             ],
-            "common_lcl": "Dal Comune dei Pastori",
+            "common_lcl": "Dal Comune dei pastori",
             "type": "fixed",
             "date": "2025-11-25T00:00:00+00:00",
             "year": 2025,
@@ -17312,7 +17312,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Dal Comune della Beata Vergine Maria",
+            "common_lcl": "Dal Comune della beata Vergine Maria",
             "type": "mobile",
             "date": "2025-11-29T00:00:00+00:00",
             "year": 2025,
