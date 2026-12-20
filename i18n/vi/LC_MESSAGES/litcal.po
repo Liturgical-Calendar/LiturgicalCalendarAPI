@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-20 12:32+0000\n"
-"PO-Revision-Date: 2026-12-20 14:53+0000\n"
+"PO-Revision-Date: 2026-12-20 15:36+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Vietnamese <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/vi/>\n"
@@ -1774,8 +1774,8 @@ msgid ""
 "The first has precedence: it will have Vespers I and a Vigil Mass, whereas "
 "'%s' will have neither Vespers II nor an evening Mass."
 msgstr ""
-"Lễ trước được ưu tiên: lễ này sẽ có Kinh Chiều I và Thánh Lễ Vọng, còn '%s' "
-"sẽ không có Kinh Chiều II cũng không có Thánh Lễ chiều."
+"Lễ được nêu trước được ưu tiên: lễ này sẽ có Kinh Chiều I và Thánh Lễ Vọng, "
+"còn '%s' sẽ không có Kinh Chiều II cũng không có Thánh Lễ chiều."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2197
 #, php-format
@@ -1783,8 +1783,8 @@ msgid ""
 "The last has precedence: it will keep Vespers II and the evening Mass, "
 "whereas '%s' will have neither a Vigil Mass nor Vespers I."
 msgstr ""
-"Lễ sau được ưu tiên: lễ này sẽ giữ Kinh Chiều II và Thánh Lễ chiều, còn '%s' "
-"sẽ không có Thánh Lễ Vọng cũng không có Kinh Chiều I."
+"Lễ được nêu sau được ưu tiên: lễ này sẽ giữ Kinh Chiều II và Thánh Lễ chiều, "
+"còn '%s' sẽ không có Thánh Lễ Vọng cũng không có Kinh Chiều I."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2202
 #, php-format

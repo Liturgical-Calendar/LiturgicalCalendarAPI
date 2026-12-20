@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-20 12:32+0000\n"
-"PO-Revision-Date: 2026-12-20 14:53+0000\n"
+"PO-Revision-Date: 2026-12-20 15:36+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Polish <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/pl/>\n"
@@ -750,8 +750,8 @@ msgid ""
 "In the %1$s the holy days of obligation differ from those of the national "
 "calendar: %2$s."
 msgstr ""
-"W %1$s dniu świętym nakazanym obowiązkowe obchody różną się od tych w "
-"kalendarzu krajowym: %2$s."
+"%1$s: święta nakazane różnią się od świąt nakazanych w kalendarzu krajowym: "
+"%2$s."
 
 #. translators: %s: id of a diocese
 #: src/Handlers/CalendarHandler.php:1026
@@ -1722,8 +1722,8 @@ msgid ""
 "The %1$s '%2$s', proper to the calendar of the %3$s and usually celebrated "
 "on %4$s, is suppressed by the %5$s %6$s in the year %7$d."
 msgstr ""
-"Przeznaczony w kalendarzu %1$s '%2$s', właściwy dla kalendarza %3$s i zwykle "
-"obchodzony w dniu %4$s, jest zniesiony przez %5$s %6$s w roku %7$d."
+"%1$s '%2$s' (kalendarz własny: %3$s; zwykle w dniu %4$s): w roku %7$d "
+"pierwszeństwo ma %5$s %6$s."
 
 #. translators: 1: LiturgicalEvent name, 2: Name of the diocese, 3: LiturgicalEvent date, 4: Coinciding liturgical event name, 5: Requested calendar year
 #: src/Handlers/CalendarHandler.php:6709
