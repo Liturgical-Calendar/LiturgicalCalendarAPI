@@ -7,6 +7,7 @@ use LiturgicalCalendar\Api\Enum\LitCommon;
 use LiturgicalCalendar\Api\Enum\LitGrade;
 use LiturgicalCalendar\Api\Enum\LitLocale;
 use LiturgicalCalendar\Api\Enum\LitSeason;
+use LiturgicalCalendar\Api\LatinUtils;
 use LiturgicalCalendar\Api\Params\CalendarParams;
 use LiturgicalCalendar\Api\Map\LiturgicalEventsMap;
 use LiturgicalCalendar\Api\Map\SolemnitiesLordBVMMap;
@@ -194,18 +195,11 @@ final class LiturgicalEventCollection
         }
         $this->dayOfTheWeek = $dowFormatter;
 
-        if (LitLocale::$PRIMARY_LANGUAGE === LitLocale::LATIN_PRIMARY_LANGUAGE) {
-            $this->T = [
-                'YEAR'       => 'ANNUM',
-                'Vigil Mass' => 'Missa in Vigilia'
-            ];
-        } else {
-            $this->T = [
-                /**translators: in reference to the cycle of liturgical years (A, B, C; I, II) */
-                'YEAR'       => _('YEAR'),
-                'Vigil Mass' => _('Vigil Mass')
-            ];
-        }
+        $this->T = [
+            /**translators: in reference to the cycle of liturgical years (A, B, C; I, II) */
+            'YEAR'       => _('YEAR'),
+            'Vigil Mass' => _('Vigil Mass')
+        ];
 
         $this->liturgicalEvents          = new LiturgicalEventsMap();
         $this->solemnitiesLordBVM        = new SolemnitiesLordBVMMap();
@@ -2293,8 +2287,24 @@ final class LiturgicalEventCollection
     }
 
     /**
+     * The name of the day of the week, as it labels a Sunday that coincides with another celebration. Latin takes the
+     * weekday form from {@see LatinUtils::LATIN_DAYOFTHEWEEK} ("Dominica"), since ICU has no Latin; other languages
+     * take it from the date formatter.
+     *
+     * @param DateTime $date The date to name.
+     * @return string
+     */
+    private function dayOfTheWeekLabel(DateTime $date): string
+    {
+        if (LitLocale::isLatin($this->CalendarParams->Locale)) {
+            return LatinUtils::LATIN_DAYOFTHEWEEK[$date->format('w')];
+        }
+        return ucfirst($this->dayOfTheWeek->format($date->format('U')) ?: 'N/A');
+    }
+
+    /**
      * The localized label of a celebration's grade, as named in the messages about a Vigil Mass that coincides
-     * with another Solemnity: the day of the week for a Sunday ranked below a Solemnity ('Die Domini' in Latin),
+     * with another Solemnity: the day of the week for a Sunday ranked below a Solemnity ("Dominica" in Latin),
      * otherwise the grade itself, in italics when it is above a Solemnity.
      *
      * @param DateTime $date The date the label is for.
@@ -2305,8 +2315,7 @@ final class LiturgicalEventCollection
     {
         if (self::dateIsSunday($date) && $grade->value < LitGrade::SOLEMNITY->value) {
             //it's a Sunday
-            $dayOfTheWeek = $this->dayOfTheWeek->format($date->format('U')) ?: 'N/A';
-            return LitLocale::isLatin($this->CalendarParams->Locale) ? 'Die Domini' : ucfirst($dayOfTheWeek);
+            return $this->dayOfTheWeekLabel($date);
         }
 
         //it's a Feast of the Lord or a Solemnity
@@ -2615,15 +2624,12 @@ final class LiturgicalEventCollection
         $coincidingEvent->grade_lcl = '';
         if (self::dateIsSunday($currentLitEventDate) && $this->inFeastsLord($currentLitEventDate)) {
             //it's a Sunday (which is also considered a Feast of the Lord)
-            $dayOfTheWeek    = $this->dayOfTheWeek->format($currentLitEventDate->format('U')) ?: 'N/A';
             $liturgicalEvent = $this->feastLordFromDate($currentLitEventDate);
             if (null === $liturgicalEvent) {
                 throw new \RuntimeException('No Feast of the Lord found for ' . $currentLitEventDate->format('Y-m-d'));
             }
             $coincidingEvent->event     = $liturgicalEvent;
-            $coincidingEvent->grade_lcl = LitLocale::isLatin($this->CalendarParams->Locale)
-                ? 'Die Domini'
-                : ucfirst($dayOfTheWeek);
+            $coincidingEvent->grade_lcl = $this->dayOfTheWeekLabel($currentLitEventDate);
         } elseif ($this->hasRankAtLeast($currentLitEventDate, LitGrade::FEAST_LORD)) {
             //it's a Feast of the Lord or a Solemnity (that may or may not fall on a Sunday)
             $liturgicalEvent = $this->solemnityFromDate($currentLitEventDate) ?? $this->feastLordFromDate($currentLitEventDate);
