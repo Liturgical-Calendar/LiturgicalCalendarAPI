@@ -67,7 +67,8 @@ final class CalendarVigilPrecedenceTest extends AbstractHandlerTestCase
 
         $handler = new CalendarHandler($pathParams);
         $handler->setAllowedReturnTypes([ReturnTypeParam::JSON]);
-        $request  = $this->requestFor('GET', '/calendar/' . $path, ['Accept' => 'application/json']);
+        // English: the assertions read the English messages. With no Accept-Language the General Roman Calendar is Latin.
+        $request  = $this->requestFor('GET', '/calendar/' . $path, ['Accept' => 'application/json', 'Accept-Language' => 'en']);
         $response = $handler->handle($request);
         self::assertSame(200, $response->getStatusCode());
 

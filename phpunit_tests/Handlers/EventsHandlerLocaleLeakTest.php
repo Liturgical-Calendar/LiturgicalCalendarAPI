@@ -115,7 +115,7 @@ final class EventsHandlerLocaleLeakTest extends AbstractHandlerTestCase
         self::assertSame($enBaseline, $enAfter, 'English /events localized fields leaked the prior request language (#743).');
     }
 
-    public function testLatinEventsRequestClearsLeakedLanguage(): void
+    public function testLatinEventsRequestReplacesLeakedLanguage(): void
     {
         // A translated (Italian) /calendar request leaves LANGUAGE=it_IT:... set.
         $itCalendar = new CalendarHandler(['nation', 'IT', '2024']);
@@ -130,12 +130,12 @@ final class EventsHandlerLocaleLeakTest extends AbstractHandlerTestCase
             self::markTestSkipped('The Italian /calendar request did not set LANGUAGE (the it_IT locale is likely not installed on this host).');
         }
 
-        // A Latin /events request must reset the leaked LANGUAGE so gettext-backed
-        // output deterministically falls through to the untranslated base.
+        // A Latin /events request must replace the leaked LANGUAGE with Latin, so that
+        // gettext-backed output reads the Latin catalogue and never the Italian one.
         $response = ( new EventsHandler() )->handle(
             $this->requestFor('GET', '/events', ['Accept-Language' => 'la'])
         );
         self::assertSame(200, $response->getStatusCode());
-        self::assertFalse(getenv('LANGUAGE'), 'Latin /events must clear the leaked LANGUAGE env var (#743).');
+        self::assertSame('la', getenv('LANGUAGE'), 'Latin /events must replace the leaked LANGUAGE env var (#743).');
     }
 }
