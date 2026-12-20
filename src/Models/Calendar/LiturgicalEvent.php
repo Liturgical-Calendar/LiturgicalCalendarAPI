@@ -537,11 +537,12 @@ final class LiturgicalEvent implements \JsonSerializable
     private static function parseRfc3339Date(string $date): DateTime
     {
         $invalid = new \InvalidArgumentException('Property `date` must be a valid RFC 3339 (ISO 8601) date-time string');
-        if (1 !== preg_match('/^(\d{4}-\d{2}-\d{2})[Tt](\d{2}:\d{2}:\d{2})(?:\.\d+)?([Zz]|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/', $date, $m)) {
+        if (1 !== preg_match('/^(\d{4}-\d{2}-\d{2})[Tt](\d{2}:\d{2}:\d{2})(?:\.\d+)?([Zz]|[+-](?:[01]\d|2[0-3]):[0-5]\d)\z/', $date, $m)) {
             throw $invalid;
         }
 
-        $offset    = strtoupper($m[3]) === 'Z' ? '+00:00' : $m[3];
+        // `Z` and `-00:00` (UTC, local offset unknown: RFC 3339 § 4.3) both name UTC
+        $offset    = strtoupper($m[3]) === 'Z' || $m[3] === '-00:00' ? '+00:00' : $m[3];
         $canonical = $m[1] . 'T' . $m[2] . $offset;
         $parsed    = DateTime::createFromFormat(\DateTime::ATOM, $canonical);
         if (false === $parsed || $parsed->format(\DateTime::ATOM) !== $canonical) {
@@ -567,28 +568,74 @@ final class LiturgicalEvent implements \JsonSerializable
             return [LitColor::GREEN];
         }
 
-        if (is_array($obj->color)) {
-            $valueTypes = array_values(array_unique(array_map('gettype', $obj->color)));
-            if (count($valueTypes) > 1) {
-                throw new \InvalidArgumentException('Incoherent color value types provided to create LiturgicalEvent: found multiple types ' . implode(', ', $valueTypes));
-            }
-            if ($valueTypes[0] === 'string') {
-                /** @var string[] $colors */
-                $colors = $obj->color;
-                return array_map(
-                    function (string $value): LitColor {
-                        return LitColor::from($value);
-                    },
-                    $colors
-                );
-            }
-            throw new \InvalidArgumentException('Invalid color value types provided to create LiturgicalEvent. Expected type string or LitColor, found ' . $valueTypes[0]);
+        return self::colorsFrom($obj->color);
+    }
+
+    /**
+     * The liturgical colors given as a color name or a LitColor case, or a non-empty list of either (not mixed).
+     *
+     * @param mixed $color The colors as given.
+     * @return LitColor[] A list, in the order given.
+     * @throws \InvalidArgumentException When a value is neither a color name nor a LitColor case, or the list is empty or mixed.
+     */
+    private static function colorsFrom(mixed $color): array
+    {
+        if (false === is_array($color)) {
+            $color = [$color];
+        }
+        if ([] === $color) {
+            throw new \InvalidArgumentException('Invalid color value provided to create LiturgicalEvent: the list is empty');
         }
 
-        if (is_string($obj->color)) {
-            return [LitColor::from($obj->color)];
+        $valueTypes = array_values(array_unique(array_map('get_debug_type', $color)));
+        if (count($valueTypes) > 1) {
+            throw new \InvalidArgumentException('Incoherent color value types provided to create LiturgicalEvent: found multiple types ' . implode(', ', $valueTypes));
         }
-        throw new \InvalidArgumentException('Invalid color value type provided to create LiturgicalEvent');
+
+        return array_map(
+            static function (mixed $value): LitColor {
+                if ($value instanceof LitColor) {
+                    return $value;
+                }
+                $litColor = is_string($value) ? LitColor::tryFrom($value) : null;
+                if (null === $litColor) {
+                    throw new \InvalidArgumentException('Invalid color value provided to create LiturgicalEvent. Expected a color name or LitColor, found ' . get_debug_type($value));
+                }
+                return $litColor;
+            },
+            array_values($color)
+        );
+    }
+
+    /**
+     * The LitEventType a string names.
+     *
+     * @param string $type The name of the type.
+     * @return LitEventType
+     * @throws \InvalidArgumentException When the string names no type.
+     */
+    private static function eventTypeFrom(string $type): LitEventType
+    {
+        return LitEventType::tryFrom($type)
+            ?? throw new \InvalidArgumentException('Invalid type provided to create LiturgicalEvent: ' . $type);
+    }
+
+    /**
+     * The date of a liturgical event in UTC, like every date the API calculates, so that its day and the localized
+     * labels of that day agree. A date already in UTC is returned as it is; any other is converted on a copy, leaving
+     * the caller's object untouched.
+     *
+     * @param DateTime $date The date.
+     * @return DateTime
+     */
+    private static function inUtc(DateTime $date): DateTime
+    {
+        if ($date->getOffset() === 0) {
+            return $date;
+        }
+        $utc = clone $date;
+        $utc->setTimezone(new \DateTimeZone('UTC'));
+        return $utc;
     }
 
     /**
@@ -610,7 +657,7 @@ final class LiturgicalEvent implements \JsonSerializable
             throw new \InvalidArgumentException('Invalid type provided to create LiturgicalEvent');
         }
         if (is_string($obj->type)) {
-            $obj->type = LitEventType::from($obj->type);
+            $obj->type = self::eventTypeFrom($obj->type);
         }
     }
 
@@ -788,7 +835,7 @@ final class LiturgicalEvent implements \JsonSerializable
 
         $litEvent = new self(
             $name,
-            $obj->date,
+            self::inUtc($obj->date),
             $color,
             $obj->type,
             $obj->grade,
@@ -876,44 +923,14 @@ final class LiturgicalEvent implements \JsonSerializable
             $arr['date'] = self::parseRfc3339Date($arr['date']);
         }
 
-        $colors = LitColor::GREEN;
-        if (array_key_exists('color', $arr)) {
-            if (is_array($arr['color'])) {
-                $valueTypes = array_values(array_unique(array_map('gettype', $arr['color'])));
-                if (count($valueTypes) > 1) {
-                    throw new \InvalidArgumentException('Incoherent color value types provided to create LiturgicalEvent: found multiple types ' . implode(', ', $valueTypes));
-                }
-                if ($valueTypes[0] === 'string') {
-                    /** @var string[] */
-                    $colorStrArr = $arr['color'];
-                    /** @var LitColor[] */
-                    $colors = array_map(
-                        static function (string $value): LitColor {
-                            return LitColor::from($value);
-                        },
-                        $colorStrArr
-                    );
-                } elseif (false === $arr['color'][0] instanceof LitColor) {
-                    throw new \InvalidArgumentException('Invalid color value types provided to create LiturgicalEvent. Expected type string or LitColor, found ' . $valueTypes[0]);
-                } else {
-                    /** @var LitColor[] */
-                    $colors = $arr['color'];
-                }
-            } elseif (false === $arr['color'] instanceof LitColor && false === is_string($arr['color'])) {
-                throw new \InvalidArgumentException('Invalid color value type provided to create LiturgicalEvent');
-            } elseif (is_string($arr['color'])) {
-                $colors = LitColor::from($arr['color']);
-            } else {
-                $colors = $arr['color'];
-            }
-        }
+        $colors = array_key_exists('color', $arr) ? self::colorsFrom($arr['color']) : [LitColor::GREEN];
 
         if (array_key_exists('type', $arr)) {
             if (false === $arr['type'] instanceof LitEventType && false === is_string($arr['type'])) {
                 throw new \InvalidArgumentException('Invalid type provided to create LiturgicalEvent');
             }
             if (is_string($arr['type'])) {
-                $arr['type'] = LitEventType::from($arr['type']);
+                $arr['type'] = self::eventTypeFrom($arr['type']);
             }
         } else {
             $arr['type'] = LitEventType::FIXED;
@@ -944,7 +961,7 @@ final class LiturgicalEvent implements \JsonSerializable
 
         return new self(
             $arr['name'],
-            $arr['date'],
+            self::inUtc($arr['date']),
             $colors,
             $arr['type'],
             $arr['grade'],

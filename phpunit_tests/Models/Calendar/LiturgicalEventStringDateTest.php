@@ -58,11 +58,12 @@ final class LiturgicalEventStringDateTest extends TestCase
     public static function validDates(): array
     {
         return [
-            'numeric offset'      => ['2026-05-21T00:00:00+00:00', '2026-05-21T00:00:00+00:00'],
-            'Z'                   => ['2026-05-21T00:00:00Z', '2026-05-21T00:00:00+00:00'],
-            'lowercase t and z'   => ['2026-05-21t00:00:00z', '2026-05-21T00:00:00+00:00'],
-            'fraction of seconds' => ['2026-05-21T00:00:00.000Z', '2026-05-21T00:00:00+00:00'],
-            'non-UTC offset'      => ['2026-05-21T00:00:00+02:00', '2026-05-20T22:00:00+00:00'],
+            'numeric offset'       => ['2026-05-21T00:00:00+00:00', '2026-05-21T00:00:00+00:00'],
+            'Z'                    => ['2026-05-21T00:00:00Z', '2026-05-21T00:00:00+00:00'],
+            'lowercase t and z'    => ['2026-05-21t00:00:00z', '2026-05-21T00:00:00+00:00'],
+            'fraction of seconds'  => ['2026-05-21T00:00:00.000Z', '2026-05-21T00:00:00+00:00'],
+            'non-UTC offset'       => ['2026-05-21T00:00:00+02:00', '2026-05-20T22:00:00+00:00'],
+            'unknown local offset' => ['2026-05-21T00:00:00-00:00', '2026-05-21T00:00:00+00:00'],
         ];
     }
 
@@ -90,34 +91,100 @@ final class LiturgicalEventStringDateTest extends TestCase
             'no such hour'        => ['2026-05-21T24:00:00+00:00'],
             'no such offset'      => ['2026-05-21T00:00:00+24:00'],
             'no offset'           => ['2026-05-21T00:00:00'],
+            'trailing newline'    => ["2026-05-21T00:00:00Z\n"],
         ];
     }
 
     /**
-     * @return array<string, array{LitColor|LitColor[]}>
+     * Colors as either factory accepts them, and the list they become.
+     *
+     * @return array<string, array{mixed, LitColor[]}>
      */
-    public static function enumColors(): array
+    public static function validColors(): array
     {
         return [
-            'a single case' => [LitColor::RED],
-            'a list'        => [[LitColor::RED]],
+            'a single case'      => [LitColor::RED, [LitColor::RED]],
+            'a list of cases'    => [[LitColor::RED], [LitColor::RED]],
+            'a name'             => ['red', [LitColor::RED]],
+            'a list of names'    => [['red', 'white'], [LitColor::RED, LitColor::WHITE]],
+            'sparse keys, cases' => [[0 => LitColor::RED, 2 => LitColor::WHITE], [LitColor::RED, LitColor::WHITE]],
+            'sparse keys, names' => [[0 => 'red', 2 => 'white'], [LitColor::RED, LitColor::WHITE]],
         ];
     }
 
     /**
-     * @param LitColor|LitColor[] $color
+     * @return array<string, array{mixed}>
      */
-    #[DataProvider('enumColors')]
-    public function testFromArrayKeepsAColorGivenAsLitColor(LitColor|array $color): void
+    public static function invalidColors(): array
     {
-        $event = LiturgicalEvent::fromArray([
-            'name'  => 'Saint Testius',
-            'date'  => '2026-05-21T00:00:00+00:00',
-            'grade' => LitGrade::MEMORIAL->value,
-            'color' => $color,
-        ]);
+        return [
+            'an empty list'           => [[]],
+            'a case of another enum'  => [[LitColor::RED, LitGrade::MEMORIAL]],
+            'names and cases mixed'   => [['red', LitColor::WHITE]],
+            'an unknown name'         => ['plaid'],
+            'an unknown name in list' => [['red', 'plaid']],
+            'a number'                => [3],
+        ];
+    }
 
-        self::assertSame([LitColor::RED], $event->color);
+    /**
+     * @param LitColor[] $expected
+     */
+    #[DataProvider('validColors')]
+    public function testEitherFactoryReadsTheColorsAsAList(mixed $color, array $expected): void
+    {
+        $fromArray  = LiturgicalEvent::fromArray(['name' => 'Saint Testius', 'date' => '2026-05-21T00:00:00Z', 'grade' => LitGrade::MEMORIAL->value, 'color' => $color]);
+        $fromObject = LiturgicalEvent::fromObject((object) ['name' => 'Saint Testius', 'date' => '2026-05-21T00:00:00Z', 'grade' => LitGrade::MEMORIAL->value, 'color' => $color]);
+
+        self::assertSame($expected, $fromArray->color);
+        self::assertSame($expected, $fromObject->color);
+        // A list, so that it is serialized as a JSON array rather than an object
+        self::assertTrue(array_is_list($fromArray->color));
+        self::assertTrue(array_is_list($fromObject->color));
+    }
+
+    #[DataProvider('invalidColors')]
+    public function testFromArrayRefusesAnInvalidColor(mixed $color): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        LiturgicalEvent::fromArray(['name' => 'Saint Testius', 'date' => '2026-05-21T00:00:00Z', 'grade' => LitGrade::MEMORIAL->value, 'color' => $color]);
+    }
+
+    #[DataProvider('invalidColors')]
+    public function testFromObjectRefusesAnInvalidColor(mixed $color): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        LiturgicalEvent::fromObject((object) ['name' => 'Saint Testius', 'date' => '2026-05-21T00:00:00Z', 'grade' => LitGrade::MEMORIAL->value, 'color' => $color]);
+    }
+
+    public function testEitherFactoryRefusesAnUnknownType(): void
+    {
+        foreach (
+            [
+                static fn () => LiturgicalEvent::fromArray(['name' => 'Saint Testius', 'date' => '2026-05-21T00:00:00Z', 'grade' => 3, 'type' => 'sometimes']),
+                static fn () => LiturgicalEvent::fromObject((object) ['name' => 'Saint Testius', 'date' => '2026-05-21T00:00:00Z', 'grade' => 3, 'type' => 'sometimes']),
+            ] as $factory
+        ) {
+            try {
+                $factory();
+                self::fail('An unknown type was accepted');
+            } catch (\InvalidArgumentException) {
+                self::addToAssertionCount(1);
+            }
+        }
+    }
+
+    public function testADateTimeGivenInAnotherTimezoneIsReadInUtcWithoutChangingTheCallersObject(): void
+    {
+        $date  = new DateTime('2026-05-21T00:00:00+02:00');
+        $event = LiturgicalEvent::fromArray(['name' => 'Saint Testius', 'date' => $date, 'grade' => LitGrade::MEMORIAL->value]);
+
+        self::assertSame('2026-05-20T22:00:00+00:00', $event->date->format(\DateTime::ATOM));
+        self::assertSame('2026-05-21T00:00:00+02:00', $date->format(\DateTime::ATOM));
+
+        $object = (object) ['name' => 'Saint Testius', 'date' => $date, 'grade' => LitGrade::MEMORIAL->value];
+        self::assertSame('2026-05-20T22:00:00+00:00', LiturgicalEvent::fromObject($object)->date->format(\DateTime::ATOM));
+        self::assertSame('2026-05-21T00:00:00+02:00', $date->format(\DateTime::ATOM));
     }
 
     #[DataProvider('invalidDates')]
