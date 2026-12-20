@@ -10,8 +10,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-20 12:32+0000\n"
-"PO-Revision-Date: 2026-12-20 13:44+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"PO-Revision-Date: 2026-12-20 14:53+0000\n"
+"Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Croatian <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/hr/>\n"
 "Language: hr\n"
@@ -1775,7 +1775,7 @@ msgstr "Misa bdijenja"
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
 "year %5$d."
-msgstr "Bdijenje mise za %1$s '%2$s' podudara se s %3$s '%4$s' u godini %5$d."
+msgstr "Misa bdijenja za %1$s '%2$s' podudara se s %3$s '%4$s' u godini %5$d."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2192
 #, php-format
@@ -1783,8 +1783,8 @@ msgid ""
 "The first has precedence: it will have Vespers I and a Vigil Mass, whereas "
 "'%s' will have neither Vespers II nor an evening Mass."
 msgstr ""
-"Prva ima prednost: imat će Večernje I i bdijenje mise, dok „%s” neće imati "
-"ni Večernje II ni večernju misu."
+"Prva ima prednost: imat će I. večernju i misu bdijenja, dok „%s” neće imati "
+"ni II. večernju ni večernju misu."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2197
 #, php-format
@@ -1792,8 +1792,8 @@ msgid ""
 "The last has precedence: it will keep Vespers II and the evening Mass, "
 "whereas '%s' will have neither a Vigil Mass nor Vespers I."
 msgstr ""
-"Posljednja ima prednost: zadržat će Večernje II i večernju misu, dok „%s” "
-"neće imati ni bdijenje mise ni Večernje I."
+"Posljednja ima prednost: zadržat će II. večernju i večernju misu, dok „%s” "
+"neće imati ni misu bdijenja ni I. večernju."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2202
 #, php-format
@@ -1801,8 +1801,8 @@ msgid ""
 "The evening Mass is the Vigil Mass of '%1$s', the day of precept, whereas "
 "Vespers are Vespers II of '%2$s', which ranks higher."
 msgstr ""
-"Večernja misa je bdijenje mise za „%1$s“, dan zapovijedi, dok su Večernja "
-"Večernja II za „%2$s”, koja ima viši rang."
+"Večernja misa je misa bdijenja za „%1$s”, zapovjedni blagdan, dok je "
+"večernja II. večernja za „%2$s”, koja je višeg ranga."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2208
 #, php-format
@@ -1810,12 +1810,12 @@ msgid ""
 "Vespers are Vespers I of '%1$s', which ranks higher, whereas the evening "
 "Mass is that of '%2$s', the day of precept."
 msgstr ""
-"Večernja su Večernja I za „%1$s”, koja ima viši rang, dok je večernja misa "
-"ona za „%2$s”, dan zapovijedi."
+"Večernja je I. večernja za „%1$s”, koja je višeg ranga, dok je večernja misa "
+"ona za „%2$s”, zapovjedni blagdan."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2222
 msgid "TO BE DECIDED BY THE ORDINARY"
-msgstr "ODREĐUJE NADLEŽNI ORDINARIJ"
+msgstr "ODLUČUJE ORDINARIJ"
 
 #. translators: 1: name of the celebration whose evening it is, 2: name of the celebration of the following day, 3: year
 #: src/Models/Calendar/LiturgicalEventCollection.php:2224
@@ -1827,11 +1827,11 @@ msgid ""
 "indicates the practice to follow in the diocese at the beginning of the "
 "year, departing from them if pastoral reasons call for it."
 msgstr ""
-"„%1$s“ i „%2$s“, dan nakon njih, oba su dani zapovijedi u godini %3$d. Ne "
-"postoji opća univerzalna odredba koja rješava na kojoj se misi slavi u toj "
-"večeri: ovaj kalendar slijedi opće upute navedene gore, a mjesni Ordinariij "
-"pokazuje praksu koju treba slijediti u biskupiji na početku godine, "
-"odstupajući od njih ako pastoralni razlozi to zahtijevaju."
+"„%1$s” i „%2$s”, sljedeći dan, u godini %3$d oboje su zapovjedni blagdani. "
+"Nijedna opća norma ne određuje koja se misa slavi te večeri: ovaj kalendar "
+"slijedi opće upute navedene gore, a mjesni ordinarij na početku godine "
+"određuje praksu koju treba slijediti u biskupiji, te od tih uputa može "
+"odstupiti ako to traže pastoralni razlozi."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2251
 #, php-format
