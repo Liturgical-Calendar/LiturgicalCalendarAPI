@@ -15773,6 +15773,70 @@
             "is_vigil_for": "agrige_it_DedicazioneDellaPropriaChiesa",
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Tempo Ordinario",
+            "only_where_applicable": true
+        },
+        {
+            "event_key": "OrdWeekday29Saturday",
+            "name": "Sabato della Venti­novesima Settimana del Tempo Ordinario",
+            "color": [
+                "green"
+            ],
+            "color_lcl": [
+                "verde"
+            ],
+            "grade": 0,
+            "grade_lcl": "feria",
+            "grade_abbr": "f",
+            "grade_display": null,
+            "common": [],
+            "common_lcl": "",
+            "type": "mobile",
+            "date": "2025-10-25T00:00:00+00:00",
+            "year": 2025,
+            "month": 10,
+            "month_short": "ott",
+            "month_long": "ottobre",
+            "day": 25,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "sab",
+            "day_of_the_week_long": "sabato",
+            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20251025",
+            "liturgical_year": "ANNO I",
+            "psalter_week": 1,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Tempo Ordinario"
+        },
+        {
+            "event_key": "SatMemBVM17",
+            "name": "Memoria di Santa Maria in sabato",
+            "color": [
+                "white"
+            ],
+            "color_lcl": [
+                "bianco"
+            ],
+            "grade": 2,
+            "grade_lcl": "memoria facoltativa",
+            "grade_abbr": "mf",
+            "grade_display": null,
+            "common": [
+                "Blessed Virgin Mary"
+            ],
+            "common_lcl": "Dal Comune della Beata Vergine Maria",
+            "type": "mobile",
+            "date": "2025-10-25T00:00:00+00:00",
+            "year": 2025,
+            "month": 10,
+            "month_short": "ott",
+            "month_long": "ottobre",
+            "day": 25,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "sab",
+            "day_of_the_week_long": "sabato",
+            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20251025",
+            "psalter_week": 1,
+            "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempo Ordinario"
         },
         {
@@ -15808,7 +15872,8 @@
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
+            "liturgical_season_lcl": "Tempo Ordinario",
+            "only_where_applicable": true
         },
         {
             "event_key": "OrdSunday30_vigil",
@@ -15871,7 +15936,7 @@
             "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20251026",
             "liturgical_year": "ANNO C",
             "has_vigil_mass": true,
-            "has_vesper_i": false,
+            "has_vesper_i": true,
             "has_vesper_ii": true,
             "psalter_week": 2,
             "liturgical_season": "ORDINARY_TIME",
@@ -17674,12 +17739,6 @@
                 "date": "2025-02-25T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
-            },
-            {
-                "event_key": "agrige_it_DedicazioneDellaPropriaChiesa",
-                "date": "2025-10-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
             }
         ],
         "solemnities_keys": [
@@ -17729,8 +17788,7 @@
             "Assumption",
             "AllSaints",
             "AllSouls",
-            "agrige_it_SanGerlando",
-            "agrige_it_DedicazioneDellaPropriaChiesa"
+            "agrige_it_SanGerlando"
         ],
         "feasts_lord": [
             {
@@ -18904,18 +18962,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "SatMemBVM17",
-                "date": "2025-10-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
-                "event_key": "OrdWeekday29Saturday",
-                "date": "2025-10-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "StMartinPorres",
                 "date": "2025-11-03T00:00:00+00:00",
                 "timezone_type": 3,
@@ -19006,8 +19052,6 @@
             "OrdWeekday22Thursday",
             "SatMemBVM15",
             "OrdWeekday22Saturday",
-            "SatMemBVM17",
-            "OrdWeekday29Saturday",
             "StMartinPorres",
             "OrdWeekday31Monday",
             "OrdWeekday31Wednesday",
@@ -19230,8 +19274,6 @@
         "La feria '<i>Giovedì della Venti­duesima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] Santa Rosalia</i>' nell'anno 2025.",
         "La memoria facoltativa '<i>Memoria di Santa Maria in sabato</i>' è soppiantata dalla FESTA '<i>[ Arcidiocesi di Agrigento ] Dedicazione della Cattedrale</i>' nell'anno 2025.",
         "La feria '<i>Sabato della Venti­duesima Settimana del Tempo Ordinario</i>' è soppiantata dalla FESTA '<i>[ Arcidiocesi di Agrigento ] Dedicazione della Cattedrale</i>' nell'anno 2025.",
-        "La memoria facoltativa '<i>Memoria di Santa Maria in sabato</i>' è soppiantata dalla SOLENNITÀ '<i>[ Arcidiocesi di Agrigento ] Dedicazione della Propria Chiesa</i>' nell'anno 2025.",
-        "La feria '<i>Sabato della Venti­novesima Settimana del Tempo Ordinario</i>' è soppiantata dalla SOLENNITÀ '<i>[ Arcidiocesi di Agrigento ] Dedicazione della Propria Chiesa</i>' nell'anno 2025.",
         "La memoria facoltativa '<i>San Martino de Porres, religioso</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] San Libertino</i>' nell'anno 2025.",
         "La feria '<i>Lunedì della Trent­unesima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] San Libertino</i>' nell'anno 2025.",
         "La feria '<i>Mercoledì della Trent­unesima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] Tutti i santi delle chiese di Sicilia</i>' nell'anno 2025.",
@@ -19239,7 +19281,6 @@
         "La memoria facoltativa '<i>Santa Caterina da Alessandria, vergine e martire</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] San Gregorio Agrigentino</i>' nell'anno 2025.",
         "La feria '<i>Martedì della Trenta­quattresima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] San Gregorio Agrigentino</i>' nell'anno 2025.",
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the <i>celebrazione con precedenza sulle solennità</i> 'Epifania' coincides with the Domenica 'Seconda Domenica dopo Natale' in the year 2025. The first has precedence: it will have Vespers I and a Vigil Mass, whereas 'Seconda Domenica dopo Natale' will have neither Vespers II nor an evening Mass. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;\">TO BE DECIDED BY THE ORDINARY</span> 'Seconda Domenica dopo Natale' and 'Epifania', the day after, are both of precept in the year 2025. No universal norm settles which Mass is celebrated on that evening: this calendar follows the general indications given above, and the local Ordinary indicates the practice to follow in the diocese at the beginning of the year, departing from them if pastoral reasons call for it. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf\" target=\"_blank\">Notitiae 10 (1974) 222-223, n. 4</a>)",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the Domenica 'XXX Domenica del Tempo Ordinario' coincides with the SOLENNITÀ '[ Arcidiocesi di Agrigento ] Dedicazione della Propria Chiesa' in the year 2025. The evening Mass is the Vigil Mass of 'XXX Domenica del Tempo Ordinario', the day of precept, whereas Vespers are Vespers II of '[ Arcidiocesi di Agrigento ] Dedicazione della Propria Chiesa', which ranks higher. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)"
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;\">TO BE DECIDED BY THE ORDINARY</span> 'Seconda Domenica dopo Natale' and 'Epifania', the day after, are both of precept in the year 2025. No universal norm settles which Mass is celebrated on that evening: this calendar follows the general indications given above, and the local Ordinary indicates the practice to follow in the diocese at the beginning of the year, departing from them if pastoral reasons call for it. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf\" target=\"_blank\">Notitiae 10 (1974) 222-223, n. 4</a>)"
     ]
 }

@@ -8765,7 +8765,8 @@
             "is_vigil_for": "socaap_it_DedicazionedellaChiesaMadrediCassinoinCassino",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Pasqua"
+            "liturgical_season_lcl": "Pasqua",
+            "only_where_applicable": true
         },
         {
             "event_key": "StBoniface",
@@ -8835,7 +8836,8 @@
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Pasqua"
+            "liturgical_season_lcl": "Pasqua",
+            "only_where_applicable": true
         },
         {
             "event_key": "EasterWeekday7Friday",
@@ -16085,7 +16087,8 @@
             "is_vigil_for": "romamo_it_AnniversarioDedicazionePropriaChiesa",
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
+            "liturgical_season_lcl": "Tempo Ordinario",
+            "only_where_applicable": true
         },
         {
             "event_key": "OrdWeekday29Saturday",
@@ -16183,7 +16186,8 @@
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
+            "liturgical_season_lcl": "Tempo Ordinario",
+            "only_where_applicable": true
         },
         {
             "event_key": "OrdSunday30_vigil",
