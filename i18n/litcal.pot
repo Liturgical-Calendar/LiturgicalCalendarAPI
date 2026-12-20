@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 19:12+0100\n"
+"POT-Creation-Date: 2026-12-20 22:07+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,37 +18,37 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. translators: context = liturgical color
-#: src/Enum/LitColor.php:32
+#: src/Enum/LitColor.php:30
 msgid "green"
 msgstr ""
 
 #. translators: context = liturgical color
-#: src/Enum/LitColor.php:34
+#: src/Enum/LitColor.php:32
 msgid "purple"
 msgstr ""
 
 #. translators: context = liturgical color
-#: src/Enum/LitColor.php:36
+#: src/Enum/LitColor.php:34
 msgid "white"
 msgstr ""
 
 #. translators: context = liturgical color
-#: src/Enum/LitColor.php:38
+#: src/Enum/LitColor.php:36
 msgid "red"
 msgstr ""
 
 #. translators: context = liturgical color
-#: src/Enum/LitColor.php:40
+#: src/Enum/LitColor.php:38
 msgid "rose"
 msgstr ""
 
-#. translators: context = liturgical color (Ambrosian "morello"/violet)
-#: src/Enum/LitColor.php:42
+#. translators: context = liturgical color of the Ambrosian rite in Advent and Lent ("morello" in the Italian Ambrosian Missal; Latin "violaceus", Missale Ambrosianum 1981, n. 321 d)
+#: src/Enum/LitColor.php:40
 msgid "morello"
 msgstr ""
 
 #. translators: context = liturgical color
-#: src/Enum/LitColor.php:44
+#: src/Enum/LitColor.php:42
 msgid "black"
 msgstr ""
 
@@ -259,82 +259,82 @@ msgid "or from the Common of Holy Men and Women"
 msgstr ""
 
 #. translators: liturgical rank. Keep lowercase
-#: src/Enum/LitGrade.php:137
+#: src/Enum/LitGrade.php:138
 msgid "weekday"
 msgstr ""
 
 #. translators: liturgical rank 'WEEKDAY' in abbreviated form
-#: src/Enum/LitGrade.php:139
+#: src/Enum/LitGrade.php:140
 msgid "w"
 msgstr ""
 
 #. translators: liturgical rank. Keep lowercase
-#: src/Enum/LitGrade.php:144
+#: src/Enum/LitGrade.php:145
 msgid "commemoration"
 msgstr ""
 
 #. translators: liturgical rank 'COMMEMORATION' in abbreviated form
-#: src/Enum/LitGrade.php:146
+#: src/Enum/LitGrade.php:147
 msgid "m*"
 msgstr ""
 
 #. translators: liturgical rank. Keep lowercase
-#: src/Enum/LitGrade.php:151
+#: src/Enum/LitGrade.php:152
 msgid "optional memorial"
 msgstr ""
 
 #. translators: liturgical rank 'OPTIONAL MEMORIAL' in abbreviated form
-#: src/Enum/LitGrade.php:153
+#: src/Enum/LitGrade.php:154
 msgid "m"
 msgstr ""
 
 #. translators: liturgical rank. Keep Capitalized
-#: src/Enum/LitGrade.php:158
+#: src/Enum/LitGrade.php:159
 msgid "Memorial"
 msgstr ""
 
 #. translators: liturgical rank 'MEMORIAL' in abbreviated form
-#: src/Enum/LitGrade.php:160
+#: src/Enum/LitGrade.php:161
 msgid "M"
 msgstr ""
 
 #. translators: liturgical rank. Keep UPPERCASE
-#: src/Enum/LitGrade.php:165
+#: src/Enum/LitGrade.php:166
 msgid "FEAST"
 msgstr ""
 
 #. translators: liturgical rank 'FEAST' in abbreviated form
-#: src/Enum/LitGrade.php:167
+#: src/Enum/LitGrade.php:168
 msgid "F"
 msgstr ""
 
 #. translators: liturgical rank. Keep UPPERCASE
-#: src/Enum/LitGrade.php:172
+#: src/Enum/LitGrade.php:173
 msgid "FEAST OF THE LORD"
 msgstr ""
 
 #. translators: liturgical rank 'FEAST OF THE LORD' in abbreviated form
-#: src/Enum/LitGrade.php:174
+#: src/Enum/LitGrade.php:175
 msgid "F✝"
 msgstr ""
 
 #. translators: liturgical rank. Keep UPPERCASE
-#: src/Enum/LitGrade.php:179
+#: src/Enum/LitGrade.php:180
 msgid "SOLEMNITY"
 msgstr ""
 
 #. translators: liturgical rank 'SOLEMNITY' in abbreviated form
-#: src/Enum/LitGrade.php:181
+#: src/Enum/LitGrade.php:182
 msgid "S"
 msgstr ""
 
 #. translators: liturgical rank. Keep lowercase
-#: src/Enum/LitGrade.php:186
+#: src/Enum/LitGrade.php:187
 msgid "celebration with precedence over solemnities"
 msgstr ""
 
 #. translators: liturgical rank 'HIGHER SOLEMNITY' in abbreviated form
-#: src/Enum/LitGrade.php:188
+#: src/Enum/LitGrade.php:189
 msgid "S✝"
 msgstr ""
 

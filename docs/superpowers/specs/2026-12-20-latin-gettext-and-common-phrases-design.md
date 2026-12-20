@@ -43,7 +43,8 @@ left empty, and that the Latin special cases in the code shrink to what is genui
 
 - A Latin response that silently turns English where it used to be Latin. Every Latin string that a removed branch
   used to produce must be present in `la/litcal.po` before the branch goes, and the golden masters must show the same
-  Latin text.
+  Latin text, except where the PR corrects a value to the printed source: each such change is listed in the PR with
+  its source, and the golden masters show exactly those changes and no others.
 - Weblate and the repository's `.po` files diverging, or a PR's `.po` edits being overwritten by a Weblate push.
 
 ## Approaches considered
@@ -132,8 +133,18 @@ Weblate's `api-strings` component reads from `development` and pushes its commit
 
 ### PR 3 onward — remove the remaining Latin label branches (API)
 
-One PR per group, each adding the Latin translations to `la/litcal.po` first and proving identical Latin output with
-the golden masters:
+One PR per group, each adding the Latin translations to `la/litcal.po` and regenerating the golden masters. Latin
+output is not held identical: where the old hard-coded Latin and the printed source differ, the source wins (the rule
+that liturgical texts match the printed books), and the PR lists the source of every changed value. For the Ambrosian
+rite the source is the Latin translation of the Italian edition in force, the Missale Ambrosianum editio altera
+(Centro Ambrosiano, 2026, ISBN 9788868948627), which replaced the 1981 Latin. The project has no copy of it yet, so
+Ambrosian Latin is taken from the 1981 edition where it has the term, and otherwise ruled in the PR; both are
+provisional until checked against the 2026 book.
+
+Group 1 is done, except the coinciding event's "Die Domini", a single label that moves with group 3: the tables had
+"purpura", "rosea", "Tempus Quadragesima", "Triduum Paschale" and "Tempus Paschale" where the Missale Romanum has
+"violaceus", "rosaceus" (IGMR n. 346), "Tempus Quadragesimæ", "Sacrum Triduum paschale" and "Tempus paschale"; the
+Ambrosian morello is "violaceus" (Missale Ambrosianum 1981, n. 321 d).
 
 1. `LitGrade`, `LitColor`, `LitSeason` Latin tables, and the coinciding event's `grade_lcl` in
    `LiturgicalEventCollection`.

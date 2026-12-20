@@ -440,8 +440,8 @@ final class CalendarHandlerTest extends AbstractHandlerTestCase
     {
         $unfolded = $this->fetchUnfoldedIcs();
 
-        // With a Latin locale LitGrade::MEMORIAL->i18n('la', false) is the
-        // hardcoded string 'Memoria obligatoria' (no gettext involved); the
+        // With a Latin locale LitGrade::MEMORIAL->i18n('la', false) is
+        // 'Memoria obligatoria', from the Latin catalogue; the
         // 2025 General Roman Calendar contains many obligatory memorials, so
         // at least one DESCRIPTION must carry it on an escaped newline.
         self::assertStringContainsString(

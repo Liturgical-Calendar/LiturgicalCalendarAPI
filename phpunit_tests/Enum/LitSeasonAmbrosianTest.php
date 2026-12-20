@@ -6,12 +6,20 @@ namespace LiturgicalCalendar\Tests\Enum;
 
 use LiturgicalCalendar\Api\Enum\LitLocale;
 use LiturgicalCalendar\Api\Enum\LitSeason;
+use LiturgicalCalendar\Tests\Support\GettextLocaleTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(LitSeason::class)]
 final class LitSeasonAmbrosianTest extends TestCase
 {
+    use GettextLocaleTrait;
+
+    protected function tearDown(): void
+    {
+        $this->restoreGettextLocale();
+    }
+
     public function testAfterEpiphanyAndAfterPentecostCasesExist(): void
     {
         self::assertSame('AFTER_EPIPHANY', LitSeason::AFTER_EPIPHANY->value);
@@ -57,6 +65,7 @@ final class LitSeasonAmbrosianTest extends TestCase
 
     public function testI18nLatin(): void
     {
+        $this->useGettextLocale(LitLocale::LATIN);
         self::assertSame('Tempus post Epiphaniam', LitSeason::AFTER_EPIPHANY->i18n(LitLocale::LATIN));
         self::assertSame('Tempus post Pentecosten', LitSeason::AFTER_PENTECOST->i18n(LitLocale::LATIN));
     }

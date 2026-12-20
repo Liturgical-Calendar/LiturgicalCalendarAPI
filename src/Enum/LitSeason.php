@@ -148,31 +148,31 @@ enum LitSeason: string
     }
 
     /**
-     * Translate a liturgical season value into the specified locale.
+     * Translate a liturgical season value into the language gettext is set to, Latin included
+     * (LocaleConfigurator::configure()); `$locale` is kept for the callers, which pass the request's locale.
      *
-     * @param string $locale The locale for the translation.
+     * @param string $locale The request's locale.
      * @return string The translated liturgical season value.
      */
     public function i18n(string $locale): string
     {
-        $isLatin = LitLocale::isLatin($locale);
         return match ($this) {
             /**translators: context = liturgical season */
-            LitSeason::ADVENT         => $isLatin ? 'Tempus Adventus'     : _('Advent'),
+            LitSeason::ADVENT         => _('Advent'),
             /**translators: context = liturgical season */
-            LitSeason::CHRISTMAS      => $isLatin ? 'Tempus Nativitatis'  : _('Christmas'),
+            LitSeason::CHRISTMAS      => _('Christmas'),
             /**translators: context = liturgical season */
-            LitSeason::LENT           => $isLatin ? 'Tempus Quadragesima' : _('Lent'),
+            LitSeason::LENT           => _('Lent'),
             /**translators: context = liturgical season */
-            LitSeason::EASTER_TRIDUUM => $isLatin ? 'Triduum Paschale'    : _('Easter Triduum'),
+            LitSeason::EASTER_TRIDUUM => _('Easter Triduum'),
             /**translators: context = liturgical season */
-            LitSeason::EASTER         => $isLatin ? 'Tempus Paschale'     : _('Easter'),
+            LitSeason::EASTER         => _('Easter'),
             /**translators: context = liturgical season */
-            LitSeason::ORDINARY_TIME  => $isLatin ? 'Tempus per annum'    : _('Ordinary Time'),
+            LitSeason::ORDINARY_TIME  => _('Ordinary Time'),
             /**translators: context = liturgical season (Ambrosian rite) */
-            LitSeason::AFTER_EPIPHANY  => $isLatin ? 'Tempus post Epiphaniam'  : _('After Epiphany'),
+            LitSeason::AFTER_EPIPHANY  => _('After Epiphany'),
             /**translators: context = liturgical season (Ambrosian rite) */
-            LitSeason::AFTER_PENTECOST => $isLatin ? 'Tempus post Pentecosten' : _('After Pentecost')
+            LitSeason::AFTER_PENTECOST => _('After Pentecost')
         };
     }
 }

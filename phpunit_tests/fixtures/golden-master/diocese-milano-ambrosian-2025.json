@@ -4262,7 +4262,7 @@
             "is_vigil_for": "Lent1",
             "psalter_week": 1,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima",
+            "liturgical_season_lcl": "Tempus Quadragesimæ",
             "holy_day_of_obligation": true
         },
         {
@@ -4297,7 +4297,7 @@
             "has_vesper_ii": true,
             "psalter_week": 1,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima",
+            "liturgical_season_lcl": "Tempus Quadragesimæ",
             "holy_day_of_obligation": true
         },
         {
@@ -4327,7 +4327,7 @@
             "day_of_the_week_long": "Feria II",
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "LentWeekday1Tuesday",
@@ -4356,7 +4356,7 @@
             "day_of_the_week_long": "Feria III",
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "LentWeekday1Wednesday",
@@ -4385,7 +4385,7 @@
             "day_of_the_week_long": "Feria IV",
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "LentWeekday1Thursday",
@@ -4414,7 +4414,7 @@
             "day_of_the_week_long": "Feria V",
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "LentWeekday1Friday",
@@ -4444,7 +4444,7 @@
             "is_aliturgical": true,
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "LentWeekday1Saturday",
@@ -4473,7 +4473,7 @@
             "day_of_the_week_long": "Sabbato",
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "Lent2_vigil",
@@ -4505,7 +4505,7 @@
             "is_vigil_for": "Lent2",
             "psalter_week": 2,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima",
+            "liturgical_season_lcl": "Tempus Quadragesimæ",
             "holy_day_of_obligation": true
         },
         {
@@ -4540,7 +4540,7 @@
             "has_vesper_ii": true,
             "psalter_week": 2,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima",
+            "liturgical_season_lcl": "Tempus Quadragesimæ",
             "holy_day_of_obligation": true
         },
         {
@@ -4570,7 +4570,7 @@
             "day_of_the_week_long": "Feria II",
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "LentWeekday2Tuesday",
@@ -4599,7 +4599,7 @@
             "day_of_the_week_long": "Feria III",
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "StJoseph_vigil",
@@ -4633,7 +4633,7 @@
             "is_vigil_for": "StJoseph",
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "StJoseph",
@@ -4668,7 +4668,7 @@
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "LentWeekday2Thursday",
@@ -4697,7 +4697,7 @@
             "day_of_the_week_long": "Feria V",
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "LentWeekday2Friday",
@@ -4727,7 +4727,7 @@
             "is_aliturgical": true,
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "LentWeekday2Saturday",
@@ -4756,7 +4756,7 @@
             "day_of_the_week_long": "Sabbato",
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "Lent3_vigil",
@@ -4788,7 +4788,7 @@
             "is_vigil_for": "Lent3",
             "psalter_week": 3,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima",
+            "liturgical_season_lcl": "Tempus Quadragesimæ",
             "holy_day_of_obligation": true
         },
         {
@@ -4823,7 +4823,7 @@
             "has_vesper_ii": true,
             "psalter_week": 3,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima",
+            "liturgical_season_lcl": "Tempus Quadragesimæ",
             "holy_day_of_obligation": true
         },
         {
@@ -4853,7 +4853,7 @@
             "day_of_the_week_long": "Feria II",
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "Annunciation_vigil",
@@ -4887,7 +4887,7 @@
             "is_vigil_for": "Annunciation",
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "Annunciation",
@@ -4923,7 +4923,7 @@
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "LentWeekday3Wednesday",
@@ -4952,7 +4952,7 @@
             "day_of_the_week_long": "Feria IV",
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "LentWeekday3Thursday",
@@ -4981,7 +4981,7 @@
             "day_of_the_week_long": "Feria V",
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "LentWeekday3Friday",
@@ -5011,7 +5011,7 @@
             "is_aliturgical": true,
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "LentWeekday3Saturday",
@@ -5040,7 +5040,7 @@
             "day_of_the_week_long": "Sabbato",
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "Lent4_vigil",
@@ -5072,7 +5072,7 @@
             "is_vigil_for": "Lent4",
             "psalter_week": 4,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima",
+            "liturgical_season_lcl": "Tempus Quadragesimæ",
             "holy_day_of_obligation": true
         },
         {
@@ -5107,7 +5107,7 @@
             "has_vesper_ii": true,
             "psalter_week": 4,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima",
+            "liturgical_season_lcl": "Tempus Quadragesimæ",
             "holy_day_of_obligation": true
         },
         {
@@ -5137,7 +5137,7 @@
             "day_of_the_week_long": "Feria II",
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "LentWeekday4Tuesday",
@@ -5166,7 +5166,7 @@
             "day_of_the_week_long": "Feria III",
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "LentWeekday4Wednesday",
@@ -5195,7 +5195,7 @@
             "day_of_the_week_long": "Feria IV",
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "LentWeekday4Thursday",
@@ -5224,7 +5224,7 @@
             "day_of_the_week_long": "Feria V",
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "LentWeekday4Friday",
@@ -5254,7 +5254,7 @@
             "is_aliturgical": true,
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "LentWeekday4Saturday",
@@ -5283,7 +5283,7 @@
             "day_of_the_week_long": "Sabbato",
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "Lent5_vigil",
@@ -5315,7 +5315,7 @@
             "is_vigil_for": "Lent5",
             "psalter_week": 1,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima",
+            "liturgical_season_lcl": "Tempus Quadragesimæ",
             "holy_day_of_obligation": true
         },
         {
@@ -5350,7 +5350,7 @@
             "has_vesper_ii": true,
             "psalter_week": 1,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima",
+            "liturgical_season_lcl": "Tempus Quadragesimæ",
             "holy_day_of_obligation": true
         },
         {
@@ -5380,7 +5380,7 @@
             "day_of_the_week_long": "Feria II",
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "LentWeekday5Tuesday",
@@ -5409,7 +5409,7 @@
             "day_of_the_week_long": "Feria III",
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "LentWeekday5Wednesday",
@@ -5438,7 +5438,7 @@
             "day_of_the_week_long": "Feria IV",
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "LentWeekday5Thursday",
@@ -5467,7 +5467,7 @@
             "day_of_the_week_long": "Feria V",
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "LentWeekday5Friday",
@@ -5497,7 +5497,7 @@
             "is_aliturgical": true,
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "SabatoTradSymb_vigil",
@@ -5529,7 +5529,7 @@
             "is_vigil_for": "SabatoTradSymb",
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "SabatoTradSymb",
@@ -5562,7 +5562,7 @@
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "PalmSun_vigil",
@@ -5594,7 +5594,7 @@
             "is_vigil_for": "PalmSun",
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima",
+            "liturgical_season_lcl": "Tempus Quadragesimæ",
             "holy_day_of_obligation": true
         },
         {
@@ -5629,7 +5629,7 @@
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima",
+            "liturgical_season_lcl": "Tempus Quadragesimæ",
             "holy_day_of_obligation": true
         },
         {
@@ -5659,7 +5659,7 @@
             "day_of_the_week_long": "Feria II",
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "LentWeekday6Tuesday",
@@ -5688,7 +5688,7 @@
             "day_of_the_week_long": "Feria III",
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "LentWeekday6Wednesday",
@@ -5717,7 +5717,7 @@
             "day_of_the_week_long": "Feria IV",
             "psalter_week": 0,
             "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Tempus Quadragesima"
+            "liturgical_season_lcl": "Tempus Quadragesimæ"
         },
         {
             "event_key": "HolyThurs",
@@ -5747,7 +5747,7 @@
             "liturgical_year": "ANNUM C",
             "psalter_week": 0,
             "liturgical_season": "EASTER_TRIDUUM",
-            "liturgical_season_lcl": "Triduum Paschale"
+            "liturgical_season_lcl": "Sacrum Triduum paschale"
         },
         {
             "event_key": "GoodFri",
@@ -5777,7 +5777,7 @@
             "liturgical_year": "ANNUM C",
             "psalter_week": 0,
             "liturgical_season": "EASTER_TRIDUUM",
-            "liturgical_season_lcl": "Triduum Paschale"
+            "liturgical_season_lcl": "Sacrum Triduum paschale"
         },
         {
             "event_key": "EasterVigil",
@@ -5807,7 +5807,7 @@
             "liturgical_year": "ANNUM C",
             "psalter_week": 0,
             "liturgical_season": "EASTER_TRIDUUM",
-            "liturgical_season_lcl": "Triduum Paschale"
+            "liturgical_season_lcl": "Sacrum Triduum paschale"
         },
         {
             "event_key": "Easter",
@@ -5838,7 +5838,7 @@
             "is_dominical": true,
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale",
+            "liturgical_season_lcl": "Tempus paschale",
             "holy_day_of_obligation": true
         },
         {
@@ -5869,7 +5869,7 @@
             "liturgical_year": "ANNUM C",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "TueOctaveEaster",
@@ -5899,7 +5899,7 @@
             "liturgical_year": "ANNUM C",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "WedOctaveEaster",
@@ -5929,7 +5929,7 @@
             "liturgical_year": "ANNUM C",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "ThuOctaveEaster",
@@ -5959,7 +5959,7 @@
             "liturgical_year": "ANNUM C",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "FriOctaveEaster",
@@ -5989,7 +5989,7 @@
             "liturgical_year": "ANNUM C",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "SatOctaveEaster",
@@ -6019,7 +6019,7 @@
             "liturgical_year": "ANNUM C",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "Easter2",
@@ -6050,7 +6050,7 @@
             "is_dominical": true,
             "psalter_week": 2,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale",
+            "liturgical_season_lcl": "Tempus paschale",
             "holy_day_of_obligation": true
         },
         {
@@ -6082,7 +6082,7 @@
             "day_of_the_week_long": "Feria II",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "StCatherineOfSiena",
@@ -6114,7 +6114,7 @@
             "day_of_the_week_long": "Feria III",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "StPiusV",
@@ -6145,7 +6145,7 @@
             "day_of_the_week_long": "Feria IV",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "StJosephTheWorker",
@@ -6176,7 +6176,7 @@
             "day_of_the_week_long": "Feria V",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "StAthanasius",
@@ -6208,7 +6208,7 @@
             "day_of_the_week_long": "Feria VI",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "StsPhilipJames",
@@ -6239,7 +6239,7 @@
             "day_of_the_week_long": "Sabbato",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "Easter3_vigil",
@@ -6271,7 +6271,7 @@
             "is_vigil_for": "Easter3",
             "psalter_week": 3,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale",
+            "liturgical_season_lcl": "Tempus paschale",
             "holy_day_of_obligation": true
         },
         {
@@ -6306,7 +6306,7 @@
             "has_vesper_ii": true,
             "psalter_week": 3,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale",
+            "liturgical_season_lcl": "Tempus paschale",
             "holy_day_of_obligation": true
         },
         {
@@ -6336,7 +6336,7 @@
             "day_of_the_week_long": "Feria II",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "EasterWeekday3Tuesday",
@@ -6365,7 +6365,7 @@
             "day_of_the_week_long": "Feria III",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "EasterWeekday3Wednesday",
@@ -6394,7 +6394,7 @@
             "day_of_the_week_long": "Feria IV",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "StVictorMartyr",
@@ -6425,7 +6425,7 @@
             "day_of_the_week_long": "Feria V",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "BeatoSerafinoMorazzone",
@@ -6456,7 +6456,7 @@
             "day_of_the_week_long": "Feria VI",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "StJohnOfAvila",
@@ -6488,7 +6488,7 @@
             "day_of_the_week_long": "Sabbato",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "Easter4_vigil",
@@ -6520,7 +6520,7 @@
             "is_vigil_for": "Easter4",
             "psalter_week": 4,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale",
+            "liturgical_season_lcl": "Tempus paschale",
             "holy_day_of_obligation": true
         },
         {
@@ -6555,7 +6555,7 @@
             "has_vesper_ii": true,
             "psalter_week": 4,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale",
+            "liturgical_season_lcl": "Tempus paschale",
             "holy_day_of_obligation": true
         },
         {
@@ -6587,7 +6587,7 @@
             "day_of_the_week_long": "Feria II",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "OurLadyOfFatima",
@@ -6618,7 +6618,7 @@
             "day_of_the_week_long": "Feria III",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "StMatthiasApostle",
@@ -6649,7 +6649,7 @@
             "day_of_the_week_long": "Feria IV",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "EasterWeekday4Thursday",
@@ -6678,7 +6678,7 @@
             "day_of_the_week_long": "Feria V",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "StLuigiOrione",
@@ -6709,7 +6709,7 @@
             "day_of_the_week_long": "Feria VI",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "EasterWeekday4Saturday",
@@ -6738,7 +6738,7 @@
             "day_of_the_week_long": "Sabbato",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "Easter5_vigil",
@@ -6770,7 +6770,7 @@
             "is_vigil_for": "Easter5",
             "psalter_week": 1,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale",
+            "liturgical_season_lcl": "Tempus paschale",
             "holy_day_of_obligation": true
         },
         {
@@ -6805,7 +6805,7 @@
             "has_vesper_ii": true,
             "psalter_week": 1,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale",
+            "liturgical_season_lcl": "Tempus paschale",
             "holy_day_of_obligation": true
         },
         {
@@ -6835,7 +6835,7 @@
             "day_of_the_week_long": "Feria II",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "StBernardineOfSiena",
@@ -6866,7 +6866,7 @@
             "day_of_the_week_long": "Feria III",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "StsCristoforoMagallanesCompanions",
@@ -6897,7 +6897,7 @@
             "day_of_the_week_long": "Feria IV",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "StRitaOfCascia",
@@ -6928,7 +6928,7 @@
             "day_of_the_week_long": "Feria V",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "StBedeVenerabilis",
@@ -6960,7 +6960,7 @@
             "day_of_the_week_long": "Feria VI",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "StGregoryVIIPope",
@@ -6991,7 +6991,7 @@
             "day_of_the_week_long": "Sabbato",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "Easter6_vigil",
@@ -7023,7 +7023,7 @@
             "is_vigil_for": "Easter6",
             "psalter_week": 2,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale",
+            "liturgical_season_lcl": "Tempus paschale",
             "holy_day_of_obligation": true
         },
         {
@@ -7058,7 +7058,7 @@
             "has_vesper_ii": true,
             "psalter_week": 2,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale",
+            "liturgical_season_lcl": "Tempus paschale",
             "holy_day_of_obligation": true
         },
         {
@@ -7090,7 +7090,7 @@
             "day_of_the_week_long": "Feria II",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "SanLodovicoPavoni",
@@ -7121,7 +7121,7 @@
             "day_of_the_week_long": "Feria III",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "BeatoLuigiBiraghi",
@@ -7152,7 +7152,7 @@
             "day_of_the_week_long": "Feria IV",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "Ascension_vigil",
@@ -7184,7 +7184,7 @@
             "is_vigil_for": "Ascension",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale",
+            "liturgical_season_lcl": "Tempus paschale",
             "holy_day_of_obligation": true
         },
         {
@@ -7219,7 +7219,7 @@
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale",
+            "liturgical_season_lcl": "Tempus paschale",
             "holy_day_of_obligation": true
         },
         {
@@ -7251,7 +7251,7 @@
             "day_of_the_week_long": "Feria VI",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "VisitationBVM",
@@ -7284,7 +7284,7 @@
             "is_dominical": true,
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "Easter7_vigil",
@@ -7316,7 +7316,7 @@
             "is_vigil_for": "Easter7",
             "psalter_week": 3,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale",
+            "liturgical_season_lcl": "Tempus paschale",
             "holy_day_of_obligation": true
         },
         {
@@ -7351,7 +7351,7 @@
             "has_vesper_ii": true,
             "psalter_week": 3,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale",
+            "liturgical_season_lcl": "Tempus paschale",
             "holy_day_of_obligation": true
         },
         {
@@ -7383,7 +7383,7 @@
             "day_of_the_week_long": "Feria II",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "StCharlesLwangaCompanions",
@@ -7414,7 +7414,7 @@
             "day_of_the_week_long": "Feria III",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "EasterWeekday7Wednesday",
@@ -7443,7 +7443,7 @@
             "day_of_the_week_long": "Feria IV",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "StBonifaceMartyr",
@@ -7477,7 +7477,7 @@
             "day_of_the_week_long": "Feria V",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "SanGerardoDaMonza",
@@ -7508,7 +7508,7 @@
             "day_of_the_week_long": "Feria VI",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "EasterWeekday7Saturday",
@@ -7537,7 +7537,7 @@
             "day_of_the_week_long": "Sabbato",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale"
+            "liturgical_season_lcl": "Tempus paschale"
         },
         {
             "event_key": "Pentecost_vigil",
@@ -7569,7 +7569,7 @@
             "is_vigil_for": "Pentecost",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale",
+            "liturgical_season_lcl": "Tempus paschale",
             "holy_day_of_obligation": true
         },
         {
@@ -7604,7 +7604,7 @@
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Tempus Paschale",
+            "liturgical_season_lcl": "Tempus paschale",
             "holy_day_of_obligation": true
         },
         {
