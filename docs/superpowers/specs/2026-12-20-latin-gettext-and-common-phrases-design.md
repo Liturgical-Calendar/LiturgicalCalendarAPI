@@ -132,8 +132,15 @@ Weblate's `api-strings` component reads from `development` and pushes its commit
 
 ### PR 3 onward — remove the remaining Latin label branches (API)
 
-One PR per group, each adding the Latin translations to `la/litcal.po` first and proving identical Latin output with
-the golden masters:
+One PR per group, each adding the Latin translations to `la/litcal.po` and regenerating the golden masters. Latin
+output is not held identical: where the old hard-coded Latin and the printed source differ, the source wins (the rule
+that liturgical texts match the printed books), and the PR lists the source of every changed value. For the Ambrosian
+rite the source is the Missale Ambrosianum (1981), the post-conciliar Latin edition; terms of the later reform, which
+has no Latin edition, are rulings recorded in the PR.
+
+Group 1 is done: the tables had "purpura", "rosea", "Tempus Quadragesima", "Triduum Paschale" and "Tempus Paschale"
+where the Missale Romanum has "violaceus", "rosaceus" (IGMR n. 346), "Tempus Quadragesimæ", "Sacrum Triduum paschale"
+and "Tempus paschale"; the Ambrosian morello is "violaceus" (Missale Ambrosianum 1981, n. 321 d).
 
 1. `LitGrade`, `LitColor`, `LitSeason` Latin tables, and the coinciding event's `grade_lcl` in
    `LiturgicalEventCollection`.
