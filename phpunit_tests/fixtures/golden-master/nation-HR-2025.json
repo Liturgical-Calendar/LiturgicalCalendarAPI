@@ -1642,37 +1642,6 @@
             "liturgical_season_lcl": "Božić"
         },
         {
-            "event_key": "Epiphany_vigil",
-            "name": "Bogojavljenje Misa bdijenja",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bijela"
-            ],
-            "grade": 7,
-            "grade_lcl": "slavlje s prednošću nad svetkovinom",
-            "grade_abbr": "S✝",
-            "grade_display": "",
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-01-05T00:00:00+00:00",
-            "year": 2025,
-            "month": 1,
-            "month_short": "sij",
-            "month_long": "siječnja",
-            "day": 5,
-            "day_of_the_week_iso8601": 7,
-            "day_of_the_week_short": "ned",
-            "day_of_the_week_long": "nedjelja",
-            "is_vigil_mass": true,
-            "is_vigil_for": "Epiphany",
-            "psalter_week": 0,
-            "liturgical_season": "CHRISTMAS",
-            "liturgical_season_lcl": "Božić"
-        },
-        {
             "event_key": "Epiphany",
             "name": "Bogojavljenje",
             "color": [
@@ -1697,7 +1666,7 @@
             "day_of_the_week_iso8601": 1,
             "day_of_the_week_short": "pon",
             "day_of_the_week_long": "ponedjeljak",
-            "has_vigil_mass": true,
+            "has_vigil_mass": false,
             "has_vesper_i": true,
             "has_vesper_ii": true,
             "psalter_week": 0,
@@ -18425,15 +18394,8 @@
         "Did not find any Missals for region HR",
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> BLAGDAN 'sveti Ćiril, monah, i Metod, biskup, zaštitnici Europe', obično slavljen 14 veljače, ukinut je od <i>slavlje s prednošću nad svetkovinom</i> 'Pepelnica' godine 2024, iako bi bio uzdignut na razinu zaštitničke proslave za kalendar HR, nije ponovno uspostavljen.",
         "Stupanj Spomendan 'Sveti Jeronim, prezbiter i crkveni naučitelj' promijenjen je u 'Spomendan' u nacionalnom kalendaru 'HR' od godine 1970 (source unknown #handleNationalCalendarEvents), primjenjivo na godinu 2024.",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the SVETKOVINA 'Navještenje Gospodinovo (Blagovijest)' coincides with the <i>slavlje s prednošću nad svetkovinom</i> 'Druga vazmena nedjelja ili Nedjelja Božjeg milosrđa' in the year 2024. The last has precedence: it will keep Vespers II and the evening Mass, whereas 'Navještenje Gospodinovo (Blagovijest)' will have neither a Vigil Mass nor Vespers I. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the SVETKOVINA 'Rođenje svetog Ivana Krstitelja' coincides with the Nedjelja 'Dvanaesta nedjelja «kroz godinu»' in the year 2024. Vespers are Vespers I of 'Rođenje svetog Ivana Krstitelja', which ranks higher, whereas the evening Mass is that of 'Dvanaesta nedjelja «kroz godinu»', the day of precept. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the SVETKOVINA 'Bezgrešno začeće Blažene Djevice Marije' coincides with the <i>slavlje s prednošću nad svetkovinom</i> 'Druga nedjelja Došašća' in the year 2024. The last has precedence: it will keep Vespers II and the evening Mass, whereas 'Bezgrešno začeće Blažene Djevice Marije' will have neither a Vigil Mass nor Vespers I. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;\">TO BE DECIDED BY THE ORDINARY</span> 'Druga nedjelja Došašća' and 'Bezgrešno začeće Blažene Djevice Marije', the day after, are both of precept in the year 2024. No universal norm settles which Mass is celebrated on that evening: this calendar follows the general indications given above, and the local Ordinary indicates the practice to follow in the diocese at the beginning of the year, departing from them if pastoral reasons call for it. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf\" target=\"_blank\">Notitiae 10 (1974) 222-223, n. 4</a>)",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the Nedjelja 'Blagdan Krštenja Gospodnjega' coincides with the <i>slavlje s prednošću nad svetkovinom</i> 'Bogojavljenje' in the year 2024. The evening Mass is the Vigil Mass of 'Blagdan Krštenja Gospodnjega', the day of precept, whereas Vespers are Vespers II of 'Bogojavljenje', which ranks higher. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the Nedjelja 'Trideset druga nedjelja «kroz godinu»' coincides with the GOSPODNJI BLAGDAN 'Posveta Lateranske bazilike' in the year 2024. The evening Mass is the Vigil Mass of 'Trideset druga nedjelja «kroz godinu»', the day of precept, whereas Vespers are Vespers II of 'Posveta Lateranske bazilike', which ranks higher. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the Nedjelja 'Trideset prva nedjelja «kroz godinu»' coincides with the SVETKOVINA 'Spomen svih vjernih pokojnika (Dušni dan)' in the year 2024. The first has precedence: it will have Vespers I and a Vigil Mass, whereas 'Spomen svih vjernih pokojnika (Dušni dan)' will have neither Vespers II nor an evening Mass. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the Nedjelja 'Dvadeset četvrta nedjelja «kroz godinu»' coincides with the GOSPODNJI BLAGDAN 'Uzvišenje Svetoga Križa' in the year 2024. The evening Mass is the Vigil Mass of 'Dvadeset četvrta nedjelja «kroz godinu»', the day of precept, whereas Vespers are Vespers II of 'Uzvišenje Svetoga Križa', which ranks higher. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the Nedjelja 'Trinaesta nedjelja «kroz godinu»' coincides with the SVETKOVINA 'Sveti Petar i Pavao, apostoli' in the year 2024. The evening Mass is the Vigil Mass of 'Trinaesta nedjelja «kroz godinu»', the day of precept, whereas Vespers are Vespers II of 'Sveti Petar i Pavao, apostoli', which ranks higher. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
         "'Četvrta nedjelja «kroz godinu»' je zamijenjen s GOSPODNJI BLAGDAN 'Prikazanje Gospodinovo (Svijećnica)' u godini 2025.",
         "'Trideset druga nedjelja «kroz godinu»' je zamijenjen s GOSPODNJI BLAGDAN 'Posveta Lateranske bazilike' u godini 2025.",
         "'Trideset prva nedjelja «kroz godinu»' je zamijenjen s SVETKOVINA 'Spomen svih vjernih pokojnika (Dušni dan)' u godini 2025.",
@@ -18548,8 +18510,6 @@
         "svagdan '<i>Srijeda šesnaesta tjedna kroz godinu</i>' je zamijenjen s BLAGDAN '<i>sveta Brigita, redovnica, zaštitnica Europe</i>' u godini 2025.",
         "svagdan '<i>Subota Osamnaesta tjedna kroz godinu</i>' je zamijenjen s BLAGDAN '<i>sveta Terezija Benedikta od Križa, djevica i mučenica, zaštitnica Europe</i>' u godini 2025.",
         "svagdan '<i>Petak Trideset druga tjedna kroz godinu</i>' je zamijenjen s Spomendan '<i>sveti Nikola Tavelić, prezbiter i mučenik</i>' u godini 2025.",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the <i>slavlje s prednošću nad svetkovinom</i> 'Bogojavljenje' coincides with the Nedjelja 'Druga nedjelja po Božiću' in the year 2025. The first has precedence: it will have Vespers I and a Vigil Mass, whereas 'Druga nedjelja po Božiću' will have neither Vespers II nor an evening Mass. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the SVETKOVINA 'Bezgrešno začeće Blažene Djevice Marije' coincides with the <i>slavlje s prednošću nad svetkovinom</i> 'Druga nedjelja Došašća' in the year 2025. The last has precedence: it will keep Vespers II and the evening Mass, whereas 'Bezgrešno začeće Blažene Djevice Marije' will have neither a Vigil Mass nor Vespers I. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;\">TO BE DECIDED BY THE ORDINARY</span> 'Druga nedjelja Došašća' and 'Bezgrešno začeće Blažene Djevice Marije', the day after, are both of precept in the year 2025. No universal norm settles which Mass is celebrated on that evening: this calendar follows the general indications given above, and the local Ordinary indicates the practice to follow in the diocese at the beginning of the year, departing from them if pastoral reasons call for it. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf\" target=\"_blank\">Notitiae 10 (1974) 222-223, n. 4</a>)"
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the <i>slavlje s prednošću nad svetkovinom</i> 'Bogojavljenje' coincides with the Nedjelja 'Druga nedjelja po Božiću' in the year 2025. Vespers are Vespers I of 'Bogojavljenje', which ranks higher, whereas the evening Mass is that of 'Druga nedjelja po Božiću', the day of precept. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)"
     ]
 }

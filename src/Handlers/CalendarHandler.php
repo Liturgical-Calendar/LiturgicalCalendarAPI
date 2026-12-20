@@ -8151,7 +8151,10 @@ final class CalendarHandler extends AbstractHandler
         $this->Cal->setSeasonsAndHolyDaysOfObligation($this->holyDaysOfObligationFromAdvent());
 
         $this->Cal->setYearCyclesAndVigils();
-        array_push($this->Messages, ...$this->Cal->getMessages());
+        // Dated, so that a liturgical year keeps only the messages about its own days (cropDatedMessages())
+        foreach ($this->Cal->getMessages() as $vigilMessage) {
+            $this->addDatedMessage($vigilMessage['date'], null, $vigilMessage['message']);
+        }
 
         // For any celebrations that do not yet have a psalter_week property, make an attempt to calculate the value if applicable
         $this->Cal->calculatePsalterWeek();

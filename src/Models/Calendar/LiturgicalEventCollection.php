@@ -111,7 +111,7 @@ final class LiturgicalEventCollection
     /** @var array<string,string> Translation map */
     private readonly array $T;
 
-    /** @var string[] */
+    /** @var list<array{date:DateTime,message:string}> The messages, each with the day of the celebration it is about. */
     private array $Messages;
 
     private \IntlDateFormatter $dayOfTheWeek;
@@ -135,11 +135,20 @@ final class LiturgicalEventCollection
 
     /**
      * The celebrations with a Vigil Mass of their own, said even when its evening is a Sunday
-     * (Notitiae 10 [1974] 223, n. 3).
+     * (Notitiae 10 [1974] 223, n. 3, which names these four from the Missal of 1970).
      *
      * @var string[]
      */
     private const array PROPER_VIGIL_MASSES = ['Christmas', 'NativityJohnBaptist', 'StsPeterPaulAp', 'Assumption'];
+
+    /**
+     * The celebrations that gained a Vigil Mass of their own in the third typical edition of the Roman Missal (2002),
+     * from the year it was promulgated: the Epiphany ("Ad Missam in Vigilia"). The Ascension gained one too, but its
+     * eve is never a day of precept before it: it is a Wednesday, or a Saturday when the Ascension is kept on Sunday.
+     *
+     * @var array<string,int>
+     */
+    private const array PROPER_VIGIL_MASSES_SINCE = ['Epiphany' => 2002];
 
     /** @var string[] */
     private const array SOLEMNITIES_LORD_BVM = [
@@ -422,13 +431,27 @@ final class LiturgicalEventCollection
 
     /**
      * The messages about decisions taken while calculating the calendar (the Vigil Masses that coincide with another
-     * celebration), in the order they were taken, for the response's `messages`.
+     * celebration), in the order they were taken, for the response's `messages`. Each carries the day of the
+     * celebration whose vigil it is about, so that a liturgical year calculated from two civil years keeps only the
+     * messages about its own days.
      *
-     * @return string[]
+     * @return list<array{date:DateTime,message:string}>
      */
     public function getMessages(): array
     {
         return $this->Messages;
+    }
+
+    /**
+     * Adds a message about the vigil of a celebration.
+     *
+     * @param LiturgicalEvent $litEvent The celebration whose vigil the message is about.
+     * @param string $message The message.
+     * @return void
+     */
+    private function addVigilMessage(LiturgicalEvent $litEvent, string $message): void
+    {
+        $this->Messages[] = ['date' => clone $litEvent->date, 'message' => $message];
     }
 
     /**
@@ -2092,7 +2115,7 @@ final class LiturgicalEventCollection
                 return true;
             }
             if (self::dateIsSunday($coincidingEvent->event->date)) {
-                return self::hasProperVigilMass($litEvent->event_key);
+                return $this->hasProperVigilMass($litEvent->event_key);
             }
         }
 
@@ -2101,15 +2124,17 @@ final class LiturgicalEventCollection
 
     /**
      * Whether a celebration has a Vigil Mass of its own in the Roman Missal, said even on the evening of a Sunday
-     * (Notitiae 10 [1974] 223, n. 3). A diocesan celebration is recognized by the key it has without the diocese prefix.
+     * (Notitiae 10 [1974] 223, n. 3), in the year calculated. A diocesan celebration is recognized by the key it has
+     * without the diocese prefix.
      *
      * @param string $eventKey The key of the celebration.
      * @return bool
      */
-    private static function hasProperVigilMass(string $eventKey): bool
+    private function hasProperVigilMass(string $eventKey): bool
     {
         $key = preg_match('/^[a-z]{6}_[a-z]{2}_/', $eventKey) ? substr($eventKey, 10) : $eventKey;
-        return in_array($key, self::PROPER_VIGIL_MASSES, true);
+        return in_array($key, self::PROPER_VIGIL_MASSES, true)
+            || $this->CalendarParams->Year >= ( self::PROPER_VIGIL_MASSES_SINCE[$key] ?? PHP_INT_MAX );
     }
 
     /**
@@ -2186,14 +2211,14 @@ final class LiturgicalEventCollection
             );
         }
 
-        $this->Messages[] = '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> '
+        $this->addVigilMessage($litEvent, '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> '
             . $intro . ' ' . $outcome . ' (' . sprintf(
                 '<a href="%s" target="_blank">Notitiae 20 (1984) 603-605</a>',
                 'https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf'
-            ) . ')';
+            ) . ')');
 
         if ($leftToTheOrdinary) {
-            $this->Messages[] = '<span style="padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;">'
+            $this->addVigilMessage($litEvent, '<span style="padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;">'
                 . _('TO BE DECIDED BY THE ORDINARY') . '</span> ' . sprintf(
                     /**translators: 1: name of the celebration whose evening it is, 2: name of the celebration of the following day, 3: year */
                     _('\'%1$s\' and \'%2$s\', the day after, are both of precept in the year %3$d. No universal norm settles which Mass is celebrated on that evening: this calendar follows the general indications given above, and the local Ordinary indicates the practice to follow in the diocese at the beginning of the year, departing from them if pastoral reasons call for it.'),
@@ -2203,7 +2228,7 @@ final class LiturgicalEventCollection
                 ) . ' (' . sprintf(
                     '<a href="%s" target="_blank">Notitiae 10 (1974) 222-223, n. 4</a>',
                     'https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf'
-                ) . ')';
+                ) . ')');
         }
     }
 
@@ -2222,7 +2247,7 @@ final class LiturgicalEventCollection
         $litEvent->has_vesper_i                = true;
         $coincidingEvent->event->has_vesper_ii = false;
 
-        $this->Messages[] = '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> ' . sprintf(
+        $this->addVigilMessage($litEvent, '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> ' . sprintf(
             _('The Vigil Mass for the %1$s \'%2$s\' coincides with the %3$s \'%4$s\' in the year %5$d. As per %6$s, the first has precedence, therefore the Vigil Mass is confirmed as are I Vespers.'),
             $litEventGradeLcl,
             $litEvent->name,
@@ -2230,7 +2255,7 @@ final class LiturgicalEventCollection
             $coincidingEvent->event->name,
             $this->CalendarParams->Year,
             '<a href="https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/2020/notitiae-56-(2020)/Notitiae-597-NS-005-2020.pdf" target="_blank">' . _('Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments') . '</a>'
-        );
+        ));
     }
 
     /**
@@ -2350,8 +2375,11 @@ final class LiturgicalEventCollection
 
         if ($litEvent->grade === LitGrade::HIGHER_SOLEMNITY) {
             if ($this->liturgicalEventCanHaveVigil($coincidingEvent)) {
+                // Evening Prayer is the Higher Solemnity's (GNLY n. 61); the Mass goes by precept, so a Sunday keeps
+                // it unless the Higher Solemnity has a Vigil Mass of its own (Christmas, the Epiphany since 2002)
+                $eveningMass       = $this->nextDayHasEveningMass($litEvent, $coincidingEvent, true);
                 $leftToTheOrdinary = self::isDayOfPrecept($litEvent) && self::isDayOfPrecept($coincidingEvent->event);
-                $this->giveVigilEvening($litEvent, $litEventGradeLcl, $coincidingEvent, true, true, $leftToTheOrdinary);
+                $this->giveVigilEvening($litEvent, $litEventGradeLcl, $coincidingEvent, $eveningMass, true, $leftToTheOrdinary);
             }
             return;
         }
@@ -2386,14 +2414,14 @@ final class LiturgicalEventCollection
         $this->liturgicalEvents->removeEvent($litEvent->event_key . '_vigil');
         $litEvent->has_vigil_mass = false;
         $litEvent->has_vesper_i   = false;
-        $this->Messages[]         = '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> ' . sprintf(
+        $this->addVigilMessage($litEvent, '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> ' . sprintf(
             _('The Vigil Mass for the %1$s \'%2$s\' coincides with the %3$s \'%4$s\' in the year %5$d. This last Solemnity takes precedence, therefore it will maintain Vespers II and an evening Mass, while the first Solemnity will not have a Vigil Mass or Vespers I.'),
             $litEventGradeLcl,
             $litEvent->name,
             $coincidingEvent->grade_lcl,
             $coincidingEvent->event->name,
             $this->CalendarParams->Year
-        );
+        ));
     }
 
     /**

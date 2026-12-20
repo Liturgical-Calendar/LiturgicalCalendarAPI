@@ -202,6 +202,30 @@ final class CalendarVigilPrecedenceTest extends AbstractHandlerTestCase
         self::assertCount($flagged ? 1 : 0, $this->messagesAbout([$calendarYear], $year, $current, $next, 'Notitiae 10 (1974) 222-223, n. 4'));
     }
 
+    /**
+     * The Epiphany has had a Vigil Mass of its own since the third typical edition of the Roman Missal (2002), said
+     * even on the evening of a Sunday (Notitiae 10 [1974] 223, n. 3); before it, the Sunday kept its evening Mass.
+     * Either way the Epiphany, a Higher Solemnity, has I Vespers.
+     */
+    public function testTheEpiphanyOnAMondayHasItsOwnVigilMassSince2002(): void
+    {
+        self::assertEvening($this->events(['2020']), '2020-01-05', 'Christmas2', 'Epiphany', true, true);
+        self::assertEvening($this->events(['1997']), '1997-01-05', 'Christmas2', 'Epiphany', true, false);
+    }
+
+    /**
+     * A liturgical year is calculated from two civil years: the messages about the vigils of the earlier one, outside
+     * the liturgical year, are left out, and those about its own days are kept.
+     */
+    public function testALiturgicalYearKeepsOnlyTheVigilMessagesAboutItsOwnDays(): void
+    {
+        self::assertSame([], $this->messagesAbout(['2024'], 2023, 'Lent4', 'StJoseph', 'Notitiae 20 (1984) 603-605'), 'St Joseph 2023 is before Advent 2023');
+        self::assertCount(1, $this->messagesAbout(['2024'], 2023, 'Advent4', 'Christmas', 'Notitiae 20 (1984) 603-605'));
+        self::assertCount(1, $this->messagesAbout(['2024'], 2024, 'OrdSunday12', 'NativityJohnBaptist', 'Notitiae 20 (1984) 603-605'));
+        // The Immaculate Conception, moved to Monday 9 December 2024, belongs to the next liturgical year
+        self::assertSame([], $this->messagesAbout(['2024'], 2024, 'Advent2', 'ImmaculateConception', 'Notitiae 20 (1984) 603-605'));
+    }
+
     public function testASundayOfLentKeepsTheEveningBeforeAHolyDayOfObligation(): void
     {
         // 19 March 2023 is the Fourth Sunday of Lent: Saint Joseph, a holy day of obligation in the General Calendar
