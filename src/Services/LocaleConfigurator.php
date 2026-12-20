@@ -16,8 +16,11 @@ use LiturgicalCalendar\Api\Http\Exception\ServiceUnavailableException;
  * region-less request locale (e.g. 'en', 'fr') maps to the installed system locale
  * ('en_US', 'fr_FR'). A real language whose system locale is not installed at all
  * throws — it must never silently fall through to English. Latin ('la'/'la_VA') is
- * the sole special case: it cannot be installed, so it takes the reset branch and
- * never throws (downstream code emits hardcoded Latin).
+ * the sole special case: it has no system locale, so every category stays at C and
+ * only LC_MESSAGES is switched to an installed locale ({@see self::LATIN_MESSAGES_LOCALES}),
+ * because glibc ignores every gettext catalogue while LC_MESSAGES is C (C.UTF-8 too).
+ * LANGUAGE=la then selects the Latin catalogue. It never throws: with no candidate
+ * installed, Latin falls back to the untranslated (English) strings.
  *
  * Centralizes logic previously duplicated across CalendarHandler::prepareL10N(),
  * EventsHandler::setLocale(), and FerialEventNameGenerator::initializeGettext() (#745).
@@ -26,6 +29,16 @@ use LiturgicalCalendar\Api\Http\Exception\ServiceUnavailableException;
  */
 final class LocaleConfigurator
 {
+    /**
+     * Installed locales tried, in order, for LC_MESSAGES on a Latin request. Which one is chosen does not
+     * matter: it only turns gettext catalogues on; LANGUAGE=la picks the catalogue.
+     *
+     * @var list<string>
+     */
+    public const LATIN_MESSAGES_LOCALES = ['en_US.UTF-8', 'en_US.utf8', 'en_GB.UTF-8', 'en_GB.utf8'];
+
+    private static bool $latinFallbackWarned = false;
+
     /**
      * Apply the process-global locale for the given request locale and return the
      * resolved runtime information.
@@ -41,7 +54,7 @@ final class LocaleConfigurator
         $primaryLanguage = ( $primaryLanguage === null || $primaryLanguage === '' ) ? $canonical : $primaryLanguage;
 
         if ($primaryLanguage === LitLocale::LATIN_PRIMARY_LANGUAGE) {
-            self::reset(LitLocale::LATIN_PRIMARY_LANGUAGE);
+            self::configureLatin();
             return self::publish(new ConfiguredLocale(LitLocale::LATIN_PRIMARY_LANGUAGE, LitLocale::LATIN_PRIMARY_LANGUAGE, true));
         }
 
@@ -105,13 +118,27 @@ final class LocaleConfigurator
     }
 
     /**
-     * Reset the process-global locale state so gettext output falls through to the
-     * untranslated (English) msgid base, and update ICU's default. Used for Latin.
+     * Latin: keep every category at C (numbers, time and character classes behave as before), switch only
+     * LC_MESSAGES to an installed locale so that glibc reads catalogues, and select the Latin one through
+     * LANGUAGE. ICU's default becomes 'la' (ICU has no Latin data; Latin dates come from LatinUtils).
      */
-    private static function reset(string $icuDefaultLocale): void
+    private static function configureLatin(): void
     {
         setlocale(LC_ALL, 'C');
+        \Locale::setDefault(LitLocale::LATIN_PRIMARY_LANGUAGE);
+
+        if (setlocale(LC_MESSAGES, self::LATIN_MESSAGES_LOCALES) !== false) {
+            putenv('LANGUAGE=' . LitLocale::LATIN_PRIMARY_LANGUAGE);
+            return;
+        }
+
         putenv('LANGUAGE');
-        \Locale::setDefault($icuDefaultLocale);
+        if (self::$latinFallbackWarned === false) {
+            self::$latinFallbackWarned = true;
+            error_log(
+                'LocaleConfigurator: none of ' . implode(', ', self::LATIN_MESSAGES_LOCALES)
+                . ' is installed, so Latin responses fall back to untranslated (English) messages.'
+            );
+        }
     }
 }

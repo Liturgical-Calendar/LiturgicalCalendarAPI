@@ -20,6 +20,7 @@ final class LocaleConfiguratorTest extends TestCase
     private string|false $savedLocale    = false;
     private string $savedPrimaryLanguage = LitLocale::LATIN_PRIMARY_LANGUAGE;
     private string $savedRuntimeLocale   = 'en_US';
+    private string $savedTextDomain      = 'messages';
 
     protected function setUp(): void
     {
@@ -27,6 +28,7 @@ final class LocaleConfiguratorTest extends TestCase
         $this->savedLanguage    = getenv('LANGUAGE');
         $this->savedIcuDefault  = \Locale::getDefault();
         $this->savedLocale      = setlocale(LC_ALL, 0);
+        $this->savedTextDomain  = textdomain(null);
         // configure() now publishes these (#865), so this test mutates them too.
         $this->savedPrimaryLanguage = LitLocale::$PRIMARY_LANGUAGE;
         $this->savedRuntimeLocale   = LitLocale::$RUNTIME_LOCALE;
@@ -50,6 +52,7 @@ final class LocaleConfiguratorTest extends TestCase
         } else {
             putenv('LANGUAGE=' . $this->savedLanguage);
         }
+        textdomain($this->savedTextDomain);
         \Locale::setDefault($this->savedIcuDefault);
         LitLocale::$PRIMARY_LANGUAGE = $this->savedPrimaryLanguage;
         LitLocale::$RUNTIME_LOCALE   = $this->savedRuntimeLocale;
@@ -79,16 +82,53 @@ final class LocaleConfiguratorTest extends TestCase
         self::assertSame('it_IT', $result->runtimeLocale);
     }
 
-    public function testLatinResetsAndClearsLanguage(): void
+    /**
+     * Latin has no system locale, and glibc ignores every gettext catalogue while LC_MESSAGES is C (C.UTF-8
+     * too). configure() keeps every other category at C and switches only LC_MESSAGES to an installed locale,
+     * so that LANGUAGE=la selects the Latin catalogue.
+     */
+    public function testLatinReadsTheLatinCatalogue(): void
     {
         putenv('LANGUAGE=it_IT.utf8:it_IT:it:en'); // simulate a prior translated request
-        foreach (['la', 'la_VA'] as $latin) {
+        foreach ([LitLocale::LATIN_PRIMARY_LANGUAGE, LitLocale::LATIN] as $latin) {
             $result = LocaleConfigurator::configure($latin);
-            self::assertTrue($result->isLatin, "{$latin} should take the Latin reset branch");
+            self::assertTrue($result->isLatin, "{$latin} should take the Latin branch");
             self::assertSame(LitLocale::LATIN_PRIMARY_LANGUAGE, $result->primaryLanguage);
             self::assertSame(LitLocale::LATIN_PRIMARY_LANGUAGE, $result->runtimeLocale);
-            self::assertFalse(getenv('LANGUAGE'), 'Latin must clear the leaked LANGUAGE env var');
+            self::assertSame('la', getenv('LANGUAGE'), 'Latin must select the Latin catalogue');
+            self::assertContains(setlocale(LC_MESSAGES, 0), LocaleConfigurator::LATIN_MESSAGES_LOCALES);
+            self::assertSame('C', setlocale(LC_NUMERIC, 0), 'numbers must not follow LC_MESSAGES');
+            self::assertSame('C', setlocale(LC_TIME, 0), 'time must not follow LC_MESSAGES');
+
+            $this->bindCatalogue();
+            self::assertSame('Missa in Vigilia', _('Vigil Mass'));
+            self::assertSame('No such msgid 7f3a', _('No such msgid 7f3a'), 'an untranslated string falls back to English');
         }
+    }
+
+    /**
+     * A persistent worker serves requests in turn: no request may inherit the previous one's catalogue.
+     */
+    public function testLatinThenFrenchThenLatinDoNotLeak(): void
+    {
+        LocaleConfigurator::configure(LitLocale::LATIN_PRIMARY_LANGUAGE);
+        LocaleConfigurator::configure('fr');
+        self::assertStringStartsWith('fr', (string) getenv('LANGUAGE'));
+        self::assertStringStartsWith('fr_FR', (string) setlocale(LC_MESSAGES, 0));
+        $this->bindCatalogue();
+        self::assertNotSame('Missa in Vigilia', _('Vigil Mass'), 'French must not read the Latin catalogue');
+
+        LocaleConfigurator::configure(LitLocale::LATIN_PRIMARY_LANGUAGE);
+        self::assertSame('la', getenv('LANGUAGE'));
+        self::assertContains(setlocale(LC_MESSAGES, 0), LocaleConfigurator::LATIN_MESSAGES_LOCALES);
+        self::assertSame('Missa in Vigilia', _('Vigil Mass'));
+    }
+
+    private function bindCatalogue(): void
+    {
+        bindtextdomain('litcal', Router::$apiFilePath . 'i18n');
+        bind_textdomain_codeset('litcal', 'UTF-8');
+        textdomain('litcal');
     }
 
     public function testOverridesLeakedLanguageFromPriorRequest(): void
