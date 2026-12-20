@@ -6,8 +6,8 @@ namespace LiturgicalCalendar\Tests\Enum;
 
 use LiturgicalCalendar\Api\Enum\LitColor;
 use LiturgicalCalendar\Api\Enum\LitLocale;
-use PHPUnit\Framework\Attributes\CoversClass;
 use LiturgicalCalendar\Tests\Support\GettextLocaleTrait;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(LitColor::class)]

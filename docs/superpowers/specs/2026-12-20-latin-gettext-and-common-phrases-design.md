@@ -138,9 +138,10 @@ that liturgical texts match the printed books), and the PR lists the source of e
 rite the source is the Missale Ambrosianum (1981), the post-conciliar Latin edition; terms of the later reform, which
 has no Latin edition, are rulings recorded in the PR.
 
-Group 1 is done: the tables had "purpura", "rosea", "Tempus Quadragesima", "Triduum Paschale" and "Tempus Paschale"
-where the Missale Romanum has "violaceus", "rosaceus" (IGMR n. 346), "Tempus Quadragesimæ", "Sacrum Triduum paschale"
-and "Tempus paschale"; the Ambrosian morello is "violaceus" (Missale Ambrosianum 1981, n. 321 d).
+Group 1 is done, except the coinciding event's "Die Domini", a single label that moves with group 3: the tables had
+"purpura", "rosea", "Tempus Quadragesima", "Triduum Paschale" and "Tempus Paschale" where the Missale Romanum has
+"violaceus", "rosaceus" (IGMR n. 346), "Tempus Quadragesimæ", "Sacrum Triduum paschale" and "Tempus paschale"; the
+Ambrosian morello is "violaceus" (Missale Ambrosianum 1981, n. 321 d).
 
 1. `LitGrade`, `LitColor`, `LitSeason` Latin tables, and the coinciding event's `grade_lcl` in
    `LiturgicalEventCollection`.

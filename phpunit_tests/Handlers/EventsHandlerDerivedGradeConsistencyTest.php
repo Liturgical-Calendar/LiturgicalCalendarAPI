@@ -16,8 +16,8 @@ use PHPUnit\Framework\Attributes\CoversClass;
  *
  * These tests assert the invariant over the whole catalog rather than over the one event that
  * happens to be affected today: every entry's labels must be the ones its OWN grade produces.
- * Latin is requested so the expected strings come from `LitGrade`'s hardcoded Latin branch rather
- * than from process-global gettext state.
+ * Latin is requested: the handler sets gettext to the Latin catalogue, and the expected labels are
+ * read back from the same catalogue, so each entry is compared with what its own grade produces.
  */
 #[CoversClass(EventsHandler::class)]
 final class EventsHandlerDerivedGradeConsistencyTest extends AbstractHandlerTestCase
@@ -77,8 +77,10 @@ final class EventsHandlerDerivedGradeConsistencyTest extends AbstractHandlerTest
 
         self::assertArrayHasKey('StMaryMagdalene', $catalog);
         self::assertSame(LitGrade::FEAST->value, $catalog['StMaryMagdalene']['grade'], 'the decree raising St Mary Magdalene to a feast must have been applied');
-        self::assertSame(LitGrade::FEAST->i18n('la', false, false), $catalog['StMaryMagdalene']['grade_lcl']);
-        self::assertSame(LitGrade::FEAST->i18n('la', false, true), $catalog['StMaryMagdalene']['grade_abbr']);
+        // Literal Latin, not read back through LitGrade: this also proves a Latin /events response is Latin,
+        // where an expectation computed in the same process would agree with an English fallback.
+        self::assertSame('FESTUM', $catalog['StMaryMagdalene']['grade_lcl']);
+        self::assertSame('F', $catalog['StMaryMagdalene']['grade_abbr']);
     }
 
     public function testGeneralCatalogGradeLabelsAreConsistent(): void

@@ -128,7 +128,6 @@ enum LitGrade: int
      */
     public function i18n(string $locale, bool $html = true, bool $abbreviate = false): string
     {
-
         [
             'grade'     => $grade,
             'gradeAbbr' => $gradeAbbr,
