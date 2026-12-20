@@ -8,9 +8,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-20 12:32+0000\n"
-"PO-Revision-Date: 2026-12-19 08:01+0000\n"
+"PO-Revision-Date: 2026-12-20 14:53+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Vietnamese <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/vi/>\n"
@@ -718,6 +718,7 @@ msgid ""
 "The diocesan group %1$s does not agree with the calendars of its members: "
 "%2$s."
 msgstr ""
+"Nhóm giáo phận %1$s không khớp với lịch của các giáo phận thành viên: %2$s."
 
 #. translators: 1: id of a diocese, 2: id of a group of dioceses
 #: src/Handlers/CalendarHandler.php:841
@@ -726,6 +727,8 @@ msgid ""
 "The diocese %1$s is listed in the diocesan group %2$s, but has no calendar: "
 "it is left out of the calendar of the group."
 msgstr ""
+"Giáo phận %1$s có trong danh sách của nhóm giáo phận %2$s nhưng không có "
+"lịch: giáo phận này không được đưa vào lịch của nhóm."
 
 #. translators: 1: id of a diocese, 2: a locale, 3: id of a group of dioceses
 #: src/Handlers/CalendarHandler.php:856
@@ -734,6 +737,8 @@ msgid ""
 "The calendar of the diocese %1$s has no translation in the locale %2$s: it "
 "is left out of the calendar of the group %3$s."
 msgstr ""
+"Lịch của giáo phận %1$s không có bản dịch cho ngôn ngữ %2$s: giáo phận này "
+"không được đưa vào lịch của nhóm %3$s."
 
 #. translators: 1: Name of the diocese, 2: comma separated keys of the holy days of obligation
 #: src/Handlers/CalendarHandler.php:943
@@ -742,6 +747,7 @@ msgid ""
 "In the %1$s the holy days of obligation differ from those of the national "
 "calendar: %2$s."
 msgstr ""
+"Tại %1$s, các ngày lễ buộc khác với các ngày lễ buộc của lịch quốc gia: %2$s."
 
 #. translators: %s: id of a diocese
 #: src/Handlers/CalendarHandler.php:1026
@@ -750,6 +756,9 @@ msgid ""
 "The calendar of the diocese %s could not be calculated with its own "
 "settings, so the celebrations they move are not shown for it."
 msgstr ""
+"Không thể tính lịch của giáo phận %s theo các thiết lập riêng của giáo phận, "
+"nên các cử hành được dời theo các thiết lập ấy không được hiển thị cho giáo "
+"phận này."
 
 #: src/Handlers/CalendarHandler.php:1424
 #, php-format
@@ -1753,21 +1762,20 @@ msgid "Vigil Mass"
 msgstr "Thánh Lễ Vọng"
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2182
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
 "year %5$d."
-msgstr "%1$s '%2$s' bị thay thế bởi %3$s '%4$s' trong năm %5$d."
+msgstr "Thánh Lễ Vọng của %1$s '%2$s' trùng với %3$s '%4$s' trong năm %5$d."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2192
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "The first has precedence: it will have Vespers I and a Vigil Mass, whereas "
 "'%s' will have neither Vespers II nor an evening Mass."
 msgstr ""
-"Thánh Lễ Vọng cho %1$s '%2$s' trùng với %3$s '%4$s' trong năm %5$d. Vì Lễ "
-"trọng đầu tiên có ưu tiên, nó sẽ có Kinh Chiều I và Thánh lễ vọng, trong khi "
-"Lễ trọng cuối cùng sẽ không có Kinh Chiều II hoặc Thánh Lễ buổi tối."
+"Lễ trước được ưu tiên: lễ này sẽ có Kinh Chiều I và Thánh Lễ Vọng, còn '%s' "
+"sẽ không có Kinh Chiều II cũng không có Thánh Lễ chiều."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2197
 #, php-format
@@ -1775,6 +1783,8 @@ msgid ""
 "The last has precedence: it will keep Vespers II and the evening Mass, "
 "whereas '%s' will have neither a Vigil Mass nor Vespers I."
 msgstr ""
+"Lễ sau được ưu tiên: lễ này sẽ giữ Kinh Chiều II và Thánh Lễ chiều, còn '%s' "
+"sẽ không có Thánh Lễ Vọng cũng không có Kinh Chiều I."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2202
 #, php-format
@@ -1782,6 +1792,8 @@ msgid ""
 "The evening Mass is the Vigil Mass of '%1$s', the day of precept, whereas "
 "Vespers are Vespers II of '%2$s', which ranks higher."
 msgstr ""
+"Thánh Lễ chiều là Thánh Lễ Vọng của '%1$s', ngày lễ buộc, còn Kinh Chiều là "
+"Kinh Chiều II của '%2$s', lễ có bậc cao hơn."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2208
 #, php-format
@@ -1789,10 +1801,12 @@ msgid ""
 "Vespers are Vespers I of '%1$s', which ranks higher, whereas the evening "
 "Mass is that of '%2$s', the day of precept."
 msgstr ""
+"Kinh Chiều là Kinh Chiều I của '%1$s', lễ có bậc cao hơn, còn Thánh Lễ chiều "
+"là Thánh Lễ của '%2$s', ngày lễ buộc."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2222
 msgid "TO BE DECIDED BY THE ORDINARY"
-msgstr ""
+msgstr "DO ĐẤNG BẢN QUYỀN QUYẾT ĐỊNH"
 
 #. translators: 1: name of the celebration whose evening it is, 2: name of the celebration of the following day, 3: year
 #: src/Models/Calendar/LiturgicalEventCollection.php:2224
@@ -1804,6 +1818,11 @@ msgid ""
 "indicates the practice to follow in the diocese at the beginning of the "
 "year, departing from them if pastoral reasons call for it."
 msgstr ""
+"'%1$s' và '%2$s', ngày hôm sau, đều là ngày lễ buộc trong năm %3$d. Không có "
+"quy tắc chung nào xác định Thánh Lễ nào được cử hành vào chiều hôm đó: lịch "
+"này theo các chỉ dẫn chung nêu trên, và Đấng Bản Quyền địa phương cho biết "
+"vào đầu năm cách thực hành phải theo trong giáo phận, và có thể khác với các "
+"chỉ dẫn ấy nếu lý do mục vụ đòi hỏi."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2251
 #, php-format
