@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 21:46+0100\n"
+"POT-Creation-Date: 2026-12-20 22:07+0100\n"
 "PO-Revision-Date: 2026-12-20 13:44+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Spanish <https://translate.johnromanodorazio.com/projects/"
@@ -266,82 +266,82 @@ msgid "or from the Common of Holy Men and Women"
 msgstr "o Del Común de Santos y Santas"
 
 #. translators: liturgical rank. Keep lowercase
-#: src/Enum/LitGrade.php:139
+#: src/Enum/LitGrade.php:138
 msgid "weekday"
 msgstr "día de la semana"
 
 #. translators: liturgical rank 'WEEKDAY' in abbreviated form
-#: src/Enum/LitGrade.php:141
+#: src/Enum/LitGrade.php:140
 msgid "w"
 msgstr "ds"
 
 #. translators: liturgical rank. Keep lowercase
-#: src/Enum/LitGrade.php:146
+#: src/Enum/LitGrade.php:145
 msgid "commemoration"
 msgstr "conmemoración"
 
 #. translators: liturgical rank 'COMMEMORATION' in abbreviated form
-#: src/Enum/LitGrade.php:148
+#: src/Enum/LitGrade.php:147
 msgid "m*"
 msgstr "m*"
 
 #. translators: liturgical rank. Keep lowercase
-#: src/Enum/LitGrade.php:153
+#: src/Enum/LitGrade.php:152
 msgid "optional memorial"
 msgstr "memoria opcional"
 
 #. translators: liturgical rank 'OPTIONAL MEMORIAL' in abbreviated form
-#: src/Enum/LitGrade.php:155
+#: src/Enum/LitGrade.php:154
 msgid "m"
 msgstr "m"
 
 #. translators: liturgical rank. Keep Capitalized
-#: src/Enum/LitGrade.php:160
+#: src/Enum/LitGrade.php:159
 msgid "Memorial"
 msgstr "Memoria obligatoria"
 
 #. translators: liturgical rank 'MEMORIAL' in abbreviated form
-#: src/Enum/LitGrade.php:162
+#: src/Enum/LitGrade.php:161
 msgid "M"
 msgstr "M"
 
 #. translators: liturgical rank. Keep UPPERCASE
-#: src/Enum/LitGrade.php:167
+#: src/Enum/LitGrade.php:166
 msgid "FEAST"
 msgstr "FIESTA"
 
 #. translators: liturgical rank 'FEAST' in abbreviated form
-#: src/Enum/LitGrade.php:169
+#: src/Enum/LitGrade.php:168
 msgid "F"
 msgstr "F"
 
 #. translators: liturgical rank. Keep UPPERCASE
-#: src/Enum/LitGrade.php:174
+#: src/Enum/LitGrade.php:173
 msgid "FEAST OF THE LORD"
 msgstr "FIESTA DEL SEÑOR"
 
 #. translators: liturgical rank 'FEAST OF THE LORD' in abbreviated form
-#: src/Enum/LitGrade.php:176
+#: src/Enum/LitGrade.php:175
 msgid "F✝"
 msgstr "F✝"
 
 #. translators: liturgical rank. Keep UPPERCASE
-#: src/Enum/LitGrade.php:181
+#: src/Enum/LitGrade.php:180
 msgid "SOLEMNITY"
 msgstr "SOLEMNIDAD"
 
 #. translators: liturgical rank 'SOLEMNITY' in abbreviated form
-#: src/Enum/LitGrade.php:183
+#: src/Enum/LitGrade.php:182
 msgid "S"
 msgstr "S"
 
 #. translators: liturgical rank. Keep lowercase
-#: src/Enum/LitGrade.php:188
+#: src/Enum/LitGrade.php:187
 msgid "celebration with precedence over solemnities"
 msgstr "celebración con precedencia sobre solemnidades"
 
 #. translators: liturgical rank 'HIGHER SOLEMNITY' in abbreviated form
-#: src/Enum/LitGrade.php:190
+#: src/Enum/LitGrade.php:189
 msgid "S✝"
 msgstr "S✝"
 
