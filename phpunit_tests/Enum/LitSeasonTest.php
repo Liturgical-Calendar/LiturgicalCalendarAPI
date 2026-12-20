@@ -6,12 +6,20 @@ namespace LiturgicalCalendar\Tests\Enum;
 
 use LiturgicalCalendar\Api\Enum\LitLocale;
 use LiturgicalCalendar\Api\Enum\LitSeason;
+use LiturgicalCalendar\Tests\Support\GettextLocaleTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(LitSeason::class)]
 final class LitSeasonTest extends TestCase
 {
+    use GettextLocaleTrait;
+
+    protected function tearDown(): void
+    {
+        $this->restoreGettextLocale();
+    }
+
     public function testForEventKeyAdvent(): void
     {
         self::assertSame(LitSeason::ADVENT, LitSeason::forEventKey('Advent1'));
@@ -65,11 +73,12 @@ final class LitSeasonTest extends TestCase
 
     public function testI18nLatin(): void
     {
+        $this->useGettextLocale(LitLocale::LATIN);
         self::assertSame('Tempus Adventus', LitSeason::ADVENT->i18n(LitLocale::LATIN));
         self::assertSame('Tempus Nativitatis', LitSeason::CHRISTMAS->i18n(LitLocale::LATIN));
-        self::assertSame('Tempus Quadragesima', LitSeason::LENT->i18n(LitLocale::LATIN));
-        self::assertSame('Triduum Paschale', LitSeason::EASTER_TRIDUUM->i18n(LitLocale::LATIN));
-        self::assertSame('Tempus Paschale', LitSeason::EASTER->i18n(LitLocale::LATIN));
+        self::assertSame('Tempus Quadragesimæ', LitSeason::LENT->i18n(LitLocale::LATIN));
+        self::assertSame('Sacrum Triduum paschale', LitSeason::EASTER_TRIDUUM->i18n(LitLocale::LATIN));
+        self::assertSame('Tempus paschale', LitSeason::EASTER->i18n(LitLocale::LATIN));
         self::assertSame('Tempus per annum', LitSeason::ORDINARY_TIME->i18n(LitLocale::LATIN));
     }
 

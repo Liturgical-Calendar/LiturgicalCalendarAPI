@@ -6,12 +6,20 @@ namespace LiturgicalCalendar\Tests\Enum;
 
 use LiturgicalCalendar\Api\Enum\LitColor;
 use LiturgicalCalendar\Api\Enum\LitLocale;
+use LiturgicalCalendar\Tests\Support\GettextLocaleTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(LitColor::class)]
 final class LitColorTest extends TestCase
 {
+    use GettextLocaleTrait;
+
+    protected function tearDown(): void
+    {
+        $this->restoreGettextLocale();
+    }
+
     public function testCases(): void
     {
         self::assertSame('green', LitColor::GREEN->value);
@@ -30,11 +38,12 @@ final class LitColorTest extends TestCase
 
     public function testI18nLatin(): void
     {
+        $this->useGettextLocale(LitLocale::LATIN);
         self::assertSame('viridis', LitColor::GREEN->i18n(LitLocale::LATIN));
-        self::assertSame('purpura', LitColor::PURPLE->i18n(LitLocale::LATIN));
+        self::assertSame('violaceus', LitColor::PURPLE->i18n(LitLocale::LATIN));
         self::assertSame('albus', LitColor::WHITE->i18n(LitLocale::LATIN_PRIMARY_LANGUAGE));
         self::assertSame('ruber', LitColor::RED->i18n(LitLocale::LATIN));
-        self::assertSame('rosea', LitColor::ROSE->i18n(LitLocale::LATIN));
+        self::assertSame('rosaceus', LitColor::ROSE->i18n(LitLocale::LATIN));
     }
 
     public function testI18nNonLatinReturnsAtLeastOriginalValueWhenNoTranslation(): void
