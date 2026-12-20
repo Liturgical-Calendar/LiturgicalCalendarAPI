@@ -9,8 +9,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-20 12:32+0000\n"
-"PO-Revision-Date: 2026-12-20 13:44+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"PO-Revision-Date: 2026-12-20 14:53+0000\n"
+"Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Slovak <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/sk/>\n"
 "Language: sk\n"
@@ -1793,8 +1793,8 @@ msgid ""
 "The evening Mass is the Vigil Mass of '%1$s', the day of precept, whereas "
 "Vespers are Vespers II of '%2$s', which ranks higher."
 msgstr ""
-"Večerná omša je vigilná omša svätyne '%1$s', modlitbový deň, kým Vešpery sú "
-"Vešpery II svätyne '%2$s', ktoré majú vyššie postavenie."
+"Večerná omša je vigilná omša '%1$s', prikázaného sviatku, kým vešpery sú "
+"Vešpery II '%2$s', ktorý má vyšší stupeň."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2208
 #, php-format
@@ -1802,12 +1802,12 @@ msgid ""
 "Vespers are Vespers I of '%1$s', which ranks higher, whereas the evening "
 "Mass is that of '%2$s', the day of precept."
 msgstr ""
-"Vešpery sú Vešpery I svätyne '%1$s', ktoré majú vyššie postavenie, kým "
-"večerná omša je omša '%2$s', modlitbový deň."
+"Vešpery sú Vešpery I '%1$s', ktorý má vyšší stupeň, kým večerná omša je omša "
+"'%2$s', prikázaného sviatku."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2222
 msgid "TO BE DECIDED BY THE ORDINARY"
-msgstr "TREBA ROZHODNŤT' DIECÉZNYM ORDINIARIOM"
+msgstr "ROZHODNE ORDINÁR"
 
 #. translators: 1: name of the celebration whose evening it is, 2: name of the celebration of the following day, 3: year
 #: src/Models/Calendar/LiturgicalEventCollection.php:2224
@@ -1819,11 +1819,11 @@ msgid ""
 "indicates the practice to follow in the diocese at the beginning of the "
 "year, departing from them if pastoral reasons call for it."
 msgstr ""
-"'%1$s' a '%2$s', ďalší deň, sú obidve dni prikázané v roku %3$d. Neexistuje "
-"univerzálna norma, ktorá omša sa slávi práve v ten večerný čas: tento "
-"kalendár sa riadi všeobecnými pokynmi uvedenými vyššie a miestny ordinár "
-"určuje, akú prax sa má dodržať v diecéze na začiatku roka, odchýliac sa od "
-"nich, ak to vyžadujú pastoračné dôvody."
+"'%1$s' a '%2$s', nasledujúci deň, sú v roku %3$d oba prikázané sviatky. "
+"Nijaká všeobecná norma neurčuje, ktorá omša sa v ten večer slávi: tento "
+"kalendár sa riadi všeobecnými pokynmi uvedenými vyššie a miestny ordinár na "
+"začiatku roka určí prax, ktorú treba v diecéze dodržiavať, pričom sa od "
+"týchto pokynov môže odchýliť, ak si to vyžadujú pastoračné dôvody."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2251
 #, php-format
