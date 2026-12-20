@@ -178,8 +178,8 @@ enum LitCommon: string
             LitCommon::PRO_MONACHO => _('For a Monk'),
             /**translators: context = from the Common of Holy Men and Women: For a Nun */
             LitCommon::PRO_MONIALI => _('For a Nun'),
-            /**translators: context = from the Common of Holy Men and Women: For Religious */
-            LitCommon::PRO_RELIGIOSIS => _('For Religious'),
+            /**translators: after "From the Common of Holy Men and Women: ", as the Roman Missal in your language prints it. Its own context because the Mass for Religious shares the English, and a Missal may write the two differently (Latin and Italian lowercase this one). */
+            LitCommon::PRO_RELIGIOSIS => pgettext('Common of Holy Men and Women', 'For Religious'),
             /**translators: context = from the Common of Holy Men and Women: For Those Who Practiced Works of Mercy */
             LitCommon::PRO_IIS_QUI_OPERA_MISERICORDIAE_EXERCUERUNT => _('For Those Who Practiced Works of Mercy'),
             /**translators: context = from the Common of Holy Men and Women: For Educators */
