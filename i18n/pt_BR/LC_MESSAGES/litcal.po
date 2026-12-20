@@ -9,8 +9,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-20 12:32+0000\n"
-"PO-Revision-Date: 2026-12-20 13:44+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"PO-Revision-Date: 2026-12-20 14:53+0000\n"
+"Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Portuguese (Brazil) <https://translate.johnromanodorazio.com/"
 "projects/liturgical-calendar/liturgical-calendar-api/api-strings/pt_BR/>\n"
 "Language: pt_BR\n"
@@ -1787,8 +1787,8 @@ msgid ""
 "The first has precedence: it will have Vespers I and a Vigil Mass, whereas "
 "'%s' will have neither Vespers II nor an evening Mass."
 msgstr ""
-"A primeira tem precedência: ela terá Vésperas I e uma Missa da Vigília, "
-"enquanto '%s' não terá nem Vésperas II nem uma missa à noite."
+"A primeira tem precedência: terá as I Vésperas e a Missa da Vigília, "
+"enquanto '%s' não terá nem as II Vésperas nem a Missa vespertina."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2197
 #, php-format
@@ -1796,8 +1796,8 @@ msgid ""
 "The last has precedence: it will keep Vespers II and the evening Mass, "
 "whereas '%s' will have neither a Vigil Mass nor Vespers I."
 msgstr ""
-"A última tem precedência: ela manterá as Vésperas II e a missa à noite, "
-"enquanto '%s' não terá nem Missa da Vigília nem Vésperas I."
+"A última tem precedência: manterá as II Vésperas e a Missa vespertina, "
+"enquanto '%s' não terá nem a Missa da Vigília nem as I Vésperas."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2202
 #, php-format
@@ -1805,8 +1805,8 @@ msgid ""
 "The evening Mass is the Vigil Mass of '%1$s', the day of precept, whereas "
 "Vespers are Vespers II of '%2$s', which ranks higher."
 msgstr ""
-"A missa à noite é a Missa da Vigília de '%1$s', o dia de preceito, enquanto "
-"as Vésperas são as Vésperas II de '%2$s', que tem classificação mais alta."
+"A Missa vespertina é a Missa da Vigília de '%1$s', dia de preceito, enquanto "
+"as Vésperas são as II Vésperas de '%2$s', de grau superior."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2208
 #, php-format
@@ -1814,12 +1814,12 @@ msgid ""
 "Vespers are Vespers I of '%1$s', which ranks higher, whereas the evening "
 "Mass is that of '%2$s', the day of precept."
 msgstr ""
-"As Vésperas são Vésperas I de '%1$s', que tem classificação mais alta, "
-"enquanto a missa à noite é a daquele de '%2$s', o dia de preceito."
+"As Vésperas são as I Vésperas de '%1$s', de grau superior, enquanto a Missa "
+"vespertina é a de '%2$s', dia de preceito."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2222
 msgid "TO BE DECIDED BY THE ORDINARY"
-msgstr "A CONFIRMAR PELO ORDINÁRIO"
+msgstr "A DECIDIR PELO ORDINÁRIO"
 
 #. translators: 1: name of the celebration whose evening it is, 2: name of the celebration of the following day, 3: year
 #: src/Models/Calendar/LiturgicalEventCollection.php:2224
@@ -1831,11 +1831,11 @@ msgid ""
 "indicates the practice to follow in the diocese at the beginning of the "
 "year, departing from them if pastoral reasons call for it."
 msgstr ""
-"'%1$s' e '%2$s', o dia seguinte, são ambos de preceito no ano %3$d. Não "
-"existe uma norma universal que defina em qual Missa se celebra naquela "
-"noite: este calendário segue as indicações gerais dadas acima, e o Ordinário "
-"local indica a prática a seguir na diocese no início do ano, afastando-se "
-"delas se razões pastorais pedirem."
+"'%1$s' e '%2$s', o dia seguinte, são ambos de preceito no ano %3$d. Nenhuma "
+"norma universal define qual Missa se celebra naquela tarde: este calendário "
+"segue as indicações gerais dadas acima, e o Ordinário local indica, no "
+"início do ano, a prática a seguir na diocese, podendo afastar-se delas se "
+"razões pastorais o exigirem."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2251
 #, php-format
