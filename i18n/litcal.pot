@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 12:32+0000\n"
+"POT-Creation-Date: 2026-12-20 17:34+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,6 +16,24 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+
+#: phpunit_tests/Services/LocaleConfiguratorTest.php:104
+#: phpunit_tests/Services/LocaleConfiguratorTest.php:119
+#: phpunit_tests/Services/LocaleConfiguratorTest.php:124
+#: phpunit_tests/Services/LocaleConfiguratorTest.php:149
+#: src/Models/Calendar/LiturgicalEventCollection.php:206
+msgid "Vigil Mass"
+msgstr ""
+
+#: phpunit_tests/Services/LocaleConfiguratorTest.php:105
+msgid "No such msgid 7f3a"
+msgstr ""
+
+#. translators: context = from the Common of the Blessed Virgin Mary
+#: phpunit_tests/fixtures/latin-codeset-fresh-process.php:27
+#: src/Enum/LitCommon.php:170
+msgid "Blessed Virgin Mary"
+msgstr ""
 
 #. translators: context = liturgical color
 #: src/Enum/LitColor.php:32
@@ -60,11 +78,6 @@ msgstr ""
 #. translators: context = from the Common of the Dedication of a Church
 #: src/Enum/LitCommon.php:168
 msgid "Dedication of a Church"
-msgstr ""
-
-#. translators: context = from the Common of the Blessed Virgin Mary
-#: src/Enum/LitCommon.php:170
-msgid "Blessed Virgin Mary"
 msgstr ""
 
 #. translators: context = from the Common of Martyrs
@@ -1607,10 +1620,6 @@ msgstr ""
 #. translators: in reference to the cycle of liturgical years (A, B, C; I, II)
 #: src/Models/Calendar/LiturgicalEventCollection.php:205
 msgid "YEAR"
-msgstr ""
-
-#: src/Models/Calendar/LiturgicalEventCollection.php:206
-msgid "Vigil Mass"
 msgstr ""
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2182
