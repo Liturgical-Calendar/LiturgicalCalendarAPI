@@ -1660,8 +1660,8 @@ msgid ""
 "The %1$s '%2$s' is omitted in the year %3$d, because it falls on the %4$s "
 "'%5$s'."
 msgstr ""
-"U godini %3$d izostavlja se '%2$s' (%1$s), jer pada na isti dan kao "
-"'%5$s' (%4$s)."
+"U godini %3$d izostavlja se '%2$s' (%1$s), jer pada na isti dan kao '%5$s' "
+"(%4$s)."
 
 #. translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. New liturgical event name, 4: Requested calendar year, 5. Old date, 6. New date
 #: src/Handlers/CalendarHandler.php:6026
@@ -1702,9 +1702,9 @@ msgid ""
 "property can only express relativity to the liturgical event with key '%2$s' "
 "using keywords %3$s."
 msgstr ""
-"Nije moguće stvoriti mobilni liturgijski događaj '%1$s': svojstvo `strtotime."
-"relative_time` može izraziti samo relativnost prema liturgijskom događaju s "
-"ključem '%2$s' koristeći ključne riječi %3$s."
+"Nije moguće stvoriti mobilni liturgijski događaj '%1$s': svojstvo "
+"`strtotime.relative_time` može izraziti samo relativnost prema liturgijskom "
+"događaju s ključem '%2$s' koristeći ključne riječi %3$s."
 
 #. translators: Do not translate 'strtotime'! 1. Name of the mobile liturgical event being created, 2. Value of the 'strtotime' property
 #: src/Handlers/CalendarHandler.php:6328
