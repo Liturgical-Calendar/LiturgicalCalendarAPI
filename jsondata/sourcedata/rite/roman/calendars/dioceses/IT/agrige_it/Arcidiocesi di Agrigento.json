@@ -35,7 +35,8 @@
                 "grade": 6,
                 "common": [ "Dedication of a Church" ],
                 "day": 25,
-                "month": 10
+                "month": 10,
+                "only_where_applicable": true
             },
             "metadata": {
                 "since_year": 1970,

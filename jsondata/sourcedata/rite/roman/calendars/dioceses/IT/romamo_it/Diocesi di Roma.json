@@ -518,7 +518,8 @@
                 "common": [ "Dedication of a Church" ],
                 "day": 25,
                 "month": 10,
-                "event_key": "AnniversarioDedicazionePropriaChiesa"
+                "event_key": "AnniversarioDedicazionePropriaChiesa",
+                "only_where_applicable": true
             },
             "metadata": {
                 "since_year": 1970,

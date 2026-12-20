@@ -15802,6 +15802,38 @@
             "is_vigil_for": "romamo_it_AnniversarioDedicazionePropriaChiesa",
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Tempo Ordinario",
+            "only_where_applicable": true
+        },
+        {
+            "event_key": "OrdWeekday29Wednesday",
+            "name": "Mercoledì della Venti­novesima Settimana del Tempo Ordinario",
+            "color": [
+                "green"
+            ],
+            "color_lcl": [
+                "verde"
+            ],
+            "grade": 0,
+            "grade_lcl": "feria",
+            "grade_abbr": "f",
+            "grade_display": null,
+            "common": [],
+            "common_lcl": "",
+            "type": "mobile",
+            "date": "2023-10-25T00:00:00+00:00",
+            "year": 2023,
+            "month": 10,
+            "month_short": "ott",
+            "month_long": "ottobre",
+            "day": 25,
+            "day_of_the_week_iso8601": 3,
+            "day_of_the_week_short": "mer",
+            "day_of_the_week_long": "mercoledì",
+            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20231025#776",
+            "liturgical_year": "ANNO I",
+            "psalter_week": 1,
+            "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempo Ordinario"
         },
         {
@@ -15837,7 +15869,8 @@
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
+            "liturgical_season_lcl": "Tempo Ordinario",
+            "only_where_applicable": true
         },
         {
             "event_key": "OrdWeekday29Thursday",
@@ -17994,12 +18027,6 @@
                 "date": "2023-11-02T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
-            },
-            {
-                "event_key": "romamo_it_AnniversarioDedicazionePropriaChiesa",
-                "date": "2023-10-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
             }
         ],
         "solemnities_keys": [
@@ -18049,8 +18076,7 @@
             "StsPeterPaulAp",
             "Assumption",
             "AllSaints",
-            "AllSouls",
-            "romamo_it_AnniversarioDedicazionePropriaChiesa"
+            "AllSouls"
         ],
         "feasts_lord": [
             {
@@ -19214,12 +19240,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "OrdWeekday29Wednesday",
-                "date": "2023-10-25T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "OrdWeekday32Monday",
                 "date": "2023-11-13T00:00:00+00:00",
                 "timezone_type": 3,
@@ -19288,7 +19308,6 @@
             "OrdWeekday27Saturday",
             "SatMemBVM15",
             "OrdWeekday28Saturday",
-            "OrdWeekday29Wednesday",
             "OrdWeekday32Monday",
             "StColumban",
             "OrdWeekday33Thursday"
@@ -19494,7 +19513,6 @@
         "La feria '<i>Sabato della Venti­settesima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>San Callisto I, papa e martire</i>' nell'anno 2023.",
         "La memoria facoltativa '<i>Memoria di Santa Maria in sabato</i>' è soppiantata dalla Memoria '<i>[ Diocesi di Roma ] San Gaspare del Bufalo, presbitero</i>' nell'anno 2023.",
         "La feria '<i>Sabato della Vent­ottesima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Diocesi di Roma ] San Gaspare del Bufalo, presbitero</i>' nell'anno 2023.",
-        "La feria '<i>Mercoledì della Venti­novesima Settimana del Tempo Ordinario</i>' è soppiantata dalla SOLENNITÀ '<i>[ Diocesi di Roma ] Anniversario della Dedicazione della propria chiesa</i>' nell'anno 2023.",
         "La feria '<i>Lunedì della Trenta­duesima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Diocesi di Roma ] San Nicola I, papa</i>' nell'anno 2023.",
         "La memoria facoltativa '<i>San Colombano, abate</i>' è soppiantata dalla Memoria '<i>San Clemente I, papa e martire</i>' nell'anno 2023.",
         "La feria '<i>Giovedì della Trenta­treesima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>San Clemente I, papa e martire</i>' nell'anno 2023.",

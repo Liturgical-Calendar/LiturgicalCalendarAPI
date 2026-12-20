@@ -8574,6 +8574,42 @@
             "is_vigil_for": "socaap_it_DedicazionedellaChiesaMadrediCassinoinCassino",
             "psalter_week": 0,
             "liturgical_season": "EASTER",
+            "liturgical_season_lcl": "Pasqua",
+            "only_where_applicable": true
+        },
+        {
+            "event_key": "StBoniface",
+            "name": "San Bonifacio, vescovo e martire",
+            "color": [
+                "white",
+                "red"
+            ],
+            "color_lcl": [
+                "bianco",
+                "rosso"
+            ],
+            "grade": 3,
+            "grade_lcl": "Memoria",
+            "grade_abbr": "M",
+            "grade_display": null,
+            "common": [
+                "Martyrs:For One Martyr",
+                "Pastors:For Missionaries"
+            ],
+            "common_lcl": "Dal Comune dei Martiri: Per un martire; oppure Dal Comune dei Pastori: Per i missionari",
+            "type": "fixed",
+            "date": "2025-06-05T00:00:00+00:00",
+            "year": 2025,
+            "month": 6,
+            "month_short": "giu",
+            "month_long": "giugno",
+            "day": 5,
+            "day_of_the_week_iso8601": 4,
+            "day_of_the_week_short": "gio",
+            "day_of_the_week_long": "giovedì",
+            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20250605",
+            "psalter_week": 0,
+            "liturgical_season": "EASTER",
             "liturgical_season_lcl": "Pasqua"
         },
         {
@@ -8609,7 +8645,8 @@
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Pasqua"
+            "liturgical_season_lcl": "Pasqua",
+            "only_where_applicable": true
         },
         {
             "event_key": "EasterWeekday7Friday",
@@ -17583,12 +17620,6 @@
                 "date": "2025-11-02T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
-            },
-            {
-                "event_key": "socaap_it_DedicazionedellaChiesaMadrediCassinoinCassino",
-                "date": "2025-06-05T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
             }
         ],
         "solemnities_keys": [
@@ -17637,8 +17668,7 @@
             "StsPeterPaulAp",
             "Assumption",
             "AllSaints",
-            "AllSouls",
-            "socaap_it_DedicazionedellaChiesaMadrediCassinoinCassino"
+            "AllSouls"
         ],
         "feasts_lord": [
             {
@@ -18116,6 +18146,12 @@
                 "timezone": "UTC"
             },
             {
+                "event_key": "StBoniface",
+                "date": "2025-06-05T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "StBarnabasAp",
                 "date": "2025-06-11T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18374,6 +18410,7 @@
             "StAthanasius",
             "StPhilipNeri",
             "StsCharlesLwanga",
+            "StBoniface",
             "StBarnabasAp",
             "StAnthonyPadua",
             "StAloysiusGonzaga",
@@ -18679,12 +18716,6 @@
                 "date": "2025-05-27T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
-            },
-            {
-                "event_key": "StBoniface",
-                "date": "2025-06-05T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
             }
         ],
         "suppressed_events_keys": [
@@ -18731,8 +18762,7 @@
             "OrdWeekday16Wednesday",
             "OrdWeekday18Saturday",
             "StAugustineCanterbury",
-            "EasterWeekday6Tuesday",
-            "StBoniface"
+            "EasterWeekday6Tuesday"
         ],
         "reinstated_events": [],
         "reinstated_events_keys": [],
@@ -18935,7 +18965,6 @@
         "La feria '<i>Sabato della Diciottesima Settimana del Tempo Ordinario</i>' è soppiantata dalla FESTA '<i>Santa Teresa Benedetta della Croce, vergine e martire, patrona d'Europa</i>' nell'anno 2025.",
         "La memoria facoltativa '<i>Sant'Agostino di Canterbury, vescovo</i>' è soppiantata dalla FESTA '<i>[ Diocesi di Sora - Cassino - Aquino - Pontecorvo ] Santa Restituta</i>' nell'anno 2025.",
         "La feria '<i>Martedì della Sesta Settimana di Pasqua</i>' è soppiantata dalla FESTA '<i>[ Diocesi di Sora - Cassino - Aquino - Pontecorvo ] Santa Restituta</i>' nell'anno 2025.",
-        "La Memoria '<i>San Bonifacio, vescovo e martire</i>' è soppiantata dalla SOLENNITÀ '<i>[ Diocesi di Sora - Cassino - Aquino - Pontecorvo ] Dedicazione della Chiesa Madre di Cassino (in Cassino)</i>' nell'anno 2025.",
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the <i>celebrazione con precedenza sulle solennità</i> 'Epifania' coincides with the Domenica 'Seconda Domenica dopo Natale' in the year 2025. The first has precedence: it will have Vespers I and a Vigil Mass, whereas 'Seconda Domenica dopo Natale' will have neither Vespers II nor an evening Mass. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;\">TO BE DECIDED BY THE ORDINARY</span> 'Seconda Domenica dopo Natale' and 'Epifania', the day after, are both of precept in the year 2025. No universal norm settles which Mass is celebrated on that evening: this calendar follows the general indications given above, and the local Ordinary indicates the practice to follow in the diocese at the beginning of the year, departing from them if pastoral reasons call for it. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf\" target=\"_blank\">Notitiae 10 (1974) 222-223, n. 4</a>)"
     ]
