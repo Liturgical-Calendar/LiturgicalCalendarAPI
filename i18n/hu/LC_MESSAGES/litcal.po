@@ -7,10 +7,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-20 12:32+0000\n"
-"PO-Revision-Date: 2026-12-19 23:00+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"PO-Revision-Date: 2026-12-20 14:53+0000\n"
+"Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Hungarian <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/hu/>\n"
 "Language: hu\n"
@@ -1778,22 +1778,22 @@ msgid "Vigil Mass"
 msgstr "Vigilézis mise"
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2182
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
 "year %5$d."
-msgstr "A %1$s '%2$s'-t a %3$s '%4$s' váltja fel az %5$d. évben."
+msgstr ""
+"A(z) %1$s '%2$s' vigíliás miséje a(z) %5$d. évben egybeesik a(z) %3$s '%4$s' "
+"ünneppel."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2192
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "The first has precedence: it will have Vespers I and a Vigil Mass, whereas "
 "'%s' will have neither Vespers II nor an evening Mass."
 msgstr ""
-"A %1$s '%2$s' vigíliás miséje egybeesik a %3$s '%4$s' ünnepével az %5$d "
-"évben. Mivel az első ünnepnek van elsőbbsége, lesz neki Veszperasa I és egy "
-"vigíliás mise, míg az utolsó ünnepnek nem lesz sem Veszperasa II, sem esti "
-"mise."
+"Az elsőnek van elsőbbsége: övé lesz az I. vesperás és a vigíliás mise, míg "
+"'%s' sem II. vesperást, sem esti misét nem kap."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2197
 #, php-format
@@ -1801,6 +1801,8 @@ msgid ""
 "The last has precedence: it will keep Vespers II and the evening Mass, "
 "whereas '%s' will have neither a Vigil Mass nor Vespers I."
 msgstr ""
+"Az utóbbinak van elsőbbsége: megtartja a II. vesperást és az esti misét, míg "
+"'%s' sem vigíliás misét, sem I. vesperást nem kap."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2202
 #, php-format
@@ -1808,6 +1810,8 @@ msgid ""
 "The evening Mass is the Vigil Mass of '%1$s', the day of precept, whereas "
 "Vespers are Vespers II of '%2$s', which ranks higher."
 msgstr ""
+"Az esti mise a parancsolt ünnep, '%1$s' vigíliás miséje, a vesperás viszont "
+"a magasabb rangú '%2$s' II. vesperása."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2208
 #, php-format
@@ -1815,10 +1819,12 @@ msgid ""
 "Vespers are Vespers I of '%1$s', which ranks higher, whereas the evening "
 "Mass is that of '%2$s', the day of precept."
 msgstr ""
+"A vesperás a magasabb rangú '%1$s' I. vesperása, az esti mise viszont a "
+"parancsolt ünnep, '%2$s' miséje."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2222
 msgid "TO BE DECIDED BY THE ORDINARY"
-msgstr ""
+msgstr "AZ ORDINÁRIUS DÖNTI EL"
 
 #. translators: 1: name of the celebration whose evening it is, 2: name of the celebration of the following day, 3: year
 #: src/Models/Calendar/LiturgicalEventCollection.php:2224
@@ -1830,6 +1836,11 @@ msgid ""
 "indicates the practice to follow in the diocese at the beginning of the "
 "year, departing from them if pastoral reasons call for it."
 msgstr ""
+"'%1$s' és a következő napi '%2$s' a(z) %3$d. évben egyaránt parancsolt "
+"ünnep. Nincs egyetemes szabály arra, melyik misét kell aznap este bemutatni: "
+"ez a naptár a fenti általános útmutatást követi, a helyi ordinárius pedig az "
+"év elején megadja az egyházmegyében követendő gyakorlatot, és lelkipásztori "
+"okokból el is térhet tőle."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2251
 #, php-format
