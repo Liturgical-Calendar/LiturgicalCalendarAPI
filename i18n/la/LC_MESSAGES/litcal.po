@@ -361,7 +361,7 @@ msgstr "Pro Episcopo"
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:213
 msgid "For the Election of a Pope or a Bishop"
-msgstr "Pro Electione Papae vel Episcopi"
+msgstr "Pro eligendo Papa vel Episcopo"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:215
@@ -371,52 +371,52 @@ msgstr "Pro Concilio vel Synodo"
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:217
 msgid "For Priests"
-msgstr "Pro Sacerdotibus"
+msgstr "Pro sacerdotibus"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:219
 msgid "For the Priest Himself"
-msgstr "Pro Ipso Sacerdote"
+msgstr "Pro seipso sacerdote"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:221
 msgid "On the Anniversary of His Ordination"
-msgstr "In Anniversario Ordinationis Suae"
+msgstr "In anniversario propriæ ordinationis"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:223
 msgid "For Ministers of the Church"
-msgstr "Pro Ministris Ecclesiae"
+msgstr "Pro ministris Ecclesiæ"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:225
 msgid "For Vocations to Holy Orders"
-msgstr "Pro Vocationibus ad Ordines Sacros"
+msgstr "Pro vocationibus ad sacros Ordines"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:227
 msgid "For the Laity"
-msgstr "Pro Laicis"
+msgstr "Pro laicis"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:229
 msgid "On the Anniversaries of Marriage: On Any Anniversary"
-msgstr "In Anniversariis Matrimonii: In Quolibet Anniversario"
+msgstr "In anniversariis matrimonii: In anniversario"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:231
 msgid "On the Anniversaries of Marriage: On the Twenty-Fifth Anniversary"
-msgstr "In Anniversariis Matrimonii: In Viginti Quinto Anniversario"
+msgstr "In anniversariis matrimonii: In XXV anniversario"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:233
 msgid "On the Anniversaries of Marriage: On the Fiftieth Anniversary"
-msgstr "In Anniversariis Matrimonii: In Quinquagesimo Anniversario"
+msgstr "In anniversariis matrimonii: In L anniversario"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:235
 msgid "For the Family"
-msgstr "Pro Familia"
+msgstr "Pro familia"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:237
@@ -426,192 +426,191 @@ msgstr "Pro religiosis"
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:239
 msgid "On the Twenty-Fifth or Fiftieth Anniversary of Religious Profession"
-msgstr ""
-"In Viginti Quinto vel Quinquagesimo Anniversario Professionis Religiosae"
+msgstr "In XXV vel L anniversario professionis religiosae"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:241
 msgid "For Vocations to Religious Life"
-msgstr "Pro Vocationibus ad Vitam Religiosam"
+msgstr "Pro vocationibus ad vitam religiosam"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:243
 msgid "For Promoting Harmony"
-msgstr "Ad Harmoniam Promovendam"
+msgstr "Pro concordia fovenda"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:245
 msgid "For Reconciliation"
-msgstr "Pro Reconciliatione"
+msgstr "Pro reconciliatione"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:247
 msgid "For the Unity of Christians"
-msgstr "Pro Unitate Christianorum"
+msgstr "Pro unitate christianorum"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:249
 msgid "For the Evangelization of Peoples"
-msgstr "Pro Evangelizatione Populorum"
+msgstr "Pro evangelizatione populorum"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:251
 msgid "For Persecuted Christians"
-msgstr "Pro Christianis Persecutis"
+msgstr "Pro christianis persecutione vexatis"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:253
 msgid "For a Spiritual or Pastoral Gathering"
-msgstr "Pro Studio vel Convocatione Pastorali"
+msgstr "In conventu spirituali vel pastorali"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:255
 msgid "For the Nation or State"
-msgstr "Pro Natione vel Statu"
+msgstr "Pro patria vel civitate"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:257
 msgid "For Those in Public Office"
-msgstr "Pro Iis Qui Munera Publica Gerunt"
+msgstr "Pro rem publicam moderantibus"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:259
 msgid "For a Governing Assembly"
-msgstr "Pro Coetu Gubernativo"
+msgstr "Pro cœtu moderatorum nationum"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:261
 msgid "For the Head of State or Ruler"
-msgstr "Pro Capite Civitatis vel Rectore"
+msgstr "Pro supremo nationis moderatore vel rege"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:263
 msgid "At the Beginning of the Civil Year"
-msgstr "In Initio Anni Civilis"
+msgstr "Initio anni civilis"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:265
 msgid "For the Sanctification of Human Labor"
-msgstr "Pro Sanctificatione Laboris Humani"
+msgstr "Pro humano labore sanctificando"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:267
 msgid "At Seedtime"
-msgstr "Tempore Sementis"
+msgstr "In agris conserendis"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:269
 msgid "After the Harvest"
-msgstr "Post Messis"
+msgstr "Post collectos fructus terræ"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:271
 msgid "For the Progress of Peoples"
-msgstr "Pro Progressu Populorum"
+msgstr "Pro populorum progressione"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:273
 msgid "For the Preservation of Peace and Justice"
-msgstr "Pro Conservatione Pacis et Iustitiae"
+msgstr "Pro pace et iustitia servanda"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:275
 msgid "In Time of War or Civil Disturbance"
-msgstr "Tempore Belli aut Perturbationis Civilis"
+msgstr "Tempore belli vel eversionis"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:277
 msgid "For Refugees and Exiles"
-msgstr "Pro Fugitivis et Exulibus"
+msgstr "Pro profugis et exsulibus"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:279
 msgid "In Time of Famine or for Those Suffering Hunger"
-msgstr "Tempore Famis vel Pro Egenis Fame Laborantibus"
+msgstr "Tempore famis, vel pro fame laborantibus"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:281
 msgid "In Time of Earthquake"
-msgstr "Tempore Terraemotus"
+msgstr "Tempore terræmotus"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:283
 msgid "For Rain"
-msgstr "Pro Pluvia"
+msgstr "Ad petendam pluviam"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:285
 msgid "For Fine Weather"
-msgstr "Pro Tempore Sereno"
+msgstr "Ad postulandam aeris serenitatem"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:287
 msgid "For an End to Storms"
-msgstr "Pro Fine Tempestatum"
+msgstr "Ad repellendas tempestates"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:289
 msgid "For the Forgiveness of Sins"
-msgstr "Pro Remissione Peccatorum"
+msgstr "Pro remissione peccatorum"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:291
 msgid "For Chastity"
-msgstr "Pro Castitate"
+msgstr "Ad postulandam continentiam"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:293
 msgid "For Charity"
-msgstr "Pro Caritate"
+msgstr "Ad postulandam caritatem"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:295
 msgid "For Relatives and Friends"
-msgstr "Pro Cognatis et Amicis"
+msgstr "Pro familiaribus et amicis"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:297
 msgid "For Our Oppressors"
-msgstr "Pro Persecutoribus Nostris"
+msgstr "Pro affligentibus nos"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:299
 msgid "For Those Held in Captivity"
-msgstr "Pro Detentis"
+msgstr "Pro captivitate detentis"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:301
 msgid "For Those in Prison"
-msgstr "Pro His Qui in Carcere Sunt"
+msgstr "Pro detentis in carcere"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:303
 msgid "For the Sick"
-msgstr "Pro Infirmis"
+msgstr "Pro infirmis"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:305
 msgid "For the Dying"
-msgstr "Pro Moriens"
+msgstr "Pro morientibus"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:307
 msgid "For the Grace of a Happy Death"
-msgstr "Pro Gratia Felicis Mortis"
+msgstr "Ad postulandam gratiam bene moriendi"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:309
 msgid "In Any Need"
-msgstr "In Quacumque Necessitate"
+msgstr "In quacumque necessitate"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:311
 msgid "For Giving Thanks to God"
-msgstr "Ad Gratias Deo Agendas"
+msgstr "Pro gratiis Deo reddendis"
 
 #: src/Enum/LitMassVariousNeeds.php:328
 msgid "Masses and Prayers for Various Needs and Occasions"
-msgstr "Missae et Precationes pro Variis Necessitatibus et Occasionibus"
+msgstr "MISSÆ ET ORATIONES PRO VARIIS NECESSITATIBUS VEL AD DIVERSA"
 
 #. translators: context = liturgical season
 #: src/Enum/LitSeason.php:161

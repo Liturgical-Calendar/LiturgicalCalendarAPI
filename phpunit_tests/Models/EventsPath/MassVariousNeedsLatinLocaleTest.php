@@ -11,12 +11,15 @@ use LiturgicalCalendar\Api\Enum\LitLocale;
 use LiturgicalCalendar\Api\Enum\LitMassVariousNeeds;
 use LiturgicalCalendar\Api\Models\EventsPath\LiturgicalEventAbstract;
 use LiturgicalCalendar\Api\Models\EventsPath\LiturgicalEventFixed;
+use LiturgicalCalendar\Tests\Support\GettextLocaleTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Guards the Latin branch of the Masses for Various Needs commons in the /events
- * models (#749).
+ * Guards the Latin of the Masses for Various Needs commons in the /events models (#749).
+ * The Latin comes from the Latin catalogue, so each Latin test sets gettext up as a Latin
+ * request does; the model locale must still be the primary-language form for the model to
+ * render the commons at all.
  *
  * Unlike LitCommons::fullTranslate() and LitGrade::i18n() — which accept either
  * Latin form via in_array($locale, [LitLocale::LATIN, LitLocale::LATIN_PRIMARY_LANGUAGE])
@@ -32,8 +35,11 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(LiturgicalEventAbstract::class)]
 final class MassVariousNeedsLatinLocaleTest extends TestCase
 {
+    use GettextLocaleTrait;
+
     protected function tearDown(): void
     {
+        $this->restoreGettextLocale();
         // The model locale is process-global static state; restore the class default.
         LiturgicalEventAbstract::setLocale(LitLocale::LATIN_PRIMARY_LANGUAGE);
         parent::tearDown();
@@ -63,6 +69,7 @@ final class MassVariousNeedsLatinLocaleTest extends TestCase
     public function testSingleMassVariousNeedsCommonRendersInLatin(): void
     {
         LiturgicalEventAbstract::setLocale(LitLocale::LATIN_PRIMARY_LANGUAGE);
+        $this->useGettextLocale(LitLocale::LATIN);
 
         self::assertSame(
             'MISSÆ ET ORATIONES PRO VARIIS NECESSITATIBUS VEL AD DIVERSA: Pro Papa',
@@ -73,6 +80,7 @@ final class MassVariousNeedsLatinLocaleTest extends TestCase
     public function testMultipleMassVariousNeedsCommonsAreJoinedWithTheLatinGlue(): void
     {
         LiturgicalEventAbstract::setLocale(LitLocale::LATIN_PRIMARY_LANGUAGE);
+        $this->useGettextLocale(LitLocale::LATIN);
 
         $commonLcl = $this->commonLclFor([LitMassVariousNeeds::PRO_PAPA, LitMassVariousNeeds::PRO_ECCLESIA]);
 
@@ -90,6 +98,7 @@ final class MassVariousNeedsLatinLocaleTest extends TestCase
     public function testNonLatinLocaleDoesNotTakeTheLatinBranch(): void
     {
         LiturgicalEventAbstract::setLocale('en_US');
+        $this->useGettextLocale('en_US');
 
         $commonLcl = $this->commonLclFor(LitMassVariousNeeds::PRO_PAPA);
 

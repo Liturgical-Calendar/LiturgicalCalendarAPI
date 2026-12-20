@@ -50,8 +50,8 @@ trait DerivesLiturgicalFieldsTrait
      * is computed from: before #872 the `/calendar` model's constructor used this while
      * `LiturgicalEventCollection` re-derived from `CalendarParams->Locale`, which is the
      * un-normalized REQUEST locale (`la_VA` where this holds `la`, `it` where this holds `it_IT`).
-     * Those agree today only because the localization helpers branch on `LitLocale::isLatin()` and
-     * otherwise defer to process-global gettext — an accident, not a guarantee.
+     * Those agree today only because the localization helpers defer to process-global gettext,
+     * Latin included — an accident, not a guarantee.
      */
     protected static string $locale = LitLocale::LATIN_PRIMARY_LANGUAGE;
 
@@ -162,13 +162,13 @@ trait DerivesLiturgicalFieldsTrait
             /** @var LitMassVariousNeeds[] $common */
             $commonsLcl = array_map(
                 function (LitMassVariousNeeds $item): string {
-                    return $item->fullTranslate(LitLocale::isLatin(self::$locale));
+                    return $item->fullTranslate();
                 },
                 $common
             );
 
             /**translators: when there are multiple possible commons, this will be the glue "[; or] From the Common of..." */
-            $or               = LitLocale::isLatin(self::$locale) ? 'vel' : _('or');
+            $or               = _('or');
             $this->common_lcl = implode('; ' . $or . ' ', $commonsLcl);
             return;
         }
