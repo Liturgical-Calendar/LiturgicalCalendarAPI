@@ -9,9 +9,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-20 12:32+0000\n"
-"PO-Revision-Date: 2026-12-19 22:59+0000\n"
+"PO-Revision-Date: 2026-12-20 13:44+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Dutch <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/nl/>\n"
@@ -1794,22 +1794,22 @@ msgid "Vigil Mass"
 msgstr "Vigiliemis"
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2182
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
 "year %5$d."
-msgstr "De %1$s '%2$s' wordt in het jaar %5$d vervangen door de %3$s '%4$s'."
+msgstr ""
+"De vigiliemis voor de %1$s '%2$s' valt samen met de %3$s '%4$s' in het jaar "
+"%5$d."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2192
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "The first has precedence: it will have Vespers I and a Vigil Mass, whereas "
 "'%s' will have neither Vespers II nor an evening Mass."
 msgstr ""
-"De vigiliemis van de %1$s '%2$s' valt samen met de %3$s '%4$s' in het jaar "
-"%5$d. Omdat het eerste hoogfeest voorrang heeft, heeft het een avondgebed op "
-"de vooravond en een vigiliemis, terwijl het tweede hoogfeest geen avondgebed "
-"of een avondmis heeft."
+"De eerste heeft voorrang: die heeft het avondgebed I en een vigiliemis, "
+"terwijl '%s' noch het avondgebed II noch een avondmis heeft."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2197
 #, php-format
@@ -1817,6 +1817,8 @@ msgid ""
 "The last has precedence: it will keep Vespers II and the evening Mass, "
 "whereas '%s' will have neither a Vigil Mass nor Vespers I."
 msgstr ""
+"De laatste heeft voorrang: die houdt het avondgebed II en de avondmis, "
+"terwijl '%s' noch een vigiliemis noch het avondgebed I heeft."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2202
 #, php-format
@@ -1824,6 +1826,8 @@ msgid ""
 "The evening Mass is the Vigil Mass of '%1$s', the day of precept, whereas "
 "Vespers are Vespers II of '%2$s', which ranks higher."
 msgstr ""
+"De avondmis is de vigiliemis van '%1$s', de dag van het kerkelijk gebod, "
+"terwijl het avondgebed het avondgebed II is van '%2$s', dat hoger in rang is."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2208
 #, php-format
@@ -1831,10 +1835,12 @@ msgid ""
 "Vespers are Vespers I of '%1$s', which ranks higher, whereas the evening "
 "Mass is that of '%2$s', the day of precept."
 msgstr ""
+"Het avondgebed is het avondgebed I van '%1$s', dat hoger in rang is, terwijl "
+"de avondmis die is van '%2$s', de dag van het kerkelijk gebod."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2222
 msgid "TO BE DECIDED BY THE ORDINARY"
-msgstr ""
+msgstr "NOG TE BEPALEN DOOR DE DIOCESAAN/ORDINARIS"
 
 #. translators: 1: name of the celebration whose evening it is, 2: name of the celebration of the following day, 3: year
 #: src/Models/Calendar/LiturgicalEventCollection.php:2224
@@ -1846,6 +1852,12 @@ msgid ""
 "indicates the practice to follow in the diocese at the beginning of the "
 "year, departing from them if pastoral reasons call for it."
 msgstr ""
+"'%1$s' en '%2$s', de dag erna, zijn allebei dagen van het kerkelijk gebod in "
+"het jaar %3$d. Er bestaat geen universele regel die vastlegt welke mis op "
+"die avond wordt gevierd: deze kalender volgt de algemene richtlijnen die "
+"hierboven zijn gegeven, en de plaatselijke Ordinarius geeft aan welke "
+"praktijk in het bisdom moet worden gevolgd aan het begin van het jaar, met "
+"afwijkingen daarvan als pastorale redenen daartoe nopen."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2251
 #, php-format
