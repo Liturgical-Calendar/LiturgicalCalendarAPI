@@ -12,7 +12,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-20 12:32+0000\n"
 "PO-Revision-Date: 2026-12-20 13:44+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Italian <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/it/>\n"
 "Language: it\n"
@@ -1820,7 +1820,7 @@ msgid ""
 "Vespers are Vespers II of '%2$s', which ranks higher."
 msgstr ""
 "La Messa serale è la Messa nella vigilia di '%1$s', il giorno di precetto, "
-"mentre i Vespri sono i Secondi Vespri di '%2$s', che hanno la precedenza."
+"mentre i Vespri sono i Secondi Vespri di '%2$s', che è di grado superiore."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2208
 #, php-format
@@ -1828,12 +1828,12 @@ msgid ""
 "Vespers are Vespers I of '%1$s', which ranks higher, whereas the evening "
 "Mass is that of '%2$s', the day of precept."
 msgstr ""
-"I Vespri sono i Primi Vespri di '%1$s', che hanno la precedenza, mentre la "
+"I Vespri sono i Primi Vespri di '%1$s', che è di grado superiore, mentre la "
 "Messa serale è quella di '%2$s', il giorno di precetto."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2222
 msgid "TO BE DECIDED BY THE ORDINARY"
-msgstr "DA DEFINIRSI DA PARTE DELL'AUTORITÀ COMPETENTE"
+msgstr "DA DECIDERE DA PARTE DELL'ORDINARIO"
 
 #. translators: 1: name of the celebration whose evening it is, 2: name of the celebration of the following day, 3: year
 #: src/Models/Calendar/LiturgicalEventCollection.php:2224
@@ -1846,9 +1846,9 @@ msgid ""
 "year, departing from them if pastoral reasons call for it."
 msgstr ""
 "'%1$s' e '%2$s', il giorno dopo, sono entrambi giorni di precetto nell'anno "
-"%3$d. Nessuna norma universale stabilisce quale Messa si celebri in quella "
-"sera: questo calendario segue le indicazioni generali fornite sopra, e il "
-"rispettivo Ordinario indica la prassi da seguire nella diocesi all'inizio "
+"%3$d. Nessuna norma universale stabilisce quale Messa si celebri quella "
+"sera: questo calendario segue le indicazioni generali fornite sopra, e "
+"l'Ordinario del luogo indica la prassi da seguire nella diocesi all'inizio "
 "dell'anno, discostandosene se ragioni pastorali lo richiedono."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2251
