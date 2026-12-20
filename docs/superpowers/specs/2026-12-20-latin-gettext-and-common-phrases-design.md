@@ -43,7 +43,8 @@ left empty, and that the Latin special cases in the code shrink to what is genui
 
 - A Latin response that silently turns English where it used to be Latin. Every Latin string that a removed branch
   used to produce must be present in `la/litcal.po` before the branch goes, and the golden masters must show the same
-  Latin text.
+  Latin text, except where the PR corrects a value to the printed source: each such change is listed in the PR with
+  its source, and the golden masters show exactly those changes and no others.
 - Weblate and the repository's `.po` files diverging, or a PR's `.po` edits being overwritten by a Weblate push.
 
 ## Approaches considered
