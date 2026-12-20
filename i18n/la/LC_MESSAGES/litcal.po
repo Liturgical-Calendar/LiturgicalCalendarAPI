@@ -701,7 +701,7 @@ msgstr "Hebdomadæ %s Quadragesimæ"
 #: src/FerialEventNameGenerator.php:447
 #, php-format
 msgid "%s within the Octave of Easter"
-msgstr "%s infra octavam Paschæ"
+msgstr "%s infra Octavam Paschæ"
 
 #. translators: %s is an ordinal number (2nd, 3rd, etc.)
 #: src/FerialEventNameGenerator.php:463 src/Handlers/CalendarHandler.php:4253
@@ -720,7 +720,7 @@ msgstr "Hebdomadæ %s per annum"
 #: src/FerialEventNameGenerator.php:498
 #, php-format
 msgid "%s of Holy Week"
-msgstr "%s Hebdomadæ sanctæ"
+msgstr "%s Hebdomadæ Sanctæ"
 
 #: src/Handlers/CalendarHandler.php:712
 #, php-format

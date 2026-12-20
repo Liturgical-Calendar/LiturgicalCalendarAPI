@@ -62,60 +62,6 @@ class FerialEventNameGenerator
     ];
 
     /**
-     * Latin ordinal forms for week numbers (genitive case).
-     */
-    private const array LATIN_ORDINALS_GENITIVE = [
-        1  => 'Primæ',
-        2  => 'Secundæ',
-        3  => 'Tertiæ',
-        4  => 'Quartæ',
-        5  => 'Quintæ',
-        6  => 'Sextæ',
-        7  => 'Septimæ',
-        8  => 'Octavæ',
-        9  => 'Nonæ',
-        10 => 'Decimæ',
-        11 => 'Undecimæ',
-        12 => 'Duodecimæ',
-        13 => 'Decimæ Tertiæ',
-        14 => 'Decimæ Quartæ',
-        15 => 'Decimæ Quintæ',
-        16 => 'Decimæ Sextæ',
-        17 => 'Decimæ Septimæ',
-        18 => 'Decimæ Octavæ',
-        19 => 'Decimæ Nonæ',
-        20 => 'Vigesimæ',
-        21 => 'Vigesimæ Primæ',
-        22 => 'Vigesimæ Secundæ',
-        23 => 'Vigesimæ Tertiæ',
-        24 => 'Vigesimæ Quartæ',
-        25 => 'Vigesimæ Quintæ',
-        26 => 'Vigesimæ Sextæ',
-        27 => 'Vigesimæ Septimæ',
-        28 => 'Vigesimæ Octavæ',
-        29 => 'Vigesimæ Nonæ',
-        30 => 'Trigesimæ',
-        31 => 'Trigesimæ Primæ',
-        32 => 'Trigesimæ Secundæ',
-        33 => 'Trigesimæ Tertiæ',
-        34 => 'Trigesimæ Quartæ',
-    ];
-
-    /**
-     * Latin ordinal forms for day numbers.
-     */
-    private const array LATIN_ORDINALS_DAY = [
-        1 => 'Prima',
-        2 => 'Secunda',
-        3 => 'Tertia',
-        4 => 'Quarta',
-        5 => 'Quinta',
-        6 => 'Sexta',
-        7 => 'Septima',
-        8 => 'Octava',
-    ];
-
-    /**
      * Create a new FerialEventNameGenerator instance.
      *
      * @param string $locale The locale to use for name generation
@@ -292,7 +238,7 @@ class FerialEventNameGenerator
     private function getLocalizedOrdinal(int $weekNumber): string
     {
         if ($this->primaryLanguage === 'la') {
-            return self::LATIN_ORDINALS_GENITIVE[$weekNumber] ?? (string) $weekNumber;
+            return Utilities::ucfirst(LatinUtils::LATIN_ORDINAL_FEM_GEN[$weekNumber] ?? (string) $weekNumber);
         }
 
         $formatted = $this->ordinalFormatter->format($weekNumber);
@@ -320,10 +266,6 @@ class FerialEventNameGenerator
         $dayName = $this->getLocalizedDayName($day);
         $ordinal = $this->getLocalizedOrdinal($week);
 
-        if ($this->primaryLanguage === 'la') {
-            return sprintf('%s Hebdomadæ %s Adventus', $dayName, $ordinal);
-        }
-
         /**translators: %s is an ordinal number (1st, 2nd, 3rd) */
         $weekPhrase = sprintf(_('of the %s Week of Advent'), $ordinal);
         return $dayName . ' ' . $weekPhrase;
@@ -336,12 +278,10 @@ class FerialEventNameGenerator
     {
         // Calculate which day of the octave (Dec 25 = day 1)
         $octaveDay = $dayOfMonth - 24;
-        $ordinal   = $this->getLocalizedOrdinal($octaveDay);
-
-        if ($this->primaryLanguage === 'la') {
-            $latinOrdinal = self::LATIN_ORDINALS_DAY[$octaveDay] ?? $ordinal;
-            return sprintf('Dies %s infra Octavam Nativitatis', $latinOrdinal);
-        }
+        // "Dies" is masculine: the Latin day ordinal is the masculine nominative, as in CalendarHandler.
+        $ordinal = $this->primaryLanguage === 'la'
+            ? Utilities::ucfirst(LatinUtils::LATIN_ORDINAL[$octaveDay] ?? (string) $octaveDay)
+            : $this->getLocalizedOrdinal($octaveDay);
 
         /**translators: %s is an ordinal number (2nd, 3rd, etc.) - Day of Christmas Octave */
         return sprintf(_('%s Day of the Octave of Christmas'), $ordinal);
@@ -373,10 +313,6 @@ class FerialEventNameGenerator
         $fullDay = self::DAY_ABBREV_MAP[$day] ?? $day;
         $dayName = $this->getLocalizedDayName($fullDay);
 
-        if ($this->primaryLanguage === 'la') {
-            return sprintf('%s post Epiphaniam', $dayName);
-        }
-
         /**translators: %s is a day of the week - for days after Epiphany */
         return sprintf(_('%s after Epiphany'), $dayName);
     }
@@ -405,10 +341,6 @@ class FerialEventNameGenerator
     {
         $dayName = $this->getLocalizedDayName($day);
 
-        if ($this->primaryLanguage === 'la') {
-            return sprintf('%s post Feria IV Cinerum', $dayName);
-        }
-
         /**translators: Day after Ash Wednesday pattern */
         $postStr = _('after Ash Wednesday');
         return $dayName . ' ' . $postStr;
@@ -421,10 +353,6 @@ class FerialEventNameGenerator
     {
         $dayName = $this->getLocalizedDayName($day);
         $ordinal = $this->getLocalizedOrdinal($week);
-
-        if ($this->primaryLanguage === 'la') {
-            return sprintf('%s Hebdomadæ %s Quadragesimæ', $dayName, $ordinal);
-        }
 
         /**translators: %s is an ordinal number (1st, 2nd, 3rd) */
         $weekPhrase = sprintf(_('of the %s Week of Lent'), $ordinal);
@@ -439,10 +367,6 @@ class FerialEventNameGenerator
         $fullDay = self::DAY_ABBREV_MAP[$dayAbbrev] ?? $dayAbbrev;
         $dayName = $this->getLocalizedDayName($fullDay);
 
-        if ($this->primaryLanguage === 'la') {
-            return sprintf('%s infra Octavam Paschæ', $dayName);
-        }
-
         /**translators: %s is a day of the week - Easter Octave pattern */
         return sprintf(_('%s within the Octave of Easter'), $dayName);
     }
@@ -454,10 +378,6 @@ class FerialEventNameGenerator
     {
         $dayName = $this->getLocalizedDayName($day);
         $ordinal = $this->getLocalizedOrdinal($week);
-
-        if ($this->primaryLanguage === 'la') {
-            return sprintf('%s Hebdomadæ %s Temporis Paschali', $dayName, $ordinal);
-        }
 
         /**translators: %s is an ordinal number (2nd, 3rd, etc.) */
         $weekPhrase = sprintf(_('of the %s Week of Easter'), $ordinal);
@@ -472,11 +392,6 @@ class FerialEventNameGenerator
         $dayName = $this->getLocalizedDayName($day);
         $ordinal = $this->getLocalizedOrdinal($week);
 
-        if ($this->primaryLanguage === 'la') {
-            // "Tempus per annum" is the liturgically correct Latin for "Ordinary Time"
-            return sprintf('%s Hebdomadæ %s Temporis per annum', $dayName, $ordinal);
-        }
-
         /**translators: %s is an ordinal number (1st, 2nd, etc.) */
         $weekPhrase = sprintf(_('of the %s Week of Ordinary Time'), $ordinal);
         return $dayName . ' ' . $weekPhrase;
@@ -489,10 +404,6 @@ class FerialEventNameGenerator
     {
         $fullDay = self::DAY_ABBREV_MAP[$dayAbbrev] ?? $dayAbbrev;
         $dayName = $this->getLocalizedDayName($fullDay);
-
-        if ($this->primaryLanguage === 'la') {
-            return sprintf('%s Hebdomadæ Sanctæ', $dayName);
-        }
 
         /**translators: %s is a day of the week - Holy Week pattern */
         return sprintf(_('%s of Holy Week'), $dayName);
