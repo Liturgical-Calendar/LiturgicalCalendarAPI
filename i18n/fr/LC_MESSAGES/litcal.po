@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 23:02+0000\n"
+"POT-Creation-Date: 2026-12-20 12:32+0000\n"
 "PO-Revision-Date: 2026-12-19 22:59+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: French <https://translate.johnromanodorazio.com/projects/"
@@ -921,7 +921,7 @@ msgstr "samedi précédant le dimanche des Rameaux"
 #: src/Handlers/CalendarHandler.php:3249 src/Handlers/CalendarHandler.php:3597
 #: src/Handlers/CalendarHandler.php:4139 src/Handlers/CalendarHandler.php:4155
 #: src/Handlers/CalendarHandler.php:4173 src/Handlers/CalendarHandler.php:4212
-#: src/Models/Calendar/LiturgicalEventCollection.php:2080
+#: src/Models/Calendar/LiturgicalEventCollection.php:2257
 #: src/Models/Decrees/DecreeEventMetadata.php:75
 #: src/Models/RegionalData/NationalData/LitCalItemMakePatronMetadata.php:54
 msgid ""
@@ -1786,15 +1786,69 @@ msgid "or"
 msgstr "ou"
 
 #. translators: in reference to the cycle of liturgical years (A, B, C; I, II)
-#: src/Models/Calendar/LiturgicalEventCollection.php:181
+#: src/Models/Calendar/LiturgicalEventCollection.php:205
 msgid "YEAR"
 msgstr "ANNÉE"
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:182
+#: src/Models/Calendar/LiturgicalEventCollection.php:206
 msgid "Vigil Mass"
 msgstr "Messe de la Veille"
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2074
+#: src/Models/Calendar/LiturgicalEventCollection.php:2182
+#, fuzzy, php-format
+msgid ""
+"The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
+"year %5$d."
+msgstr "Le %1$s '%2$s' est supplanté par le %3$s '%4$s' en l'année %5$d."
+
+#: src/Models/Calendar/LiturgicalEventCollection.php:2192
+#, fuzzy, php-format
+msgid ""
+"The first has precedence: it will have Vespers I and a Vigil Mass, whereas "
+"'%s' will have neither Vespers II nor an evening Mass."
+msgstr ""
+"La messe de vigile pour le %1$s '%2$s' coïncide avec le %3$s '%4$s' en "
+"l'année %5$d. Puisque la première solennité a la préséance, elle aura les "
+"Vêpres I et une messe de vigile, tandis que la dernière solennité n'aura ni "
+"Vêpres II ni messe du soir."
+
+#: src/Models/Calendar/LiturgicalEventCollection.php:2197
+#, php-format
+msgid ""
+"The last has precedence: it will keep Vespers II and the evening Mass, "
+"whereas '%s' will have neither a Vigil Mass nor Vespers I."
+msgstr ""
+
+#: src/Models/Calendar/LiturgicalEventCollection.php:2202
+#, php-format
+msgid ""
+"The evening Mass is the Vigil Mass of '%1$s', the day of precept, whereas "
+"Vespers are Vespers II of '%2$s', which ranks higher."
+msgstr ""
+
+#: src/Models/Calendar/LiturgicalEventCollection.php:2208
+#, php-format
+msgid ""
+"Vespers are Vespers I of '%1$s', which ranks higher, whereas the evening "
+"Mass is that of '%2$s', the day of precept."
+msgstr ""
+
+#: src/Models/Calendar/LiturgicalEventCollection.php:2222
+msgid "TO BE DECIDED BY THE ORDINARY"
+msgstr ""
+
+#. translators: 1: name of the celebration whose evening it is, 2: name of the celebration of the following day, 3: year
+#: src/Models/Calendar/LiturgicalEventCollection.php:2224
+#, php-format
+msgid ""
+"'%1$s' and '%2$s', the day after, are both of precept in the year %3$d. No "
+"universal norm settles which Mass is celebrated on that evening: this "
+"calendar follows the general indications given above, and the local Ordinary "
+"indicates the practice to follow in the diocese at the beginning of the "
+"year, departing from them if pastoral reasons call for it."
+msgstr ""
+
+#: src/Models/Calendar/LiturgicalEventCollection.php:2251
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1805,21 +1859,7 @@ msgstr ""
 "l'année %5$d. Selon %6$s, le premier a la préséance, donc la Messe de la "
 "Veillée est confirmée ainsi que les I Vêpres."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2089
-#, php-format
-msgid ""
-"The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
-"year %5$d. Since the first Solemnity has precedence, it will have Vespers I "
-"and a vigil Mass, whereas the last Solemnity will not have either Vespers II "
-"or an evening Mass."
-msgstr ""
-"La messe de vigile pour le %1$s '%2$s' coïncide avec le %3$s '%4$s' en "
-"l'année %5$d. Puisque la première solennité a la préséance, elle aura les "
-"Vêpres I et une messe de vigile, tandis que la dernière solennité n'aura ni "
-"Vêpres II ni messe du soir."
-
-#: src/Models/Calendar/LiturgicalEventCollection.php:2099
-#: src/Models/Calendar/LiturgicalEventCollection.php:2233
+#: src/Models/Calendar/LiturgicalEventCollection.php:2418
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1832,21 +1872,20 @@ msgstr ""
 "les Vêpres II et une messe du soir, tandis que la première Solennité n'aura "
 "pas de Messe de la Veillée ni de Vêpres I."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2262
-#, php-format
-msgid ""
-"The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
-"year %5$d. We should ask the Dicastery for Divine Worship and the Discipline "
-"of the Sacraments what to do about this!"
-msgstr ""
-"La messe de vigile pour le %1$s '%2$s' coïncide avec le %3$s '%4$s' en "
-"l'année %5$d. Nous devrions demander au Dicastère pour le Culte Divin et la "
-"Discipline des Sacrements quoi faire à ce sujet !"
-
 #. translators: as instituted on the day of the canonization of St Faustina Kowalska by Pope John Paul II in the year 2000
 #: src/Models/Calendar/Temporale/RomanTemporale.php:202
 msgid "Divine Mercy Sunday"
 msgstr "Dimanche de la divine Miséricorde"
+
+#, php-format
+#~ msgid ""
+#~ "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
+#~ "year %5$d. We should ask the Dicastery for Divine Worship and the "
+#~ "Discipline of the Sacraments what to do about this!"
+#~ msgstr ""
+#~ "La messe de vigile pour le %1$s '%2$s' coïncide avec le %3$s '%4$s' en "
+#~ "l'année %5$d. Nous devrions demander au Dicastère pour le Culte Divin et "
+#~ "la Discipline des Sacrements quoi faire à ce sujet !"
 
 #, php-format
 #~ msgid ""
