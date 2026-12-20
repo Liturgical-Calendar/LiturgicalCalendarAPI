@@ -22,16 +22,21 @@ trait GettextLocaleTrait
     private ?string $gettextSavedApiFilePath    = null;
     private string $gettextSavedPrimaryLanguage = LitLocale::LATIN_PRIMARY_LANGUAGE;
     private string $gettextSavedRuntimeLocale   = 'en_US';
+    private string|false $gettextSavedDirectory = false;
+    private string|false $gettextSavedCodeset   = false;
     private bool $gettextSaved                  = false;
 
     private function useGettextLocale(string $locale): void
     {
         if (false === $this->gettextSaved) {
-            $this->gettextSavedApiFilePath     = isset(Router::$apiFilePath) ? Router::$apiFilePath : null;
-            $this->gettextSavedLanguage        = getenv('LANGUAGE');
-            $this->gettextSavedLocale          = setlocale(LC_ALL, '0');
-            $this->gettextSavedIcuDefault      = \Locale::getDefault();
-            $this->gettextSavedTextDomain      = textdomain(null);
+            $this->gettextSavedApiFilePath = isset(Router::$apiFilePath) ? Router::$apiFilePath : null;
+            $this->gettextSavedLanguage    = getenv('LANGUAGE');
+            $this->gettextSavedLocale      = setlocale(LC_ALL, '0');
+            $this->gettextSavedIcuDefault  = \Locale::getDefault();
+            $this->gettextSavedTextDomain  = textdomain(null);
+            // pgettext() reads the `litcal` domain by name, so its bindings are saved as well as the active domain.
+            $this->gettextSavedDirectory       = bindtextdomain('litcal', null);
+            $this->gettextSavedCodeset         = bind_textdomain_codeset('litcal', null);
             $this->gettextSavedPrimaryLanguage = LitLocale::$PRIMARY_LANGUAGE;
             $this->gettextSavedRuntimeLocale   = LitLocale::$RUNTIME_LOCALE;
             $this->gettextSaved                = true;
@@ -62,6 +67,12 @@ trait GettextLocaleTrait
             putenv('LANGUAGE=' . $this->gettextSavedLanguage);
         }
         textdomain($this->gettextSavedTextDomain);
+        if ($this->gettextSavedDirectory !== false) {
+            bindtextdomain('litcal', $this->gettextSavedDirectory);
+        }
+        if ($this->gettextSavedCodeset !== false) {
+            bind_textdomain_codeset('litcal', $this->gettextSavedCodeset);
+        }
         \Locale::setDefault($this->gettextSavedIcuDefault);
         LitLocale::$PRIMARY_LANGUAGE = $this->gettextSavedPrimaryLanguage;
         LitLocale::$RUNTIME_LOCALE   = $this->gettextSavedRuntimeLocale;
