@@ -37,6 +37,14 @@ final class LocaleConfigurator
      */
     public const LATIN_MESSAGES_LOCALES = ['en_US.UTF-8', 'en_US.utf8', 'en_GB.UTF-8', 'en_GB.utf8'];
 
+    /**
+     * The candidates actually tried: {@see self::LATIN_MESSAGES_LOCALES}, read through a property so that a test can
+     * name locales no system installs, the one portable way to exercise the fallback.
+     *
+     * @var list<string>
+     */
+    private static array $latinMessagesLocales = self::LATIN_MESSAGES_LOCALES;
+
     private static bool $latinFallbackWarned = false;
 
     /**
@@ -127,7 +135,7 @@ final class LocaleConfigurator
         setlocale(LC_ALL, 'C');
         \Locale::setDefault(LitLocale::LATIN_PRIMARY_LANGUAGE);
 
-        if (setlocale(LC_MESSAGES, self::LATIN_MESSAGES_LOCALES) !== false) {
+        if (setlocale(LC_MESSAGES, self::$latinMessagesLocales) !== false) {
             putenv('LANGUAGE=' . LitLocale::LATIN_PRIMARY_LANGUAGE);
             return;
         }
@@ -136,7 +144,7 @@ final class LocaleConfigurator
         if (self::$latinFallbackWarned === false) {
             self::$latinFallbackWarned = true;
             error_log(
-                'LocaleConfigurator: none of ' . implode(', ', self::LATIN_MESSAGES_LOCALES)
+                'LocaleConfigurator: none of ' . implode(', ', self::$latinMessagesLocales)
                 . ' is installed, so Latin responses fall back to untranslated (English) messages.'
             );
         }

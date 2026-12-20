@@ -125,43 +125,36 @@ final class LocaleConfiguratorTest extends TestCase
     }
 
     /**
-     * With none of LATIN_MESSAGES_LOCALES installed, Latin falls back to the untranslated (English) messages, as
-     * before the Latin catalogue was read, and says so once per process. The fixture runs in its own process with an
-     * empty LOCPATH: glibc then finds no named locale, but only in a process that has not loaded one yet.
+     * With none of the candidate LC_MESSAGES locales installed, Latin falls back to the untranslated (English)
+     * messages, as before the Latin catalogue was read, and says so once per process. A name no system installs
+     * stands in for "none installed": an empty LOCPATH does not, because glibc still searches /usr/lib/locale.
      */
     public function testLatinWithoutACandidateLocaleFallsBackToEnglishAndWarnsOnce(): void
     {
-        $projectRoot  = dirname(__DIR__, 2);
-        $emptyLocales = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'litcal-no-locales-' . getmypid();
-        if (!is_dir($emptyLocales) && !mkdir($emptyLocales)) {
-            self::fail("could not create {$emptyLocales}");
-        }
+        $candidates  = new \ReflectionProperty(LocaleConfigurator::class, 'latinMessagesLocales');
+        $warned      = new \ReflectionProperty(LocaleConfigurator::class, 'latinFallbackWarned');
+        $savedWarned = $warned->getValue();
+        $errorLog    = tempnam(sys_get_temp_dir(), 'litcal-latin-fallback-');
+        self::assertIsString($errorLog);
+        $savedErrorLog = ini_set('error_log', $errorLog);
+        $candidates->setValue(null, ['xx_NOWHERE.UTF-8']);
+        $warned->setValue(null, false);
         try {
-            $env     = ['LOCPATH' => $emptyLocales, 'PATH' => (string) getenv('PATH')];
-            $process = proc_open(
-                [PHP_BINARY, '-d', 'display_errors=stderr', '-d', 'log_errors=0', $projectRoot . '/phpunit_tests/fixtures/latin-without-locales.php'],
-                [1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
-                $pipes,
-                $projectRoot,
-                $env
-            );
-            self::assertIsResource($process, 'could not start the subprocess');
-            $stdout = (string) stream_get_contents($pipes[1]);
-            $stderr = (string) stream_get_contents($pipes[2]);
-            fclose($pipes[1]);
-            fclose($pipes[2]);
-            self::assertSame(0, proc_close($process), $stderr);
+            putenv('LANGUAGE=it_IT.utf8:it_IT:it:en'); // a leaked translated request must not survive either
+            self::assertTrue(LocaleConfigurator::configure(LitLocale::LATIN_PRIMARY_LANGUAGE)->isLatin);
+            self::assertTrue(LocaleConfigurator::configure(LitLocale::LATIN)->isLatin);
+            self::assertFalse(getenv('LANGUAGE'), 'no Latin catalogue can be read, so none is selected');
+            self::assertSame('C', setlocale(LC_MESSAGES, '0'));
+            $this->bindCatalogue();
+            self::assertSame('Vigil Mass', _('Vigil Mass'), 'messages stay English');
+            $log = (string) file_get_contents($errorLog);
+            self::assertSame(1, substr_count($log, 'Latin responses fall back to untranslated (English) messages'), 'the fallback is reported once per process');
         } finally {
-            rmdir($emptyLocales);
+            $candidates->setValue(null, LocaleConfigurator::LATIN_MESSAGES_LOCALES);
+            $warned->setValue(null, $savedWarned);
+            ini_set('error_log', false === $savedErrorLog ? '' : $savedErrorLog);
+            unlink($errorLog);
         }
-
-        $observed = json_decode($stdout, true, 512, JSON_THROW_ON_ERROR);
-        self::assertSame(
-            ['isLatin' => true, 'language' => false, 'lcMessages' => 'C', 'vigilMass' => 'Vigil Mass'],
-            $observed,
-            'no Latin catalogue can be read, so none is selected and messages stay English'
-        );
-        self::assertSame(1, substr_count($stderr, 'Latin responses fall back to untranslated (English) messages'), 'the fallback is reported once per process');
     }
 
     private function bindCatalogue(): void
