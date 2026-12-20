@@ -622,7 +622,7 @@ final class LiturgicalEvent implements \JsonSerializable
 
     /**
      * The date of a liturgical event in UTC, like every date the API calculates, so that its day and the localized
-     * labels of that day agree. A date already in UTC is returned as it is; any other is converted on a copy, leaving
+     * labels of that day agree. A date whose timezone is UTC is returned as it is; any other is converted on a copy, leaving
      * the caller's object untouched.
      *
      * @param DateTime $date The date.
@@ -630,7 +630,8 @@ final class LiturgicalEvent implements \JsonSerializable
      */
     private static function inUtc(DateTime $date): DateTime
     {
-        if ($date->getOffset() === 0) {
+        // The timezone, not its current offset: Europe/London has offset zero in January, and not in July
+        if (in_array($date->getTimezone()->getName(), ['UTC', '+00:00', 'Z'], true)) {
             return $date;
         }
         $utc = clone $date;

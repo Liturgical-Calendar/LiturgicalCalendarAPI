@@ -174,6 +174,21 @@ final class LiturgicalEventStringDateTest extends TestCase
         }
     }
 
+    public function testADateTimeInAZoneWithAZeroOffsetIsStillReadInUtc(): void
+    {
+        $date  = new DateTime('2026-01-15 00:00:00', new \DateTimeZone('Europe/London'));
+        $event = LiturgicalEvent::fromArray(['name' => 'Saint Testius', 'date' => $date, 'grade' => LitGrade::MEMORIAL->value]);
+
+        self::assertSame('UTC', $event->date->getTimezone()->getName());
+        self::assertSame('Europe/London', $date->getTimezone()->getName());
+    }
+
+    public function testADateTimeAlreadyInUtcIsKeptAsItIs(): void
+    {
+        $date = new DateTime('2026-05-21 00:00:00', new \DateTimeZone('UTC'));
+        self::assertSame($date, LiturgicalEvent::fromArray(['name' => 'Saint Testius', 'date' => $date, 'grade' => LitGrade::MEMORIAL->value])->date);
+    }
+
     public function testADateTimeGivenInAnotherTimezoneIsReadInUtcWithoutChangingTheCallersObject(): void
     {
         $date  = new DateTime('2026-05-21T00:00:00+02:00');
