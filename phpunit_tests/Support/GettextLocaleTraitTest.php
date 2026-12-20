@@ -27,6 +27,8 @@ final class GettextLocaleTraitTest extends TestCase
             self::assertSame(realpath($elsewhere), realpath((string) bindtextdomain('litcal', null)));
             self::assertSame('ISO-8859-1', bind_textdomain_codeset('litcal', null));
         } finally {
+            // A failure before the explicit restore above must not leave the locale or Router's path behind either.
+            $this->restoreGettextLocale();
             if (is_string($directory)) {
                 bindtextdomain('litcal', $directory);
             }

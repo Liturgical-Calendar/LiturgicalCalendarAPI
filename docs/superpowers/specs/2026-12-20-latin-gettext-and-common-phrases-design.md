@@ -104,11 +104,12 @@ left empty, and that the Latin special cases in the code shrink to what is genui
   are in the catalogue). The specific commons ("Pro uno martyre") move to the catalogue in the same PR, since
   `fullTranslate()` is their only Latin consumer; the builder confirms that before removing `LitCommon::LATIN`.
 - Translations are pre-filled in the same PR so nothing regresses:
-  - every language except Croatian, Hungarian and Latin gets `From the Common` + glue + name, exactly as it renders
-    today, so its golden masters stay identical. Italian, Spanish, French, Portuguese (both), German and Dutch are
-    reviewed while doing so; Polish, Slovak, Vietnamese and Indonesian are copied as they render today and listed in
-    the PR for a native speaker's review on Weblate. (Decided during the design review.)
-  - Croatian, Hungarian and Latin are written fresh. Latin follows the Missale Romanum 2002: "De Communi
+  - every language except Croatian, Hungarian, Latin and Italian gets `From the Common` + glue + name, exactly as it
+    renders today, with "; " before an alternative, so its golden masters stay identical. Each is listed in the PR for
+    a translator to bring into line with its own Missal on Weblate. (Decided during the design review; Italian was
+    moved to the next item while implementing, under the rule that liturgical texts match the printed source.)
+  - Croatian, Hungarian, Latin and Italian are written fresh. Italian follows the Messale Romano 2020 ("Dal Comune dei
+    martiri: per una vergine martire, o dal Comune delle vergini: per una vergine"). Latin follows the Missale Romanum 2002: "De Communi
     dedicationis ecclesiæ", "De Communi beatæ Mariæ Virginis", "De Communi martyrum", "De Communi pastorum",
     "De Communi doctorum Ecclesiæ", "De Communi virginum", "De Communi sanctorum". This corrects today's "De Commune",
     "Doctorum" and "Sanctorum et Sanctarum".
