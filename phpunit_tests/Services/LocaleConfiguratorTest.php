@@ -125,35 +125,26 @@ final class LocaleConfiguratorTest extends TestCase
     }
 
     /**
-     * With none of the candidate LC_MESSAGES locales installed, Latin falls back to the untranslated (English)
-     * messages, as before the Latin catalogue was read, and says so once per process. A name no system installs
-     * stands in for "none installed": an empty LOCPATH does not, because glibc still searches /usr/lib/locale.
+     * With none of the candidate LC_MESSAGES locales installed, Latin cannot read its catalogue. Since the Latin
+     * labels live only there, an English fallback would silently turn a Latin response English, so the request fails
+     * like one in any other language whose system locale is missing. A name no system installs stands in for "none
+     * installed": an empty LOCPATH does not, because glibc still searches /usr/lib/locale.
      */
-    public function testLatinWithoutACandidateLocaleFallsBackToEnglishAndWarnsOnce(): void
+    public function testLatinWithoutACandidateLocaleIsUnavailable(): void
     {
-        $candidates  = new \ReflectionProperty(LocaleConfigurator::class, 'latinMessagesLocales');
-        $warned      = new \ReflectionProperty(LocaleConfigurator::class, 'latinFallbackWarned');
-        $savedWarned = $warned->getValue();
-        $errorLog    = tempnam(sys_get_temp_dir(), 'litcal-latin-fallback-');
-        self::assertIsString($errorLog);
-        $savedErrorLog = ini_set('error_log', $errorLog);
+        $candidates = new \ReflectionProperty(LocaleConfigurator::class, 'latinMessagesLocales');
         $candidates->setValue(null, ['xx_NOWHERE.UTF-8']);
-        $warned->setValue(null, false);
         try {
-            putenv('LANGUAGE=it_IT.utf8:it_IT:it:en'); // a leaked translated request must not survive either
-            self::assertTrue(LocaleConfigurator::configure(LitLocale::LATIN_PRIMARY_LANGUAGE)->isLatin);
-            self::assertTrue(LocaleConfigurator::configure(LitLocale::LATIN)->isLatin);
-            self::assertFalse(getenv('LANGUAGE'), 'no Latin catalogue can be read, so none is selected');
-            self::assertSame('C', setlocale(LC_MESSAGES, '0'));
-            $this->bindCatalogue();
-            self::assertSame('Vigil Mass', _('Vigil Mass'), 'messages stay English');
-            $log = (string) file_get_contents($errorLog);
-            self::assertSame(1, substr_count($log, 'Latin responses fall back to untranslated (English) messages'), 'the fallback is reported once per process');
+            foreach ([LitLocale::LATIN_PRIMARY_LANGUAGE, LitLocale::LATIN] as $latin) {
+                try {
+                    LocaleConfigurator::configure($latin);
+                    self::fail("{$latin} must not fall back to English");
+                } catch (ServiceUnavailableException $e) {
+                    self::assertStringContainsString('xx_NOWHERE.UTF-8', $e->getMessage(), 'the message names the locales tried');
+                }
+            }
         } finally {
             $candidates->setValue(null, LocaleConfigurator::LATIN_MESSAGES_LOCALES);
-            $warned->setValue(null, $savedWarned);
-            ini_set('error_log', false === $savedErrorLog ? '' : $savedErrorLog);
-            unlink($errorLog);
         }
     }
 
@@ -178,7 +169,7 @@ final class LocaleConfiguratorTest extends TestCase
         fclose($pipes[2]);
         self::assertSame(0, proc_close($process), $stderr);
 
-        self::assertSame('Beatæ Mariæ Virginis', json_decode($stdout, true, 512, JSON_THROW_ON_ERROR));
+        self::assertSame('De Communi beatæ Mariæ Virginis', json_decode($stdout, true, 512, JSON_THROW_ON_ERROR));
     }
 
     private function bindCatalogue(): void

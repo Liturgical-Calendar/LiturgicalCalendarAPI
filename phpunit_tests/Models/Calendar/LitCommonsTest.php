@@ -8,12 +8,20 @@ use LiturgicalCalendar\Api\Enum\LitCommon;
 use LiturgicalCalendar\Api\Enum\LitLocale;
 use LiturgicalCalendar\Api\Enum\LitMassVariousNeeds;
 use LiturgicalCalendar\Api\Models\Calendar\LitCommons;
+use LiturgicalCalendar\Tests\Support\GettextLocaleTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(LitCommons::class)]
 final class LitCommonsTest extends TestCase
 {
+    use GettextLocaleTrait;
+
+    protected function tearDown(): void
+    {
+        $this->restoreGettextLocale();
+    }
+
     public function testCreateEmptyArrayReturnsNoneSentinel(): void
     {
         $commons = LitCommons::create([]);
@@ -77,24 +85,24 @@ final class LitCommonsTest extends TestCase
     {
         $commons = LitCommons::create([LitCommon::PROPRIO]);
         self::assertNotNull($commons);
-        $translated = $commons->fullTranslate(LitLocale::LATIN_PRIMARY_LANGUAGE);
-        // Latin translation of Proprio.
-        self::assertSame('Proprio', $translated);
+        $this->useGettextLocale(LitLocale::LATIN_PRIMARY_LANGUAGE);
+        // From the Latin catalogue, which Latin requests read since #1223.
+        self::assertSame('Proprium', $commons->fullTranslate());
     }
 
     public function testFullTranslateNoneReturnsEmptyString(): void
     {
         $commons = LitCommons::create([]);
         self::assertNotNull($commons);
-        self::assertSame('', $commons->fullTranslate(LitLocale::LATIN_PRIMARY_LANGUAGE));
+        self::assertSame('', $commons->fullTranslate());
     }
 
     public function testFullTranslateCommonBuildsFromTheCommonPhrase(): void
     {
         $commons = LitCommons::create([LitCommon::MARTYRUM]);
         self::assertNotNull($commons);
-        $latin = $commons->fullTranslate(LitLocale::LATIN_PRIMARY_LANGUAGE);
-        self::assertStringContainsString('De Commune', $latin);
-        self::assertStringContainsString('Martyrum', $latin);
+        $this->useGettextLocale(LitLocale::LATIN_PRIMARY_LANGUAGE);
+        // Missale Romanum (2002): "De Communi martyrum".
+        self::assertSame('De Communi martyrum', $commons->fullTranslate());
     }
 }

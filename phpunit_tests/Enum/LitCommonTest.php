@@ -18,19 +18,6 @@ final class LitCommonTest extends TestCase
         self::assertSame('', LitCommon::NONE->value);
     }
 
-    public function testLatinMapCoversAllCases(): void
-    {
-        $caseNames = array_map(static fn (LitCommon $c): string => $c->name, LitCommon::cases());
-        self::assertSame($caseNames, array_keys(LitCommon::LATIN));
-    }
-
-    public function testLatinValueExamples(): void
-    {
-        self::assertSame('Beatæ Mariæ Virginis', LitCommon::LATIN[LitCommon::BEATAE_MARIAE_VIRGINIS->name]);
-        self::assertSame('Pro papa', LitCommon::LATIN[LitCommon::PRO_PAPA->name]);
-        self::assertSame('', LitCommon::LATIN[LitCommon::NONE->name]);
-    }
-
     public function testGeneralCommonsConstantContents(): void
     {
         self::assertContains(LitCommon::PROPRIO, LitCommon::COMMUNES_GENERALIS);
@@ -57,37 +44,46 @@ final class LitCommonTest extends TestCase
         self::assertSame('', LitCommon::NONE->translate());
     }
 
-    public function testPossessiveForFeminineSingular(): void
+    /**
+     * A general common's label is its whole phrase: a bare name ("Martyrs") is not printed anywhere, and offering it
+     * to translators would ask for a string the output never shows.
+     */
+    public function testAGeneralCommonTranslatesToItsWholePhrase(): void
     {
-        // Without a catalog pgettext() returns msgid 'of the' / 'of'.
-        self::assertSame('of the', LitCommon::BEATAE_MARIAE_VIRGINIS->possessive());
-        self::assertSame('of the', LitCommon::DEDICATIONIS_ECCLESIAE->possessive());
+        foreach (LitCommon::COMMUNES_GENERALIS as $common) {
+            if (LitCommon::PROPRIO === $common) {
+                continue;
+            }
+            self::assertSame($common->fromTheCommon(), $common->translate(), $common->name);
+        }
+        self::assertSame('Proper', LitCommon::PROPRIO->translate());
     }
 
-    public function testPossessiveForPluralFeminine(): void
+    public function testEveryGeneralCommonButTheProperHasBothPhrases(): void
     {
-        self::assertSame('of', LitCommon::VIRGINUM->possessive());
+        // Without a catalogue gettext returns the msgid: the wording of The Roman Missal (2011).
+        $expected = [
+            'DEDICATIONIS_ECCLESIAE' => 'the Dedication of a Church',
+            'BEATAE_MARIAE_VIRGINIS' => 'the Blessed Virgin Mary',
+            'MARTYRUM'               => 'Martyrs',
+            'PASTORUM'               => 'Pastors',
+            'DOCTORUM'               => 'Doctors of the Church',
+            'VIRGINUM'               => 'Virgins',
+            'SANCTORUM_ET_SANCTARUM' => 'Holy Men and Women',
+        ];
+        foreach (LitCommon::COMMUNES_GENERALIS as $common) {
+            if (LitCommon::PROPRIO === $common) {
+                continue;
+            }
+            self::assertSame('From the Common of ' . $expected[$common->name], $common->fromTheCommon());
+            self::assertSame('or from the Common of ' . $expected[$common->name], $common->orFromTheCommon());
+        }
     }
 
-    public function testPossessiveForPluralMasculine(): void
-    {
-        self::assertSame('of', LitCommon::MARTYRUM->possessive());
-        self::assertSame('of', LitCommon::PASTORUM->possessive());
-        self::assertSame('of', LitCommon::DOCTORUM->possessive());
-        self::assertSame('of', LitCommon::SANCTORUM_ET_SANCTARUM->possessive());
-    }
-
-    public function testPossessiveForSingularMasculineDefault(): void
-    {
-        // PROPRIO is in the General Commons but not matched by any other arm —
-        // it falls into the default (SING_MASC) branch.
-        self::assertSame('of the', LitCommon::PROPRIO->possessive());
-    }
-
-    public function testPossessiveRejectsNonGeneralCommons(): void
+    public function testASpecificCommonHasNoContinuationPhrase(): void
     {
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('PRO_UNO_MARTYRE');
-        LitCommon::PRO_UNO_MARTYRE->possessive();
+        $this->expectExceptionMessage('PRO_PAPA');
+        LitCommon::PRO_PAPA->orFromTheCommon();
     }
 }

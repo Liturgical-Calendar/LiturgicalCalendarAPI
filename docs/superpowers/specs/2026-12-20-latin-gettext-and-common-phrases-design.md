@@ -87,25 +87,37 @@ left empty, and that the Latin special cases in the code shrink to what is genui
 
 - `LitCommon` gains one method returning the full phrase for each general common, with a translators' note:
   `_('From the Common of the Dedication of a Church')`, `_('From the Common of the Blessed Virgin Mary')`,
-  `_('From the Common of Martyrs')`, `_('From the Common of Pastors')`, `_('From the Common of Doctors')`,
-  `_('From the Common of Virgins')`, `_('From the Common of Holy Men and Women')`. English output is unchanged.
-- `LitCommons::fullTranslate()` uses it; the specific part (`': ' . For One Martyr`) and the `'; ' . or` join stay.
+  `_('From the Common of Martyrs')`, `_('From the Common of Pastors')`, `_('From the Common of Doctors of the Church')`,
+  `_('From the Common of Virgins')`, `_('From the Common of Holy Men and Women')`. The English follows The Roman Missal
+  (2011), so "Doctors" becomes "Doctors of the Church". `LitCommon::translate()` returns this phrase for a general
+  common, so the bare names ("Martyrs") leave the catalogue: nothing prints them.
+- `LitCommons::fullTranslate()` uses it; the specific part (`': ' . For One Martyr`) stays.
+- Alternatives follow the Missal: Missale Romanum 2002 prints "De Communi martyrum: pro virgine martyre, vel de
+  Communi virginum: pro una virgine", a comma and a lowercase continuation. Case cannot be changed in code (German
+  capitalises nouns), so `LitCommon` gains a second method with seven continuation phrases, `_('or from the Common of
+  Martyrs')` and so on, and the separator before them is translatable (`pgettext`, English and Latin `', '`). English
+  reads "From the Common of Martyrs: For a Virgin Martyr, or from the Common of Virgins: For One Virgin". In Latin the
+  specific commons are lowercase after the colon ("pro uno martyre"), as printed. (Decided with the user while
+  implementing PR 2.)
 - `LitCommon::possessive()` and its four `pgettext` strings are removed; so are the Latin branches in `LitCommons`
   (`'De Commune'`, `'vel'`, `getPossessive()`, and `i18n()`'s Latin path for the general commons once their phrases
   are in the catalogue). The specific commons ("Pro uno martyre") move to the catalogue in the same PR, since
   `fullTranslate()` is their only Latin consumer; the builder confirms that before removing `LitCommon::LATIN`.
 - Translations are pre-filled in the same PR so nothing regresses:
-  - every language except Croatian, Hungarian and Latin gets `From the Common` + glue + name, exactly as it renders
-    today, so its golden masters stay identical. Italian, Spanish, French, Portuguese (both), German and Dutch are
-    reviewed while doing so; Polish, Slovak, Vietnamese and Indonesian are copied as they render today and listed in
-    the PR for a native speaker's review on Weblate. (Decided during the design review.)
-  - Croatian, Hungarian and Latin are written fresh. Latin follows the Missale Romanum 2002: "De Communi
+  - every language except Croatian, Hungarian, Latin and Italian gets `From the Common` + glue + name, exactly as it
+    renders today, with "; " before an alternative, so its golden masters stay identical. Each is listed in the PR for
+    a translator to bring into line with its own Missal on Weblate. (Decided during the design review; Italian was
+    moved to the next item while implementing, under the rule that liturgical texts match the printed source.)
+  - Croatian, Hungarian, Latin and Italian are written fresh. Italian follows the Messale Romano 2020 ("Dal Comune dei
+    martiri: per una vergine martire, o dal Comune delle vergini: per una vergine"). Latin follows the Missale Romanum 2002: "De Communi
     dedicationis ecclesiæ", "De Communi beatæ Mariæ Virginis", "De Communi martyrum", "De Communi pastorum",
     "De Communi doctorum Ecclesiæ", "De Communi virginum", "De Communi sanctorum". This corrects today's "De Commune",
     "Doctorum" and "Sanctorum et Sanctarum".
 - `.pot`, every `.po` and the compiled `.mo` files are updated in the PR, following the Weblate procedure below.
-- Golden masters: identical text in every language except Croatian, Hungarian and Latin, where the label changes to the
-  new phrases. `LitCommonsLatinFormsTest` is updated to the new Latin.
+- Golden masters: identical text in every language except Croatian, Hungarian, Latin, Italian and English. Croatian,
+  Hungarian and Latin change to the new phrases; Italian and English change to their Missals' wording (the comma and
+  lowercase continuation, Italian's lowercase names and specific commons, English's "Doctors of the Church"), following
+  the rule that liturgical texts match the printed source. `LitCommonsLatinFormsTest` is updated to the new Latin.
 
 ### Weblate procedure (PRs that edit `i18n/`)
 

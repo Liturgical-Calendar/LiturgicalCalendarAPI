@@ -7,26 +7,32 @@ namespace LiturgicalCalendar\Tests\Models\Calendar;
 use LiturgicalCalendar\Api\Enum\LitCommon;
 use LiturgicalCalendar\Api\Enum\LitLocale;
 use LiturgicalCalendar\Api\Models\Calendar\LitCommons;
+use LiturgicalCalendar\Tests\Support\GettextLocaleTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 /**
- * `LitCommons::fullTranslate()` must render wholly in Latin for either accepted Latin
- * form, never as a mixture (#865).
+ * `LitCommons::fullTranslate()` must render wholly in Latin for either accepted Latin form, never as a mixture (#865).
  *
- * The method builds one string from four locale-sensitive pieces: the `De Commune`
- * prefix, the common's own name via `i18n()`, its possessive via `getPossessive()`,
- * and the `vel` glue between multiple commons. Those four did not all ask the same
- * question — `i18n()` and `getPossessive()` accepted both `la` and `la_VA`, while the
- * prefix and the glue tested only `la`. Given `la_VA` the result was half Latin and
- * half English: "From the Common Martyrum: … ; or …".
+ * Given `la_VA` the result was once half Latin and half English: "From the Common Martyrum: … ; or …", because the
+ * pieces of the string did not all test for Latin the same way. Latin now reads the Latin catalogue like any other
+ * language, so the question is whether both forms select it.
  */
 #[CoversClass(LitCommons::class)]
 final class LitCommonsLatinFormsTest extends TestCase
 {
+    use GettextLocaleTrait;
+
+    /** Missale Romanum (2002): "De Communi martyrum (…), vel de Communi pastorum". */
+    private const MARTYRS_OR_PASTORS = 'De Communi martyrum, vel de Communi pastorum';
+
+    protected function tearDown(): void
+    {
+        $this->restoreGettextLocale();
+    }
+
     /**
-     * Two commons, so the `De Commune` prefix and the `vel` glue are both exercised
-     * alongside the name and possessive.
+     * Two commons, so the opening phrase, the separator and the continuation phrase are all exercised.
      */
     private function multipleCommons(): LitCommons
     {
@@ -35,46 +41,21 @@ final class LitCommonsLatinFormsTest extends TestCase
         return $commons;
     }
 
-    public function testBothLatinFormsProduceIdenticalOutput(): void
+    public function testBothLatinFormsRenderTheMissalPhrase(): void
     {
-        $commons = $this->multipleCommons();
-
-        self::assertSame(
-            $commons->fullTranslate(LitLocale::LATIN_PRIMARY_LANGUAGE),
-            $commons->fullTranslate(LitLocale::LATIN),
-            'fullTranslate() must not depend on which Latin form it is handed (#865).'
-        );
-    }
-
-    public function testFullLocaleLatinFormIsNotAMixture(): void
-    {
-        $translated = $this->multipleCommons()->fullTranslate(LitLocale::LATIN);
-
-        self::assertStringContainsString('De Commune', $translated, 'the prefix must be Latin');
-        self::assertStringContainsString('vel', $translated, 'the glue between commons must be Latin');
-        self::assertStringNotContainsString('From the Common', $translated);
-        self::assertStringNotContainsString('; or ', $translated);
-    }
-
-    public function testPrimaryLanguageLatinFormIsNotAMixture(): void
-    {
-        $translated = $this->multipleCommons()->fullTranslate(LitLocale::LATIN_PRIMARY_LANGUAGE);
-
-        self::assertStringContainsString('De Commune', $translated);
-        self::assertStringContainsString('vel', $translated);
-        self::assertStringNotContainsString('From the Common', $translated);
-        self::assertStringNotContainsString('; or ', $translated);
+        foreach ([LitLocale::LATIN_PRIMARY_LANGUAGE, LitLocale::LATIN] as $latin) {
+            $this->useGettextLocale($latin);
+            self::assertSame(self::MARTYRS_OR_PASTORS, $this->multipleCommons()->fullTranslate(), "{$latin} (#865)");
+        }
     }
 
     /**
-     * The complement: a non-Latin locale must still take the translated path, so the
-     * widening above cannot be mistaken for "always Latin".
+     * The complement: a non-Latin locale must still take its own catalogue, so the Latin path cannot be mistaken for
+     * "always Latin".
      */
     public function testNonLatinLocaleIsNotRenderedInLatin(): void
     {
-        $translated = $this->multipleCommons()->fullTranslate('en_US');
-
-        self::assertStringNotContainsString('De Commune', $translated);
-        self::assertStringContainsString('From the Common', $translated);
+        $this->useGettextLocale('en_US');
+        self::assertSame('From the Common of Martyrs, or from the Common of Pastors', $this->multipleCommons()->fullTranslate());
     }
 }

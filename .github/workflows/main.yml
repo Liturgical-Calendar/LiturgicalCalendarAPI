@@ -404,9 +404,11 @@ jobs:
         id: update_pot
         run: |
           sudo apt-get update -y && sudo apt-get install -y gettext
+          # The tests are left out: their gettext calls are not API strings, and a test that relies on a
+          # string staying untranslated would break once Weblate translated it.
           xgettext --from-code=UTF-8 --add-comments='translators:' \
                    --keyword="pgettext:1c,2" \
-                   -o i18n/litcal.pot $(git ls-files '*.php')
+                   -o i18n/litcal.pot $(git ls-files '*.php' ':!phpunit_tests')
           echo "POT_LINES_CHANGED=$(git diff -U0 | grep '^[+|-][^+|-]' | grep -Ev '^[+-]"POT-Creation-Date' | wc -l)" >> $GITHUB_OUTPUT
 
       # Opened with WORKFLOW_AUTOMERGE_PAT rather than the default GITHUB_TOKEN.

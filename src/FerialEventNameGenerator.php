@@ -179,9 +179,9 @@ class FerialEventNameGenerator
      * Delegates process-global locale/LANGUAGE/ICU setup to the shared
      * LocaleConfigurator (#745) — which resets for Latin and pins the catalog for
      * translated locales, overriding any state a prior request left in this worker —
-     * then binds the gettext text domain. Latin phrase templates fall through to the
-     * English msgid base (there is no installable Latin locale); Latin day names and
-     * ordinals are emitted from hardcoded tables elsewhere in this class.
+     * then binds the gettext text domain. Latin reads the Latin catalogue like any other
+     * language (#1223); Latin day names and ordinals are still emitted from hardcoded
+     * tables elsewhere in this class.
      */
     private function initializeGettext(): void
     {

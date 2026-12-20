@@ -3,7 +3,6 @@
 namespace LiturgicalCalendar\Api\Models\Calendar;
 
 use LiturgicalCalendar\Api\Enum\LitCommon;
-use LiturgicalCalendar\Api\Enum\LitLocale;
 use LiturgicalCalendar\Api\Enum\LitMassVariousNeeds;
 
 final class LitCommons implements \JsonSerializable
@@ -169,12 +168,12 @@ final class LitCommons implements \JsonSerializable
     }
 
     /**
-     * Returns a translated human readable string of the Commons (or the Proper)
+     * Returns a translated human readable string of the Commons (or the Proper), in the language gettext was set to
+     * by {@see \LiturgicalCalendar\Api\Services\LocaleConfigurator::configure()}, Latin included.
      *
-     * @param string $locale the locale to translate to
      * @return string the translated human readable string
      */
-    public function fullTranslate(string $locale = LitLocale::LATIN_PRIMARY_LANGUAGE): string
+    public function fullTranslate(): string
     {
         if (count($this->commons) === 0) {
             return '';
@@ -185,48 +184,22 @@ final class LitCommons implements \JsonSerializable
         }
 
         if (count($this->commons) === 1 && $this->commons[0]->commonGeneral === LitCommon::PROPRIO) {
-            //$fromTheProper = $locale === LitLocale::LATIN ? 'De Proprio festivitatis' : _('From the Proper of the festivity');
-            return LitCommons::i18n($this->commons[0]->commonGeneral, $locale);
+            return LitCommon::PROPRIO->translate();
         }
 
-
-        /*
-         * This won't work, we wouldn't have "From the Common" nor would we have the possessive "of|of the"
-        if (count($this->commons) === 1 && in_array($this->commons[0]->commonGeneral, LitCommon::COMMUNES_GENERALIS)) {
-            return LitCommons::i18n($this->commons[0]->commonGeneral, $locale);
+        $phrases = [];
+        foreach ($this->commons as $i => $litCommonItem) {
+            $phrase = 0 === $i
+                ? $litCommonItem->commonGeneral->fromTheCommon()
+                : $litCommonItem->commonGeneral->orFromTheCommon();
+            if (null !== $litCommonItem->commonSpecific) {
+                $phrase .= ': ' . $litCommonItem->commonSpecific->translate();
+            }
+            $phrases[] = $phrase;
         }
-        */
 
-        $fromTheCommon = LitLocale::isLatin($locale) ? 'De Commune' : _('From the Common');
-
-        /** @var string[] $commonsLcl */
-        $commonsLcl = array_map(function (LitCommonItem $litCommonItem) use ($locale, $fromTheCommon): string {
-            $commonGeneralStringParts = [ $fromTheCommon ];
-
-            $possessive = LitCommons::getPossessive($litCommonItem->commonGeneral, $locale);
-
-            if ($possessive !== '') {
-                array_push($commonGeneralStringParts, $possessive);
-            }
-
-            $commonGeneralLcl = LitCommons::i18n($litCommonItem->commonGeneral, $locale);
-
-            if ($commonGeneralLcl !== LitCommon::NONE->value) {
-                array_push($commonGeneralStringParts, $commonGeneralLcl);
-            }
-
-            $commonGeneralString = implode(' ', $commonGeneralStringParts);
-
-            $commonSpecificLcl = $litCommonItem->commonSpecific !== null
-                ? ': ' . LitCommons::i18n($litCommonItem->commonSpecific, $locale)
-                : '';
-
-            return $commonGeneralString . $commonSpecificLcl;
-        }, $this->commons);
-
-        /**translators: when there are multiple possible commons, this will be the glue "[; or] From the Common of..." */
-        $or = LitLocale::isLatin($locale) ? 'vel' : _('or');
-        return implode('; ' . $or . ' ', $commonsLcl);
+        /**translators: between two alternative Commons, before "or from the Common of …"; a comma in the Roman Missal */
+        return implode(pgettext('separator before an alternative Common', ', '), $phrases);
     }
 
     /**
@@ -243,37 +216,5 @@ final class LitCommons implements \JsonSerializable
             return [];
         }
         return array_map(fn (LitCommonItem $litCommonItem) => $litCommonItem->jsonSerialize(), $this->commons);
-    }
-
-    /**
-     * Translates a given liturgical common into the currently set locale.
-     *
-     * @param LitCommon $litCommon The liturgical common to translate
-     * @param string $locale The locale to translate to
-     * @return string The translated value
-     */
-    public static function i18n(LitCommon $litCommon, string $locale): string
-    {
-        return LitLocale::isLatin($locale)
-            ? LitCommon::LATIN[$litCommon->name]
-            : $litCommon->translate();
-    }
-
-    /**
-     * Retrieves the possessive form for a given liturgical common, as long as it is a General Common.
-     *
-     * If the current locale is Latin, returns an empty string,
-     * since the possessive is already indicated in the translated liturgical common.
-     * For all other locales, returns the appropriate possessive form for the given liturgical common,
-     * according to the rules defined in the {@see \LiturgicalCalendar\Api\Enum\LitCommon::possessive()} method.
-     * @param LitCommon $litCommon the liturgical common for which we want to get the possessive form
-     * @param string $locale the locale in which to get the possessive form
-     * @return string the possessive form for the given liturgical common
-     */
-    private static function getPossessive(LitCommon $litCommon, string $locale): string
-    {
-        return LitLocale::isLatin($locale)
-            ? ''
-            : $litCommon->possessive();
     }
 }

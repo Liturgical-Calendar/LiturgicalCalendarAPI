@@ -24,4 +24,4 @@ LocaleConfigurator::configure(LitLocale::LATIN_PRIMARY_LANGUAGE);
 bindtextdomain('litcal', $projectRoot . DIRECTORY_SEPARATOR . 'i18n');
 textdomain('litcal');
 
-echo json_encode(_('Blessed Virgin Mary'), JSON_THROW_ON_ERROR);
+echo json_encode(_('From the Common of the Blessed Virgin Mary'), JSON_THROW_ON_ERROR);
