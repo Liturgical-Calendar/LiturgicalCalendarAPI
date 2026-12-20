@@ -152,6 +152,16 @@ Ambrosian morello is "violaceus" (Missale Ambrosianum 1981, n. 321 d).
 3. Single labels in `CalendarHandler` and `LiturgicalEventCollection`: "Die Domini", the Eternal High Priest's name,
    "et Doctor", "post Feria IV Cinerum".
 
+Groups 2 and 3 are done, in one PR, with the weekday frames of `CalendarHandler` and `FerialEventNameGenerator`, which
+also hard-coded Latin, and the Masses for various needs, whose catalogue Latin had been retranslated from the English.
+Corrected to the Missale Romanum (2002): "Hebdomadæ %s Paschæ" (the table's "Temporis Paschali" was not Latin),
+"Hebdomadæ %s per annum", "Dies %s infra octavam Nativitatis Domini", "post Cineres", "Memoria sanctæ Mariæ in
+sabbato" (n. 378), "… seu de divina Misericordia", and the Missal's titles of the Masses for various needs. "Die
+Domini" became the weekday form "Dominica". What still branches on Latin is the forms in `LatinUtils` (weekdays,
+ordinals, months) and the code that uses them, by design; besides that, the Ambrosian temporale's bilingual source
+names (with #1221 and the 2026 editio altera), the Latin dates of `/easter`, and the English country name in the Latin
+"Found Missals for region" message (ICU has no Latin region names).
+
 ### Frontend and Alexa Newsbrief
 
 `LiturgicalCalendarFrontend/src/LitCommon.php` and `AmazonAlexa-newsbrief/src/Enum/LitCommon.php` copy the glue
