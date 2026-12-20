@@ -157,6 +157,30 @@ final class LocaleConfiguratorTest extends TestCase
         }
     }
 
+    /**
+     * With LC_CTYPE at C, glibc converts translations to ASCII unless the domain's codeset is bound: on a fresh
+     * worker a Latin /events request read "Beatae Mariae Virginis" for "Beatæ Mariæ Virginis". configure() binds
+     * UTF-8 itself, so no handler depends on an earlier request having done it.
+     */
+    public function testLatinCatalogueIsReadAsUtf8InAFreshProcess(): void
+    {
+        $projectRoot = dirname(__DIR__, 2);
+        $process     = proc_open(
+            [PHP_BINARY, $projectRoot . '/phpunit_tests/fixtures/latin-codeset-fresh-process.php'],
+            [1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
+            $pipes,
+            $projectRoot
+        );
+        self::assertIsResource($process, 'could not start the subprocess');
+        $stdout = (string) stream_get_contents($pipes[1]);
+        $stderr = (string) stream_get_contents($pipes[2]);
+        fclose($pipes[1]);
+        fclose($pipes[2]);
+        self::assertSame(0, proc_close($process), $stderr);
+
+        self::assertSame('Beatæ Mariæ Virginis', json_decode($stdout, true, 512, JSON_THROW_ON_ERROR));
+    }
+
     private function bindCatalogue(): void
     {
         bindtextdomain('litcal', Router::$apiFilePath . 'i18n');

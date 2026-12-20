@@ -45,6 +45,9 @@ final class LocaleConfigurator
      */
     private static array $latinMessagesLocales = self::LATIN_MESSAGES_LOCALES;
 
+    /** The API's gettext domain, as every handler binds it. */
+    private const TEXT_DOMAIN = 'litcal';
+
     private static bool $latinFallbackWarned = false;
 
     /**
@@ -137,6 +140,9 @@ final class LocaleConfigurator
 
         if (setlocale(LC_MESSAGES, self::$latinMessagesLocales) !== false) {
             putenv('LANGUAGE=' . LitLocale::LATIN_PRIMARY_LANGUAGE);
+            // LC_CTYPE stays C, whose codeset is ASCII: without this, glibc transliterates the catalogue
+            // ("Beatæ" → "Beatae") wherever the handler binds the domain without a codeset of its own.
+            bind_textdomain_codeset(self::TEXT_DOMAIN, 'UTF-8');
             return;
         }
 
