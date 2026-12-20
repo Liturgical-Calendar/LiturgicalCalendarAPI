@@ -9,9 +9,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-20 12:32+0000\n"
-"PO-Revision-Date: 2026-12-20 01:07+0000\n"
+"PO-Revision-Date: 2026-12-20 13:44+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Latin <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/la/>\n"
@@ -1772,22 +1772,20 @@ msgid "Vigil Mass"
 msgstr "Missa in Vigilia"
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2182
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
 "year %5$d."
-msgstr "%1$s '%2$s' subplantata est ab %3$s '%4$s' in anno %5$d."
+msgstr "Missa in Vigilia pro %1$s ' %2$s' congruit cum %3$s ' %4$s' anno %5$d."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2192
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "The first has precedence: it will have Vespers I and a Vigil Mass, whereas "
 "'%s' will have neither Vespers II nor an evening Mass."
 msgstr ""
-"Missa in Vigilia %1$s '%2$s' coincidet cum %3$s'%4$s' in anno %5$d. "
-"Sollemnitas prima praecedentia habet, ergo servabit Secundis Vesperis atque "
-"Missa vesperum, cum Sollemnitas ultima neque Missa in Vigilia neque Primis "
-"Vesperis servabit."
+"Prima praevalet: habebit Primam Vesperam et Missam in Vigilia, cum '%s' nec "
+"Secundas Vesperas nec Missam vespertinam habebit."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2197
 #, php-format
@@ -1795,6 +1793,8 @@ msgid ""
 "The last has precedence: it will keep Vespers II and the evening Mass, "
 "whereas '%s' will have neither a Vigil Mass nor Vespers I."
 msgstr ""
+"Postrema praevalet: servabit Secundas Vesperas et Missam vespertinam, cum "
+"'%s' nec Missam in Vigilia nec Primam Vesperam habebit."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2202
 #, php-format
@@ -1802,6 +1802,8 @@ msgid ""
 "The evening Mass is the Vigil Mass of '%1$s', the day of precept, whereas "
 "Vespers are Vespers II of '%2$s', which ranks higher."
 msgstr ""
+"Missa vespertina est Missa in Vigilia pro '%1$s', die praecepti; Vesperae "
+"vero sunt Secundae Vesperae pro '%2$s', quae praeferuntur."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2208
 #, php-format
@@ -1809,10 +1811,12 @@ msgid ""
 "Vespers are Vespers I of '%1$s', which ranks higher, whereas the evening "
 "Mass is that of '%2$s', the day of precept."
 msgstr ""
+"Vesperae sunt Primae Vesperae pro '%1$s', quae praeferuntur; Missa "
+"vespertina autem est Missa eius diei praecepti '%2$s'."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2222
 msgid "TO BE DECIDED BY THE ORDINARY"
-msgstr ""
+msgstr "A CONFICIENDO DEFINIENDUM A ORDINARIO"
 
 #. translators: 1: name of the celebration whose evening it is, 2: name of the celebration of the following day, 3: year
 #: src/Models/Calendar/LiturgicalEventCollection.php:2224
@@ -1824,6 +1828,11 @@ msgid ""
 "indicates the practice to follow in the diocese at the beginning of the "
 "year, departing from them if pastoral reasons call for it."
 msgstr ""
+"'%1$s' et '%2$s', dies post, ambo de praecepto sunt anno %3$d. Nullam "
+"universalem normam constituunt, quae Missa in illa vespera celebretur: hic "
+"calendarium sequitur generales indicationes supra datas, et Ordinarius loci "
+"indicat praxim in dioecesi ineunte anno sequendam, ab iis discedens si "
+"rationes pastorales id postulent."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2251
 #, php-format
