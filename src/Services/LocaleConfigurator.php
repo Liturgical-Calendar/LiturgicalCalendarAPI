@@ -19,8 +19,8 @@ use LiturgicalCalendar\Api\Http\Exception\ServiceUnavailableException;
  * the sole special case: it has no system locale, so every category stays at C and
  * only LC_MESSAGES is switched to an installed locale ({@see self::LATIN_MESSAGES_LOCALES}),
  * because glibc ignores every gettext catalogue while LC_MESSAGES is C (C.UTF-8 too).
- * LANGUAGE=la then selects the Latin catalogue. It never throws: with no candidate
- * installed, Latin falls back to the untranslated (English) strings.
+ * LANGUAGE=la then selects the Latin catalogue. With none of those locales installed it
+ * throws, as for any other language: the Latin labels live only in the catalogue.
  *
  * Centralizes logic previously duplicated across CalendarHandler::prepareL10N(),
  * EventsHandler::setLocale(), and FerialEventNameGenerator::initializeGettext() (#745).
@@ -47,8 +47,6 @@ final class LocaleConfigurator
 
     /** The API's gettext domain, as every handler binds it. */
     private const TEXT_DOMAIN = 'litcal';
-
-    private static bool $latinFallbackWarned = false;
 
     /**
      * Apply the process-global locale for the given request locale and return the
@@ -146,13 +144,11 @@ final class LocaleConfigurator
             return;
         }
 
-        putenv('LANGUAGE');
-        if (self::$latinFallbackWarned === false) {
-            self::$latinFallbackWarned = true;
-            error_log(
-                'LocaleConfigurator: none of ' . implode(', ', self::$latinMessagesLocales)
-                . ' is installed, so Latin responses fall back to untranslated (English) messages.'
-            );
-        }
+        // The Latin labels live only in the Latin catalogue: an English fallback would turn a Latin response
+        // English without a word, so Latin fails like any other language whose system locale is missing.
+        throw new ServiceUnavailableException(
+            'Could not set LC_MESSAGES to any of ' . implode(', ', self::$latinMessagesLocales)
+            . ', so the Latin catalogue cannot be read.'
+        );
     }
 }

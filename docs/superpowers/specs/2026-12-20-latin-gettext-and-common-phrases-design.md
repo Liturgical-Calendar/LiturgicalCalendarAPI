@@ -89,7 +89,14 @@ left empty, and that the Latin special cases in the code shrink to what is genui
   `_('From the Common of the Dedication of a Church')`, `_('From the Common of the Blessed Virgin Mary')`,
   `_('From the Common of Martyrs')`, `_('From the Common of Pastors')`, `_('From the Common of Doctors')`,
   `_('From the Common of Virgins')`, `_('From the Common of Holy Men and Women')`. English output is unchanged.
-- `LitCommons::fullTranslate()` uses it; the specific part (`': ' . For One Martyr`) and the `'; ' . or` join stay.
+- `LitCommons::fullTranslate()` uses it; the specific part (`': ' . For One Martyr`) stays.
+- Alternatives follow the Missal: Missale Romanum 2002 prints "De Communi martyrum: pro virgine martyre, vel de
+  Communi virginum: pro una virgine", a comma and a lowercase continuation. Case cannot be changed in code (German
+  capitalises nouns), so `LitCommon` gains a second method with seven continuation phrases, `_('or from the Common of
+  Martyrs')` and so on, and the separator before them is translatable (`pgettext`, English and Latin `', '`). English
+  reads "From the Common of Martyrs: For a Virgin Martyr, or from the Common of Virgins: For One Virgin". In Latin the
+  specific commons are lowercase after the colon ("pro uno martyre"), as printed. (Decided with the user while
+  implementing PR 2.)
 - `LitCommon::possessive()` and its four `pgettext` strings are removed; so are the Latin branches in `LitCommons`
   (`'De Commune'`, `'vel'`, `getPossessive()`, and `i18n()`'s Latin path for the general commons once their phrases
   are in the catalogue). The specific commons ("Pro uno martyre") move to the catalogue in the same PR, since

@@ -56,50 +56,6 @@ enum LitCommon: string
 
     case NONE = '';
 
-    /**
-     * Latin values of the Commons of Saints.
-     *
-     * @var array<string,string>
-     */
-    public const LATIN = [
-        LitCommon::PROPRIO->name                                     => 'Proprio',
-        LitCommon::DEDICATIONIS_ECCLESIAE->name                      => 'Dedicationis ecclesiæ',
-        LitCommon::BEATAE_MARIAE_VIRGINIS->name                      => 'Beatæ Mariæ Virginis',
-        LitCommon::MARTYRUM->name                                    => 'Martyrum',
-        LitCommon::PASTORUM->name                                    => 'Pastorum',
-        LitCommon::DOCTORUM->name                                    => 'Doctorum',
-        LitCommon::VIRGINUM->name                                    => 'Virginum',
-        LitCommon::SANCTORUM_ET_SANCTARUM->name                      => 'Sanctorum et Sanctarum',
-        LitCommon::PRO_UNO_MARTYRE->name                             => 'Pro uno martyre',
-        LitCommon::PRO_PLURIBUS_MARTYRIBUS->name                     => 'Pro pluribus martyribus',
-        LitCommon::PRO_MISSIONARIIS_MARTYRIBUS->name                 => 'Pro missionariis martyribus',
-        LitCommon::PRO_UNO_MISSIONARIO_MARTYRE->name                 => 'Pro uno missionario martyre',
-        LitCommon::PRO_PLURIBUS_MISSIONARIIS_MARTYRIBUS->name        => 'Pro pluribus missionariis martyribus',
-        LitCommon::PRO_VIRGINE_MARTYRE->name                         => 'Pro virgine martyre',
-        LitCommon::PRO_SANCTA_MULIERE_MARTYRE->name                  => 'Pro sancta muliere martyre',
-        LitCommon::PRO_PAPA->name                                    => 'Pro papa',
-        LitCommon::PRO_EPISCOPO->name                                => 'Pro episcopo',
-        LitCommon::PRO_UNO_PASTORE->name                             => 'Pro uno pastore',
-        LitCommon::PRO_PLURIBUS_PASTORIBUS->name                     => 'Pro pluribus pastoribus',
-        LitCommon::PRO_FUNDATORIBUS_ECCLESIARUM->name                => 'Pro fundatoribus ecclesiarum',
-        LitCommon::PRO_UNO_FUNDATORE->name                           => 'Pro uno fundatore',
-        LitCommon::PRO_PLURIBUS_FUNDATORIBUS->name                   => 'Pro pluribus fundatoribus',
-        LitCommon::PRO_MISSIONARIIS->name                            => 'Pro missionariis',
-        LitCommon::PRO_UNA_VIRGINE->name                             => 'Pro una virgine',
-        LitCommon::PRO_PLURIBUS_VIRGINIBUS->name                     => 'Pro pluribus virginibus',
-        LitCommon::PRO_PLURIBUS_SANCTIS->name                        => 'Pro pluribus sanctis',
-        LitCommon::PRO_UNO_SANCTO->name                              => 'Pro uno sancto',
-        LitCommon::PRO_ABBATE->name                                  => 'Pro abbate',
-        LitCommon::PRO_MONACHO->name                                 => 'Pro monacho',
-        LitCommon::PRO_MONIALI->name                                 => 'Pro moniali',
-        LitCommon::PRO_RELIGIOSIS->name                              => 'Pro religiosis',
-        LitCommon::PRO_IIS_QUI_OPERA_MISERICORDIAE_EXERCUERUNT->name => 'Pro iis qui opera misericordiae exercuerunt',
-        LitCommon::PRO_EDUCATORIBUS->name                            => 'Pro educatoribus',
-        LitCommon::PRO_SANCTIS_MULIERIBUS->name                      => 'Pro sanctis mulieribus',
-        LitCommon::NONE->name                                        => '',
-    ];
-
-
     /** @var LitCommon[] */
     public const COMMUNES_GENERALIS = [
         LitCommon::PROPRIO,
@@ -235,31 +191,64 @@ enum LitCommon: string
     }
 
     /**
-     * Returns glue string for use between "From the Common" and the actual common.
+     * The whole phrase that introduces a general common, as the printed Missals give it: "From the Common of Martyrs"
+     * (The Roman Missal, 2011), "De Communi martyrum" (Missale Romanum, 2002), "Dal Comune dei martiri" (Messale
+     * Romano, 2020). Whole phrases rather than "From the Common" + "of" + name, so that each language writes its own
+     * grammar (Croatian and Hungarian decline the name, Latin has no preposition at all).
      *
-     * If the LitCommon case is not one of the General Commons, an exception will be thrown.
-     * For LitCommon::BEATAE_MARIAE_VIRGINIS, returns the singular feminine form "of the".
-     * For LitCommon::VIRGINUM, returns the plural feminine form "of".
-     * For LitCommon::MARTYRUM, LitCommon::PASTORUM, LitCommon::DOCTORUM, LitCommon::SANCTORUM_ET_SANCTARUM, returns the plural maculine form "of".
-     * For LitCommon::DEDICATIONIS_ECCLESIAE, returns the singular feminine form "of the".
-     * For all other cases (?), returns the singular masculine form "of the".
-     * @return string
+     * @throws \InvalidArgumentException for the Proper, NONE, or a specific common
      */
-    public function possessive(): string
+    public function fromTheCommon(): string
     {
-        if (false === in_array($this, LitCommon::COMMUNES_GENERALIS)) {
-            throw new \InvalidArgumentException('cannot get a possessive form for LitCommon::' . $this->name . ', only General Commons are supported');
-        }
-
         return match ($this) {
-            /**translators: "From the Common [of the] Blessed Virgin Mary|Dedication of a Church" (singular feminine). Latin: leave empty! */
-            LitCommon::BEATAE_MARIAE_VIRGINIS, LitCommon::DEDICATIONIS_ECCLESIAE => pgettext('(SING_FEMM)', 'of the'),
-            /**translators: "From the Common [of] Virgins" (plural feminine). Latin: leave empty! */
-            LitCommon::VIRGINUM => pgettext('(PLUR_FEMM)', 'of'),
-            /**translators: "From the Common [of] Martyrs|Pastors|Doctors|Holy Men and Women" (plural masculine). Latin: leave empty! */
-            LitCommon::MARTYRUM, LitCommon::PASTORUM, LitCommon::DOCTORUM, LitCommon::SANCTORUM_ET_SANCTARUM => pgettext('(PLUR_MASC)', 'of'),
-            /**translators: "From the Common [of the] (no current cases)" (singular masculine). Latin: leave empty! */
-            default => pgettext('(SING_MASC)', 'of the')
+            /**translators: introduces the texts of a Mass: copy the wording of the Roman Missal in your language */
+            LitCommon::DEDICATIONIS_ECCLESIAE => _('From the Common of the Dedication of a Church'),
+            /**translators: introduces the texts of a Mass: copy the wording of the Roman Missal in your language */
+            LitCommon::BEATAE_MARIAE_VIRGINIS => _('From the Common of the Blessed Virgin Mary'),
+            /**translators: introduces the texts of a Mass: copy the wording of the Roman Missal in your language */
+            LitCommon::MARTYRUM => _('From the Common of Martyrs'),
+            /**translators: introduces the texts of a Mass: copy the wording of the Roman Missal in your language */
+            LitCommon::PASTORUM => _('From the Common of Pastors'),
+            /**translators: introduces the texts of a Mass: copy the wording of the Roman Missal in your language */
+            LitCommon::DOCTORUM => _('From the Common of Doctors of the Church'),
+            /**translators: introduces the texts of a Mass: copy the wording of the Roman Missal in your language */
+            LitCommon::VIRGINUM => _('From the Common of Virgins'),
+            /**translators: introduces the texts of a Mass: copy the wording of the Roman Missal in your language */
+            LitCommon::SANCTORUM_ET_SANCTARUM => _('From the Common of Holy Men and Women'),
+            default => throw self::notAGeneralCommon($this),
         };
+    }
+
+    /**
+     * The phrase for a general common offered as an alternative to the one before it, which the Missals lowercase after
+     * a separator: "…: For a Virgin Martyr, or from the Common of Virgins: For One Virgin" (The Roman Missal, 2011),
+     * "…: pro virgine martyre, vel de Communi virginum: pro una virgine" (Missale Romanum, 2002).
+     *
+     * @throws \InvalidArgumentException for the Proper, NONE, or a specific common
+     */
+    public function orFromTheCommon(): string
+    {
+        return match ($this) {
+            /**translators: an alternative to the Common named before it, e.g. "From the Common of Martyrs: For a Virgin Martyr, or from the Common of the Dedication of a Church": copy the wording of the Roman Missal in your language */
+            LitCommon::DEDICATIONIS_ECCLESIAE => _('or from the Common of the Dedication of a Church'),
+            /**translators: an alternative to the Common named before it, e.g. "From the Common of Virgins: For One Virgin, or from the Common of the Blessed Virgin Mary": copy the wording of the Roman Missal in your language */
+            LitCommon::BEATAE_MARIAE_VIRGINIS => _('or from the Common of the Blessed Virgin Mary'),
+            /**translators: an alternative to the Common named before it, e.g. "From the Common of Pastors: For a Bishop, or from the Common of Martyrs": copy the wording of the Roman Missal in your language */
+            LitCommon::MARTYRUM => _('or from the Common of Martyrs'),
+            /**translators: an alternative to the Common named before it, e.g. "From the Common of Martyrs: For One Martyr, or from the Common of Pastors": copy the wording of the Roman Missal in your language */
+            LitCommon::PASTORUM => _('or from the Common of Pastors'),
+            /**translators: an alternative to the Common named before it, e.g. "From the Common of Pastors: For a Bishop, or from the Common of Doctors of the Church": copy the wording of the Roman Missal in your language */
+            LitCommon::DOCTORUM => _('or from the Common of Doctors of the Church'),
+            /**translators: an alternative to the Common named before it, e.g. "From the Common of Martyrs: For a Virgin Martyr, or from the Common of Virgins": copy the wording of the Roman Missal in your language */
+            LitCommon::VIRGINUM => _('or from the Common of Virgins'),
+            /**translators: an alternative to the Common named before it, e.g. "From the Common of Pastors: For One Pastor, or from the Common of Holy Men and Women": copy the wording of the Roman Missal in your language */
+            LitCommon::SANCTORUM_ET_SANCTARUM => _('or from the Common of Holy Men and Women'),
+            default => throw self::notAGeneralCommon($this),
+        };
+    }
+
+    private static function notAGeneralCommon(LitCommon $litCommon): \InvalidArgumentException
+    {
+        return new \InvalidArgumentException('LitCommon::' . $litCommon->name . ' has no "From the Common of …" phrase: only the general Commons other than the Proper do');
     }
 }

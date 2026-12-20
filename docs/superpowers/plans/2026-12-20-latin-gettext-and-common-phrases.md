@@ -187,7 +187,8 @@ text domain if the test bound it.
   and give it the same locale set-up.
 - [ ] **Step 2: Run, expect FAIL** (method missing).
 - [ ] **Step 3: Implement** `fromTheCommon()` and the new `fullTranslate()`: for each item, `fromTheCommon()` of the
-  general common, then `': ' . translate()` of the specific one if present; join with `'; ' . _('or') . ' '`. Keep the
+  general common, then `': ' . translate()` of the specific one if present; each later item uses
+  `orFromTheCommon()` instead, joined by the translatable separator (see the spec's PR 2 alternatives rule). Keep the
   PROPRIO and NONE early returns, PROPRIO now via `translate()` (`_('Proper')`).
 - [ ] **Step 4: Run.** English rows pass now; the `la`/`hr`/`hu`/`it` rows pass after Task 6. `composer analyse` clean.
 - [ ] **Step 5: Commit** `feat(i18n): translate "From the Common of …" as whole phrases`.
