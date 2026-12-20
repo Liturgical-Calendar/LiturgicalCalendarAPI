@@ -866,9 +866,9 @@ msgid ""
 "the liturgical event `%2$s` for the year %3$d, but the Common was already "
 "set to that value. The override had no effect."
 msgstr ""
-"O calendário diocesano de %1$s declarou uma substituição `setProperty:"
-"common` para o evento litúrgico `%2$s` para o ano %3$d, mas o Comum já "
-"estava definido para esse valor. A substituição não teve efeito."
+"O calendário diocesano de %1$s declarou uma substituição "
+"`setProperty:common` para o evento litúrgico `%2$s` para o ano %3$d, mas o "
+"Comum já estava definido para esse valor. A substituição não teve efeito."
 
 #. translators: 1. Diocese name, 2. Event key, 3. Requested calendar year
 #: src/Handlers/CalendarHandler.php:1976
@@ -1705,9 +1705,9 @@ msgid ""
 "property can only express relativity to the liturgical event with key '%2$s' "
 "using keywords %3$s."
 msgstr ""
-"Não é possível criar evento litúrgico móvel '%1$s': a propriedade `strtotime."
-"relative_time` só pode expressar relatividade ao evento litúrgico com chave "
-"'%2$s' usando palavras-chave %3$s."
+"Não é possível criar evento litúrgico móvel '%1$s': a propriedade "
+"`strtotime.relative_time` só pode expressar relatividade ao evento litúrgico "
+"com chave '%2$s' usando palavras-chave %3$s."
 
 #. translators: Do not translate 'strtotime'! 1. Name of the mobile liturgical event being created, 2. Value of the 'strtotime' property
 #: src/Handlers/CalendarHandler.php:6328

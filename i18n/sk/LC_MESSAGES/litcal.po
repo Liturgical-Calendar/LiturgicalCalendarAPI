@@ -995,8 +995,8 @@ msgid ""
 msgstr ""
 "V roku 2012 dal pápež Benedikt XVI. biskupským konferenciám možnosť zaradiť "
 "sviatok Nášho Pána Ježiša Krista, Večného Veľkňaza, do svojich liturgických "
-"kalendárov na štvrtok po Turícach: platí pre kalendár '%1$s' v roku "
-"'%2$d' (%3$s)."
+"kalendárov na štvrtok po Turícach: platí pre kalendár '%1$s' v roku '%2$d' "
+"(%3$s)."
 
 #. translators: 1: LiturgicalEvent name, 2: Superseding LiturgicalEvent grade, 3: Superseding LiturgicalEvent name, 4: Requested calendar year
 #: src/Handlers/CalendarHandler.php:2835 src/Handlers/CalendarHandler.php:2881
@@ -1695,9 +1695,9 @@ msgid ""
 "property can only express relativity to the liturgical event with key '%2$s' "
 "using keywords %3$s."
 msgstr ""
-"Nedá sa vytvoriť mobilnú liturgickú udalosť '%1$s': vlastnosť `strtotime."
-"relative_time` môže vyjadriť relatívnosť len voči liturgickej udalosti s "
-"kľúčom '%2$s' pomocou kľúčových slov %3$s."
+"Nedá sa vytvoriť mobilnú liturgickú udalosť '%1$s': vlastnosť "
+"`strtotime.relative_time` môže vyjadriť relatívnosť len voči liturgickej "
+"udalosti s kľúčom '%2$s' pomocou kľúčových slov %3$s."
 
 #. translators: Do not translate 'strtotime'! 1. Name of the mobile liturgical event being created, 2. Value of the 'strtotime' property
 #: src/Handlers/CalendarHandler.php:6328
