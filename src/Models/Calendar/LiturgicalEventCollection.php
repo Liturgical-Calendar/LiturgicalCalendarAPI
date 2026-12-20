@@ -421,6 +421,17 @@ final class LiturgicalEventCollection
     }
 
     /**
+     * The messages about decisions taken while calculating the calendar (the Vigil Masses that coincide with another
+     * celebration), in the order they were taken, for the response's `messages`.
+     *
+     * @return string[]
+     */
+    public function getMessages(): array
+    {
+        return $this->Messages;
+    }
+
+    /**
      * Gets a LiturgicalEvent object by key.
      *
      * @param string $key The key of the liturgical event to retrieve.
@@ -2122,10 +2133,19 @@ final class LiturgicalEventCollection
      * @param StdClassLiturgicalEvent $coincidingEvent The celebration of the day before.
      * @param bool $eveningMass Whether the evening Mass is the Vigil Mass of the celebration.
      * @param bool $eveningPrayer Whether Evening Prayer is I Vespers of the celebration.
+     * @param bool $leftToTheOrdinary Whether both days are of precept: such an evening "solvi non potest per normam
+     *                                universalem", and the Ordinary indicates the practice to follow
+     *                                (Notitiae 10 [1974] 222-223, n. 4).
      * @return void
      */
-    private function giveVigilEvening(LiturgicalEvent $litEvent, string $litEventGradeLcl, \stdClass $coincidingEvent, bool $eveningMass, bool $eveningPrayer): void
-    {
+    private function giveVigilEvening(
+        LiturgicalEvent $litEvent,
+        string $litEventGradeLcl,
+        \stdClass $coincidingEvent,
+        bool $eveningMass,
+        bool $eveningPrayer,
+        bool $leftToTheOrdinary = false
+    ): void {
         $litEvent->has_vigil_mass              = $eveningMass;
         $litEvent->has_vesper_i                = $eveningPrayer;
         $coincidingEvent->event->has_vesper_ii = !$eveningPrayer;
@@ -2171,6 +2191,20 @@ final class LiturgicalEventCollection
                 '<a href="%s" target="_blank">Notitiae 20 (1984) 603-605</a>',
                 'https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf'
             ) . ')';
+
+        if ($leftToTheOrdinary) {
+            $this->Messages[] = '<span style="padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;">'
+                . _('TO BE DECIDED BY THE ORDINARY') . '</span> ' . sprintf(
+                    /**translators: 1: name of the celebration whose evening it is, 2: name of the celebration of the following day, 3: year */
+                    _('\'%1$s\' and \'%2$s\', the day after, are both of precept in the year %3$d. No universal norm settles which Mass is celebrated on that evening: this calendar follows the general indications given above, and the local Ordinary indicates the practice to follow in the diocese at the beginning of the year, departing from them if pastoral reasons call for it.'),
+                    $coincidingEvent->event->name,
+                    $litEvent->name,
+                    $this->CalendarParams->Year
+                ) . ' (' . sprintf(
+                    '<a href="%s" target="_blank">Notitiae 10 (1974) 222-223, n. 4</a>',
+                    'https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf'
+                ) . ')';
+        }
     }
 
     /**
@@ -2316,7 +2350,8 @@ final class LiturgicalEventCollection
 
         if ($litEvent->grade === LitGrade::HIGHER_SOLEMNITY) {
             if ($this->liturgicalEventCanHaveVigil($coincidingEvent)) {
-                $this->giveVigilEvening($litEvent, $litEventGradeLcl, $coincidingEvent, true, true);
+                $leftToTheOrdinary = self::isDayOfPrecept($litEvent) && self::isDayOfPrecept($coincidingEvent->event);
+                $this->giveVigilEvening($litEvent, $litEventGradeLcl, $coincidingEvent, true, true, $leftToTheOrdinary);
             }
             return;
         }
@@ -2330,9 +2365,10 @@ final class LiturgicalEventCollection
             return;
         }
 
-        $eveningPrayer = $this->nextDayKeepsEveningPrayer($litEvent, $coincidingEvent);
-        $eveningMass   = $this->nextDayHasEveningMass($litEvent, $coincidingEvent, $eveningPrayer);
-        $this->giveVigilEvening($litEvent, $litEventGradeLcl, $coincidingEvent, $eveningMass, $eveningPrayer);
+        $eveningPrayer     = $this->nextDayKeepsEveningPrayer($litEvent, $coincidingEvent);
+        $eveningMass       = $this->nextDayHasEveningMass($litEvent, $coincidingEvent, $eveningPrayer);
+        $leftToTheOrdinary = self::isDayOfPrecept($litEvent) && self::isDayOfPrecept($coincidingEvent->event);
+        $this->giveVigilEvening($litEvent, $litEventGradeLcl, $coincidingEvent, $eveningMass, $eveningPrayer, $leftToTheOrdinary);
     }
 
     /**

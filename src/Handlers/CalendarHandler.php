@@ -8151,6 +8151,7 @@ final class CalendarHandler extends AbstractHandler
         $this->Cal->setSeasonsAndHolyDaysOfObligation($this->holyDaysOfObligationFromAdvent());
 
         $this->Cal->setYearCyclesAndVigils();
+        array_push($this->Messages, ...$this->Cal->getMessages());
 
         // For any celebrations that do not yet have a psalter_week property, make an attempt to calculate the value if applicable
         $this->Cal->calculatePsalterWeek();

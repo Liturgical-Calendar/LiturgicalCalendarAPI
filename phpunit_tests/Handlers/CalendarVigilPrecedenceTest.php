@@ -37,6 +37,9 @@ final class CalendarVigilPrecedenceTest extends AbstractHandlerTestCase
     /** @var array<string, array<string, array<string, mixed>>> Events by event_key, by calendar path. */
     private static array $calendars = [];
 
+    /** @var array<string, list<string>> The messages, by calendar path. */
+    private static array $messages = [];
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -77,7 +80,26 @@ final class CalendarVigilPrecedenceTest extends AbstractHandlerTestCase
             self::assertIsString($event['event_key']);
             $events[$event['event_key']] = $event;
         }
+        self::assertIsArray($body['messages']);
+        self::$messages[$path]         = array_values(array_filter($body['messages'], 'is_string'));
         return self::$calendars[$path] = $events;
+    }
+
+    /**
+     * The messages of a calendar about an evening of the given civil year that name both celebrations and contain
+     * the given text. A liturgical year is calculated from two civil years, and each message names its own.
+     *
+     * @param list<string> $pathParams
+     * @return list<string>
+     */
+    private function messagesAbout(array $pathParams, int $year, string $current, string $next, string $text): array
+    {
+        $events = $this->events($pathParams);
+        $needed = [$text, "year {$year}", (string) ( $events[$current]['name'] ?? $current ), (string) ( $events[$next]['name'] ?? $next )];
+        return array_values(array_filter(
+            self::$messages[implode('/', $pathParams)],
+            static fn (string $m): bool => [] === array_filter($needed, static fn (string $n): bool => false === str_contains($m, $n))
+        ));
     }
 
     /**
@@ -135,6 +157,49 @@ final class CalendarVigilPrecedenceTest extends AbstractHandlerTestCase
         bool $nextHasEveningMass
     ): void {
         self::assertEvening($this->events(['1985']), $evening, $current, $next, $nextHasEveningPrayer, $nextHasEveningMass);
+    }
+
+    #[DataProvider('notitiae1984')]
+    public function testEachDecisionIsExplainedInTheMessages(string $evening, string $current, string $next, bool $nextHasEveningPrayer, bool $nextHasEveningMass): void
+    {
+        $messages = $this->messagesAbout(['1985'], (int) substr($evening, 0, 4), $current, $next, 'Notitiae 20 (1984) 603-605');
+        self::assertCount(1, $messages, "the evening of {$evening} is explained");
+        $outcome = match (true) {
+            $nextHasEveningPrayer && $nextHasEveningMass   => 'The first has precedence',
+            !$nextHasEveningPrayer && !$nextHasEveningMass => 'The last has precedence',
+            $nextHasEveningMass                            => 'the day of precept, whereas Vespers are Vespers II',
+            default                                        => 'which ranks higher, whereas the evening Mass is that of',
+        };
+        self::assertStringContainsString($outcome, $messages[0]);
+    }
+
+    /**
+     * When both days are of precept, "hi et similes casus solvi non possunt per normam universalem": the calendar
+     * follows the general indications, and the Ordinary indicates the practice of the diocese at the beginning of
+     * the year (Notitiae 10 [1974] 222-223, n. 4), which a message says prominently. The note names the first two
+     * cases. In the General Roman Calendar the Immaculate Conception, Saints Peter and Paul and St Joseph are holy
+     * days of obligation; the Nativity of St John the Baptist, the Presentation and All Souls are not.
+     *
+     * @return array<string, array{string, int, string, string, bool}>
+     */
+    public static function leftToTheOrdinary(): array
+    {
+        return [
+            'Christmas on Saturday 25 December 2004'       => ['2005', 2004, 'Christmas', 'HolyFamily', true],
+            'Fourth Sunday of Advent on 24 December 2023'  => ['2024', 2023, 'Advent4', 'Christmas', true],
+            'Immaculate Conception, Saturday 8 Dec 1984'   => ['1985', 1984, 'ImmaculateConception', 'Advent2', true],
+            'Saints Peter and Paul, Saturday 29 June 1985' => ['1985', 1985, 'StsPeterPaulAp', 'OrdSunday13', true],
+            'St Joseph, Monday 20 March 2023'              => ['2023', 2023, 'Lent4', 'StJoseph', true],
+            'St John the Baptist, Monday 24 June 1985'     => ['1985', 1985, 'OrdSunday12', 'NativityJohnBaptist', false],
+            'Presentation, Saturday 2 February 1985'       => ['1985', 1985, 'Presentation', 'OrdSunday4', false],
+            'All Souls, Saturday 2 November 1985'          => ['1985', 1985, 'AllSouls', 'OrdSunday31', false],
+        ];
+    }
+
+    #[DataProvider('leftToTheOrdinary')]
+    public function testAnEveningOfTwoDaysOfPreceptIsLeftToTheOrdinary(string $calendarYear, int $year, string $current, string $next, bool $flagged): void
+    {
+        self::assertCount($flagged ? 1 : 0, $this->messagesAbout([$calendarYear], $year, $current, $next, 'Notitiae 10 (1974) 222-223, n. 4'));
     }
 
     public function testASundayOfLentKeepsTheEveningBeforeAHolyDayOfObligation(): void
