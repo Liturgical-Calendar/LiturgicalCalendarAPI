@@ -8,9 +8,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-20 12:32+0000\n"
-"PO-Revision-Date: 2026-12-19 22:59+0000\n"
+"PO-Revision-Date: 2026-12-20 13:44+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Indonesian <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/id/>\n"
@@ -1776,22 +1776,21 @@ msgid "Vigil Mass"
 msgstr "Misa Vigili"
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2182
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
 "year %5$d."
-msgstr "%1$s '%2$s' digantikan oleh %3$s '%4$s' di tahun %5$d."
+msgstr ""
+"Misa Vigili untuk %1$s '%2$s' bertepatan dengan %3$s '%4$s' pada tahun %5$d."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2192
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "The first has precedence: it will have Vespers I and a Vigil Mass, whereas "
 "'%s' will have neither Vespers II nor an evening Mass."
 msgstr ""
-"Misa Vigili untuk %1$s '%2$s' bertepatan dengan %3$s '%4$s' pada tahun %5$d. "
-"Karena Hari Raya pertama memiliki prioritas, maka akan memiliki Vesper I dan "
-"Misa vigili, sementara Hari Raya terakhir tidak akan memiliki Vesper II atau "
-"Misa malam."
+"Yang pertama memiliki prioritas: ia akan memiliki Vesper I dan Misa Vigili, "
+"sedangkan '%s' tidak akan memiliki Vesper II maupun Misa malam."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2197
 #, php-format
@@ -1799,6 +1798,8 @@ msgid ""
 "The last has precedence: it will keep Vespers II and the evening Mass, "
 "whereas '%s' will have neither a Vigil Mass nor Vespers I."
 msgstr ""
+"Yang terakhir memiliki prioritas: ia akan mempertahankan Vesper II dan Misa "
+"malam, sedangkan '%s' tidak akan memiliki Misa Vigili maupun Vesper I."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2202
 #, php-format
@@ -1806,6 +1807,8 @@ msgid ""
 "The evening Mass is the Vigil Mass of '%1$s', the day of precept, whereas "
 "Vespers are Vespers II of '%2$s', which ranks higher."
 msgstr ""
+"Misa malam adalah Misa Vigili dari '%1$s', hari wajib, sedangkan Vesper "
+"adalah Vesper II dari '%2$s', yang lebih tinggi peringkatnya."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2208
 #, php-format
@@ -1813,10 +1816,12 @@ msgid ""
 "Vespers are Vespers I of '%1$s', which ranks higher, whereas the evening "
 "Mass is that of '%2$s', the day of precept."
 msgstr ""
+"Vesper adalah Vesper I dari '%1$s', yang lebih tinggi peringkatnya, "
+"sedangkan Misa malam adalah Misa dari '%2$s', hari wajib."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2222
 msgid "TO BE DECIDED BY THE ORDINARY"
-msgstr ""
+msgstr "UNTUK DIPUTUSKAN OLEH ORDINARIAT"
 
 #. translators: 1: name of the celebration whose evening it is, 2: name of the celebration of the following day, 3: year
 #: src/Models/Calendar/LiturgicalEventCollection.php:2224
@@ -1828,6 +1833,12 @@ msgid ""
 "indicates the practice to follow in the diocese at the beginning of the "
 "year, departing from them if pastoral reasons call for it."
 msgstr ""
+"'%1$s' dan '%2$s', hari berikutnya, sama-sama hari wajib pada tahun %3$d. "
+"Tidak ada norma universal yang menetapkan Misa mana yang dirayakan pada "
+"malam itu: kalender ini mengikuti petunjuk umum yang diberikan di atas, dan "
+"Ordinariat setempat menunjukkan praktik yang harus diikuti di keuskupan pada "
+"awal tahun, menyimpang dari petunjuk tersebut bila alasan pastoral "
+"mengharuskannya."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2251
 #, php-format
