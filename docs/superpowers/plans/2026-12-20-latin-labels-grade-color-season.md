@@ -28,29 +28,32 @@ the spec.
   locale, which is the one gettext is set to.
 - Latin catalogue values, decided from the sources:
 
-| msgid                                        | Latin                                                 | Source                                                                                           |
-|----------------------------------------------|-------------------------------------------------------|--------------------------------------------------------------------------------------------------|
-| weekday / w                                  | feria / f                                             | Tabula; abbreviation as the table had it                                                         |
-| commemoration / m*                           | commemoratio / m*                                     | Tabula; abbreviation as the table had it                                                         |
-| optional memorial / m                        | memoria ad libitum / m                                | Normae n. 14, Tabula ("memoriæ ad libitum")                                                      |
-| Memorial / M                                 | Memoria obligatoria / M                               | Tabula                                                                                           |
-| FEAST, FEAST OF THE LORD, SOLEMNITY          | FESTUM, FESTUM DOMINI, SOLLEMNITAS                    | Tabula                                                                                           |
-| celebration with precedence over solemnities | celebratio altioris ordinis quam sollemnitatis        | no printed term; the table's wording is kept                                                     |
-| green, purple, white, red, rose, black       | viridis, violaceus, albus, ruber, rosaceus, niger     | IGMR n. 346                                                                                      |
-| morello (Ambrosian)                          | violaceus                                             | Missale Ambrosianum 1981, n. 321 d (PDF p. 56); the rite never uses the Roman purple             |
-| Advent, Christmas, Ordinary Time             | Tempus Adventus, Tempus Nativitatis, Tempus per annum | Missal headings                                                                                  |
-| Lent                                         | Tempus Quadragesimæ                                   | Missal heading (the table's "Quadragesima" was wrong)                                            |
-| Easter Triduum                               | Sacrum Triduum paschale                               | Missal heading                                                                                   |
-| Easter                                       | Tempus paschale                                       | Missal heading                                                                                   |
-| After Epiphany, After Pentecost (Ambrosian)  | Tempus post Epiphaniam, Tempus post Pentecosten       | no Latin edition of the reformed rite; in MA 1981 these weeks are "tempus « per annum »" (n. 43) |
+| msgid                                        | Latin                                                 | Source                                                                                         |
+|----------------------------------------------|-------------------------------------------------------|------------------------------------------------------------------------------------------------|
+| weekday / w                                  | feria / f                                             | Tabula; abbreviation as the table had it                                                       |
+| commemoration / m*                           | commemoratio / m*                                     | Tabula; abbreviation as the table had it                                                       |
+| optional memorial / m                        | memoria ad libitum / m                                | Normae n. 14, Tabula ("memoriæ ad libitum")                                                    |
+| Memorial / M                                 | Memoria obligatoria / M                               | Tabula                                                                                         |
+| FEAST, FEAST OF THE LORD, SOLEMNITY          | FESTUM, FESTUM DOMINI, SOLLEMNITAS                    | Tabula                                                                                         |
+| celebration with precedence over solemnities | celebratio altioris ordinis quam sollemnitatis        | no printed term; the table's wording is kept                                                   |
+| green, purple, white, red, rose, black       | viridis, violaceus, albus, ruber, rosaceus, niger     | IGMR n. 346                                                                                    |
+| morello (Ambrosian)                          | violaceus                                             | Missale Ambrosianum 1981, n. 321 d (PDF p. 56); the rite never uses the Roman purple           |
+| Advent, Christmas, Ordinary Time             | Tempus Adventus, Tempus Nativitatis, Tempus per annum | Missal headings                                                                                |
+| Lent                                         | Tempus Quadragesimæ                                   | Missal heading (the table's "Quadragesima" was wrong)                                          |
+| Easter Triduum                               | Sacrum Triduum paschale                               | Missal heading                                                                                 |
+| Easter                                       | Tempus paschale                                       | Missal heading                                                                                 |
+| After Epiphany, After Pentecost (Ambrosian)  | Tempus post Epiphaniam, Tempus post Pentecosten       | not in MA 1981, where these weeks are "tempus « per annum »" (n. 43); to check against MA 2026 |
 
 ## Ambrosian sources
 
-The Missale Ambrosianum (1981), the post-conciliar Latin edition, is saved with its OCR text in the user's
-`Documents/LitCal/Ambrosian Missals` folder. It settles morello: n. 321 d gives "Color violaceus" for Advent and Lent, and
+In the Ambrosian rite the Italian edition is the authority and the Latin is its translation. The Latin of the edition in
+force is the Missale Ambrosianum editio altera (Centro Ambrosiano, 2026, ISBN 9788868948627), which replaced the 1981
+Latin; the project has no copy of it yet. The 1981 edition, saved with its OCR text in the user's
+`Documents/LitCal/Ambrosian Missals` folder, stands in for it: n. 321 d gives "Color violaceus" for Advent and Lent, and
 the rite's colours (`AmbrosianRiteProfile::colors()`) never include the Roman purple, so no calendar shows two colours
-both called "violaceus". It has no names for the seasons after Epiphany and after Pentecost, which the later reform
-introduced and which exist only in Italian; the plan keeps the descriptive "Tempus post …", recorded in the PR.
+both called "violaceus". The seasons after Epiphany and after Pentecost came with the 2024 reform, so the 1981 book
+cannot name them; the plan keeps the descriptive "Tempus post …". All three values are provisional until checked against
+the 2026 edition, and the PR says so.
 
 ## Review Focus
 

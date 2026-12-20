@@ -36,7 +36,7 @@ use LiturgicalCalendar\Api\Router;
  * - **A Latin edition is therefore NOT its own `missal_id` — it is an i18n sidecar.** This is
  *   already how the shipped data is structured: `propriumdesanctis_2024/i18n/it.json` and `la.json`
  *   are the same edition in two languages. The 1981 Latin belongs to the 1976 edition; the
- *   forthcoming 2026 Latin will belong to the 2024 edition. Coining `EDITIO_TYPICA_1981` as a
+ *   2026 Latin (*editio altera*, published June 2026) belongs to the 2024 edition. Coining `EDITIO_TYPICA_1981` as a
  *   missal would model a translation as a delta layer, which it is not.
  * - **There is no national tier in the Ambrosian rite.** There is no Ambrosian equivalent of
  *   `US_2011` or `IT_1983`. Every Ambrosian missal is a rite-level edition — which is why
@@ -92,7 +92,7 @@ class AmbrosianMissal
      * (as with {@see \LiturgicalCalendar\Api\Enum\RomanMissal}), not as a claim about a Latin
      * *editio typica* specifically. Unlike the Roman rite, the Ambrosian rite has no Latin edition
      * with content of its own to name that way: the Italian IS the authority, and its Latin
-     * counterpart (1981 for the 1976 edition; a forthcoming 2026 translation of this one) is a
+     * counterpart (1981 for the 1976 edition; the 2026 *editio altera* for this one) is a
      * translation with identical contents, not a separate `missal_id`. There is also no national
      * tier for this rite — every Ambrosian missal is a rite-level edition.
      */

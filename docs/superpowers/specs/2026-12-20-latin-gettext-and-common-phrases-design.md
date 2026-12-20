@@ -135,8 +135,10 @@ Weblate's `api-strings` component reads from `development` and pushes its commit
 One PR per group, each adding the Latin translations to `la/litcal.po` and regenerating the golden masters. Latin
 output is not held identical: where the old hard-coded Latin and the printed source differ, the source wins (the rule
 that liturgical texts match the printed books), and the PR lists the source of every changed value. For the Ambrosian
-rite the source is the Missale Ambrosianum (1981), the post-conciliar Latin edition; terms of the later reform, which
-has no Latin edition, are rulings recorded in the PR.
+rite the source is the Latin translation of the Italian edition in force, the Missale Ambrosianum editio altera
+(Centro Ambrosiano, 2026, ISBN 9788868948627), which replaced the 1981 Latin. The project has no copy of it yet, so
+Ambrosian Latin is taken from the 1981 edition where it has the term, and otherwise ruled in the PR; both are
+provisional until checked against the 2026 book.
 
 Group 1 is done, except the coinciding event's "Die Domini", a single label that moves with group 3: the tables had
 "purpura", "rosea", "Tempus Quadragesima", "Triduum Paschale" and "Tempus Paschale" where the Missale Romanum has
