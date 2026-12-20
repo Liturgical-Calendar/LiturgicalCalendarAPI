@@ -5031,42 +5031,8 @@
             "liturgical_year": "ROK A",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": false,
+            "has_vesper_ii": true,
             "psalter_week": 4,
-            "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Wielki Post"
-        },
-        {
-            "event_key": "StJoseph_vigil",
-            "name": "Święty Józef, Oblubieniec Najświętszej Maryi Panny Msza wigilijna",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "biały"
-            ],
-            "grade": 6,
-            "grade_lcl": "UROCZYSTOŚĆ",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Właściwy",
-            "type": "fixed",
-            "date": "2023-03-19T00:00:00+00:00",
-            "year": 2023,
-            "month": 3,
-            "month_short": "mar",
-            "month_long": "marca",
-            "day": 19,
-            "day_of_the_week_iso8601": 7,
-            "day_of_the_week_short": "niedz.",
-            "day_of_the_week_long": "niedziela",
-            "liturgical_year": "ROK A",
-            "is_vigil_mass": true,
-            "is_vigil_for": "StJoseph",
-            "psalter_week": 0,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Wielki Post"
         },
@@ -5098,8 +5064,8 @@
             "day_of_the_week_short": "pon.",
             "day_of_the_week_long": "poniedziałek",
             "liturgical_year": "ROK A",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vigil_mass": false,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "LENT",
@@ -5316,7 +5282,7 @@
             "liturgical_year": "ROK A",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": true,
+            "has_vesper_ii": false,
             "psalter_week": 0,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Wielki Post"
@@ -6377,38 +6343,6 @@
             "liturgical_season_lcl": "Wielkanoc"
         },
         {
-            "event_key": "StAdalbert_vigil",
-            "name": "Święty Wojciech, biskup i męczennik, główny patron Polski Msza wigilijna",
-            "color": [
-                "red"
-            ],
-            "color_lcl": [
-                "czerwony"
-            ],
-            "grade": 6,
-            "grade_lcl": "UROCZYSTOŚĆ",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "fixed",
-            "date": "2023-04-23T00:00:00+00:00",
-            "year": 2023,
-            "month": 4,
-            "month_short": "kwi",
-            "month_long": "kwietnia",
-            "day": 23,
-            "day_of_the_week_iso8601": 7,
-            "day_of_the_week_short": "niedz.",
-            "day_of_the_week_long": "niedziela",
-            "liturgical_year": "ROK A",
-            "is_vigil_mass": true,
-            "is_vigil_for": "StAdalbert",
-            "psalter_week": 0,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Wielkanoc"
-        },
-        {
             "event_key": "StAdalbert",
             "name": "Święty Wojciech, biskup i męczennik, główny patron Polski",
             "color": [
@@ -6434,8 +6368,8 @@
             "day_of_the_week_short": "pon.",
             "day_of_the_week_long": "poniedziałek",
             "liturgical_year": "ROK A",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vigil_mass": false,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "EASTER",
@@ -7060,38 +6994,6 @@
             "liturgical_season_lcl": "Wielkanoc"
         },
         {
-            "event_key": "StStanislaus_vigil",
-            "name": "Święty Stanisław, biskup i męczennik, główny patron Polski Msza wigilijna",
-            "color": [
-                "red"
-            ],
-            "color_lcl": [
-                "czerwony"
-            ],
-            "grade": 6,
-            "grade_lcl": "UROCZYSTOŚĆ",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "fixed",
-            "date": "2023-05-07T00:00:00+00:00",
-            "year": 2023,
-            "month": 5,
-            "month_short": "maj",
-            "month_long": "maja",
-            "day": 7,
-            "day_of_the_week_iso8601": 7,
-            "day_of_the_week_short": "niedz.",
-            "day_of_the_week_long": "niedziela",
-            "liturgical_year": "ROK A",
-            "is_vigil_mass": true,
-            "is_vigil_for": "StStanislaus",
-            "psalter_week": 0,
-            "liturgical_season": "EASTER",
-            "liturgical_season_lcl": "Wielkanoc"
-        },
-        {
             "event_key": "StStanislaus",
             "name": "Święty Stanisław, biskup i męczennik, główny patron Polski",
             "color": [
@@ -7117,8 +7019,8 @@
             "day_of_the_week_short": "pon.",
             "day_of_the_week_long": "poniedziałek",
             "liturgical_year": "ROK A",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vigil_mass": false,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "EASTER",
@@ -9627,6 +9529,38 @@
             "liturgical_season_lcl": "Okres zwykły"
         },
         {
+            "event_key": "OrdSunday12_vigil",
+            "name": "XII Niedziela Zwykła Msza wigilijna",
+            "color": [
+                "green"
+            ],
+            "color_lcl": [
+                "zielony"
+            ],
+            "grade": 5,
+            "grade_lcl": "ŚWIĘTO PAŃSKIE",
+            "grade_abbr": "Ś✝",
+            "grade_display": "",
+            "common": [],
+            "common_lcl": "",
+            "type": "mobile",
+            "date": "2023-06-24T00:00:00+00:00",
+            "year": 2023,
+            "month": 6,
+            "month_short": "cze",
+            "month_long": "czerwca",
+            "day": 24,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "sob.",
+            "day_of_the_week_long": "sobota",
+            "liturgical_year": "ROK A",
+            "is_vigil_mass": true,
+            "is_vigil_for": "OrdSunday12",
+            "psalter_week": 4,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Okres zwykły"
+        },
+        {
             "event_key": "OrdSunday12",
             "name": "XII Niedziela Zwykła",
             "color": [
@@ -9652,7 +9586,7 @@
             "day_of_the_week_short": "niedz.",
             "day_of_the_week_long": "niedziela",
             "liturgical_year": "ROK A",
-            "has_vigil_mass": false,
+            "has_vigil_mass": true,
             "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 4,
@@ -12909,7 +12843,7 @@
             "day_of_the_week_long": "niedziela",
             "liturgical_year": "ROK A",
             "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 1,
             "liturgical_season": "ORDINARY_TIME",
@@ -19610,6 +19544,12 @@
         "dzień powszedni '<i>Piątek 28. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Święty Jan Kanty, prezbiter</i>' w roku 2023.",
         "dzień powszedni '<i>Poniedziałek 32. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Święci Benedykt, Jan, Mateusz, Izaak i Krystyn, pierwsi męczennicy Polski</i>' w roku 2023.",
         "dzień powszedni '<i>Sobota 32. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Błogosławiona Karolina Kózkówna, dziewica i męczennica</i>' w roku 2023.",
-        "dzień powszedni '<i>Poniedziałek 33. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Święty Rafał Kalinowski, prezbiter</i>' w roku 2023."
+        "dzień powszedni '<i>Poniedziałek 33. Tygodnia Zwykłego</i>' jest zastąpione przez Wspomnienie '<i>Święty Rafał Kalinowski, prezbiter</i>' w roku 2023.",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the <i>obchody z pierwszeństwem przed uroczystościami</i> 'V Niedziela Wielkiego Postu' coincides with the UROCZYSTOŚĆ 'Zwiastowanie Pańskie' in the year 2023. The first has precedence: it will have Vespers I and a Vigil Mass, whereas 'Zwiastowanie Pańskie' will have neither Vespers II nor an evening Mass. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the UROCZYSTOŚĆ 'Święty Józef, Oblubieniec Najświętszej Maryi Panny' coincides with the <i>obchody z pierwszeństwem przed uroczystościami</i> 'IV Niedziela Wielkiego Postu' in the year 2023. The last has precedence: it will keep Vespers II and the evening Mass, whereas 'Święty Józef, Oblubieniec Najświętszej Maryi Panny' will have neither a Vigil Mass nor Vespers I. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the Niedziela 'XXI Niedziela Zwykła' coincides with the UROCZYSTOŚĆ 'Najświętsza Maryja Panna Częstochowska' in the year 2023. The evening Mass is the Vigil Mass of 'XXI Niedziela Zwykła', the day of precept, whereas Vespers are Vespers II of 'Najświętsza Maryja Panna Częstochowska', which ranks higher. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the Niedziela 'XII Niedziela Zwykła' coincides with the UROCZYSTOŚĆ 'Narodzenie świętego Jana Chrzciciela' in the year 2023. The evening Mass is the Vigil Mass of 'XII Niedziela Zwykła', the day of precept, whereas Vespers are Vespers II of 'Narodzenie świętego Jana Chrzciciela', which ranks higher. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the UROCZYSTOŚĆ 'Święty Wojciech, biskup i męczennik, główny patron Polski' coincides with the <i>obchody z pierwszeństwem przed uroczystościami</i> 'III Niedziela Wielkanocna' in the year 2023. The last has precedence: it will keep Vespers II and the evening Mass, whereas 'Święty Wojciech, biskup i męczennik, główny patron Polski' will have neither a Vigil Mass nor Vespers I. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the UROCZYSTOŚĆ 'Święty Stanisław, biskup i męczennik, główny patron Polski' coincides with the <i>obchody z pierwszeństwem przed uroczystościami</i> 'V Niedziela Wielkanocna' in the year 2023. The last has precedence: it will keep Vespers II and the evening Mass, whereas 'Święty Stanisław, biskup i męczennik, główny patron Polski' will have neither a Vigil Mass nor Vespers I. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)"
     ]
 }

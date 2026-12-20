@@ -1688,7 +1688,7 @@
             "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20250105#536",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": true,
+            "has_vesper_ii": false,
             "psalter_week": 0,
             "liturgical_season": "CHRISTMAS",
             "liturgical_season_lcl": "Natale"
@@ -9992,39 +9992,6 @@
             "liturgical_season_lcl": "Tempo Ordinario"
         },
         {
-            "event_key": "StsPeterPaulAp_vigil",
-            "name": "Santi Pietro e Paolo, Apostoli Messa della vigilia",
-            "color": [
-                "red"
-            ],
-            "color_lcl": [
-                "rosso"
-            ],
-            "grade": 6,
-            "grade_lcl": "SOLENNITÀ",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Proprio",
-            "type": "fixed",
-            "date": "2025-06-28T00:00:00+00:00",
-            "year": 2025,
-            "month": 6,
-            "month_short": "giu",
-            "month_long": "giugno",
-            "day": 28,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "sab",
-            "day_of_the_week_long": "sabato",
-            "is_vigil_mass": true,
-            "is_vigil_for": "StsPeterPaulAp",
-            "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
             "event_key": "romamo_it_StsPeterPaulAp_vigil",
             "name": "[ Diocesi di Roma ] Santi Pietro e Paolo, Apostoli, Patroni della Chiesa romana Messa della vigilia",
             "color": [
@@ -10053,6 +10020,39 @@
             "day_of_the_week_long": "sabato",
             "is_vigil_mass": true,
             "is_vigil_for": "romamo_it_StsPeterPaulAp",
+            "psalter_week": 0,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Tempo Ordinario"
+        },
+        {
+            "event_key": "StsPeterPaulAp_vigil",
+            "name": "Santi Pietro e Paolo, Apostoli Messa della vigilia",
+            "color": [
+                "red"
+            ],
+            "color_lcl": [
+                "rosso"
+            ],
+            "grade": 6,
+            "grade_lcl": "SOLENNITÀ",
+            "grade_abbr": "S",
+            "grade_display": null,
+            "common": [
+                "Proper"
+            ],
+            "common_lcl": "Proprio",
+            "type": "fixed",
+            "date": "2025-06-28T00:00:00+00:00",
+            "year": 2025,
+            "month": 6,
+            "month_short": "giu",
+            "month_long": "giugno",
+            "day": 28,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "sab",
+            "day_of_the_week_long": "sabato",
+            "is_vigil_mass": true,
+            "is_vigil_for": "StsPeterPaulAp",
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempo Ordinario"
@@ -16797,40 +16797,6 @@
             "liturgical_season_lcl": "Tempo Ordinario"
         },
         {
-            "event_key": "romamo_it_DedicationLateran_vigil",
-            "name": "[ Diocesi di Roma ] Dedicazione della Basilica lateranense Messa della vigilia",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bianco"
-            ],
-            "grade": 5,
-            "grade_lcl": "FESTA DEL SIGNORE",
-            "grade_abbr": "F✝",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Proprio",
-            "type": "fixed",
-            "date": "2025-11-08T00:00:00+00:00",
-            "year": 2025,
-            "month": 11,
-            "month_short": "nov",
-            "month_long": "novembre",
-            "day": 8,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "sab",
-            "day_of_the_week_long": "sabato",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20251109",
-            "is_vigil_mass": true,
-            "is_vigil_for": "romamo_it_DedicationLateran",
-            "psalter_week": 0,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
-        },
-        {
             "event_key": "DedicationLateran_vigil",
             "name": "Dedicazione della Basilica lateranense Messa della vigilia",
             "color": [
@@ -16860,6 +16826,40 @@
             "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20251109",
             "is_vigil_mass": true,
             "is_vigil_for": "DedicationLateran",
+            "psalter_week": 0,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Tempo Ordinario"
+        },
+        {
+            "event_key": "romamo_it_DedicationLateran_vigil",
+            "name": "[ Diocesi di Roma ] Dedicazione della Basilica lateranense Messa della vigilia",
+            "color": [
+                "white"
+            ],
+            "color_lcl": [
+                "bianco"
+            ],
+            "grade": 5,
+            "grade_lcl": "FESTA DEL SIGNORE",
+            "grade_abbr": "F✝",
+            "grade_display": null,
+            "common": [
+                "Proper"
+            ],
+            "common_lcl": "Proprio",
+            "type": "fixed",
+            "date": "2025-11-08T00:00:00+00:00",
+            "year": 2025,
+            "month": 11,
+            "month_short": "nov",
+            "month_long": "novembre",
+            "day": 8,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "sab",
+            "day_of_the_week_long": "sabato",
+            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20251109",
+            "is_vigil_mass": true,
+            "is_vigil_for": "romamo_it_DedicationLateran",
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempo Ordinario"
@@ -19593,6 +19593,8 @@
         "La feria '<i>Mercoledì della Sedicesima Settimana del Tempo Ordinario</i>' è soppiantata dalla FESTA '<i>Santa Brigida, religiosa, patrona d'Europa</i>' nell'anno 2025.",
         "La feria '<i>Sabato della Diciottesima Settimana del Tempo Ordinario</i>' è soppiantata dalla FESTA '<i>Santa Teresa Benedetta della Croce, vergine e martire, patrona d'Europa</i>' nell'anno 2025.",
         "romamo_it: La memoria facoltativa '<i>San Felice da Cantalice, religioso</i>', propria del calendario del Diocesi di Roma e solitamente celebrata il <b>18 maggio</b>, viene soppressa dalla <i>celebrazione con precedenza sulle solennità</i> <i>Quinta Domenica della Pasqua</i> nell'anno 2025.",
-        "romamo_it: La memoria facoltativa '<i>San Benedetto Giuseppe Labre</i>', propria del calendario del Diocesi di Roma e solitamente celebrata il <b>16 aprile</b>, viene soppressa dalla <i>celebrazione con precedenza sulle solennità</i> <i>Mercoledì della Settimana Santa</i> nell'anno 2025."
+        "romamo_it: La memoria facoltativa '<i>San Benedetto Giuseppe Labre</i>', propria del calendario del Diocesi di Roma e solitamente celebrata il <b>16 aprile</b>, viene soppressa dalla <i>celebrazione con precedenza sulle solennità</i> <i>Mercoledì della Settimana Santa</i> nell'anno 2025.",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the <i>celebrazione con precedenza sulle solennità</i> 'Epifania' coincides with the Domenica 'Seconda Domenica dopo Natale' in the year 2025. The first has precedence: it will have Vespers I and a Vigil Mass, whereas 'Seconda Domenica dopo Natale' will have neither Vespers II nor an evening Mass. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;\">TO BE DECIDED BY THE ORDINARY</span> 'Seconda Domenica dopo Natale' and 'Epifania', the day after, are both of precept in the year 2025. No universal norm settles which Mass is celebrated on that evening: this calendar follows the general indications given above, and the local Ordinary indicates the practice to follow in the diocese at the beginning of the year, departing from them if pastoral reasons call for it. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf\" target=\"_blank\">Notitiae 10 (1974) 222-223, n. 4</a>)"
     ]
 }

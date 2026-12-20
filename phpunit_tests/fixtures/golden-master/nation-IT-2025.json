@@ -1688,7 +1688,7 @@
             "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20250105#536",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": true,
+            "has_vesper_ii": false,
             "psalter_week": 0,
             "liturgical_season": "CHRISTMAS",
             "liturgical_season_lcl": "Natale"
@@ -18899,6 +18899,8 @@
         "Non è stato trovato un file con i dati del santorale di: Messale Romano ed. 2020 pubblicata dalla CEI",
         "Il grado del memoria facoltativa 'San Nicola, vescovo' è stato cambiato in 'Memoria' nel calendario nazionale 'IT' a partire dall'anno 2017 (<a href=\"https://liturgico.chiesacattolica.it/memoria-di-san-nicola/\" target=\"_blank\">https://liturgico.chiesacattolica.it/memoria-di-san-nicola/</a>), applicabile all'anno 2025.",
         "La feria '<i>Mercoledì della Sedicesima Settimana del Tempo Ordinario</i>' è soppiantata dalla FESTA '<i>Santa Brigida, religiosa, patrona d'Europa</i>' nell'anno 2025.",
-        "La feria '<i>Sabato della Diciottesima Settimana del Tempo Ordinario</i>' è soppiantata dalla FESTA '<i>Santa Teresa Benedetta della Croce, vergine e martire, patrona d'Europa</i>' nell'anno 2025."
+        "La feria '<i>Sabato della Diciottesima Settimana del Tempo Ordinario</i>' è soppiantata dalla FESTA '<i>Santa Teresa Benedetta della Croce, vergine e martire, patrona d'Europa</i>' nell'anno 2025.",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the <i>celebrazione con precedenza sulle solennità</i> 'Epifania' coincides with the Domenica 'Seconda Domenica dopo Natale' in the year 2025. The first has precedence: it will have Vespers I and a Vigil Mass, whereas 'Seconda Domenica dopo Natale' will have neither Vespers II nor an evening Mass. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;\">TO BE DECIDED BY THE ORDINARY</span> 'Seconda Domenica dopo Natale' and 'Epifania', the day after, are both of precept in the year 2025. No universal norm settles which Mass is celebrated on that evening: this calendar follows the general indications given above, and the local Ordinary indicates the practice to follow in the diocese at the beginning of the year, departing from them if pastoral reasons call for it. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf\" target=\"_blank\">Notitiae 10 (1974) 222-223, n. 4</a>)"
     ]
 }

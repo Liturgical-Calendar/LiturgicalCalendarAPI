@@ -5355,42 +5355,8 @@
             "liturgical_year": "ANNO A",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": false,
+            "has_vesper_ii": true,
             "psalter_week": 4,
-            "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Quaresima"
-        },
-        {
-            "event_key": "StJoseph_vigil",
-            "name": "San Giuseppe Sposo della Beata Vergine Maria Messa della vigilia",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "bianco"
-            ],
-            "grade": 6,
-            "grade_lcl": "SOLENNITÀ",
-            "grade_abbr": "S",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Proprio",
-            "type": "fixed",
-            "date": "2023-03-19T00:00:00+00:00",
-            "year": 2023,
-            "month": 3,
-            "month_short": "mar",
-            "month_long": "marzo",
-            "day": 19,
-            "day_of_the_week_iso8601": 7,
-            "day_of_the_week_short": "dom",
-            "day_of_the_week_long": "domenica",
-            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230320",
-            "is_vigil_mass": true,
-            "is_vigil_for": "StJoseph",
-            "psalter_week": 0,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Quaresima"
         },
@@ -5422,8 +5388,8 @@
             "day_of_the_week_short": "lun",
             "day_of_the_week_long": "lunedì",
             "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230320",
-            "has_vigil_mass": true,
-            "has_vesper_i": true,
+            "has_vigil_mass": false,
+            "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 0,
             "liturgical_season": "LENT",
@@ -5645,7 +5611,7 @@
             "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230325",
             "has_vigil_mass": true,
             "has_vesper_i": true,
-            "has_vesper_ii": true,
+            "has_vesper_ii": false,
             "psalter_week": 0,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Quaresima"
@@ -9643,6 +9609,39 @@
             "liturgical_season_lcl": "Tempo Ordinario"
         },
         {
+            "event_key": "OrdSunday12_vigil",
+            "name": "XII Domenica del Tempo Ordinario Messa della vigilia",
+            "color": [
+                "green"
+            ],
+            "color_lcl": [
+                "verde"
+            ],
+            "grade": 5,
+            "grade_lcl": "FESTA DEL SIGNORE",
+            "grade_abbr": "F✝",
+            "grade_display": "",
+            "common": [],
+            "common_lcl": "",
+            "type": "mobile",
+            "date": "2023-06-24T00:00:00+00:00",
+            "year": 2023,
+            "month": 6,
+            "month_short": "giu",
+            "month_long": "giugno",
+            "day": 24,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "sab",
+            "day_of_the_week_long": "sabato",
+            "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230625",
+            "liturgical_year": "ANNO A",
+            "is_vigil_mass": true,
+            "is_vigil_for": "OrdSunday12",
+            "psalter_week": 4,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Tempo Ordinario"
+        },
+        {
             "event_key": "OrdSunday12",
             "name": "XII Domenica del Tempo Ordinario",
             "color": [
@@ -9669,7 +9668,7 @@
             "day_of_the_week_long": "domenica",
             "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230625",
             "liturgical_year": "ANNO A",
-            "has_vigil_mass": false,
+            "has_vigil_mass": true,
             "has_vesper_i": false,
             "has_vesper_ii": true,
             "psalter_week": 4,
@@ -19498,6 +19497,9 @@
         "La feria '<i>Mercoledì della Venti­novesima Settimana del Tempo Ordinario</i>' è soppiantata dalla SOLENNITÀ '<i>[ Diocesi di Roma ] Anniversario della Dedicazione della propria chiesa</i>' nell'anno 2023.",
         "La feria '<i>Lunedì della Trenta­duesima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Diocesi di Roma ] San Nicola I, papa</i>' nell'anno 2023.",
         "La memoria facoltativa '<i>San Colombano, abate</i>' è soppiantata dalla Memoria '<i>San Clemente I, papa e martire</i>' nell'anno 2023.",
-        "La feria '<i>Giovedì della Trenta­treesima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>San Clemente I, papa e martire</i>' nell'anno 2023."
+        "La feria '<i>Giovedì della Trenta­treesima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>San Clemente I, papa e martire</i>' nell'anno 2023.",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the <i>celebrazione con precedenza sulle solennità</i> 'Quinta Domenica della Quaresima' coincides with the SOLENNITÀ 'Annunciazione del Signore' in the year 2023. The first has precedence: it will have Vespers I and a Vigil Mass, whereas 'Annunciazione del Signore' will have neither Vespers II nor an evening Mass. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the SOLENNITÀ 'San Giuseppe Sposo della Beata Vergine Maria' coincides with the <i>celebrazione con precedenza sulle solennità</i> 'Quarta Domenica della Quaresima' in the year 2023. The last has precedence: it will keep Vespers II and the evening Mass, whereas 'San Giuseppe Sposo della Beata Vergine Maria' will have neither a Vigil Mass nor Vespers I. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the Domenica 'XII Domenica del Tempo Ordinario' coincides with the SOLENNITÀ 'Natività di San Giovanni Battista' in the year 2023. The evening Mass is the Vigil Mass of 'XII Domenica del Tempo Ordinario', the day of precept, whereas Vespers are Vespers II of 'Natività di San Giovanni Battista', which ranks higher. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)"
     ]
 }
