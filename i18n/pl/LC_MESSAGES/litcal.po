@@ -7,9 +7,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-20 12:32+0000\n"
-"PO-Revision-Date: 2026-12-19 23:00+0000\n"
+"PO-Revision-Date: 2026-12-20 13:44+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Polish <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/pl/>\n"
@@ -1775,22 +1775,20 @@ msgid "Vigil Mass"
 msgstr "Msza wigilijna"
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2182
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
 "year %5$d."
-msgstr "%1$s '%2$s' jest zastąpione przez %3$s '%4$s' w roku %5$d."
+msgstr "Msza wigilijna dla %1$s '%2$s' zbiega się z %3$s '%4$s' w roku %5$d."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2192
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "The first has precedence: it will have Vespers I and a Vigil Mass, whereas "
 "'%s' will have neither Vespers II nor an evening Mass."
 msgstr ""
-"Msza Wigilii dla %1$s '%2$s' zbiega się z %3$s '%4$s' w roku %5$d. Ponieważ "
-"pierwsza uroczystość ma pierwszeństwo, będzie miała I Nieszpory i Mszę "
-"wigilijną, podczas gdy ostatnia uroczystość nie będzie miała ani II "
-"Nieszporów, ani wieczornej Mszy."
+"Pierwsza ma pierwszeństwo: będzie mieć I Nieszpory i Mszę wigilijną, podczas "
+"gdy '%s' nie będzie mieć ani II Nieszporów, ani Mszy wieczornej."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2197
 #, php-format
@@ -1798,6 +1796,8 @@ msgid ""
 "The last has precedence: it will keep Vespers II and the evening Mass, "
 "whereas '%s' will have neither a Vigil Mass nor Vespers I."
 msgstr ""
+"Ostatnia ma pierwszeństwo: zachowa II Nieszpory i Mszę wieczorną, podczas "
+"gdy '%s' nie będzie mieć ani Mszy wigilijnej, ani I Nieszporów."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2202
 #, php-format
@@ -1805,6 +1805,8 @@ msgid ""
 "The evening Mass is the Vigil Mass of '%1$s', the day of precept, whereas "
 "Vespers are Vespers II of '%2$s', which ranks higher."
 msgstr ""
+"Msza wieczorna jest Mszą wigilijną dla '%1$s', dnia nakazanego, podczas gdy "
+"Nieszpory są II Nieszporami dla '%2$s', które mają wyższą rangę."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2208
 #, php-format
@@ -1812,10 +1814,12 @@ msgid ""
 "Vespers are Vespers I of '%1$s', which ranks higher, whereas the evening "
 "Mass is that of '%2$s', the day of precept."
 msgstr ""
+"Nieszpory są I Nieszporami dla '%1$s', które mają wyższą rangę, podczas gdy "
+"Msza wieczorna jest tą dla '%2$s', dnia nakazanego."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2222
 msgid "TO BE DECIDED BY THE ORDINARY"
-msgstr ""
+msgstr "DO USTALENIA PRZEZ ORDYNARIUSZA"
 
 #. translators: 1: name of the celebration whose evening it is, 2: name of the celebration of the following day, 3: year
 #: src/Models/Calendar/LiturgicalEventCollection.php:2224
@@ -1827,6 +1831,12 @@ msgid ""
 "indicates the practice to follow in the diocese at the beginning of the "
 "year, departing from them if pastoral reasons call for it."
 msgstr ""
+"' %1$s ' i '%2$s', dzień następny, są oba dniami nakazanymi w roku %3$d. Nie "
+"istnieje powszechna norma, która rozstrzyga, która Msza ma być odprawiana w "
+"tym wieczorze: ten kalendarz kieruje się ogólnymi wskazówkami podanymi "
+"powyżej, a miejscowy Ordynariusz wskazuje praktykę do przyjęcia w diecezji "
+"na początku roku, odstępując od nich, jeśli względy duszpasterskie tego "
+"wymagają."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2251
 #, php-format
