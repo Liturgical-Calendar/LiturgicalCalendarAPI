@@ -14,7 +14,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-20 12:32+0000\n"
 "PO-Revision-Date: 2026-12-20 13:44+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Spanish <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/es/>\n"
 "Language: es\n"
@@ -1819,8 +1819,8 @@ msgid ""
 "Vespers are Vespers II of '%2$s', which ranks higher."
 msgstr ""
 "La Misa vespertina es la Misa de Vigilia de '%1$s', el día de precepto, "
-"mientras que las Vísperas son las Vísperas II de '%2$s', que tienen rango "
-"mayor."
+"mientras que las Vísperas son las Vísperas II de '%2$s', que es de rango "
+"superior."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2208
 #, php-format
@@ -1828,12 +1828,12 @@ msgid ""
 "Vespers are Vespers I of '%1$s', which ranks higher, whereas the evening "
 "Mass is that of '%2$s', the day of precept."
 msgstr ""
-"Las Vísperas son las Vísperas I de '%1$s', que tienen rango mayor, mientras "
-"que la Misa vespertina es la de '%2$s', el día de precepto."
+"Las Vísperas son las Vísperas I de '%1$s', que es de rango superior, "
+"mientras que la Misa vespertina es la de '%2$s', el día de precepto."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2222
 msgid "TO BE DECIDED BY THE ORDINARY"
-msgstr "PARA DECIDIR POR EL ORDINARIO"
+msgstr "A DECISIÓN DEL ORDINARIO"
 
 #. translators: 1: name of the celebration whose evening it is, 2: name of the celebration of the following day, 3: year
 #: src/Models/Calendar/LiturgicalEventCollection.php:2224
