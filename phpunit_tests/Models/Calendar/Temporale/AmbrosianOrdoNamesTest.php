@@ -58,7 +58,10 @@ final class AmbrosianOrdoNamesTest extends TestCase
      *
      * @var list<string>
      */
-    private const array FAMILIES_DONE = [];
+    private const array FAMILIES_DONE = [
+        'advent-weekdays',
+        'prenatal-ferie',
+    ];
 
     /**
      * Titles that look temporal but are not composed by the engine: their names come from source data, where the

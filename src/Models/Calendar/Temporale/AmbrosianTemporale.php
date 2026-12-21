@@ -547,17 +547,47 @@ final class AmbrosianTemporale implements TemporaleEngine
     }
 
     /**
-     * Ferial name for an Advent weekday: the de Exceptáto phrase for Dec 17–23
-     * (n. 39), otherwise the generic Advent phrase. Named by phrase, not week
-     * number, so $weekNumber is null in both branches.
+     * Ferial name for an Advent weekday, as the Milan ordo and the Missale Ambrosianum (1981) print it:
+     * "Martedì della V settimana di Avvento", "Feria III hebdomadæ V Adventus". From 17 to 23 December the ferie
+     * before Christmas are numbered I–VI, the Sunday not counted: "IV Feria prenatalizia «dell’Accolto»",
+     * "In feriis ante Nativitatem IV" (Missale Ambrosianum 1981, pp. 75–85).
      */
     private function adventWeekdayName(DateTime $date, TemporaleContext $ctx): string
     {
-        $md = (int) $date->format('nd'); // e.g. 1217 for Dec 17
+        $isLatin = LitLocale::LATIN_PRIMARY_LANGUAGE === LitLocale::$PRIMARY_LANGUAGE;
+        $md      = (int) $date->format('nd'); // e.g. 1217 for Dec 17
         if ($md >= 1217 && $md <= 1223) {
-            return $this->weekdayName($date, 'de Exceptáto', 'de Exceptato', null, $ctx);
+            $feria = LatinUtils::romanNumeral($this->prenatalFeriaNumber($date));
+            return $isLatin
+                ? 'In feriis ante Nativitatem ' . $feria
+                : $feria . ' Feria prenatalizia «dell’Accolto»';
         }
-        return $this->weekdayName($date, "d'Avvento", 'Adventus', null, $ctx);
+        $week = LatinUtils::romanNumeral(intdiv((int) $this->adventOne($ctx->params->Year)->diff($date)->days, 7) + 1);
+        return $isLatin
+            ? LatinUtils::LATIN_DAYOFTHEWEEK[(int) $date->format('w')] . ' hebdomadæ ' . $week . ' Adventus'
+            : $this->italianWeekday($date, $ctx) . ' della ' . $week . ' settimana di Avvento';
+    }
+
+    /**
+     * The number of a feria before Christmas: the weekdays from 17 December up to this one, the Sunday not counted.
+     */
+    private function prenatalFeriaNumber(DateTime $date): int
+    {
+        $number = 0;
+        for ($day = DateTime::fromFormat('17-12-' . $date->format('Y')); $day <= $date; $day->modify('+1 day')) {
+            if ('0' !== $day->format('w')) {
+                ++$number;
+            }
+        }
+        return $number;
+    }
+
+    /**
+     * The Italian weekday with an initial capital ("Martedì").
+     */
+    private function italianWeekday(DateTime $date, TemporaleContext $ctx): string
+    {
+        return Utilities::ucfirst($ctx->localeDateFormatter->getDayOfTheWeekFormatter()->format($date->format('U')));
     }
 
     /**
