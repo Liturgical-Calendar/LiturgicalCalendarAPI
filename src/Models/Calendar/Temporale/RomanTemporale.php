@@ -9,7 +9,6 @@ use LiturgicalCalendar\Api\Utilities;
 use LiturgicalCalendar\Api\Enum\Ascension;
 use LiturgicalCalendar\Api\Enum\CorpusChristi;
 use LiturgicalCalendar\Api\Enum\Epiphany;
-use LiturgicalCalendar\Api\Enum\LitLocale;
 use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEventCollection;
 
 /**
@@ -190,17 +189,12 @@ final class RomanTemporale implements TemporaleEngine
 
         if ($ctx->params->Year >= 2000) {
             // Modify name of the second Sunday of Easter to include Divine Mercy Sunday
-            $easter2Name = $ctx->propriumDeTempore['Easter2']->name;
-            if (LitLocale::$PRIMARY_LANGUAGE === LitLocale::LATIN_PRIMARY_LANGUAGE) {
-                $divineMercySunday = $easter2Name . ' vel Dominica Divinæ Misericordiæ';
-            } else {
-                /**translators: context alternate name for a liturgical event, e.g. Second Sunday of Easter `or` Divine Mercy Sunday*/
-                $or                = _('or');
-                $divineMercySunday = $easter2Name
-                    . " $or "
-                    /**translators: as instituted on the day of the canonization of St Faustina Kowalska by Pope John Paul II in the year 2000 */
-                    . _('Divine Mercy Sunday');
-            }
+            $easter2Name       = $ctx->propriumDeTempore['Easter2']->name;
+            $divineMercySunday = sprintf(
+                /**translators: %s is the name of the Second Sunday of Easter; Divine Mercy Sunday as instituted on the day of the canonization of St Faustina Kowalska by Pope John Paul II in the year 2000 */
+                _('%s or Divine Mercy Sunday'),
+                $easter2Name
+            );
             $ctx->cal->setProperty('Easter2', 'name', $divineMercySunday);
         }
     }

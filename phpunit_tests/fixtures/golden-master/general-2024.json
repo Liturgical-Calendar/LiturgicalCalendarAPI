@@ -1215,7 +1215,7 @@
         },
         {
             "event_key": "ChristmasWeekdayDec29",
-            "name": "Dies Quintus Octavæ Nativitatis",
+            "name": "Dies Quintus infra octavam Nativitatis Domini",
             "color": [
                 "white"
             ],
@@ -1278,7 +1278,7 @@
         },
         {
             "event_key": "ChristmasWeekdayDec30",
-            "name": "Dies Sextus Octavæ Nativitatis",
+            "name": "Dies Sextus infra octavam Nativitatis Domini",
             "color": [
                 "white"
             ],
@@ -1716,7 +1716,7 @@
         },
         {
             "event_key": "OrdWeekday1Monday",
-            "name": "Feria II Hebdomadæ Primæ Temporis per annum",
+            "name": "Feria II Hebdomadæ Primæ per annum",
             "color": [
                 "green"
             ],
@@ -1746,7 +1746,7 @@
         },
         {
             "event_key": "OrdWeekday1Tuesday",
-            "name": "Feria III Hebdomadæ Primæ Temporis per annum",
+            "name": "Feria III Hebdomadæ Primæ per annum",
             "color": [
                 "green"
             ],
@@ -1776,7 +1776,7 @@
         },
         {
             "event_key": "OrdWeekday1Wednesday",
-            "name": "Feria IV Hebdomadæ Primæ Temporis per annum",
+            "name": "Feria IV Hebdomadæ Primæ per annum",
             "color": [
                 "green"
             ],
@@ -1806,7 +1806,7 @@
         },
         {
             "event_key": "OrdWeekday1Thursday",
-            "name": "Feria V Hebdomadæ Primæ Temporis per annum",
+            "name": "Feria V Hebdomadæ Primæ per annum",
             "color": [
                 "green"
             ],
@@ -1836,7 +1836,7 @@
         },
         {
             "event_key": "OrdWeekday1Friday",
-            "name": "Feria VI Hebdomadæ Primæ Temporis per annum",
+            "name": "Feria VI Hebdomadæ Primæ per annum",
             "color": [
                 "green"
             ],
@@ -1866,7 +1866,7 @@
         },
         {
             "event_key": "OrdWeekday1Saturday",
-            "name": "Sabbato Hebdomadæ Primæ Temporis per annum",
+            "name": "Sabbato Hebdomadæ Primæ per annum",
             "color": [
                 "green"
             ],
@@ -1928,7 +1928,7 @@
         },
         {
             "event_key": "SatMemBVM1",
-            "name": "Memoria Sanctæ Mariæ in Sabbato",
+            "name": "Memoria sanctæ Mariæ in sabbato",
             "color": [
                 "white"
             ],
@@ -2024,7 +2024,7 @@
         },
         {
             "event_key": "OrdWeekday2Monday",
-            "name": "Feria II Hebdomadæ Secundæ Temporis per annum",
+            "name": "Feria II Hebdomadæ Secundæ per annum",
             "color": [
                 "green"
             ],
@@ -2054,7 +2054,7 @@
         },
         {
             "event_key": "OrdWeekday2Tuesday",
-            "name": "Feria III Hebdomadæ Secundæ Temporis per annum",
+            "name": "Feria III Hebdomadæ Secundæ per annum",
             "color": [
                 "green"
             ],
@@ -2115,7 +2115,7 @@
         },
         {
             "event_key": "OrdWeekday2Thursday",
-            "name": "Feria V Hebdomadæ Secundæ Temporis per annum",
+            "name": "Feria V Hebdomadæ Secundæ per annum",
             "color": [
                 "green"
             ],
@@ -2145,7 +2145,7 @@
         },
         {
             "event_key": "OrdWeekday2Friday",
-            "name": "Feria VI Hebdomadæ Secundæ Temporis per annum",
+            "name": "Feria VI Hebdomadæ Secundæ per annum",
             "color": [
                 "green"
             ],
@@ -2175,7 +2175,7 @@
         },
         {
             "event_key": "OrdWeekday2Saturday",
-            "name": "Sabbato Hebdomadæ Secundæ Temporis per annum",
+            "name": "Sabbato Hebdomadæ Secundæ per annum",
             "color": [
                 "green"
             ],
@@ -2270,7 +2270,7 @@
         },
         {
             "event_key": "SatMemBVM2",
-            "name": "Memoria Sanctæ Mariæ in Sabbato",
+            "name": "Memoria sanctæ Mariæ in sabbato",
             "color": [
                 "white"
             ],
@@ -2366,7 +2366,7 @@
         },
         {
             "event_key": "OrdWeekday3Monday",
-            "name": "Feria II Hebdomadæ Tertiæ Temporis per annum",
+            "name": "Feria II Hebdomadæ Tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -2427,7 +2427,7 @@
         },
         {
             "event_key": "OrdWeekday3Tuesday",
-            "name": "Feria III Hebdomadæ Tertiæ Temporis per annum",
+            "name": "Feria III Hebdomadæ Tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -2551,7 +2551,7 @@
         },
         {
             "event_key": "OrdWeekday3Saturday",
-            "name": "Sabbato Hebdomadæ Tertiæ Temporis per annum",
+            "name": "Sabbato Hebdomadæ Tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -2613,7 +2613,7 @@
         },
         {
             "event_key": "SatMemBVM3",
-            "name": "Memoria Sanctæ Mariæ in Sabbato",
+            "name": "Memoria sanctæ Mariæ in sabbato",
             "color": [
                 "white"
             ],
@@ -2709,7 +2709,7 @@
         },
         {
             "event_key": "OrdWeekday4Monday",
-            "name": "Feria II Hebdomadæ Quartæ Temporis per annum",
+            "name": "Feria II Hebdomadæ Quartæ per annum",
             "color": [
                 "green"
             ],
@@ -2739,7 +2739,7 @@
         },
         {
             "event_key": "OrdWeekday4Tuesday",
-            "name": "Feria III Hebdomadæ Quartæ Temporis per annum",
+            "name": "Feria III Hebdomadæ Quartæ per annum",
             "color": [
                 "green"
             ],
@@ -2801,7 +2801,7 @@
         },
         {
             "event_key": "OrdWeekday4Thursday",
-            "name": "Feria V Hebdomadæ Quartæ Temporis per annum",
+            "name": "Feria V Hebdomadæ Quartæ per annum",
             "color": [
                 "green"
             ],
@@ -2862,7 +2862,7 @@
         },
         {
             "event_key": "OrdWeekday4Saturday",
-            "name": "Sabbato Hebdomadæ Quartæ Temporis per annum",
+            "name": "Sabbato Hebdomadæ Quartæ per annum",
             "color": [
                 "green"
             ],
@@ -2958,7 +2958,7 @@
         },
         {
             "event_key": "SatMemBVM4",
-            "name": "Memoria Sanctæ Mariæ in Sabbato",
+            "name": "Memoria sanctæ Mariæ in sabbato",
             "color": [
                 "white"
             ],
@@ -3119,7 +3119,7 @@
         },
         {
             "event_key": "OrdWeekday5Wednesday",
-            "name": "Feria IV Hebdomadæ Quintæ Temporis per annum",
+            "name": "Feria IV Hebdomadæ Quintæ per annum",
             "color": [
                 "green"
             ],
@@ -3149,7 +3149,7 @@
         },
         {
             "event_key": "OrdWeekday5Thursday",
-            "name": "Feria V Hebdomadæ Quintæ Temporis per annum",
+            "name": "Feria V Hebdomadæ Quintæ per annum",
             "color": [
                 "green"
             ],
@@ -3241,7 +3241,7 @@
         },
         {
             "event_key": "OrdWeekday5Friday",
-            "name": "Feria VI Hebdomadæ Quintæ Temporis per annum",
+            "name": "Feria VI Hebdomadæ Quintæ per annum",
             "color": [
                 "green"
             ],
@@ -3368,7 +3368,7 @@
         },
         {
             "event_key": "OrdWeekday6Monday",
-            "name": "Feria II Hebdomadæ Sextæ Temporis per annum",
+            "name": "Feria II Hebdomadæ Sextæ per annum",
             "color": [
                 "green"
             ],
@@ -3398,7 +3398,7 @@
         },
         {
             "event_key": "OrdWeekday6Tuesday",
-            "name": "Feria III Hebdomadæ Sextæ Temporis per annum",
+            "name": "Feria III Hebdomadæ Sextæ per annum",
             "color": [
                 "green"
             ],
@@ -3457,7 +3457,7 @@
         },
         {
             "event_key": "ThursdayAfterAshWednesday",
-            "name": "Feria V post Feria IV Cinerum",
+            "name": "Feria V post Cineres",
             "color": [
                 "purple"
             ],
@@ -3486,7 +3486,7 @@
         },
         {
             "event_key": "FridayAfterAshWednesday",
-            "name": "Feria VI post Feria IV Cinerum",
+            "name": "Feria VI post Cineres",
             "color": [
                 "purple"
             ],
@@ -3515,7 +3515,7 @@
         },
         {
             "event_key": "SaturdayAfterAshWednesday",
-            "name": "Sabbato post Feria IV Cinerum",
+            "name": "Sabbato post Cineres",
             "color": [
                 "purple"
             ],
@@ -5583,7 +5583,7 @@
         },
         {
             "event_key": "Easter2_vigil",
-            "name": "Dominica II in Paschæ vel Dominica Divinæ Misericordiæ Missa in Vigilia",
+            "name": "Dominica II in Paschæ seu de divina Misericordia Missa in Vigilia",
             "color": [
                 "white"
             ],
@@ -5615,7 +5615,7 @@
         },
         {
             "event_key": "Easter2",
-            "name": "Dominica II in Paschæ vel Dominica Divinæ Misericordiæ",
+            "name": "Dominica II in Paschæ seu de divina Misericordia",
             "color": [
                 "white"
             ],
@@ -5682,7 +5682,7 @@
         },
         {
             "event_key": "EasterWeekday2Tuesday",
-            "name": "Feria III Hebdomadæ Secundæ Temporis Paschali",
+            "name": "Feria III Hebdomadæ Secundæ Paschæ",
             "color": [
                 "white"
             ],
@@ -5711,7 +5711,7 @@
         },
         {
             "event_key": "EasterWeekday2Wednesday",
-            "name": "Feria IV Hebdomadæ Secundæ Temporis Paschali",
+            "name": "Feria IV Hebdomadæ Secundæ Paschæ",
             "color": [
                 "white"
             ],
@@ -5774,7 +5774,7 @@
         },
         {
             "event_key": "EasterWeekday2Friday",
-            "name": "Feria VI Hebdomadæ Secundæ Temporis Paschali",
+            "name": "Feria VI Hebdomadæ Secundæ Paschæ",
             "color": [
                 "white"
             ],
@@ -5803,7 +5803,7 @@
         },
         {
             "event_key": "EasterWeekday2Saturday",
-            "name": "Sabbato Hebdomadæ Secundæ Temporis Paschali",
+            "name": "Sabbato Hebdomadæ Secundæ Paschæ",
             "color": [
                 "white"
             ],
@@ -5931,7 +5931,7 @@
         },
         {
             "event_key": "EasterWeekday3Monday",
-            "name": "Feria II Hebdomadæ Tertiæ Temporis Paschali",
+            "name": "Feria II Hebdomadæ Tertiæ Paschæ",
             "color": [
                 "white"
             ],
@@ -5960,7 +5960,7 @@
         },
         {
             "event_key": "EasterWeekday3Tuesday",
-            "name": "Feria III Hebdomadæ Tertiæ Temporis Paschali",
+            "name": "Feria III Hebdomadæ Tertiæ Paschæ",
             "color": [
                 "white"
             ],
@@ -5989,7 +5989,7 @@
         },
         {
             "event_key": "EasterWeekday3Wednesday",
-            "name": "Feria IV Hebdomadæ Tertiæ Temporis Paschali",
+            "name": "Feria IV Hebdomadæ Tertiæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6018,7 +6018,7 @@
         },
         {
             "event_key": "EasterWeekday3Thursday",
-            "name": "Feria V Hebdomadæ Tertiæ Temporis Paschali",
+            "name": "Feria V Hebdomadæ Tertiæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6047,7 +6047,7 @@
         },
         {
             "event_key": "EasterWeekday3Friday",
-            "name": "Feria VI Hebdomadæ Tertiæ Temporis Paschali",
+            "name": "Feria VI Hebdomadæ Tertiæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6076,7 +6076,7 @@
         },
         {
             "event_key": "EasterWeekday3Saturday",
-            "name": "Sabbato Hebdomadæ Tertiæ Temporis Paschali",
+            "name": "Sabbato Hebdomadæ Tertiæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6170,7 +6170,7 @@
         },
         {
             "event_key": "EasterWeekday4Monday",
-            "name": "Feria II Hebdomadæ Quartæ Temporis Paschali",
+            "name": "Feria II Hebdomadæ Quartæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6199,7 +6199,7 @@
         },
         {
             "event_key": "EasterWeekday4Tuesday",
-            "name": "Feria III Hebdomadæ Quartæ Temporis Paschali",
+            "name": "Feria III Hebdomadæ Quartæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6293,7 +6293,7 @@
         },
         {
             "event_key": "EasterWeekday4Wednesday",
-            "name": "Feria IV Hebdomadæ Quartæ Temporis Paschali",
+            "name": "Feria IV Hebdomadæ Quartæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6387,7 +6387,7 @@
         },
         {
             "event_key": "EasterWeekday4Friday",
-            "name": "Feria VI Hebdomadæ Quartæ Temporis Paschali",
+            "name": "Feria VI Hebdomadæ Quartæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6416,7 +6416,7 @@
         },
         {
             "event_key": "EasterWeekday4Saturday",
-            "name": "Sabbato Hebdomadæ Quartæ Temporis Paschali",
+            "name": "Sabbato Hebdomadæ Quartæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6541,7 +6541,7 @@
         },
         {
             "event_key": "EasterWeekday5Tuesday",
-            "name": "Feria III Hebdomadæ Quintæ Temporis Paschali",
+            "name": "Feria III Hebdomadæ Quintæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6601,7 +6601,7 @@
         },
         {
             "event_key": "EasterWeekday5Wednesday",
-            "name": "Feria IV Hebdomadæ Quintæ Temporis Paschali",
+            "name": "Feria IV Hebdomadæ Quintæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6723,7 +6723,7 @@
         },
         {
             "event_key": "EasterWeekday5Saturday",
-            "name": "Sabbato Hebdomadæ Quintæ Temporis Paschali",
+            "name": "Sabbato Hebdomadæ Quintæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6817,7 +6817,7 @@
         },
         {
             "event_key": "EasterWeekday6Monday",
-            "name": "Feria II Hebdomadæ Sextæ Temporis Paschali",
+            "name": "Feria II Hebdomadæ Sextæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6846,7 +6846,7 @@
         },
         {
             "event_key": "EasterWeekday6Tuesday",
-            "name": "Feria III Hebdomadæ Sextæ Temporis Paschali",
+            "name": "Feria III Hebdomadæ Sextæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6875,7 +6875,7 @@
         },
         {
             "event_key": "EasterWeekday6Wednesday",
-            "name": "Feria IV Hebdomadæ Sextæ Temporis Paschali",
+            "name": "Feria IV Hebdomadæ Sextæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6971,7 +6971,7 @@
         },
         {
             "event_key": "EasterWeekday6Friday",
-            "name": "Feria VI Hebdomadæ Sextæ Temporis Paschali",
+            "name": "Feria VI Hebdomadæ Sextæ Paschæ",
             "color": [
                 "white"
             ],
@@ -7032,7 +7032,7 @@
         },
         {
             "event_key": "EasterWeekday6Saturday",
-            "name": "Sabbato Hebdomadæ Sextæ Temporis Paschali",
+            "name": "Sabbato Hebdomadæ Sextæ Paschæ",
             "color": [
                 "white"
             ],
@@ -7126,7 +7126,7 @@
         },
         {
             "event_key": "EasterWeekday7Monday",
-            "name": "Feria II Hebdomadæ Septimæ Temporis Paschali",
+            "name": "Feria II Hebdomadæ Septimæ Paschæ",
             "color": [
                 "white"
             ],
@@ -7217,7 +7217,7 @@
         },
         {
             "event_key": "EasterWeekday7Wednesday",
-            "name": "Feria IV Hebdomadæ Septimæ Temporis Paschali",
+            "name": "Feria IV Hebdomadæ Septimæ Paschæ",
             "color": [
                 "white"
             ],
@@ -7246,7 +7246,7 @@
         },
         {
             "event_key": "EasterWeekday7Thursday",
-            "name": "Feria V Hebdomadæ Septimæ Temporis Paschali",
+            "name": "Feria V Hebdomadæ Septimæ Paschæ",
             "color": [
                 "white"
             ],
@@ -7275,7 +7275,7 @@
         },
         {
             "event_key": "EasterWeekday7Friday",
-            "name": "Feria VI Hebdomadæ Septimæ Temporis Paschali",
+            "name": "Feria VI Hebdomadæ Septimæ Paschæ",
             "color": [
                 "white"
             ],
@@ -7304,7 +7304,7 @@
         },
         {
             "event_key": "EasterWeekday7Saturday",
-            "name": "Sabbato Hebdomadæ Septimæ Temporis Paschali",
+            "name": "Sabbato Hebdomadæ Septimæ Paschæ",
             "color": [
                 "white"
             ],
@@ -7463,7 +7463,7 @@
         },
         {
             "event_key": "OrdWeekday7Tuesday",
-            "name": "Feria III Hebdomadæ Septimæ Temporis per annum",
+            "name": "Feria III Hebdomadæ Septimæ per annum",
             "color": [
                 "green"
             ],
@@ -7524,7 +7524,7 @@
         },
         {
             "event_key": "OrdWeekday7Wednesday",
-            "name": "Feria IV Hebdomadæ Septimæ Temporis per annum",
+            "name": "Feria IV Hebdomadæ Septimæ per annum",
             "color": [
                 "green"
             ],
@@ -7585,7 +7585,7 @@
         },
         {
             "event_key": "OrdWeekday7Thursday",
-            "name": "Feria V Hebdomadæ Septimæ Temporis per annum",
+            "name": "Feria V Hebdomadæ Septimæ per annum",
             "color": [
                 "green"
             ],
@@ -7615,7 +7615,7 @@
         },
         {
             "event_key": "OrdWeekday7Friday",
-            "name": "Feria VI Hebdomadæ Septimæ Temporis per annum",
+            "name": "Feria VI Hebdomadæ Septimæ per annum",
             "color": [
                 "green"
             ],
@@ -7645,7 +7645,7 @@
         },
         {
             "event_key": "OrdWeekday7Saturday",
-            "name": "Sabbato Hebdomadæ Septimæ Temporis per annum",
+            "name": "Sabbato Hebdomadæ Septimæ per annum",
             "color": [
                 "green"
             ],
@@ -7770,7 +7770,7 @@
         },
         {
             "event_key": "SatMemBVM5",
-            "name": "Memoria Sanctæ Mariæ in Sabbato",
+            "name": "Memoria sanctæ Mariæ in sabbato",
             "color": [
                 "white"
             ],
@@ -7866,7 +7866,7 @@
         },
         {
             "event_key": "OrdWeekday8Monday",
-            "name": "Feria II Hebdomadæ Octavæ Temporis per annum",
+            "name": "Feria II Hebdomadæ Octavæ per annum",
             "color": [
                 "green"
             ],
@@ -7928,7 +7928,7 @@
         },
         {
             "event_key": "OrdWeekday8Tuesday",
-            "name": "Feria III Hebdomadæ Octavæ Temporis per annum",
+            "name": "Feria III Hebdomadæ Octavæ per annum",
             "color": [
                 "green"
             ],
@@ -7958,7 +7958,7 @@
         },
         {
             "event_key": "OrdWeekday8Wednesday",
-            "name": "Feria IV Hebdomadæ Octavæ Temporis per annum",
+            "name": "Feria IV Hebdomadæ Octavæ per annum",
             "color": [
                 "green"
             ],
@@ -8244,7 +8244,7 @@
         },
         {
             "event_key": "OrdWeekday9Tuesday",
-            "name": "Feria III Hebdomadæ Nonæ Temporis per annum",
+            "name": "Feria III Hebdomadæ Nonæ per annum",
             "color": [
                 "green"
             ],
@@ -8308,7 +8308,7 @@
         },
         {
             "event_key": "OrdWeekday9Thursday",
-            "name": "Feria V Hebdomadæ Nonæ Temporis per annum",
+            "name": "Feria V Hebdomadæ Nonæ per annum",
             "color": [
                 "green"
             ],
@@ -8529,7 +8529,7 @@
         },
         {
             "event_key": "OrdWeekday10Monday",
-            "name": "Feria II Hebdomadæ Decimæ Temporis per annum",
+            "name": "Feria II Hebdomadæ Decimæ per annum",
             "color": [
                 "green"
             ],
@@ -8590,7 +8590,7 @@
         },
         {
             "event_key": "OrdWeekday10Wednesday",
-            "name": "Feria IV Hebdomadæ Decimæ Temporis per annum",
+            "name": "Feria IV Hebdomadæ Decimæ per annum",
             "color": [
                 "green"
             ],
@@ -8653,7 +8653,7 @@
         },
         {
             "event_key": "OrdWeekday10Friday",
-            "name": "Feria VI Hebdomadæ Decimæ Temporis per annum",
+            "name": "Feria VI Hebdomadæ Decimæ per annum",
             "color": [
                 "green"
             ],
@@ -8683,7 +8683,7 @@
         },
         {
             "event_key": "OrdWeekday10Saturday",
-            "name": "Sabbato Hebdomadæ Decimæ Temporis per annum",
+            "name": "Sabbato Hebdomadæ Decimæ per annum",
             "color": [
                 "green"
             ],
@@ -8713,7 +8713,7 @@
         },
         {
             "event_key": "SatMemBVM6",
-            "name": "Memoria Sanctæ Mariæ in Sabbato",
+            "name": "Memoria sanctæ Mariæ in sabbato",
             "color": [
                 "white"
             ],
@@ -8809,7 +8809,7 @@
         },
         {
             "event_key": "OrdWeekday11Monday",
-            "name": "Feria II Hebdomadæ Undecimæ Temporis per annum",
+            "name": "Feria II Hebdomadæ Undecimæ per annum",
             "color": [
                 "green"
             ],
@@ -8839,7 +8839,7 @@
         },
         {
             "event_key": "OrdWeekday11Tuesday",
-            "name": "Feria III Hebdomadæ Undecimæ Temporis per annum",
+            "name": "Feria III Hebdomadæ Undecimæ per annum",
             "color": [
                 "green"
             ],
@@ -8869,7 +8869,7 @@
         },
         {
             "event_key": "OrdWeekday11Wednesday",
-            "name": "Feria IV Hebdomadæ Undecimæ Temporis per annum",
+            "name": "Feria IV Hebdomadæ Undecimæ per annum",
             "color": [
                 "green"
             ],
@@ -8930,7 +8930,7 @@
         },
         {
             "event_key": "OrdWeekday11Thursday",
-            "name": "Feria V Hebdomadæ Undecimæ Temporis per annum",
+            "name": "Feria V Hebdomadæ Undecimæ per annum",
             "color": [
                 "green"
             ],
@@ -8991,7 +8991,7 @@
         },
         {
             "event_key": "OrdWeekday11Saturday",
-            "name": "Sabbato Hebdomadæ Undecimæ Temporis per annum",
+            "name": "Sabbato Hebdomadæ Undecimæ per annum",
             "color": [
                 "green"
             ],
@@ -9083,7 +9083,7 @@
         },
         {
             "event_key": "SatMemBVM7",
-            "name": "Memoria Sanctæ Mariæ in Sabbato",
+            "name": "Memoria sanctæ Mariæ in sabbato",
             "color": [
                 "white"
             ],
@@ -9213,7 +9213,7 @@
         },
         {
             "event_key": "OrdWeekday12Tuesday",
-            "name": "Feria III Hebdomadæ Duodecimæ Temporis per annum",
+            "name": "Feria III Hebdomadæ Duodecimæ per annum",
             "color": [
                 "green"
             ],
@@ -9243,7 +9243,7 @@
         },
         {
             "event_key": "OrdWeekday12Wednesday",
-            "name": "Feria IV Hebdomadæ Duodecimæ Temporis per annum",
+            "name": "Feria IV Hebdomadæ Duodecimæ per annum",
             "color": [
                 "green"
             ],
@@ -9273,7 +9273,7 @@
         },
         {
             "event_key": "OrdWeekday12Thursday",
-            "name": "Feria V Hebdomadæ Duodecimæ Temporis per annum",
+            "name": "Feria V Hebdomadæ Duodecimæ per annum",
             "color": [
                 "green"
             ],
@@ -9502,7 +9502,7 @@
         },
         {
             "event_key": "OrdWeekday13Monday",
-            "name": "Feria II Hebdomadæ Decimæ tertiæ Temporis per annum",
+            "name": "Feria II Hebdomadæ Decimæ tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -9532,7 +9532,7 @@
         },
         {
             "event_key": "OrdWeekday13Tuesday",
-            "name": "Feria III Hebdomadæ Decimæ tertiæ Temporis per annum",
+            "name": "Feria III Hebdomadæ Decimæ tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -9593,7 +9593,7 @@
         },
         {
             "event_key": "OrdWeekday13Thursday",
-            "name": "Feria V Hebdomadæ Decimæ tertiæ Temporis per annum",
+            "name": "Feria V Hebdomadæ Decimæ tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -9654,7 +9654,7 @@
         },
         {
             "event_key": "OrdWeekday13Friday",
-            "name": "Feria VI Hebdomadæ Decimæ tertiæ Temporis per annum",
+            "name": "Feria VI Hebdomadæ Decimæ tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -9717,7 +9717,7 @@
         },
         {
             "event_key": "OrdWeekday13Saturday",
-            "name": "Sabbato Hebdomadæ Decimæ tertiæ Temporis per annum",
+            "name": "Sabbato Hebdomadæ Decimæ tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -9781,7 +9781,7 @@
         },
         {
             "event_key": "SatMemBVM8",
-            "name": "Memoria Sanctæ Mariæ in Sabbato",
+            "name": "Memoria sanctæ Mariæ in sabbato",
             "color": [
                 "white"
             ],
@@ -9877,7 +9877,7 @@
         },
         {
             "event_key": "OrdWeekday14Monday",
-            "name": "Feria II Hebdomadæ Decimæ quartæ Temporis per annum",
+            "name": "Feria II Hebdomadæ Decimæ quartæ per annum",
             "color": [
                 "green"
             ],
@@ -9907,7 +9907,7 @@
         },
         {
             "event_key": "OrdWeekday14Tuesday",
-            "name": "Feria III Hebdomadæ Decimæ quartæ Temporis per annum",
+            "name": "Feria III Hebdomadæ Decimæ quartæ per annum",
             "color": [
                 "green"
             ],
@@ -9968,7 +9968,7 @@
         },
         {
             "event_key": "OrdWeekday14Wednesday",
-            "name": "Feria IV Hebdomadæ Decimæ quartæ Temporis per annum",
+            "name": "Feria IV Hebdomadæ Decimæ quartæ per annum",
             "color": [
                 "green"
             ],
@@ -10029,7 +10029,7 @@
         },
         {
             "event_key": "OrdWeekday14Friday",
-            "name": "Feria VI Hebdomadæ Decimæ quartæ Temporis per annum",
+            "name": "Feria VI Hebdomadæ Decimæ quartæ per annum",
             "color": [
                 "green"
             ],
@@ -10059,7 +10059,7 @@
         },
         {
             "event_key": "OrdWeekday14Saturday",
-            "name": "Sabbato Hebdomadæ Decimæ quartæ Temporis per annum",
+            "name": "Sabbato Hebdomadæ Decimæ quartæ per annum",
             "color": [
                 "green"
             ],
@@ -10120,7 +10120,7 @@
         },
         {
             "event_key": "SatMemBVM9",
-            "name": "Memoria Sanctæ Mariæ in Sabbato",
+            "name": "Memoria sanctæ Mariæ in sabbato",
             "color": [
                 "white"
             ],
@@ -10248,7 +10248,7 @@
         },
         {
             "event_key": "OrdWeekday15Tuesday",
-            "name": "Feria III Hebdomadæ Decimæ quintæ Temporis per annum",
+            "name": "Feria III Hebdomadæ Decimæ quintæ per annum",
             "color": [
                 "green"
             ],
@@ -10309,7 +10309,7 @@
         },
         {
             "event_key": "OrdWeekday15Wednesday",
-            "name": "Feria IV Hebdomadæ Decimæ quintæ Temporis per annum",
+            "name": "Feria IV Hebdomadæ Decimæ quintæ per annum",
             "color": [
                 "green"
             ],
@@ -10339,7 +10339,7 @@
         },
         {
             "event_key": "OrdWeekday15Thursday",
-            "name": "Feria V Hebdomadæ Decimæ quintæ Temporis per annum",
+            "name": "Feria V Hebdomadæ Decimæ quintæ per annum",
             "color": [
                 "green"
             ],
@@ -10369,7 +10369,7 @@
         },
         {
             "event_key": "OrdWeekday15Friday",
-            "name": "Feria VI Hebdomadæ Decimæ quintæ Temporis per annum",
+            "name": "Feria VI Hebdomadæ Decimæ quintæ per annum",
             "color": [
                 "green"
             ],
@@ -10399,7 +10399,7 @@
         },
         {
             "event_key": "OrdWeekday15Saturday",
-            "name": "Sabbato Hebdomadæ Decimæ quintæ Temporis per annum",
+            "name": "Sabbato Hebdomadæ Decimæ quintæ per annum",
             "color": [
                 "green"
             ],
@@ -10463,7 +10463,7 @@
         },
         {
             "event_key": "SatMemBVM10",
-            "name": "Memoria Sanctæ Mariæ in Sabbato",
+            "name": "Memoria sanctæ Mariæ in sabbato",
             "color": [
                 "white"
             ],
@@ -10590,7 +10590,7 @@
         },
         {
             "event_key": "OrdWeekday16Tuesday",
-            "name": "Feria III Hebdomadæ Decimæ sextæ Temporis per annum",
+            "name": "Feria III Hebdomadæ Decimæ sextæ per annum",
             "color": [
                 "green"
             ],
@@ -10652,7 +10652,7 @@
         },
         {
             "event_key": "OrdWeekday16Wednesday",
-            "name": "Feria IV Hebdomadæ Decimæ sextæ Temporis per annum",
+            "name": "Feria IV Hebdomadæ Decimæ sextæ per annum",
             "color": [
                 "green"
             ],
@@ -10776,7 +10776,7 @@
         },
         {
             "event_key": "OrdWeekday16Saturday",
-            "name": "Sabbato Hebdomadæ Decimæ sextæ Temporis per annum",
+            "name": "Sabbato Hebdomadæ Decimæ sextæ per annum",
             "color": [
                 "green"
             ],
@@ -10806,7 +10806,7 @@
         },
         {
             "event_key": "SatMemBVM11",
-            "name": "Memoria Sanctæ Mariæ in Sabbato",
+            "name": "Memoria sanctæ Mariæ in sabbato",
             "color": [
                 "white"
             ],
@@ -10933,7 +10933,7 @@
         },
         {
             "event_key": "OrdWeekday17Tuesday",
-            "name": "Feria III Hebdomadæ Decimæ septimæ Temporis per annum",
+            "name": "Feria III Hebdomadæ Decimæ septimæ per annum",
             "color": [
                 "green"
             ],
@@ -11058,7 +11058,7 @@
         },
         {
             "event_key": "OrdWeekday17Friday",
-            "name": "Feria VI Hebdomadæ Decimæ septimæ Temporis per annum",
+            "name": "Feria VI Hebdomadæ Decimæ septimæ per annum",
             "color": [
                 "green"
             ],
@@ -11151,7 +11151,7 @@
         },
         {
             "event_key": "OrdWeekday17Saturday",
-            "name": "Sabbato Hebdomadæ Decimæ septimæ Temporis per annum",
+            "name": "Sabbato Hebdomadæ Decimæ septimæ per annum",
             "color": [
                 "green"
             ],
@@ -11181,7 +11181,7 @@
         },
         {
             "event_key": "SatMemBVM12",
-            "name": "Memoria Sanctæ Mariæ in Sabbato",
+            "name": "Memoria sanctæ Mariæ in sabbato",
             "color": [
                 "white"
             ],
@@ -11277,7 +11277,7 @@
         },
         {
             "event_key": "OrdWeekday18Monday",
-            "name": "Feria II Hebdomadæ Duodevicesimæ Temporis per annum",
+            "name": "Feria II Hebdomadæ Duodevicesimæ per annum",
             "color": [
                 "green"
             ],
@@ -11369,7 +11369,7 @@
         },
         {
             "event_key": "OrdWeekday18Wednesday",
-            "name": "Feria IV Hebdomadæ Duodevicesimæ Temporis per annum",
+            "name": "Feria IV Hebdomadæ Duodevicesimæ per annum",
             "color": [
                 "green"
             ],
@@ -11493,7 +11493,7 @@
         },
         {
             "event_key": "OrdWeekday18Friday",
-            "name": "Feria VI Hebdomadæ Duodevicesimæ Temporis per annum",
+            "name": "Feria VI Hebdomadæ Duodevicesimæ per annum",
             "color": [
                 "green"
             ],
@@ -11655,7 +11655,7 @@
         },
         {
             "event_key": "OrdWeekday19Monday",
-            "name": "Feria II Hebdomadæ Undevicesimæ Temporis per annum",
+            "name": "Feria II Hebdomadæ Undevicesimæ per annum",
             "color": [
                 "green"
             ],
@@ -11716,7 +11716,7 @@
         },
         {
             "event_key": "OrdWeekday19Tuesday",
-            "name": "Feria III Hebdomadæ Undevicesimæ Temporis per annum",
+            "name": "Feria III Hebdomadæ Undevicesimæ per annum",
             "color": [
                 "green"
             ],
@@ -11882,7 +11882,7 @@
         },
         {
             "event_key": "OrdWeekday19Friday",
-            "name": "Feria VI Hebdomadæ Undevicesimæ Temporis per annum",
+            "name": "Feria VI Hebdomadæ Undevicesimæ per annum",
             "color": [
                 "green"
             ],
@@ -11943,7 +11943,7 @@
         },
         {
             "event_key": "OrdWeekday19Saturday",
-            "name": "Sabbato Hebdomadæ Undevicesimæ Temporis per annum",
+            "name": "Sabbato Hebdomadæ Undevicesimæ per annum",
             "color": [
                 "green"
             ],
@@ -11973,7 +11973,7 @@
         },
         {
             "event_key": "SatMemBVM13",
-            "name": "Memoria Sanctæ Mariæ in Sabbato",
+            "name": "Memoria sanctæ Mariæ in sabbato",
             "color": [
                 "white"
             ],
@@ -12069,7 +12069,7 @@
         },
         {
             "event_key": "OrdWeekday20Monday",
-            "name": "Feria II Hebdomadæ Vigesimæ Temporis per annum",
+            "name": "Feria II Hebdomadæ Vigesimæ per annum",
             "color": [
                 "green"
             ],
@@ -12224,7 +12224,7 @@
         },
         {
             "event_key": "OrdWeekday20Friday",
-            "name": "Feria VI Hebdomadæ Vigesimæ Temporis per annum",
+            "name": "Feria VI Hebdomadæ Vigesimæ per annum",
             "color": [
                 "green"
             ],
@@ -12381,7 +12381,7 @@
         },
         {
             "event_key": "OrdWeekday21Monday",
-            "name": "Feria II Hebdomadæ Vigesimæ primæ Temporis per annum",
+            "name": "Feria II Hebdomadæ Vigesimæ primæ per annum",
             "color": [
                 "green"
             ],
@@ -12504,7 +12504,7 @@
         },
         {
             "event_key": "OrdWeekday21Friday",
-            "name": "Feria VI Hebdomadæ Vigesimæ primæ Temporis per annum",
+            "name": "Feria VI Hebdomadæ Vigesimæ primæ per annum",
             "color": [
                 "green"
             ],
@@ -12534,7 +12534,7 @@
         },
         {
             "event_key": "OrdWeekday21Saturday",
-            "name": "Sabbato Hebdomadæ Vigesimæ primæ Temporis per annum",
+            "name": "Sabbato Hebdomadæ Vigesimæ primæ per annum",
             "color": [
                 "green"
             ],
@@ -12564,7 +12564,7 @@
         },
         {
             "event_key": "SatMemBVM14",
-            "name": "Memoria Sanctæ Mariæ in Sabbato",
+            "name": "Memoria sanctæ Mariæ in sabbato",
             "color": [
                 "white"
             ],
@@ -12660,7 +12660,7 @@
         },
         {
             "event_key": "OrdWeekday22Monday",
-            "name": "Feria II Hebdomadæ Vigesimæ secundæ Temporis per annum",
+            "name": "Feria II Hebdomadæ Vigesimæ secundæ per annum",
             "color": [
                 "green"
             ],
@@ -12721,7 +12721,7 @@
         },
         {
             "event_key": "OrdWeekday22Wednesday",
-            "name": "Feria IV Hebdomadæ Vigesimæ secundæ Temporis per annum",
+            "name": "Feria IV Hebdomadæ Vigesimæ secundæ per annum",
             "color": [
                 "green"
             ],
@@ -12751,7 +12751,7 @@
         },
         {
             "event_key": "OrdWeekday22Thursday",
-            "name": "Feria V Hebdomadæ Vigesimæ secundæ Temporis per annum",
+            "name": "Feria V Hebdomadæ Vigesimæ secundæ per annum",
             "color": [
                 "green"
             ],
@@ -12781,7 +12781,7 @@
         },
         {
             "event_key": "OrdWeekday22Friday",
-            "name": "Feria VI Hebdomadæ Vigesimæ secundæ Temporis per annum",
+            "name": "Feria VI Hebdomadæ Vigesimæ secundæ per annum",
             "color": [
                 "green"
             ],
@@ -12811,7 +12811,7 @@
         },
         {
             "event_key": "OrdWeekday22Saturday",
-            "name": "Sabbato Hebdomadæ Vigesimæ secundæ Temporis per annum",
+            "name": "Sabbato Hebdomadæ Vigesimæ secundæ per annum",
             "color": [
                 "green"
             ],
@@ -12841,7 +12841,7 @@
         },
         {
             "event_key": "SatMemBVM15",
-            "name": "Memoria Sanctæ Mariæ in Sabbato",
+            "name": "Memoria sanctæ Mariæ in sabbato",
             "color": [
                 "white"
             ],
@@ -12937,7 +12937,7 @@
         },
         {
             "event_key": "OrdWeekday23Monday",
-            "name": "Feria II Hebdomadæ Vigesimæ tertiæ Temporis per annum",
+            "name": "Feria II Hebdomadæ Vigesimæ tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -12999,7 +12999,7 @@
         },
         {
             "event_key": "OrdWeekday23Tuesday",
-            "name": "Feria III Hebdomadæ Vigesimæ tertiæ Temporis per annum",
+            "name": "Feria III Hebdomadæ Vigesimæ tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -13029,7 +13029,7 @@
         },
         {
             "event_key": "OrdWeekday23Wednesday",
-            "name": "Feria IV Hebdomadæ Vigesimæ tertiæ Temporis per annum",
+            "name": "Feria IV Hebdomadæ Vigesimæ tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -13059,7 +13059,7 @@
         },
         {
             "event_key": "OrdWeekday23Thursday",
-            "name": "Feria V Hebdomadæ Vigesimæ tertiæ Temporis per annum",
+            "name": "Feria V Hebdomadæ Vigesimæ tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -13282,7 +13282,7 @@
         },
         {
             "event_key": "OrdWeekday24Tuesday",
-            "name": "Feria III Hebdomadæ Vigesimæ quartæ Temporis per annum",
+            "name": "Feria III Hebdomadæ Vigesimæ quartæ per annum",
             "color": [
                 "green"
             ],
@@ -13376,7 +13376,7 @@
         },
         {
             "event_key": "OrdWeekday24Wednesday",
-            "name": "Feria IV Hebdomadæ Vigesimæ quartæ Temporis per annum",
+            "name": "Feria IV Hebdomadæ Vigesimæ quartæ per annum",
             "color": [
                 "green"
             ],
@@ -13406,7 +13406,7 @@
         },
         {
             "event_key": "OrdWeekday24Thursday",
-            "name": "Feria V Hebdomadæ Vigesimæ quartæ Temporis per annum",
+            "name": "Feria V Hebdomadæ Vigesimæ quartæ per annum",
             "color": [
                 "green"
             ],
@@ -13629,7 +13629,7 @@
         },
         {
             "event_key": "OrdWeekday25Tuesday",
-            "name": "Feria III Hebdomadæ Vigesimæ quintæ Temporis per annum",
+            "name": "Feria III Hebdomadæ Vigesimæ quintæ per annum",
             "color": [
                 "green"
             ],
@@ -13659,7 +13659,7 @@
         },
         {
             "event_key": "OrdWeekday25Wednesday",
-            "name": "Feria IV Hebdomadæ Vigesimæ quintæ Temporis per annum",
+            "name": "Feria IV Hebdomadæ Vigesimæ quintæ per annum",
             "color": [
                 "green"
             ],
@@ -13689,7 +13689,7 @@
         },
         {
             "event_key": "OrdWeekday25Thursday",
-            "name": "Feria V Hebdomadæ Vigesimæ quintæ Temporis per annum",
+            "name": "Feria V Hebdomadæ Vigesimæ quintæ per annum",
             "color": [
                 "green"
             ],
@@ -13781,7 +13781,7 @@
         },
         {
             "event_key": "OrdWeekday25Saturday",
-            "name": "Sabbato Hebdomadæ Vigesimæ quintæ Temporis per annum",
+            "name": "Sabbato Hebdomadæ Vigesimæ quintæ per annum",
             "color": [
                 "green"
             ],
@@ -13873,7 +13873,7 @@
         },
         {
             "event_key": "SatMemBVM16",
-            "name": "Memoria Sanctæ Mariæ in Sabbato",
+            "name": "Memoria sanctæ Mariæ in sabbato",
             "color": [
                 "white"
             ],
@@ -14062,7 +14062,7 @@
         },
         {
             "event_key": "OrdWeekday26Thursday",
-            "name": "Feria V Hebdomadæ Vigesimæ sextæ Temporis per annum",
+            "name": "Feria V Hebdomadæ Vigesimæ sextæ per annum",
             "color": [
                 "green"
             ],
@@ -14123,7 +14123,7 @@
         },
         {
             "event_key": "OrdWeekday26Saturday",
-            "name": "Sabbato Hebdomadæ Vigesimæ sextæ Temporis per annum",
+            "name": "Sabbato Hebdomadæ Vigesimæ sextæ per annum",
             "color": [
                 "green"
             ],
@@ -14184,7 +14184,7 @@
         },
         {
             "event_key": "SatMemBVM17",
-            "name": "Memoria Sanctæ Mariæ in Sabbato",
+            "name": "Memoria sanctæ Mariæ in sabbato",
             "color": [
                 "white"
             ],
@@ -14311,7 +14311,7 @@
         },
         {
             "event_key": "OrdWeekday27Tuesday",
-            "name": "Feria III Hebdomadæ Vigesimæ septimæ Temporis per annum",
+            "name": "Feria III Hebdomadæ Vigesimæ septimæ per annum",
             "color": [
                 "green"
             ],
@@ -14341,7 +14341,7 @@
         },
         {
             "event_key": "OrdWeekday27Wednesday",
-            "name": "Feria IV Hebdomadæ Vigesimæ septimæ Temporis per annum",
+            "name": "Feria IV Hebdomadæ Vigesimæ septimæ per annum",
             "color": [
                 "green"
             ],
@@ -14434,7 +14434,7 @@
         },
         {
             "event_key": "OrdWeekday27Thursday",
-            "name": "Feria V Hebdomadæ Vigesimæ septimæ Temporis per annum",
+            "name": "Feria V Hebdomadæ Vigesimæ septimæ per annum",
             "color": [
                 "green"
             ],
@@ -14464,7 +14464,7 @@
         },
         {
             "event_key": "OrdWeekday27Friday",
-            "name": "Feria VI Hebdomadæ Vigesimæ septimæ Temporis per annum",
+            "name": "Feria VI Hebdomadæ Vigesimæ septimæ per annum",
             "color": [
                 "green"
             ],
@@ -14525,7 +14525,7 @@
         },
         {
             "event_key": "OrdWeekday27Saturday",
-            "name": "Sabbato Hebdomadæ Vigesimæ septimæ Temporis per annum",
+            "name": "Sabbato Hebdomadæ Vigesimæ septimæ per annum",
             "color": [
                 "green"
             ],
@@ -14555,7 +14555,7 @@
         },
         {
             "event_key": "SatMemBVM18",
-            "name": "Memoria Sanctæ Mariæ in Sabbato",
+            "name": "Memoria sanctæ Mariæ in sabbato",
             "color": [
                 "white"
             ],
@@ -14651,7 +14651,7 @@
         },
         {
             "event_key": "OrdWeekday28Monday",
-            "name": "Feria II Hebdomadæ Vigesimæ octavæ Temporis per annum",
+            "name": "Feria II Hebdomadæ Vigesimæ octavæ per annum",
             "color": [
                 "green"
             ],
@@ -14746,7 +14746,7 @@
         },
         {
             "event_key": "OrdWeekday28Wednesday",
-            "name": "Feria IV Hebdomadæ Vigesimæ octavæ Temporis per annum",
+            "name": "Feria IV Hebdomadæ Vigesimæ octavæ per annum",
             "color": [
                 "green"
             ],
@@ -14903,7 +14903,7 @@
         },
         {
             "event_key": "OrdWeekday28Saturday",
-            "name": "Sabbato Hebdomadæ Vigesimæ octavæ Temporis per annum",
+            "name": "Sabbato Hebdomadæ Vigesimæ octavæ per annum",
             "color": [
                 "green"
             ],
@@ -14995,7 +14995,7 @@
         },
         {
             "event_key": "SatMemBVM19",
-            "name": "Memoria Sanctæ Mariæ in Sabbato",
+            "name": "Memoria sanctæ Mariæ in sabbato",
             "color": [
                 "white"
             ],
@@ -15091,7 +15091,7 @@
         },
         {
             "event_key": "OrdWeekday29Monday",
-            "name": "Feria II Hebdomadæ Vigesimæ nonæ Temporis per annum",
+            "name": "Feria II Hebdomadæ Vigesimæ nonæ per annum",
             "color": [
                 "green"
             ],
@@ -15121,7 +15121,7 @@
         },
         {
             "event_key": "OrdWeekday29Tuesday",
-            "name": "Feria III Hebdomadæ Vigesimæ nonæ Temporis per annum",
+            "name": "Feria III Hebdomadæ Vigesimæ nonæ per annum",
             "color": [
                 "green"
             ],
@@ -15182,7 +15182,7 @@
         },
         {
             "event_key": "OrdWeekday29Wednesday",
-            "name": "Feria IV Hebdomadæ Vigesimæ nonæ Temporis per annum",
+            "name": "Feria IV Hebdomadæ Vigesimæ nonæ per annum",
             "color": [
                 "green"
             ],
@@ -15244,7 +15244,7 @@
         },
         {
             "event_key": "OrdWeekday29Thursday",
-            "name": "Feria V Hebdomadæ Vigesimæ nonæ Temporis per annum",
+            "name": "Feria V Hebdomadæ Vigesimæ nonæ per annum",
             "color": [
                 "green"
             ],
@@ -15306,7 +15306,7 @@
         },
         {
             "event_key": "OrdWeekday29Friday",
-            "name": "Feria VI Hebdomadæ Vigesimæ nonæ Temporis per annum",
+            "name": "Feria VI Hebdomadæ Vigesimæ nonæ per annum",
             "color": [
                 "green"
             ],
@@ -15336,7 +15336,7 @@
         },
         {
             "event_key": "OrdWeekday29Saturday",
-            "name": "Sabbato Hebdomadæ Vigesimæ nonæ Temporis per annum",
+            "name": "Sabbato Hebdomadæ Vigesimæ nonæ per annum",
             "color": [
                 "green"
             ],
@@ -15366,7 +15366,7 @@
         },
         {
             "event_key": "SatMemBVM20",
-            "name": "Memoria Sanctæ Mariæ in Sabbato",
+            "name": "Memoria sanctæ Mariæ in sabbato",
             "color": [
                 "white"
             ],
@@ -15493,7 +15493,7 @@
         },
         {
             "event_key": "OrdWeekday30Tuesday",
-            "name": "Feria III Hebdomadæ Trigesimæ Temporis per annum",
+            "name": "Feria III Hebdomadæ Trigesimæ per annum",
             "color": [
                 "green"
             ],
@@ -15523,7 +15523,7 @@
         },
         {
             "event_key": "OrdWeekday30Wednesday",
-            "name": "Feria IV Hebdomadæ Trigesimæ Temporis per annum",
+            "name": "Feria IV Hebdomadæ Trigesimæ per annum",
             "color": [
                 "green"
             ],
@@ -15553,7 +15553,7 @@
         },
         {
             "event_key": "OrdWeekday30Thursday",
-            "name": "Feria V Hebdomadæ Trigesimæ Temporis per annum",
+            "name": "Feria V Hebdomadæ Trigesimæ per annum",
             "color": [
                 "green"
             ],
@@ -15782,7 +15782,7 @@
         },
         {
             "event_key": "OrdWeekday31Tuesday",
-            "name": "Feria III Hebdomadæ Trigesimæ primæ Temporis per annum",
+            "name": "Feria III Hebdomadæ Trigesimæ primæ per annum",
             "color": [
                 "green"
             ],
@@ -15812,7 +15812,7 @@
         },
         {
             "event_key": "OrdWeekday31Wednesday",
-            "name": "Feria IV Hebdomadæ Trigesimæ primæ Temporis per annum",
+            "name": "Feria IV Hebdomadæ Trigesimæ primæ per annum",
             "color": [
                 "green"
             ],
@@ -15842,7 +15842,7 @@
         },
         {
             "event_key": "OrdWeekday31Thursday",
-            "name": "Feria V Hebdomadæ Trigesimæ primæ Temporis per annum",
+            "name": "Feria V Hebdomadæ Trigesimæ primæ per annum",
             "color": [
                 "green"
             ],
@@ -15872,7 +15872,7 @@
         },
         {
             "event_key": "OrdWeekday31Friday",
-            "name": "Feria VI Hebdomadæ Trigesimæ primæ Temporis per annum",
+            "name": "Feria VI Hebdomadæ Trigesimæ primæ per annum",
             "color": [
                 "green"
             ],
@@ -16063,7 +16063,7 @@
         },
         {
             "event_key": "OrdWeekday32Wednesday",
-            "name": "Feria IV Hebdomadæ Trigesimæ secundæ Temporis per annum",
+            "name": "Feria IV Hebdomadæ Trigesimæ secundæ per annum",
             "color": [
                 "green"
             ],
@@ -16093,7 +16093,7 @@
         },
         {
             "event_key": "OrdWeekday32Thursday",
-            "name": "Feria V Hebdomadæ Trigesimæ secundæ Temporis per annum",
+            "name": "Feria V Hebdomadæ Trigesimæ secundæ per annum",
             "color": [
                 "green"
             ],
@@ -16123,7 +16123,7 @@
         },
         {
             "event_key": "OrdWeekday32Friday",
-            "name": "Feria VI Hebdomadæ Trigesimæ secundæ Temporis per annum",
+            "name": "Feria VI Hebdomadæ Trigesimæ secundæ per annum",
             "color": [
                 "green"
             ],
@@ -16185,7 +16185,7 @@
         },
         {
             "event_key": "OrdWeekday32Saturday",
-            "name": "Sabbato Hebdomadæ Trigesimæ secundæ Temporis per annum",
+            "name": "Sabbato Hebdomadæ Trigesimæ secundæ per annum",
             "color": [
                 "green"
             ],
@@ -16278,7 +16278,7 @@
         },
         {
             "event_key": "SatMemBVM21",
-            "name": "Memoria Sanctæ Mariæ in Sabbato",
+            "name": "Memoria sanctæ Mariæ in sabbato",
             "color": [
                 "white"
             ],
@@ -16374,7 +16374,7 @@
         },
         {
             "event_key": "OrdWeekday33Monday",
-            "name": "Feria II Hebdomadæ Trigesimæ tertiæ Temporis per annum",
+            "name": "Feria II Hebdomadæ Trigesimæ tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -16435,7 +16435,7 @@
         },
         {
             "event_key": "OrdWeekday33Tuesday",
-            "name": "Feria III Hebdomadæ Trigesimæ tertiæ Temporis per annum",
+            "name": "Feria III Hebdomadæ Trigesimæ tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -16465,7 +16465,7 @@
         },
         {
             "event_key": "OrdWeekday33Wednesday",
-            "name": "Feria IV Hebdomadæ Trigesimæ tertiæ Temporis per annum",
+            "name": "Feria IV Hebdomadæ Trigesimæ tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -16560,7 +16560,7 @@
         },
         {
             "event_key": "OrdWeekday33Saturday",
-            "name": "Sabbato Hebdomadæ Trigesimæ tertiæ Temporis per annum",
+            "name": "Sabbato Hebdomadæ Trigesimæ tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -16656,7 +16656,7 @@
         },
         {
             "event_key": "SatMemBVM22",
-            "name": "Memoria Sanctæ Mariæ in Sabbato",
+            "name": "Memoria sanctæ Mariæ in sabbato",
             "color": [
                 "white"
             ],
@@ -16752,7 +16752,7 @@
         },
         {
             "event_key": "OrdWeekday34Monday",
-            "name": "Feria II Hebdomadæ Trigesimæ quartæ Temporis per annum",
+            "name": "Feria II Hebdomadæ Trigesimæ quartæ per annum",
             "color": [
                 "green"
             ],
@@ -16816,7 +16816,7 @@
         },
         {
             "event_key": "OrdWeekday34Tuesday",
-            "name": "Feria III Hebdomadæ Trigesimæ quartæ Temporis per annum",
+            "name": "Feria III Hebdomadæ Trigesimæ quartæ per annum",
             "color": [
                 "green"
             ],
@@ -16846,7 +16846,7 @@
         },
         {
             "event_key": "OrdWeekday34Wednesday",
-            "name": "Feria IV Hebdomadæ Trigesimæ quartæ Temporis per annum",
+            "name": "Feria IV Hebdomadæ Trigesimæ quartæ per annum",
             "color": [
                 "green"
             ],
@@ -16876,7 +16876,7 @@
         },
         {
             "event_key": "OrdWeekday34Thursday",
-            "name": "Feria V Hebdomadæ Trigesimæ quartæ Temporis per annum",
+            "name": "Feria V Hebdomadæ Trigesimæ quartæ per annum",
             "color": [
                 "green"
             ],
@@ -16906,7 +16906,7 @@
         },
         {
             "event_key": "OrdWeekday34Friday",
-            "name": "Feria VI Hebdomadæ Trigesimæ quartæ Temporis per annum",
+            "name": "Feria VI Hebdomadæ Trigesimæ quartæ per annum",
             "color": [
                 "green"
             ],
@@ -18492,18 +18492,18 @@
         "'Dominica XVIII «Per Annum»' anno 2023 impeditur: praevalet FESTUM DOMINI 'In Transfiguratione Domini'.",
         "FESTUM 'Cathedræ S. Petri, Apostoli', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 22 Februarius celebratur, anno 2023 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Feria IV Cinerum'.",
         "FESTUM 'Sancti Matthiæ, Apostoli', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 14 Maius celebratur, anno 2023 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica VI in Paschæ'.",
-        "Memoria obligatoria 'Sanctæ Agathæ, virginis et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 5 Februarius celebratur, anno 2023 impeditur: praevalet Die Domini 'Dominica V «Per Annum»'.",
+        "Memoria obligatoria 'Sanctæ Agathæ, virginis et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 5 Februarius celebratur, anno 2023 impeditur: praevalet Dominica 'Dominica V «Per Annum»'.",
         "Memoria obligatoria 'Sancti Polycarpi, episcopi et martyris' anno 2023 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
         "Memoria obligatoria 'Sanctarum Perpetuæ et Felicitatis, martyrum' anno 2023 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
         "Memoria obligatoria 'S. Ioannis Baptistæ de la Salle, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 7 Aprilis celebratur, anno 2023 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Feria VI in Passione Domini'.",
         "Memoria obligatoria 'Sancti Stanislai, episcopi et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 11 Aprilis celebratur, anno 2023 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Feria III infra Octavam Paschæ'.",
-        "Memoria obligatoria 'Sancti Barnabæ, apostoli', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 11 Iunius celebratur, anno 2023 impeditur: praevalet Die Domini 'Dominica X «Per Annum»'.",
-        "Memoria obligatoria 'Sancti Bernardi, abbatis et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 20 Augustus celebratur, anno 2023 impeditur: praevalet Die Domini 'Dominica XX «Per Annum»'.",
-        "Memoria obligatoria 'Sanctæ Monicæ', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 27 Augustus celebratur, anno 2023 impeditur: praevalet Die Domini 'Dominica XXI «Per Annum»'.",
-        "Memoria obligatoria 'Sancti Gregorii Magni, papæ et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 3 September celebratur, anno 2023 impeditur: praevalet Die Domini 'Dominica XXII «Per Annum»'.",
-        "Memoria obligatoria 'Sanctæ Teresiæ a Iesu Infante, virginis', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 1 October celebratur, anno 2023 impeditur: praevalet Die Domini 'Dominica XXVI «Per Annum»'.",
-        "Memoria obligatoria 'Sanctæ Teresiæ a Iesu, virginis', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 15 October celebratur, anno 2023 impeditur: praevalet Die Domini 'Dominica XXVIII «Per Annum»'.",
-        "Memoria obligatoria 'Sancti Iosaphat, episcopi et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 12 November celebratur, anno 2023 impeditur: praevalet Die Domini 'Dominica XXXII «Per Annum»'.",
+        "Memoria obligatoria 'Sancti Barnabæ, apostoli', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 11 Iunius celebratur, anno 2023 impeditur: praevalet Dominica 'Dominica X «Per Annum»'.",
+        "Memoria obligatoria 'Sancti Bernardi, abbatis et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 20 Augustus celebratur, anno 2023 impeditur: praevalet Dominica 'Dominica XX «Per Annum»'.",
+        "Memoria obligatoria 'Sanctæ Monicæ', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 27 Augustus celebratur, anno 2023 impeditur: praevalet Dominica 'Dominica XXI «Per Annum»'.",
+        "Memoria obligatoria 'Sancti Gregorii Magni, papæ et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 3 September celebratur, anno 2023 impeditur: praevalet Dominica 'Dominica XXII «Per Annum»'.",
+        "Memoria obligatoria 'Sanctæ Teresiæ a Iesu Infante, virginis', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 1 October celebratur, anno 2023 impeditur: praevalet Dominica 'Dominica XXVI «Per Annum»'.",
+        "Memoria obligatoria 'Sanctæ Teresiæ a Iesu, virginis', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 15 October celebratur, anno 2023 impeditur: praevalet Dominica 'Dominica XXVIII «Per Annum»'.",
+        "Memoria obligatoria 'Sancti Iosaphat, episcopi et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 12 November celebratur, anno 2023 impeditur: praevalet Dominica 'Dominica XXXII «Per Annum»'.",
         "Memoria obligatoria 'Sancti Francisci Xavier, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 3 December celebratur, anno 2023 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica Prima Adventus'.",
         "<I>feria</I> 'Feria V Hebdomadæ Primæ Adventus' anno 2023 impeditur: praevalet Memoria obligatoria 'Sancti Ambrosii, episcopi et Ecclesiæ doctoris'.",
         "<I>feria</I> 'Feria IV Hebdomadæ Secundæ Adventus' anno 2023 impeditur: praevalet Memoria obligatoria 'Sanctæ Luciæ, virginis et martyris'.",
@@ -18514,7 +18514,7 @@
         "Inscribitur Memoria obligatoria 'S. Pii de Pietrelcina, presbyteri' die 23 September ab anno 2008 (Editio Typica Tertia Emendata 2008), ideo viget anno 2023.",
         "Inscribitur Memoria obligatoria 'Beatæ Mariæ Virginis, Ecclesiæ Matris' die Monday after Pentecost ab anno 2018 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2018/03/03/0168/00350.html#lat\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>), ideo viget anno 2023.",
         "Memoria obligatoria 'Sanctæ Mariæ Magdalenæ' ab anno 2016 ad gradum FESTUM evehitur, ideo viget anno 2023 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/articolo-roche-maddalena_la.pdf\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>).",
-        "memoria ad libitum 'Sancti Vincentii, diaconi et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 22 Ianuarius celebratur, anno 2023 impeditur: praevalet Die Domini 'Dominica III «Per Annum»'.",
+        "memoria ad libitum 'Sancti Vincentii, diaconi et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 22 Ianuarius celebratur, anno 2023 impeditur: praevalet Dominica 'Dominica III «Per Annum»'.",
         "memoria ad libitum 'Sancti Casimiri' anno 2023 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
         "memoria ad libitum 'Sancti Ioannis a Deo, religiosi' anno 2023 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
         "memoria ad libitum 'Sanctæ Franciscæ Romanæ, religiosæ' anno 2023 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
@@ -18528,15 +18528,15 @@
         "memoria ad libitum 'Sancti Georgii, martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 23 Aprilis celebratur, anno 2023 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica III in Paschæ'.",
         "memoria ad libitum 'Sancti Pii V, papæ', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 30 Aprilis celebratur, anno 2023 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica IV in Paschæ'.",
         "memoria ad libitum 'Sancti Ioannis I, papæ et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 18 Maius celebratur, anno 2023 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'In Ascensione Domini'.",
-        "memoria ad libitum 'Beatæ Mariæ Virginis de Monte Carmelo', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 16 Iulius celebratur, anno 2023 impeditur: praevalet Die Domini 'Dominica XV «Per Annum»'.",
-        "memoria ad libitum 'Sanctæ Brigittæ, religiosæ', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 23 Iulius celebratur, anno 2023 impeditur: praevalet Die Domini 'Dominica XVI «Per Annum»'.",
-        "memoria ad libitum 'Sancti Petri Chrysologui, episcopi et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 30 Iulius celebratur, anno 2023 impeditur: praevalet Die Domini 'Dominica XVII «Per Annum»'.",
-        "memoria ad libitum 'Sanctorum Pontiani, papæ, et Hippolyti, presbyteri, martyrum', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 13 Augustus celebratur, anno 2023 impeditur: praevalet Die Domini 'Dominica XIX «Per Annum»'.",
-        "memoria ad libitum 'Sancti Roberti Bellarmino, episcopi et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 17 September celebratur, anno 2023 impeditur: praevalet Die Domini 'Dominica XXIV «Per Annum»'.",
+        "memoria ad libitum 'Beatæ Mariæ Virginis de Monte Carmelo', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 16 Iulius celebratur, anno 2023 impeditur: praevalet Dominica 'Dominica XV «Per Annum»'.",
+        "memoria ad libitum 'Sanctæ Brigittæ, religiosæ', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 23 Iulius celebratur, anno 2023 impeditur: praevalet Dominica 'Dominica XVI «Per Annum»'.",
+        "memoria ad libitum 'Sancti Petri Chrysologui, episcopi et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 30 Iulius celebratur, anno 2023 impeditur: praevalet Dominica 'Dominica XVII «Per Annum»'.",
+        "memoria ad libitum 'Sanctorum Pontiani, papæ, et Hippolyti, presbyteri, martyrum', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 13 Augustus celebratur, anno 2023 impeditur: praevalet Dominica 'Dominica XIX «Per Annum»'.",
+        "memoria ad libitum 'Sancti Roberti Bellarmino, episcopi et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 17 September celebratur, anno 2023 impeditur: praevalet Dominica 'Dominica XXIV «Per Annum»'.",
         "memoria ad libitum 'Sancti Petri Canisii, presbyteri et Ecclesiæ doctoris' anno 2023 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
         "memoria ad libitum 'Sancti Ioannis de Kęty, presbyteri' anno 2023 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
         "memoria ad libitum 'Sancti Thomæ Becket, episcopi et martyris' anno 2023 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
-        "memoria ad libitum 'Sancti Silvestri I, papæ', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 31 December celebratur, anno 2023 impeditur: praevalet Die Domini 'S. Familiæ Iesu, Mariæ et Joseph'.",
+        "memoria ad libitum 'Sancti Silvestri I, papæ', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 31 December celebratur, anno 2023 impeditur: praevalet Dominica 'S. Familiæ Iesu, Mariæ et Joseph'.",
         "Inscribitur memoria ad libitum 'Sanctissimi Nominis Iesu' die 3 Ianuarius ab anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferentia diurnariis in Vaticano habita: Praesentatio Editionis Typicae Tertiae Missalis Romani</a>), ideo viget anno 2023.",
         "Inscribitur memoria ad libitum 'Sanctæ Iosephinæ Bakhita, virginis' die 8 Februarius ab anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferentia diurnariis in Vaticano habita: Praesentatio Editionis Typicae Tertiae Missalis Romani</a>), ideo viget anno 2023.",
         "memoria ad libitum 'Sancti Adalberti, episcopi et martyris', quæ in Editio Typica Tertia 2002 Missalis Romani ab anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferentia diurnariis in Vaticano habita: Praesentatio Editionis Typicae Tertiae Missalis Romani</a>) inscribitur et plerumque die 23 Aprilis celebratur, anno 2023 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica III in Paschæ'.",
@@ -18544,7 +18544,7 @@
         "Inscribitur memoria ad libitum 'Beatæ Mariæ Virginis de Fatima' die 13 Maius ab anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferentia diurnariis in Vaticano habita: Praesentatio Editionis Typicae Tertiae Missalis Romani</a>), ideo viget anno 2023.",
         "memoria ad libitum 'Sanctorum Christophori Magallanes, presbyteri, et sociorum, martyrum', quæ in Editio Typica Tertia 2002 Missalis Romani ab anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferentia diurnariis in Vaticano habita: Praesentatio Editionis Typicae Tertiae Missalis Romani</a>) inscribitur et plerumque die 21 Maius celebratur, anno 2023 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica VII Paschæ'.",
         "Inscribitur memoria ad libitum 'Sanctæ Ritæ de Cascia, religiosæ' die 22 Maius ab anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferentia diurnariis in Vaticano habita: Praesentatio Editionis Typicae Tertiae Missalis Romani</a>), ideo viget anno 2023.",
-        "memoria ad libitum 'Sanctorum Augustini Zhao Rong, presbyteri et sociorum, martyrum', quæ in Editio Typica Tertia 2002 Missalis Romani ab anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferentia diurnariis in Vaticano habita: Praesentatio Editionis Typicae Tertiae Missalis Romani</a>) inscribitur et plerumque die 9 Iulius celebratur, anno 2023 impeditur: praevalet Die Domini 'Dominica XIV «Per Annum»'.",
+        "memoria ad libitum 'Sanctorum Augustini Zhao Rong, presbyteri et sociorum, martyrum', quæ in Editio Typica Tertia 2002 Missalis Romani ab anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferentia diurnariis in Vaticano habita: Praesentatio Editionis Typicae Tertiae Missalis Romani</a>) inscribitur et plerumque die 9 Iulius celebratur, anno 2023 impeditur: praevalet Dominica 'Dominica XIV «Per Annum»'.",
         "Inscribitur memoria ad libitum 'Sancti Apollinaris, episcopi et martyris' die 20 Iulius ab anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferentia diurnariis in Vaticano habita: Praesentatio Editionis Typicae Tertiae Missalis Romani</a>), ideo viget anno 2023.",
         "Inscribitur memoria ad libitum 'Sancti Sarbelii Makhluf, presbyteri' die 24 Iulius ab anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferentia diurnariis in Vaticano habita: Praesentatio Editionis Typicae Tertiae Missalis Romani</a>), ideo viget anno 2023.",
         "Inscribitur memoria ad libitum 'Sancti Petri Iuliani Eymard, presbyteri' die 2 Augustus ab anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferentia diurnariis in Vaticano habita: Praesentatio Editionis Typicae Tertiae Missalis Romani</a>), ideo viget anno 2023.",
@@ -18557,34 +18557,34 @@
         "Inscribitur memoria ad libitum 'Beatæ Mariæ Virginis Guadalupensis' die 12 December ab anno 2008 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_lt.html\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>), ideo viget anno 2023.",
         "Inscribitur memoria ad libitum 'Sancti Ioannis Didaci Cuauhtlatoatzin' die 9 December ab anno 2008 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_lt.html\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>), ideo viget anno 2023.",
         "Inscribitur memoria ad libitum 'S. Ioannis XXIII, papæ' die 11 October ab anno 2014 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20140529_decreto-calendario-generale-gxxiii-gpii_la.html\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>), ideo viget anno 2023.",
-        "memoria ad libitum 'S. Ioannis Pauli II, papæ', quæ die 22 October ab anno 2014 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20140529_decreto-calendario-generale-gxxiii-gpii_la.html\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>) inscribitur, anno 2023 tamen impeditur: praevalet Die Domini 'Dominica XXIX «Per Annum»'.",
+        "memoria ad libitum 'S. Ioannis Pauli II, papæ', quæ die 22 October ab anno 2014 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20140529_decreto-calendario-generale-gxxiii-gpii_la.html\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>) inscribitur, anno 2023 tamen impeditur: praevalet Dominica 'Dominica XXIX «Per Annum»'.",
         "memoria ad libitum 'Beatæ Mariæ Virginis de Loreto', quæ die 10 December ab anno 2019 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20191007_decreto-celebrazione-verginediloreto_la.html\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>) inscribitur, anno 2023 tamen impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica Secunda Adventus'.",
         "memoria ad libitum 'Sancti Pauli VI, Papæ', quæ die 29 Maius ab anno 2019 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20190125_decreto-celebrazione-paolovi_la.html\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>) inscribitur, anno 2023 tamen impeditur: praevalet Memoria obligatoria 'Beatæ Mariæ Virginis, Ecclesiæ Matris'.",
         "Inscribitur memoria ad libitum 'Sanctæ Faustinæ Kowalska' die 5 October ab anno 2020 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20200518_decreto-celebrazione-santafaustina_la.html\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>), ideo viget anno 2023.",
         "Inscribitur memoria ad libitum 'Sancti Gregorii Narecensis, abbatis et Ecclesiæ doctoris' die 27 Februarius ab anno 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_la.html\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>), ideo viget anno 2023.",
         "memoria ad libitum 'Sancti Gregorii Narecensis, abbatis et Ecclesiæ doctoris' anno 2023 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
         "Inscribitur memoria ad libitum 'Sancti Ioannis De Avila, presbyteri et Ecclesiæ doctoris' die 10 Maius ab anno 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_la.html\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>), ideo viget anno 2023.",
-        "memoria ad libitum 'Sanctæ Hildegardis Bingensis, virginis et Ecclesiæ doctoris', quæ die 17 September ab anno 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_la.html\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>) inscribitur, anno 2023 tamen impeditur: praevalet Die Domini 'Dominica XXIV «Per Annum»'.",
+        "memoria ad libitum 'Sanctæ Hildegardis Bingensis, virginis et Ecclesiæ doctoris', quæ die 17 September ab anno 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_la.html\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>) inscribitur, anno 2023 tamen impeditur: praevalet Dominica 'Dominica XXIV «Per Annum»'.",
         "'<i>Sanctæ Catharinæ Senensis, virginis</i>' ab anno 1971 Doctor Ecclesiæ declaratur, ideo viget anno 2023 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_letters/documents/hf_p-vi_apl_19701004_mirabilis-in-ecclesia.html\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>).",
         "'<i>Sancti Irenæi, episcopi et martyris</i>' ab anno 2022 Doctor Ecclesiæ declaratur, ideo viget anno 2023 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2022/01/21/0048/00099.html\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>).",
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> Missa in Vigilia pro <i>celebratio altioris ordinis quam sollemnitatis</i> 'In Nativitate Domini' occurrit cum <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica Quarta Adventus' anno 2023. Prima praevalet: Primas Vesperas et Missam in Vigilia habebit, dum 'Dominica Quarta Adventus' nec Secundas Vesperas nec Missam vespertinam habebit. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;\">AB ORDINARIO DECERNENDUM</span> 'Dominica Quarta Adventus' et 'In Nativitate Domini', die sequenti, anno 2023 ambo de praecepto sunt. Nulla norma universalis statuit quaenam Missa illa vespera celebretur: hoc calendarium indicationes generales supra datas sequitur, et Ordinarius loci ineunte anno praxim in dioecesi sequendam indicat, ab iis etiam derogans si rationes pastorales id postulent. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf\" target=\"_blank\">Notitiae 10 (1974) 222-223, n. 4</a>)",
         "Sollemnitas 'In Annuntiatione Domini' anno 2024 incidit in Feria II Hebdomadæ Sanctæ, ideo celebratio translata est ad Feriam II post Dominicam II Paschæ (8 Aprilis), secundum <a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/2000/notitiae-42-(2006)/Notitiae-475-476-2006.pdf\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>.",
         "Sollemnitas 'In Conceptione Immaculata Beatæ Mariæ Virginis' anno 2024 incidit in Dominica Secunda Adventus, ideo celebratio translata est ad Feriam II sequentem (9 December), secundum <a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1990/notitiae-26-(1990)/Notitiae-284-285-1990.pdf\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>.",
-        "FESTUM 'In Nativitate Beatæ Mariæ Virginis', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 8 September celebratur, anno 2024 impeditur: praevalet Die Domini 'Dominica XXIII «Per Annum»'.",
-        "FESTUM 'Sanctorum Michælis, Gabrielis et Raphælis, archangelorum', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 29 September celebratur, anno 2024 impeditur: praevalet Die Domini 'Dominica XXVI «Per Annum»'.",
-        "Memoria obligatoria 'Sanctæ Agnetis, virginis et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 21 Ianuarius celebratur, anno 2024 impeditur: praevalet Die Domini 'Dominica III «Per Annum»'.",
-        "Memoria obligatoria 'Sancti Thomæ de Aquino, presbyteri et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 28 Ianuarius celebratur, anno 2024 impeditur: praevalet Die Domini 'Dominica IV «Per Annum»'.",
+        "FESTUM 'In Nativitate Beatæ Mariæ Virginis', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 8 September celebratur, anno 2024 impeditur: praevalet Dominica 'Dominica XXIII «Per Annum»'.",
+        "FESTUM 'Sanctorum Michælis, Gabrielis et Raphælis, archangelorum', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 29 September celebratur, anno 2024 impeditur: praevalet Dominica 'Dominica XXVI «Per Annum»'.",
+        "Memoria obligatoria 'Sanctæ Agnetis, virginis et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 21 Ianuarius celebratur, anno 2024 impeditur: praevalet Dominica 'Dominica III «Per Annum»'.",
+        "Memoria obligatoria 'Sancti Thomæ de Aquino, presbyteri et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 28 Ianuarius celebratur, anno 2024 impeditur: praevalet Dominica 'Dominica IV «Per Annum»'.",
         "Memoria obligatoria 'Sancti Cyrilli, monachi, et Methodii, episcopi', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 14 Februarius celebratur, anno 2024 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Feria IV Cinerum'.",
         "Memoria obligatoria 'Sancti Polycarpi, episcopi et martyris' anno 2024 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
         "Memoria obligatoria 'Sanctarum Perpetuæ et Felicitatis, martyrum' anno 2024 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
-        "Memoria obligatoria 'S. Ioannis Baptistæ de la Salle, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 7 Aprilis celebratur, anno 2024 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica II in Paschæ vel Dominica Divinæ Misericordiæ'.",
+        "Memoria obligatoria 'S. Ioannis Baptistæ de la Salle, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 7 Aprilis celebratur, anno 2024 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica II in Paschæ seu de divina Misericordia'.",
         "Memoria obligatoria 'Sancti Philippi Neri, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 26 Maius celebratur, anno 2024 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica post Pentecostem Sanctissimæ Trinitatis'.",
-        "Memoria obligatoria 'Sancti Ioannis Mariæ Vianney, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 4 Augustus celebratur, anno 2024 impeditur: praevalet Die Domini 'Dominica XVIII «Per Annum»'.",
-        "Memoria obligatoria 'Sanctæ Claræ, virginis', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 11 Augustus celebratur, anno 2024 impeditur: praevalet Die Domini 'Dominica XIX «Per Annum»'.",
-        "Memoria obligatoria 'Beatæ Mariæ Virginis Perdolentis', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 15 September celebratur, anno 2024 impeditur: praevalet Die Domini 'Dominica XXIV «Per Annum»'.",
-        "Memoria obligatoria 'Sancti Leonis Magni, papæ et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 10 November celebratur, anno 2024 impeditur: praevalet Die Domini 'Dominica XXXII «Per Annum»'.",
-        "Memoria obligatoria 'Sanctæ Elisabeth Hungariæ', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 17 November celebratur, anno 2024 impeditur: praevalet Die Domini 'Dominica XXXIII «Per Annum»'.",
+        "Memoria obligatoria 'Sancti Ioannis Mariæ Vianney, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 4 Augustus celebratur, anno 2024 impeditur: praevalet Dominica 'Dominica XVIII «Per Annum»'.",
+        "Memoria obligatoria 'Sanctæ Claræ, virginis', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 11 Augustus celebratur, anno 2024 impeditur: praevalet Dominica 'Dominica XIX «Per Annum»'.",
+        "Memoria obligatoria 'Beatæ Mariæ Virginis Perdolentis', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 15 September celebratur, anno 2024 impeditur: praevalet Dominica 'Dominica XXIV «Per Annum»'.",
+        "Memoria obligatoria 'Sancti Leonis Magni, papæ et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 10 November celebratur, anno 2024 impeditur: praevalet Dominica 'Dominica XXXII «Per Annum»'.",
+        "Memoria obligatoria 'Sanctæ Elisabeth Hungariæ', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 17 November celebratur, anno 2024 impeditur: praevalet Dominica 'Dominica XXXIII «Per Annum»'.",
         "<I>feria</I> 'Feria III Hebdomadæ Primæ Adventus' anno 2024 impeditur: praevalet Memoria obligatoria 'Sancti Francisci Xavier, presbyteri'.",
         "<I>feria</I> 'Sabbato Hebdomadæ Primæ Adventus' anno 2024 impeditur: praevalet Memoria obligatoria 'Sancti Ambrosii, episcopi et Ecclesiæ doctoris'.",
         "<I>feria</I> 'Feria VI Hebdomadæ Secundæ Adventus' anno 2024 impeditur: praevalet Memoria obligatoria 'Sanctæ Luciæ, virginis et martyris'.",
@@ -18595,8 +18595,8 @@
         "Inscribitur Memoria obligatoria 'S. Pii de Pietrelcina, presbyteri' die 23 September ab anno 2008 (Editio Typica Tertia Emendata 2008), ideo viget anno 2024.",
         "Inscribitur Memoria obligatoria 'Beatæ Mariæ Virginis, Ecclesiæ Matris' die Monday after Pentecost ab anno 2018 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2018/03/03/0168/00350.html#lat\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>), ideo viget anno 2024.",
         "Memoria obligatoria 'Sanctæ Mariæ Magdalenæ' ab anno 2016 ad gradum FESTUM evehitur, ideo viget anno 2024 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/articolo-roche-maddalena_la.pdf\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>).",
-        "memoria ad libitum 'Sancti Raimundi de Penyafort, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 7 Ianuarius celebratur, anno 2024 impeditur: praevalet Die Domini 'In Festo Baptismatis Domini'.",
-        "memoria ad libitum 'Beatæ Mariæ Virginis de Lourdes', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 11 Februarius celebratur, anno 2024 impeditur: praevalet Die Domini 'Dominica VI «Per Annum»'.",
+        "memoria ad libitum 'Sancti Raimundi de Penyafort, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 7 Ianuarius celebratur, anno 2024 impeditur: praevalet Dominica 'In Festo Baptismatis Domini'.",
+        "memoria ad libitum 'Beatæ Mariæ Virginis de Lourdes', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 11 Februarius celebratur, anno 2024 impeditur: praevalet Dominica 'Dominica VI «Per Annum»'.",
         "memoria ad libitum 'Sanctorum Septem Fundatorum Ordinis Servorum B. M. V.' anno 2024 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
         "memoria ad libitum 'Sancti Petri Damiani, episcopi et Ecclesiæ doctoris' anno 2024 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
         "memoria ad libitum 'Sancti Casimiri' anno 2024 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
@@ -18613,18 +18613,18 @@
         "memoria ad libitum 'Sanctorum Nerei et Achillei, martyrum', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 12 Maius celebratur, anno 2024 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica VII Paschæ'.",
         "memoria ad libitum 'Sancti Pancratii, martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 12 Maius celebratur, anno 2024 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica VII Paschæ'.",
         "memoria ad libitum 'Sancti Bernardini Senensis, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 20 Maius celebratur, anno 2024 impeditur: praevalet Memoria obligatoria 'Beatæ Mariæ Virginis, Ecclesiæ Matris'.",
-        "memoria ad libitum 'Sanctorum Marcellini et Petri, martyrum', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 2 Iunius celebratur, anno 2024 impeditur: praevalet Die Domini 'Dominica IX «Per Annum»'.",
-        "memoria ad libitum 'Sancti Ephræm, diaconi et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 9 Iunius celebratur, anno 2024 impeditur: praevalet Die Domini 'Dominica X «Per Annum»'.",
-        "memoria ad libitum 'Sanctorum Protomartyrum sanctæ Romanæ Ecclesiæ', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 30 Iunius celebratur, anno 2024 impeditur: praevalet Die Domini 'Dominica XIII «Per Annum»'.",
-        "memoria ad libitum 'Sancti Camilli de Lellis, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 14 Iulius celebratur, anno 2024 impeditur: praevalet Die Domini 'Dominica XV «Per Annum»'.",
-        "memoria ad libitum 'Sancti Laurentii de Brindisi, presbyteri et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 21 Iulius celebratur, anno 2024 impeditur: praevalet Die Domini 'Dominica XVI «Per Annum»'.",
-        "memoria ad libitum 'Sancti Ludovici', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 25 Augustus celebratur, anno 2024 impeditur: praevalet Die Domini 'Dominica XXI «Per Annum»'.",
-        "memoria ad libitum 'Sancti Ioseph de Calasanz, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 25 Augustus celebratur, anno 2024 impeditur: praevalet Die Domini 'Dominica XXI «Per Annum»'.",
-        "memoria ad libitum 'Sancti Brunonis, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 6 October celebratur, anno 2024 impeditur: praevalet Die Domini 'Dominica XXVII «Per Annum»'.",
-        "memoria ad libitum 'Sancti Martini de Porres, religiosi', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 3 November celebratur, anno 2024 impeditur: praevalet Die Domini 'Dominica XXXI «Per Annum»'.",
+        "memoria ad libitum 'Sanctorum Marcellini et Petri, martyrum', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 2 Iunius celebratur, anno 2024 impeditur: praevalet Dominica 'Dominica IX «Per Annum»'.",
+        "memoria ad libitum 'Sancti Ephræm, diaconi et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 9 Iunius celebratur, anno 2024 impeditur: praevalet Dominica 'Dominica X «Per Annum»'.",
+        "memoria ad libitum 'Sanctorum Protomartyrum sanctæ Romanæ Ecclesiæ', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 30 Iunius celebratur, anno 2024 impeditur: praevalet Dominica 'Dominica XIII «Per Annum»'.",
+        "memoria ad libitum 'Sancti Camilli de Lellis, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 14 Iulius celebratur, anno 2024 impeditur: praevalet Dominica 'Dominica XV «Per Annum»'.",
+        "memoria ad libitum 'Sancti Laurentii de Brindisi, presbyteri et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 21 Iulius celebratur, anno 2024 impeditur: praevalet Dominica 'Dominica XVI «Per Annum»'.",
+        "memoria ad libitum 'Sancti Ludovici', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 25 Augustus celebratur, anno 2024 impeditur: praevalet Dominica 'Dominica XXI «Per Annum»'.",
+        "memoria ad libitum 'Sancti Ioseph de Calasanz, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 25 Augustus celebratur, anno 2024 impeditur: praevalet Dominica 'Dominica XXI «Per Annum»'.",
+        "memoria ad libitum 'Sancti Brunonis, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 6 October celebratur, anno 2024 impeditur: praevalet Dominica 'Dominica XXVII «Per Annum»'.",
+        "memoria ad libitum 'Sancti Martini de Porres, religiosi', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 3 November celebratur, anno 2024 impeditur: praevalet Dominica 'Dominica XXXI «Per Annum»'.",
         "memoria ad libitum 'Sancti Petri Canisii, presbyteri et Ecclesiæ doctoris' anno 2024 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
         "memoria ad libitum 'Sancti Ioannis de Kęty, presbyteri' anno 2024 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
-        "memoria ad libitum 'Sancti Thomæ Becket, episcopi et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 29 December celebratur, anno 2024 impeditur: praevalet Die Domini 'S. Familiæ Iesu, Mariæ et Joseph'.",
+        "memoria ad libitum 'Sancti Thomæ Becket, episcopi et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 29 December celebratur, anno 2024 impeditur: praevalet Dominica 'S. Familiæ Iesu, Mariæ et Joseph'.",
         "memoria ad libitum 'Sancti Silvestri I, papæ' anno 2024 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
         "Inscribitur memoria ad libitum 'Sanctissimi Nominis Iesu' die 3 Ianuarius ab anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferentia diurnariis in Vaticano habita: Praesentatio Editionis Typicae Tertiae Missalis Romani</a>), ideo viget anno 2024.",
         "Inscribitur memoria ad libitum 'Sanctæ Iosephinæ Bakhita, virginis' die 8 Februarius ab anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferentia diurnariis in Vaticano habita: Praesentatio Editionis Typicae Tertiae Missalis Romani</a>), ideo viget anno 2024.",
@@ -18658,14 +18658,14 @@
         "'<i>Sanctæ Catharinæ Senensis, virginis</i>' ab anno 1971 Doctor Ecclesiæ declaratur, ideo viget anno 2024 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_letters/documents/hf_p-vi_apl_19701004_mirabilis-in-ecclesia.html\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>).",
         "'<i>Sanctæ Teresiæ a Iesu Infante, virginis</i>' ab anno 1998 Doctor Ecclesiæ declaratur, ideo viget anno 2024 (<a href=\"https://www.vatican.va/content/john-paul-ii/la/apost_letters/1997/documents/hf_jp-ii_apl_19101997_divini-amoris.html\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>).",
         "'<i>Sancti Irenæi, episcopi et martyris</i>' ab anno 2022 Doctor Ecclesiæ declaratur, ideo viget anno 2024 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2022/01/21/0048/00099.html\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>).",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> Missa in Vigilia pro SOLLEMNITAS 'In Annuntiatione Domini' occurrit cum <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica II in Paschæ vel Dominica Divinæ Misericordiæ' anno 2024. Postrema praevalet: Secundas Vesperas et Missam vespertinam servabit, dum 'In Annuntiatione Domini' nec Missam in Vigilia nec Primas Vesperas habebit. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> Missa in Vigilia pro SOLLEMNITAS 'In Nativitate Sancti Ioannis Baptistæ' occurrit cum Die Domini 'Dominica XII «Per Annum»' anno 2024. Vesperae sunt Primae Vesperae 'In Nativitate Sancti Ioannis Baptistæ', quae gradu praestat; Missa vespertina autem est Missa 'Dominica XII «Per Annum»', diei praecepti. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> Missa in Vigilia pro Die Domini 'In Festo Baptismatis Domini' occurrit cum <i>celebratio altioris ordinis quam sollemnitatis</i> 'In Epiphania Domini' anno 2024. Missa vespertina est Missa in Vigilia 'In Festo Baptismatis Domini', diei praecepti; Vesperae vero sunt Secundae Vesperae 'In Epiphania Domini', quae gradu praestat. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> Missa in Vigilia pro SOLLEMNITAS 'In Annuntiatione Domini' occurrit cum <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica II in Paschæ seu de divina Misericordia' anno 2024. Postrema praevalet: Secundas Vesperas et Missam vespertinam servabit, dum 'In Annuntiatione Domini' nec Missam in Vigilia nec Primas Vesperas habebit. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> Missa in Vigilia pro SOLLEMNITAS 'In Nativitate Sancti Ioannis Baptistæ' occurrit cum Dominica 'Dominica XII «Per Annum»' anno 2024. Vesperae sunt Primae Vesperae 'In Nativitate Sancti Ioannis Baptistæ', quae gradu praestat; Missa vespertina autem est Missa 'Dominica XII «Per Annum»', diei praecepti. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> Missa in Vigilia pro Dominica 'In Festo Baptismatis Domini' occurrit cum <i>celebratio altioris ordinis quam sollemnitatis</i> 'In Epiphania Domini' anno 2024. Missa vespertina est Missa in Vigilia 'In Festo Baptismatis Domini', diei praecepti; Vesperae vero sunt Secundae Vesperae 'In Epiphania Domini', quae gradu praestat. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;\">AB ORDINARIO DECERNENDUM</span> 'In Epiphania Domini' et 'In Festo Baptismatis Domini', die sequenti, anno 2024 ambo de praecepto sunt. Nulla norma universalis statuit quaenam Missa illa vespera celebretur: hoc calendarium indicationes generales supra datas sequitur, et Ordinarius loci ineunte anno praxim in dioecesi sequendam indicat, ab iis etiam derogans si rationes pastorales id postulent. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf\" target=\"_blank\">Notitiae 10 (1974) 222-223, n. 4</a>)",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> Missa in Vigilia pro Die Domini 'Dominica XXXII «Per Annum»' occurrit cum FESTUM DOMINI 'In Dedicatione Basilicæ Lateranensis' anno 2024. Missa vespertina est Missa in Vigilia 'Dominica XXXII «Per Annum»', diei praecepti; Vesperae vero sunt Secundae Vesperae 'In Dedicatione Basilicæ Lateranensis', quae gradu praestat. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> Missa in Vigilia pro Die Domini 'Dominica XXXI «Per Annum»' occurrit cum SOLLEMNITAS 'In Commemoratione Omnium Fidelium Defunctorum' anno 2024. Prima praevalet: Primas Vesperas et Missam in Vigilia habebit, dum 'In Commemoratione Omnium Fidelium Defunctorum' nec Secundas Vesperas nec Missam vespertinam habebit. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> Missa in Vigilia pro Die Domini 'Dominica XXIV «Per Annum»' occurrit cum FESTUM DOMINI 'In Exaltatione Sanctæ Crucis' anno 2024. Missa vespertina est Missa in Vigilia 'Dominica XXIV «Per Annum»', diei praecepti; Vesperae vero sunt Secundae Vesperae 'In Exaltatione Sanctæ Crucis', quae gradu praestat. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> Missa in Vigilia pro Die Domini 'Dominica XIII «Per Annum»' occurrit cum SOLLEMNITAS 'Sanctorum Petri et Pauli, Apostolorum' anno 2024. Missa vespertina est Missa in Vigilia 'Dominica XIII «Per Annum»', diei praecepti; Vesperae vero sunt Secundae Vesperae 'Sanctorum Petri et Pauli, Apostolorum', quae gradu praestat. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> Missa in Vigilia pro Dominica 'Dominica XXXII «Per Annum»' occurrit cum FESTUM DOMINI 'In Dedicatione Basilicæ Lateranensis' anno 2024. Missa vespertina est Missa in Vigilia 'Dominica XXXII «Per Annum»', diei praecepti; Vesperae vero sunt Secundae Vesperae 'In Dedicatione Basilicæ Lateranensis', quae gradu praestat. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> Missa in Vigilia pro Dominica 'Dominica XXXI «Per Annum»' occurrit cum SOLLEMNITAS 'In Commemoratione Omnium Fidelium Defunctorum' anno 2024. Prima praevalet: Primas Vesperas et Missam in Vigilia habebit, dum 'In Commemoratione Omnium Fidelium Defunctorum' nec Secundas Vesperas nec Missam vespertinam habebit. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> Missa in Vigilia pro Dominica 'Dominica XXIV «Per Annum»' occurrit cum FESTUM DOMINI 'In Exaltatione Sanctæ Crucis' anno 2024. Missa vespertina est Missa in Vigilia 'Dominica XXIV «Per Annum»', diei praecepti; Vesperae vero sunt Secundae Vesperae 'In Exaltatione Sanctæ Crucis', quae gradu praestat. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> Missa in Vigilia pro Dominica 'Dominica XIII «Per Annum»' occurrit cum SOLLEMNITAS 'Sanctorum Petri et Pauli, Apostolorum' anno 2024. Missa vespertina est Missa in Vigilia 'Dominica XIII «Per Annum»', diei praecepti; Vesperae vero sunt Secundae Vesperae 'Sanctorum Petri et Pauli, Apostolorum', quae gradu praestat. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;\">AB ORDINARIO DECERNENDUM</span> 'Sanctorum Petri et Pauli, Apostolorum' et 'Dominica XIII «Per Annum»', die sequenti, anno 2024 ambo de praecepto sunt. Nulla norma universalis statuit quaenam Missa illa vespera celebretur: hoc calendarium indicationes generales supra datas sequitur, et Ordinarius loci ineunte anno praxim in dioecesi sequendam indicat, ab iis etiam derogans si rationes pastorales id postulent. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf\" target=\"_blank\">Notitiae 10 (1974) 222-223, n. 4</a>)"
     ]
 }

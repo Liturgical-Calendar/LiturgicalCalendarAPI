@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 22:07+0100\n"
+"POT-Creation-Date: 2026-12-21 00:39+0100\n"
 "PO-Revision-Date: 2026-12-20 14:53+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Indonesian <https://translate.johnromanodorazio.com/projects/"
@@ -343,272 +343,272 @@ msgid "S✝"
 msgstr "S✝"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:207
+#: src/Enum/LitMassVariousNeeds.php:144
 msgid "For the Church"
 msgstr "Untuk Gereja"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:209
+#: src/Enum/LitMassVariousNeeds.php:146
 msgid "For the Pope"
 msgstr "Untuk Paus"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:211
+#: src/Enum/LitMassVariousNeeds.php:148
 msgid "For the Bishop"
 msgstr "Untuk Uskup"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:213
+#: src/Enum/LitMassVariousNeeds.php:150
 msgid "For the Election of a Pope or a Bishop"
 msgstr "Untuk Pemilihan Paus atau Uskup"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:215
+#: src/Enum/LitMassVariousNeeds.php:152
 msgid "For a Council or a Synod"
 msgstr "Untuk Konsili atau Sinode"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:217
+#: src/Enum/LitMassVariousNeeds.php:154
 msgid "For Priests"
 msgstr "Untuk Para Imam"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:219
+#: src/Enum/LitMassVariousNeeds.php:156
 msgid "For the Priest Himself"
 msgstr "Untuk Imam Sendiri"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:221
+#: src/Enum/LitMassVariousNeeds.php:158
 msgid "On the Anniversary of His Ordination"
 msgstr "Pada Peringatan Tahbisan-Nya"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:223
+#: src/Enum/LitMassVariousNeeds.php:160
 msgid "For Ministers of the Church"
 msgstr "Untuk Menteri Gereja"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:225
+#: src/Enum/LitMassVariousNeeds.php:162
 msgid "For Vocations to Holy Orders"
 msgstr "Untuk Panggilan Tahbisan Suci"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:227
+#: src/Enum/LitMassVariousNeeds.php:164
 msgid "For the Laity"
 msgstr "Untuk Kaum Awam"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:229
+#: src/Enum/LitMassVariousNeeds.php:166
 msgid "On the Anniversaries of Marriage: On Any Anniversary"
 msgstr "Pada Hari Ulang Tahun Pernikahan: Pada Setiap Ulang Tahun"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:231
+#: src/Enum/LitMassVariousNeeds.php:168
 msgid "On the Anniversaries of Marriage: On the Twenty-Fifth Anniversary"
 msgstr ""
 "Pada Hari Ulang Tahun Pernikahan: Pada Ulang Tahun yang Kedua Puluh Lima"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:233
+#: src/Enum/LitMassVariousNeeds.php:170
 msgid "On the Anniversaries of Marriage: On the Fiftieth Anniversary"
 msgstr "Pada Hari Jadi Pernikahan: Pada Ulang Tahun Kelima Puluh"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:235
+#: src/Enum/LitMassVariousNeeds.php:172
 msgid "For the Family"
 msgstr "Untuk Keluarga"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:237
+#: src/Enum/LitMassVariousNeeds.php:174
 msgid "For Religious"
 msgstr "Bagi Religius"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:239
+#: src/Enum/LitMassVariousNeeds.php:176
 msgid "On the Twenty-Fifth or Fiftieth Anniversary of Religious Profession"
 msgstr "Pada Peringatan Dua Puluh Lima atau Lima Puluh Tahun Kaul Religius"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:241
+#: src/Enum/LitMassVariousNeeds.php:178
 msgid "For Vocations to Religious Life"
 msgstr "Untuk Panggilan Hidup Religius"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:243
+#: src/Enum/LitMassVariousNeeds.php:180
 msgid "For Promoting Harmony"
 msgstr "Untuk Mempromosikan Harmoni"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:245
+#: src/Enum/LitMassVariousNeeds.php:182
 msgid "For Reconciliation"
 msgstr "Untuk Rekonsiliasi"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:247
+#: src/Enum/LitMassVariousNeeds.php:184
 msgid "For the Unity of Christians"
 msgstr "Untuk Kesatuan Umat Kristiani"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:249
+#: src/Enum/LitMassVariousNeeds.php:186
 msgid "For the Evangelization of Peoples"
 msgstr "Untuk Evangelisasi Bangsa-Bangsa"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:251
+#: src/Enum/LitMassVariousNeeds.php:188
 msgid "For Persecuted Christians"
 msgstr "Untuk Orang Kristen yang Dianiaya"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:253
+#: src/Enum/LitMassVariousNeeds.php:190
 msgid "For a Spiritual or Pastoral Gathering"
 msgstr "Untuk Pertemuan Rohani atau Pastoral"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:255
+#: src/Enum/LitMassVariousNeeds.php:192
 msgid "For the Nation or State"
 msgstr "Untuk Bangsa atau Negara"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:257
+#: src/Enum/LitMassVariousNeeds.php:194
 msgid "For Those in Public Office"
 msgstr "Bagi Mereka yang Memegang Jabatan Publik"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:259
+#: src/Enum/LitMassVariousNeeds.php:196
 msgid "For a Governing Assembly"
 msgstr "Untuk Majelis Pemerintahan"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:261
+#: src/Enum/LitMassVariousNeeds.php:198
 msgid "For the Head of State or Ruler"
 msgstr "Untuk Kepala Negara atau Penguasa"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:263
+#: src/Enum/LitMassVariousNeeds.php:200
 msgid "At the Beginning of the Civil Year"
 msgstr "Pada Awal Tahun Sipil"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:265
+#: src/Enum/LitMassVariousNeeds.php:202
 msgid "For the Sanctification of Human Labor"
 msgstr "Untuk Pengudusan Pekerjaan Manusia"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:267
+#: src/Enum/LitMassVariousNeeds.php:204
 msgid "At Seedtime"
 msgstr "Pada Masa Tanam"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:269
+#: src/Enum/LitMassVariousNeeds.php:206
 msgid "After the Harvest"
 msgstr "Setelah Panen"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:271
+#: src/Enum/LitMassVariousNeeds.php:208
 msgid "For the Progress of Peoples"
 msgstr "Untuk Kemajuan Masyarakat"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:273
+#: src/Enum/LitMassVariousNeeds.php:210
 msgid "For the Preservation of Peace and Justice"
 msgstr "Untuk Memelihara Perdamaian dan Keadilan"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:275
+#: src/Enum/LitMassVariousNeeds.php:212
 msgid "In Time of War or Civil Disturbance"
 msgstr "Dalam Masa Perang atau Kerusuhan Sipil"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:277
+#: src/Enum/LitMassVariousNeeds.php:214
 msgid "For Refugees and Exiles"
 msgstr "Untuk Pengungsi dan Orang Terbuang"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:279
+#: src/Enum/LitMassVariousNeeds.php:216
 msgid "In Time of Famine or for Those Suffering Hunger"
 msgstr "Dalam Masa Kelaparan atau untuk Mereka yang Menderita Kelaparan"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:281
+#: src/Enum/LitMassVariousNeeds.php:218
 msgid "In Time of Earthquake"
 msgstr "Dalam Waktu Gempa Bumi"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:283
+#: src/Enum/LitMassVariousNeeds.php:220
 msgid "For Rain"
 msgstr "Untuk Hujan"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:285
+#: src/Enum/LitMassVariousNeeds.php:222
 msgid "For Fine Weather"
 msgstr "Untuk Cuaca Cerah"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:287
+#: src/Enum/LitMassVariousNeeds.php:224
 msgid "For an End to Storms"
 msgstr "Untuk Mengakhiri Badai"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:289
+#: src/Enum/LitMassVariousNeeds.php:226
 msgid "For the Forgiveness of Sins"
 msgstr "Untuk Pengampunan Dosa"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:291
+#: src/Enum/LitMassVariousNeeds.php:228
 msgid "For Chastity"
 msgstr "Untuk Kemurnian"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:293
+#: src/Enum/LitMassVariousNeeds.php:230
 msgid "For Charity"
 msgstr "Untuk Amal"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:295
+#: src/Enum/LitMassVariousNeeds.php:232
 msgid "For Relatives and Friends"
 msgstr "Untuk Keluarga dan Teman"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:297
+#: src/Enum/LitMassVariousNeeds.php:234
 msgid "For Our Oppressors"
 msgstr "Untuk Penindas Kami"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:299
+#: src/Enum/LitMassVariousNeeds.php:236
 msgid "For Those Held in Captivity"
 msgstr "Untuk Mereka yang Ditahan di Tahanan"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:301
+#: src/Enum/LitMassVariousNeeds.php:238
 msgid "For Those in Prison"
 msgstr "Bagi Mereka di Penjara"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:303
+#: src/Enum/LitMassVariousNeeds.php:240
 msgid "For the Sick"
 msgstr "Untuk yang Sakit"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:305
+#: src/Enum/LitMassVariousNeeds.php:242
 msgid "For the Dying"
 msgstr "Untuk yang Sekarat"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:307
+#: src/Enum/LitMassVariousNeeds.php:244
 msgid "For the Grace of a Happy Death"
 msgstr "Untuk Memohon Anugerah Kematian yang Bahagia"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:309
+#: src/Enum/LitMassVariousNeeds.php:246
 msgid "In Any Need"
 msgstr "Dalam Setiap Kebutuhan"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:311
+#: src/Enum/LitMassVariousNeeds.php:248
 msgid "For Giving Thanks to God"
 msgstr "Untuk Bersyukur kepada Tuhan"
 
-#: src/Enum/LitMassVariousNeeds.php:328
+#: src/Enum/LitMassVariousNeeds.php:263
 msgid "Masses and Prayers for Various Needs and Occasions"
 msgstr "Misa dan Doa untuk Berbagai Kebutuhan dan Kesempatan"
 
@@ -660,14 +660,14 @@ msgstr "Desember %s"
 
 #. translators: %s is an ordinal number (1st, 2nd, 3rd)
 #. translators: %s is an ordinal number (first, second...)
-#: src/FerialEventNameGenerator.php:328 src/Handlers/CalendarHandler.php:2984
+#: src/FerialEventNameGenerator.php:328 src/Handlers/CalendarHandler.php:2980
 #, php-format
 msgid "of the %s Week of Advent"
 msgstr "Pekan %s Adven"
 
 #. translators: %s is an ordinal number (2nd, 3rd, etc.) - Day of Christmas Octave
 #. translators: %s is an ordinal number (first, second...)
-#: src/FerialEventNameGenerator.php:347 src/Handlers/CalendarHandler.php:3044
+#: src/FerialEventNameGenerator.php:347 src/Handlers/CalendarHandler.php:3038
 #, php-format
 msgid "%s Day of the Octave of Christmas"
 msgstr "Hari %s pada Oktaf Natal"
@@ -686,13 +686,13 @@ msgid "%s after Epiphany"
 msgstr "%s setelah Epifani"
 
 #. translators: Day after Ash Wednesday pattern
-#: src/FerialEventNameGenerator.php:413 src/Handlers/CalendarHandler.php:3152
+#: src/FerialEventNameGenerator.php:413 src/Handlers/CalendarHandler.php:3144
 msgid "after Ash Wednesday"
 msgstr "setelah Rabu Abu"
 
 #. translators: %s is an ordinal number (1st, 2nd, 3rd)
 #. translators: %s is an ordinal number (first, second...)
-#: src/FerialEventNameGenerator.php:430 src/Handlers/CalendarHandler.php:3131
+#: src/FerialEventNameGenerator.php:430 src/Handlers/CalendarHandler.php:3123
 #, php-format
 msgid "of the %s Week of Lent"
 msgstr "Pekan %s Prapaskah"
@@ -704,14 +704,14 @@ msgid "%s within the Octave of Easter"
 msgstr "%s dalam Oktaf Paskah"
 
 #. translators: %s is an ordinal number (2nd, 3rd, etc.)
-#: src/FerialEventNameGenerator.php:463 src/Handlers/CalendarHandler.php:4264
+#: src/FerialEventNameGenerator.php:463 src/Handlers/CalendarHandler.php:4253
 #, php-format
 msgid "of the %s Week of Easter"
 msgstr "Pekan %s Paskah"
 
 #. translators: %s is an ordinal number (1st, 2nd, etc.)
-#: src/FerialEventNameGenerator.php:481 src/Handlers/CalendarHandler.php:4342
-#: src/Handlers/CalendarHandler.php:4392
+#: src/FerialEventNameGenerator.php:481 src/Handlers/CalendarHandler.php:4329
+#: src/Handlers/CalendarHandler.php:4377
 #, php-format
 msgid "of the %s Week of Ordinary Time"
 msgstr "Pekan Biasa %s"
@@ -868,9 +868,9 @@ msgid ""
 "the liturgical event `%2$s` for the year %3$d, but the Common was already "
 "set to that value. The override had no effect."
 msgstr ""
-"Kalender keuskupan dari %1$s mendeklarasikan penggantian "
-"`setProperty:common` untuk acara liturgi `%2$s` untuk tahun %3$d, tetapi "
-"Common sudah ditetapkan pada nilai tersebut. Penggantian tidak berpengaruh."
+"Kalender keuskupan dari %1$s mendeklarasikan penggantian `setProperty:"
+"common` untuk acara liturgi `%2$s` untuk tahun %3$d, tetapi Common sudah "
+"ditetapkan pada nilai tersebut. Penggantian tidak berpengaruh."
 
 #. translators: 1. Diocese name, 2. Event key, 3. Requested calendar year
 #: src/Handlers/CalendarHandler.php:1976
@@ -907,7 +907,7 @@ msgstr ""
 #. translators: 1: Solemnity name, 2: Coinciding Solemnity name, 3: Requested calendar year, 4: Explicatory string for the transferral, 5: actual date for the transferral, 6: Reference to the norm that governs the transferral
 #: src/Handlers/CalendarHandler.php:2469 src/Handlers/CalendarHandler.php:2489
 #: src/Handlers/CalendarHandler.php:2540 src/Handlers/CalendarHandler.php:2592
-#: src/Handlers/CalendarHandler.php:4876
+#: src/Handlers/CalendarHandler.php:4858
 #, php-format
 msgid ""
 "The Solemnity '%1$s' falls on %2$s in the year %3$d, the celebration has "
@@ -922,10 +922,10 @@ msgstr "Sabtu sebelum Minggu Palma"
 
 #: src/Handlers/CalendarHandler.php:2476 src/Handlers/CalendarHandler.php:2496
 #: src/Handlers/CalendarHandler.php:2546 src/Handlers/CalendarHandler.php:2644
-#: src/Handlers/CalendarHandler.php:3249 src/Handlers/CalendarHandler.php:3597
-#: src/Handlers/CalendarHandler.php:4139 src/Handlers/CalendarHandler.php:4155
-#: src/Handlers/CalendarHandler.php:4173 src/Handlers/CalendarHandler.php:4212
-#: src/Models/Calendar/LiturgicalEventCollection.php:2257
+#: src/Handlers/CalendarHandler.php:3241 src/Handlers/CalendarHandler.php:3589
+#: src/Handlers/CalendarHandler.php:4130 src/Handlers/CalendarHandler.php:4146
+#: src/Handlers/CalendarHandler.php:4164 src/Handlers/CalendarHandler.php:4203
+#: src/Models/Calendar/LiturgicalEventCollection.php:2251
 #: src/Models/Decrees/DecreeEventMetadata.php:75
 #: src/Models/RegionalData/NationalData/LitCalItemMakePatronMetadata.php:54
 msgid ""
@@ -937,7 +937,7 @@ msgstr "Dekret dari Dikasteri untuk Ibadah Ilahi dan Tata Tertib Sakramen"
 msgid "the Monday following the Second Sunday of Easter"
 msgstr "Senin setelah Minggu Kedua Paskah"
 
-#: src/Handlers/CalendarHandler.php:2544 src/Handlers/CalendarHandler.php:4880
+#: src/Handlers/CalendarHandler.php:2544 src/Handlers/CalendarHandler.php:4862
 msgid "the following Monday"
 msgstr "Senin berikutnya"
 
@@ -945,7 +945,7 @@ msgstr "Senin berikutnya"
 msgid "the following day"
 msgstr "hari berikutnya"
 
-#: src/Handlers/CalendarHandler.php:2598 src/Handlers/CalendarHandler.php:4882
+#: src/Handlers/CalendarHandler.php:2598 src/Handlers/CalendarHandler.php:4864
 msgid "General Norms for the Liturgical Year and the Calendar"
 msgstr "Norma Umum untuk Tahun Liturgi dan Kalender"
 
@@ -987,12 +987,12 @@ msgstr ""
 "dirayakan pada %4$s daripada pada hari Minggu setelah Natal."
 
 #. translators: You can ignore this translation if the Feast has not been inserted by the Episcopal Conference
-#: src/Handlers/CalendarHandler.php:2762
+#: src/Handlers/CalendarHandler.php:2760
 msgid "Our Lord Jesus Christ, The Eternal High Priest"
 msgstr "Tuhan Kita Yesus Kristus, Imam Agung Abadi"
 
 #. translators: 1: National Calendar, 2: Requested calendar year, 3: source of the rule
-#: src/Handlers/CalendarHandler.php:2774
+#: src/Handlers/CalendarHandler.php:2772
 #, php-format
 msgid ""
 "In 2012, Pope Benedict XVI gave faculty to the Episcopal Conferences to "
@@ -1006,7 +1006,7 @@ msgstr ""
 "Pentakosta: berlaku untuk kalender '%1$s' di tahun '%2$d' (%3$s)."
 
 #. translators: 1: LiturgicalEvent name, 2: Superseding LiturgicalEvent grade, 3: Superseding LiturgicalEvent name, 4: Requested calendar year
-#: src/Handlers/CalendarHandler.php:2835 src/Handlers/CalendarHandler.php:2881
+#: src/Handlers/CalendarHandler.php:2833 src/Handlers/CalendarHandler.php:2879
 #, php-format
 msgid "'%1$s' is superseded by the %2$s '%3$s' in the year %4$d."
 msgstr "'%1$s' digantikan oleh %2$s '%3$s' di tahun %4$d."
@@ -1035,8 +1035,8 @@ msgstr "'%1$s' digantikan oleh %2$s '%3$s' di tahun %4$d."
 #.  5. Source of the information
 #.  6. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:3184 src/Handlers/CalendarHandler.php:3704
-#: src/Handlers/CalendarHandler.php:3961 src/Handlers/CalendarHandler.php:5089
+#: src/Handlers/CalendarHandler.php:3176 src/Handlers/CalendarHandler.php:3696
+#: src/Handlers/CalendarHandler.php:3952 src/Handlers/CalendarHandler.php:5071
 #, php-format
 msgid ""
 "The %1$s '%2$s' has been added on %3$s since the year %4$d (%5$s), "
@@ -1045,14 +1045,14 @@ msgstr ""
 "%1$s '%2$s' telah ditambahkan pada %3$s sejak tahun %4$d (%5$s), berlaku "
 "untuk tahun %6$d."
 
-#: src/Handlers/CalendarHandler.php:3231 src/Handlers/CalendarHandler.php:3469
+#: src/Handlers/CalendarHandler.php:3223 src/Handlers/CalendarHandler.php:3461
 msgid ""
 "Vatican Press conference: Presentation of the Editio Typica Tertia of the "
 "Roman Missal"
 msgstr ""
 "Konferensi Pers Vatikan: Presentasi Editio Typica Tertia dari Misale Romawi"
 
-#: src/Handlers/CalendarHandler.php:3296 src/Handlers/CalendarHandler.php:3344
+#: src/Handlers/CalendarHandler.php:3288 src/Handlers/CalendarHandler.php:3336
 #, php-format
 msgid ""
 "The %1$s '%2$s' either falls between 17 Dec. and 24 Dec., or during the "
@@ -1078,13 +1078,13 @@ msgstr ""
 #.  4. Name of the liturgical event that is superseding
 #.  5. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:3382 src/Handlers/CalendarHandler.php:3430
-#: src/Handlers/CalendarHandler.php:4971 src/Handlers/CalendarHandler.php:5962
+#: src/Handlers/CalendarHandler.php:3374 src/Handlers/CalendarHandler.php:3422
+#: src/Handlers/CalendarHandler.php:4953 src/Handlers/CalendarHandler.php:5944
 #, php-format
 msgid "The %1$s '%2$s' is superseded by the %3$s '%4$s' in the year %5$d."
 msgstr "%1$s '%2$s' digantikan oleh %3$s '%4$s' di tahun %5$d."
 
-#: src/Handlers/CalendarHandler.php:3463
+#: src/Handlers/CalendarHandler.php:3455
 msgid "Apostolic Constitution Missale Romanum"
 msgstr "Konstitusi Apostolik Missale Romanum"
 
@@ -1099,7 +1099,7 @@ msgstr "Konstitusi Apostolik Missale Romanum"
 #.  8. Name of the liturgical event that is superseding
 #.  9. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:3492
+#: src/Handlers/CalendarHandler.php:3484
 #, php-format
 msgid ""
 "The %1$s '%2$s', added in the %3$s of the Roman Missal since the year %4$d "
@@ -1130,7 +1130,7 @@ msgstr ""
 #.  7. Name of superseding liturgical event
 #.  8. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:3538 src/Handlers/CalendarHandler.php:4016
+#: src/Handlers/CalendarHandler.php:3530 src/Handlers/CalendarHandler.php:4007
 #, php-format
 msgid ""
 "The %1$s '%2$s', added on %3$s since the year %4$d (%5$s), is however "
@@ -1145,7 +1145,7 @@ msgstr ""
 #.  3. Requested calendar year
 #.  4. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:3592
+#: src/Handlers/CalendarHandler.php:3584
 #, php-format
 msgid ""
 "The Memorial '%1$s' coincides with another Memorial '%2$s' in the year %3$d. "
@@ -1155,7 +1155,7 @@ msgstr ""
 "Keduanya diturunkan dalam peringkat menjadi peringatan opsional (%4$s)."
 
 #. translators: 1. Name of the mobile liturgical event being created, 2. Name of the liturgical event that it is relative to
-#: src/Handlers/CalendarHandler.php:3641
+#: src/Handlers/CalendarHandler.php:3633
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s': can only be relative to "
@@ -1165,7 +1165,7 @@ msgstr ""
 "terhadap acara liturgi dengan kunci '%2$s' menggunakan kata kunci %3$s"
 
 #. translators: 1. Name of the mobile liturgical event being created, 2. Name of the liturgical event that it is relative to
-#: src/Handlers/CalendarHandler.php:3655
+#: src/Handlers/CalendarHandler.php:3647
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s' relative to liturgical event "
@@ -1182,7 +1182,7 @@ msgstr ""
 #.  5. Requested calendar year
 #.  6. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:3761
+#: src/Handlers/CalendarHandler.php:3753
 #, php-format
 msgid ""
 "The name of the %1$s '%2$s' has been changed to %3$s since the year %4$d, "
@@ -1199,7 +1199,7 @@ msgstr ""
 #.  5. Requested calendar year
 #.  6. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:3783
+#: src/Handlers/CalendarHandler.php:3775
 #, php-format
 msgid ""
 "The %1$s '%2$s' has been raised to the rank of %3$s since the year %4$d, "
@@ -1216,7 +1216,7 @@ msgstr ""
 #.  5. Requested calendar year
 #.  6. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:3793
+#: src/Handlers/CalendarHandler.php:3785
 #, php-format
 msgid ""
 "The %1$s '%2$s' has been lowered to the rank of %3$s since the year %4$d, "
@@ -1231,7 +1231,7 @@ msgstr ""
 #.  3. Requested calendar year
 #.  4. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:3828
+#: src/Handlers/CalendarHandler.php:3820
 #, php-format
 msgid ""
 "'%1$s' has been declared a Doctor of the Church since the year %2$d, "
@@ -1246,7 +1246,7 @@ msgstr ""
 #.  3. Requested calendar year
 #.  4. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:3840
+#: src/Handlers/CalendarHandler.php:3832
 #, php-format
 msgctxt "(SING_FEMM)"
 msgid ""
@@ -1266,7 +1266,7 @@ msgstr ""
 #.  7. Year from which the liturgical event has been added
 #.  8. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:4043 src/Handlers/CalendarHandler.php:5859
+#: src/Handlers/CalendarHandler.php:4034 src/Handlers/CalendarHandler.php:5841
 #, php-format
 msgid ""
 "In the year %1$d, the %2$s '%3$s' has been suppressed by the %4$s '%5$s', "
@@ -1276,7 +1276,7 @@ msgstr ""
 "pada %6$s sejak tahun %7$d (%8$s)."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year
-#: src/Handlers/CalendarHandler.php:4136
+#: src/Handlers/CalendarHandler.php:4127
 #, php-format
 msgid ""
 "The optional memorial '%1$s' has been transferred from Dec. 12 to Aug. 12 "
@@ -1286,7 +1286,7 @@ msgstr ""
 "sejak tahun 2002 (%2$s), berlaku untuk tahun %3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year
-#: src/Handlers/CalendarHandler.php:4152
+#: src/Handlers/CalendarHandler.php:4143
 #, php-format
 msgid ""
 "The optional memorial '%1$s', which would have been superseded this year by "
@@ -1298,7 +1298,7 @@ msgstr ""
 "dipindahkan ke 12 Agustus sejak tahun 2002 (%2$s), berlaku untuk tahun %3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year, 4: Coinciding LiturgicalEvent grade, 5: Coinciding LiturgicalEvent name
-#: src/Handlers/CalendarHandler.php:4170
+#: src/Handlers/CalendarHandler.php:4161
 #, php-format
 msgid ""
 "The optional memorial '%1$s' has been transferred from Dec. 12 to Aug. 12 "
@@ -1310,7 +1310,7 @@ msgstr ""
 "digantikan oleh %4$s '%5$s' pada tahun %3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information
-#: src/Handlers/CalendarHandler.php:4209
+#: src/Handlers/CalendarHandler.php:4200
 #, php-format
 msgid ""
 "The Feast '%1$s' would have been suppressed this year ( 2009 ) since it "
@@ -1323,12 +1323,12 @@ msgstr ""
 "oleh %2$s telah dipulihkan sehingga gereja-gereja lokal bisa secara opsional "
 "merayakan peringatan."
 
-#: src/Handlers/CalendarHandler.php:4437
+#: src/Handlers/CalendarHandler.php:4419
 msgid "Saturday Memorial of the Blessed Virgin Mary"
 msgstr "Peringatan Sabtu Santa Perawan Maria"
 
 #. translators: 1: Event key, 2: Original date, 3: New date, 4: Requested calendar year
-#: src/Handlers/CalendarHandler.php:4509
+#: src/Handlers/CalendarHandler.php:4491
 #, php-format
 msgid ""
 "The liturgical event '%1$s' has been moved from %2$s to %3$s due to "
@@ -1346,7 +1346,7 @@ msgstr ""
 #.  6. Requested calendar year
 #.  7. National or wider region calendar, or name of the diocese
 #.
-#: src/Handlers/CalendarHandler.php:4622
+#: src/Handlers/CalendarHandler.php:4604
 #, php-format
 msgid ""
 "The %1$s '%2$s', usually celebrated on %3$s, was suppressed by the %4$s "
@@ -1366,7 +1366,7 @@ msgstr ""
 #.  6. Requested calendar year
 #.  7. National or wider region calendar, or name of the diocese
 #.
-#: src/Handlers/CalendarHandler.php:4642
+#: src/Handlers/CalendarHandler.php:4624
 #, php-format
 msgid ""
 "The %1$s '%2$s', usually celebrated on %3$s, was suppressed by the %4$s "
@@ -1383,7 +1383,7 @@ msgstr ""
 #.  3. Requested calendar year
 #.  4. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:4744
+#: src/Handlers/CalendarHandler.php:4726
 #, php-format
 msgid ""
 "The Memorial '%1$s' coincides with another Memorial '%2$s' in the year %3$d. "
@@ -1393,7 +1393,7 @@ msgstr ""
 "Keduanya diturunkan peringkatnya menjadi peringatan opsional."
 
 #. translators: 1. LiturgicalEvent name, 2. LiturgicalEvent date, 3. Coinciding liturgical event name, 4. Requested calendar year
-#: src/Handlers/CalendarHandler.php:4768
+#: src/Handlers/CalendarHandler.php:4750
 #, php-format
 msgid ""
 "The Feast '%1$s', usually celebrated on %2$s, coincides with another Feast "
@@ -1409,7 +1409,7 @@ msgstr ""
 #.  4. The nearest free day before (localized date)
 #.  5. The nearest free day after (localized date)
 #.
-#: src/Handlers/CalendarHandler.php:4814
+#: src/Handlers/CalendarHandler.php:4796
 #, php-format
 msgid ""
 "The Solemnity '%1$s' falls on '%2$s' in the year %3$d. By the General Norms "
@@ -1424,11 +1424,11 @@ msgstr ""
 "tercantum dalam nn. 1–8 pada Tabel Hari-Hari Liturgi (%4$s atau %5$s); "
 "Konferensi Para Uskup atau Uskup diosesan menentukan yang mana."
 
-#: src/Handlers/CalendarHandler.php:4880
+#: src/Handlers/CalendarHandler.php:4862
 msgid "the preceding Saturday"
 msgstr "Sabtu sebelumnya"
 
-#: src/Handlers/CalendarHandler.php:5025
+#: src/Handlers/CalendarHandler.php:5007
 msgid ""
 "We should be creating a new liturgical event, however we do not seem to have "
 "the correct date information in order to proceed"
@@ -1436,7 +1436,7 @@ msgstr ""
 "Kita seharusnya membuat acara liturgi baru, namun kita sepertinya tidak "
 "memiliki informasi tanggal yang benar untuk melanjutkan"
 
-#: src/Handlers/CalendarHandler.php:5124
+#: src/Handlers/CalendarHandler.php:5106
 #, php-format
 msgid ""
 "Cannot create liturgical event with key \"%1$s\": the day (%2$d) of the "
@@ -1453,7 +1453,7 @@ msgstr ""
 #.  3. Date of the liturgical event (localized date for fixed events, or mobile date expression for some mobile events)
 #.  4. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5204
+#: src/Handlers/CalendarHandler.php:5186
 #, php-format
 msgid ""
 "The %1$s '%2$s' was not added to the calendar on %3$s because it conflicts "
@@ -1470,7 +1470,7 @@ msgstr ""
 #.  5. Year from which the name has been changed
 #.  6. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5318
+#: src/Handlers/CalendarHandler.php:5300
 #, php-format
 msgid ""
 "The name of the %1$s '%2$s' has been changed to '%3$s' in the national "
@@ -1486,7 +1486,7 @@ msgstr ""
 #.  4. Year from which the name has been changed
 #.  5. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5336
+#: src/Handlers/CalendarHandler.php:5318
 #, php-format
 msgid ""
 "The name of the celebration '%1$s' has been changed to '%2$s' in the "
@@ -1506,7 +1506,7 @@ msgstr ""
 #.  6. Source of the information
 #.  7. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5366
+#: src/Handlers/CalendarHandler.php:5348
 #, php-format
 msgid ""
 "The grade of the %1$s '%2$s' has been changed to '%3$s' in the national "
@@ -1522,7 +1522,7 @@ msgstr ""
 #.  4. Year from which the name has been changed
 #.  5. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5388
+#: src/Handlers/CalendarHandler.php:5370
 #, php-format
 msgid ""
 "The grade of the celebration '%1$s' has been changed to '%2$s' in the "
@@ -1542,7 +1542,7 @@ msgstr ""
 #.  6. ID of the national calendar
 #.  7. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5436
+#: src/Handlers/CalendarHandler.php:5418
 #, php-format
 msgid ""
 "The %1$s '%2$s' has been moved from %3$s to %4$s since the year %5$d in the "
@@ -1558,7 +1558,7 @@ msgstr ""
 #.  4. ID of the national calendar
 #.  5. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5455
+#: src/Handlers/CalendarHandler.php:5437
 #, php-format
 msgid ""
 "The liturgical event '%1$s' has been moved to %2$s since the year %3$d in "
@@ -1576,7 +1576,7 @@ msgstr ""
 #.  4. ID of the national calendar
 #.  5. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5486
+#: src/Handlers/CalendarHandler.php:5468
 #, php-format
 msgid ""
 "The liturgical event '%1$s' has been moved to %2$s since the year %3$d in "
@@ -1590,19 +1590,19 @@ msgstr ""
 "dengan peringkat lebih tinggi."
 
 #. translators: 1. Country name, 2. List of missals
-#: src/Handlers/CalendarHandler.php:5561
+#: src/Handlers/CalendarHandler.php:5543
 #, php-format
 msgid "Found Missals for region %1$s: %2$s."
 msgstr "Ditemukan Misale untuk wilayah %1$s: %2$s."
 
 #. translators: Name of the Roman Missal
-#: src/Handlers/CalendarHandler.php:5587
+#: src/Handlers/CalendarHandler.php:5569
 #, php-format
 msgid "Could not find a sanctorale data file for %s"
 msgstr "Tidak dapat menemukan file data sanctorale untuk %s"
 
 #. translators: Name of the Roman Missal
-#: src/Handlers/CalendarHandler.php:5609
+#: src/Handlers/CalendarHandler.php:5591
 #, php-format
 msgid "Found a sanctorale data file for %s"
 msgstr "Ditemukan file data sanctorale untuk %s"
@@ -1616,7 +1616,7 @@ msgstr "Ditemukan file data sanctorale untuk %s"
 #.  6. Superseding liturgical event name
 #.  7. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5648
+#: src/Handlers/CalendarHandler.php:5630
 #, php-format
 msgid ""
 "The %1$s '%2$s' (%3$s), added to the national calendar in the %4$s, is "
@@ -1631,7 +1631,7 @@ msgstr ""
 #.  3. Name of the liturgical event that replaces it
 #.  4. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5763
+#: src/Handlers/CalendarHandler.php:5745
 #, php-format
 msgid "The Sunday '%1$s' is replaced by the %2$s '%3$s' in the year %4$d."
 msgstr "Hari Minggu '%1$s' digantikan oleh %2$s '%3$s' pada tahun %4$d."
@@ -1642,7 +1642,7 @@ msgstr "Hari Minggu '%1$s' digantikan oleh %2$s '%3$s' pada tahun %4$d."
 #.  3. Requested calendar year
 #.  4. Name of the Sunday
 #.
-#: src/Handlers/CalendarHandler.php:5809
+#: src/Handlers/CalendarHandler.php:5791
 #, php-format
 msgid ""
 "The %1$s '%2$s' is omitted in the year %3$d, because it falls on the Sunday "
@@ -1658,7 +1658,7 @@ msgstr ""
 #.  4. Grade or rank of the Feast of the Lord
 #.  5. Name of the Feast of the Lord
 #.
-#: src/Handlers/CalendarHandler.php:5824
+#: src/Handlers/CalendarHandler.php:5806
 #, php-format
 msgid ""
 "The %1$s '%2$s' is omitted in the year %3$d, because it falls on the %4$s "
@@ -1668,7 +1668,7 @@ msgstr ""
 "'%5$s'."
 
 #. translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. New liturgical event name, 4: Requested calendar year, 5. Old date, 6. New date
-#: src/Handlers/CalendarHandler.php:6026
+#: src/Handlers/CalendarHandler.php:6008
 #, php-format
 msgid ""
 "The %1$s '%2$s' is transferred from %5$s to %6$s as per the %7$s, to make "
@@ -1678,7 +1678,7 @@ msgstr ""
 "ruang bagi '%3$s': berlaku untuk tahun %4$d."
 
 #. translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. Old date, 4. New date, 5. Source of the information, 6. New liturgical event name, 7. Superseding liturgical event grade, 8. Superseding liturgical event name, 9: Requested calendar year
-#: src/Handlers/CalendarHandler.php:6044
+#: src/Handlers/CalendarHandler.php:6026
 #, php-format
 msgid ""
 "The %1$s '%2$s' would have been transferred from %3$s to %4$s as per the "
@@ -1690,7 +1690,7 @@ msgstr ""
 "%9$d."
 
 #. translators: 1. Name of the mobile liturgical event being created, 2. Name of the liturgical event that it is relative to
-#: src/Handlers/CalendarHandler.php:6233
+#: src/Handlers/CalendarHandler.php:6215
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s' relative to liturgical event "
@@ -1700,19 +1700,19 @@ msgstr ""
 "liturgi dengan kunci '%2$s', acara liturgi tidak ada."
 
 #. translators: 1. Name of the mobile liturgical event being created, 2. event_key of the liturgical event that it is relative to, 3. List of valid keywords
-#: src/Handlers/CalendarHandler.php:6249
+#: src/Handlers/CalendarHandler.php:6231
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s': the `strtotime.relative_time` "
 "property can only express relativity to the liturgical event with key '%2$s' "
 "using keywords %3$s."
 msgstr ""
-"Tidak dapat membuat acara liturgi bergerak '%1$s': properti "
-"`strtotime.relative_time` hanya dapat mengekspresikan relativitas terhadap "
-"acara liturgi dengan kunci '%2$s' menggunakan kata kunci %3$s."
+"Tidak dapat membuat acara liturgi bergerak '%1$s': properti `strtotime."
+"relative_time` hanya dapat mengekspresikan relativitas terhadap acara "
+"liturgi dengan kunci '%2$s' menggunakan kata kunci %3$s."
 
 #. translators: Do not translate 'strtotime'! 1. Name of the mobile liturgical event being created, 2. Value of the 'strtotime' property
-#: src/Handlers/CalendarHandler.php:6328
+#: src/Handlers/CalendarHandler.php:6310
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s': the 'strtotime' property with "
@@ -1722,7 +1722,7 @@ msgstr ""
 "nilai '%2$s' bukan ekspresi tanggal yang valid."
 
 #. translators: Do not translate 'strtotime'! 1. Name of the mobile liturgical event being created
-#: src/Handlers/CalendarHandler.php:6337
+#: src/Handlers/CalendarHandler.php:6319
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s': 'strtotime' property must be "
@@ -1732,8 +1732,8 @@ msgstr ""
 "berupa objek atau string, namun saat ini bertipe '%2$s'."
 
 #. translators: 1: LiturgicalEvent grade, 2: LiturgicalEvent name, 3: Name of the diocese, 4: LiturgicalEvent date, 5: Grade of the coinciding liturgical event, 6: Coinciding liturgical event name, 7: Requested calendar year
-#: src/Handlers/CalendarHandler.php:6490 src/Handlers/CalendarHandler.php:6565
-#: src/Handlers/CalendarHandler.php:6651
+#: src/Handlers/CalendarHandler.php:6472 src/Handlers/CalendarHandler.php:6547
+#: src/Handlers/CalendarHandler.php:6633
 #, php-format
 msgid ""
 "The %1$s '%2$s', proper to the calendar of the %3$s and usually celebrated "
@@ -1743,7 +1743,7 @@ msgstr ""
 "%4$s, dibatalkan oleh %5$s %6$s pada tahun %7$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Name of the diocese, 3: LiturgicalEvent date, 4: Coinciding liturgical event name, 5: Requested calendar year
-#: src/Handlers/CalendarHandler.php:6709
+#: src/Handlers/CalendarHandler.php:6691
 #, php-format
 msgid ""
 "The Solemnity '%1$s', proper to the calendar of the %2$s and usually "
@@ -1754,11 +1754,11 @@ msgstr ""
 "pada %3$s, bertepatan dengan Minggu atau Hari Raya '%4$s' pada tahun %5$d! "
 "Apakah ada yang perlu dilakukan tentang ini?"
 
-#: src/Handlers/CalendarHandler.php:7119
+#: src/Handlers/CalendarHandler.php:7101
 msgid "Error serializing Liturgical Calendar."
 msgstr "Kesalahan saat melakukan serialisasi Kalender Liturgi."
 
-#: src/Handlers/CalendarHandler.php:7292
+#: src/Handlers/CalendarHandler.php:7274
 msgid "Error converting Liturgical Calendar to XML."
 msgstr "Kesalahan mengonversi Kalender Liturgi ke XML."
 
@@ -1775,15 +1775,15 @@ msgid ", "
 msgstr "; "
 
 #. translators: in reference to the cycle of liturgical years (A, B, C; I, II)
-#: src/Models/Calendar/LiturgicalEventCollection.php:205
+#: src/Models/Calendar/LiturgicalEventCollection.php:200
 msgid "YEAR"
 msgstr "TAHUN"
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:206
+#: src/Models/Calendar/LiturgicalEventCollection.php:201
 msgid "Vigil Mass"
 msgstr "Misa Vigili"
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2182
+#: src/Models/Calendar/LiturgicalEventCollection.php:2176
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1791,7 +1791,7 @@ msgid ""
 msgstr ""
 "Misa Vigili untuk %1$s '%2$s' bertepatan dengan %3$s '%4$s' pada tahun %5$d."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2192
+#: src/Models/Calendar/LiturgicalEventCollection.php:2186
 #, php-format
 msgid ""
 "The first has precedence: it will have Vespers I and a Vigil Mass, whereas "
@@ -1800,7 +1800,7 @@ msgstr ""
 "Yang pertama memiliki prioritas: ia akan memiliki Vesper I dan Misa Vigili, "
 "sedangkan '%s' tidak akan memiliki Vesper II maupun Misa malam."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2197
+#: src/Models/Calendar/LiturgicalEventCollection.php:2191
 #, php-format
 msgid ""
 "The last has precedence: it will keep Vespers II and the evening Mass, "
@@ -1809,7 +1809,7 @@ msgstr ""
 "Yang terakhir memiliki prioritas: ia akan mempertahankan Vesper II dan Misa "
 "malam, sedangkan '%s' tidak akan memiliki Misa Vigili maupun Vesper I."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2202
+#: src/Models/Calendar/LiturgicalEventCollection.php:2196
 #, php-format
 msgid ""
 "The evening Mass is the Vigil Mass of '%1$s', the day of precept, whereas "
@@ -1818,7 +1818,7 @@ msgstr ""
 "Misa malam adalah Misa Vigili dari '%1$s', hari wajib, sedangkan Vesper "
 "adalah Vesper II dari '%2$s', yang lebih tinggi peringkatnya."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2208
+#: src/Models/Calendar/LiturgicalEventCollection.php:2202
 #, php-format
 msgid ""
 "Vespers are Vespers I of '%1$s', which ranks higher, whereas the evening "
@@ -1827,12 +1827,12 @@ msgstr ""
 "Vesper adalah Vesper I dari '%1$s', yang lebih tinggi peringkatnya, "
 "sedangkan Misa malam adalah Misa dari '%2$s', hari wajib."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2222
+#: src/Models/Calendar/LiturgicalEventCollection.php:2216
 msgid "TO BE DECIDED BY THE ORDINARY"
 msgstr "DIPUTUSKAN OLEH ORDINARIS"
 
 #. translators: 1: name of the celebration whose evening it is, 2: name of the celebration of the following day, 3: year
-#: src/Models/Calendar/LiturgicalEventCollection.php:2224
+#: src/Models/Calendar/LiturgicalEventCollection.php:2218
 #, php-format
 msgid ""
 "'%1$s' and '%2$s', the day after, are both of precept in the year %3$d. No "
@@ -1848,7 +1848,7 @@ msgstr ""
 "di keuskupan, dan dapat menyimpang dari petunjuk tersebut bila alasan "
 "pastoral mengharuskannya."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2251
+#: src/Models/Calendar/LiturgicalEventCollection.php:2245
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1859,7 +1859,7 @@ msgstr ""
 "Sesuai dengan %6$s, yang pertama memiliki prioritas, oleh karena itu Misa "
 "Vigili dikonfirmasi demikian juga Vesper I."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2418
+#: src/Models/Calendar/LiturgicalEventCollection.php:2427
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1872,18 +1872,20 @@ msgstr ""
 "mempertahankan Vesper II dan Misa malam, sementara Hari Raya pertama tidak "
 "akan memiliki Misa Vigili atau Vesper I."
 
-#. translators: context alternate name for a liturgical event, e.g. Second Sunday of Easter `or` Divine Mercy Sunday
+#. translators: %s is the name of the Second Sunday of Easter; Divine Mercy Sunday as instituted on the day of the canonization of St Faustina Kowalska by Pope John Paul II in the year 2000
+#: src/Models/Calendar/Temporale/RomanTemporale.php:195
+#, php-format
+msgid "%s or Divine Mercy Sunday"
+msgstr "%s atau Minggu Kerahiman Ilahi"
+
 #. translators: when there are multiple possible commons, this will be the glue "[; or] From the Common of..."
-#: src/Models/Calendar/Temporale/RomanTemporale.php:198
-#: src/Models/DerivesLiturgicalFieldsTrait.php:171 src/Utilities.php:443
-#: src/Utilities.php:449
+#: src/Models/DerivesLiturgicalFieldsTrait.php:171 src/Utilities.php:442
+#: src/Utilities.php:448
 msgid "or"
 msgstr "atau"
 
-#. translators: as instituted on the day of the canonization of St Faustina Kowalska by Pope John Paul II in the year 2000
-#: src/Models/Calendar/Temporale/RomanTemporale.php:202
-msgid "Divine Mercy Sunday"
-msgstr "Minggu Kerahiman Ilahi"
+#~ msgid "Divine Mercy Sunday"
+#~ msgstr "Minggu Kerahiman Ilahi"
 
 #~ msgid "Dedication of a Church"
 #~ msgstr "Pemberkatan Gereja"

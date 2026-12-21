@@ -334,9 +334,9 @@ final class TemporaleTest extends ApiTestCase
         $this->assertObjectHasProperty('name', $eventEn);
         $this->assertObjectHasProperty('name', $eventLa);
 
-        // English should contain "Ordinary Time", Latin should contain "Temporis per annum"
+        // English should contain "Ordinary Time"; Latin is the Missal's "hebdomada … per annum", from the Latin catalogue
         $this->assertStringContainsString('Ordinary Time', $eventEn->name, 'English name should contain "Ordinary Time"');
-        $this->assertStringContainsString('Temporis per annum', $eventLa->name, 'Latin name should contain "Temporis per annum"');
+        $this->assertSame('Feria II Hebdomadæ Primæ per annum', $eventLa->name, 'Latin name should follow the Missal');
     }
 
     public function testAllTemporaleEventsHaveReadings(): void

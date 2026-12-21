@@ -4,7 +4,6 @@ namespace LiturgicalCalendar\Api;
 
 use LiturgicalCalendar\Api\DateTime;
 use LiturgicalCalendar\Api\Enum\LitColor;
-use LiturgicalCalendar\Api\Enum\LitLocale;
 use LiturgicalCalendar\Api\Http\Exception\ServiceUnavailableException;
 use LiturgicalCalendar\Api\Http\Exception\ValidationException;
 use LiturgicalCalendar\Api\Models\Lectionary\ReadingsMap;
@@ -446,8 +445,7 @@ class Utilities
                 return $txt->i18n($locale);
             }, $colors);
 
-            $or = LitLocale::isLatin($locale) ? 'vel' : _('or');
-            return implode(' ' . $or . ' ', $colorStrings);
+            return implode(' ' . _('or') . ' ', $colorStrings);
         }
     }
 

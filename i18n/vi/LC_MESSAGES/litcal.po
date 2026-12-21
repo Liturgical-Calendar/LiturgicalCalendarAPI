@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 22:07+0100\n"
+"POT-Creation-Date: 2026-12-21 00:39+0100\n"
 "PO-Revision-Date: 2026-12-20 15:36+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Vietnamese <https://translate.johnromanodorazio.com/projects/"
@@ -343,271 +343,271 @@ msgid "S✝"
 msgstr "T✝"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:207
+#: src/Enum/LitMassVariousNeeds.php:144
 msgid "For the Church"
 msgstr "Cầu cho Hội Thánh"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:209
+#: src/Enum/LitMassVariousNeeds.php:146
 msgid "For the Pope"
 msgstr "Cầu cho Giáo Hoàng"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:211
+#: src/Enum/LitMassVariousNeeds.php:148
 msgid "For the Bishop"
 msgstr "Cầu cho Giám mục"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:213
+#: src/Enum/LitMassVariousNeeds.php:150
 msgid "For the Election of a Pope or a Bishop"
 msgstr "Cầu cho Việc Bầu cử Giáo Hoàng hay Giám mục"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:215
+#: src/Enum/LitMassVariousNeeds.php:152
 msgid "For a Council or a Synod"
 msgstr "Cầu cho Công đồng hay Công nghị"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:217
+#: src/Enum/LitMassVariousNeeds.php:154
 msgid "For Priests"
 msgstr "Cầu cho Các Linh mục"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:219
+#: src/Enum/LitMassVariousNeeds.php:156
 msgid "For the Priest Himself"
 msgstr "Cầu cho Chính Linh mục"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:221
+#: src/Enum/LitMassVariousNeeds.php:158
 msgid "On the Anniversary of His Ordination"
 msgstr "Nhân dịp Kỷ niệm Thụ phong Linh mục"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:223
+#: src/Enum/LitMassVariousNeeds.php:160
 msgid "For Ministers of the Church"
 msgstr "Cầu cho Các Mục tử Hội Thánh"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:225
+#: src/Enum/LitMassVariousNeeds.php:162
 msgid "For Vocations to Holy Orders"
 msgstr "Cầu cho Ơn gọi Thánh chức"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:227
+#: src/Enum/LitMassVariousNeeds.php:164
 msgid "For the Laity"
 msgstr "Cầu cho Giáo dân"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:229
+#: src/Enum/LitMassVariousNeeds.php:166
 msgid "On the Anniversaries of Marriage: On Any Anniversary"
 msgstr "Nhân dịp Kỷ niệm Hôn phối"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:231
+#: src/Enum/LitMassVariousNeeds.php:168
 msgid "On the Anniversaries of Marriage: On the Twenty-Fifth Anniversary"
 msgstr "Nhân dịp Kỷ niệm Ngân khánh Hôn phối"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:233
+#: src/Enum/LitMassVariousNeeds.php:170
 msgid "On the Anniversaries of Marriage: On the Fiftieth Anniversary"
 msgstr "Nhân dịp Kỷ niệm Kim khánh Hôn phối"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:235
+#: src/Enum/LitMassVariousNeeds.php:172
 msgid "For the Family"
 msgstr "Cầu cho Gia đình"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:237
+#: src/Enum/LitMassVariousNeeds.php:174
 msgid "For Religious"
 msgstr "Cho Tu Sĩ"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:239
+#: src/Enum/LitMassVariousNeeds.php:176
 msgid "On the Twenty-Fifth or Fiftieth Anniversary of Religious Profession"
 msgstr "Nhân dịp Ngân khánh hay Kim khánh Khấn dòng"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:241
+#: src/Enum/LitMassVariousNeeds.php:178
 msgid "For Vocations to Religious Life"
 msgstr "Cầu cho Ơn gọi Tu trì"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:243
+#: src/Enum/LitMassVariousNeeds.php:180
 msgid "For Promoting Harmony"
 msgstr "Để Thúc Đẩy Hòa Hợp"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:245
+#: src/Enum/LitMassVariousNeeds.php:182
 msgid "For Reconciliation"
 msgstr "Cầu cho Hoà giải"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:247
+#: src/Enum/LitMassVariousNeeds.php:184
 msgid "For the Unity of Christians"
 msgstr "Cầu cho Các Kitô hữu Hiệp nhất"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:249
+#: src/Enum/LitMassVariousNeeds.php:186
 msgid "For the Evangelization of Peoples"
 msgstr "Cầu cho Việc Loan báo Tin Mừng cho Các Dân tộc"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:251
+#: src/Enum/LitMassVariousNeeds.php:188
 msgid "For Persecuted Christians"
 msgstr "Cho Các Kitô Hữu Bị Bách Hại"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:253
+#: src/Enum/LitMassVariousNeeds.php:190
 msgid "For a Spiritual or Pastoral Gathering"
 msgstr "Cho Một Buổi Tụ Họp Tâm Linh hoặc Mục Vụ"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:255
+#: src/Enum/LitMassVariousNeeds.php:192
 msgid "For the Nation or State"
 msgstr "Cho Quốc Gia hoặc Nhà Nước"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:257
+#: src/Enum/LitMassVariousNeeds.php:194
 msgid "For Those in Public Office"
 msgstr "Cho Những Người Đương Nhiệm"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:259
+#: src/Enum/LitMassVariousNeeds.php:196
 msgid "For a Governing Assembly"
 msgstr "Cho Một Hội Đồng Quản Trị"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:261
+#: src/Enum/LitMassVariousNeeds.php:198
 msgid "For the Head of State or Ruler"
 msgstr "Cho Người Đứng Đầu Nhà Nước hoặc Nhà Cầm Quyền"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:263
+#: src/Enum/LitMassVariousNeeds.php:200
 msgid "At the Beginning of the Civil Year"
 msgstr "Vào Đầu Năm Dân Sự"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:265
+#: src/Enum/LitMassVariousNeeds.php:202
 msgid "For the Sanctification of Human Labor"
 msgstr "Để Thánh Hóa Lao Động Con Người"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:267
+#: src/Enum/LitMassVariousNeeds.php:204
 msgid "At Seedtime"
 msgstr "Trong Thời gian Gieo hạt"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:269
+#: src/Enum/LitMassVariousNeeds.php:206
 msgid "After the Harvest"
 msgstr "Tạ ơn Sau Mùa gặt"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:271
+#: src/Enum/LitMassVariousNeeds.php:208
 msgid "For the Progress of Peoples"
 msgstr "Cầu cho Sự Tiến bộ của Các dân tộc"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:273
+#: src/Enum/LitMassVariousNeeds.php:210
 msgid "For the Preservation of Peace and Justice"
 msgstr "Cầu cho Việc Bảo vệ Hoà bình và Công lý"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:275
+#: src/Enum/LitMassVariousNeeds.php:212
 msgid "In Time of War or Civil Disturbance"
 msgstr "Trong Thời chiến hay Nội chiến"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:277
+#: src/Enum/LitMassVariousNeeds.php:214
 msgid "For Refugees and Exiles"
 msgstr "Cầu cho Di dân"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:279
+#: src/Enum/LitMassVariousNeeds.php:216
 msgid "In Time of Famine or for Those Suffering Hunger"
 msgstr "Trong Nạn đói hay Cầu cho Những người đang chịu đói"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:281
+#: src/Enum/LitMassVariousNeeds.php:218
 msgid "In Time of Earthquake"
 msgstr "Trong Thời kỳ Động đất"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:283
+#: src/Enum/LitMassVariousNeeds.php:220
 msgid "For Rain"
 msgstr "Cầu Mưa"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:285
+#: src/Enum/LitMassVariousNeeds.php:222
 msgid "For Fine Weather"
 msgstr "Cầu cho Thời tiết đẹp"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:287
+#: src/Enum/LitMassVariousNeeds.php:224
 msgid "For an End to Storms"
 msgstr "Cầu cho Việc Chấm dứt Bão tố"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:289
+#: src/Enum/LitMassVariousNeeds.php:226
 msgid "For the Forgiveness of Sins"
 msgstr "Để Xin Ơn Tha Thứ Tội Lỗi"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:291
+#: src/Enum/LitMassVariousNeeds.php:228
 msgid "For Chastity"
 msgstr "Để Xin Ơn Khiết Tịnh"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:293
+#: src/Enum/LitMassVariousNeeds.php:230
 msgid "For Charity"
 msgstr "Cầu cho Công việc Bác ái"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:295
+#: src/Enum/LitMassVariousNeeds.php:232
 msgid "For Relatives and Friends"
 msgstr "Cho Họ Hàng và Bạn Bè"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:297
+#: src/Enum/LitMassVariousNeeds.php:234
 msgid "For Our Oppressors"
 msgstr "Cho Những Kẻ Áp Bức Chúng Ta"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:299
+#: src/Enum/LitMassVariousNeeds.php:236
 msgid "For Those Held in Captivity"
 msgstr "Cho Những Người Bị Giam Giữ"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:301
+#: src/Enum/LitMassVariousNeeds.php:238
 msgid "For Those in Prison"
 msgstr "Cầu cho Tù nhân"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:303
+#: src/Enum/LitMassVariousNeeds.php:240
 msgid "For the Sick"
 msgstr "Cầu cho Bệnh nhân"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:305
+#: src/Enum/LitMassVariousNeeds.php:242
 msgid "For the Dying"
 msgstr "Cầu cho Người Hấp hối"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:307
+#: src/Enum/LitMassVariousNeeds.php:244
 msgid "For the Grace of a Happy Death"
 msgstr "Cầu cho Ơn Chết lành"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:309
+#: src/Enum/LitMassVariousNeeds.php:246
 msgid "In Any Need"
 msgstr "Trong Mọi Nhu cầu"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
-#: src/Enum/LitMassVariousNeeds.php:311
+#: src/Enum/LitMassVariousNeeds.php:248
 msgid "For Giving Thanks to God"
 msgstr "Tạ ơn Thiên Chúa"
 
-#: src/Enum/LitMassVariousNeeds.php:328
+#: src/Enum/LitMassVariousNeeds.php:263
 msgid "Masses and Prayers for Various Needs and Occasions"
 msgstr "Thánh Lễ và Kinh Nguyện cho Mọi Nhu Cầu"
 
@@ -659,14 +659,14 @@ msgstr "Tháng Mười Hai %s"
 
 #. translators: %s is an ordinal number (1st, 2nd, 3rd)
 #. translators: %s is an ordinal number (first, second...)
-#: src/FerialEventNameGenerator.php:328 src/Handlers/CalendarHandler.php:2984
+#: src/FerialEventNameGenerator.php:328 src/Handlers/CalendarHandler.php:2980
 #, php-format
 msgid "of the %s Week of Advent"
 msgstr "của Tuần %s Mùa Vọng"
 
 #. translators: %s is an ordinal number (2nd, 3rd, etc.) - Day of Christmas Octave
 #. translators: %s is an ordinal number (first, second...)
-#: src/FerialEventNameGenerator.php:347 src/Handlers/CalendarHandler.php:3044
+#: src/FerialEventNameGenerator.php:347 src/Handlers/CalendarHandler.php:3038
 #, php-format
 msgid "%s Day of the Octave of Christmas"
 msgstr "Ngày %s trong Tuần Bát Nhật Giáng Sinh"
@@ -685,13 +685,13 @@ msgid "%s after Epiphany"
 msgstr "%s sau Lễ Hiển Linh"
 
 #. translators: Day after Ash Wednesday pattern
-#: src/FerialEventNameGenerator.php:413 src/Handlers/CalendarHandler.php:3152
+#: src/FerialEventNameGenerator.php:413 src/Handlers/CalendarHandler.php:3144
 msgid "after Ash Wednesday"
 msgstr "sau Lễ Tro"
 
 #. translators: %s is an ordinal number (1st, 2nd, 3rd)
 #. translators: %s is an ordinal number (first, second...)
-#: src/FerialEventNameGenerator.php:430 src/Handlers/CalendarHandler.php:3131
+#: src/FerialEventNameGenerator.php:430 src/Handlers/CalendarHandler.php:3123
 #, php-format
 msgid "of the %s Week of Lent"
 msgstr "của Tuần %s Mùa Chay"
@@ -703,14 +703,14 @@ msgid "%s within the Octave of Easter"
 msgstr "%s trong Tuần Bát Nhật Phục Sinh"
 
 #. translators: %s is an ordinal number (2nd, 3rd, etc.)
-#: src/FerialEventNameGenerator.php:463 src/Handlers/CalendarHandler.php:4264
+#: src/FerialEventNameGenerator.php:463 src/Handlers/CalendarHandler.php:4253
 #, php-format
 msgid "of the %s Week of Easter"
 msgstr "trong Tuần %s Mùa Phục Sinh"
 
 #. translators: %s is an ordinal number (1st, 2nd, etc.)
-#: src/FerialEventNameGenerator.php:481 src/Handlers/CalendarHandler.php:4342
-#: src/Handlers/CalendarHandler.php:4392
+#: src/FerialEventNameGenerator.php:481 src/Handlers/CalendarHandler.php:4329
+#: src/Handlers/CalendarHandler.php:4377
 #, php-format
 msgid "of the %s Week of Ordinary Time"
 msgstr "trong Tuần %s Mùa Thường Niên"
@@ -903,7 +903,7 @@ msgstr ""
 #. translators: 1: Solemnity name, 2: Coinciding Solemnity name, 3: Requested calendar year, 4: Explicatory string for the transferral, 5: actual date for the transferral, 6: Reference to the norm that governs the transferral
 #: src/Handlers/CalendarHandler.php:2469 src/Handlers/CalendarHandler.php:2489
 #: src/Handlers/CalendarHandler.php:2540 src/Handlers/CalendarHandler.php:2592
-#: src/Handlers/CalendarHandler.php:4876
+#: src/Handlers/CalendarHandler.php:4858
 #, php-format
 msgid ""
 "The Solemnity '%1$s' falls on %2$s in the year %3$d, the celebration has "
@@ -918,10 +918,10 @@ msgstr "Thứ Bảy trước Chúa Nhật Lễ Lá"
 
 #: src/Handlers/CalendarHandler.php:2476 src/Handlers/CalendarHandler.php:2496
 #: src/Handlers/CalendarHandler.php:2546 src/Handlers/CalendarHandler.php:2644
-#: src/Handlers/CalendarHandler.php:3249 src/Handlers/CalendarHandler.php:3597
-#: src/Handlers/CalendarHandler.php:4139 src/Handlers/CalendarHandler.php:4155
-#: src/Handlers/CalendarHandler.php:4173 src/Handlers/CalendarHandler.php:4212
-#: src/Models/Calendar/LiturgicalEventCollection.php:2257
+#: src/Handlers/CalendarHandler.php:3241 src/Handlers/CalendarHandler.php:3589
+#: src/Handlers/CalendarHandler.php:4130 src/Handlers/CalendarHandler.php:4146
+#: src/Handlers/CalendarHandler.php:4164 src/Handlers/CalendarHandler.php:4203
+#: src/Models/Calendar/LiturgicalEventCollection.php:2251
 #: src/Models/Decrees/DecreeEventMetadata.php:75
 #: src/Models/RegionalData/NationalData/LitCalItemMakePatronMetadata.php:54
 msgid ""
@@ -933,7 +933,7 @@ msgstr "Sắc lệnh của Bộ Phụng tự và Kỷ luật Bí tích"
 msgid "the Monday following the Second Sunday of Easter"
 msgstr "Thứ Hai sau Chúa Nhật II Mùa Phục Sinh"
 
-#: src/Handlers/CalendarHandler.php:2544 src/Handlers/CalendarHandler.php:4880
+#: src/Handlers/CalendarHandler.php:2544 src/Handlers/CalendarHandler.php:4862
 msgid "the following Monday"
 msgstr "Thứ Hai tiếp theo"
 
@@ -941,7 +941,7 @@ msgstr "Thứ Hai tiếp theo"
 msgid "the following day"
 msgstr "ngày hôm sau"
 
-#: src/Handlers/CalendarHandler.php:2598 src/Handlers/CalendarHandler.php:4882
+#: src/Handlers/CalendarHandler.php:2598 src/Handlers/CalendarHandler.php:4864
 msgid "General Norms for the Liturgical Year and the Calendar"
 msgstr "Các Quy Tắc Chung Cho Năm Phụng Vụ và Niên Lịch"
 
@@ -982,12 +982,12 @@ msgstr ""
 "%4$s thay vì vào Chúa Nhật sau Giáng Sinh."
 
 #. translators: You can ignore this translation if the Feast has not been inserted by the Episcopal Conference
-#: src/Handlers/CalendarHandler.php:2762
+#: src/Handlers/CalendarHandler.php:2760
 msgid "Our Lord Jesus Christ, The Eternal High Priest"
 msgstr "Chúa Giêsu Kitô, Thượng Tế Vĩnh Cửu"
 
 #. translators: 1: National Calendar, 2: Requested calendar year, 3: source of the rule
-#: src/Handlers/CalendarHandler.php:2774
+#: src/Handlers/CalendarHandler.php:2772
 #, php-format
 msgid ""
 "In 2012, Pope Benedict XVI gave faculty to the Episcopal Conferences to "
@@ -1001,7 +1001,7 @@ msgstr ""
 "'%2$d' (%3$s)."
 
 #. translators: 1: LiturgicalEvent name, 2: Superseding LiturgicalEvent grade, 3: Superseding LiturgicalEvent name, 4: Requested calendar year
-#: src/Handlers/CalendarHandler.php:2835 src/Handlers/CalendarHandler.php:2881
+#: src/Handlers/CalendarHandler.php:2833 src/Handlers/CalendarHandler.php:2879
 #, php-format
 msgid "'%1$s' is superseded by the %2$s '%3$s' in the year %4$d."
 msgstr "'%1$s' bị thay thế bởi %2$s '%3$s' trong năm %4$d."
@@ -1030,8 +1030,8 @@ msgstr "'%1$s' bị thay thế bởi %2$s '%3$s' trong năm %4$d."
 #.  5. Source of the information
 #.  6. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:3184 src/Handlers/CalendarHandler.php:3704
-#: src/Handlers/CalendarHandler.php:3961 src/Handlers/CalendarHandler.php:5089
+#: src/Handlers/CalendarHandler.php:3176 src/Handlers/CalendarHandler.php:3696
+#: src/Handlers/CalendarHandler.php:3952 src/Handlers/CalendarHandler.php:5071
 #, php-format
 msgid ""
 "The %1$s '%2$s' has been added on %3$s since the year %4$d (%5$s), "
@@ -1040,13 +1040,13 @@ msgstr ""
 "%1$s '%2$s' đã được thêm vào ngày %3$s kể từ năm %4$d (%5$s), áp dụng cho "
 "năm %6$d."
 
-#: src/Handlers/CalendarHandler.php:3231 src/Handlers/CalendarHandler.php:3469
+#: src/Handlers/CalendarHandler.php:3223 src/Handlers/CalendarHandler.php:3461
 msgid ""
 "Vatican Press conference: Presentation of the Editio Typica Tertia of the "
 "Roman Missal"
 msgstr "Họp báo Vatican: Trình bày Editio Typica Tertia của Sách lễ Rôma"
 
-#: src/Handlers/CalendarHandler.php:3296 src/Handlers/CalendarHandler.php:3344
+#: src/Handlers/CalendarHandler.php:3288 src/Handlers/CalendarHandler.php:3336
 #, php-format
 msgid ""
 "The %1$s '%2$s' either falls between 17 Dec. and 24 Dec., or during the "
@@ -1072,13 +1072,13 @@ msgstr ""
 #.  4. Name of the liturgical event that is superseding
 #.  5. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:3382 src/Handlers/CalendarHandler.php:3430
-#: src/Handlers/CalendarHandler.php:4971 src/Handlers/CalendarHandler.php:5962
+#: src/Handlers/CalendarHandler.php:3374 src/Handlers/CalendarHandler.php:3422
+#: src/Handlers/CalendarHandler.php:4953 src/Handlers/CalendarHandler.php:5944
 #, php-format
 msgid "The %1$s '%2$s' is superseded by the %3$s '%4$s' in the year %5$d."
 msgstr "%1$s '%2$s' bị thay thế bởi %3$s '%4$s' trong năm %5$d."
 
-#: src/Handlers/CalendarHandler.php:3463
+#: src/Handlers/CalendarHandler.php:3455
 msgid "Apostolic Constitution Missale Romanum"
 msgstr "Hiến chế Tông đồ Missale Romanum"
 
@@ -1093,7 +1093,7 @@ msgstr "Hiến chế Tông đồ Missale Romanum"
 #.  8. Name of the liturgical event that is superseding
 #.  9. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:3492
+#: src/Handlers/CalendarHandler.php:3484
 #, php-format
 msgid ""
 "The %1$s '%2$s', added in the %3$s of the Roman Missal since the year %4$d "
@@ -1123,7 +1123,7 @@ msgstr ""
 #.  7. Name of superseding liturgical event
 #.  8. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:3538 src/Handlers/CalendarHandler.php:4016
+#: src/Handlers/CalendarHandler.php:3530 src/Handlers/CalendarHandler.php:4007
 #, php-format
 msgid ""
 "The %1$s '%2$s', added on %3$s since the year %4$d (%5$s), is however "
@@ -1138,7 +1138,7 @@ msgstr ""
 #.  3. Requested calendar year
 #.  4. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:3592
+#: src/Handlers/CalendarHandler.php:3584
 #, php-format
 msgid ""
 "The Memorial '%1$s' coincides with another Memorial '%2$s' in the year %3$d. "
@@ -1148,7 +1148,7 @@ msgstr ""
 "giảm cấp xuống thành lễ nhớ tự do (%4$s)."
 
 #. translators: 1. Name of the mobile liturgical event being created, 2. Name of the liturgical event that it is relative to
-#: src/Handlers/CalendarHandler.php:3641
+#: src/Handlers/CalendarHandler.php:3633
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s': can only be relative to "
@@ -1158,7 +1158,7 @@ msgstr ""
 "kiện phụng vụ với khóa '%2$s' bằng cách sử dụng từ khóa %3$s"
 
 #. translators: 1. Name of the mobile liturgical event being created, 2. Name of the liturgical event that it is relative to
-#: src/Handlers/CalendarHandler.php:3655
+#: src/Handlers/CalendarHandler.php:3647
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s' relative to liturgical event "
@@ -1175,7 +1175,7 @@ msgstr ""
 #.  5. Requested calendar year
 #.  6. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:3761
+#: src/Handlers/CalendarHandler.php:3753
 #, php-format
 msgid ""
 "The name of the %1$s '%2$s' has been changed to %3$s since the year %4$d, "
@@ -1192,7 +1192,7 @@ msgstr ""
 #.  5. Requested calendar year
 #.  6. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:3783
+#: src/Handlers/CalendarHandler.php:3775
 #, php-format
 msgid ""
 "The %1$s '%2$s' has been raised to the rank of %3$s since the year %4$d, "
@@ -1209,7 +1209,7 @@ msgstr ""
 #.  5. Requested calendar year
 #.  6. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:3793
+#: src/Handlers/CalendarHandler.php:3785
 #, php-format
 msgid ""
 "The %1$s '%2$s' has been lowered to the rank of %3$s since the year %4$d, "
@@ -1224,7 +1224,7 @@ msgstr ""
 #.  3. Requested calendar year
 #.  4. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:3828
+#: src/Handlers/CalendarHandler.php:3820
 #, php-format
 msgid ""
 "'%1$s' has been declared a Doctor of the Church since the year %2$d, "
@@ -1239,7 +1239,7 @@ msgstr ""
 #.  3. Requested calendar year
 #.  4. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:3840
+#: src/Handlers/CalendarHandler.php:3832
 #, php-format
 msgctxt "(SING_FEMM)"
 msgid ""
@@ -1259,7 +1259,7 @@ msgstr ""
 #.  7. Year from which the liturgical event has been added
 #.  8. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:4043 src/Handlers/CalendarHandler.php:5859
+#: src/Handlers/CalendarHandler.php:4034 src/Handlers/CalendarHandler.php:5841
 #, php-format
 msgid ""
 "In the year %1$d, the %2$s '%3$s' has been suppressed by the %4$s '%5$s', "
@@ -1269,7 +1269,7 @@ msgstr ""
 "kể từ năm %7$d (%8$s)."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year
-#: src/Handlers/CalendarHandler.php:4136
+#: src/Handlers/CalendarHandler.php:4127
 #, php-format
 msgid ""
 "The optional memorial '%1$s' has been transferred from Dec. 12 to Aug. 12 "
@@ -1279,7 +1279,7 @@ msgstr ""
 "tháng 8 kể từ năm 2002 (%2$s), áp dụng cho năm %3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year
-#: src/Handlers/CalendarHandler.php:4152
+#: src/Handlers/CalendarHandler.php:4143
 #, php-format
 msgid ""
 "The optional memorial '%1$s', which would have been superseded this year by "
@@ -1291,7 +1291,7 @@ msgstr ""
 "tháng 8 kể từ năm 2002 (%2$s), áp dụng cho năm %3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year, 4: Coinciding LiturgicalEvent grade, 5: Coinciding LiturgicalEvent name
-#: src/Handlers/CalendarHandler.php:4170
+#: src/Handlers/CalendarHandler.php:4161
 #, php-format
 msgid ""
 "The optional memorial '%1$s' has been transferred from Dec. 12 to Aug. 12 "
@@ -1303,7 +1303,7 @@ msgstr ""
 "thay thế bởi %4$s '%5$s' trong năm %3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information
-#: src/Handlers/CalendarHandler.php:4209
+#: src/Handlers/CalendarHandler.php:4200
 #, php-format
 msgid ""
 "The Feast '%1$s' would have been suppressed this year ( 2009 ) since it "
@@ -1315,12 +1315,12 @@ msgstr ""
 "nhiên do là Năm của Tông đồ Phaolô, theo %2$s nó đã được khôi phục để các "
 "nhà thờ địa phương có thể tùy chọn cử hành lễ nhớ."
 
-#: src/Handlers/CalendarHandler.php:4437
+#: src/Handlers/CalendarHandler.php:4419
 msgid "Saturday Memorial of the Blessed Virgin Mary"
 msgstr "Lễ nhớ Đức Mẹ ngày Thứ Bảy"
 
 #. translators: 1: Event key, 2: Original date, 3: New date, 4: Requested calendar year
-#: src/Handlers/CalendarHandler.php:4509
+#: src/Handlers/CalendarHandler.php:4491
 #, php-format
 msgid ""
 "The liturgical event '%1$s' has been moved from %2$s to %3$s due to "
@@ -1338,7 +1338,7 @@ msgstr ""
 #.  6. Requested calendar year
 #.  7. National or wider region calendar, or name of the diocese
 #.
-#: src/Handlers/CalendarHandler.php:4622
+#: src/Handlers/CalendarHandler.php:4604
 #, php-format
 msgid ""
 "The %1$s '%2$s', usually celebrated on %3$s, was suppressed by the %4$s "
@@ -1358,7 +1358,7 @@ msgstr ""
 #.  6. Requested calendar year
 #.  7. National or wider region calendar, or name of the diocese
 #.
-#: src/Handlers/CalendarHandler.php:4642
+#: src/Handlers/CalendarHandler.php:4624
 #, php-format
 msgid ""
 "The %1$s '%2$s', usually celebrated on %3$s, was suppressed by the %4$s "
@@ -1375,7 +1375,7 @@ msgstr ""
 #.  3. Requested calendar year
 #.  4. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:4744
+#: src/Handlers/CalendarHandler.php:4726
 #, php-format
 msgid ""
 "The Memorial '%1$s' coincides with another Memorial '%2$s' in the year %3$d. "
@@ -1385,7 +1385,7 @@ msgstr ""
 "đều bị giảm cấp xuống thành lễ kỷ niệm tùy chọn."
 
 #. translators: 1. LiturgicalEvent name, 2. LiturgicalEvent date, 3. Coinciding liturgical event name, 4. Requested calendar year
-#: src/Handlers/CalendarHandler.php:4768
+#: src/Handlers/CalendarHandler.php:4750
 #, php-format
 msgid ""
 "The Feast '%1$s', usually celebrated on %2$s, coincides with another Feast "
@@ -1401,7 +1401,7 @@ msgstr ""
 #.  4. The nearest free day before (localized date)
 #.  5. The nearest free day after (localized date)
 #.
-#: src/Handlers/CalendarHandler.php:4814
+#: src/Handlers/CalendarHandler.php:4796
 #, php-format
 msgid ""
 "The Solemnity '%1$s' falls on '%2$s' in the year %3$d. By the General Norms "
@@ -1416,11 +1416,11 @@ msgstr ""
 "vụ (%4$s hoặc %5$s); Hội đồng Giám mục hoặc Giám mục giáo phận quyết định "
 "chọn ngày nào."
 
-#: src/Handlers/CalendarHandler.php:4880
+#: src/Handlers/CalendarHandler.php:4862
 msgid "the preceding Saturday"
 msgstr "Thứ Bảy trước đó"
 
-#: src/Handlers/CalendarHandler.php:5025
+#: src/Handlers/CalendarHandler.php:5007
 msgid ""
 "We should be creating a new liturgical event, however we do not seem to have "
 "the correct date information in order to proceed"
@@ -1428,7 +1428,7 @@ msgstr ""
 "Chúng ta nên tạo một sự kiện phụng vụ mới, tuy nhiên có vẻ như chúng ta "
 "không có thông tin ngày tháng chính xác để tiến hành"
 
-#: src/Handlers/CalendarHandler.php:5124
+#: src/Handlers/CalendarHandler.php:5106
 #, php-format
 msgid ""
 "Cannot create liturgical event with key \"%1$s\": the day (%2$d) of the "
@@ -1445,7 +1445,7 @@ msgstr ""
 #.  3. Date of the liturgical event (localized date for fixed events, or mobile date expression for some mobile events)
 #.  4. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5204
+#: src/Handlers/CalendarHandler.php:5186
 #, php-format
 msgid ""
 "The %1$s '%2$s' was not added to the calendar on %3$s because it conflicts "
@@ -1462,7 +1462,7 @@ msgstr ""
 #.  5. Year from which the name has been changed
 #.  6. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5318
+#: src/Handlers/CalendarHandler.php:5300
 #, php-format
 msgid ""
 "The name of the %1$s '%2$s' has been changed to '%3$s' in the national "
@@ -1478,7 +1478,7 @@ msgstr ""
 #.  4. Year from which the name has been changed
 #.  5. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5336
+#: src/Handlers/CalendarHandler.php:5318
 #, php-format
 msgid ""
 "The name of the celebration '%1$s' has been changed to '%2$s' in the "
@@ -1498,7 +1498,7 @@ msgstr ""
 #.  6. Source of the information
 #.  7. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5366
+#: src/Handlers/CalendarHandler.php:5348
 #, php-format
 msgid ""
 "The grade of the %1$s '%2$s' has been changed to '%3$s' in the national "
@@ -1514,7 +1514,7 @@ msgstr ""
 #.  4. Year from which the name has been changed
 #.  5. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5388
+#: src/Handlers/CalendarHandler.php:5370
 #, php-format
 msgid ""
 "The grade of the celebration '%1$s' has been changed to '%2$s' in the "
@@ -1534,7 +1534,7 @@ msgstr ""
 #.  6. ID of the national calendar
 #.  7. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5436
+#: src/Handlers/CalendarHandler.php:5418
 #, php-format
 msgid ""
 "The %1$s '%2$s' has been moved from %3$s to %4$s since the year %5$d in the "
@@ -1550,7 +1550,7 @@ msgstr ""
 #.  4. ID of the national calendar
 #.  5. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5455
+#: src/Handlers/CalendarHandler.php:5437
 #, php-format
 msgid ""
 "The liturgical event '%1$s' has been moved to %2$s since the year %3$d in "
@@ -1568,7 +1568,7 @@ msgstr ""
 #.  4. ID of the national calendar
 #.  5. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5486
+#: src/Handlers/CalendarHandler.php:5468
 #, php-format
 msgid ""
 "The liturgical event '%1$s' has been moved to %2$s since the year %3$d in "
@@ -1581,19 +1581,19 @@ msgstr ""
 "%2$s dường như là Chúa Nhật hoặc một sự kiện phụng vụ có hạng cao hơn."
 
 #. translators: 1. Country name, 2. List of missals
-#: src/Handlers/CalendarHandler.php:5561
+#: src/Handlers/CalendarHandler.php:5543
 #, php-format
 msgid "Found Missals for region %1$s: %2$s."
 msgstr "Tìm thấy Sách lễ cho khu vực %1$s: %2$s."
 
 #. translators: Name of the Roman Missal
-#: src/Handlers/CalendarHandler.php:5587
+#: src/Handlers/CalendarHandler.php:5569
 #, php-format
 msgid "Could not find a sanctorale data file for %s"
 msgstr "Không thể tìm thấy tệp dữ liệu sanctorale cho %s"
 
 #. translators: Name of the Roman Missal
-#: src/Handlers/CalendarHandler.php:5609
+#: src/Handlers/CalendarHandler.php:5591
 #, php-format
 msgid "Found a sanctorale data file for %s"
 msgstr "Tìm thấy tệp dữ liệu sanctorale cho %s"
@@ -1607,7 +1607,7 @@ msgstr "Tìm thấy tệp dữ liệu sanctorale cho %s"
 #.  6. Superseding liturgical event name
 #.  7. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5648
+#: src/Handlers/CalendarHandler.php:5630
 #, php-format
 msgid ""
 "The %1$s '%2$s' (%3$s), added to the national calendar in the %4$s, is "
@@ -1622,7 +1622,7 @@ msgstr ""
 #.  3. Name of the liturgical event that replaces it
 #.  4. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5763
+#: src/Handlers/CalendarHandler.php:5745
 #, php-format
 msgid "The Sunday '%1$s' is replaced by the %2$s '%3$s' in the year %4$d."
 msgstr "Năm %4$d, Chúa Nhật '%1$s' được thay thế bằng %2$s '%3$s'."
@@ -1633,7 +1633,7 @@ msgstr "Năm %4$d, Chúa Nhật '%1$s' được thay thế bằng %2$s '%3$s'."
 #.  3. Requested calendar year
 #.  4. Name of the Sunday
 #.
-#: src/Handlers/CalendarHandler.php:5809
+#: src/Handlers/CalendarHandler.php:5791
 #, php-format
 msgid ""
 "The %1$s '%2$s' is omitted in the year %3$d, because it falls on the Sunday "
@@ -1647,7 +1647,7 @@ msgstr "Năm %3$d, không cử hành %1$s '%2$s' vì trùng với Chúa Nhật '
 #.  4. Grade or rank of the Feast of the Lord
 #.  5. Name of the Feast of the Lord
 #.
-#: src/Handlers/CalendarHandler.php:5824
+#: src/Handlers/CalendarHandler.php:5806
 #, php-format
 msgid ""
 "The %1$s '%2$s' is omitted in the year %3$d, because it falls on the %4$s "
@@ -1655,7 +1655,7 @@ msgid ""
 msgstr "Năm %3$d, không cử hành %1$s '%2$s' vì trùng với %4$s '%5$s'."
 
 #. translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. New liturgical event name, 4: Requested calendar year, 5. Old date, 6. New date
-#: src/Handlers/CalendarHandler.php:6026
+#: src/Handlers/CalendarHandler.php:6008
 #, php-format
 msgid ""
 "The %1$s '%2$s' is transferred from %5$s to %6$s as per the %7$s, to make "
@@ -1665,7 +1665,7 @@ msgstr ""
 "'%3$s': áp dụng cho năm %4$d."
 
 #. translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. Old date, 4. New date, 5. Source of the information, 6. New liturgical event name, 7. Superseding liturgical event grade, 8. Superseding liturgical event name, 9: Requested calendar year
-#: src/Handlers/CalendarHandler.php:6044
+#: src/Handlers/CalendarHandler.php:6026
 #, php-format
 msgid ""
 "The %1$s '%2$s' would have been transferred from %3$s to %4$s as per the "
@@ -1676,7 +1676,7 @@ msgstr ""
 "'%6$s', tuy nhiên nó bị thay thế bởi %7$s '%8$s' vào năm %9$d."
 
 #. translators: 1. Name of the mobile liturgical event being created, 2. Name of the liturgical event that it is relative to
-#: src/Handlers/CalendarHandler.php:6233
+#: src/Handlers/CalendarHandler.php:6215
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s' relative to liturgical event "
@@ -1686,19 +1686,19 @@ msgstr ""
 "với mã '%2$s', sự kiện phụng vụ không tồn tại."
 
 #. translators: 1. Name of the mobile liturgical event being created, 2. event_key of the liturgical event that it is relative to, 3. List of valid keywords
-#: src/Handlers/CalendarHandler.php:6249
+#: src/Handlers/CalendarHandler.php:6231
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s': the `strtotime.relative_time` "
 "property can only express relativity to the liturgical event with key '%2$s' "
 "using keywords %3$s."
 msgstr ""
-"Không thể tạo sự kiện phụng vụ di động '%1$s': thuộc tính "
-"`strtotime.relative_time` chỉ có thể diễn đạt sự tương đối so với sự kiện "
-"phụng vụ có khóa '%2$s' bằng cách sử dụng các từ khóa %3$s."
+"Không thể tạo sự kiện phụng vụ di động '%1$s': thuộc tính `strtotime."
+"relative_time` chỉ có thể diễn đạt sự tương đối so với sự kiện phụng vụ có "
+"khóa '%2$s' bằng cách sử dụng các từ khóa %3$s."
 
 #. translators: Do not translate 'strtotime'! 1. Name of the mobile liturgical event being created, 2. Value of the 'strtotime' property
-#: src/Handlers/CalendarHandler.php:6328
+#: src/Handlers/CalendarHandler.php:6310
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s': the 'strtotime' property with "
@@ -1708,7 +1708,7 @@ msgstr ""
 "giá trị '%2$s' không phải là biểu thức ngày hợp lệ."
 
 #. translators: Do not translate 'strtotime'! 1. Name of the mobile liturgical event being created
-#: src/Handlers/CalendarHandler.php:6337
+#: src/Handlers/CalendarHandler.php:6319
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s': 'strtotime' property must be "
@@ -1718,8 +1718,8 @@ msgstr ""
 "phải là một đối tượng hoặc một chuỗi, thay vào đó nó thuộc loại '%2$s'."
 
 #. translators: 1: LiturgicalEvent grade, 2: LiturgicalEvent name, 3: Name of the diocese, 4: LiturgicalEvent date, 5: Grade of the coinciding liturgical event, 6: Coinciding liturgical event name, 7: Requested calendar year
-#: src/Handlers/CalendarHandler.php:6490 src/Handlers/CalendarHandler.php:6565
-#: src/Handlers/CalendarHandler.php:6651
+#: src/Handlers/CalendarHandler.php:6472 src/Handlers/CalendarHandler.php:6547
+#: src/Handlers/CalendarHandler.php:6633
 #, php-format
 msgid ""
 "The %1$s '%2$s', proper to the calendar of the %3$s and usually celebrated "
@@ -1729,7 +1729,7 @@ msgstr ""
 "hủy bỏ bởi %5$s %6$s vào năm %7$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Name of the diocese, 3: LiturgicalEvent date, 4: Coinciding liturgical event name, 5: Requested calendar year
-#: src/Handlers/CalendarHandler.php:6709
+#: src/Handlers/CalendarHandler.php:6691
 #, php-format
 msgid ""
 "The Solemnity '%1$s', proper to the calendar of the %2$s and usually "
@@ -1740,11 +1740,11 @@ msgstr ""
 "với Chủ nhật hoặc Lễ trọng '%4$s' trong năm %5$d! Có cần làm gì về việc này "
 "không?"
 
-#: src/Handlers/CalendarHandler.php:7119
+#: src/Handlers/CalendarHandler.php:7101
 msgid "Error serializing Liturgical Calendar."
 msgstr "Lỗi tuần tự hóa Lịch Phụng vụ."
 
-#: src/Handlers/CalendarHandler.php:7292
+#: src/Handlers/CalendarHandler.php:7274
 msgid "Error converting Liturgical Calendar to XML."
 msgstr "Lỗi chuyển đổi Lịch Phụng vụ sang XML."
 
@@ -1761,22 +1761,22 @@ msgid ", "
 msgstr "; "
 
 #. translators: in reference to the cycle of liturgical years (A, B, C; I, II)
-#: src/Models/Calendar/LiturgicalEventCollection.php:205
+#: src/Models/Calendar/LiturgicalEventCollection.php:200
 msgid "YEAR"
 msgstr "NĂM"
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:206
+#: src/Models/Calendar/LiturgicalEventCollection.php:201
 msgid "Vigil Mass"
 msgstr "Thánh Lễ Vọng"
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2182
+#: src/Models/Calendar/LiturgicalEventCollection.php:2176
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
 "year %5$d."
 msgstr "Thánh Lễ Vọng của %1$s '%2$s' trùng với %3$s '%4$s' trong năm %5$d."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2192
+#: src/Models/Calendar/LiturgicalEventCollection.php:2186
 #, php-format
 msgid ""
 "The first has precedence: it will have Vespers I and a Vigil Mass, whereas "
@@ -1785,7 +1785,7 @@ msgstr ""
 "Lễ được nêu trước được ưu tiên: lễ này sẽ có Kinh Chiều I và Thánh Lễ Vọng, "
 "còn '%s' sẽ không có Kinh Chiều II cũng không có Thánh Lễ chiều."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2197
+#: src/Models/Calendar/LiturgicalEventCollection.php:2191
 #, php-format
 msgid ""
 "The last has precedence: it will keep Vespers II and the evening Mass, "
@@ -1794,7 +1794,7 @@ msgstr ""
 "Lễ được nêu sau được ưu tiên: lễ này sẽ giữ Kinh Chiều II và Thánh Lễ chiều, "
 "còn '%s' sẽ không có Thánh Lễ Vọng cũng không có Kinh Chiều I."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2202
+#: src/Models/Calendar/LiturgicalEventCollection.php:2196
 #, php-format
 msgid ""
 "The evening Mass is the Vigil Mass of '%1$s', the day of precept, whereas "
@@ -1803,7 +1803,7 @@ msgstr ""
 "Thánh Lễ chiều là Thánh Lễ Vọng của '%1$s', ngày lễ buộc, còn Kinh Chiều là "
 "Kinh Chiều II của '%2$s', lễ có bậc cao hơn."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2208
+#: src/Models/Calendar/LiturgicalEventCollection.php:2202
 #, php-format
 msgid ""
 "Vespers are Vespers I of '%1$s', which ranks higher, whereas the evening "
@@ -1812,12 +1812,12 @@ msgstr ""
 "Kinh Chiều là Kinh Chiều I của '%1$s', lễ có bậc cao hơn, còn Thánh Lễ chiều "
 "là Thánh Lễ của '%2$s', ngày lễ buộc."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2222
+#: src/Models/Calendar/LiturgicalEventCollection.php:2216
 msgid "TO BE DECIDED BY THE ORDINARY"
 msgstr "DO ĐẤNG BẢN QUYỀN QUYẾT ĐỊNH"
 
 #. translators: 1: name of the celebration whose evening it is, 2: name of the celebration of the following day, 3: year
-#: src/Models/Calendar/LiturgicalEventCollection.php:2224
+#: src/Models/Calendar/LiturgicalEventCollection.php:2218
 #, php-format
 msgid ""
 "'%1$s' and '%2$s', the day after, are both of precept in the year %3$d. No "
@@ -1832,7 +1832,7 @@ msgstr ""
 "vào đầu năm cách thực hành phải theo trong giáo phận, và có thể khác với các "
 "chỉ dẫn ấy nếu lý do mục vụ đòi hỏi."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2251
+#: src/Models/Calendar/LiturgicalEventCollection.php:2245
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1843,7 +1843,7 @@ msgstr ""
 "%6$s, cái đầu tiên được ưu tiên, do đó Thánh lễ vọng được xác nhận cũng như "
 "Kinh Chiều I."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2418
+#: src/Models/Calendar/LiturgicalEventCollection.php:2427
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1855,18 +1855,20 @@ msgstr ""
 "cuối cùng này được ưu tiên, do đó sẽ giữ Kinh Chiều II và một Thánh lễ buổi "
 "tối, trong khi Lễ trọng đầu tiên sẽ không có Thánh Lễ Vọng hoặc Kinh Chiều I."
 
-#. translators: context alternate name for a liturgical event, e.g. Second Sunday of Easter `or` Divine Mercy Sunday
+#. translators: %s is the name of the Second Sunday of Easter; Divine Mercy Sunday as instituted on the day of the canonization of St Faustina Kowalska by Pope John Paul II in the year 2000
+#: src/Models/Calendar/Temporale/RomanTemporale.php:195
+#, php-format
+msgid "%s or Divine Mercy Sunday"
+msgstr "%s hoặc Chúa Nhật Lòng Chúa Thương Xót"
+
 #. translators: when there are multiple possible commons, this will be the glue "[; or] From the Common of..."
-#: src/Models/Calendar/Temporale/RomanTemporale.php:198
-#: src/Models/DerivesLiturgicalFieldsTrait.php:171 src/Utilities.php:443
-#: src/Utilities.php:449
+#: src/Models/DerivesLiturgicalFieldsTrait.php:171 src/Utilities.php:442
+#: src/Utilities.php:448
 msgid "or"
 msgstr "hoặc"
 
-#. translators: as instituted on the day of the canonization of St Faustina Kowalska by Pope John Paul II in the year 2000
-#: src/Models/Calendar/Temporale/RomanTemporale.php:202
-msgid "Divine Mercy Sunday"
-msgstr "Chúa Nhật Lòng Chúa Thương Xót"
+#~ msgid "Divine Mercy Sunday"
+#~ msgstr "Chúa Nhật Lòng Chúa Thương Xót"
 
 #~ msgid "Dedication of a Church"
 #~ msgstr "Cung hiến Nhà thờ"

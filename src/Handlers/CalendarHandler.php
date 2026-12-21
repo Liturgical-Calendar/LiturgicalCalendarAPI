@@ -2756,11 +2756,9 @@ final class CalendarHandler extends AbstractHandler
 
             $EternalHighPriestDate = clone( $Pentecost->date );
             $EternalHighPriestDate->modify('next Thursday');
-            $EternalHighPriestName = ( LitLocale::$PRIMARY_LANGUAGE === LitLocale::LATIN_PRIMARY_LANGUAGE )
-                ? 'Domini Nostri Iesu Christi Summi et Aeterni Sacerdotis'
-                /**translators: You can ignore this translation if the Feast has not been inserted by the Episcopal Conference */
-                : _('Our Lord Jesus Christ, The Eternal High Priest');
-            $litEvent = new LiturgicalEvent(
+            /**translators: You can ignore this translation if the Feast has not been inserted by the Episcopal Conference */
+            $EternalHighPriestName = _('Our Lord Jesus Christ, The Eternal High Priest');
+            $litEvent              = new LiturgicalEvent(
                 $EternalHighPriestName,
                 $EternalHighPriestDate,
                 LitColor::WHITE,
@@ -2977,13 +2975,11 @@ final class CalendarHandler extends AbstractHandler
                 $ordinal        = ucfirst(
                     Utilities::getOrdinal($currentAdvWeek, $this->CalendarParams->Locale, $this->formatterFem, LatinUtils::LATIN_ORDINAL_FEM_GEN)
                 );
-                $nthStr         = LitLocale::$PRIMARY_LANGUAGE === LitLocale::LATIN_PRIMARY_LANGUAGE
-                    ? sprintf('Hebdomadæ %s Adventus', $ordinal)
-                    : sprintf(
-                        /**translators: %s is an ordinal number (first, second...) */
-                        _('of the %s Week of Advent'),
-                        $ordinal
-                    );
+                $nthStr         = sprintf(
+                    /**translators: %s is an ordinal number (first, second...) */
+                    _('of the %s Week of Advent'),
+                    $ordinal
+                );
                 $name                   = $dayOfTheWeek . ' ' . $nthStr;
                 $dayOfTheMonth          = $weekdayAdvent->format('j');
                 $event_key              = ( (int) $weekdayAdvent->format('n') === 12 && (int) $dayOfTheMonth >= 17 )
@@ -3037,13 +3033,11 @@ final class CalendarHandler extends AbstractHandler
             $weekdayChristmas = DateTime::fromFormat('25-12-' . $this->CalendarParams->Year)->add(new \DateInterval('P' . $weekdayChristmasCnt . 'D'));
             if (!$this->Cal->hasRankAtLeast($weekdayChristmas, LitGrade::MEMORIAL) && self::dateIsNotSunday($weekdayChristmas)) {
                 $ordinal = ucfirst(Utilities::getOrdinal(( $weekdayChristmasCnt + 1 ), $this->CalendarParams->Locale, $this->formatter, LatinUtils::LATIN_ORDINAL));
-                $name    = LitLocale::$PRIMARY_LANGUAGE === LitLocale::LATIN_PRIMARY_LANGUAGE
-                    ? sprintf('Dies %s Octavæ Nativitatis', $ordinal)
-                    : sprintf(
-                        /**translators: %s is an ordinal number (first, second...) */
-                        _('%s Day of the Octave of Christmas'),
-                        $ordinal
-                    );
+                $name    = sprintf(
+                    /**translators: %s is an ordinal number (first, second...) */
+                    _('%s Day of the Octave of Christmas'),
+                    $ordinal
+                );
                 $dayOfTheMonth = $weekdayChristmas->format('j');
                 $event_key     = 'ChristmasWeekdayDec' . $dayOfTheMonth;
                 $litEvent      = new LiturgicalEvent(
@@ -3124,13 +3118,11 @@ final class CalendarHandler extends AbstractHandler
             $dayOfTheWeek    = $locale == LitLocale::LATIN_PRIMARY_LANGUAGE
                 ? LatinUtils::LATIN_DAYOFTHEWEEK[$weekdayLent->format('w')]
                 : Utilities::ucfirst($this->dayOfTheWeek->format($weekdayLent->format('U')));
-            $nthStr          = $locale === LitLocale::LATIN_PRIMARY_LANGUAGE
-                ? sprintf('Hebdomadæ %s Quadragesimæ', $ordinal)
-                : sprintf(
-                    /**translators: %s is an ordinal number (first, second...) */
-                    _('of the %s Week of Lent'),
-                    $ordinal
-                );
+            $nthStr          = sprintf(
+                /**translators: %s is an ordinal number (first, second...) */
+                _('of the %s Week of Lent'),
+                $ordinal
+            );
             $name                   = $dayOfTheWeek . ' ' .  $nthStr;
             $dayOfTheWeekEn         = $this->dayOfTheWeekEnglish->format($weekdayLent->format('U'));
             $event_key              = 'LentWeekday' . $currentLentWeek . $dayOfTheWeekEn;
@@ -3149,7 +3141,7 @@ final class CalendarHandler extends AbstractHandler
             $dayOfTheWeek   = $locale == LitLocale::LATIN_PRIMARY_LANGUAGE
                 ? LatinUtils::LATIN_DAYOFTHEWEEK[$weekdayLent->format('w')]
                 : Utilities::ucfirst($this->dayOfTheWeek->format($weekdayLent->format('U')));
-            $postStr        = $locale === LitLocale::LATIN_PRIMARY_LANGUAGE ? 'post Feria IV Cinerum' : _('after Ash Wednesday');
+            $postStr        = _('after Ash Wednesday');
             $name           = $dayOfTheWeek . ' ' . $postStr;
             $dayOfTheWeekEn = $this->dayOfTheWeekEnglish->format($weekdayLent->format('U'));
             $event_key      = $dayOfTheWeekEn . 'AfterAshWednesday';
@@ -3882,9 +3874,8 @@ final class CalendarHandler extends AbstractHandler
                         $doctorDecreeMetadata->getUrl()
                     );
 
-                    $etDoctor    = ( LitLocale::$PRIMARY_LANGUAGE === LitLocale::LATIN_PRIMARY_LANGUAGE )
-                                    ? $existingLitEvent->name . ' et Ecclesiæ doctoris'
-                                    : $doctorDecreeLiturgicalEvent->name; //' ' . _('and Doctor of the Church')
+                    // The decree's own name, in the requested language: its Latin already names the saint Doctor of the Church.
+                    $etDoctor    = $doctorDecreeLiturgicalEvent->name;
                     $propertySet = $this->Cal->setProperty($doctorDecreeLiturgicalEvent->event_key, 'name', $etDoctor);
                     if (false === $propertySet) {
                         throw new \Exception('Could not set name for liturgical event ' . $doctorDecreeLiturgicalEvent->event_key . ' to ' . $etDoctor);
@@ -4222,7 +4213,7 @@ final class CalendarHandler extends AbstractHandler
      *
      * The dates for the Weekdays of Easter are calculated starting from Easter Sunday itself, and then counting up one day at a time until the Saturday before Pentecost.
      * For each weekday, the event name is generated as follows:
-     * - For the Latin locale, the name is in the format "feria secunda Hebdomadæ X Temporis Paschali", where X is the week number in ordinal form (Primæ, Secundæ, etc.).
+     * - For the Latin locale, the name is in the format "Feria II Hebdomadæ X Paschæ" (from the Latin catalogue), where X is the week number in ordinal form (Primæ, Secundæ, etc.).
      * - For all other locales, the name is in the format "Monday of the X Week of Easter", where X is the week number in ordinal form, according to the current locale.
      * - The event color is always white.
      * - The event type is always MOBILE.
@@ -4259,9 +4250,7 @@ final class CalendarHandler extends AbstractHandler
                 $dayOfTheWeek           = $locale === LitLocale::LATIN_PRIMARY_LANGUAGE
                     ? LatinUtils::LATIN_DAYOFTHEWEEK[$weekdayEasterDate->format('w')]
                     : Utilities::ucfirst($this->dayOfTheWeek->format($weekdayEasterDate->format('U')));
-                $t                      = $locale === LitLocale::LATIN_PRIMARY_LANGUAGE
-                    ? sprintf('Hebdomadæ %s Temporis Paschali', $ordinal)
-                    : sprintf(_('of the %s Week of Easter'), $ordinal);
+                $t                      = sprintf(_('of the %s Week of Easter'), $ordinal);
                 $name                   = $dayOfTheWeek . ' ' . $t;
                 $dayOfTheWeekEnglish    = $this->dayOfTheWeekEnglish->format($weekdayEasterDate->format('U'));
                 $event_key              = 'EasterWeekday' . $currentEasterWeek . $dayOfTheWeekEnglish;
@@ -4292,7 +4281,7 @@ final class CalendarHandler extends AbstractHandler
      * - The second part begins the day after Pentecost and ends with the Feast of Christ the King.
      *
      * For each weekday, the event name is generated in the format:
-     * - For the Latin locale, "feria Hebdomadæ X Temporis per annum", where X is the week number in ordinal form (Primæ, Secundæ, etc).
+     * - For the Latin locale, "Feria II Hebdomadæ X per annum" (from the Latin catalogue), where X is the week number in ordinal form (Primæ, Secundæ, etc).
      * - For all other locales, "Monday of the X Week of Ordinary Time", where X is the week number in ordinal form according to the current locale.
      *
      * The event color is green, and the event type is MOBILE, with a grade of WEEKDAY.
@@ -4337,9 +4326,7 @@ final class CalendarHandler extends AbstractHandler
                 $dayOfTheWeek           = $locale === LitLocale::LATIN_PRIMARY_LANGUAGE
                     ? LatinUtils::LATIN_DAYOFTHEWEEK[$firstOrdinaryDate->format('w')]
                     : Utilities::ucfirst($this->dayOfTheWeek->format($firstOrdinaryDate->format('U')));
-                $nthStr                 = $locale === LitLocale::LATIN_PRIMARY_LANGUAGE
-                    ? sprintf('Hebdomadæ %s Temporis per annum', $ordinal)
-                    : sprintf(_('of the %s Week of Ordinary Time'), $ordinal);
+                $nthStr                 = sprintf(_('of the %s Week of Ordinary Time'), $ordinal);
                 $name                   = $dayOfTheWeek . ' ' . $nthStr;
                 $dayOfTheWeekEnglish    = $this->dayOfTheWeekEnglish->format($firstOrdinaryDate->format('U'));
                 $event_key              = 'OrdWeekday' . $currentOrdWeek . $dayOfTheWeekEnglish;
@@ -4387,9 +4374,7 @@ final class CalendarHandler extends AbstractHandler
                 $dayOfTheWeek        = $locale === LitLocale::LATIN_PRIMARY_LANGUAGE
                     ? LatinUtils::LATIN_DAYOFTHEWEEK[$lastOrdinaryDate->format('w')]
                     : Utilities::ucfirst($this->dayOfTheWeek->format($lastOrdinaryDate->format('U')));
-                $nthStr              = $locale === LitLocale::LATIN_PRIMARY_LANGUAGE
-                    ? sprintf('Hebdomadæ %s Temporis per annum', $ordinal)
-                    : sprintf(_('of the %s Week of Ordinary Time'), $ordinal);
+                $nthStr              = sprintf(_('of the %s Week of Ordinary Time'), $ordinal);
                 $name                = $dayOfTheWeek . ' ' . $nthStr;
                 $dayOfTheWeekEnglish = $this->dayOfTheWeekEnglish->format($lastOrdinaryDate->format('U'));
                 $event_key           = 'OrdWeekday' . $currentOrdWeek . $dayOfTheWeekEnglish;
@@ -4431,10 +4416,7 @@ final class CalendarHandler extends AbstractHandler
             $currentSaturdayDate = DateTime::fromFormat($currentSaturdayDate->format('j-n-Y'))->modify('next Saturday');
             if ($this->Cal->inOrdinaryTime($currentSaturdayDate) && !$this->Cal->hasRankAtLeast($currentSaturdayDate, LitGrade::MEMORIAL)) {
                 $memID    = 'SatMemBVM' . ++$SatMemBVM_cnt;
-                $locale   = LitLocale::$PRIMARY_LANGUAGE;
-                $name     = $locale === LitLocale::LATIN_PRIMARY_LANGUAGE
-                    ? 'Memoria Sanctæ Mariæ in Sabbato'
-                    : _('Saturday Memorial of the Blessed Virgin Mary');
+                $name     = _('Saturday Memorial of the Blessed Virgin Mary');
                 $litEvent = new LiturgicalEvent(
                     $name,
                     $currentSaturdayDate,
