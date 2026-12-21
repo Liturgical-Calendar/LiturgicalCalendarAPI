@@ -511,9 +511,9 @@ final class AmbrosianTemporale implements TemporaleEngine
     }
 
     /**
-     * Localized ferial name, e.g. (it) "Lunedì della II settimana dopo Pentecoste",
-     * (la) "Feria II hebdomadæ II post Pentecosten". When $weekNumber is null the
-     * week clause is omitted (e.g. de Exceptáto ferie named by date in Task 6).
+     * Localized ferial name with the week in Roman numerals, as the Milan ordo and the Missale Ambrosianum (1981) print
+     * it: (it) "Martedì della I settimana di Quaresima", (la) "Feria III hebdomadæ I Quadragesimæ". When $weekNumber is
+     * null the week clause is omitted.
      */
     private function weekdayName(DateTime $date, string $seasonPhraseIt, string $seasonPhraseLa, ?int $weekNumber, TemporaleContext $ctx): string
     {
@@ -522,15 +522,14 @@ final class AmbrosianTemporale implements TemporaleEngine
             if (null === $weekNumber) {
                 return sprintf('%s %s', $feria, $seasonPhraseLa);
             }
-            return sprintf('%s hebdomadæ %s %s', $feria, LatinUtils::LATIN_ORDINAL[$weekNumber], $seasonPhraseLa);
+            return sprintf('%s hebdomadæ %s %s', $feria, LatinUtils::romanNumeral($weekNumber), $seasonPhraseLa);
         }
         $weekday = $ctx->localeDateFormatter->getDayOfTheWeekFormatter()->format($date->format('U'));
         $weekday = Utilities::ucfirst($weekday);
         if (null === $weekNumber) {
             return sprintf('%s %s', $weekday, $seasonPhraseIt);
         }
-        $ordinalStr = Utilities::getOrdinal($weekNumber, $ctx->localeDateFormatter->getLocale(), $this->ordinalFormatter($ctx), LatinUtils::LATIN_ORDINAL);
-        return sprintf('%s della %s settimana %s', $weekday, $ordinalStr, $seasonPhraseIt);
+        return sprintf('%s della %s settimana %s', $weekday, LatinUtils::romanNumeral($weekNumber), $seasonPhraseIt);
     }
 
     /**
@@ -602,10 +601,8 @@ final class AmbrosianTemporale implements TemporaleEngine
                 ? 'In feriis ante Nativitatem ' . $feria
                 : $feria . ' Feria prenatalizia «dell’Accolto»';
         }
-        $week = LatinUtils::romanNumeral(intdiv((int) $this->adventOne($ctx->params->Year)->diff($date)->days, 7) + 1);
-        return $isLatin
-            ? LatinUtils::LATIN_DAYOFTHEWEEK[(int) $date->format('w')] . ' hebdomadæ ' . $week . ' Adventus'
-            : $this->italianWeekday($date, $ctx) . ' della ' . $week . ' settimana di Avvento';
+        $week = intdiv((int) $this->adventOne($ctx->params->Year)->diff($date)->days, 7) + 1;
+        return $this->weekdayName($date, 'di Avvento', 'Adventus', $week, $ctx);
     }
 
     /**
@@ -868,9 +865,24 @@ final class AmbrosianTemporale implements TemporaleEngine
             clone $holyThurs, // up to (not incl.) Holy Thursday; PalmSun (Sunday) and SabatoTradSymb anchor are skipped
             LitColor::MORELLO,
             fn (DateTime $d): string => 'LentWeekday' . $this->lentWeekNumber($d, $lent1) . $this->englishWeekday($d),
-            fn (DateTime $d): string => $this->weekdayName($d, 'di Quaresima', 'Quadragesimæ', $this->lentWeekNumber($d, $lent1), $ctx),
+            fn (DateTime $d): string => $this->lentWeekdayName($d, $this->lentWeekNumber($d, $lent1), $ctx),
             true
         );
+    }
+
+    /**
+     * A Lenten feria: "Martedì della I settimana di Quaresima", "Feria III hebdomadæ I Quadragesimæ". Monday to
+     * Wednesday of Holy Week (week VI) belong to the Settimana autentica: "Lunedì della Settimana autentica" (Milan
+     * ordo), "Feria II hebdomadæ in Authentica" (Missale Ambrosianum 1981, p. 213).
+     */
+    private function lentWeekdayName(DateTime $date, int $week, TemporaleContext $ctx): string
+    {
+        if (6 !== $week) {
+            return $this->weekdayName($date, 'di Quaresima', 'Quadragesimæ', $week, $ctx);
+        }
+        return LitLocale::LATIN_PRIMARY_LANGUAGE === LitLocale::$PRIMARY_LANGUAGE
+            ? LatinUtils::LATIN_DAYOFTHEWEEK[(int) $date->format('w')] . ' hebdomadæ in Authentica'
+            : $this->italianWeekday($date, $ctx) . ' della Settimana autentica';
     }
 
     /** Lenten week number: Lent I is week 1; the following Monday begins week 1's ferie. */
@@ -900,8 +912,24 @@ final class AmbrosianTemporale implements TemporaleEngine
             clone $pentecost, // up to (not incl.) Pentecost Sunday
             LitColor::WHITE,
             fn (DateTime $d): string => 'EasterWeekday' . $this->easterWeekNumber($d, $easter) . $this->englishWeekday($d),
-            fn (DateTime $d): string => $this->weekdayName($d, 'di Pasqua', 'Paschæ', $this->easterWeekNumber($d, $easter), $ctx)
+            fn (DateTime $d): string => $this->easterWeekdayName($d, $this->easterWeekNumber($d, $easter), $ctx)
         );
+    }
+
+    /**
+     * An Easter feria after the octave. Italian (Milan ordo): "Martedì della II settimana di Pasqua", and the Friday
+     * and Saturday after the Ascension "Venerdì dopo l’Ascensione". Latin (Missale Ambrosianum 1981, pp. 292 ff.):
+     * "Feria III post Dominicam II Paschæ", the frame kept after the Ascension too.
+     */
+    private function easterWeekdayName(DateTime $date, int $week, TemporaleContext $ctx): string
+    {
+        if (LitLocale::LATIN_PRIMARY_LANGUAGE === LitLocale::$PRIMARY_LANGUAGE) {
+            return LatinUtils::LATIN_DAYOFTHEWEEK[(int) $date->format('w')] . ' post Dominicam ' . LatinUtils::romanNumeral($week) . ' Paschæ';
+        }
+        if (6 === $week && (int) $date->format('w') >= 5) {
+            return $this->italianWeekday($date, $ctx) . ' dopo l’Ascensione';
+        }
+        return $this->weekdayName($date, 'di Pasqua', 'Paschæ', $week, $ctx);
     }
 
     /** Easter week number: the octave is week 1; Easter II opens week 2. */

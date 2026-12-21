@@ -73,4 +73,23 @@ final class AmbrosianLatinNamesTest extends TestCase
         self::assertSame('Sabbato hebdomadæ Dominicæ IV post Epiphaniam', $this->latinName(2026, 'AfterEpiphanyWeekday5Saturday'));
         self::assertSame('Feria II hebdomadæ Dominicæ ultimæ post Epiphaniam', $this->latinName(2026, 'AfterEpiphanyWeekday7Monday'));
     }
+
+    public function testLentAndHolyWeek(): void
+    {
+        // Missale Ambrosianum 1981, "SABBATO HEBDOMADÆ I QUADRAGESIMÆ" and the same frame for every week of Lent.
+        self::assertSame('Feria III hebdomadæ I Quadragesimæ', $this->latinName(2025, 'LentWeekday1Tuesday'));
+        self::assertSame('Sabbato hebdomadæ IV Quadragesimæ', $this->latinName(2025, 'LentWeekday4Saturday'));
+        // Missale Ambrosianum 1981, p. 213: "FERIA II HEBDOMADÆ IN AUTHENTICA".
+        self::assertSame('Feria II hebdomadæ in Authentica', $this->latinName(2025, 'LentWeekday6Monday'));
+        self::assertSame('Feria IV hebdomadæ in Authentica', $this->latinName(2025, 'LentWeekday6Wednesday'));
+    }
+
+    public function testEasterTime(): void
+    {
+        // Missale Ambrosianum 1981, p. 292: "FERIA II POST DOMINICAM II PASCHÆ", and so on to Sunday VII.
+        self::assertSame('Feria II post Dominicam II Paschæ', $this->latinName(2025, 'EasterWeekday2Monday'));
+        self::assertSame('Sabbato post Dominicam V Paschæ', $this->latinName(2025, 'EasterWeekday5Saturday'));
+        // The Friday after the Ascension keeps the frame: "FERIA VI POST DOMINICAM VI PASCHÆ" (1981, n. 152).
+        self::assertSame('Feria VI post Dominicam VI Paschæ', $this->latinName(2025, 'EasterWeekday6Friday'));
+    }
 }

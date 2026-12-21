@@ -64,6 +64,9 @@ final class AmbrosianOrdoNamesTest extends TestCase
         'christmas-time',
         'after-epiphany-weekdays',
         'sundays-after-epiphany',
+        'lent-weekdays',
+        'holy-week',
+        'easter-weekdays',
     ];
 
     /**
@@ -109,7 +112,21 @@ final class AmbrosianOrdoNamesTest extends TestCase
      *
      * @var array<string, string>
      */
-    private const array EXCLUDED_DATES = ['2023-02-03' => 'a Friday the ordo heads "Mercoledì"'];
+    private const array EXCLUDED_DATES = [
+        '2023-02-03' => 'a Friday the ordo heads "Mercoledì"',
+        '2023-05-13' => 'an Easter Saturday the ordo heads "… di Quaresima"',
+    ];
+
+    /**
+     * Events whose names come from the Missal's data, not from the engine: on their days the ordo's title is not
+     * compared, because for data the Missal wins (#1221). Differences between the two are reported separately.
+     *
+     * @var list<string>
+     */
+    private const array FROM_DATA_KEYS = [
+        'AshesMonday',
+        'SabatoTradSymb',
+    ];
 
     /** @var array<int, array<string, list<LiturgicalEvent>>> events of each year, by date */
     private static array $byDate = [];
@@ -145,6 +162,8 @@ final class AmbrosianOrdoNamesTest extends TestCase
         if (1 === preg_match('/^[IVX]+ Feria dopo l’Epifania$/u', $title) && '6' === ( new \DateTimeImmutable($date) )->format('w')) {
             $title = 'Sabato dopo l’Epifania';
         }
+        // In 2023 alone the Friday and Saturday after the Ascension kept the week ("della VI settimana di Pasqua").
+        $title = (string) preg_replace('/^(Venerdì|Sabato) della VI settimana di Pasqua$/u', '$1 dopo l’Ascensione', $title);
         if ('Feria del tempo di Natale' === $title) {
             // Until 2025 the ordo wrote "Feria"; since then the weekday.
             $weekday = ['Domenica', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato'][(int) ( new \DateTimeImmutable($date) )->format('w')];
@@ -222,6 +241,9 @@ final class AmbrosianOrdoNamesTest extends TestCase
             }
             $year   = (int) substr($row['date'], 0, 4);
             $events = $this->eventsOn($year, $row['date']);
+            if (1 === count($events) && in_array($events[0]->event_key, self::FROM_DATA_KEYS, true)) {
+                continue;
+            }
             ++$compared;
             if (1 !== count($events)) {
                 $mismatches[] = sprintf('%s: %s | %d events: %s', $row['date'], $title, count($events), implode(' / ', array_map(static fn (LiturgicalEvent $e): string => $e->event_key, $events)));
