@@ -32,25 +32,32 @@ final class WorkerCatalogue
     private const START_TIME_INDEX = 19;
 
     /**
-     * Whether this process may hold a catalogue older than those under `<root>i18n`: false when it started after the
-     * newest of them changed, or when either moment is unknown.
+     * Whether this process may hold a catalogue older than those under `<root>i18n`. False when it started after the
+     * newest of them changed, and when its start time cannot be read (no `/proc`: caching goes on as before). True
+     * when the catalogues on disk cannot be read: then nothing proves the worker current, and it does not cache.
      */
     public static function mayBeStaleUnder(string $root): bool
     {
-        return self::mayBeStale(self::processStartTime(), self::newestCatalogueChange($root . 'i18n'));
+        $start = self::processStartTime();
+        if (null === $start) {
+            return false;
+        }
+        $changed = self::newestCatalogueChange($root . 'i18n');
+        return null === $changed || self::mayBeStale($start, $changed);
     }
 
     /**
      * For `/health`: true when this process's catalogues are the ones on disk, false when they may be older, null
-     * when its start time cannot be read.
+     * when either its start time or the catalogues on disk cannot be read.
      */
     public static function current(string $root): ?bool
     {
-        $start = self::processStartTime();
-        if (null === $start) {
+        $start   = self::processStartTime();
+        $changed = self::newestCatalogueChange($root . 'i18n');
+        if (null === $start || null === $changed) {
             return null;
         }
-        return false === self::mayBeStale($start, self::newestCatalogueChange($root . 'i18n'));
+        return false === self::mayBeStale($start, $changed);
     }
 
     /**
@@ -93,24 +100,41 @@ final class WorkerCatalogue
      * modification and change times of every `.mo` file and of every folder in the tree, the folder itself included. A
      * deploy that preserves modification times still gives a replaced file a new change time, and removing a file
      * leaves no file to look at, only its folder's times. Other files written beside the catalogues touch their folders
-     * too, which can only make a worker skip the cache, never cache stale text. Null when the folder does not exist.
+     * too, which can only make a worker skip the cache, never cache stale text.
+     *
+     * Null when it cannot be told: the folder is missing, or the scan fails (a folder that cannot be opened, an entry
+     * removed while the scan ran). The scan must not throw: it runs inside a calendar request and `/health`, where the
+     * error middleware would turn a warning into a failed response.
      */
     public static function newestCatalogueChange(string $i18nDir): ?int
     {
-        if (!is_dir($i18nDir)) {
+        try {
+            $mtime = @filemtime($i18nDir);
+            $ctime = @filectime($i18nDir);
+            if (false === $mtime || false === $ctime || !is_dir($i18nDir)) {
+                return null;
+            }
+            $newest = max($mtime, $ctime);
+            $tree   = new \RecursiveIteratorIterator(
+                new \RecursiveDirectoryIterator($i18nDir, \FilesystemIterator::SKIP_DOTS),
+                \RecursiveIteratorIterator::SELF_FIRST
+            );
+            foreach ($tree as $entry) {
+                if (!$entry instanceof \SplFileInfo || ( !$entry->isDir() && 'mo' !== $entry->getExtension() )) {
+                    continue;
+                }
+                $mtime = @$entry->getMTime();
+                $ctime = @$entry->getCTime();
+                if (false === $mtime || false === $ctime) {
+                    return null;
+                }
+                $newest = max($newest, $mtime, $ctime);
+            }
+            return $newest;
+        } catch (\RuntimeException) {
+            // UnexpectedValueException (a folder that cannot be opened) and SplFileInfo's RuntimeException (an entry
+            // that vanished) are both RuntimeExceptions.
             return null;
         }
-        $newest = max((int) filemtime($i18nDir), (int) filectime($i18nDir));
-        $tree   = new \RecursiveIteratorIterator(
-            new \RecursiveDirectoryIterator($i18nDir, \FilesystemIterator::SKIP_DOTS),
-            \RecursiveIteratorIterator::SELF_FIRST
-        );
-        foreach ($tree as $entry) {
-            if (!$entry instanceof \SplFileInfo || ( !$entry->isDir() && 'mo' !== $entry->getExtension() )) {
-                continue;
-            }
-            $newest = max($newest, (int) $entry->getMTime(), (int) $entry->getCTime());
-        }
-        return $newest;
     }
 }

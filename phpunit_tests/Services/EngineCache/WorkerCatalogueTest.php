@@ -112,6 +112,27 @@ final class WorkerCatalogueTest extends TestCase
         self::assertGreaterThan($before, WorkerCatalogue::newestCatalogueChange($this->dir . '/i18n'));
     }
 
+    /**
+     * A folder the scan cannot open must not fail the request that asked: the change time is unknown, so the worker
+     * does not cache and /health cannot tell, instead of an exception reaching the error middleware.
+     */
+    public function testAScanThatFailsIsUnknownNotAnError(): void
+    {
+        if (!is_readable('/proc/self/stat') || 0 === posix_geteuid()) {
+            self::markTestSkipped('Needs /proc, and a user that permissions apply to.');
+        }
+        file_put_contents($this->dir . '/i18n/it/LC_MESSAGES/litcal.mo', 'it');
+        touch($this->dir . '/i18n/it/LC_MESSAGES/litcal.mo', 1000);
+        chmod($this->dir . '/i18n/la', 0);
+        try {
+            self::assertNull(WorkerCatalogue::newestCatalogueChange($this->dir . '/i18n'));
+            self::assertTrue(WorkerCatalogue::mayBeStaleUnder($this->dir . '/'));
+            self::assertNull(WorkerCatalogue::current($this->dir . '/'));
+        } finally {
+            chmod($this->dir . '/i18n/la', 0777);
+        }
+    }
+
     public function testAWorkerThatStartedBeforeTheCataloguesChangedMayBeStale(): void
     {
         self::assertTrue(WorkerCatalogue::mayBeStale(999.5, 1000));
@@ -135,12 +156,12 @@ final class WorkerCatalogueTest extends TestCase
         self::assertFalse(WorkerCatalogue::current($this->dir . '/'));
         self::assertTrue(WorkerCatalogue::mayBeStaleUnder($this->dir . '/'));
 
-        // No i18n folder at all: nothing can be stale.
+        // No i18n folder at all: the catalogues on disk cannot be known, so nothing is cached and /health cannot tell.
         unlink($mo);
         foreach (['i18n/it/LC_MESSAGES', 'i18n/la/LC_MESSAGES', 'i18n/it', 'i18n/la', 'i18n'] as $folder) {
             rmdir($this->dir . '/' . $folder);
         }
-        self::assertTrue(WorkerCatalogue::current($this->dir . '/'));
-        self::assertFalse(WorkerCatalogue::mayBeStaleUnder($this->dir . '/'));
+        self::assertNull(WorkerCatalogue::current($this->dir . '/'));
+        self::assertTrue(WorkerCatalogue::mayBeStaleUnder($this->dir . '/'));
     }
 }
