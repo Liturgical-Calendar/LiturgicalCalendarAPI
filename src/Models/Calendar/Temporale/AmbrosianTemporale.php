@@ -363,7 +363,7 @@ final class AmbrosianTemporale implements TemporaleEngine
     /**
      * Emit consecutive numbered Sundays [$firstSunday, $endExclusive) under $keyStem,
      * numbering from 1, skipping Sundays already occupied by an anchor. $nameBuilder
-     * is the per-block localized name builder (see below), invoked with the ordinal.
+     * is the per-block localized name builder (see below), invoked with the ordinal and the Sunday.
      *
      * @param \Closure(int, DateTime): string $nameBuilder
      */
@@ -383,8 +383,8 @@ final class AmbrosianTemporale implements TemporaleEngine
     /**
      * Create a synthesized numbered Sunday (not drawn from the Proprium de Tempore
      * data file): a dominical FEAST_LORD in green, season-stamped from its key.
-     * Used for the after-Epiphany and after-Pentecost Sunday blocks whose exact
-     * names/numbering are validated against a published ordo in a later plan.
+     * Used for the after-Epiphany and after-Pentecost Sunday blocks, whose names
+     * follow the Milan ordo (AmbrosianOrdoNamesTest).
      */
     private function synthesizeSunday(TemporaleContext $ctx, string $key, DateTime $date, string $name): LiturgicalEvent
     {
@@ -417,14 +417,14 @@ final class AmbrosianTemporale implements TemporaleEngine
     }
 
     /**
-     * Localized display name for an after-Epiphany Sunday, e.g. (it) "II domenica
-     * dopo l'Epifania", (la) "Dominica II post Epiphaniam". Exact ordo wording is
-     * validated in a later plan.
+     * Localized display name for an after-Epiphany Sunday, e.g. (it) "II Domenica
+     * dopo l’Epifania", (la) "Dominica II post Epiphaniam"; the last two before Lent
+     * are the "penultima" and "ultima", as the Milan ordo names them.
      */
     private function afterEpiphanySundayName(DateTime $sunday, int $ordinal, DateTime $lent1): string
     {
         $last = $this->lastSundaysBeforeLent($sunday, $lent1);
-        if (LitLocale::LATIN_PRIMARY_LANGUAGE === LitLocale::$PRIMARY_LANGUAGE) {
+        if ($this->isLatin()) {
             return 'Dominica ' . ( $last ?? LatinUtils::romanNumeral($ordinal) ) . ' post Epiphaniam';
         }
         return match ($last) {
@@ -517,8 +517,8 @@ final class AmbrosianTemporale implements TemporaleEngine
      */
     private function weekdayName(DateTime $date, string $seasonPhraseIt, string $seasonPhraseLa, ?int $weekNumber, TemporaleContext $ctx): string
     {
-        if (LitLocale::LATIN_PRIMARY_LANGUAGE === LitLocale::$PRIMARY_LANGUAGE) {
-            $feria = LatinUtils::LATIN_DAYOFTHEWEEK[$date->format('w')]; // e.g. "Feria II"
+        if ($this->isLatin()) {
+            $feria = $this->latinWeekday($date); // e.g. "Feria II"
             if (null === $weekNumber) {
                 return sprintf('%s %s', $feria, $seasonPhraseLa);
             }
@@ -593,7 +593,7 @@ final class AmbrosianTemporale implements TemporaleEngine
      */
     private function adventWeekdayName(DateTime $date, TemporaleContext $ctx): string
     {
-        $isLatin = LitLocale::LATIN_PRIMARY_LANGUAGE === LitLocale::$PRIMARY_LANGUAGE;
+        $isLatin = $this->isLatin();
         $md      = (int) $date->format('nd'); // e.g. 1217 for Dec 17
         if ($md >= 1217 && $md <= 1223) {
             $feria = LatinUtils::romanNumeral($this->prenatalFeriaNumber($date));
@@ -672,7 +672,7 @@ final class AmbrosianTemporale implements TemporaleEngine
     private function christmasOctaveDayName(DateTime $date): string
     {
         $day = LatinUtils::romanNumeral((int) $date->format('j') - 24);
-        return LitLocale::LATIN_PRIMARY_LANGUAGE === LitLocale::$PRIMARY_LANGUAGE
+        return $this->isLatin()
             ? 'De ' . $day . ' die infra octavam Nativitatis Domini'
             : $day . ' Giorno dell’Ottava del Natale del Signore';
     }
@@ -700,7 +700,7 @@ final class AmbrosianTemporale implements TemporaleEngine
             return;
         }
 
-        $name = LitLocale::LATIN_PRIMARY_LANGUAGE === LitLocale::$PRIMARY_LANGUAGE
+        $name = $this->isLatin()
             ? 'Dominica II post Nativitatem Domini' // Missale Ambrosianum 1981, p. 115
             : 'Domenica dopo il Natale del Signore'; // Milan ordo, 4 January 2026
 
@@ -744,8 +744,8 @@ final class AmbrosianTemporale implements TemporaleEngine
      */
     private function christmasJanuaryWeekdayName(DateTime $date, TemporaleContext $ctx): string
     {
-        if (LitLocale::LATIN_PRIMARY_LANGUAGE === LitLocale::$PRIMARY_LANGUAGE) {
-            return LatinUtils::LATIN_DAYOFTHEWEEK[(int) $date->format('w')] . ' temporis Nativitatis Domini';
+        if ($this->isLatin()) {
+            return $this->latinWeekday($date) . ' temporis Nativitatis Domini';
         }
         $day = (int) $date->format('j');
         if ($day < 7) {
@@ -811,9 +811,6 @@ final class AmbrosianTemporale implements TemporaleEngine
     {
         return LatinUtils::LATIN_DAYOFTHEWEEK[(int) $date->format('w')];
     }
-
-
-
 
     /**
      * After-Pentecost ferie (n. 42), across the same three sub-blocks as
@@ -932,8 +929,8 @@ final class AmbrosianTemporale implements TemporaleEngine
         if (6 !== $week) {
             return $this->weekdayName($date, 'di Quaresima', 'Quadragesimæ', $week, $ctx);
         }
-        return LitLocale::LATIN_PRIMARY_LANGUAGE === LitLocale::$PRIMARY_LANGUAGE
-            ? LatinUtils::LATIN_DAYOFTHEWEEK[(int) $date->format('w')] . ' hebdomadæ in Authentica'
+        return $this->isLatin()
+            ? $this->latinWeekday($date) . ' hebdomadæ in Authentica'
             : $this->italianWeekday($date, $ctx) . ' della Settimana autentica';
     }
 
@@ -975,8 +972,8 @@ final class AmbrosianTemporale implements TemporaleEngine
      */
     private function easterWeekdayName(DateTime $date, int $week, TemporaleContext $ctx): string
     {
-        if (LitLocale::LATIN_PRIMARY_LANGUAGE === LitLocale::$PRIMARY_LANGUAGE) {
-            return LatinUtils::LATIN_DAYOFTHEWEEK[(int) $date->format('w')] . ' post Dominicam ' . LatinUtils::romanNumeral($week) . ' Paschæ';
+        if ($this->isLatin()) {
+            return $this->latinWeekday($date) . ' post Dominicam ' . LatinUtils::romanNumeral($week) . ' Paschæ';
         }
         if (6 === $week && (int) $date->format('w') >= 5) {
             return $this->italianWeekday($date, $ctx) . ' dopo l’Ascensione';

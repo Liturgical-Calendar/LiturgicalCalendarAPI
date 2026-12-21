@@ -8,7 +8,6 @@ use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEvent;
 use LiturgicalCalendar\Api\Models\Calendar\Temporale\AmbrosianTemporale;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -19,7 +18,6 @@ use PHPUnit\Framework\TestCase;
  * from source data (the proper temporale, the sanctorale) are not compared here: for those the Missal wins (#1221).
  */
 #[CoversClass(AmbrosianTemporale::class)]
-#[Group('slow')]
 final class AmbrosianOrdoNamesTest extends TestCase
 {
     use AmbrosianTemporaleHarnessTrait;
@@ -62,7 +60,7 @@ final class AmbrosianOrdoNamesTest extends TestCase
         '/^[IVX]+ Domenica di (Avvento|Quaresima|Pasqua)$/u',
         '/^Domenica (dell’Incarnazione|delle Palme|di Pasqua|di Pentecoste|dopo l’Ascensione|in albis depositis|all’inizio di Quaresima|di inizio Quaresima)$/u',
         '/^Domenica (della Samaritana|di Abramo|del cieco|di Lazzaro|della [Dd]ivina [Cc]lemenza|del [Pp]erdono)$/u',
-        '/^(Ottava del Natale del Signore|Epifania del Signore|Ascensione del Signore|Messa domenicale prenatalizia)$/u',
+        '/^(Ottava del Natale del Signore|Epifania del Signore|Ascensione del Signore)$/u',
         '/^(' . self::WEEKDAY . ' in albis( depositis)?|[IVX]+ Giorno dell’Ottava di Pasqua)$/u',
         '/^(Giovedì|Venerdì|Sabato) della Settimana autentica$/u',
     ];
@@ -86,6 +84,8 @@ final class AmbrosianOrdoNamesTest extends TestCase
         '/^' . self::WEEKDAY . ' prima della Dedicazione$/u'                                         => '2021–2022 only',
         // A Sunday from 29 to 31 December: the engine places no event on it yet (#1238).
         '/^Domenica nell’Ottava del Natale del Signore$/u'                                           => 'Sunday within the Christmas octave',
+        // 24 December on a Sunday: the engine places no event on it but the Christmas vigil (#1238).
+        '/^Messa domenicale prenatalizia$/u'                                                         => '24 December on a Sunday',
         // 24 December: the ordo heads the morning Mass, not the day.
         '/^Messa feriale al mattino$/u'                                                              => '24 December morning Mass',
     ];

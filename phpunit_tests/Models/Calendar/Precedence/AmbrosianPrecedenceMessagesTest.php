@@ -70,7 +70,8 @@ final class AmbrosianPrecedenceMessagesTest extends TestCase
         $roch = array_values(array_filter($messages, static fn (string $m): bool => str_contains($m, 'S. Rocco')));
         self::assertCount(1, $roch, 'Expected one message about St Roch in 2025: ' . implode("\n", $messages));
         self::assertStringContainsString("'S. Rocco'", $roch[0]);
-        self::assertStringContainsString('16 agosto', $roch[0]);
+        // With the year: an Ambrosian calendar is a liturgical year by default and spans two civil years.
+        self::assertStringContainsString('16 agosto 2025', $roch[0]);
         self::assertStringNotContainsString('StRoch', $roch[0]);
         self::assertStringNotContainsString('2025-08-16', $roch[0]);
     }
@@ -103,7 +104,7 @@ final class AmbrosianPrecedenceMessagesTest extends TestCase
         self::assertCount(1, $messages);
         self::assertStringContainsString("'Memoria al 100%s %1\$s'", $messages[0]);
         self::assertStringContainsString("'Sant’Ambrogio e sant'Agostino'", $messages[0]);
-        self::assertStringContainsString('20 luglio', $messages[0]);
+        self::assertStringContainsString('20 luglio 2026', $messages[0]);
     }
 
     public function testLoopCapGoesToTheLogNotTheResponse(): void

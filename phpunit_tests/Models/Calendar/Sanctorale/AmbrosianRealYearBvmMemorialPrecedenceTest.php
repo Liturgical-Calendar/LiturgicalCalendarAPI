@@ -116,7 +116,7 @@ final class AmbrosianRealYearBvmMemorialPrecedenceTest extends TestCase
             static fn (string $message): bool => str_contains($message, "'$saint->name'") && str_contains($message, 'suppressed')
         ));
         self::assertCount(1, $suppressionMessages, "Expected exactly one suppression message naming $saintKey ($date)");
-        $localizedDate = ( new LocaleDateFormatter('it_IT') )->formatLocalizedDate(DateTime::fromFormat(( new \DateTimeImmutable($date) )->format('j-n-Y')));
+        $localizedDate = ( new LocaleDateFormatter('it_IT') )->formatLocalizedDate(DateTime::fromFormat(( new \DateTimeImmutable($date) )->format('j-n-Y'))) . ' ' . substr($date, 0, 4);
         self::assertSame(
             "'$saint->name' is suppressed by the higher-precedence '$bvm->name' on $localizedDate.",
             $suppressionMessages[0],
