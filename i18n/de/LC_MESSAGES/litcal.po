@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 00:39+0100\n"
+"POT-Creation-Date: 2026-12-21 00:21+0000\n"
 "PO-Revision-Date: 2026-12-20 15:36+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: German <https://translate.johnromanodorazio.com/projects/"
@@ -653,71 +653,71 @@ msgid "After Pentecost"
 msgstr "Nach Pfingsten"
 
 #. translators: %s is a day number (17, 18, etc.) - for Advent weekdays Dec 17-24
-#: src/FerialEventNameGenerator.php:312
+#: src/FerialEventNameGenerator.php:265
 #, php-format
 msgid "December %s"
 msgstr "Dezember %s"
 
 #. translators: %s is an ordinal number (1st, 2nd, 3rd)
 #. translators: %s is an ordinal number (first, second...)
-#: src/FerialEventNameGenerator.php:328 src/Handlers/CalendarHandler.php:2980
+#: src/FerialEventNameGenerator.php:277 src/Handlers/CalendarHandler.php:2980
 #, php-format
 msgid "of the %s Week of Advent"
 msgstr "der %s Woche des Advents"
 
 #. translators: %s is an ordinal number (2nd, 3rd, etc.) - Day of Christmas Octave
 #. translators: %s is an ordinal number (first, second...)
-#: src/FerialEventNameGenerator.php:347 src/Handlers/CalendarHandler.php:3038
+#: src/FerialEventNameGenerator.php:294 src/Handlers/CalendarHandler.php:3038
 #, php-format
 msgid "%s Day of the Octave of Christmas"
 msgstr "%s Tag der Oktav von Weihnachten"
 
 #. translators: %s is a day number (2, 3, etc.) - for Christmas weekdays Jan 2-6
 #. translators: %s is a day number (7, 8, etc.) - for days after Epiphany
-#: src/FerialEventNameGenerator.php:364 src/FerialEventNameGenerator.php:398
+#: src/FerialEventNameGenerator.php:311 src/FerialEventNameGenerator.php:341
 #, php-format
 msgid "January %s"
 msgstr "Januar %s"
 
 #. translators: %s is a day of the week - for days after Epiphany
-#: src/FerialEventNameGenerator.php:381
+#: src/FerialEventNameGenerator.php:324
 #, php-format
 msgid "%s after Epiphany"
 msgstr "%s nach Epiphanie"
 
 #. translators: Day after Ash Wednesday pattern
-#: src/FerialEventNameGenerator.php:413 src/Handlers/CalendarHandler.php:3144
+#: src/FerialEventNameGenerator.php:352 src/Handlers/CalendarHandler.php:3144
 msgid "after Ash Wednesday"
 msgstr "nach Aschermittwoch"
 
 #. translators: %s is an ordinal number (1st, 2nd, 3rd)
 #. translators: %s is an ordinal number (first, second...)
-#: src/FerialEventNameGenerator.php:430 src/Handlers/CalendarHandler.php:3123
+#: src/FerialEventNameGenerator.php:365 src/Handlers/CalendarHandler.php:3123
 #, php-format
 msgid "of the %s Week of Lent"
 msgstr "der %s Woche der Fastenzeit"
 
 #. translators: %s is a day of the week - Easter Octave pattern
-#: src/FerialEventNameGenerator.php:447
+#: src/FerialEventNameGenerator.php:378
 #, php-format
 msgid "%s within the Octave of Easter"
 msgstr "%s der Osteroktav"
 
 #. translators: %s is an ordinal number (2nd, 3rd, etc.)
-#: src/FerialEventNameGenerator.php:463 src/Handlers/CalendarHandler.php:4253
+#: src/FerialEventNameGenerator.php:390 src/Handlers/CalendarHandler.php:4253
 #, php-format
 msgid "of the %s Week of Easter"
 msgstr "der %s Woche der Osterzeit"
 
 #. translators: %s is an ordinal number (1st, 2nd, etc.)
-#: src/FerialEventNameGenerator.php:481 src/Handlers/CalendarHandler.php:4329
+#: src/FerialEventNameGenerator.php:403 src/Handlers/CalendarHandler.php:4329
 #: src/Handlers/CalendarHandler.php:4377
 #, php-format
 msgid "of the %s Week of Ordinary Time"
 msgstr "der %s Woche der gewöhnlichen Zeit"
 
 #. translators: %s is a day of the week - Holy Week pattern
-#: src/FerialEventNameGenerator.php:498
+#: src/FerialEventNameGenerator.php:416
 #, php-format
 msgid "%s of Holy Week"
 msgstr "%s der Karwoche"
