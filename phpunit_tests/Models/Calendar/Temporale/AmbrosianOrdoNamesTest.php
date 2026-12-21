@@ -141,7 +141,7 @@ final class AmbrosianOrdoNamesTest extends TestCase
         $title = str_replace('di avvento', 'di Avvento', $title);
         $title = (string) preg_replace('/[Mm]artirio di san Giovanni il [Pp]recursore/u', 'Martirio di san Giovanni il Precursore', $title);
         $title = (string) preg_replace('/ ([IVX]+) domenica /u', ' $1 Domenica ', $title);
-        $title = (string) preg_replace('/settimana [Aa]utentica/u', 'Settimana autentica', $title);
+        $title = (string) preg_replace('/[Ss]ettimana [Aa]utentica/u', 'Settimana autentica', $title);
         $title = str_replace('in Albis', 'in albis', $title);
         $title = (string) preg_replace('/ [Ff]eria prenatalizia [“«]dell’Accolto[”»]/u', ' Feria prenatalizia «dell’Accolto»', $title);
         $title = str_replace('feria dopo l’Epifania', 'Feria dopo l’Epifania', $title);
@@ -249,7 +249,7 @@ final class AmbrosianOrdoNamesTest extends TestCase
         $unclassified = [];
         foreach (self::fixture() as $row) {
             $title = self::normalise($row['date'], $row['title']);
-            if (1 !== preg_match('/settimana|Domenica|Feria|Giorno|albis|Ottava/u', $title)) {
+            if (1 !== preg_match('/[Ss]ettimana|Domenica|Feria|Giorno|albis|Ottava/u', $title)) {
                 continue;
             }
             if (null !== self::familyOf($title) || self::isExcluded($row['date'], $title)) {

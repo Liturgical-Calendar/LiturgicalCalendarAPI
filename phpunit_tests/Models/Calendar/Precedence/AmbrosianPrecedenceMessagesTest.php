@@ -8,6 +8,8 @@ use LiturgicalCalendar\Api\Enum\LitGrade;
 use LiturgicalCalendar\Api\Enum\LitSeason;
 use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEventCollection;
 use LiturgicalCalendar\Api\Models\Calendar\Precedence\AmbrosianPrecedenceResolver;
+use LiturgicalCalendar\Api\Models\Calendar\Precedence\PrecedenceContext;
+use LiturgicalCalendar\Api\LocaleDateFormatter;
 use LiturgicalCalendar\Api\Params\CalendarParams;
 use LiturgicalCalendar\Api\Enum\Rite;
 use LiturgicalCalendar\Tests\Models\Calendar\Sanctorale\AmbrosianRealYearHarnessTrait;
@@ -83,7 +85,8 @@ final class AmbrosianPrecedenceMessagesTest extends TestCase
         $params->setRite(Rite::AMBROSIAN);
         $cal      = new LiturgicalEventCollection($params);
         $messages = [];
-        $ctx      = $this->buildContextFor($cal, 2026, $messages);
+        // An Italian formatter of its own: the harness reads the process locale, which only an earlier test sets.
+        $ctx = new PrecedenceContext($cal, $params, new LocaleDateFormatter('it_IT'), $messages);
 
         $winner       = $this->makeEvent([
             'key'       => 'SomeSaintSolemnity',
