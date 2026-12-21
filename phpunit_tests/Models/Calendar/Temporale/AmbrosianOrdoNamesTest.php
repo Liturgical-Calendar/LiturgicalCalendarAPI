@@ -37,7 +37,7 @@ final class AmbrosianOrdoNamesTest extends TestCase
         'advent-weekdays'          => '/^' . self::WEEKDAY . ' della [IVX]+ settimana di Avvento$/u',
         'prenatal-ferie'           => '/^[IVX]+ Feria prenatalizia «dell’Accolto»$/u',
         'christmas-time'           => '/^([IVX]+ Giorno dell’Ottava del Natale del Signore|' . self::WEEKDAY . ' del tempo di Natale|'
-            . 'Domenica (nell|dopo l)’Ottava del Natale del Signore|[IVX]+ Feria dopo l’Epifania|' . self::WEEKDAY . ' dopo l’Epifania)$/u',
+            . 'Domenica dopo il Natale del Signore|[IVX]+ Feria dopo l’Epifania|' . self::WEEKDAY . ' dopo l’Epifania)$/u',
         'after-epiphany-weekdays'  => '/^' . self::WEEKDAY . ' della settimana (della [IVX]+|della penultima|dell’ultima) Domenica dopo l’Epifania$/u',
         'sundays-after-epiphany'   => '/^([IVX]+|Penultima|Ultima) Domenica dopo l’Epifania$/u',
         'lent-weekdays'            => '/^' . self::WEEKDAY . ' della [IVX]+ settimana di Quaresima$/u',
@@ -61,6 +61,9 @@ final class AmbrosianOrdoNamesTest extends TestCase
     private const array FAMILIES_DONE = [
         'advent-weekdays',
         'prenatal-ferie',
+        'christmas-time',
+        'after-epiphany-weekdays',
+        'sundays-after-epiphany',
     ];
 
     /**
@@ -73,7 +76,7 @@ final class AmbrosianOrdoNamesTest extends TestCase
         '/^[IVX]+ Domenica di (Avvento|Quaresima|Pasqua)$/u',
         '/^Domenica (dell’Incarnazione|delle Palme|di Pasqua|di Pentecoste|dopo l’Ascensione|in albis depositis|all’inizio di Quaresima|di inizio Quaresima)$/u',
         '/^Domenica (della Samaritana|di Abramo|del cieco|di Lazzaro|della [Dd]ivina [Cc]lemenza|del [Pp]erdono)$/u',
-        '/^(Ottava del Natale del Signore|Epifania del Signore|Ascensione del Signore|Messa domenicale prenatalizia|Domenica dopo il Natale del Signore)$/u',
+        '/^(Ottava del Natale del Signore|Epifania del Signore|Ascensione del Signore|Messa domenicale prenatalizia)$/u',
         '/^(' . self::WEEKDAY . ' in albis( depositis)?|[IVX]+ Giorno dell’Ottava di Pasqua)$/u',
         '/^(Giovedì|Venerdì|Sabato) della Settimana autentica$/u',
     ];
@@ -95,9 +98,18 @@ final class AmbrosianOrdoNamesTest extends TestCase
         '/^' . self::WEEKDAY . ' della [IVX]+ settimana dopo la Dedicazione$/u'                      => 'November 2024 only',
         '/^' . self::WEEKDAY . ' dell’ultima settimana dopo l’Epifania$/u'                           => 'February 2024 only',
         '/^' . self::WEEKDAY . ' prima della Dedicazione$/u'                                         => '2021–2022 only',
+        // A Sunday from 29 to 31 December: the engine places no event on it yet. Filed with the octave days (#1221).
+        '/^Domenica nell’Ottava del Natale del Signore$/u'                                           => 'Sunday within the Christmas octave',
         // 24 December: the ordo heads the morning Mass, not the day.
         '/^Messa feriale al mattino$/u'                                                              => '24 December morning Mass',
     ];
+
+    /**
+     * Single days the ordo heads wrongly, by date, each for the reason given.
+     *
+     * @var array<string, string>
+     */
+    private const array EXCLUDED_DATES = ['2023-02-03' => 'a Friday the ordo heads "Mercoledì"'];
 
     /** @var array<int, array<string, list<LiturgicalEvent>>> events of each year, by date */
     private static array $byDate = [];
@@ -127,6 +139,12 @@ final class AmbrosianOrdoNamesTest extends TestCase
         $title = (string) preg_replace('/[Gg]iorno dell’[Oo]ttava (di Natale|del Natale del Signore|del Natale)$/u', 'Giorno dell’Ottava del Natale del Signore', $title);
         $title = str_replace('settimana che precede il Martirio', 'settimana della Domenica che precede il Martirio', $title);
         $title = str_replace('settimana della Dedicazione', 'settimana dopo la Dedicazione', $title);
+        // Until 2025 the Sunday after the octave was "dopo l’Ottava del Natale"; since 2026 "dopo il Natale".
+        $title = str_replace('Domenica dopo l’Ottava del Natale del Signore', 'Domenica dopo il Natale del Signore', $title);
+        // In 2022 the Saturday after Epiphany was numbered with the ferie ("II feria"); since 2023 it is named.
+        if (1 === preg_match('/^[IVX]+ Feria dopo l’Epifania$/u', $title) && '6' === ( new \DateTimeImmutable($date) )->format('w')) {
+            $title = 'Sabato dopo l’Epifania';
+        }
         if ('Feria del tempo di Natale' === $title) {
             // Until 2025 the ordo wrote "Feria"; since then the weekday.
             $weekday = ['Domenica', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato'][(int) ( new \DateTimeImmutable($date) )->format('w')];
@@ -157,8 +175,11 @@ final class AmbrosianOrdoNamesTest extends TestCase
         return null;
     }
 
-    private static function isExcluded(string $title): bool
+    private static function isExcluded(string $date, string $title): bool
     {
+        if (array_key_exists($date, self::EXCLUDED_DATES)) {
+            return true;
+        }
         foreach (array_keys(self::EXCLUDED) as $pattern) {
             if (1 === preg_match($pattern, $title)) {
                 return true;
@@ -196,7 +217,7 @@ final class AmbrosianOrdoNamesTest extends TestCase
         $compared   = 0;
         foreach (self::fixture() as $row) {
             $title = self::normalise($row['date'], $row['title']);
-            if ($family !== self::familyOf($title) || self::isExcluded($title)) {
+            if ($family !== self::familyOf($title) || self::isExcluded($row['date'], $title)) {
                 continue;
             }
             $year   = (int) substr($row['date'], 0, 4);
@@ -226,7 +247,7 @@ final class AmbrosianOrdoNamesTest extends TestCase
             if (1 !== preg_match('/settimana|Domenica|Feria|Giorno|albis|Ottava/u', $title)) {
                 continue;
             }
-            if (null !== self::familyOf($title) || self::isExcluded($title)) {
+            if (null !== self::familyOf($title) || self::isExcluded($row['date'], $title)) {
                 continue;
             }
             foreach (self::FROM_DATA as $pattern) {

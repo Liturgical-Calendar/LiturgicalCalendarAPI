@@ -46,4 +46,31 @@ final class AmbrosianLatinNamesTest extends TestCase
         // 21 December 2025 is a Sunday: Monday 22 is the fifth feria.
         self::assertSame('In feriis ante Nativitatem V', $this->latinName(2025, 'AdventWeekday1222'));
     }
+
+    public function testChristmasTime(): void
+    {
+        // Missale Ambrosianum 1981, p. 107: "DE V DIE INFRA OCTAVAM NATIVITATIS DOMINI"; VI p. 109, VII p. 111.
+        self::assertSame('De V die infra octavam Nativitatis Domini', $this->latinName(2025, 'ChristmasWeekday1229'));
+        self::assertSame('De VII die infra octavam Nativitatis Domini', $this->latinName(2025, 'ChristmasWeekday1231'));
+        // Missale Ambrosianum 1981, p. 115: "DOMINICA II POST NATIVITATEM DOMINI" (5 January 2025).
+        self::assertSame('Dominica II post Nativitatem Domini', $this->latinName(2025, 'ChristmasSundayAfterOctave'));
+        // Missale Ambrosianum 1981, pp. 123-135: "IN FERIIS TEMPORIS NATIVITATIS DOMINI", one formulary for each
+        // weekday from 2 January, before and after Epiphany alike ("IN FERIIS A DIE 2 IANUARII - FERIA II").
+        self::assertSame('Feria V temporis Nativitatis Domini', $this->latinName(2025, 'ChristmasWeekday0102'));
+        self::assertSame('Feria III temporis Nativitatis Domini', $this->latinName(2025, 'ChristmasWeekday0107'));
+        self::assertSame('Sabbato temporis Nativitatis Domini', $this->latinName(2025, 'ChristmasWeekday0111'));
+    }
+
+    public function testAfterEpiphany(): void
+    {
+        // Missale Ambrosianum 1981, index of readings: "Dominica IV post Epiphaniam". In 2026 Baptism is 11 January
+        // (Sunday I) and Lent begins 22 February, so 1 February is Sunday IV, 8 and 15 February the last two.
+        self::assertSame('Dominica IV post Epiphaniam', $this->latinName(2026, 'AfterEpiphany4'));
+        // Derived, provisional until the 2026 editio altera: the Italian "Penultima/Ultima Domenica dopo l’Epifania".
+        self::assertSame('Dominica penultima post Epiphaniam', $this->latinName(2026, 'AfterEpiphany5'));
+        self::assertSame('Dominica ultima post Epiphaniam', $this->latinName(2026, 'AfterEpiphany6'));
+        // Derived: the week named after its Sunday, as the ordo names it ("della settimana della IV Domenica").
+        self::assertSame('Sabbato hebdomadæ Dominicæ IV post Epiphaniam', $this->latinName(2026, 'AfterEpiphanyWeekday5Saturday'));
+        self::assertSame('Feria II hebdomadæ Dominicæ ultimæ post Epiphaniam', $this->latinName(2026, 'AfterEpiphanyWeekday7Monday'));
+    }
 }
