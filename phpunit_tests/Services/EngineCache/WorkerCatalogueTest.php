@@ -87,6 +87,11 @@ final class WorkerCatalogueTest extends TestCase
         sleep(1);
         file_put_contents($it, 'it, edited');
 
+        // A catalogue replaced by a deploy that preserves modification times: only its change time moves on.
+        sleep(1);
+        file_put_contents($la, 'la, edited');
+        touch($la, 2000);
+
         // A .po rewritten in place a second later changes neither a catalogue nor a folder: it must not count.
         sleep(1);
         file_put_contents($po, 'po, edited');
@@ -96,7 +101,22 @@ final class WorkerCatalogueTest extends TestCase
         $newest = WorkerCatalogue::newestCatalogueChange($this->dir . '/i18n');
         self::assertNotNull($newest);
         self::assertGreaterThanOrEqual(max(filemtime($la), filectime($la), filemtime($it), filectime($it)), $newest);
+        self::assertGreaterThanOrEqual(filectime($la), $newest);
         self::assertLessThan(filectime($po), $newest);
+    }
+
+    /**
+     * A catalogue whose modification time is later than every change time (rsync copying a file the build stamped
+     * ahead of this clock) must count by its modification time.
+     */
+    public function testACatalogueModificationTimeCounts(): void
+    {
+        $it = $this->dir . '/i18n/it/LC_MESSAGES/litcal.mo';
+        file_put_contents($it, 'it');
+        touch($it, time() + 3600);
+        clearstatcache();
+
+        self::assertSame(filemtime($it), WorkerCatalogue::newestCatalogueChange($this->dir . '/i18n'));
     }
 
     /**
