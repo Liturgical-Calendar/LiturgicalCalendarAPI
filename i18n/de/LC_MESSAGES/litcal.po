@@ -9,10 +9,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-21 16:16+0000\n"
-"PO-Revision-Date: 2026-12-20 15:36+0000\n"
-"Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
+"PO-Revision-Date: 2026-12-21 17:22+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: German <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/de/>\n"
 "Language: de\n"
@@ -1899,6 +1899,8 @@ msgid ""
 "The Solemnity of the Lord '%1$s' is impeded by the higher-ranking Sunday "
 "'%2$s' on %3$s and is transferred to the following Monday, %4$s."
 msgstr ""
+"Das Hochfest des Herrn '%1$s' wird durch den höher geordneten Sonntag '%2$s' "
+"an %3$s aufgehalten und auf den folgenden Montag verlegt, %4$s."
 
 #. translators: 1: name of a Feast of the Lord, 2: name of the Sunday, 3: date
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:435
@@ -1907,6 +1909,8 @@ msgid ""
 "The Feast of the Lord '%1$s' is impeded by the higher-ranking Sunday '%2$s' "
 "on %3$s and is omitted this year (not transferred)."
 msgstr ""
+"Das Fest des Herrn '%1$s' wird durch den höher geordneten Sonntag '%2$s' an "
+"%3$s aufgehalten und dieses Jahr ausgelassen (nicht verlegt)."
 
 #. translators: 1: name of a Solemnity, 2: name of the Sunday, 3: date, 4: date of the following Monday, 5: date of the preceding Saturday
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:469
@@ -1916,6 +1920,9 @@ msgid ""
 "the following Monday, %4$s, is already occupied by another solemnity, so it "
 "is anticipated to the preceding Saturday, %5$s."
 msgstr ""
+"Das Hochfest '%1$s' wird durch den höher geordneten Sonntag '%2$s' an %3$s; "
+"der folgende Montag, %4$s, ist bereits von einem anderen Hochfest belegt, "
+"deshalb wird es auf den vorausgehenden Samstag vorverlegt, %5$s."
 
 #. translators: 1: name of a Solemnity, 2: name of the Sunday, 3: date, 4: date of the following Monday
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:483
@@ -1924,6 +1931,8 @@ msgid ""
 "The Solemnity '%1$s' is impeded by the higher-ranking Sunday '%2$s' on %3$s "
 "and is transferred to the following Monday, %4$s."
 msgstr ""
+"Das Hochfest '%1$s' wird durch den höher geordneten Sonntag '%2$s' an %3$s "
+"aufgehalten und auf den folgenden Montag verlegt, %4$s."
 
 #. translators: 1: name of a celebration, 2: name of a Lenten feria, 3: date, 4: a number of days
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:524
@@ -1934,6 +1943,12 @@ msgid ""
 "no day free of ranks 1-10 was found within %4$d days to transfer it to, so "
 "it is suppressed as a guard (this should not happen for a real calendar)."
 msgstr ""
+"'%1$s' verhindert die Fasten-Feria '%2$s' am %3$s, aber nach Regel 4 hat "
+"eine Fasten-Feria nur Vorrang vor der Verkündigung oder dem hl. Joseph, also "
+"wird '%1$s' selbst ebenfalls verhindert; innerhalb von %4$d Tagen wurde kein "
+"Tag gefunden, der frei von Rängen 1–10 ist, um ihn dorthin zu verlegen, "
+"daher wird er als Schutzregel unterdrückt (das sollte in einem echten "
+"Kalender nicht passieren)."
 
 #. translators: 1: name of a celebration, 2: name of a Lenten feria, 3: date, 4: date the celebration is transferred to
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:543
@@ -1944,6 +1959,10 @@ msgid ""
 "and '%1$s' is instead transferred, by n. 56, to the first following day free "
 "of ranks 1-10, %4$s."
 msgstr ""
+"'%1$s' verhindert die Fasten-Feria '%2$s' am %3$s; aber nach Regel 4 hat "
+"eine Fasten-Feria nur Vorrang vor der Verkündigung oder dem hl. Joseph: Die "
+"Feria behält ihren Vorrang, und '%1$s' wird stattdessen, gemäß Nr. 56, auf "
+"den ersten folgenden Tag verlegt, der frei von Rängen 1–10 ist, %4$s."
 
 #. translators: 1: name of St Joseph, 2: name of the celebration that impedes it, 3: date, 4: date of the Tuesday after the Easter octave
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:581
@@ -1953,6 +1972,9 @@ msgid ""
 "in traditione symboli and the end of the Settimana autentica; by norm 4 it "
 "is transferred to the Tuesday after the Easter octave, %4$s."
 msgstr ""
+"'%1$s' wird durch das höher geordnete '%2$s' am %3$s verhindert, zwischen "
+"dem Sabato in traditione symboli und dem Ende der Settimana autentica; nach "
+"Regel 4 wird es auf den Dienstag nach der Osteroktav verlegt, %4$s."
 
 #. translators: 1: name of the Annunciation, 2: name of the celebration that impedes it, 3: date, 4: date of the Monday after the Easter octave
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:583
@@ -1962,6 +1984,9 @@ msgid ""
 "in traditione symboli and the end of the Settimana autentica; by norm 4 it "
 "is transferred to the Monday after the Easter octave, %4$s."
 msgstr ""
+"'%1$s' wird durch das höher geordnete '%2$s' am %3$s verhindert, zwischen "
+"dem Sabato in traditione symboli und dem Ende der Settimana autentica; nach "
+"Regel 4 wird es auf den Montag nach der Osteroktav verlegt, %4$s."
 
 #. translators: 1: name of a celebration, 2: name of the celebration that impedes it, 3: date, 4: a number of days
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:616
@@ -1971,6 +1996,10 @@ msgid ""
 "ranks 1-10 was found within %4$d days; it is suppressed as a guard (this "
 "should not happen for a real calendar)."
 msgstr ""
+"'%1$s' wird durch das höher geordnete '%2$s' am %3$s verhindert und "
+"innerhalb von %4$d Tagen wurde kein Tag gefunden, der frei von Rängen 1–10 "
+"ist; daher wird es als Schutzregel unterdrückt (das sollte in einem echten "
+"Kalender nicht passieren)."
 
 #. translators: 1: name of a celebration, 2: name of the celebration that impedes it, 3: date, 4: date the celebration is transferred to
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:634
@@ -1979,12 +2008,15 @@ msgid ""
 "'%1$s' is impeded by the higher-ranking '%2$s' on %3$s and, by n. 56, is "
 "transferred to the first following day free of ranks 1-10, %4$s."
 msgstr ""
+"'%1$s' wird durch das höher geordnete '%2$s' am %3$s verhindert und wird "
+"gemäß Nr. 56 auf den ersten folgenden Tag verlegt, der frei von Rängen 1–10 "
+"ist, %4$s."
 
 #. translators: 1: name of a celebration, 2: name of the celebration that takes precedence over it, 3: date
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:708
-#, fuzzy, php-format
+#, php-format
 msgid "'%1$s' is suppressed by the higher-precedence '%2$s' on %3$s."
-msgstr "'%1$s' wird im Jahr %4$d durch den %2$s '%3$s' ersetzt."
+msgstr "'%1$s' wird durch das höher vorrangige '%2$s' am %3$s unterdrückt."
 
 #. translators: %s is the name of the Second Sunday of Easter; Divine Mercy Sunday as instituted on the day of the canonization of St Faustina Kowalska by Pope John Paul II in the year 2000
 #: src/Models/Calendar/Temporale/RomanTemporale.php:195
