@@ -67,6 +67,13 @@ final class AmbrosianOrdoNamesTest extends TestCase
         'lent-weekdays',
         'holy-week',
         'easter-weekdays',
+        'after-pentecost',
+        'sundays-after-pentecost',
+        'martyrdom',
+        'sundays-after-martyrdom',
+        'dedication',
+        'sundays-after-dedication',
+        'last-week',
     ];
 
     /**
@@ -115,6 +122,13 @@ final class AmbrosianOrdoNamesTest extends TestCase
     private const array EXCLUDED_DATES = [
         '2023-02-03' => 'a Friday the ordo heads "Mercoledì"',
         '2023-05-13' => 'an Easter Saturday the ordo heads "… di Quaresima"',
+        '2021-08-22' => 'Sunday XIII headed "XII"; the week around it is XII before, XIII after',
+        '2021-11-06' => '"dopo Pentecoste" in the weeks after the Dedication; the day before reads "dopo la Dedicazione"',
+        '2022-08-11' => 'headed week "X" between days of week IX',
+        '2022-09-24' => '"dopo Pentecoste" in the weeks after the Martyrdom; the days around read "dopo il martirio"',
+        '2022-09-28' => '"dopo Pentecoste" in the weeks after the Martyrdom; the days around read "dopo il martirio"',
+        '2025-07-30' => 'headed week "VIII" between days of week VII',
+        '2026-08-16' => 'a Sunday carrying the next day\'s title ("Lunedì …"), repeated on 17 August',
     ];
 
     /**
@@ -126,6 +140,8 @@ final class AmbrosianOrdoNamesTest extends TestCase
     private const array FROM_DATA_KEYS = [
         'AshesMonday',
         'SabatoTradSymb',
+        'MaryMotherChurch',
+        'ImmaculateHeart',
     ];
 
     /** @var array<int, array<string, list<LiturgicalEvent>>> events of each year, by date */

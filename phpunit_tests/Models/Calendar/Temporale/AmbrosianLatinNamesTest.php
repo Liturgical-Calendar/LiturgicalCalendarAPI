@@ -69,9 +69,11 @@ final class AmbrosianLatinNamesTest extends TestCase
         // Derived, provisional until the 2026 editio altera: the Italian "Penultima/Ultima Domenica dopo l’Epifania".
         self::assertSame('Dominica penultima post Epiphaniam', $this->latinName(2026, 'AfterEpiphany5'));
         self::assertSame('Dominica ultima post Epiphaniam', $this->latinName(2026, 'AfterEpiphany6'));
-        // Derived: the week named after its Sunday, as the ordo names it ("della settimana della IV Domenica").
-        self::assertSame('Sabbato hebdomadæ Dominicæ IV post Epiphaniam', $this->latinName(2026, 'AfterEpiphanyWeekday5Saturday'));
-        self::assertSame('Feria II hebdomadæ Dominicæ ultimæ post Epiphaniam', $this->latinName(2026, 'AfterEpiphanyWeekday7Monday'));
+        // Derived: the week named after its Sunday, as the ordo names it ("della settimana della IV Domenica"), in the
+        // frame the 1981 Missal uses for the weeks after Easter and Pentecost ("Feria VI post dominicam II post
+        // Pentecosten", Praenotanda; "FERIA II POST DOMINICAM II PASCHÆ", p. 292).
+        self::assertSame('Sabbato post Dominicam IV post Epiphaniam', $this->latinName(2026, 'AfterEpiphanyWeekday5Saturday'));
+        self::assertSame('Feria II post Dominicam ultimam post Epiphaniam', $this->latinName(2026, 'AfterEpiphanyWeekday7Monday'));
     }
 
     public function testLentAndHolyWeek(): void
@@ -91,5 +93,33 @@ final class AmbrosianLatinNamesTest extends TestCase
         self::assertSame('Sabbato post Dominicam V Paschæ', $this->latinName(2025, 'EasterWeekday5Saturday'));
         // The Friday after the Ascension keeps the frame: "FERIA VI POST DOMINICAM VI PASCHÆ" (1981, n. 152).
         self::assertSame('Feria VI post Dominicam VI Paschæ', $this->latinName(2025, 'EasterWeekday6Friday'));
+    }
+
+    public function testAfterPentecost(): void
+    {
+        // 2026: Pentecost 24 May, the Trinity Sunday I, 16 August Sunday XII; 29 August is a Saturday, so 23 August
+        // is the Sunday before the Martyrdom and 30 August Sunday I after it.
+        // Missale Ambrosianum 1981, index of readings: "Dominica XII post Pentecosten".
+        self::assertSame('Dominica XII post Pentecosten', $this->latinName(2026, 'AfterPentecost12'));
+        // Missale Ambrosianum 1981, Praenotanda: "Feria VI post dominicam II post Pentecosten".
+        self::assertSame('Sabbato post Dominicam XII post Pentecosten', $this->latinName(2026, 'AfterPentecostWeekday13Saturday'));
+        // Derived, provisional until the 2026 editio altera: the ordo's "settimana dopo Pentecoste" and "Domenica che
+        // precede il Martirio di san Giovanni il Precursore"; the 1981 index calls the feast "Decollatio".
+        self::assertSame('Feria III post Pentecosten', $this->latinName(2026, 'AfterPentecostWeekday1Tuesday'));
+        self::assertSame('Dominica ante Decollationem', $this->latinName(2026, 'AfterPentecost13'));
+        self::assertSame('Feria IV post Dominicam ante Decollationem', $this->latinName(2026, 'AfterPentecostWeekday14Wednesday'));
+    }
+
+    public function testAfterTheMartyrdomAndTheDedication(): void
+    {
+        // Missale Ambrosianum 1981, index of readings: "Dominica I post Decollationem", "Dominica II post Dedicationem".
+        self::assertSame('Dominica VII post Decollationem', $this->latinName(2026, 'AfterPentecostMartyrdom7'));
+        self::assertSame('Feria II post Dominicam I post Decollationem', $this->latinName(2026, 'AfterPentecostMartyrdomWeekday1Monday'));
+        self::assertSame('Dominica II post Dedicationem', $this->latinName(2024, 'AfterPentecostDedication2'));
+        // 2026: the Dedication 18 October, Advent 15 November. Derived: the ordo's "settimana dopo la Dedicazione" and
+        // "ultima settimana dell’anno liturgico".
+        self::assertSame('Feria III post Dedicationem', $this->latinName(2026, 'AfterPentecostDedicationWeekday1Tuesday'));
+        self::assertSame('Feria II post Dominicam I post Dedicationem', $this->latinName(2026, 'AfterPentecostDedicationWeekday2Monday'));
+        self::assertSame('Feria II hebdomadæ ultimæ anni liturgici', $this->latinName(2026, 'AfterPentecostDedicationWeekday4Monday'));
     }
 }
