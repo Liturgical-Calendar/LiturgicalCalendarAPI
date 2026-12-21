@@ -39,8 +39,8 @@ final class LatinCalendarLabelsTest extends TestCase
         self::assertSame('post Cineres', _('after Ash Wednesday'));
         self::assertSame('Memoria sanctæ Mariæ in sabbato', _('Saturday Memorial of the Blessed Virgin Mary'));
         self::assertSame(
-            'Dominica II in Paschæ seu de divina Misericordia',
-            sprintf(_('%s or Divine Mercy Sunday'), 'Dominica II in Paschæ')
+            'Dominica II Paschæ seu de divina Misericordia',
+            sprintf(_('%s or Divine Mercy Sunday'), 'Dominica II Paschæ')
         );
         self::assertSame('Domini Nostri Iesu Christi Summi et Æterni Sacerdotis', _('Our Lord Jesus Christ, The Eternal High Priest'));
         self::assertSame('ANNUM', _('YEAR'));
