@@ -1693,9 +1693,9 @@ msgid ""
 "property can only express relativity to the liturgical event with key '%2$s' "
 "using keywords %3$s."
 msgstr ""
-"Không thể tạo sự kiện phụng vụ di động '%1$s': thuộc tính `strtotime."
-"relative_time` chỉ có thể diễn đạt sự tương đối so với sự kiện phụng vụ có "
-"khóa '%2$s' bằng cách sử dụng các từ khóa %3$s."
+"Không thể tạo sự kiện phụng vụ di động '%1$s': thuộc tính "
+"`strtotime.relative_time` chỉ có thể diễn đạt sự tương đối so với sự kiện "
+"phụng vụ có khóa '%2$s' bằng cách sử dụng các từ khóa %3$s."
 
 #. translators: Do not translate 'strtotime'! 1. Name of the mobile liturgical event being created, 2. Value of the 'strtotime' property
 #: src/Handlers/CalendarHandler.php:6310

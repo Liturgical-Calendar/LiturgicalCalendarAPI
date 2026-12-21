@@ -868,9 +868,9 @@ msgid ""
 "the liturgical event `%2$s` for the year %3$d, but the Common was already "
 "set to that value. The override had no effect."
 msgstr ""
-"Kalender keuskupan dari %1$s mendeklarasikan penggantian `setProperty:"
-"common` untuk acara liturgi `%2$s` untuk tahun %3$d, tetapi Common sudah "
-"ditetapkan pada nilai tersebut. Penggantian tidak berpengaruh."
+"Kalender keuskupan dari %1$s mendeklarasikan penggantian "
+"`setProperty:common` untuk acara liturgi `%2$s` untuk tahun %3$d, tetapi "
+"Common sudah ditetapkan pada nilai tersebut. Penggantian tidak berpengaruh."
 
 #. translators: 1. Diocese name, 2. Event key, 3. Requested calendar year
 #: src/Handlers/CalendarHandler.php:1976
@@ -1707,9 +1707,9 @@ msgid ""
 "property can only express relativity to the liturgical event with key '%2$s' "
 "using keywords %3$s."
 msgstr ""
-"Tidak dapat membuat acara liturgi bergerak '%1$s': properti `strtotime."
-"relative_time` hanya dapat mengekspresikan relativitas terhadap acara "
-"liturgi dengan kunci '%2$s' menggunakan kata kunci %3$s."
+"Tidak dapat membuat acara liturgi bergerak '%1$s': properti "
+"`strtotime.relative_time` hanya dapat mengekspresikan relativitas terhadap "
+"acara liturgi dengan kunci '%2$s' menggunakan kata kunci %3$s."
 
 #. translators: Do not translate 'strtotime'! 1. Name of the mobile liturgical event being created, 2. Value of the 'strtotime' property
 #: src/Handlers/CalendarHandler.php:6310
