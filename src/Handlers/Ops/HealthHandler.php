@@ -9,8 +9,10 @@ use LiturgicalCalendar\Api\Handlers\AbstractHandler;
 use LiturgicalCalendar\Api\Health;
 use LiturgicalCalendar\Api\Http\Enum\RequestMethod;
 use LiturgicalCalendar\Api\Http\Middleware\RequireKeyMiddleware;
+use LiturgicalCalendar\Api\Router;
 use LiturgicalCalendar\Api\Services\ClientKeys\KeyValueStore;
 use LiturgicalCalendar\Api\Services\ClientKeys\RedisKeyValueStore;
+use LiturgicalCalendar\Api\Services\EngineCache\WorkerCatalogue;
 use LiturgicalCalendar\Api\Services\Jobs\JobsHealth;
 use Nyholm\Psr7\Response;
 use Psr\Http\Message\ResponseInterface;
@@ -102,6 +104,12 @@ final class HealthHandler extends AbstractHandler
             'locale_readiness'        => Health::buildLocaleReadinessStatus(),
             'wider_region_membership' => Health::buildWiderRegionMembershipStatus(),
             'jobs'                    => JobsHealth::build(),
+            // Whether the worker that answered translates with the catalogues on disk: a deploy polls this after it
+            // signals the php-fpm reload (#1227). Never degrades the endpoint: false is every deploy's normal state
+            // until the reload.
+            'translations'            => [
+                'worker_catalogue_current' => WorkerCatalogue::current(Router::$apiFilePath),
+            ],
             'api_keys'                => [
                 'counting'      => self::countingStatus(),
                 'required'      => $required,

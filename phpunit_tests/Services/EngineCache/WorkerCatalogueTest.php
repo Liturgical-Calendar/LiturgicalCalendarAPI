@@ -1,0 +1,119 @@
+<?php
+
+declare(strict_types=1);
+
+namespace LiturgicalCalendar\Tests\Services\EngineCache;
+
+use LiturgicalCalendar\Api\Services\EngineCache\WorkerCatalogue;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\TestCase;
+
+/**
+ * A worker loads each gettext catalogue once and keeps it for its whole life, so a worker that started before the
+ * catalogues on disk last changed may render a calendar with the old ones. Such a worker must not write the engine
+ * cache: the entry would be served by every worker under the new release's key (#1227).
+ */
+#[CoversClass(WorkerCatalogue::class)]
+final class WorkerCatalogueTest extends TestCase
+{
+    private string $dir = '';
+
+    protected function setUp(): void
+    {
+        $this->dir = sys_get_temp_dir() . '/worker-catalogue-' . bin2hex(random_bytes(6));
+        mkdir($this->dir . '/i18n/it/LC_MESSAGES', 0777, true);
+        mkdir($this->dir . '/i18n/la/LC_MESSAGES', 0777, true);
+    }
+
+    protected function tearDown(): void
+    {
+        foreach (['i18n/it/LC_MESSAGES/litcal.mo', 'i18n/la/LC_MESSAGES/litcal.mo', 'i18n/it/LC_MESSAGES/litcal.po', 'self-stat', 'stat'] as $file) {
+            @unlink($this->dir . '/' . $file);
+        }
+        foreach (['i18n/it/LC_MESSAGES', 'i18n/la/LC_MESSAGES', 'i18n/it', 'i18n/la', 'i18n', ''] as $folder) {
+            @rmdir($this->dir . '/' . $folder);
+        }
+    }
+
+    public function testProcessStartIsBootTimePlusTheStartTicks(): void
+    {
+        // The command name may hold spaces and parentheses: fields are counted from after its last ')'.
+        $fields     = array_fill(0, 19, '0');
+        $fields[0]  = 'S';
+        $fields[19] = '12345'; // field 22: start time in clock ticks after boot
+        file_put_contents($this->dir . '/self-stat', '4242 (php-fpm: pool (www) x) ' . implode(' ', $fields) . " 0 0\n");
+        file_put_contents($this->dir . '/stat', "cpu  1 2 3\nbtime 1700000000\nprocesses 9\n");
+
+        self::assertSame(1700000123.45, WorkerCatalogue::processStartTime($this->dir . '/self-stat', $this->dir . '/stat'));
+    }
+
+    public function testProcessStartIsUnknownWithoutProc(): void
+    {
+        self::assertNull(WorkerCatalogue::processStartTime($this->dir . '/missing', $this->dir . '/missing'));
+        file_put_contents($this->dir . '/self-stat', "garbage\n");
+        file_put_contents($this->dir . '/stat', "btime 1700000000\n");
+        self::assertNull(WorkerCatalogue::processStartTime($this->dir . '/self-stat', $this->dir . '/stat'));
+    }
+
+    public function testThisProcessStartedInThePast(): void
+    {
+        if (!is_readable('/proc/self/stat')) {
+            self::markTestSkipped('No /proc on this system.');
+        }
+        $start = WorkerCatalogue::processStartTime();
+        self::assertNotNull($start);
+        self::assertLessThanOrEqual(microtime(true) + 1, $start);
+        self::assertGreaterThan(microtime(true) - 86400 * 365, $start);
+    }
+
+    public function testNewestCatalogueChangeLooksOnlyAtCompiledCatalogues(): void
+    {
+        self::assertNull(WorkerCatalogue::newestCatalogueChange($this->dir . '/i18n'));
+
+        $it = $this->dir . '/i18n/it/LC_MESSAGES/litcal.mo';
+        $la = $this->dir . '/i18n/la/LC_MESSAGES/litcal.mo';
+        $po = $this->dir . '/i18n/it/LC_MESSAGES/litcal.po';
+        file_put_contents($it, 'it');
+        file_put_contents($la, 'la');
+        file_put_contents($po, 'po');
+        touch($it, 1000);
+        touch($la, 2000);
+        touch($po, 3000);
+
+        // The newer of a file's mtime and ctime counts, and the ctime of a file just written is now.
+        $newest = WorkerCatalogue::newestCatalogueChange($this->dir . '/i18n');
+        self::assertNotNull($newest);
+        self::assertGreaterThanOrEqual(2000, $newest);
+        clearstatcache();
+        self::assertSame(max(filemtime($la), filectime($la), filemtime($it), filectime($it)), $newest);
+    }
+
+    public function testAWorkerThatStartedBeforeTheCataloguesChangedMayBeStale(): void
+    {
+        self::assertTrue(WorkerCatalogue::mayBeStale(999.5, 1000));
+        // The change happened at some moment within its second: starting in that same second is not proof enough.
+        self::assertTrue(WorkerCatalogue::mayBeStale(1000.9, 1000));
+        self::assertFalse(WorkerCatalogue::mayBeStale(1001.0, 1000));
+        // Unknown either way: keep caching, as before this check existed.
+        self::assertFalse(WorkerCatalogue::mayBeStale(null, 1000));
+        self::assertFalse(WorkerCatalogue::mayBeStale(1000.0, null));
+    }
+
+    public function testCurrentComparesThisProcessWithTheCataloguesOfTheRoot(): void
+    {
+        if (!is_readable('/proc/self/stat')) {
+            self::markTestSkipped('No /proc on this system.');
+        }
+        $mo = $this->dir . '/i18n/it/LC_MESSAGES/litcal.mo';
+        file_put_contents($mo, 'it');
+
+        // Catalogues written now, after this process started: it may hold the old ones.
+        self::assertFalse(WorkerCatalogue::current($this->dir . '/'));
+        self::assertTrue(WorkerCatalogue::mayBeStaleUnder($this->dir . '/'));
+
+        // No catalogue at all: nothing can be stale.
+        unlink($mo);
+        self::assertTrue(WorkerCatalogue::current($this->dir . '/'));
+        self::assertFalse(WorkerCatalogue::mayBeStaleUnder($this->dir . '/'));
+    }
+}

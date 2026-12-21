@@ -435,6 +435,37 @@ jobs:
             attempt=$((attempt + 1))
           done
 
+      - name: Wait for workers with the new translations
+        if: steps.shape.outputs.skip != 'true'
+        env:
+          BASE: ${{ vars.VPS_APP_BASE_URL }}
+          SUBDIR: ${{ steps.params.outputs.deploy_subdir }}
+        # Until php-fpm has reloaded, a worker may translate with the previous release's catalogues; such a worker
+        # serves calendars but no longer caches them (#1227). /health says which kind answered. Several current
+        # answers in a row mean the reload has replaced the workers. A reload that never comes leaves stale
+        # translations in every response, so it fails the deploy rather than passing in silence.
+        run: |
+          set -euo pipefail
+          needed=5
+          streak=0
+          for attempt in $(seq 1 30); do
+            current=$(curl -sS --max-time 10 "${BASE%/}/${SUBDIR}/health" | jq -r '.translations.worker_catalogue_current' 2>/dev/null || echo error)
+            case "${current}" in
+              true) streak=$((streak + 1)) ;;
+              null)
+                echo "::warning::/health cannot tell which catalogues its workers hold (no /proc); not waiting for the reload"
+                exit 0 ;;
+              *) streak=0 ;;
+            esac
+            if [ "${streak}" -ge "${needed}" ]; then
+              echo "Workers translate with the new catalogues (attempt ${attempt})."
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "::error::After 30 tries, workers still answer with the previous release's catalogues: the php-fpm reload did not happen (check litcal-fpm-reload.path on the server)."
+          exit 1
+
       - name: Post-deploy health check
         if: steps.shape.outputs.skip != 'true'
         env:

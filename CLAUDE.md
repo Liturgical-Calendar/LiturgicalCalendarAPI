@@ -674,6 +674,9 @@ What the key still does not cover, so keep these in mind when comparing calendar
 
 - **A `vendor/` that differs from `composer.lock`** (a symlinked or hand-edited vendor).
 - **The cache path is relative to the process working directory**, so running from a different cwd silently changes which cache is consulted.
+- **The catalogues a worker has loaded.** glibc reads each `.mo` once per process, so during a deploy an old worker runs the new code with the old
+  catalogue. The key cannot see that, so the write is guarded instead: a worker that started before the newest `.mo` changed does not write the cache
+  (`WorkerCatalogue::mayBeStaleUnder()`, #1227), and `/health` reports `translations.worker_catalogue_current` for the deploy to wait on.
 
 `public/index.php` and environment variables are deliberately left out: neither may change calendar output. `/easter` caches in the `easter/` folder of
 the same versioned directory (`EasterHandler::cacheDir()`), so it is keyed and pruned with the calendars; the calendar itself does not read that cache,
