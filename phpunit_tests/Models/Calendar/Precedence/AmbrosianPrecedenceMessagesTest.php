@@ -54,7 +54,9 @@ final class AmbrosianPrecedenceMessagesTest extends TestCase
         self::assertCount(11, $frames, 'Expected the eleven liturgical frames, got: ' . implode(' | ', array_keys($frames)));
         foreach ($frames as $msgid => $comment) {
             self::assertStringContainsString('translators:', $comment, "No translators' comment for: {$msgid}");
-            self::assertSame(0, preg_match('/%(?!\d+\$)[sd]/', $msgid), "Unnumbered placeholder in: {$msgid}");
+            // Every conversion, whatever its flags, width or precision, needs a position a translation can reorder; a
+            // literal "%%" is not a conversion.
+            self::assertSame(0, preg_match('/%(?!\d+\$)/', str_replace('%%', '', $msgid)), "Unnumbered placeholder in: {$msgid}");
             self::assertSame(0, preg_match('/\(%\d+\$s\)/', $msgid), "An event key in parentheses in: {$msgid}");
         }
 

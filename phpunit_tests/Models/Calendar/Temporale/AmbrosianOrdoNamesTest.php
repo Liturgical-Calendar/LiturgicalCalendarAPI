@@ -27,6 +27,13 @@ final class AmbrosianOrdoNamesTest extends TestCase
     private const string WEEKDAY = '(Lunedì|Martedì|Mercoledì|Giovedì|Venerdì|Sabato)';
 
     /**
+     * What makes a title look like a temporal day: it opens with a weekday or a number, or names a week, a season or a
+     * feast of the temporale. A title that looks like one must be classified, so a wrong composed name cannot hide.
+     */
+    private const string TEMPORAL_LOOKING = '/^(Lunedì|Martedì|Mercoledì|Giovedì|Venerdì|Sabato|Domenica|[IVX]+ )|[Ss]ettimana|[Ff]eria'
+        . '|Giorno|[Aa]lbis|Ottava|Avvento|Natale|Epifania|Quaresima|Pasqua|Ascensione|Pentecoste|Dedicazione|Martirio/u';
+
+    /**
      * Each family of names the engine composes, as the regular expression its (normalised) ordo title matches.
      *
      * @var array<string, string>
@@ -61,6 +68,8 @@ final class AmbrosianOrdoNamesTest extends TestCase
         '/^Domenica (dell’Incarnazione|delle Palme|di Pasqua|di Pentecoste|dopo l’Ascensione|in albis depositis|all’inizio di Quaresima|di inizio Quaresima)$/u',
         '/^Domenica (della Samaritana|di Abramo|del cieco|di Lazzaro|della [Dd]ivina [Cc]lemenza|del [Pp]erdono)$/u',
         '/^(Ottava del Natale del Signore|Epifania del Signore|Ascensione del Signore)$/u',
+        '/^(Natale del Signore|Veglia Pasquale|Pentecoste|Martirio di san Giovanni il Precursore)$/u',
+        '/^Dedicazione (del Duomo di Milano|della Basilica romana lateranense)(, [Cc]hiesa madre di tutti i fedeli ambrosiani)?$/u',
         '/^(' . self::WEEKDAY . ' in albis( depositis)?|[IVX]+ Giorno dell’Ottava di Pasqua)$/u',
         '/^(Giovedì|Venerdì|Sabato) della Settimana autentica$/u',
     ];
@@ -104,6 +113,7 @@ final class AmbrosianOrdoNamesTest extends TestCase
         '2022-09-24' => '"dopo Pentecoste" in the weeks after the Martyrdom; the days around read "dopo il martirio"',
         '2022-09-28' => '"dopo Pentecoste" in the weeks after the Martyrdom; the days around read "dopo il martirio"',
         '2025-07-30' => 'headed week "VIII" between days of week VII',
+        '2022-06-02' => 'a title cut short ("Giovedì della VII"), with no week name to compare',
         '2026-08-16' => 'a Sunday carrying the next day\'s title ("Lunedì …"), repeated on 17 August',
     ];
 
@@ -249,7 +259,7 @@ final class AmbrosianOrdoNamesTest extends TestCase
         $unclassified = [];
         foreach (self::fixture() as $row) {
             $title = self::normalise($row['date'], $row['title']);
-            if (1 !== preg_match('/[Ss]ettimana|Domenica|Feria|Giorno|albis|Ottava/u', $title)) {
+            if (1 !== preg_match(self::TEMPORAL_LOOKING, $title)) {
                 continue;
             }
             if (null !== self::familyOf($title) || self::isExcluded($row['date'], $title)) {
