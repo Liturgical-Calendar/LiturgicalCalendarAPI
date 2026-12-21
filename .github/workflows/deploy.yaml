@@ -405,10 +405,13 @@ jobs:
           # The chrooted deploy user can't reload php-fpm, so drop a sentinel:
           # a root-side systemd path-watcher on the VPS (litcal-fpm-reload.path)
           # detects tmp/restart.txt, gracefully reloads php-fpm, and removes it.
-          # The sleep comes first: the workers the reload starts must begin after the second in which rsync last wrote
-          # a catalogue, or /health counts them as possibly stale (it cannot tell which side of that second they
-          # loaded on) and the next step would wait for nothing (#1227).
-          remote_cmd=$(printf 'sleep 2 && mkdir -p %q && touch %q' \
+          # Wait first: the workers the reload starts must begin after the second in which rsync last wrote a
+          # catalogue, or /health counts them as possibly stale (it cannot tell which side of that second they loaded
+          # on) and the next step would wait for nothing (#1227). The wait runs here, on the runner: the deploy user's
+          # chrooted shell has mkdir and touch but no sleep. Elapsed time is the same on both machines, so clock skew
+          # does not matter.
+          sleep 2
+          remote_cmd=$(printf 'mkdir -p %q && touch %q' \
             "${DEPLOY_PATH}/tmp" \
             "${DEPLOY_PATH}/tmp/restart.txt")
           # Same 3-attempt 10s/20s backoff as the mkdir/rsync hops above — this
