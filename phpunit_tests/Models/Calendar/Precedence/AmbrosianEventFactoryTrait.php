@@ -30,8 +30,9 @@ trait AmbrosianEventFactoryTrait
      */
     private function makeEvent(array $opts = []): LiturgicalEvent
     {
+        // Named after its key, so that messages, which show names and not keys, still identify the event.
         $event = new LiturgicalEvent(
-            'Test Event',
+            $opts['key'] ?? 'TestEvent',
             new DateTime(( $opts['date'] ?? '2026-07-20' ) . 'T00:00:00+00:00'),
             grade: $opts['grade'] ?? LitGrade::WEEKDAY
         );
