@@ -2,7 +2,7 @@
     "litcal": [
         {
             "event_key": "Advent1_vigil",
-            "name": "Dominica Prima Adventus Missa in Vigilia",
+            "name": "Dominica I Adventus Missa in Vigilia",
             "color": [
                 "purple"
             ],
@@ -34,7 +34,7 @@
         },
         {
             "event_key": "Advent1",
-            "name": "Dominica Prima Adventus",
+            "name": "Dominica I Adventus",
             "color": [
                 "purple"
             ],
@@ -308,7 +308,7 @@
         },
         {
             "event_key": "Advent2_vigil",
-            "name": "Dominica Secunda Adventus Missa in Vigilia",
+            "name": "Dominica II Adventus Missa in Vigilia",
             "color": [
                 "purple"
             ],
@@ -340,7 +340,7 @@
         },
         {
             "event_key": "Advent2",
-            "name": "Dominica Secunda Adventus",
+            "name": "Dominica II Adventus",
             "color": [
                 "purple"
             ],
@@ -622,7 +622,7 @@
         },
         {
             "event_key": "Advent3_vigil",
-            "name": "Dominica Tertia Adventus (Gaudete) Missa in Vigilia",
+            "name": "Dominica III Adventus Missa in Vigilia",
             "color": [
                 "rose",
                 "purple"
@@ -656,7 +656,7 @@
         },
         {
             "event_key": "Advent3",
-            "name": "Dominica Tertia Adventus (Gaudete)",
+            "name": "Dominica III Adventus",
             "color": [
                 "rose",
                 "purple"
@@ -897,7 +897,7 @@
         },
         {
             "event_key": "Advent4_vigil",
-            "name": "Dominica Quarta Adventus Missa in Vigilia",
+            "name": "Dominica IV Adventus Missa in Vigilia",
             "color": [
                 "purple"
             ],
@@ -929,7 +929,7 @@
         },
         {
             "event_key": "Advent4",
-            "name": "Dominica Quarta Adventus",
+            "name": "Dominica IV Adventus",
             "color": [
                 "purple"
             ],
@@ -1210,7 +1210,7 @@
         },
         {
             "event_key": "HolyFamily_vigil",
-            "name": "S. Familiæ Iesu, Mariæ et Joseph Missa in Vigilia",
+            "name": "S. Familiæ Iesu, Mariæ et Ioseph Missa in Vigilia",
             "color": [
                 "white"
             ],
@@ -1242,7 +1242,7 @@
         },
         {
             "event_key": "HolyFamily",
-            "name": "S. Familiæ Iesu, Mariæ et Joseph",
+            "name": "S. Familiæ Iesu, Mariæ et Ioseph",
             "color": [
                 "white"
             ],
@@ -1364,7 +1364,7 @@
         },
         {
             "event_key": "MaryMotherOfGod_vigil",
-            "name": "SOLLEMNITAS SANCTÆ DEI GENITRICIS MARIÆ Missa in Vigilia",
+            "name": "Sollemnitas Sanctæ Dei Genetricis Mariæ Missa in Vigilia",
             "color": [
                 "white"
             ],
@@ -1396,7 +1396,7 @@
         },
         {
             "event_key": "MaryMotherOfGod",
-            "name": "SOLLEMNITAS SANCTÆ DEI GENITRICIS MARIÆ",
+            "name": "Sollemnitas Sanctæ Dei Genetricis Mariæ",
             "color": [
                 "white"
             ],
@@ -1518,7 +1518,7 @@
         },
         {
             "event_key": "Christmas2_vigil",
-            "name": "Dominica II Post Nativitatem Missa in Vigilia",
+            "name": "Dominica II post Nativitatem Missa in Vigilia",
             "color": [
                 "white"
             ],
@@ -1549,7 +1549,7 @@
         },
         {
             "event_key": "Christmas2",
-            "name": "Dominica II Post Nativitatem",
+            "name": "Dominica II post Nativitatem",
             "color": [
                 "white"
             ],
@@ -1790,7 +1790,7 @@
         },
         {
             "event_key": "BaptismLord_vigil",
-            "name": "In Festo Baptismatis Domini Missa in Vigilia",
+            "name": "In Baptismate Domini Missa in Vigilia",
             "color": [
                 "white"
             ],
@@ -1822,7 +1822,7 @@
         },
         {
             "event_key": "BaptismLord",
-            "name": "In Festo Baptismatis Domini",
+            "name": "In Baptismate Domini",
             "color": [
                 "white"
             ],
@@ -2099,7 +2099,7 @@
         },
         {
             "event_key": "OrdSunday2_vigil",
-            "name": "Dominica II «Per Annum» Missa in Vigilia",
+            "name": "Dominica II “per annum” Missa in Vigilia",
             "color": [
                 "green"
             ],
@@ -2131,7 +2131,7 @@
         },
         {
             "event_key": "OrdSunday2",
-            "name": "Dominica II «Per Annum»",
+            "name": "Dominica II “per annum”",
             "color": [
                 "green"
             ],
@@ -2447,7 +2447,7 @@
         },
         {
             "event_key": "OrdSunday3_vigil",
-            "name": "Dominica III «Per Annum» Missa in Vigilia",
+            "name": "Dominica III “per annum” Missa in Vigilia",
             "color": [
                 "green"
             ],
@@ -2479,7 +2479,7 @@
         },
         {
             "event_key": "OrdSunday3",
-            "name": "Dominica III «Per Annum»",
+            "name": "Dominica III “per annum”",
             "color": [
                 "green"
             ],
@@ -3139,7 +3139,7 @@
         },
         {
             "event_key": "OrdSunday5_vigil",
-            "name": "Dominica V «Per Annum» Missa in Vigilia",
+            "name": "Dominica V “per annum” Missa in Vigilia",
             "color": [
                 "green"
             ],
@@ -3171,7 +3171,7 @@
         },
         {
             "event_key": "OrdSunday5",
-            "name": "Dominica V «Per Annum»",
+            "name": "Dominica V “per annum”",
             "color": [
                 "green"
             ],
@@ -4906,7 +4906,7 @@
         },
         {
             "event_key": "PalmSun_vigil",
-            "name": "Dominica in Palmis Missa in Vigilia",
+            "name": "Dominica in Palmis de Passione Domini Missa in Vigilia",
             "color": [
                 "red"
             ],
@@ -4938,7 +4938,7 @@
         },
         {
             "event_key": "PalmSun",
-            "name": "Dominica in Palmis",
+            "name": "Dominica in Palmis de Passione Domini",
             "color": [
                 "red"
             ],
@@ -5096,7 +5096,7 @@
         },
         {
             "event_key": "HolyThurs",
-            "name": "Feria V Hebdomadæ Sanctæ",
+            "name": "Feria V in Cena Domini",
             "color": [
                 "white"
             ],
@@ -5154,7 +5154,7 @@
         },
         {
             "event_key": "EasterVigil",
-            "name": "Vigilia Paschalis",
+            "name": "Vigilia paschalis in nocte sancta",
             "color": [
                 "white"
             ],
@@ -5386,7 +5386,7 @@
         },
         {
             "event_key": "Easter2_vigil",
-            "name": "Dominica II in Paschæ Missa in Vigilia",
+            "name": "Dominica II Paschæ Missa in Vigilia",
             "color": [
                 "white"
             ],
@@ -5418,7 +5418,7 @@
         },
         {
             "event_key": "Easter2",
-            "name": "Dominica II in Paschæ",
+            "name": "Dominica II Paschæ",
             "color": [
                 "white"
             ],
@@ -5635,7 +5635,7 @@
         },
         {
             "event_key": "Easter3_vigil",
-            "name": "Dominica III in Paschæ Missa in Vigilia",
+            "name": "Dominica III Paschæ Missa in Vigilia",
             "color": [
                 "white"
             ],
@@ -5667,7 +5667,7 @@
         },
         {
             "event_key": "Easter3",
-            "name": "Dominica III in Paschæ",
+            "name": "Dominica III Paschæ",
             "color": [
                 "white"
             ],
@@ -5874,7 +5874,7 @@
         },
         {
             "event_key": "Easter4_vigil",
-            "name": "Dominica IV in Paschæ Missa in Vigilia",
+            "name": "Dominica IV Paschæ Missa in Vigilia",
             "color": [
                 "white"
             ],
@@ -5906,7 +5906,7 @@
         },
         {
             "event_key": "Easter4",
-            "name": "Dominica IV in Paschæ",
+            "name": "Dominica IV Paschæ",
             "color": [
                 "white"
             ],
@@ -6212,7 +6212,7 @@
         },
         {
             "event_key": "Easter5_vigil",
-            "name": "Dominica V in Paschæ Missa in Vigilia",
+            "name": "Dominica V Paschæ Missa in Vigilia",
             "color": [
                 "white"
             ],
@@ -6244,7 +6244,7 @@
         },
         {
             "event_key": "Easter5",
-            "name": "Dominica V in Paschæ",
+            "name": "Dominica V Paschæ",
             "color": [
                 "white"
             ],
@@ -6553,7 +6553,7 @@
         },
         {
             "event_key": "Easter6_vigil",
-            "name": "Dominica VI in Paschæ Missa in Vigilia",
+            "name": "Dominica VI Paschæ Missa in Vigilia",
             "color": [
                 "white"
             ],
@@ -6585,7 +6585,7 @@
         },
         {
             "event_key": "Easter6",
-            "name": "Dominica VI in Paschæ",
+            "name": "Dominica VI Paschæ",
             "color": [
                 "white"
             ],
@@ -7441,7 +7441,7 @@
         },
         {
             "event_key": "Trinity_vigil",
-            "name": "Dominica post Pentecostem Sanctissimæ Trinitatis Missa in Vigilia",
+            "name": "Sanctissimæ Trinitatis Missa in Vigilia",
             "color": [
                 "white"
             ],
@@ -7473,7 +7473,7 @@
         },
         {
             "event_key": "Trinity",
-            "name": "Dominica post Pentecostem Sanctissimæ Trinitatis",
+            "name": "Sanctissimæ Trinitatis",
             "color": [
                 "white"
             ],
@@ -7757,7 +7757,7 @@
         },
         {
             "event_key": "OrdSunday9_vigil",
-            "name": "Dominica IX «Per Annum» Missa in Vigilia",
+            "name": "Dominica IX “per annum” Missa in Vigilia",
             "color": [
                 "green"
             ],
@@ -7789,7 +7789,7 @@
         },
         {
             "event_key": "OrdSunday9",
-            "name": "Dominica IX «Per Annum»",
+            "name": "Dominica IX “per annum”",
             "color": [
                 "green"
             ],
@@ -8043,7 +8043,7 @@
         },
         {
             "event_key": "ImmaculateHeart",
-            "name": "Immaculati Cordis Beatæ Mariæ Virginis",
+            "name": "Immaculati Cordis beatæ Mariæ Virginis",
             "color": [
                 "white"
             ],
@@ -8072,7 +8072,7 @@
         },
         {
             "event_key": "OrdSunday10_vigil",
-            "name": "Dominica X «Per Annum» Missa in Vigilia",
+            "name": "Dominica X “per annum” Missa in Vigilia",
             "color": [
                 "green"
             ],
@@ -8104,7 +8104,7 @@
         },
         {
             "event_key": "OrdSunday10",
-            "name": "Dominica X «Per Annum»",
+            "name": "Dominica X “per annum”",
             "color": [
                 "green"
             ],
@@ -8383,7 +8383,7 @@
         },
         {
             "event_key": "OrdSunday11_vigil",
-            "name": "Dominica XI «Per Annum» Missa in Vigilia",
+            "name": "Dominica XI “per annum” Missa in Vigilia",
             "color": [
                 "green"
             ],
@@ -8415,7 +8415,7 @@
         },
         {
             "event_key": "OrdSunday11",
-            "name": "Dominica XI «Per Annum»",
+            "name": "Dominica XI “per annum”",
             "color": [
                 "green"
             ],
@@ -8660,7 +8660,7 @@
         },
         {
             "event_key": "OrdSunday12_vigil",
-            "name": "Dominica XII «Per Annum» Missa in Vigilia",
+            "name": "Dominica XII “per annum” Missa in Vigilia",
             "color": [
                 "green"
             ],
@@ -8692,7 +8692,7 @@
         },
         {
             "event_key": "OrdSunday12",
-            "name": "Dominica XII «Per Annum»",
+            "name": "Dominica XII “per annum”",
             "color": [
                 "green"
             ],
@@ -9353,7 +9353,7 @@
         },
         {
             "event_key": "OrdSunday14_vigil",
-            "name": "Dominica XIV «Per Annum» Missa in Vigilia",
+            "name": "Dominica XIV “per annum” Missa in Vigilia",
             "color": [
                 "green"
             ],
@@ -9385,7 +9385,7 @@
         },
         {
             "event_key": "OrdSunday14",
-            "name": "Dominica XIV «Per Annum»",
+            "name": "Dominica XIV “per annum”",
             "color": [
                 "green"
             ],
@@ -9630,7 +9630,7 @@
         },
         {
             "event_key": "OrdSunday15_vigil",
-            "name": "Dominica XV «Per Annum» Missa in Vigilia",
+            "name": "Dominica XV “per annum” Missa in Vigilia",
             "color": [
                 "green"
             ],
@@ -9662,7 +9662,7 @@
         },
         {
             "event_key": "OrdSunday15",
-            "name": "Dominica XV «Per Annum»",
+            "name": "Dominica XV “per annum”",
             "color": [
                 "green"
             ],
@@ -9970,7 +9970,7 @@
         },
         {
             "event_key": "OrdSunday16_vigil",
-            "name": "Dominica XVI «Per Annum» Missa in Vigilia",
+            "name": "Dominica XVI “per annum” Missa in Vigilia",
             "color": [
                 "green"
             ],
@@ -10002,7 +10002,7 @@
         },
         {
             "event_key": "OrdSunday16",
-            "name": "Dominica XVI «Per Annum»",
+            "name": "Dominica XVI “per annum”",
             "color": [
                 "green"
             ],
@@ -10283,7 +10283,7 @@
         },
         {
             "event_key": "OrdSunday17_vigil",
-            "name": "Dominica XVII «Per Annum» Missa in Vigilia",
+            "name": "Dominica XVII “per annum” Missa in Vigilia",
             "color": [
                 "green"
             ],
@@ -10315,7 +10315,7 @@
         },
         {
             "event_key": "OrdSunday17",
-            "name": "Dominica XVII «Per Annum»",
+            "name": "Dominica XVII “per annum”",
             "color": [
                 "green"
             ],
@@ -10626,7 +10626,7 @@
         },
         {
             "event_key": "OrdSunday18_vigil",
-            "name": "Dominica XVIII «Per Annum» Missa in Vigilia",
+            "name": "Dominica XVIII “per annum” Missa in Vigilia",
             "color": [
                 "green"
             ],
@@ -10658,7 +10658,7 @@
         },
         {
             "event_key": "OrdSunday18",
-            "name": "Dominica XVIII «Per Annum»",
+            "name": "Dominica XVIII “per annum”",
             "color": [
                 "green"
             ],
@@ -10999,7 +10999,7 @@
         },
         {
             "event_key": "OrdSunday19_vigil",
-            "name": "Dominica XIX «Per Annum» Missa in Vigilia",
+            "name": "Dominica XIX “per annum” Missa in Vigilia",
             "color": [
                 "green"
             ],
@@ -11031,7 +11031,7 @@
         },
         {
             "event_key": "OrdSunday19",
-            "name": "Dominica XIX «Per Annum»",
+            "name": "Dominica XIX “per annum”",
             "color": [
                 "green"
             ],
@@ -11381,7 +11381,7 @@
         },
         {
             "event_key": "OrdSunday20_vigil",
-            "name": "Dominica XX «Per Annum» Missa in Vigilia",
+            "name": "Dominica XX “per annum” Missa in Vigilia",
             "color": [
                 "green"
             ],
@@ -11413,7 +11413,7 @@
         },
         {
             "event_key": "OrdSunday20",
-            "name": "Dominica XX «Per Annum»",
+            "name": "Dominica XX “per annum”",
             "color": [
                 "green"
             ],
@@ -11723,7 +11723,7 @@
         },
         {
             "event_key": "OrdSunday21_vigil",
-            "name": "Dominica XXI «Per Annum» Missa in Vigilia",
+            "name": "Dominica XXI “per annum” Missa in Vigilia",
             "color": [
                 "green"
             ],
@@ -11755,7 +11755,7 @@
         },
         {
             "event_key": "OrdSunday21",
-            "name": "Dominica XXI «Per Annum»",
+            "name": "Dominica XXI “per annum”",
             "color": [
                 "green"
             ],
@@ -12065,7 +12065,7 @@
         },
         {
             "event_key": "OrdSunday22_vigil",
-            "name": "Dominica XXII «Per Annum» Missa in Vigilia",
+            "name": "Dominica XXII “per annum” Missa in Vigilia",
             "color": [
                 "green"
             ],
@@ -12097,7 +12097,7 @@
         },
         {
             "event_key": "OrdSunday22",
-            "name": "Dominica XXII «Per Annum»",
+            "name": "Dominica XXII “per annum”",
             "color": [
                 "green"
             ],
@@ -12342,7 +12342,7 @@
         },
         {
             "event_key": "OrdSunday23_vigil",
-            "name": "Dominica XXIII «Per Annum» Missa in Vigilia",
+            "name": "Dominica XXIII “per annum” Missa in Vigilia",
             "color": [
                 "green"
             ],
@@ -12374,7 +12374,7 @@
         },
         {
             "event_key": "OrdSunday23",
-            "name": "Dominica XXIII «Per Annum»",
+            "name": "Dominica XXIII “per annum”",
             "color": [
                 "green"
             ],
@@ -12938,7 +12938,7 @@
         },
         {
             "event_key": "OrdSunday25_vigil",
-            "name": "Dominica XXV «Per Annum» Missa in Vigilia",
+            "name": "Dominica XXV “per annum” Missa in Vigilia",
             "color": [
                 "green"
             ],
@@ -12970,7 +12970,7 @@
         },
         {
             "event_key": "OrdSunday25",
-            "name": "Dominica XXV «Per Annum»",
+            "name": "Dominica XXV “per annum”",
             "color": [
                 "green"
             ],
@@ -13215,7 +13215,7 @@
         },
         {
             "event_key": "OrdSunday26_vigil",
-            "name": "Dominica XXVI «Per Annum» Missa in Vigilia",
+            "name": "Dominica XXVI “per annum” Missa in Vigilia",
             "color": [
                 "green"
             ],
@@ -13247,7 +13247,7 @@
         },
         {
             "event_key": "OrdSunday26",
-            "name": "Dominica XXVI «Per Annum»",
+            "name": "Dominica XXVI “per annum”",
             "color": [
                 "green"
             ],
@@ -13465,7 +13465,7 @@
         },
         {
             "event_key": "OrdSunday27_vigil",
-            "name": "Dominica XXVII «Per Annum» Missa in Vigilia",
+            "name": "Dominica XXVII “per annum” Missa in Vigilia",
             "color": [
                 "green"
             ],
@@ -13497,7 +13497,7 @@
         },
         {
             "event_key": "OrdSunday27",
-            "name": "Dominica XXVII «Per Annum»",
+            "name": "Dominica XXVII “per annum”",
             "color": [
                 "green"
             ],
@@ -13837,7 +13837,7 @@
         },
         {
             "event_key": "OrdSunday28_vigil",
-            "name": "Dominica XXVIII «Per Annum» Missa in Vigilia",
+            "name": "Dominica XXVIII “per annum” Missa in Vigilia",
             "color": [
                 "green"
             ],
@@ -13869,7 +13869,7 @@
         },
         {
             "event_key": "OrdSunday28",
-            "name": "Dominica XXVIII «Per Annum»",
+            "name": "Dominica XXVIII “per annum”",
             "color": [
                 "green"
             ],
@@ -14184,7 +14184,7 @@
         },
         {
             "event_key": "OrdSunday29_vigil",
-            "name": "Dominica XXIX «Per Annum» Missa in Vigilia",
+            "name": "Dominica XXIX “per annum” Missa in Vigilia",
             "color": [
                 "green"
             ],
@@ -14216,7 +14216,7 @@
         },
         {
             "event_key": "OrdSunday29",
-            "name": "Dominica XXIX «Per Annum»",
+            "name": "Dominica XXIX “per annum”",
             "color": [
                 "green"
             ],
@@ -14524,7 +14524,7 @@
         },
         {
             "event_key": "OrdSunday30_vigil",
-            "name": "Dominica XXX «Per Annum» Missa in Vigilia",
+            "name": "Dominica XXX “per annum” Missa in Vigilia",
             "color": [
                 "green"
             ],
@@ -14556,7 +14556,7 @@
         },
         {
             "event_key": "OrdSunday30",
-            "name": "Dominica XXX «Per Annum»",
+            "name": "Dominica XXX “per annum”",
             "color": [
                 "green"
             ],
@@ -15400,7 +15400,7 @@
         },
         {
             "event_key": "OrdSunday33_vigil",
-            "name": "Dominica XXXIII «Per Annum» Missa in Vigilia",
+            "name": "Dominica XXXIII “per annum” Missa in Vigilia",
             "color": [
                 "green"
             ],
@@ -15432,7 +15432,7 @@
         },
         {
             "event_key": "OrdSunday33",
-            "name": "Dominica XXXIII «Per Annum»",
+            "name": "Dominica XXXIII “per annum”",
             "color": [
                 "green"
             ],
@@ -15682,7 +15682,7 @@
         },
         {
             "event_key": "ChristKing_vigil",
-            "name": "Domini Nostri Iesu Christi Universorum Regis Missa in Vigilia",
+            "name": "Domini nostri Iesu Christi universorum Regis Missa in Vigilia",
             "color": [
                 "white"
             ],
@@ -15714,7 +15714,7 @@
         },
         {
             "event_key": "ChristKing",
-            "name": "Domini Nostri Iesu Christi Universorum Regis",
+            "name": "Domini nostri Iesu Christi universorum Regis",
             "color": [
                 "white"
             ],
@@ -17416,27 +17416,27 @@
         "reinstated_events_keys": []
     },
     "messages": [
-        "Sollemnitas 'In Conceptione Immaculata Beatæ Mariæ Virginis' anno 1996 incidit in Dominica Secunda Adventus, ideo celebratio translata est ad Feriam II sequentem (9 December), secundum <a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1990/notitiae-26-(1990)/Notitiae-284-285-1990.pdf\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>.",
-        "FESTUM 'In Nativitate Beatæ Mariæ Virginis', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 8 September celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica XXIII «Per Annum»'.",
-        "FESTUM 'Sanctorum Michælis, Gabrielis et Raphælis, archangelorum', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 29 September celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica XXVI «Per Annum»'.",
-        "Memoria obligatoria 'Sanctæ Agnetis, virginis et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 21 Ianuarius celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica III «Per Annum»'.",
-        "Memoria obligatoria 'Sancti Thomæ de Aquino, presbyteri et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 28 Ianuarius celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica IV «Per Annum»'.",
+        "Sollemnitas 'In Conceptione Immaculata Beatæ Mariæ Virginis' anno 1996 incidit in Dominica II Adventus, ideo celebratio translata est ad Feriam II sequentem (9 December), secundum <a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1990/notitiae-26-(1990)/Notitiae-284-285-1990.pdf\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>.",
+        "FESTUM 'In Nativitate Beatæ Mariæ Virginis', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 8 September celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica XXIII “per annum”'.",
+        "FESTUM 'Sanctorum Michælis, Gabrielis et Raphælis, archangelorum', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 29 September celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica XXVI “per annum”'.",
+        "Memoria obligatoria 'Sanctæ Agnetis, virginis et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 21 Ianuarius celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica III “per annum”'.",
+        "Memoria obligatoria 'Sancti Thomæ de Aquino, presbyteri et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 28 Ianuarius celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica IV “per annum”'.",
         "Memoria obligatoria 'Sancti Polycarpi, episcopi et martyris' anno 1996 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
         "Memoria obligatoria 'Sanctarum Perpetuæ et Felicitatis, martyrum' anno 1996 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
         "Memoria obligatoria 'S. Ioannis Baptistæ de la Salle, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 7 Aprilis celebratur, anno 1996 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica Paschæ in Resurrectione Domini'.",
         "Memoria obligatoria 'Sancti Stanislai, episcopi et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 11 Aprilis celebratur, anno 1996 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Feria V infra Octavam Paschæ'.",
         "Memoria obligatoria 'Sancti Philippi Neri, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 26 Maius celebratur, anno 1996 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica Pentecostes'.",
-        "Memoria obligatoria 'Sancti Ioannis Mariæ Vianney, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 4 Augustus celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica XVIII «Per Annum»'.",
-        "Memoria obligatoria 'Sanctæ Claræ, virginis', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 11 Augustus celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica XIX «Per Annum»'.",
-        "Memoria obligatoria 'Beatæ Mariæ Virginis Perdolentis', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 15 September celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica XXIV «Per Annum»'.",
-        "Memoria obligatoria 'Sancti Leonis Magni, papæ et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 10 November celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica XXXII «Per Annum»'.",
-        "Memoria obligatoria 'Sanctæ Elisabeth Hungariæ', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 17 November celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica XXXIII «Per Annum»'.",
+        "Memoria obligatoria 'Sancti Ioannis Mariæ Vianney, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 4 Augustus celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica XVIII “per annum”'.",
+        "Memoria obligatoria 'Sanctæ Claræ, virginis', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 11 Augustus celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica XIX “per annum”'.",
+        "Memoria obligatoria 'Beatæ Mariæ Virginis Perdolentis', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 15 September celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica XXIV “per annum”'.",
+        "Memoria obligatoria 'Sancti Leonis Magni, papæ et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 10 November celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica XXXII “per annum”'.",
+        "Memoria obligatoria 'Sanctæ Elisabeth Hungariæ', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 17 November celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica XXXIII “per annum”'.",
         "<I>feria</I> 'Feria III Hebdomadæ Primæ Adventus' anno 1996 impeditur: praevalet Memoria obligatoria 'Sancti Francisci Xavier, presbyteri'.",
         "<I>feria</I> 'Sabbato Hebdomadæ Primæ Adventus' anno 1996 impeditur: praevalet Memoria obligatoria 'Sancti Ambrosii, episcopi et Ecclesiæ doctoris'.",
         "<I>feria</I> 'Feria VI Hebdomadæ Secundæ Adventus' anno 1996 impeditur: praevalet Memoria obligatoria 'Sanctæ Luciæ, virginis et martyris'.",
         "<I>feria</I> 'Sabbato Hebdomadæ Secundæ Adventus' anno 1996 impeditur: praevalet Memoria obligatoria 'Sancti Ioannis a Cruce, presbyteri et Ecclesiæ doctoris'.",
-        "memoria ad libitum 'Sancti Raimundi de Penyafort, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 7 Ianuarius celebratur, anno 1996 impeditur: praevalet Dominica 'In Festo Baptismatis Domini'.",
-        "memoria ad libitum 'Beatæ Mariæ Virginis de Lourdes', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 11 Februarius celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica VI «Per Annum»'.",
+        "memoria ad libitum 'Sancti Raimundi de Penyafort, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 7 Ianuarius celebratur, anno 1996 impeditur: praevalet Dominica 'In Baptismate Domini'.",
+        "memoria ad libitum 'Beatæ Mariæ Virginis de Lourdes', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 11 Februarius celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica VI “per annum”'.",
         "memoria ad libitum 'Sancti Petri Damiani, episcopi et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 21 Februarius celebratur, anno 1996 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Feria IV Cinerum'.",
         "memoria ad libitum 'Sancti Casimiri' anno 1996 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
         "memoria ad libitum 'Sancti Ioannis a Deo, religiosi' anno 1996 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
@@ -17445,52 +17445,52 @@
         "memoria ad libitum 'Sancti Cyrilli Hierosolymitani, episcopi et Ecclesiæ doctoris' anno 1996 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
         "memoria ad libitum 'Sancti Turibii de Mongrovejo, episcopi' anno 1996 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
         "memoria ad libitum 'Sancti Francisci de Paola, eremitæ', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 2 Aprilis celebratur, anno 1996 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Feria III Hebdomadæ Sanctæ'.",
-        "memoria ad libitum 'Sancti Isidori, episcopi et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 4 Aprilis celebratur, anno 1996 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Feria V Hebdomadæ Sanctæ'.",
+        "memoria ad libitum 'Sancti Isidori, episcopi et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 4 Aprilis celebratur, anno 1996 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Feria V in Cena Domini'.",
         "memoria ad libitum 'Sancti Vincentii Ferrer, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 5 Aprilis celebratur, anno 1996 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Feria VI in Passione Domini'.",
         "memoria ad libitum 'Sancti Martini I, papæ et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 13 Aprilis celebratur, anno 1996 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Sabbato infra Octavam Paschæ'.",
-        "memoria ad libitum 'Sancti Anselmi, episcopi et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 21 Aprilis celebratur, anno 1996 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica III in Paschæ'.",
-        "memoria ad libitum 'Sancti Petri Chanel, presbyteri et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 28 Aprilis celebratur, anno 1996 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica IV in Paschæ'.",
-        "memoria ad libitum 'Sanctorum Nerei et Achillei, martyrum', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 12 Maius celebratur, anno 1996 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica VI in Paschæ'.",
-        "memoria ad libitum 'Sancti Pancratii, martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 12 Maius celebratur, anno 1996 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica VI in Paschæ'.",
-        "memoria ad libitum 'Sanctorum Marcellini et Petri, martyrum', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 2 Iunius celebratur, anno 1996 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica post Pentecostem Sanctissimæ Trinitatis'.",
+        "memoria ad libitum 'Sancti Anselmi, episcopi et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 21 Aprilis celebratur, anno 1996 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica III Paschæ'.",
+        "memoria ad libitum 'Sancti Petri Chanel, presbyteri et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 28 Aprilis celebratur, anno 1996 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica IV Paschæ'.",
+        "memoria ad libitum 'Sanctorum Nerei et Achillei, martyrum', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 12 Maius celebratur, anno 1996 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica VI Paschæ'.",
+        "memoria ad libitum 'Sancti Pancratii, martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 12 Maius celebratur, anno 1996 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica VI Paschæ'.",
+        "memoria ad libitum 'Sanctorum Marcellini et Petri, martyrum', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 2 Iunius celebratur, anno 1996 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Sanctissimæ Trinitatis'.",
         "memoria ad libitum 'Sancti Norberti, episcopi', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 6 Iunius celebratur, anno 1996 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Ss.mi Corporis et Sanguinis Christi'.",
-        "memoria ad libitum 'Sancti Ephræm, diaconi et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 9 Iunius celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica X «Per Annum»'.",
-        "memoria ad libitum 'Sanctorum Protomartyrum sanctæ Romanæ Ecclesiæ', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 30 Iunius celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica XIII «Per Annum»'.",
-        "memoria ad libitum 'Sancti Camilli de Lellis, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 14 Iulius celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica XV «Per Annum»'.",
-        "memoria ad libitum 'Sancti Laurentii de Brindisi, presbyteri et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 21 Iulius celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica XVI «Per Annum»'.",
-        "memoria ad libitum 'Sancti Ludovici', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 25 Augustus celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica XXI «Per Annum»'.",
-        "memoria ad libitum 'Sancti Ioseph de Calasanz, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 25 Augustus celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica XXI «Per Annum»'.",
-        "memoria ad libitum 'Sancti Brunonis, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 6 October celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica XXVII «Per Annum»'.",
-        "memoria ad libitum 'Sancti Martini de Porres, religiosi', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 3 November celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica XXXI «Per Annum»'.",
+        "memoria ad libitum 'Sancti Ephræm, diaconi et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 9 Iunius celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica X “per annum”'.",
+        "memoria ad libitum 'Sanctorum Protomartyrum sanctæ Romanæ Ecclesiæ', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 30 Iunius celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica XIII “per annum”'.",
+        "memoria ad libitum 'Sancti Camilli de Lellis, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 14 Iulius celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica XV “per annum”'.",
+        "memoria ad libitum 'Sancti Laurentii de Brindisi, presbyteri et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 21 Iulius celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica XVI “per annum”'.",
+        "memoria ad libitum 'Sancti Ludovici', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 25 Augustus celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica XXI “per annum”'.",
+        "memoria ad libitum 'Sancti Ioseph de Calasanz, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 25 Augustus celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica XXI “per annum”'.",
+        "memoria ad libitum 'Sancti Brunonis, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 6 October celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica XXVII “per annum”'.",
+        "memoria ad libitum 'Sancti Martini de Porres, religiosi', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 3 November celebratur, anno 1996 impeditur: praevalet Dominica 'Dominica XXXI “per annum”'.",
         "memoria ad libitum 'Sancti Petri Canisii, presbyteri et Ecclesiæ doctoris' anno 1996 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
         "memoria ad libitum 'Sancti Ioannis de Kęty, presbyteri' anno 1996 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
-        "memoria ad libitum 'Sancti Thomæ Becket, episcopi et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 29 December celebratur, anno 1996 impeditur: praevalet Dominica 'S. Familiæ Iesu, Mariæ et Joseph'.",
+        "memoria ad libitum 'Sancti Thomæ Becket, episcopi et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 29 December celebratur, anno 1996 impeditur: praevalet Dominica 'S. Familiæ Iesu, Mariæ et Ioseph'.",
         "memoria ad libitum 'Sancti Silvestri I, papæ' anno 1996 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
         "'<i>Sanctæ Teresiæ a Iesu, virginis</i>' ab anno 1971 Doctor Ecclesiæ declaratur, ideo viget anno 1996 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_letters/documents/hf_p-vi_apl_19700927_multiformis-sapientia.html\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>).",
         "'<i>Sanctæ Catharinæ Senensis, virginis</i>' ab anno 1971 Doctor Ecclesiæ declaratur, ideo viget anno 1996 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_letters/documents/hf_p-vi_apl_19701004_mirabilis-in-ecclesia.html\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>).",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> Missa in Vigilia pro SOLLEMNITAS 'In Conceptione Immaculata Beatæ Mariæ Virginis' occurrit cum <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica Secunda Adventus' anno 1996. Postrema praevalet: Secundas Vesperas et Missam vespertinam servabit, dum 'In Conceptione Immaculata Beatæ Mariæ Virginis' nec Missam in Vigilia nec Primas Vesperas habebit. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;\">AB ORDINARIO DECERNENDUM</span> 'Dominica Secunda Adventus' et 'In Conceptione Immaculata Beatæ Mariæ Virginis', die sequenti, anno 1996 ambo de praecepto sunt. Nulla norma universalis statuit quaenam Missa illa vespera celebretur: hoc calendarium indicationes generales supra datas sequitur, et Ordinarius loci ineunte anno praxim in dioecesi sequendam indicat, ab iis etiam derogans si rationes pastorales id postulent. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf\" target=\"_blank\">Notitiae 10 (1974) 222-223, n. 4</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> Missa in Vigilia pro SOLLEMNITAS 'In Conceptione Immaculata Beatæ Mariæ Virginis' occurrit cum <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica II Adventus' anno 1996. Postrema praevalet: Secundas Vesperas et Missam vespertinam servabit, dum 'In Conceptione Immaculata Beatæ Mariæ Virginis' nec Missam in Vigilia nec Primas Vesperas habebit. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;\">AB ORDINARIO DECERNENDUM</span> 'Dominica II Adventus' et 'In Conceptione Immaculata Beatæ Mariæ Virginis', die sequenti, anno 1996 ambo de praecepto sunt. Nulla norma universalis statuit quaenam Missa illa vespera celebretur: hoc calendarium indicationes generales supra datas sequitur, et Ordinarius loci ineunte anno praxim in dioecesi sequendam indicat, ab iis etiam derogans si rationes pastorales id postulent. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf\" target=\"_blank\">Notitiae 10 (1974) 222-223, n. 4</a>)",
         "Sollemnitas 'In Annuntiatione Domini' anno 1997 incidit in Feria III Hebdomadæ Sanctæ, ideo celebratio translata est ad Feriam II post Dominicam II Paschæ (7 Aprilis), secundum <a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/2000/notitiae-42-(2006)/Notitiae-475-476-2006.pdf\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>.",
-        "'Dominica IV «Per Annum»' anno 1997 impeditur: praevalet FESTUM DOMINI 'In Præsentatione Domini'.",
-        "'Dominica XXXII «Per Annum»' anno 1997 impeditur: praevalet FESTUM DOMINI 'In Dedicatione Basilicæ Lateranensis'.",
-        "'Dominica XXXI «Per Annum»' anno 1997 impeditur: praevalet SOLLEMNITAS 'In Commemoratione Omnium Fidelium Defunctorum'.",
-        "'Dominica XXIV «Per Annum»' anno 1997 impeditur: praevalet FESTUM DOMINI 'In Exaltatione Sanctæ Crucis'.",
-        "'Dominica XIII «Per Annum»' anno 1997 impeditur: praevalet SOLLEMNITAS 'Sanctorum Petri et Pauli, Apostolorum'.",
-        "FESTUM 'Sancti Laurentii, diaconi et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 10 Augustus celebratur, anno 1997 impeditur: praevalet Dominica 'Dominica XIX «Per Annum»'.",
-        "FESTUM 'Sancti Bartholomæi, Apostoli', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 24 Augustus celebratur, anno 1997 impeditur: praevalet Dominica 'Dominica XXI «Per Annum»'.",
-        "FESTUM 'Sancti Matthæi, apostoli et evangelistæ', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 21 September celebratur, anno 1997 impeditur: praevalet Dominica 'Dominica XXV «Per Annum»'.",
-        "FESTUM 'Sancti Andreæ, apostoli', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 30 November celebratur, anno 1997 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica Prima Adventus'.",
-        "FESTUM 'Sanctorum Innocentium, martyrum', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 28 December celebratur, anno 1997 impeditur: praevalet Dominica 'S. Familiæ Iesu, Mariæ et Joseph'.",
-        "Memoria obligatoria 'Sanctorum Timothei et Titi, episcoporum', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 26 Ianuarius celebratur, anno 1997 impeditur: praevalet Dominica 'Dominica III «Per Annum»'.",
+        "'Dominica IV “per annum”' anno 1997 impeditur: praevalet FESTUM DOMINI 'In Præsentatione Domini'.",
+        "'Dominica XXXII “per annum”' anno 1997 impeditur: praevalet FESTUM DOMINI 'In Dedicatione Basilicæ Lateranensis'.",
+        "'Dominica XXXI “per annum”' anno 1997 impeditur: praevalet SOLLEMNITAS 'In Commemoratione Omnium Fidelium Defunctorum'.",
+        "'Dominica XXIV “per annum”' anno 1997 impeditur: praevalet FESTUM DOMINI 'In Exaltatione Sanctæ Crucis'.",
+        "'Dominica XIII “per annum”' anno 1997 impeditur: praevalet SOLLEMNITAS 'Sanctorum Petri et Pauli, Apostolorum'.",
+        "FESTUM 'Sancti Laurentii, diaconi et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 10 Augustus celebratur, anno 1997 impeditur: praevalet Dominica 'Dominica XIX “per annum”'.",
+        "FESTUM 'Sancti Bartholomæi, Apostoli', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 24 Augustus celebratur, anno 1997 impeditur: praevalet Dominica 'Dominica XXI “per annum”'.",
+        "FESTUM 'Sancti Matthæi, apostoli et evangelistæ', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 21 September celebratur, anno 1997 impeditur: praevalet Dominica 'Dominica XXV “per annum”'.",
+        "FESTUM 'Sancti Andreæ, apostoli', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 30 November celebratur, anno 1997 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica I Adventus'.",
+        "FESTUM 'Sanctorum Innocentium, martyrum', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 28 December celebratur, anno 1997 impeditur: praevalet Dominica 'S. Familiæ Iesu, Mariæ et Ioseph'.",
+        "Memoria obligatoria 'Sanctorum Timothei et Titi, episcoporum', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 26 Ianuarius celebratur, anno 1997 impeditur: praevalet Dominica 'Dominica III “per annum”'.",
         "Memoria obligatoria 'Sancti Cyrilli, monachi, et Methodii, episcopi' anno 1997 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
         "Memoria obligatoria 'Sancti Polycarpi, episcopi et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 23 Februarius celebratur, anno 1997 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica II in Quadragesima'.",
         "Memoria obligatoria 'Sanctarum Perpetuæ et Felicitatis, martyrum' anno 1997 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
         "Memoria obligatoria 'S. Ioannis Baptistæ de la Salle, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 7 Aprilis celebratur, anno 1997 impeditur: praevalet SOLLEMNITAS 'In Annuntiatione Domini'.",
-        "Memoria obligatoria 'Sancti Iustini, martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 1 Iunius celebratur, anno 1997 impeditur: praevalet Dominica 'Dominica IX «Per Annum»'.",
+        "Memoria obligatoria 'Sancti Iustini, martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 1 Iunius celebratur, anno 1997 impeditur: praevalet Dominica 'Dominica IX “per annum”'.",
         "<I>feria</I> 'Feria IV Hebdomadæ Primæ Adventus' anno 1997 impeditur: praevalet Memoria obligatoria 'Sancti Francisci Xavier, presbyteri'.",
-        "Memoria obligatoria 'Sancti Ambrosii, episcopi et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 7 December celebratur, anno 1997 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica Secunda Adventus'.",
+        "Memoria obligatoria 'Sancti Ambrosii, episcopi et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 7 December celebratur, anno 1997 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica II Adventus'.",
         "<I>feria</I> 'Sabbato Hebdomadæ Secundæ Adventus' anno 1997 impeditur: praevalet Memoria obligatoria 'Sanctæ Luciæ, virginis et martyris'.",
-        "Memoria obligatoria 'Sancti Ioannis a Cruce, presbyteri et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 14 December celebratur, anno 1997 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica Tertia Adventus (Gaudete)'.",
+        "Memoria obligatoria 'Sancti Ioannis a Cruce, presbyteri et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 14 December celebratur, anno 1997 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica III Adventus'.",
         "memoria ad libitum 'Sanctorum Septem Fundatorum Ordinis Servorum B. M. V.' anno 1997 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
         "memoria ad libitum 'Sancti Petri Damiani, episcopi et Ecclesiæ doctoris' anno 1997 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
         "memoria ad libitum 'Sancti Casimiri' anno 1997 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
@@ -17498,35 +17498,35 @@
         "memoria ad libitum 'Sanctæ Franciscæ Romanæ, religiosæ', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 9 Martius celebratur, anno 1997 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica IV in Quadragesima'.",
         "memoria ad libitum 'Sancti Patricii, episcopi' anno 1997 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
         "memoria ad libitum 'Sancti Cyrilli Hierosolymitani, episcopi et Ecclesiæ doctoris' anno 1997 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
-        "memoria ad libitum 'Sancti Turibii de Mongrovejo, episcopi', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 23 Martius celebratur, anno 1997 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica in Palmis'.",
+        "memoria ad libitum 'Sancti Turibii de Mongrovejo, episcopi', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 23 Martius celebratur, anno 1997 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica in Palmis de Passione Domini'.",
         "memoria ad libitum 'Sancti Francisci de Paola, eremitæ', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 2 Aprilis celebratur, anno 1997 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Feria IV infra Octavam Paschæ'.",
         "memoria ad libitum 'Sancti Isidori, episcopi et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 4 Aprilis celebratur, anno 1997 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Feria VI infra Octavam Paschæ'.",
         "memoria ad libitum 'Sancti Vincentii Ferrer, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 5 Aprilis celebratur, anno 1997 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Sabbato infra Octavam Paschæ'.",
-        "memoria ad libitum 'Sancti Martini I, papæ et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 13 Aprilis celebratur, anno 1997 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica III in Paschæ'.",
+        "memoria ad libitum 'Sancti Martini I, papæ et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 13 Aprilis celebratur, anno 1997 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica III Paschæ'.",
         "memoria ad libitum 'Sancti Ioannis I, papæ et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 18 Maius celebratur, anno 1997 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica Pentecostes'.",
-        "memoria ad libitum 'Sancti Bedæ Venerabilis, presbyteri et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 25 Maius celebratur, anno 1997 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica post Pentecostem Sanctissimæ Trinitatis'.",
-        "memoria ad libitum 'Sancti Gregorii VII, papæ', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 25 Maius celebratur, anno 1997 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica post Pentecostem Sanctissimæ Trinitatis'.",
-        "memoria ad libitum 'Sanctæ Mariæ Magdalenæ de' Pazzi, virginis', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 25 Maius celebratur, anno 1997 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica post Pentecostem Sanctissimæ Trinitatis'.",
+        "memoria ad libitum 'Sancti Bedæ Venerabilis, presbyteri et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 25 Maius celebratur, anno 1997 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Sanctissimæ Trinitatis'.",
+        "memoria ad libitum 'Sancti Gregorii VII, papæ', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 25 Maius celebratur, anno 1997 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Sanctissimæ Trinitatis'.",
+        "memoria ad libitum 'Sanctæ Mariæ Magdalenæ de' Pazzi, virginis', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 25 Maius celebratur, anno 1997 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Sanctissimæ Trinitatis'.",
         "memoria ad libitum 'Sancti Norberti, episcopi', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 6 Iunius celebratur, anno 1997 impeditur: praevalet SOLLEMNITAS 'Sacratissimi Cordis Iesu'.",
-        "memoria ad libitum 'Sancti Paulini Nolani, episcopi', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 22 Iunius celebratur, anno 1997 impeditur: praevalet Dominica 'Dominica XII «Per Annum»'.",
-        "memoria ad libitum 'Sanctorum Ioannis Fisher, episcopi, et Thomæ More, martyrum', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 22 Iunius celebratur, anno 1997 impeditur: praevalet Dominica 'Dominica XII «Per Annum»'.",
-        "memoria ad libitum 'Sanctæ Mariæ Goretti, virginis et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 6 Iulius celebratur, anno 1997 impeditur: praevalet Dominica 'Dominica XIV «Per Annum»'.",
-        "memoria ad libitum 'Sancti Henrici', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 13 Iulius celebratur, anno 1997 impeditur: praevalet Dominica 'Dominica XV «Per Annum»'.",
-        "memoria ad libitum 'Sancti Venceslai, martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 28 September celebratur, anno 1997 impeditur: praevalet Dominica 'Dominica XXVI «Per Annum»'.",
-        "memoria ad libitum 'Sanctorum Ioannis de Brébeuf et Isaac Jogues, presbyterorum, et sociorum, martyrum', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 19 October celebratur, anno 1997 impeditur: praevalet Dominica 'Dominica XXIX «Per Annum»'.",
-        "memoria ad libitum 'Sancti Pauli a Cruce, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 19 October celebratur, anno 1997 impeditur: praevalet Dominica 'Dominica XXIX «Per Annum»'.",
-        "memoria ad libitum 'Sanctæ Margaritæ Scotiæ', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 16 November celebratur, anno 1997 impeditur: praevalet Dominica 'Dominica XXXIII «Per Annum»'.",
-        "memoria ad libitum 'Sanctæ Gertrudis, virginis', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 16 November celebratur, anno 1997 impeditur: praevalet Dominica 'Dominica XXXIII «Per Annum»'.",
-        "memoria ad libitum 'Sancti Clementis I, papæ et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 23 November celebratur, anno 1997 impeditur: praevalet SOLLEMNITAS 'Domini Nostri Iesu Christi Universorum Regis'.",
-        "memoria ad libitum 'Sancti Columbani, abbatis', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 23 November celebratur, anno 1997 impeditur: praevalet SOLLEMNITAS 'Domini Nostri Iesu Christi Universorum Regis'.",
-        "memoria ad libitum 'Sancti Petri Canisii, presbyteri et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 21 December celebratur, anno 1997 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica Quarta Adventus'.",
+        "memoria ad libitum 'Sancti Paulini Nolani, episcopi', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 22 Iunius celebratur, anno 1997 impeditur: praevalet Dominica 'Dominica XII “per annum”'.",
+        "memoria ad libitum 'Sanctorum Ioannis Fisher, episcopi, et Thomæ More, martyrum', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 22 Iunius celebratur, anno 1997 impeditur: praevalet Dominica 'Dominica XII “per annum”'.",
+        "memoria ad libitum 'Sanctæ Mariæ Goretti, virginis et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 6 Iulius celebratur, anno 1997 impeditur: praevalet Dominica 'Dominica XIV “per annum”'.",
+        "memoria ad libitum 'Sancti Henrici', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 13 Iulius celebratur, anno 1997 impeditur: praevalet Dominica 'Dominica XV “per annum”'.",
+        "memoria ad libitum 'Sancti Venceslai, martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 28 September celebratur, anno 1997 impeditur: praevalet Dominica 'Dominica XXVI “per annum”'.",
+        "memoria ad libitum 'Sanctorum Ioannis de Brébeuf et Isaac Jogues, presbyterorum, et sociorum, martyrum', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 19 October celebratur, anno 1997 impeditur: praevalet Dominica 'Dominica XXIX “per annum”'.",
+        "memoria ad libitum 'Sancti Pauli a Cruce, presbyteri', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 19 October celebratur, anno 1997 impeditur: praevalet Dominica 'Dominica XXIX “per annum”'.",
+        "memoria ad libitum 'Sanctæ Margaritæ Scotiæ', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 16 November celebratur, anno 1997 impeditur: praevalet Dominica 'Dominica XXXIII “per annum”'.",
+        "memoria ad libitum 'Sanctæ Gertrudis, virginis', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 16 November celebratur, anno 1997 impeditur: praevalet Dominica 'Dominica XXXIII “per annum”'.",
+        "memoria ad libitum 'Sancti Clementis I, papæ et martyris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 23 November celebratur, anno 1997 impeditur: praevalet SOLLEMNITAS 'Domini nostri Iesu Christi universorum Regis'.",
+        "memoria ad libitum 'Sancti Columbani, abbatis', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 23 November celebratur, anno 1997 impeditur: praevalet SOLLEMNITAS 'Domini nostri Iesu Christi universorum Regis'.",
+        "memoria ad libitum 'Sancti Petri Canisii, presbyteri et Ecclesiæ doctoris', quæ in Editio Typica 1970 Missalis Romani ab anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitutio Apostolica Missale Romanum</a>) inscribitur et plerumque die 21 December celebratur, anno 1997 impeditur: praevalet <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica IV Adventus'.",
         "memoria ad libitum 'Sancti Ioannis de Kęty, presbyteri' anno 1997 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
         "memoria ad libitum 'Sancti Thomæ Becket, episcopi et martyris' anno 1997 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
         "memoria ad libitum 'Sancti Silvestri I, papæ' anno 1997 incidit vel inter diem 17 et 24 Decembris, vel infra Octavam Nativitatis, vel in ferias Quadragesimæ: ideo ad Commemorationem redigitur.",
         "'<i>Sanctæ Teresiæ a Iesu, virginis</i>' ab anno 1971 Doctor Ecclesiæ declaratur, ideo viget anno 1997 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_letters/documents/hf_p-vi_apl_19700927_multiformis-sapientia.html\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>).",
         "'<i>Sanctæ Catharinæ Senensis, virginis</i>' ab anno 1971 Doctor Ecclesiæ declaratur, ideo viget anno 1997 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_letters/documents/hf_p-vi_apl_19701004_mirabilis-in-ecclesia.html\" target=\"_blank\">Decretum Dicasterii de Cultu Divino et Disciplina Sacramentorum</a>).",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> Missa in Vigilia pro <i>celebratio altioris ordinis quam sollemnitatis</i> 'In Epiphania Domini' occurrit cum Dominica 'Dominica II Post Nativitatem' anno 1997. Vesperae sunt Primae Vesperae 'In Epiphania Domini', quae gradu praestat; Missa vespertina autem est Missa 'Dominica II Post Nativitatem', diei praecepti. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;\">AB ORDINARIO DECERNENDUM</span> 'Dominica II Post Nativitatem' et 'In Epiphania Domini', die sequenti, anno 1997 ambo de praecepto sunt. Nulla norma universalis statuit quaenam Missa illa vespera celebretur: hoc calendarium indicationes generales supra datas sequitur, et Ordinarius loci ineunte anno praxim in dioecesi sequendam indicat, ab iis etiam derogans si rationes pastorales id postulent. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf\" target=\"_blank\">Notitiae 10 (1974) 222-223, n. 4</a>)",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> Missa in Vigilia pro SOLLEMNITAS 'In Annuntiatione Domini' occurrit cum <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica II in Paschæ' anno 1997. Postrema praevalet: Secundas Vesperas et Missam vespertinam servabit, dum 'In Annuntiatione Domini' nec Missam in Vigilia nec Primas Vesperas habebit. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)"
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> Missa in Vigilia pro <i>celebratio altioris ordinis quam sollemnitatis</i> 'In Epiphania Domini' occurrit cum Dominica 'Dominica II post Nativitatem' anno 1997. Vesperae sunt Primae Vesperae 'In Epiphania Domini', quae gradu praestat; Missa vespertina autem est Missa 'Dominica II post Nativitatem', diei praecepti. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;\">AB ORDINARIO DECERNENDUM</span> 'Dominica II post Nativitatem' et 'In Epiphania Domini', die sequenti, anno 1997 ambo de praecepto sunt. Nulla norma universalis statuit quaenam Missa illa vespera celebretur: hoc calendarium indicationes generales supra datas sequitur, et Ordinarius loci ineunte anno praxim in dioecesi sequendam indicat, ab iis etiam derogans si rationes pastorales id postulent. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf\" target=\"_blank\">Notitiae 10 (1974) 222-223, n. 4</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> Missa in Vigilia pro SOLLEMNITAS 'In Annuntiatione Domini' occurrit cum <i>celebratio altioris ordinis quam sollemnitatis</i> 'Dominica II Paschæ' anno 1997. Postrema praevalet: Secundas Vesperas et Missam vespertinam servabit, dum 'In Annuntiatione Domini' nec Missam in Vigilia nec Primas Vesperas habebit. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)"
     ]
 }
