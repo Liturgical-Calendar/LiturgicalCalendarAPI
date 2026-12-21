@@ -83,6 +83,10 @@ final class WorkerCatalogueTest extends TestCase
         touch($la, 2000);
         touch($po, 3000);
 
+        // A catalogue rewritten in place a second later changes no folder: only the file itself records it.
+        sleep(1);
+        file_put_contents($it, 'it, edited');
+
         // A .po rewritten in place a second later changes neither a catalogue nor a folder: it must not count.
         sleep(1);
         file_put_contents($po, 'po, edited');
