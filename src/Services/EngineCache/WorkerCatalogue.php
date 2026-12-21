@@ -89,23 +89,27 @@ final class WorkerCatalogue
     }
 
     /**
-     * The latest moment any compiled catalogue under the folder was written or replaced: the newer of each file's
-     * modification and change times, since a deploy that preserves modification times still gives a replaced file a
-     * new change time. Null when there is none.
+     * The latest moment a compiled catalogue under the folder was written, replaced or removed: the newer of the
+     * modification and change times of every `.mo` file and of every folder in the tree, the folder itself included. A
+     * deploy that preserves modification times still gives a replaced file a new change time, and removing a file
+     * leaves no file to look at, only its folder's times. Other files written beside the catalogues touch their folders
+     * too, which can only make a worker skip the cache, never cache stale text. Null when the folder does not exist.
      */
     public static function newestCatalogueChange(string $i18nDir): ?int
     {
         if (!is_dir($i18nDir)) {
             return null;
         }
-        $newest = null;
-        $files  = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($i18nDir, \FilesystemIterator::SKIP_DOTS));
-        foreach ($files as $file) {
-            if (!$file instanceof \SplFileInfo || 'mo' !== $file->getExtension()) {
+        $newest = max((int) filemtime($i18nDir), (int) filectime($i18nDir));
+        $tree   = new \RecursiveIteratorIterator(
+            new \RecursiveDirectoryIterator($i18nDir, \FilesystemIterator::SKIP_DOTS),
+            \RecursiveIteratorIterator::SELF_FIRST
+        );
+        foreach ($tree as $entry) {
+            if (!$entry instanceof \SplFileInfo || ( !$entry->isDir() && 'mo' !== $entry->getExtension() )) {
                 continue;
             }
-            $changed = max((int) $file->getMTime(), (int) $file->getCTime());
-            $newest  = null === $newest ? $changed : max($newest, $changed);
+            $newest = max($newest, (int) $entry->getMTime(), (int) $entry->getCTime());
         }
         return $newest;
     }

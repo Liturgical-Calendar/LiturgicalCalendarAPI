@@ -66,9 +66,13 @@ final class WorkerCatalogueTest extends TestCase
         self::assertGreaterThan(microtime(true) - 86400 * 365, $start);
     }
 
-    public function testNewestCatalogueChangeLooksOnlyAtCompiledCatalogues(): void
+    public function testNewestCatalogueChangeIsUnknownWithoutTheFolder(): void
     {
-        self::assertNull(WorkerCatalogue::newestCatalogueChange($this->dir . '/i18n'));
+        self::assertNull(WorkerCatalogue::newestCatalogueChange($this->dir . '/no-such-folder'));
+    }
+
+    public function testNewestCatalogueChangeCountsCataloguesAndTheirFolders(): void
+    {
 
         $it = $this->dir . '/i18n/it/LC_MESSAGES/litcal.mo';
         $la = $this->dir . '/i18n/la/LC_MESSAGES/litcal.mo';
@@ -83,9 +87,29 @@ final class WorkerCatalogueTest extends TestCase
         // The newer of a file's mtime and ctime counts, and the ctime of a file just written is now.
         $newest = WorkerCatalogue::newestCatalogueChange($this->dir . '/i18n');
         self::assertNotNull($newest);
-        self::assertGreaterThanOrEqual(2000, $newest);
         clearstatcache();
-        self::assertSame(max(filemtime($la), filectime($la), filemtime($it), filectime($it)), $newest);
+        self::assertGreaterThanOrEqual(max(filemtime($la), filectime($la), filemtime($it), filectime($it)), $newest);
+    }
+
+    /**
+     * A deploy whose only catalogue change removes one leaves the surviving files as old as before; the folder the
+     * file was removed from records the change, and must count.
+     */
+    public function testADeletedCatalogueCountsAsAChange(): void
+    {
+        $it = $this->dir . '/i18n/it/LC_MESSAGES/litcal.mo';
+        $la = $this->dir . '/i18n/la/LC_MESSAGES/litcal.mo';
+        file_put_contents($it, 'it');
+        file_put_contents($la, 'la');
+        clearstatcache();
+        $before = WorkerCatalogue::newestCatalogueChange($this->dir . '/i18n');
+        self::assertNotNull($before);
+
+        sleep(1); // file times are whole seconds
+        unlink($la);
+        clearstatcache();
+
+        self::assertGreaterThan($before, WorkerCatalogue::newestCatalogueChange($this->dir . '/i18n'));
     }
 
     public function testAWorkerThatStartedBeforeTheCataloguesChangedMayBeStale(): void
@@ -111,8 +135,11 @@ final class WorkerCatalogueTest extends TestCase
         self::assertFalse(WorkerCatalogue::current($this->dir . '/'));
         self::assertTrue(WorkerCatalogue::mayBeStaleUnder($this->dir . '/'));
 
-        // No catalogue at all: nothing can be stale.
+        // No i18n folder at all: nothing can be stale.
         unlink($mo);
+        foreach (['i18n/it/LC_MESSAGES', 'i18n/la/LC_MESSAGES', 'i18n/it', 'i18n/la', 'i18n'] as $folder) {
+            rmdir($this->dir . '/' . $folder);
+        }
         self::assertTrue(WorkerCatalogue::current($this->dir . '/'));
         self::assertFalse(WorkerCatalogue::mayBeStaleUnder($this->dir . '/'));
     }
