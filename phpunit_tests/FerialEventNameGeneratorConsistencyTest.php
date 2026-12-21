@@ -59,4 +59,16 @@ final class FerialEventNameGeneratorConsistencyTest extends TestCase
         $this->useGettextLocale(LitLocale::LATIN);
         self::assertSame($calendarName, ( new FerialEventNameGenerator(LitLocale::LATIN_PRIMARY_LANGUAGE) )->generateName($eventKey));
     }
+
+    /**
+     * gettext is process-global: constructing a generator for another language switches it. A generator created
+     * earlier must still name events in its own language, frames included.
+     */
+    public function testAGeneratorKeepsItsLanguageAfterAnotherIsCreated(): void
+    {
+        $this->useGettextLocale(LitLocale::LATIN);
+        $latin = new FerialEventNameGenerator(LitLocale::LATIN_PRIMARY_LANGUAGE);
+        new FerialEventNameGenerator('it');
+        self::assertSame('Feria II Hebdomadæ Primæ per annum', $latin->generateName('OrdWeekday1Monday'));
+    }
 }

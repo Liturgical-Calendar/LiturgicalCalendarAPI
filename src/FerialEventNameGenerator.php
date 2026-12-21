@@ -2,6 +2,7 @@
 
 namespace LiturgicalCalendar\Api;
 
+use LiturgicalCalendar\Api\Enum\LitLocale;
 use LiturgicalCalendar\Api\Router;
 use LiturgicalCalendar\Api\Services\LocaleConfigurator;
 
@@ -152,6 +153,12 @@ class FerialEventNameGenerator
      */
     public function generateName(string $eventKey): ?string
     {
+        // gettext is process-global: if another generator (or request) has switched it to another language since
+        // this one was built, switch it back, so the frames come from this generator's catalogue.
+        if (LitLocale::$PRIMARY_LANGUAGE !== $this->primaryLanguage) {
+            $this->initializeGettext();
+        }
+
         // Try each pattern in order
         if (preg_match('/^AdventWeekdayDec(\d+)$/', $eventKey, $matches)) {
             return $this->generateAdventWeekdayDecName((int) $matches[1]);
