@@ -7,6 +7,7 @@ namespace LiturgicalCalendar\Tests\Models\Calendar\Temporale;
 use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEvent;
 use LiturgicalCalendar\Api\Models\Calendar\Temporale\AmbrosianTemporale;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -121,5 +122,35 @@ final class AmbrosianLatinNamesTest extends TestCase
         self::assertSame('Feria III post Dedicationem', $this->latinName(2026, 'AfterPentecostDedicationWeekday1Tuesday'));
         self::assertSame('Feria II post Dominicam I post Dedicationem', $this->latinName(2026, 'AfterPentecostDedicationWeekday2Monday'));
         self::assertSame('Feria II hebdomadæ ultimæ anni liturgici', $this->latinName(2026, 'AfterPentecostDedicationWeekday4Monday'));
+    }
+
+    /**
+     * Every name the engine produces, composed or from data, in Latin and Italian, for a year before the 2024 Missal
+     * and one after it: none is empty, none keeps a placeholder, none writes a week number in Arabic digits.
+     *
+     * @return array<string, array{int, string}>
+     */
+    public static function yearsAndLanguages(): array
+    {
+        return [
+            'Latin 1980'   => [1980, 'la'],
+            'Latin 2025'   => [2025, 'la'],
+            'Italian 1980' => [1980, 'it'],
+            'Italian 2025' => [2025, 'it'],
+        ];
+    }
+
+    #[DataProvider('yearsAndLanguages')]
+    public function testEveryNameIsComplete(int $year, string $language): void
+    {
+        $events = $this->runEngineEvents($year, $language);
+        self::assertNotEmpty($events);
+        $broken = [];
+        foreach ($events as $key => $event) {
+            if ('' === trim($event->name) || str_contains($event->name, '%') || 1 === preg_match('/\d/', $event->name)) {
+                $broken[] = $key . ': "' . $event->name . '"';
+            }
+        }
+        self::assertSame([], $broken);
     }
 }
