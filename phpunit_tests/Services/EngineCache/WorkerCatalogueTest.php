@@ -83,11 +83,16 @@ final class WorkerCatalogueTest extends TestCase
         touch($la, 2000);
         touch($po, 3000);
 
+        // A .po rewritten in place a second later changes neither a catalogue nor a folder: it must not count.
+        sleep(1);
+        file_put_contents($po, 'po, edited');
+        clearstatcache();
+
         // The newer of a file's mtime and ctime counts, and the ctime of a file just written is now.
         $newest = WorkerCatalogue::newestCatalogueChange($this->dir . '/i18n');
         self::assertNotNull($newest);
-        clearstatcache();
         self::assertGreaterThanOrEqual(max(filemtime($la), filectime($la), filemtime($it), filectime($it)), $newest);
+        self::assertLessThan(filectime($po), $newest);
     }
 
     /**
