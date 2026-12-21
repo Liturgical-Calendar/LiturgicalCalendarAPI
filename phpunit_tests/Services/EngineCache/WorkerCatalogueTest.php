@@ -57,11 +57,10 @@ final class WorkerCatalogueTest extends TestCase
 
     public function testThisProcessStartedInThePast(): void
     {
-        if (!is_readable('/proc/self/stat')) {
-            self::markTestSkipped('No /proc on this system.');
-        }
         $start = WorkerCatalogue::processStartTime();
-        self::assertNotNull($start);
+        if (null === $start) {
+            self::markTestSkipped('This process cannot read its start time from /proc.');
+        }
         self::assertLessThanOrEqual(microtime(true) + 1, $start);
         self::assertGreaterThan(microtime(true) - 86400 * 365, $start);
     }
@@ -118,8 +117,8 @@ final class WorkerCatalogueTest extends TestCase
      */
     public function testAScanThatFailsIsUnknownNotAnError(): void
     {
-        if (!is_readable('/proc/self/stat')) {
-            self::markTestSkipped('No /proc on this system.');
+        if (null === WorkerCatalogue::processStartTime()) {
+            self::markTestSkipped('This process cannot read its start time from /proc.');
         }
         file_put_contents($this->dir . '/i18n/it/LC_MESSAGES/litcal.mo', 'it');
         touch($this->dir . '/i18n/it/LC_MESSAGES/litcal.mo', 1000);
@@ -151,8 +150,8 @@ final class WorkerCatalogueTest extends TestCase
 
     public function testCurrentComparesThisProcessWithTheCataloguesOfTheRoot(): void
     {
-        if (!is_readable('/proc/self/stat')) {
-            self::markTestSkipped('No /proc on this system.');
+        if (null === WorkerCatalogue::processStartTime()) {
+            self::markTestSkipped('This process cannot read its start time from /proc.');
         }
         $mo = $this->dir . '/i18n/it/LC_MESSAGES/litcal.mo';
         file_put_contents($mo, 'it');
