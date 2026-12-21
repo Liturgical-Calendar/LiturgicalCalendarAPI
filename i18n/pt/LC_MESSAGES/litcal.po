@@ -869,9 +869,9 @@ msgid ""
 "the liturgical event `%2$s` for the year %3$d, but the Common was already "
 "set to that value. The override had no effect."
 msgstr ""
-"O calendário diocesano de %1$s declarou uma substituição `setProperty:"
-"common` para o evento litúrgico `%2$s` para o ano %3$d, mas o Comum já "
-"estava definido com esse valor. A substituição não teve efeito."
+"O calendário diocesano de %1$s declarou uma substituição "
+"`setProperty:common` para o evento litúrgico `%2$s` para o ano %3$d, mas o "
+"Comum já estava definido com esse valor. A substituição não teve efeito."
 
 #. translators: 1. Diocese name, 2. Event key, 3. Requested calendar year
 #: src/Handlers/CalendarHandler.php:1976

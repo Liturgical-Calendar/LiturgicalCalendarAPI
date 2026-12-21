@@ -865,9 +865,10 @@ msgid ""
 "the liturgical event `%2$s` for the year %3$d, but the grade was already set "
 "to that value. The override had no effect."
 msgstr ""
-"Le calendrier diocésain de %1$s a déclaré une substitution `setProperty:"
-"grade` pour l'événement liturgique `%2$s` pour l'année %3$d, mais le grade "
-"était déjà défini à cette valeur. La substitution n'a eu aucun effet."
+"Le calendrier diocésain de %1$s a déclaré une substitution "
+"`setProperty:grade` pour l'événement liturgique `%2$s` pour l'année %3$d, "
+"mais le grade était déjà défini à cette valeur. La substitution n'a eu aucun "
+"effet."
 
 #. translators: 1. Diocese name, 2. Event key, 3. Requested calendar year
 #: src/Handlers/CalendarHandler.php:1949
@@ -877,10 +878,10 @@ msgid ""
 "the liturgical event `%2$s` for the year %3$d, but the Common was already "
 "set to that value. The override had no effect."
 msgstr ""
-"Le calendrier diocésain de %1$s a déclaré une substitution `setProperty:"
-"common` pour l'événement liturgique `%2$s` pour l'année %3$d, mais le « "
-"Common » était déjà défini à cette valeur. La substitution n'a eu aucun "
-"effet."
+"Le calendrier diocésain de %1$s a déclaré une substitution "
+"`setProperty:common` pour l'événement liturgique `%2$s` pour l'année %3$d, "
+"mais le « Common » était déjà défini à cette valeur. La substitution n'a eu "
+"aucun effet."
 
 #. translators: 1. Diocese name, 2. Event key, 3. Requested calendar year
 #: src/Handlers/CalendarHandler.php:1976
@@ -890,9 +891,10 @@ msgid ""
 "liturgical event `%2$s` for the year %3$d, but the name was already set to "
 "that value. The override had no effect."
 msgstr ""
-"Le calendrier diocésain de %1$s a déclaré une substitution `setProperty:"
-"name` pour l'événement liturgique `%2$s` pour l'année %3$d, mais le nom "
-"était déjà défini à cette valeur. La substitution n'a eu aucun effet."
+"Le calendrier diocésain de %1$s a déclaré une substitution "
+"`setProperty:name` pour l'événement liturgique `%2$s` pour l'année %3$d, "
+"mais le nom était déjà défini à cette valeur. La substitution n'a eu aucun "
+"effet."
 
 #. translators: 1: Name of the celebration, 2: Its usual date, 3: The date to which it is transferred, 4: Requested calendar year
 #: src/Handlers/CalendarHandler.php:2368
