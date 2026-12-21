@@ -118,13 +118,18 @@ final class WorkerCatalogueTest extends TestCase
      */
     public function testAScanThatFailsIsUnknownNotAnError(): void
     {
-        if (!is_readable('/proc/self/stat') || 0 === posix_geteuid()) {
-            self::markTestSkipped('Needs /proc, and a user that permissions apply to.');
+        if (!is_readable('/proc/self/stat')) {
+            self::markTestSkipped('No /proc on this system.');
         }
         file_put_contents($this->dir . '/i18n/it/LC_MESSAGES/litcal.mo', 'it');
         touch($this->dir . '/i18n/it/LC_MESSAGES/litcal.mo', 1000);
         chmod($this->dir . '/i18n/la', 0);
+        clearstatcache();
         try {
+            if (is_readable($this->dir . '/i18n/la')) {
+                // root reads a folder at mode 0, so there is no failure to provoke.
+                self::markTestSkipped('This user reads folders whatever their permissions.');
+            }
             self::assertNull(WorkerCatalogue::newestCatalogueChange($this->dir . '/i18n'));
             self::assertTrue(WorkerCatalogue::mayBeStaleUnder($this->dir . '/'));
             self::assertNull(WorkerCatalogue::current($this->dir . '/'));
