@@ -80,6 +80,22 @@ class LatinUtils
         'trigesimæ quartæ',
     ];
 
+    /**
+     * A week number as an upper-case Roman numeral, as the Ambrosian books print it ("XII Domenica dopo Pentecoste",
+     * "Dominica XII post Pentecosten").
+     *
+     * @throws \InvalidArgumentException when the number is not between 1 and 40.
+     */
+    public static function romanNumeral(int $number): string
+    {
+        if ($number < 1 || $number > 40) {
+            throw new \InvalidArgumentException("No week is numbered {$number}.");
+        }
+        $tens  = ['', 'X', 'XX', 'XXX', 'XL'];
+        $units = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
+        return $tens[intdiv($number, 10)] . $units[$number % 10];
+    }
+
     public const LATIN_DAYOFTHEWEEK = [
         'Dominica',    //0=Sunday
         'Feria II',    //1=Monday

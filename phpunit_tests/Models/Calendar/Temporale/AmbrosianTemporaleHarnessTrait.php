@@ -54,12 +54,13 @@ trait AmbrosianTemporaleHarnessTrait
      * given civil year, mirroring how CalendarHandler wires RomanTemporale.
      *
      * @param array<string> $messages
+     * @param 'it'|'la'      $language the Ambrosian calendar's two languages
      */
-    private function buildContext(int $year, array &$messages): TemporaleContext
+    private function buildContext(int $year, array &$messages, string $language = 'it'): TemporaleContext
     {
         // Force the runtime primary language so LocaleDateFormatter + i18n load deterministically.
-        LitLocale::$PRIMARY_LANGUAGE = 'it';
-        LitLocale::$RUNTIME_LOCALE   = 'it_IT';
+        LitLocale::$PRIMARY_LANGUAGE = $language;
+        LitLocale::$RUNTIME_LOCALE   = 'la' === $language ? LitLocale::LATIN : 'it_IT';
 
         $dataFile = strtr(
             JsonData::AMBROSIAN_TEMPORALE_FILE->path(),
@@ -67,7 +68,7 @@ trait AmbrosianTemporaleHarnessTrait
         );
         $i18nFile = strtr(
             JsonData::AMBROSIAN_TEMPORALE_I18N_FILE->path(),
-            ['{locale}' => 'it']
+            ['{locale}' => $language]
         );
 
         $rawEvents = Utilities::jsonFileToObjectArray($dataFile);
@@ -101,11 +102,14 @@ trait AmbrosianTemporaleHarnessTrait
         );
     }
 
-    /** @return array<string,\LiturgicalCalendar\Api\Models\Calendar\LiturgicalEvent> map of event_key => event after buildTemporale */
-    private function runEngineEvents(int $year): array
+    /**
+     * @param 'it'|'la' $language
+     * @return array<string,\LiturgicalCalendar\Api\Models\Calendar\LiturgicalEvent> map of event_key => event after buildTemporale
+     */
+    private function runEngineEvents(int $year, string $language = 'it'): array
     {
         $messages = [];
-        $ctx      = $this->buildContext($year, $messages);
+        $ctx      = $this->buildContext($year, $messages, $language);
         ( new AmbrosianTemporale() )->buildTemporale($ctx);
 
         $events = [];

@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace LiturgicalCalendar\Api\Models\Calendar\Precedence;
 
 use LiturgicalCalendar\Api\DateTime;
+use LiturgicalCalendar\Api\Http\Logs\LoggerFactory;
 use LiturgicalCalendar\Api\Enum\LitGrade;
 use LiturgicalCalendar\Api\Enum\LitSeason;
 use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEvent;
 use LiturgicalCalendar\Api\Utilities;
+use Psr\Log\LoggerInterface;
 
 /**
  * Resolves same-day coincidences between Ambrosian liturgical events against
@@ -91,10 +93,20 @@ final class AmbrosianPrecedenceResolver implements PrecedenceResolver
      * moves) in at most a couple of passes -- transfer cascades are local
      * (a handful of days deep at most) -- so hitting this cap signals a
      * genuine anomaly (e.g. a pathological cycle of transfers) rather than
-     * a normal outcome, and is reported via `addMessage()` rather than
+     * a normal outcome, and is written to the 'precedence' log rather than
      * looped on indefinitely.
      */
     private const int MAX_RE_RESOLUTION_PASSES = 12;
+
+    /**
+     * @param ?LoggerInterface $logger where the resolver's own diagnostics go; the 'precedence' log when null
+     * @param int $maxPasses the re-resolution cap; only a test lowers it, to reach the cap
+     */
+    public function __construct(
+        private readonly ?LoggerInterface $logger = null,
+        private readonly int $maxPasses = self::MAX_RE_RESOLUTION_PASSES
+    ) {
+    }
 
     /**
      * Safety cap, in days, on {@see self::findNextFreeDay()}'s forward walk.
@@ -106,7 +118,7 @@ final class AmbrosianPrecedenceResolver implements PrecedenceResolver
 
     public function resolve(PrecedenceContext $ctx): void
     {
-        for ($pass = 1; $pass <= self::MAX_RE_RESOLUTION_PASSES; $pass++) {
+        for ($pass = 1; $pass <= $this->maxPasses; $pass++) {
             if (false === $this->resolveOnePass($ctx)) {
                 // Fixpoint reached: the last pass moved nothing, so no
                 // coincidence remains that this resolver's rules can act on.
@@ -114,11 +126,11 @@ final class AmbrosianPrecedenceResolver implements PrecedenceResolver
             }
         }
 
-        $ctx->addMessage(sprintf(
+        ( $this->logger ?? LoggerFactory::create('precedence', null, 30, false, true, false) )->warning(sprintf(
             'AmbrosianPrecedenceResolver: reached the %d-pass re-resolution cap without reaching a fixpoint; the '
                 . 'calendar may still contain an unresolved coincidence (this signals an anomaly and should not '
                 . 'happen for a real calendar).',
-            self::MAX_RE_RESOLUTION_PASSES
+            $this->maxPasses
         ));
     }
 
@@ -385,19 +397,18 @@ final class AmbrosianPrecedenceResolver implements PrecedenceResolver
         // ->date property in place (same object reference), so reading it
         // AFTER the move would report the new date twice instead of "impeded
         // on X, transferred to Y".
-        $originalDate = $loser->date->format('Y-m-d');
+        $originalDate = $this->messageDate($ctx, $loser->date);
         $monday       = ( clone $loser->date )->add(new \DateInterval('P1D'));
 
         $ctx->cal->moveLiturgicalEventDate($loserKey, $monday);
 
         $ctx->addMessage(sprintf(
-            '%s (%s), a Solemnity of the Lord, is impeded by the higher-ranking Sunday %s (%s) on %s and is transferred to the following Monday %s.',
+            /**translators: 1: name of a Solemnity of the Lord, 2: name of the Sunday, 3: date, 4: date of the following Monday */
+            _('The Solemnity of the Lord \'%1$s\' is impeded by the higher-ranking Sunday \'%2$s\' on %3$s and is transferred to the following Monday, %4$s.'),
             $loser->name,
-            $loserKey,
             $winner->name,
-            $winner->event_key,
             $originalDate,
-            $monday->format('Y-m-d')
+            $this->messageDate($ctx, $monday)
         ));
 
         return true;
@@ -420,12 +431,11 @@ final class AmbrosianPrecedenceResolver implements PrecedenceResolver
         $ctx->cal->addSuppressedEvent($loser);
 
         $ctx->addMessage(sprintf(
-            '%s (%s), a Feast of the Lord, is impeded by the higher-ranking Sunday %s (%s) on %s and is omitted this year (not transferred).',
+            /**translators: 1: name of a Feast of the Lord, 2: name of the Sunday, 3: date */
+            _('The Feast of the Lord \'%1$s\' is impeded by the higher-ranking Sunday \'%2$s\' on %3$s and is omitted this year (not transferred).'),
             $loser->name,
-            $loserKey,
             $winner->name,
-            $winner->event_key,
-            $loser->date->format('Y-m-d')
+            $this->messageDate($ctx, $loser->date)
         ));
 
         return false;
@@ -446,7 +456,7 @@ final class AmbrosianPrecedenceResolver implements PrecedenceResolver
         $loserKey = $loser->event_key;
         // Captured BEFORE either move below, for the same reason documented
         // in transferLordSolemnityToMonday().
-        $originalDate = $loser->date->format('Y-m-d');
+        $originalDate = $this->messageDate($ctx, $loser->date);
         $monday       = ( clone $loser->date )->add(new \DateInterval('P1D'));
 
         if ($ctx->cal->inSolemnities($monday)) {
@@ -455,14 +465,13 @@ final class AmbrosianPrecedenceResolver implements PrecedenceResolver
             $ctx->cal->moveLiturgicalEventDate($loserKey, $saturday);
 
             $ctx->addMessage(sprintf(
-                '%s (%s), a Solemnity, is impeded by the higher-ranking Sunday %s (%s) on %s; the following Monday %s is already occupied by another solemnity, so it is anticipated to the preceding Saturday %s.',
+                /**translators: 1: name of a Solemnity, 2: name of the Sunday, 3: date, 4: date of the following Monday, 5: date of the preceding Saturday */
+                _('The Solemnity \'%1$s\' is impeded by the higher-ranking Sunday \'%2$s\' on %3$s; the following Monday, %4$s, is already occupied by another solemnity, so it is anticipated to the preceding Saturday, %5$s.'),
                 $loser->name,
-                $loserKey,
                 $winner->name,
-                $winner->event_key,
                 $originalDate,
-                $monday->format('Y-m-d'),
-                $saturday->format('Y-m-d')
+                $this->messageDate($ctx, $monday),
+                $this->messageDate($ctx, $saturday)
             ));
             return true;
         }
@@ -470,13 +479,12 @@ final class AmbrosianPrecedenceResolver implements PrecedenceResolver
         $ctx->cal->moveLiturgicalEventDate($loserKey, $monday);
 
         $ctx->addMessage(sprintf(
-            '%s (%s), a Solemnity, is impeded by the higher-ranking Sunday %s (%s) on %s and is transferred to the following Monday %s.',
+            /**translators: 1: name of a Solemnity, 2: name of the Sunday, 3: date, 4: date of the following Monday */
+            _('The Solemnity \'%1$s\' is impeded by the higher-ranking Sunday \'%2$s\' on %3$s and is transferred to the following Monday, %4$s.'),
             $loser->name,
-            $loserKey,
             $winner->name,
-            $winner->event_key,
             $originalDate,
-            $monday->format('Y-m-d')
+            $this->messageDate($ctx, $monday)
         ));
 
         return true;
@@ -512,16 +520,11 @@ final class AmbrosianPrecedenceResolver implements PrecedenceResolver
             $ctx->cal->addSuppressedEvent($winner);
 
             $ctx->addMessage(sprintf(
-                '%s (%s) impedes the ferie of Lent %s (%s) on %s, but per norm 4 a Lenten ferie yields only to the '
-                    . 'Annunciation or St Joseph, so %s is itself impeded; no day free of ranks 1-10 was found '
-                    . 'within %d days to transfer it to, so it is suppressed as a guard (this should not happen '
-                    . 'for a real calendar).',
+                /**translators: 1: name of a celebration, 2: name of a Lenten feria, 3: date, 4: a number of days */
+                _('\'%1$s\' impedes the Lenten feria \'%2$s\' on %3$s, but by norm 4 a Lenten feria yields only to the Annunciation or St Joseph, so \'%1$s\' is itself impeded; no day free of ranks 1-10 was found within %4$d days to transfer it to, so it is suppressed as a guard (this should not happen for a real calendar).'),
                 $winner->name,
-                $winnerKey,
                 $loser->name,
-                $loser->event_key,
-                $winner->date->format('Y-m-d'),
-                $winner->name,
+                $this->messageDate($ctx, $winner->date),
                 self::MAX_FREE_DAY_WALK_DAYS
             ));
 
@@ -531,21 +534,17 @@ final class AmbrosianPrecedenceResolver implements PrecedenceResolver
         // Captured BEFORE the move, for the same reason documented in
         // transferLordSolemnityToMonday(): moveLiturgicalEventDate() mutates
         // $winner's ->date property in place.
-        $originalDate = $winner->date->format('Y-m-d');
+        $originalDate = $this->messageDate($ctx, $winner->date);
 
         $ctx->cal->moveLiturgicalEventDate($winnerKey, $target);
 
         $ctx->addMessage(sprintf(
-            '%s (%s) impedes the ferie of Lent %s (%s) on %s, but per norm 4 a Lenten ferie yields only to the '
-                . 'Annunciation or St Joseph; the ferie retains its liturgical precedence and %s is instead '
-                . 'transferred, per n.56, to the first subsequent day free of ranks 1-10, %s.',
+            /**translators: 1: name of a celebration, 2: name of a Lenten feria, 3: date, 4: date the celebration is transferred to */
+            _('\'%1$s\' impedes the Lenten feria \'%2$s\' on %3$s, but by norm 4 a Lenten feria yields only to the Annunciation or St Joseph; the feria keeps its precedence and \'%1$s\' is instead transferred, by n. 56, to the first following day free of ranks 1-10, %4$s.'),
             $winner->name,
-            $winnerKey,
             $loser->name,
-            $loser->event_key,
             $originalDate,
-            $winner->name,
-            $target->format('Y-m-d')
+            $this->messageDate($ctx, $target)
         ));
 
         return true;
@@ -572,21 +571,20 @@ final class AmbrosianPrecedenceResolver implements PrecedenceResolver
         $newDate    = ( clone $easter )->add(new \DateInterval("P{$offset}D"));
         // Captured BEFORE the move, for the same reason documented in
         // transferLordSolemnityToMonday().
-        $originalDate = $loser->date->format('Y-m-d');
+        $originalDate = $this->messageDate($ctx, $loser->date);
 
         $ctx->cal->moveLiturgicalEventDate($loserKey, $newDate);
 
         $ctx->addMessage(sprintf(
-            '%s (%s) is impeded by the higher-ranking %s (%s) on %s, falling within the Sabato in traditione '
-                . 'symboli/settimana autentica window; per norm 4 it is transferred to the %s after the Easter '
-                . 'octave, %s.',
+            $isStJoseph
+                /**translators: 1: name of St Joseph, 2: name of the celebration that impedes it, 3: date, 4: date of the Tuesday after the Easter octave */
+                ? _('\'%1$s\' is impeded by the higher-ranking \'%2$s\' on %3$s, between the Sabato in traditione symboli and the end of the Settimana autentica; by norm 4 it is transferred to the Tuesday after the Easter octave, %4$s.')
+                /**translators: 1: name of the Annunciation, 2: name of the celebration that impedes it, 3: date, 4: date of the Monday after the Easter octave */
+                : _('\'%1$s\' is impeded by the higher-ranking \'%2$s\' on %3$s, between the Sabato in traditione symboli and the end of the Settimana autentica; by norm 4 it is transferred to the Monday after the Easter octave, %4$s.'),
             $loser->name,
-            $loserKey,
             $winner->name,
-            $winner->event_key,
             $originalDate,
-            $isStJoseph ? 'Tuesday' : 'Monday',
-            $newDate->format('Y-m-d')
+            $this->messageDate($ctx, $newDate)
         ));
 
         return true;
@@ -614,13 +612,11 @@ final class AmbrosianPrecedenceResolver implements PrecedenceResolver
             $ctx->cal->addSuppressedEvent($loser);
 
             $ctx->addMessage(sprintf(
-                '%s (%s) is impeded by the higher-ranking %s (%s) on %s and no day free of ranks 1-10 was found '
-                    . 'within %d days; suppressed as a guard (this should not happen for a real calendar).',
+                /**translators: 1: name of a celebration, 2: name of the celebration that impedes it, 3: date, 4: a number of days */
+                _('\'%1$s\' is impeded by the higher-ranking \'%2$s\' on %3$s and no day free of ranks 1-10 was found within %4$d days; it is suppressed as a guard (this should not happen for a real calendar).'),
                 $loser->name,
-                $loserKey,
                 $winner->name,
-                $winner->event_key,
-                $loser->date->format('Y-m-d'),
+                $this->messageDate($ctx, $loser->date),
                 self::MAX_FREE_DAY_WALK_DAYS
             ));
 
@@ -629,19 +625,17 @@ final class AmbrosianPrecedenceResolver implements PrecedenceResolver
 
         // Captured BEFORE the move, for the same reason documented in
         // transferLordSolemnityToMonday().
-        $originalDate = $loser->date->format('Y-m-d');
+        $originalDate = $this->messageDate($ctx, $loser->date);
 
         $ctx->cal->moveLiturgicalEventDate($loserKey, $target);
 
         $ctx->addMessage(sprintf(
-            '%s (%s) is impeded by the higher-ranking %s (%s) on %s and, per n.56, is transferred to the '
-                . 'first subsequent day free of ranks 1-10, %s.',
+            /**translators: 1: name of a celebration, 2: name of the celebration that impedes it, 3: date, 4: date the celebration is transferred to */
+            _('\'%1$s\' is impeded by the higher-ranking \'%2$s\' on %3$s and, by n. 56, is transferred to the first following day free of ranks 1-10, %4$s.'),
             $loser->name,
-            $loserKey,
             $winner->name,
-            $winner->event_key,
             $originalDate,
-            $target->format('Y-m-d')
+            $this->messageDate($ctx, $target)
         ));
 
         return true;
@@ -708,17 +702,25 @@ final class AmbrosianPrecedenceResolver implements PrecedenceResolver
         $ctx->cal->addSuppressedEvent($loser);
 
         $ctx->addMessage(sprintf(
-            // "higher-precedence", not "higher-ranking": on a comune BVM-vs-saint day the two
-            // share Tabella rank 10 and the winner is decided by the composite key's tiebreak,
-            // so the ranks are equal even though the precedence is not.
-            '%s (%s) is suppressed by the higher-precedence %s (%s) on %s.',
+            // "higher-precedence", not "higher-ranking": on a comune BVM-vs-saint day the two share Tabella rank 10
+            // and the winner is decided by the composite key's tiebreak, so the ranks are equal but the precedence is not.
+            /**translators: 1: name of a celebration, 2: name of the celebration that takes precedence over it, 3: date */
+            _('\'%1$s\' is suppressed by the higher-precedence \'%2$s\' on %3$s.'),
             $loser->name,
-            $loserKey,
             $winner->name,
-            $winner->event_key,
-            $loser->date->format('Y-m-d')
+            $this->messageDate($ctx, $loser->date)
         ));
 
         return false;
+    }
+
+    /**
+     * A date as the messages show it: day and month in the request's language, then the year. The year is needed
+     * because an Ambrosian calendar is a liturgical year by default, and spans two civil years: without it, 30 November
+     * 2024 and 30 November 2025 would read the same.
+     */
+    private function messageDate(PrecedenceContext $ctx, DateTime $date): string
+    {
+        return $ctx->localeDateFormatter->formatLocalizedDate($date) . ' ' . $date->format('Y');
     }
 }

@@ -6,6 +6,7 @@ namespace LiturgicalCalendar\Tests\Models\Calendar\Sanctorale;
 
 use LiturgicalCalendar\Api\DateTime;
 use LiturgicalCalendar\Api\Enum\JsonData;
+use LiturgicalCalendar\Api\LocaleDateFormatter;
 use LiturgicalCalendar\Api\Models\Calendar\Precedence\AmbrosianLiturgicalDayRank;
 use LiturgicalCalendar\Api\Models\Calendar\Precedence\AmbrosianPrecedenceResolver;
 use LiturgicalCalendar\Api\Utilities;
@@ -112,11 +113,12 @@ final class AmbrosianRealYearBvmMemorialPrecedenceTest extends TestCase
         // rank 10, so a message claiming a higher RANK would be factually wrong.
         $suppressionMessages = array_values(array_filter(
             $messages,
-            static fn (string $message): bool => str_contains($message, "($saintKey)") && str_contains($message, 'suppressed')
+            static fn (string $message): bool => str_contains($message, "'$saint->name'") && str_contains($message, 'suppressed')
         ));
         self::assertCount(1, $suppressionMessages, "Expected exactly one suppression message naming $saintKey ($date)");
+        $localizedDate = ( new LocaleDateFormatter('it_IT') )->formatLocalizedDate(DateTime::fromFormat(( new \DateTimeImmutable($date) )->format('j-n-Y'))) . ' ' . substr($date, 0, 4);
         self::assertSame(
-            "$saint->name ($saintKey) is suppressed by the higher-precedence $bvm->name ($bvmKey) on $date.",
+            "'$saint->name' is suppressed by the higher-precedence '$bvm->name' on $localizedDate.",
             $suppressionMessages[0],
             "The suppression message must attribute the outcome to higher PRECEDENCE, not a higher rank ($date)"
         );
