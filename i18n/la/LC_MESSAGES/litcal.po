@@ -987,7 +987,7 @@ msgstr ""
 #. translators: You can ignore this translation if the Feast has not been inserted by the Episcopal Conference
 #: src/Handlers/CalendarHandler.php:2760
 msgid "Our Lord Jesus Christ, The Eternal High Priest"
-msgstr "Domini Nostri Iesu Christi Summi et Aeterni Sacerdotis"
+msgstr "Domini Nostri Iesu Christi Summi et Æterni Sacerdotis"
 
 #. translators: 1: National Calendar, 2: Requested calendar year, 3: source of the rule
 #: src/Handlers/CalendarHandler.php:2772
