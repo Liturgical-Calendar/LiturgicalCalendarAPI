@@ -243,6 +243,30 @@ final class HealthHandlerTest extends AbstractHandlerTestCase
     }
 
     /**
+     * The translations block tells a deploy whether the worker that answered has the catalogues on disk (#1227): true
+     * or false, or null where the process start time cannot be read. A worker still holding the previous release's
+     * catalogues is the normal state of a deploy until php-fpm reloads, so it never degrades the endpoint.
+     */
+    public function testGetSurfacesWhetherThisWorkersCataloguesAreCurrent(): void
+    {
+        $response = ( new HealthHandler() )->handle(
+            $this->requestFor('GET', '/health', [], [])
+        );
+
+        $body = $this->decodeJsonBody($response);
+
+        self::assertArrayHasKey('translations', $body);
+        /** @var array<string, mixed> $translations */
+        $translations = $body['translations'];
+        self::assertArrayHasKey('worker_catalogue_current', $translations);
+        self::assertContains($translations['worker_catalogue_current'], [true, false, null]);
+        // In this test process the catalogues predate the process, so it reports them current.
+        if (null !== $translations['worker_catalogue_current']) {
+            self::assertTrue($translations['worker_catalogue_current']);
+        }
+    }
+
+    /**
      * The wider_region_membership block must reach the HTTP response, and a `warning` in it
      * must NOT change the top-level status or the HTTP code — same non-escalation contract as
      * every other nested block here.
