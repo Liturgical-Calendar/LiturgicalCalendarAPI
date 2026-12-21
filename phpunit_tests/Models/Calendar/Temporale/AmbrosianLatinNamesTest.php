@@ -128,7 +128,7 @@ final class AmbrosianLatinNamesTest extends TestCase
      * Every name the engine produces, composed or from data, in Latin and Italian, for a year before the 2024 Missal
      * and one after it: none is empty, none keeps a placeholder, none writes a week number in Arabic digits.
      *
-     * @return array<string, array{int, string}>
+     * @return array<string, array{int, 'it'|'la'}>
      */
     public static function yearsAndLanguages(): array
     {
@@ -140,6 +140,9 @@ final class AmbrosianLatinNamesTest extends TestCase
         ];
     }
 
+    /**
+     * @param 'it'|'la' $language
+     */
     #[DataProvider('yearsAndLanguages')]
     public function testEveryNameIsComplete(int $year, string $language): void
     {

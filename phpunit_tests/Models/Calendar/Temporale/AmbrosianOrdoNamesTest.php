@@ -53,30 +53,6 @@ final class AmbrosianOrdoNamesTest extends TestCase
     ];
 
     /**
-     * The families whose names already match the ordo. Each task of the #1221 plan adds the families it fixes, so the
-     * suite stays green at every commit; with AMBROSIAN_ORDO_ALL=1 every family is checked.
-     *
-     * @var list<string>
-     */
-    private const array FAMILIES_DONE = [
-        'advent-weekdays',
-        'prenatal-ferie',
-        'christmas-time',
-        'after-epiphany-weekdays',
-        'sundays-after-epiphany',
-        'lent-weekdays',
-        'holy-week',
-        'easter-weekdays',
-        'after-pentecost',
-        'sundays-after-pentecost',
-        'martyrdom',
-        'sundays-after-martyrdom',
-        'dedication',
-        'sundays-after-dedication',
-        'last-week',
-    ];
-
-    /**
      * Titles that look temporal but are not composed by the engine: their names come from source data, where the
      * Missal wins over the ordo (#1221). Listed so that a composed title no family matches cannot hide among them.
      *
@@ -98,7 +74,7 @@ final class AmbrosianOrdoNamesTest extends TestCase
      */
     private const array EXCLUDED = [
         // 26–28 December: the ordo heads the day with the octave day and gives the saint below; the engine places the
-        // saint's feast on the day. A precedence question, filed separately (#1221).
+        // saint's feast on the day. A precedence question (#1238).
         '/^(II|III|IV) Giorno (dell’Ottava )?del Natale del Signore$/u'                              => 'octave days 26–28 December',
         // One-off slips the ordo itself contradicts on the neighbouring days.
         '/^' . self::WEEKDAY . ' della [IVX]+ Domenica di (Quaresima|Pentecoste|dopo Pentecoste)$/u' => 'slip: "settimana della" missing',
@@ -108,7 +84,7 @@ final class AmbrosianOrdoNamesTest extends TestCase
         '/^' . self::WEEKDAY . ' della [IVX]+ settimana dopo la Dedicazione$/u'                      => 'November 2024 only',
         '/^' . self::WEEKDAY . ' dell’ultima settimana dopo l’Epifania$/u'                           => 'February 2024 only',
         '/^' . self::WEEKDAY . ' prima della Dedicazione$/u'                                         => '2021–2022 only',
-        // A Sunday from 29 to 31 December: the engine places no event on it yet. Filed with the octave days (#1221).
+        // A Sunday from 29 to 31 December: the engine places no event on it yet (#1238).
         '/^Domenica nell’Ottava del Natale del Signore$/u'                                           => 'Sunday within the Christmas octave',
         // 24 December: the ordo heads the morning Mass, not the day.
         '/^Messa feriale al mattino$/u'                                                              => '24 December morning Mass',
@@ -133,7 +109,7 @@ final class AmbrosianOrdoNamesTest extends TestCase
 
     /**
      * Events whose names come from the Missal's data, not from the engine: on their days the ordo's title is not
-     * compared, because for data the Missal wins (#1221). Differences between the two are reported separately.
+     * compared, because for data the Missal wins (#1221). The differences are listed in #1237.
      *
      * @var list<string>
      */
@@ -228,12 +204,8 @@ final class AmbrosianOrdoNamesTest extends TestCase
      */
     public static function families(): array
     {
-        $families = '1' === getenv('AMBROSIAN_ORDO_ALL') ? array_keys(self::FAMILIES) : self::FAMILIES_DONE;
-        if ([] === $families) {
-            return ['no family done yet' => ['']];
-        }
         $cases = [];
-        foreach ($families as $family) {
+        foreach (array_keys(self::FAMILIES) as $family) {
             $cases[$family] = [$family];
         }
         return $cases;
@@ -242,11 +214,6 @@ final class AmbrosianOrdoNamesTest extends TestCase
     #[DataProvider('families')]
     public function testGeneratedNamesMatchTheOrdo(string $family): void
     {
-        if ('' === $family) {
-            self::assertSame([], array_diff(self::FAMILIES_DONE, array_keys(self::FAMILIES)));
-            return;
-        }
-        self::assertArrayHasKey($family, self::FAMILIES);
 
         $mismatches = [];
         $compared   = 0;
