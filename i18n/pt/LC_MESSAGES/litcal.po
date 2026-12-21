@@ -10,8 +10,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
-"POT-Creation-Date: 2026-12-21 16:16+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 22:46+0000\n"
 "PO-Revision-Date: 2026-12-21 17:22+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Portuguese <https://translate.johnromanodorazio.com/projects/"
@@ -661,14 +661,14 @@ msgstr "%s de dezembro"
 
 #. translators: %s is an ordinal number (1st, 2nd, 3rd)
 #. translators: %s is an ordinal number (first, second...)
-#: src/FerialEventNameGenerator.php:277 src/Handlers/CalendarHandler.php:2980
+#: src/FerialEventNameGenerator.php:277 src/Handlers/CalendarHandler.php:2981
 #, php-format
 msgid "of the %s Week of Advent"
 msgstr "da %s Semana do Advento"
 
 #. translators: %s is an ordinal number (2nd, 3rd, etc.) - Day of Christmas Octave
 #. translators: %s is an ordinal number (first, second...)
-#: src/FerialEventNameGenerator.php:294 src/Handlers/CalendarHandler.php:3038
+#: src/FerialEventNameGenerator.php:294 src/Handlers/CalendarHandler.php:3039
 #, php-format
 msgid "%s Day of the Octave of Christmas"
 msgstr "%s Dia da Oitava de Natal"
@@ -687,13 +687,13 @@ msgid "%s after Epiphany"
 msgstr "%s após a Epifania"
 
 #. translators: Day after Ash Wednesday pattern
-#: src/FerialEventNameGenerator.php:352 src/Handlers/CalendarHandler.php:3144
+#: src/FerialEventNameGenerator.php:352 src/Handlers/CalendarHandler.php:3145
 msgid "after Ash Wednesday"
 msgstr "após a Quarta-feira de Cinzas"
 
 #. translators: %s is an ordinal number (1st, 2nd, 3rd)
 #. translators: %s is an ordinal number (first, second...)
-#: src/FerialEventNameGenerator.php:365 src/Handlers/CalendarHandler.php:3123
+#: src/FerialEventNameGenerator.php:365 src/Handlers/CalendarHandler.php:3124
 #, php-format
 msgid "of the %s Week of Lent"
 msgstr "da %s Semana da Quaresma"
@@ -705,14 +705,14 @@ msgid "%s within the Octave of Easter"
 msgstr "%s dentro da Oitava da Páscoa"
 
 #. translators: %s is an ordinal number (2nd, 3rd, etc.)
-#: src/FerialEventNameGenerator.php:390 src/Handlers/CalendarHandler.php:4253
+#: src/FerialEventNameGenerator.php:390 src/Handlers/CalendarHandler.php:4254
 #, php-format
 msgid "of the %s Week of Easter"
 msgstr "da %s Semana da Páscoa"
 
 #. translators: %s is an ordinal number (1st, 2nd, etc.)
-#: src/FerialEventNameGenerator.php:403 src/Handlers/CalendarHandler.php:4329
-#: src/Handlers/CalendarHandler.php:4377
+#: src/FerialEventNameGenerator.php:403 src/Handlers/CalendarHandler.php:4330
+#: src/Handlers/CalendarHandler.php:4378
 #, php-format
 msgid "of the %s Week of Ordinary Time"
 msgstr "da %s Semana do Tempo Comum"
@@ -723,14 +723,14 @@ msgstr "da %s Semana do Tempo Comum"
 msgid "%s of Holy Week"
 msgstr "%s da Semana Santa"
 
-#: src/Handlers/CalendarHandler.php:712
+#: src/Handlers/CalendarHandler.php:713
 #, php-format
 msgid ""
 "The name of the diocese could not be derived from the diocese ID \"%s\"."
 msgstr "O nome da diocese não pôde ser derivado do ID da diocese \"%s\"."
 
 #. translators: 1: id of a group of dioceses, 2: what does not agree (in English)
-#: src/Handlers/CalendarHandler.php:808
+#: src/Handlers/CalendarHandler.php:809
 #, php-format
 msgid ""
 "The diocesan group %1$s does not agree with the calendars of its members: "
@@ -740,7 +740,7 @@ msgstr ""
 "%2$s."
 
 #. translators: 1: id of a diocese, 2: id of a group of dioceses
-#: src/Handlers/CalendarHandler.php:841
+#: src/Handlers/CalendarHandler.php:842
 #, php-format
 msgid ""
 "The diocese %1$s is listed in the diocesan group %2$s, but has no calendar: "
@@ -750,7 +750,7 @@ msgstr ""
 "calendário: ficou fora do calendário do grupo."
 
 #. translators: 1: id of a diocese, 2: a locale, 3: id of a group of dioceses
-#: src/Handlers/CalendarHandler.php:856
+#: src/Handlers/CalendarHandler.php:857
 #, php-format
 msgid ""
 "The calendar of the diocese %1$s has no translation in the locale %2$s: it "
@@ -760,7 +760,7 @@ msgstr ""
 "do calendário do grupo %3$s."
 
 #. translators: 1: Name of the diocese, 2: comma separated keys of the holy days of obligation
-#: src/Handlers/CalendarHandler.php:943
+#: src/Handlers/CalendarHandler.php:944
 #, php-format
 msgid ""
 "In the %1$s the holy days of obligation differ from those of the national "
@@ -770,7 +770,7 @@ msgstr ""
 "%2$s."
 
 #. translators: %s: id of a diocese
-#: src/Handlers/CalendarHandler.php:1026
+#: src/Handlers/CalendarHandler.php:1027
 #, php-format
 msgid ""
 "The calendar of the diocese %s could not be calculated with its own "
@@ -779,7 +779,7 @@ msgstr ""
 "Não foi possível calcular o calendário da diocese %s com as definições "
 "próprias; por isso, as celebrações que eles deslocam não aparecem para ela."
 
-#: src/Handlers/CalendarHandler.php:1424
+#: src/Handlers/CalendarHandler.php:1425
 #, php-format
 msgid ""
 "Only years from 1970 and after are supported. You tried requesting the year "
@@ -787,7 +787,7 @@ msgid ""
 msgstr ""
 "Apenas anos a partir de 1970 são suportados. Você tentou solicitar o ano %d."
 
-#: src/Handlers/CalendarHandler.php:1431
+#: src/Handlers/CalendarHandler.php:1432
 #, php-format
 msgid "Only years until 9999 are supported. You tried requesting the year %d."
 msgstr "Apenas anos até 9999 são suportados. Você tentou solicitar o ano %d."
@@ -797,7 +797,7 @@ msgstr "Apenas anos até 9999 são suportados. Você tentou solicitar o ano %d."
 #.  2. Name of the Ambrosian Missal edition in force for that year
 #.  3. Name of the Ambrosian Missal edition the sanctorale was actually read from
 #.
-#: src/Handlers/CalendarHandler.php:1585
+#: src/Handlers/CalendarHandler.php:1586
 #, php-format
 msgid ""
 "The sanctorale for the year %1$d was taken from the %3$s: this API does not "
@@ -810,7 +810,7 @@ msgstr ""
 #.  1. Event key of the Ambrosian comune sanctorale event that was skipped
 #.  2. Name of the Ambrosian Missal edition the sanctorale event was read from
 #.
-#: src/Handlers/CalendarHandler.php:1606
+#: src/Handlers/CalendarHandler.php:1607
 #, php-format
 msgid ""
 "The Ambrosian comune sanctorale event `%1$s` from the %2$s was skipped "
@@ -822,7 +822,7 @@ msgstr ""
 "Tempore, que tem precedência."
 
 #. translators: 1. Diocese name, 2. Event key, 3. Requested calendar year
-#: src/Handlers/CalendarHandler.php:1813
+#: src/Handlers/CalendarHandler.php:1814
 #, php-format
 msgid ""
 "The diocesan calendar of %1$s tried to declare a new liturgical event `%2$s` "
@@ -838,7 +838,7 @@ msgstr ""
 "com `createNew`. A declaração foi pulada."
 
 #. translators: 1. Diocese name, 2. Event key, 3. Requested calendar year
-#: src/Handlers/CalendarHandler.php:1863
+#: src/Handlers/CalendarHandler.php:1864
 #, php-format
 msgid ""
 "The diocesan calendar of %1$s tried to modify the liturgical event `%2$s`, "
@@ -850,7 +850,7 @@ msgstr ""
 "pulada."
 
 #. translators: 1. Diocese name, 2. Event key, 3. Requested calendar year
-#: src/Handlers/CalendarHandler.php:1916
+#: src/Handlers/CalendarHandler.php:1917
 #, php-format
 msgid ""
 "The diocesan calendar of %1$s declared a `setProperty:grade` override for "
@@ -862,7 +862,7 @@ msgstr ""
 "definido com esse valor. A substituição não teve efeito."
 
 #. translators: 1. Diocese name, 2. Event key, 3. Requested calendar year
-#: src/Handlers/CalendarHandler.php:1949
+#: src/Handlers/CalendarHandler.php:1950
 #, php-format
 msgid ""
 "The diocesan calendar of %1$s declared a `setProperty:common` override for "
@@ -874,7 +874,7 @@ msgstr ""
 "Comum já estava definido com esse valor. A substituição não teve efeito."
 
 #. translators: 1. Diocese name, 2. Event key, 3. Requested calendar year
-#: src/Handlers/CalendarHandler.php:1976
+#: src/Handlers/CalendarHandler.php:1977
 #, php-format
 msgid ""
 "The diocesan calendar of %1$s declared a `setProperty:name` override for the "
@@ -886,7 +886,7 @@ msgstr ""
 "definido com esse valor. A substituição não teve efeito."
 
 #. translators: 1: Name of the celebration, 2: Its usual date, 3: The date to which it is transferred, 4: Requested calendar year
-#: src/Handlers/CalendarHandler.php:2368
+#: src/Handlers/CalendarHandler.php:2369
 #, php-format
 msgid ""
 "'%1$s' is transferred from %2$s to %3$s in the year %4$d, according to the "
@@ -906,9 +906,9 @@ msgstr ""
 #.  6: Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments
 #.
 #. translators: 1: Solemnity name, 2: Coinciding Solemnity name, 3: Requested calendar year, 4: Explicatory string for the transferral, 5: actual date for the transferral, 6: Reference to the norm that governs the transferral
-#: src/Handlers/CalendarHandler.php:2469 src/Handlers/CalendarHandler.php:2489
-#: src/Handlers/CalendarHandler.php:2540 src/Handlers/CalendarHandler.php:2592
-#: src/Handlers/CalendarHandler.php:4858
+#: src/Handlers/CalendarHandler.php:2470 src/Handlers/CalendarHandler.php:2490
+#: src/Handlers/CalendarHandler.php:2541 src/Handlers/CalendarHandler.php:2593
+#: src/Handlers/CalendarHandler.php:4859
 #, php-format
 msgid ""
 "The Solemnity '%1$s' falls on %2$s in the year %3$d, the celebration has "
@@ -917,15 +917,15 @@ msgstr ""
 "A Solenidade '%1$s' cai em %2$s no ano %3$d, a celebração foi transferida "
 "para %4$s (%5$s) conforme o %6$s."
 
-#: src/Handlers/CalendarHandler.php:2473
+#: src/Handlers/CalendarHandler.php:2474
 msgid "the Saturday preceding Palm Sunday"
 msgstr "o sábado anterior ao Domingo de Ramos"
 
-#: src/Handlers/CalendarHandler.php:2476 src/Handlers/CalendarHandler.php:2496
-#: src/Handlers/CalendarHandler.php:2546 src/Handlers/CalendarHandler.php:2644
-#: src/Handlers/CalendarHandler.php:3241 src/Handlers/CalendarHandler.php:3589
-#: src/Handlers/CalendarHandler.php:4130 src/Handlers/CalendarHandler.php:4146
-#: src/Handlers/CalendarHandler.php:4164 src/Handlers/CalendarHandler.php:4203
+#: src/Handlers/CalendarHandler.php:2477 src/Handlers/CalendarHandler.php:2497
+#: src/Handlers/CalendarHandler.php:2547 src/Handlers/CalendarHandler.php:2645
+#: src/Handlers/CalendarHandler.php:3242 src/Handlers/CalendarHandler.php:3590
+#: src/Handlers/CalendarHandler.php:4131 src/Handlers/CalendarHandler.php:4147
+#: src/Handlers/CalendarHandler.php:4165 src/Handlers/CalendarHandler.php:4204
 #: src/Models/Calendar/LiturgicalEventCollection.php:2251
 #: src/Models/Decrees/DecreeEventMetadata.php:75
 #: src/Models/RegionalData/NationalData/LitCalItemMakePatronMetadata.php:54
@@ -935,24 +935,24 @@ msgid ""
 msgstr ""
 "Decreto do Dicastério para o Culto Divino e a Disciplina dos Sacramentos"
 
-#: src/Handlers/CalendarHandler.php:2493
+#: src/Handlers/CalendarHandler.php:2494
 msgid "the Monday following the Second Sunday of Easter"
 msgstr "a segunda-feira após o Segundo Domingo de Páscoa"
 
-#: src/Handlers/CalendarHandler.php:2544 src/Handlers/CalendarHandler.php:4862
+#: src/Handlers/CalendarHandler.php:2545 src/Handlers/CalendarHandler.php:4863
 msgid "the following Monday"
 msgstr "a próxima segunda-feira"
 
-#: src/Handlers/CalendarHandler.php:2596
+#: src/Handlers/CalendarHandler.php:2597
 msgid "the following day"
 msgstr "o dia seguinte"
 
-#: src/Handlers/CalendarHandler.php:2598 src/Handlers/CalendarHandler.php:4864
+#: src/Handlers/CalendarHandler.php:2599 src/Handlers/CalendarHandler.php:4865
 msgid "General Norms for the Liturgical Year and the Calendar"
 msgstr "Normas Gerais para o Ano Litúrgico e o Calendário"
 
 #. translators: 1: Solemnity name, 2: Coinciding Solemnity name, 3: Requested calendar year
-#: src/Handlers/CalendarHandler.php:2603 src/Handlers/CalendarHandler.php:2618
+#: src/Handlers/CalendarHandler.php:2604 src/Handlers/CalendarHandler.php:2619
 #, php-format
 msgid ""
 "The Solemnity '%1$s' coincides with the Solemnity '%2$s' in the year %3$d. "
@@ -969,7 +969,7 @@ msgstr ""
 #.  3: Requested calendar year,
 #.  4: Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments
 #.
-#: src/Handlers/CalendarHandler.php:2656
+#: src/Handlers/CalendarHandler.php:2657
 #, php-format
 msgid ""
 "Seeing that the Solemnity '%1$s' coincides with the Solemnity '%2$s' in the "
@@ -979,7 +979,7 @@ msgstr ""
 "ela foi antecipada em um dia conforme %4$s."
 
 #. translators: 1: LiturgicalEvent name (Christmas), 2: Requested calendar year, 3: LiturgicalEvent name (Holy Family), 4: New date for Holy Family
-#: src/Handlers/CalendarHandler.php:2737
+#: src/Handlers/CalendarHandler.php:2738
 #, php-format
 msgid ""
 "'%1$s' falls on a Sunday in the year %2$d, therefore the Feast '%3$s' is "
@@ -989,12 +989,12 @@ msgstr ""
 "%4$s em vez do domingo após o Natal."
 
 #. translators: You can ignore this translation if the Feast has not been inserted by the Episcopal Conference
-#: src/Handlers/CalendarHandler.php:2760
+#: src/Handlers/CalendarHandler.php:2761
 msgid "Our Lord Jesus Christ, The Eternal High Priest"
 msgstr "Nosso Senhor Jesus Cristo, O Eterno Sumo Sacerdote"
 
 #. translators: 1: National Calendar, 2: Requested calendar year, 3: source of the rule
-#: src/Handlers/CalendarHandler.php:2772
+#: src/Handlers/CalendarHandler.php:2773
 #, php-format
 msgid ""
 "In 2012, Pope Benedict XVI gave faculty to the Episcopal Conferences to "
@@ -1008,7 +1008,7 @@ msgstr ""
 "aplicável ao calendário '%1$s' no ano '%2$d' (%3$s)."
 
 #. translators: 1: LiturgicalEvent name, 2: Superseding LiturgicalEvent grade, 3: Superseding LiturgicalEvent name, 4: Requested calendar year
-#: src/Handlers/CalendarHandler.php:2833 src/Handlers/CalendarHandler.php:2879
+#: src/Handlers/CalendarHandler.php:2834 src/Handlers/CalendarHandler.php:2880
 #, php-format
 msgid "'%1$s' is superseded by the %2$s '%3$s' in the year %4$d."
 msgstr "'%1$s' é substituído pelo %2$s '%3$s' no ano %4$d."
@@ -1037,8 +1037,8 @@ msgstr "'%1$s' é substituído pelo %2$s '%3$s' no ano %4$d."
 #.  5. Source of the information
 #.  6. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:3176 src/Handlers/CalendarHandler.php:3696
-#: src/Handlers/CalendarHandler.php:3952 src/Handlers/CalendarHandler.php:5071
+#: src/Handlers/CalendarHandler.php:3177 src/Handlers/CalendarHandler.php:3697
+#: src/Handlers/CalendarHandler.php:3953 src/Handlers/CalendarHandler.php:5072
 #, php-format
 msgid ""
 "The %1$s '%2$s' has been added on %3$s since the year %4$d (%5$s), "
@@ -1047,7 +1047,7 @@ msgstr ""
 "O %1$s '%2$s' foi adicionado em %3$s desde o ano %4$d (%5$s), aplicável ao "
 "ano %6$d."
 
-#: src/Handlers/CalendarHandler.php:3223 src/Handlers/CalendarHandler.php:3461
+#: src/Handlers/CalendarHandler.php:3224 src/Handlers/CalendarHandler.php:3462
 msgid ""
 "Vatican Press conference: Presentation of the Editio Typica Tertia of the "
 "Roman Missal"
@@ -1055,7 +1055,7 @@ msgstr ""
 "Conferência de imprensa do Vaticano: Apresentação da Editio Typica Tertia do "
 "Missal Romano"
 
-#: src/Handlers/CalendarHandler.php:3288 src/Handlers/CalendarHandler.php:3336
+#: src/Handlers/CalendarHandler.php:3289 src/Handlers/CalendarHandler.php:3337
 #, php-format
 msgid ""
 "The %1$s '%2$s' either falls between 17 Dec. and 24 Dec., or during the "
@@ -1081,13 +1081,13 @@ msgstr ""
 #.  4. Name of the liturgical event that is superseding
 #.  5. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:3374 src/Handlers/CalendarHandler.php:3422
-#: src/Handlers/CalendarHandler.php:4953 src/Handlers/CalendarHandler.php:5944
+#: src/Handlers/CalendarHandler.php:3375 src/Handlers/CalendarHandler.php:3423
+#: src/Handlers/CalendarHandler.php:4954 src/Handlers/CalendarHandler.php:5945
 #, php-format
 msgid "The %1$s '%2$s' is superseded by the %3$s '%4$s' in the year %5$d."
 msgstr "O %1$s '%2$s' é suplantado pelo %3$s '%4$s' no ano %5$d."
 
-#: src/Handlers/CalendarHandler.php:3455
+#: src/Handlers/CalendarHandler.php:3456
 msgid "Apostolic Constitution Missale Romanum"
 msgstr "Constituição Apostólica Missale Romanum"
 
@@ -1102,7 +1102,7 @@ msgstr "Constituição Apostólica Missale Romanum"
 #.  8. Name of the liturgical event that is superseding
 #.  9. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:3484
+#: src/Handlers/CalendarHandler.php:3485
 #, php-format
 msgid ""
 "The %1$s '%2$s', added in the %3$s of the Roman Missal since the year %4$d "
@@ -1132,7 +1132,7 @@ msgstr ""
 #.  7. Name of superseding liturgical event
 #.  8. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:3530 src/Handlers/CalendarHandler.php:4007
+#: src/Handlers/CalendarHandler.php:3531 src/Handlers/CalendarHandler.php:4008
 #, php-format
 msgid ""
 "The %1$s '%2$s', added on %3$s since the year %4$d (%5$s), is however "
@@ -1147,7 +1147,7 @@ msgstr ""
 #.  3. Requested calendar year
 #.  4. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:3584
+#: src/Handlers/CalendarHandler.php:3585
 #, php-format
 msgid ""
 "The Memorial '%1$s' coincides with another Memorial '%2$s' in the year %3$d. "
@@ -1157,7 +1157,7 @@ msgstr ""
 "reduzidas a memórias opcionais (%4$s)."
 
 #. translators: 1. Name of the mobile liturgical event being created, 2. Name of the liturgical event that it is relative to
-#: src/Handlers/CalendarHandler.php:3633
+#: src/Handlers/CalendarHandler.php:3634
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s': can only be relative to "
@@ -1167,7 +1167,7 @@ msgstr ""
 "ao evento litúrgico com chave '%2$s' usando as palavras-chave %3$s"
 
 #. translators: 1. Name of the mobile liturgical event being created, 2. Name of the liturgical event that it is relative to
-#: src/Handlers/CalendarHandler.php:3647
+#: src/Handlers/CalendarHandler.php:3648
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s' relative to liturgical event "
@@ -1184,7 +1184,7 @@ msgstr ""
 #.  5. Requested calendar year
 #.  6. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:3753
+#: src/Handlers/CalendarHandler.php:3754
 #, php-format
 msgid ""
 "The name of the %1$s '%2$s' has been changed to %3$s since the year %4$d, "
@@ -1201,7 +1201,7 @@ msgstr ""
 #.  5. Requested calendar year
 #.  6. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:3775
+#: src/Handlers/CalendarHandler.php:3776
 #, php-format
 msgid ""
 "The %1$s '%2$s' has been raised to the rank of %3$s since the year %4$d, "
@@ -1218,7 +1218,7 @@ msgstr ""
 #.  5. Requested calendar year
 #.  6. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:3785
+#: src/Handlers/CalendarHandler.php:3786
 #, php-format
 msgid ""
 "The %1$s '%2$s' has been lowered to the rank of %3$s since the year %4$d, "
@@ -1233,7 +1233,7 @@ msgstr ""
 #.  3. Requested calendar year
 #.  4. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:3820
+#: src/Handlers/CalendarHandler.php:3821
 #, php-format
 msgid ""
 "'%1$s' has been declared a Doctor of the Church since the year %2$d, "
@@ -1248,7 +1248,7 @@ msgstr ""
 #.  3. Requested calendar year
 #.  4. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:3832
+#: src/Handlers/CalendarHandler.php:3833
 #, php-format
 msgctxt "(SING_FEMM)"
 msgid ""
@@ -1268,7 +1268,7 @@ msgstr ""
 #.  7. Year from which the liturgical event has been added
 #.  8. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:4034 src/Handlers/CalendarHandler.php:5841
+#: src/Handlers/CalendarHandler.php:4035 src/Handlers/CalendarHandler.php:5842
 #, php-format
 msgid ""
 "In the year %1$d, the %2$s '%3$s' has been suppressed by the %4$s '%5$s', "
@@ -1278,7 +1278,7 @@ msgstr ""
 "%6$s desde o ano %7$d (%8$s)."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year
-#: src/Handlers/CalendarHandler.php:4127
+#: src/Handlers/CalendarHandler.php:4128
 #, php-format
 msgid ""
 "The optional memorial '%1$s' has been transferred from Dec. 12 to Aug. 12 "
@@ -1288,7 +1288,7 @@ msgstr ""
 "agosto desde o ano de 2002 (%2$s), aplicável ao ano %3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year
-#: src/Handlers/CalendarHandler.php:4143
+#: src/Handlers/CalendarHandler.php:4144
 #, php-format
 msgid ""
 "The optional memorial '%1$s', which would have been superseded this year by "
@@ -1300,7 +1300,7 @@ msgstr ""
 "agosto desde o ano de 2002 (%2$s), aplicável ao ano %3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year, 4: Coinciding LiturgicalEvent grade, 5: Coinciding LiturgicalEvent name
-#: src/Handlers/CalendarHandler.php:4161
+#: src/Handlers/CalendarHandler.php:4162
 #, php-format
 msgid ""
 "The optional memorial '%1$s' has been transferred from Dec. 12 to Aug. 12 "
@@ -1312,7 +1312,7 @@ msgstr ""
 "suplantada pela %4$s '%5$s' no ano %3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information
-#: src/Handlers/CalendarHandler.php:4200
+#: src/Handlers/CalendarHandler.php:4201
 #, php-format
 msgid ""
 "The Feast '%1$s' would have been suppressed this year ( 2009 ) since it "
@@ -1324,12 +1324,12 @@ msgstr ""
 "mas sendo o Ano do Apóstolo Paulo, conforme o %2$s, foi restabelecida para "
 "que as igrejas locais possam opcionalmente celebrar a memória."
 
-#: src/Handlers/CalendarHandler.php:4419
+#: src/Handlers/CalendarHandler.php:4420
 msgid "Saturday Memorial of the Blessed Virgin Mary"
 msgstr "Memória de Sábado da Bem-Aventurada Virgem Maria"
 
 #. translators: 1: Event key, 2: Original date, 3: New date, 4: Requested calendar year
-#: src/Handlers/CalendarHandler.php:4491
+#: src/Handlers/CalendarHandler.php:4492
 #, php-format
 msgid ""
 "The liturgical event '%1$s' has been moved from %2$s to %3$s due to "
@@ -1347,7 +1347,7 @@ msgstr ""
 #.  6. Requested calendar year
 #.  7. National or wider region calendar, or name of the diocese
 #.
-#: src/Handlers/CalendarHandler.php:4604
+#: src/Handlers/CalendarHandler.php:4605
 #, php-format
 msgid ""
 "The %1$s '%2$s', usually celebrated on %3$s, was suppressed by the %4$s "
@@ -1367,7 +1367,7 @@ msgstr ""
 #.  6. Requested calendar year
 #.  7. National or wider region calendar, or name of the diocese
 #.
-#: src/Handlers/CalendarHandler.php:4624
+#: src/Handlers/CalendarHandler.php:4625
 #, php-format
 msgid ""
 "The %1$s '%2$s', usually celebrated on %3$s, was suppressed by the %4$s "
@@ -1384,7 +1384,7 @@ msgstr ""
 #.  3. Requested calendar year
 #.  4. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:4726
+#: src/Handlers/CalendarHandler.php:4727
 #, php-format
 msgid ""
 "The Memorial '%1$s' coincides with another Memorial '%2$s' in the year %3$d. "
@@ -1394,7 +1394,7 @@ msgstr ""
 "reduzidas a memórias opcionais."
 
 #. translators: 1. LiturgicalEvent name, 2. LiturgicalEvent date, 3. Coinciding liturgical event name, 4. Requested calendar year
-#: src/Handlers/CalendarHandler.php:4750
+#: src/Handlers/CalendarHandler.php:4751
 #, php-format
 msgid ""
 "The Feast '%1$s', usually celebrated on %2$s, coincides with another Feast "
@@ -1410,7 +1410,7 @@ msgstr ""
 #.  4. The nearest free day before (localized date)
 #.  5. The nearest free day after (localized date)
 #.
-#: src/Handlers/CalendarHandler.php:4796
+#: src/Handlers/CalendarHandler.php:4797
 #, php-format
 msgid ""
 "The Solemnity '%1$s' falls on '%2$s' in the year %3$d. By the General Norms "
@@ -1425,11 +1425,11 @@ msgstr ""
 "Tabela dos Dias Litúrgicos (%4$s ou %5$s); a Conferência dos Bispos ou o "
 "Bispo diocesano determina qual."
 
-#: src/Handlers/CalendarHandler.php:4862
+#: src/Handlers/CalendarHandler.php:4863
 msgid "the preceding Saturday"
 msgstr "o sábado anterior"
 
-#: src/Handlers/CalendarHandler.php:5007
+#: src/Handlers/CalendarHandler.php:5008
 msgid ""
 "We should be creating a new liturgical event, however we do not seem to have "
 "the correct date information in order to proceed"
@@ -1437,7 +1437,7 @@ msgstr ""
 "Devemos criar um novo evento litúrgico, porém não parece que temos a "
 "informação correta sobre a data para prosseguir"
 
-#: src/Handlers/CalendarHandler.php:5106
+#: src/Handlers/CalendarHandler.php:5107
 #, php-format
 msgid ""
 "Cannot create liturgical event with key \"%1$s\": the day (%2$d) of the "
@@ -1454,7 +1454,7 @@ msgstr ""
 #.  3. Date of the liturgical event (localized date for fixed events, or mobile date expression for some mobile events)
 #.  4. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5186
+#: src/Handlers/CalendarHandler.php:5187
 #, php-format
 msgid ""
 "The %1$s '%2$s' was not added to the calendar on %3$s because it conflicts "
@@ -1471,7 +1471,7 @@ msgstr ""
 #.  5. Year from which the name has been changed
 #.  6. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5300
+#: src/Handlers/CalendarHandler.php:5301
 #, php-format
 msgid ""
 "The name of the %1$s '%2$s' has been changed to '%3$s' in the national "
@@ -1487,7 +1487,7 @@ msgstr ""
 #.  4. Year from which the name has been changed
 #.  5. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5318
+#: src/Handlers/CalendarHandler.php:5319
 #, php-format
 msgid ""
 "The name of the celebration '%1$s' has been changed to '%2$s' in the "
@@ -1507,7 +1507,7 @@ msgstr ""
 #.  6. Source of the information
 #.  7. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5348
+#: src/Handlers/CalendarHandler.php:5349
 #, php-format
 msgid ""
 "The grade of the %1$s '%2$s' has been changed to '%3$s' in the national "
@@ -1523,7 +1523,7 @@ msgstr ""
 #.  4. Year from which the name has been changed
 #.  5. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5370
+#: src/Handlers/CalendarHandler.php:5371
 #, php-format
 msgid ""
 "The grade of the celebration '%1$s' has been changed to '%2$s' in the "
@@ -1543,7 +1543,7 @@ msgstr ""
 #.  6. ID of the national calendar
 #.  7. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5418
+#: src/Handlers/CalendarHandler.php:5419
 #, php-format
 msgid ""
 "The %1$s '%2$s' has been moved from %3$s to %4$s since the year %5$d in the "
@@ -1559,7 +1559,7 @@ msgstr ""
 #.  4. ID of the national calendar
 #.  5. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5437
+#: src/Handlers/CalendarHandler.php:5438
 #, php-format
 msgid ""
 "The liturgical event '%1$s' has been moved to %2$s since the year %3$d in "
@@ -1578,7 +1578,7 @@ msgstr ""
 #.  4. ID of the national calendar
 #.  5. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5468
+#: src/Handlers/CalendarHandler.php:5469
 #, php-format
 msgid ""
 "The liturgical event '%1$s' has been moved to %2$s since the year %3$d in "
@@ -1592,19 +1592,19 @@ msgstr ""
 "hierarquia."
 
 #. translators: 1. Country name, 2. List of missals
-#: src/Handlers/CalendarHandler.php:5543
+#: src/Handlers/CalendarHandler.php:5544
 #, php-format
 msgid "Found Missals for region %1$s: %2$s."
 msgstr "Missais encontrados para a região %1$s: %2$s."
 
 #. translators: Name of the Roman Missal
-#: src/Handlers/CalendarHandler.php:5569
+#: src/Handlers/CalendarHandler.php:5570
 #, php-format
 msgid "Could not find a sanctorale data file for %s"
 msgstr "Não foi possível encontrar um arquivo de dados sanctorale para %s"
 
 #. translators: Name of the Roman Missal
-#: src/Handlers/CalendarHandler.php:5591
+#: src/Handlers/CalendarHandler.php:5592
 #, php-format
 msgid "Found a sanctorale data file for %s"
 msgstr "Arquivo de dados do sanctorale encontrado para %s"
@@ -1618,7 +1618,7 @@ msgstr "Arquivo de dados do sanctorale encontrado para %s"
 #.  6. Superseding liturgical event name
 #.  7. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5630
+#: src/Handlers/CalendarHandler.php:5631
 #, php-format
 msgid ""
 "The %1$s '%2$s' (%3$s), added to the national calendar in the %4$s, is "
@@ -1633,7 +1633,7 @@ msgstr ""
 #.  3. Name of the liturgical event that replaces it
 #.  4. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5745
+#: src/Handlers/CalendarHandler.php:5746
 #, php-format
 msgid "The Sunday '%1$s' is replaced by the %2$s '%3$s' in the year %4$d."
 msgstr "No ano %4$d, o domingo '%1$s' é substituído por '%3$s' (%2$s)."
@@ -1644,7 +1644,7 @@ msgstr "No ano %4$d, o domingo '%1$s' é substituído por '%3$s' (%2$s)."
 #.  3. Requested calendar year
 #.  4. Name of the Sunday
 #.
-#: src/Handlers/CalendarHandler.php:5791
+#: src/Handlers/CalendarHandler.php:5792
 #, php-format
 msgid ""
 "The %1$s '%2$s' is omitted in the year %3$d, because it falls on the Sunday "
@@ -1660,7 +1660,7 @@ msgstr ""
 #.  4. Grade or rank of the Feast of the Lord
 #.  5. Name of the Feast of the Lord
 #.
-#: src/Handlers/CalendarHandler.php:5806
+#: src/Handlers/CalendarHandler.php:5807
 #, php-format
 msgid ""
 "The %1$s '%2$s' is omitted in the year %3$d, because it falls on the %4$s "
@@ -1670,7 +1670,7 @@ msgstr ""
 "'%5$s' (%4$s)."
 
 #. translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. New liturgical event name, 4: Requested calendar year, 5. Old date, 6. New date
-#: src/Handlers/CalendarHandler.php:6008
+#: src/Handlers/CalendarHandler.php:6009
 #, php-format
 msgid ""
 "The %1$s '%2$s' is transferred from %5$s to %6$s as per the %7$s, to make "
@@ -1680,7 +1680,7 @@ msgstr ""
 "lugar a '%3$s': aplicável ao ano %4$d."
 
 #. translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. Old date, 4. New date, 5. Source of the information, 6. New liturgical event name, 7. Superseding liturgical event grade, 8. Superseding liturgical event name, 9: Requested calendar year
-#: src/Handlers/CalendarHandler.php:6026
+#: src/Handlers/CalendarHandler.php:6027
 #, php-format
 msgid ""
 "The %1$s '%2$s' would have been transferred from %3$s to %4$s as per the "
@@ -1691,7 +1691,7 @@ msgstr ""
 "dar lugar a '%6$s', no entanto é suprimido pelo %7$s '%8$s' no ano %9$d."
 
 #. translators: 1. Name of the mobile liturgical event being created, 2. Name of the liturgical event that it is relative to
-#: src/Handlers/CalendarHandler.php:6215
+#: src/Handlers/CalendarHandler.php:6216
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s' relative to liturgical event "
@@ -1701,7 +1701,7 @@ msgstr ""
 "litúrgico com a chave '%2$s', evento litúrgico inexistente."
 
 #. translators: 1. Name of the mobile liturgical event being created, 2. event_key of the liturgical event that it is relative to, 3. List of valid keywords
-#: src/Handlers/CalendarHandler.php:6231
+#: src/Handlers/CalendarHandler.php:6232
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s': the `strtotime.relative_time` "
@@ -1713,7 +1713,7 @@ msgstr ""
 "evento litúrgico com a chave '%2$s' usando as palavras-chave %3$s."
 
 #. translators: Do not translate 'strtotime'! 1. Name of the mobile liturgical event being created, 2. Value of the 'strtotime' property
-#: src/Handlers/CalendarHandler.php:6310
+#: src/Handlers/CalendarHandler.php:6311
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s': the 'strtotime' property with "
@@ -1723,7 +1723,7 @@ msgstr ""
 "'strtotime' com o valor '%2$s' não é uma expressão de data válida."
 
 #. translators: Do not translate 'strtotime'! 1. Name of the mobile liturgical event being created
-#: src/Handlers/CalendarHandler.php:6319
+#: src/Handlers/CalendarHandler.php:6320
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s': 'strtotime' property must be "
@@ -1733,8 +1733,8 @@ msgstr ""
 "'strtotime' deve ser um objeto ou uma string, em vez disso, é do tipo '%2$s'."
 
 #. translators: 1: LiturgicalEvent grade, 2: LiturgicalEvent name, 3: Name of the diocese, 4: LiturgicalEvent date, 5: Grade of the coinciding liturgical event, 6: Coinciding liturgical event name, 7: Requested calendar year
-#: src/Handlers/CalendarHandler.php:6472 src/Handlers/CalendarHandler.php:6547
-#: src/Handlers/CalendarHandler.php:6633
+#: src/Handlers/CalendarHandler.php:6473 src/Handlers/CalendarHandler.php:6548
+#: src/Handlers/CalendarHandler.php:6634
 #, php-format
 msgid ""
 "The %1$s '%2$s', proper to the calendar of the %3$s and usually celebrated "
@@ -1744,7 +1744,7 @@ msgstr ""
 "é suprimido pelo %5$s %6$s no ano %7$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Name of the diocese, 3: LiturgicalEvent date, 4: Coinciding liturgical event name, 5: Requested calendar year
-#: src/Handlers/CalendarHandler.php:6691
+#: src/Handlers/CalendarHandler.php:6692
 #, php-format
 msgid ""
 "The Solemnity '%1$s', proper to the calendar of the %2$s and usually "
@@ -1755,11 +1755,11 @@ msgstr ""
 "%3$s, coincide com o Domingo ou Solenidade '%4$s' no ano %5$d! Precisa ser "
 "feito algo sobre isso?"
 
-#: src/Handlers/CalendarHandler.php:7101
+#: src/Handlers/CalendarHandler.php:7102
 msgid "Error serializing Liturgical Calendar."
 msgstr "Erro ao serializar o Calendário Litúrgico."
 
-#: src/Handlers/CalendarHandler.php:7274
+#: src/Handlers/CalendarHandler.php:7281
 msgid "Error converting Liturgical Calendar to XML."
 msgstr "Erro ao converter o Calendário Litúrgico para XML."
 
