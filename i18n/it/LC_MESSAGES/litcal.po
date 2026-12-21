@@ -9,9 +9,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-21 00:21+0000\n"
-"PO-Revision-Date: 2026-12-20 13:44+0000\n"
+"PO-Revision-Date: 2026-12-21 02:47+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Italian <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/it/>\n"
@@ -702,7 +702,7 @@ msgstr "della %s Settimana di Quaresima"
 #: src/FerialEventNameGenerator.php:378
 #, php-format
 msgid "%s within the Octave of Easter"
-msgstr "%s dell'Ottava di Natale"
+msgstr "%s dell'Ottava di Pasqua"
 
 #. translators: %s is an ordinal number (2nd, 3rd, etc.)
 #: src/FerialEventNameGenerator.php:390 src/Handlers/CalendarHandler.php:4253
