@@ -101,6 +101,7 @@ use LiturgicalCalendar\Api\Params\CalendarParams;
 use LiturgicalCalendar\Api\Services\CalendarMetadataProvider;
 use LiturgicalCalendar\Api\Services\DiocesanGroupRepository;
 use LiturgicalCalendar\Api\Services\EngineCache\EngineCache;
+use LiturgicalCalendar\Api\Services\EngineCache\WorkerCatalogue;
 use LiturgicalCalendar\Api\Services\LocaleConfigurator;
 use LiturgicalCalendar\Api\Services\WiderRegionLayer;
 use LiturgicalCalendar\Api\Services\WiderRegionLayers;
@@ -7102,8 +7103,14 @@ final class CalendarHandler extends AbstractHandler
             throw new ServiceUnavailableException($message);
         }
 
-        // write the response body to the cache file
-        if (false === Router::isLocalhost() && false === $this->engineCacheBypassed) {
+        // write the response body to the cache file, unless this worker may still hold the previous release's
+        // catalogues: under this release's key, its English for a string the old catalogue lacks would be served by
+        // every worker (#1227). The response is still served.
+        if (
+            false === Router::isLocalhost()
+            && false === $this->engineCacheBypassed
+            && false === WorkerCatalogue::mayBeStaleUnder(Router::$apiFilePath)
+        ) {
             if (false === EngineCache::writeAtomic($this->CacheFile, $responseBody)) {
                 throw new ServiceUnavailableException(sprintf('Could not write cache file: %s.', $this->CacheFile));
             }

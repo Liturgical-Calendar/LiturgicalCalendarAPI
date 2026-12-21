@@ -157,6 +157,18 @@ journalctl -t litcal-fpm-reload -n 20
 A healthy API deploy logs: `sentinel seen … (api=1)`, `restarting
 litcal-websocket.service`, `restarted and stable`, `reload OK; sentinels cleared`.
 
+The deploy checks the reload too. Its step "Wait for workers with the new translations" polls
+`/health` until five answers in a row report `translations.worker_catalogue_current: true`, and fails
+after 30 tries. A worker that started before the `.mo` files last changed may still translate with
+the previous release's catalogues. Such a worker serves calendars but does not write them to the
+engine cache, which would otherwise keep its strings for every worker under the new release's key
+(#1227). So a deploy whose reload never comes is slower and partly untranslated, but it does not
+poison the cache, and the deploy run fails, naming `litcal-fpm-reload.path`. To check by hand:
+
+```bash
+curl -s "https://<host>/<api-path>/health" | jq .translations
+```
+
 ## Troubleshooting
 
 **`… is CRASH-LOOPING after deploy`** — the newly deployed code cannot construct a
