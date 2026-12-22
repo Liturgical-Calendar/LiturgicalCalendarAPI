@@ -18493,14 +18493,9 @@
         "Did not find any Missals for region HR",
         "Spomendan 'blaženi Alojzije Stepinac, biskup i mučenik' poklapa se s drugim spomendanom 'Sveta Skolastika, djevica' godine 2025. Oba su spuštena u rang neobaveznih spomendana.",
         "neobvezatni spomendan 'blaženi Alojzije Stepinac, biskup i mučenik' dodan je 10 veljače od godine 1998 (unknown #createNewRegionalOrNationalLiturgicalEvent), primjenjivo na godinu 2025.",
-        "neobvezatni spomendan 'blažena Ozana Kotorska, djevica' nije dodan u kalendar na 27 travnja jer se sukobljava s postojećim liturgijskim događajem u godini 2025.",
         "neobvezatni spomendan 'blaženi Ivan Merz' dodan je 10 svibnja od godine 2003 (unknown #createNewRegionalOrNationalLiturgicalEvent), primjenjivo na godinu 2025.",
         "Spomendan 'sveti Leopold Mandić, prezbiter' dodan je 12 svibnja od godine 1983 (unknown #createNewRegionalOrNationalLiturgicalEvent), primjenjivo na godinu 2025.",
         "neobvezatni spomendan 'blažena Marija od Propetog Isusa Petković, djevica' dodan je 9 srpnja od godine 2003 (unknown #createNewRegionalOrNationalLiturgicalEvent), primjenjivo na godinu 2025.",
-        "neobvezatni spomendan 'Blažena Djevica Marija Bistrička, Kraljica Hrvata' nije dodan u kalendar na 13 srpnja jer se sukobljava s postojećim liturgijskim događajem u godini 2025.",
-        "neobvezatni spomendan 'blaženi Augustin Kažotić, biskup' nije dodan u kalendar na 3 kolovoza jer se sukobljava s postojećim liturgijskim događajem u godini 2025.",
-        "neobvezatni spomendan 'blaženi Miroslav Bulešić, prezbiter i mučenik' nije dodan u kalendar na 24 kolovoza jer se sukobljava s postojećim liturgijskim događajem u godini 2025.",
-        "Spomendan 'sveti Marko Križevčanin, prezbiter i mučenik' nije dodan u kalendar na 7 rujna jer se sukobljava s postojećim liturgijskim događajem u godini 2025.",
         "Stupanj Spomendan 'Sveti Jeronim, prezbiter i crkveni naučitelj' promijenjen je u 'Spomendan' u nacionalnom kalendaru 'HR' od godine 1970 (source unknown #handleNationalCalendarEvents), primjenjivo na godinu 2025.",
         "neobvezatni spomendan 'blaženi Gracija Kotorski, redovnik' dodan je 8 studenoga od godine 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), primjenjivo na godinu 2025.",
         "Spomendan 'sveti Nikola Tavelić, prezbiter i mučenik' dodan je 14 studenoga od godine 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), primjenjivo na godinu 2025.",
@@ -18510,6 +18505,11 @@
         "svagdan '<i>Srijeda šesnaesta tjedna kroz godinu</i>' je zamijenjen s BLAGDAN '<i>sveta Brigita, redovnica, zaštitnica Europe</i>' u godini 2025.",
         "svagdan '<i>Subota Osamnaesta tjedna kroz godinu</i>' je zamijenjen s BLAGDAN '<i>sveta Terezija Benedikta od Križa, djevica i mučenica, zaštitnica Europe</i>' u godini 2025.",
         "svagdan '<i>Petak Trideset druga tjedna kroz godinu</i>' je zamijenjen s Spomendan '<i>sveti Nikola Tavelić, prezbiter i mučenik</i>' u godini 2025.",
+        "neobvezatni spomendan 'blažena Ozana Kotorska, djevica' nije dodan u kalendar na 27 travnja jer se sukobljava s postojećim liturgijskim događajem u godini 2025.",
+        "neobvezatni spomendan 'Blažena Djevica Marija Bistrička, Kraljica Hrvata' nije dodan u kalendar na 13 srpnja jer se sukobljava s postojećim liturgijskim događajem u godini 2025.",
+        "neobvezatni spomendan 'blaženi Augustin Kažotić, biskup' nije dodan u kalendar na 3 kolovoza jer se sukobljava s postojećim liturgijskim događajem u godini 2025.",
+        "neobvezatni spomendan 'blaženi Miroslav Bulešić, prezbiter i mučenik' nije dodan u kalendar na 24 kolovoza jer se sukobljava s postojećim liturgijskim događajem u godini 2025.",
+        "Spomendan 'sveti Marko Križevčanin, prezbiter i mučenik' nije dodan u kalendar na 7 rujna jer se sukobljava s postojećim liturgijskim događajem u godini 2025.",
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> Misa bdijenja za <i>slavlje s prednošću nad svetkovinom</i> 'Bogojavljenje' podudara se s Nedjelja 'Druga nedjelja po Božiću' u godini 2025. Večernja je I. večernja za „Bogojavljenje”, koja je višeg ranga, dok je večernja misa ona za „Druga nedjelja po Božiću”, zapovjedni blagdan. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)"
     ]
 }

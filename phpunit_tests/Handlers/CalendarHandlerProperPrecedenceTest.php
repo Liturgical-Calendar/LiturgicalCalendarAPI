@@ -94,13 +94,37 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             'liturgical_event' => ['event_key' => 'StStanislaus', 'color' => ['red'], 'grade' => LitGrade::SOLEMNITY->value, 'day' => 29, 'month' => 6, 'common' => ['Proper']],
             'metadata'         => ['action' => 'createNew', 'since_year' => 2030],
         ];
+        // In 2031 two national Solemnities on 15 July, and a later row that lowers the first to an optional memorial (#1202)
+        foreach (['TestSolemnityA', 'TestSolemnityB'] as $key) {
+            $calendar['litcal'][] = [
+                'liturgical_event' => ['event_key' => $key, 'color' => ['white'], 'grade' => LitGrade::SOLEMNITY->value, 'day' => 15, 'month' => 7, 'common' => ['Proper']],
+                'metadata'         => ['action' => 'createNew', 'since_year' => 2031, 'until_year' => 2032],
+            ];
+        }
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'TestSolemnityA', 'grade' => LitGrade::MEMORIAL_OPT->value],
+            'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 2031, 'until_year' => 2032],
+        ];
+        // In 2035 the Chair of St Peter, on Thursday 22 February in Lent, is lowered to an obligatory memorial, and a later
+        // row creates an optional memorial on its day (#1202)
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'ChairStPeter', 'grade' => LitGrade::MEMORIAL->value],
+            'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 2035, 'until_year' => 2036],
+        ];
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'TestOptionalMemorialFeb22', 'color' => ['white'], 'grade' => LitGrade::MEMORIAL_OPT->value, 'day' => 22, 'month' => 2, 'common' => ['Proper']],
+            'metadata'         => ['action' => 'createNew', 'since_year' => 2035, 'until_year' => 2036],
+        ];
         file_put_contents($nlFile, json_encode($calendar, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
 
         $names    = [
-            'Transfiguration'    => 'Gedaanteverandering van de Heer (test)',
-            'TestFeastAug6'      => 'Testfeest op 6 augustus',
-            'TestAdventMemorial' => 'Testgedachtenis op 5 december',
-            'StStanislaus'       => 'H. Stanislaus (test)'
+            'Transfiguration'           => 'Gedaanteverandering van de Heer (test)',
+            'TestFeastAug6'             => 'Testfeest op 6 augustus',
+            'TestAdventMemorial'        => 'Testgedachtenis op 5 december',
+            'StStanislaus'              => 'H. Stanislaus (test)',
+            'TestSolemnityA'            => 'Testhoogfeest A',
+            'TestSolemnityB'            => 'Testhoogfeest B',
+            'TestOptionalMemorialFeb22' => 'Testgedachtenis op 22 februari'
         ];
         $i18nFile = strtr(JsonData::NATIONAL_CALENDAR_I18N_FILE->path(), ['{nation}' => 'NL', '{locale}' => 'nl_NL']);
         $i18n     = json_decode((string) file_get_contents($i18nFile), true, 512, JSON_THROW_ON_ERROR);
@@ -116,6 +140,7 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         }
         $readings    = ['first_reading' => '', 'responsorial_psalm' => '', 'second_reading' => '', 'gospel_acclamation' => '', 'gospel' => ''];
         $lectionary += ['TestFeastAug6' => $readings, 'TestAdventMemorial' => $readings, 'StStanislaus' => $readings];
+        $lectionary += ['TestSolemnityA' => $readings, 'TestSolemnityB' => $readings, 'TestOptionalMemorialFeb22' => $readings];
         file_put_contents($lectionaryFile, json_encode($lectionary, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
     }
 
@@ -212,6 +237,47 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         self::assertArrayNotHasKey('StStanislaus', $calendar['events'], 'kept on 11 April at the General Calendar grade');
         self::assertContains('StsPeterPaulAp', $calendar['days']['2030-06-29'] ?? []);
         self::assertSomeMessageContains($calendar['messages'], 'Stanislaus', '11 april', '29 juni');
+    }
+
+    /** #1202: a row refused for what an earlier row made of its day is judged again once a later row has changed it. */
+    public function testASolemnityRefusedForAnotherIsAddedWhenALaterRowLowersIt(): void
+    {
+        $calendar = $this->calendar('NL', 2031);
+        self::assertContains('TestSolemnityB', $calendar['days']['2031-07-15'] ?? []);
+        self::assertSame(LitGrade::SOLEMNITY->value, $calendar['events']['TestSolemnityB']['grade']);
+        self::assertNoMessageContains($calendar['messages'], 'Testhoogfeest B', 'niet toegevoegd');
+        self::assertNoMessageContains($calendar['messages'], 'Testhoogfeest B', 'IMPORTANT');
+    }
+
+    /** #1202: an optional memorial refused beside an obligatory memorial stays once that memorial ends a commemoration. */
+    public function testAnOptionalMemorialRefusedBesideAMemorialOfLentIsAddedAsACommemoration(): void
+    {
+        $calendar = $this->calendar('NL', 2035);
+        $day      = $calendar['days']['2035-02-22'] ?? [];
+        self::assertContains('ChairStPeter', $day);
+        self::assertContains('TestOptionalMemorialFeb22', $day);
+        self::assertSame(LitGrade::COMMEMORATION->value, $calendar['events']['ChairStPeter']['grade']);
+        self::assertSame(LitGrade::COMMEMORATION->value, $calendar['events']['TestOptionalMemorialFeb22']['grade']);
+        self::assertNoMessageContains($calendar['messages'], 'Testgedachtenis op 22 februari', 'niet toegevoegd');
+    }
+
+    /** #1202: a row still refused once all the rows are applied is reported once, not once for each attempt. */
+    public function testARowStillRefusedIsReportedOnce(): void
+    {
+        $cases = [
+            [2030, 'Stanislaus', 'niet toegevoegd'],
+            [2030, 'Stanislaus', 'IMPORTANT'],
+            [2027, 'Brandsma', 'niet toegevoegd'],
+            [2027, 'Brandsma', 'IMPORTANT'],
+        ];
+        foreach ($cases as [$year, $name, $needle]) {
+            // The messages of the civil year asked for; a liturgical year would add the previous one's
+            $messages = array_filter(
+                $this->calendar('NL', $year)['messages'],
+                static fn (string $m): bool => str_contains(strip_tags($m), $name) && str_contains(strip_tags($m), $needle) && str_contains($m, (string) $year)
+            );
+            self::assertCount(1, $messages, "{$year} {$name} {$needle}: " . implode(' | ', $messages));
+        }
     }
 
     /** #1155: a new national Feast on a Sunday in Ordinary Time is omitted that year. */
