@@ -66,9 +66,8 @@ final class LitGradeTest extends TestCase
     {
         // A non-Latin locale goes through gettext; set one, as an earlier test may have left another catalogue active
         $this->useGettextLocale('en_US');
-        $result = LitGrade::SOLEMNITY->i18n('en_US', html: false);
-        self::assertIsString($result);
-        self::assertNotEmpty($result);
+        // A Solemnity is written in capitals
+        self::assertSame('SOLEMNITY', LitGrade::SOLEMNITY->i18n('en_US', html: false));
     }
 
     public function testHigherSolemnityAbbreviatedLatin(): void
