@@ -48,8 +48,9 @@ final class LitColorTest extends TestCase
 
     public function testI18nNonLatinReturnsAtLeastOriginalValueWhenNoTranslation(): void
     {
-        // No gettext catalog is loaded in unit tests; _() falls through to the
-        // original string. We only care that the call doesn't blow up.
+        // English is the source language: with its locale set, _() returns the source string, whatever locale another
+        // test left behind (#1197).
+        $this->useGettextLocale('en_US');
         self::assertSame('green', LitColor::GREEN->i18n('en_US'));
         self::assertSame('purple', LitColor::PURPLE->i18n('en_US'));
         self::assertSame('white', LitColor::WHITE->i18n('en_US'));
