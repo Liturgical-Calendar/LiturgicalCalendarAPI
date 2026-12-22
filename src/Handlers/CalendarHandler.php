@@ -5084,12 +5084,8 @@ final class CalendarHandler extends AbstractHandler
             $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($liturgicalEvent->event_key);
         } else {
             $this->reportLiturgicalEventNotAdded($liturgicalEvent, $dateStr);
-            // The same celebration may already be in the calendar on another day, from which the national calendar moves it:
             // St Paul VI is on 29 May in the General Roman Calendar, and on 27 May in Poland
-            $existingLitEvent = $this->Cal->getLiturgicalEvent($liturgicalEvent->event_key);
-            if (null !== $existingLitEvent && $existingLitEvent->date != $liturgicalEvent->date) {
-                $this->Cal->removeLiturgicalEvent($liturgicalEvent->event_key);
-            }
+            $this->leaveOutTheEarlierDay($liturgicalEvent, $dateStr);
         }
     }
 
