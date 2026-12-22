@@ -79,6 +79,11 @@ final class OpenApiLitCalXmlTest extends TestCase
         self::assertSame(['ferial', 'festive', 'palmSunday', 'easterVigil', 'christmas', 'multipleSchemas', 'withEveningMass', 'fromCommons'], $kinds);
         // The ferial readings are an xs:sequence: their order is kept, which object properties do not have
         self::assertSame(['FirstReading', 'ResponsorialPsalm', 'GospelAcclamation', 'Gospel'], $readings[0]['x-xml-order'] ?? null);
+        // Each variant admits the xsi:type the server writes on it, although the closed variants admit nothing undeclared
+        $xsiTypes = array_map(static fn (array $variant): mixed => $variant['properties']['type']['const'] ?? null, $readings);
+        self::assertSame('cl:ReadingsFerialType', $xsiTypes[0]);
+        self::assertSame('cl:ReadingsCommonsType', $xsiTypes[7]);
+        self::assertSame(['name' => 'type', 'prefix' => 'xsi', 'namespace' => 'http://www.w3.org/2001/XMLSchema-instance', 'attribute' => true], $readings[0]['properties']['type']['xml'] ?? null);
         // Only the readings taken from a Common carry text, the name of the Common
         $text = array_map(static fn (array $variant): bool => isset($variant['x-xml-text']), $readings);
         self::assertSame([false, false, false, false, false, false, false, true], $text);

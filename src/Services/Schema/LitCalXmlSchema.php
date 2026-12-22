@@ -22,6 +22,8 @@ final class LitCalXmlSchema
 {
     private const XS = 'http://www.w3.org/2001/XMLSchema';
 
+    private const XSI = 'http://www.w3.org/2001/XMLSchema-instance';
+
     /** XML element names whose LitCal.json property is not their snake_case form. */
     private const JSON_NAMES = ['LitCal' => 'litcal'];
 
@@ -206,7 +208,17 @@ final class LitCalXmlSchema
         foreach ($this->types as $type) {
             $extension = $this->nodes('xs:complexContent/xs:extension', $type)[0] ?? null;
             if (null !== $extension && self::localName($extension->getAttribute('base')) === $local) {
-                $variants[] = $this->complexSchema($type, $context);
+                // An element of an abstract type names the type that stands in for it, as Utilities::convertArray2XML()
+                // writes it: xsi:type="cl:ReadingsFerialType"
+                $variant               = $this->complexSchema($type, $context);
+                $variant['properties'] = ( is_array($variant['properties'] ?? null) ? $variant['properties'] : [] ) + [
+                    'type' => [
+                        'type'  => 'string',
+                        'const' => 'cl:' . $type->getAttribute('name'),
+                        'xml'   => ['name' => 'type', 'prefix' => 'xsi', 'namespace' => self::XSI, 'attribute' => true],
+                    ],
+                ];
+                $variants[]            = $variant;
             }
         }
         return ['oneOf' => $variants];

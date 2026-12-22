@@ -16897,6 +16897,16 @@
                             },
                             "Gospel": {
                               "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "const": "cl:ReadingsFerialType",
+                              "xml": {
+                                "name": "type",
+                                "prefix": "xsi",
+                                "namespace": "http://www.w3.org/2001/XMLSchema-instance",
+                                "attribute": true
+                              }
                             }
                           },
                           "required": [
@@ -16938,6 +16948,16 @@
                             },
                             "Gospel": {
                               "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "const": "cl:ReadingsFestiveType",
+                              "xml": {
+                                "name": "type",
+                                "prefix": "xsi",
+                                "namespace": "http://www.w3.org/2001/XMLSchema-instance",
+                                "attribute": true
+                              }
                             }
                           },
                           "required": [
@@ -16984,6 +17004,16 @@
                             },
                             "Gospel": {
                               "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "const": "cl:ReadingsPalmSundayType",
+                              "xml": {
+                                "name": "type",
+                                "prefix": "xsi",
+                                "namespace": "http://www.w3.org/2001/XMLSchema-instance",
+                                "attribute": true
+                              }
                             }
                           },
                           "required": [
@@ -17068,6 +17098,16 @@
                             },
                             "Gospel": {
                               "type": "string"
+                            },
+                            "type": {
+                              "type": "string",
+                              "const": "cl:ReadingsEasterVigilType",
+                              "xml": {
+                                "name": "type",
+                                "prefix": "xsi",
+                                "namespace": "http://www.w3.org/2001/XMLSchema-instance",
+                                "attribute": true
+                              }
                             }
                           },
                           "required": [
@@ -17252,6 +17292,16 @@
                                 "GospelAcclamation",
                                 "Gospel"
                               ]
+                            },
+                            "type": {
+                              "type": "string",
+                              "const": "cl:ReadingsChristmasType",
+                              "xml": {
+                                "name": "type",
+                                "prefix": "xsi",
+                                "namespace": "http://www.w3.org/2001/XMLSchema-instance",
+                                "attribute": true
+                              }
                             }
                           },
                           "required": [
@@ -17405,6 +17455,16 @@
                                 "GospelAcclamation",
                                 "Gospel"
                               ]
+                            },
+                            "type": {
+                              "type": "string",
+                              "const": "cl:ReadingsMultipleSchemasType",
+                              "xml": {
+                                "name": "type",
+                                "prefix": "xsi",
+                                "namespace": "http://www.w3.org/2001/XMLSchema-instance",
+                                "attribute": true
+                              }
                             }
                           },
                           "required": [
@@ -17516,6 +17576,16 @@
                                 "GospelAcclamation",
                                 "Gospel"
                               ]
+                            },
+                            "type": {
+                              "type": "string",
+                              "const": "cl:ReadingsWithEveningMassType",
+                              "xml": {
+                                "name": "type",
+                                "prefix": "xsi",
+                                "namespace": "http://www.w3.org/2001/XMLSchema-instance",
+                                "attribute": true
+                              }
                             }
                           },
                           "required": [
@@ -17536,6 +17606,16 @@
                               "type": "string",
                               "const": "fromCommons",
                               "xml": {
+                                "attribute": true
+                              }
+                            },
+                            "type": {
+                              "type": "string",
+                              "const": "cl:ReadingsCommonsType",
+                              "xml": {
+                                "name": "type",
+                                "prefix": "xsi",
+                                "namespace": "http://www.w3.org/2001/XMLSchema-instance",
                                 "attribute": true
                               }
                             }

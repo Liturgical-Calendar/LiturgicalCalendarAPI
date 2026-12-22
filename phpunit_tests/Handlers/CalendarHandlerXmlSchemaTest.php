@@ -110,6 +110,44 @@ final class CalendarHandlerXmlSchemaTest extends AbstractHandlerTestCase
     }
 
     /**
+     * The request headers echoed in Metadata follow the XSD's sequence and spelling, whatever order and case the request
+     * gave them in: HTTP/2 lowercases every header name, and an element <accept> is not the <Accept> the XSD declares.
+     */
+    public function testEchoedRequestHeadersValidateInAnyOrderAndCase(): void
+    {
+        $xsd     = dirname(__DIR__, 2) . '/jsondata/schemas/LiturgicalCalendar.xsd';
+        $handler = new CalendarHandler([], Rite::ROMAN);
+        $handler->setAllowedReturnTypes([ReturnTypeParam::XML]);
+        // Built directly: requestFor() adds its own Accept, which a lowercase accept would join
+        $response = $handler->handle(new \Nyholm\Psr7\ServerRequest('GET', '/calendar', [
+            'x-requested-with' => 'XMLHttpRequest',
+            'accept'           => 'application/xml',
+            'origin'           => 'https://example.org',
+            'accept-language'  => 'en',
+        ]));
+        self::assertSame(200, $response->getStatusCode(), (string) $response->getBody());
+
+        $previous = libxml_use_internal_errors(true);
+        libxml_clear_errors();
+        try {
+            $dom = new \DOMDocument();
+            self::assertTrue($dom->loadXML((string) $response->getBody()), self::formatLibxmlErrors());
+            libxml_clear_errors();
+            self::assertTrue($dom->schemaValidate($xsd), 'XML does not validate against LiturgicalCalendar.xsd:' . PHP_EOL . self::formatLibxmlErrors());
+            $names = [];
+            foreach ($dom->getElementsByTagName('RequestHeaders')->item(0)?->childNodes ?? [] as $child) {
+                if ($child instanceof \DOMElement) {
+                    $names[] = $child->localName;
+                }
+            }
+            self::assertSame(['Accept-Language', 'Accept', 'Origin', 'X-Requested-With'], $names);
+        } finally {
+            libxml_clear_errors();
+            libxml_use_internal_errors($previous);
+        }
+    }
+
+    /**
      * Report *every* schema violation, not just the first: this test exists to
      * surface accumulated drift, and a one-error message would hide all but one
      * defect per run.
