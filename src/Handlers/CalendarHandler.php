@@ -248,9 +248,10 @@ final class CalendarHandler extends AbstractHandler
     /**
      * While the rows of the wider regions and of the nation are applied, the `createNew` rows refused for what the
      * calendar has on their day, in order; null outside those rows. A later row may still lower or move what refused
-     * them, so each is tried again once all the rows are applied, and only then reported (#1202).
+     * them, so each is tried again once all the rows are applied, and only then reported (#1202). They are keyed by the
+     * celebration: a later row on the same celebration takes the place of the one held.
      *
-     * @var ?list<LitCalItem>
+     * @var ?array<string,LitCalItem>
      */
     private ?array $heldRows = null;
 
@@ -5148,6 +5149,8 @@ final class CalendarHandler extends AbstractHandler
     {
         /** @var LitCalItemCreateNewFixed|LitCalItemCreateNewMobile|LitCalItemMakePatron $liturgicalEvent */
         $liturgicalEvent = $litEvent->liturgical_event;
+        // What the row says before it is held, such as a conditional move, is said again when it is tried again
+        $messageMark = count($this->Messages);
 
         // The celebration is proper to the layer whether or not it is added; the day it may already have is touched too
         $this->properKeys[$liturgicalEvent->event_key] = true;
@@ -5193,7 +5196,7 @@ final class CalendarHandler extends AbstractHandler
             if (false === $doesNotCoincide && $liturgicalEvent->grade === LitGrade::SOLEMNITY) {
                 // A Solemnity that meets a Sunday or a Solemnity is either transferred to a free day, or not added
                 if (false === $this->transferProperSolemnityFromASunday($liturgicalEvent)) {
-                    if ($this->holdRefusedRow($litEvent)) {
+                    if ($this->holdRefusedRow($litEvent, $messageMark)) {
                         return;
                     }
                     $this->reportImpededProperSolemnity($liturgicalEvent);
@@ -5217,7 +5220,7 @@ final class CalendarHandler extends AbstractHandler
             } else {
                 $grade = $liturgicalEvent->grade;
                 // Two coinciding memorials are both kept: only a Feast that meets another one is refused
-                if ($grade !== LitGrade::MEMORIAL && $this->holdRefusedRow($litEvent)) {
+                if ($grade !== LitGrade::MEMORIAL && $this->holdRefusedRow($litEvent, $messageMark)) {
                     return;
                 }
                 $this->handleLiturgicalEventCreationWithCoincidence($liturgicalEvent);
@@ -5266,7 +5269,7 @@ final class CalendarHandler extends AbstractHandler
             // Once the liturgical event has been created, a memorial that falls on a privileged weekday is reduced to a commemoration
             $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($liturgicalEvent->event_key);
         } else {
-            if ($this->holdRefusedRow($litEvent)) {
+            if ($this->holdRefusedRow($litEvent, $messageMark)) {
                 return;
             }
             $this->reportLiturgicalEventNotAdded($liturgicalEvent, $dateStr);
@@ -5381,14 +5384,23 @@ final class CalendarHandler extends AbstractHandler
      * ({@see self::$heldRows}).
      *
      * @param LitCalItem $litEvent the row
+     * @param int $messageMark the number of messages before the row was applied: those it added since are taken back
      * @return bool true if the row is held, to be tried again; false if it is refused now
      */
-    private function holdRefusedRow(LitCalItem $litEvent): bool
+    private function holdRefusedRow(LitCalItem $litEvent, int $messageMark): bool
     {
         if (null === $this->heldRows) {
             return false;
         }
-        $this->heldRows[] = $litEvent;
+        /** @var LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent */
+        $liturgicalEvent                             = $litEvent->liturgical_event;
+        $this->heldRows[$liturgicalEvent->event_key] = $litEvent;
+        $this->Messages                              = array_slice($this->Messages, 0, $messageMark);
+        $this->datedMessages                         = array_filter(
+            $this->datedMessages,
+            static fn (int $index): bool => $index < $messageMark,
+            ARRAY_FILTER_USE_KEY
+        );
         return true;
     }
 
@@ -5456,6 +5468,10 @@ final class CalendarHandler extends AbstractHandler
                 // Until year is exclusive with this logic
                 if ($litEventItem->metadata->until_year !== null && $this->CalendarParams->Year >= $litEventItem->metadata->until_year) {
                     continue;
+                }
+                // A later row on a held row's celebration acts after it, so the held row is not tried again (#1202)
+                if (null !== $this->heldRows) {
+                    unset($this->heldRows[$litEventItem->liturgical_event->event_key]);
                 }
                 /** @var LitCalItemCreateNewMetadata|LitCalItemMakePatronMetadata|LitCalItemSetPropertyGradeMetadata|LitCalItemSetPropertyNameMetadata|LitCalItemMoveEventMetadata $litEventItemMetadata */
                 $litEventItemMetadata = $litEventItem->metadata;
@@ -5756,6 +5772,15 @@ final class CalendarHandler extends AbstractHandler
 
         $heldRows       = $this->heldRows ?? [];
         $this->heldRows = null;
+
+        // The day a held row's celebration has now is settled only once the row is tried again, which moves it or leaves
+        // it out: settled first, that day would lose for good the memorials the celebration suppressed there
+        foreach (array_keys($heldRows) as $heldKey) {
+            $heldEvent = $this->Cal->getLiturgicalEvent($heldKey);
+            if (null !== $heldEvent) {
+                unset($this->touchedDays[$heldEvent->date->format('Y-m-d')]);
+            }
+        }
 
         // Once every row is applied, each day they touched follows the Table of Liturgical Days (#1155, #1168, #1174), a
         // privileged weekday that a row gave back taking precedence over the memorials on it

@@ -115,6 +115,50 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             'liturgical_event' => ['event_key' => 'TestOptionalMemorialFeb22', 'color' => ['white'], 'grade' => LitGrade::MEMORIAL_OPT->value, 'day' => 22, 'month' => 2, 'common' => ['Proper']],
             'metadata'         => ['action' => 'createNew', 'since_year' => 2035, 'until_year' => 2036],
         ];
+        // In 2041 a Feast on Monday 15 July that a conditional rule moves to Tuesday 16 July, where a Solemnity is: it is
+        // held and tried again, and the notice of its move is given once (#1202)
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'TestSolemnityC', 'color' => ['white'], 'grade' => LitGrade::SOLEMNITY->value, 'day' => 16, 'month' => 7, 'common' => ['Proper']],
+            'metadata'         => ['action' => 'createNew', 'since_year' => 2041, 'until_year' => 2042],
+        ];
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'TestFeastMoved', 'color' => ['white'], 'grade' => LitGrade::FEAST->value, 'day' => 15, 'month' => 7, 'common' => ['Proper']],
+            'metadata'         => [
+                'action'     => 'createNew',
+                'since_year' => 2041,
+                'until_year' => 2042,
+                'rules'      => [['condition' => ['if_weekday' => 'monday'], 'then' => ['move' => 'P1D']]],
+            ],
+        ];
+        // In 2042 a Feast refused on 15 July beside a Solemnity, and a later row that creates it on 16 July instead (#1202)
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'TestSolemnityD', 'color' => ['white'], 'grade' => LitGrade::SOLEMNITY->value, 'day' => 15, 'month' => 7, 'common' => ['Proper']],
+            'metadata'         => ['action' => 'createNew', 'since_year' => 2042, 'until_year' => 2043],
+        ];
+        foreach ([15, 16] as $day) {
+            $calendar['litcal'][] = [
+                'liturgical_event' => ['event_key' => 'TestFeastD', 'color' => ['white'], 'grade' => LitGrade::FEAST->value, 'day' => $day, 'month' => 7, 'common' => ['Proper']],
+                'metadata'         => ['action' => 'createNew', 'since_year' => 2042, 'until_year' => 2043],
+            ];
+        }
+        // In 2043 a memorial and a Feast on Thursday 10 September; a later row creates the Feast again on 22 September,
+        // where a Solemnity refuses it until a still later row lowers that Solemnity (#1202)
+        foreach (['TestMemorialE' => LitGrade::MEMORIAL, 'TestFeastY' => LitGrade::FEAST] as $eventKey => $grade) {
+            $calendar['litcal'][] = [
+                'liturgical_event' => ['event_key' => $eventKey, 'color' => ['white'], 'grade' => $grade->value, 'day' => 10, 'month' => 9, 'common' => ['Proper']],
+                'metadata'         => ['action' => 'createNew', 'since_year' => 2043, 'until_year' => 2044],
+            ];
+        }
+        foreach (['TestSolemnityF' => LitGrade::SOLEMNITY, 'TestFeastY' => LitGrade::FEAST] as $eventKey => $grade) {
+            $calendar['litcal'][] = [
+                'liturgical_event' => ['event_key' => $eventKey, 'color' => ['white'], 'grade' => $grade->value, 'day' => 22, 'month' => 9, 'common' => ['Proper']],
+                'metadata'         => ['action' => 'createNew', 'since_year' => 2043, 'until_year' => 2044],
+            ];
+        }
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'TestSolemnityF', 'grade' => LitGrade::MEMORIAL_OPT->value],
+            'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 2043, 'until_year' => 2044],
+        ];
         // From 2031 St Francis Xavier (3 December, in Advent) and St John (27 December, in the Octave of Christmas) are
         // national Solemnities on 29 June too, and so cannot be added either (#1199)
         // and from 2030 Sts Basil and Gregory (2 January, a weekday of Christmas time) are as well
@@ -185,7 +229,14 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             'TestFeastJun24'            => 'Testfeest op 24 juni',
             'HolyFamily'                => 'De Heilige Familie (test)',
             'TestMemorialDec30'         => 'Testgedachtenis op 30 december',
-            'TestOptionalMemorialDec30' => 'Facultatieve testgedachtenis op 30 december'
+            'TestOptionalMemorialDec30' => 'Facultatieve testgedachtenis op 30 december',
+            'TestSolemnityC'            => 'Testhoogfeest C',
+            'TestFeastMoved'            => 'Verplaatst testfeest',
+            'TestSolemnityD'            => 'Testhoogfeest D',
+            'TestFeastD'                => 'Testfeest D',
+            'TestMemorialE'             => 'Testgedachtenis E',
+            'TestFeastY'                => 'Testfeest Y',
+            'TestSolemnityF'            => 'Testhoogfeest F'
         ];
         $i18nFile = strtr(JsonData::NATIONAL_CALENDAR_I18N_FILE->path(), ['{nation}' => 'NL', '{locale}' => 'nl_NL']);
         $i18n     = json_decode((string) file_get_contents($i18nFile), true, 512, JSON_THROW_ON_ERROR);
@@ -202,6 +253,9 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         $readings    = ['first_reading' => '', 'responsorial_psalm' => '', 'second_reading' => '', 'gospel_acclamation' => '', 'gospel' => ''];
         $lectionary += ['TestFeastAug6' => $readings, 'TestAdventMemorial' => $readings, 'StStanislaus' => $readings, 'StFrancisXavier' => $readings, 'StJohnEvangelist' => $readings, 'StsBasilGreg' => $readings, 'NativityJohnBaptist' => $readings, 'TestFeastJun24' => $readings, 'HolyFamily' => $readings, 'TestMemorialDec30' => $readings, 'TestOptionalMemorialDec30' => $readings];
         $lectionary += ['TestSolemnityA' => $readings, 'TestSolemnityB' => $readings, 'TestOptionalMemorialFeb22' => $readings];
+        foreach (['TestSolemnityC', 'TestFeastMoved', 'TestSolemnityD', 'TestFeastD', 'TestMemorialE', 'TestFeastY', 'TestSolemnityF'] as $eventKey) {
+            $lectionary += [$eventKey => $readings];
+        }
         file_put_contents($lectionaryFile, json_encode($lectionary, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
     }
 
@@ -339,6 +393,34 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             );
             self::assertCount(1, $messages, "{$year} {$name} {$needle}: " . implode(' | ', $messages));
         }
+    }
+
+    /** #1202: what a row says before it is held, such as a conditional move, is said once, not once for each attempt. */
+    public function testAHeldRowGivesItsConditionalMoveNoticeOnce(): void
+    {
+        $messages = array_filter(
+            $this->calendar('NL', 2041)['messages'],
+            static fn (string $m): bool => str_contains($m, 'TestFeastMoved')
+        );
+        self::assertCount(1, $messages, implode(' | ', $messages));
+    }
+
+    /** #1202: a held row is not tried again once a later row has acted on the same celebration. */
+    public function testALaterRowOnTheSameCelebrationOverridesAHeldRow(): void
+    {
+        $calendar = $this->calendar('NL', 2042);
+        self::assertContains('TestFeastD', $calendar['days']['2042-07-16'] ?? []);
+        self::assertNotContains('TestFeastD', $calendar['days']['2042-07-15'] ?? []);
+        self::assertNoMessageContains($calendar['messages'], 'Testfeest D', 'niet toegevoegd');
+    }
+
+    /** #1202: the day a held row's celebration leaves is not settled for it first, so it suppresses nothing there. */
+    public function testTheDayAHeldRowLeavesKeepsItsMemorials(): void
+    {
+        $calendar = $this->calendar('NL', 2043);
+        self::assertContains('TestFeastY', $calendar['days']['2043-09-22'] ?? []);
+        self::assertContains('TestMemorialE', $calendar['days']['2043-09-10'] ?? []);
+        self::assertNotContains('TestMemorialE', $calendar['suppressed']);
     }
 
     /**
