@@ -270,6 +270,14 @@ final class CalendarHandler extends AbstractHandler
     private array $datedMessages = [];
 
     /**
+     * The message that says a Sunday of Ordinary Time is superseded, by the Sunday's key: if the Sunday is kept after
+     * all, because a row left out the Solemnity that superseded it (#1199), the message is withdrawn.
+     *
+     * @var array<string,string>
+     */
+    private array $supersededSundayMessages = [];
+
+    /**
      * The year from which the Immaculate Heart of Mary is an obligatory memorial.
      *
      * The decree of the Congregation for Divine Worship of 1 January 1996 (Prot. 2376/95/L, Notitiae 32 [1996] 654-656)
@@ -2822,9 +2830,14 @@ final class CalendarHandler extends AbstractHandler
      * Sundays of Ordinary Time in the Latter part of the year are numbered backwards from Christ the King ( 34th ) to Pentecost
      *
      * II. 6. ***Sundays of Christmas Time and Sundays of Ordinary Time***
-     * @return void
+     *
+     * Called again once the rows of the wider regions and of the nation are applied, with $onlyMissing, it creates only
+     * the Sundays that are missing, and says nothing of those still superseded: the Sunday of a day whose Solemnity a
+     * row left out (#1199).
+     *
+     * @param bool $onlyMissing Whether to create only the Sundays that are not in the calendar, without messages.
      */
-    private function calculateSundaysChristmasOrdinaryTime(): void
+    private function calculateSundaysChristmasOrdinaryTime(bool $onlyMissing = false): void
     {
         // If a fixed date Solemnity occurs on a Sunday of Ordinary Time or on a Sunday of Christmas,
         //  the Solemnity is celebrated in place of the Sunday. ( e.g., Birth of John the Baptist, 1990 )
@@ -2837,15 +2850,20 @@ final class CalendarHandler extends AbstractHandler
         // Here is ( Ash Wednesday - 7 ) since one more cycle will complete...
         $firstOrdinaryLimit = Utilities::calcGregEaster($this->CalendarParams->Year)->sub(new \DateInterval('P53D'));
         $ordSun             = 1;
-        $BaptismLord        = $this->Cal->getLiturgicalEvent('BaptismLord');
-        if (null === $BaptismLord) {
+        // Run again after the rows, a national Solemnity may have replaced the Baptism of the Lord: Christmas time still ends
+        // on its day
+        $BaptismLordDate = $this->Cal->getBaptismLordDate();
+        if (null === $BaptismLordDate) {
             throw new ServiceUnavailableException('Baptism of the Lord was not found among the LiturgicalEvents');
         }
 
-        while ($firstOrdinaryDate >= $BaptismLord->date && $firstOrdinaryDate < $firstOrdinaryLimit) {
+        while ($firstOrdinaryDate >= $BaptismLordDate && $firstOrdinaryDate < $firstOrdinaryLimit) {
             $firstOrdinaryDate = DateTime::fromFormat($this->BaptismLordFmt)->modify($this->BaptismLordMod)->modify('next Sunday')->add(new \DateInterval('P' . ( ( $ordSun - 1 ) * 7 ) . 'D'));
             $ordSun++;
             if (!$this->Cal->hasRankAtLeast($firstOrdinaryDate, LitGrade::FEAST_LORD)) {
+                if ($onlyMissing && !$this->keepSundayAgain('OrdSunday' . $ordSun)) {
+                    continue;
+                }
                 $this->Cal->addLiturgicalEvent('OrdSunday' . $ordSun, new LiturgicalEvent(
                     $this->PropriumDeTempore['OrdSunday' . $ordSun]->name,
                     $firstOrdinaryDate,
@@ -2855,7 +2873,7 @@ final class CalendarHandler extends AbstractHandler
                     LitCommon::NONE,
                     ''
                 ));
-            } else {
+            } elseif (!$onlyMissing) {
                 $litEvent = $this->Cal->solemnityFromDate($firstOrdinaryDate) ?? $this->Cal->feastLordFromDate($firstOrdinaryDate);
                 if (null === $litEvent) {
                     throw new ServiceUnavailableException(
@@ -2863,7 +2881,7 @@ final class CalendarHandler extends AbstractHandler
                     );
                 }
 
-                $this->Messages[] = sprintf(
+                $message = sprintf(
                     /**translators: 1: LiturgicalEvent name, 2: Superseding LiturgicalEvent grade, 3: Superseding LiturgicalEvent name, 4: Requested calendar year */
                     _('\'%1$s\' is superseded by the %2$s \'%3$s\' in the year %4$d.'),
                     $this->PropriumDeTempore['OrdSunday' . $ordSun]->name,
@@ -2873,6 +2891,8 @@ final class CalendarHandler extends AbstractHandler
                     $litEvent->name,
                     $this->CalendarParams->Year
                 );
+                $this->supersededSundayMessages['OrdSunday' . $ordSun] = $message;
+                $this->Messages[]                                      = $message;
             }
         }
 
@@ -2892,6 +2912,9 @@ final class CalendarHandler extends AbstractHandler
             $lastOrdinaryDate = DateTime::fromFormat('25-12-' . $this->CalendarParams->Year)->modify('last Sunday')->sub(new \DateInterval('P' . ( ++$ordSunCycle * 7 ) . 'D'));
             $ordSun--;
             if (!$this->Cal->hasRankAtLeast($lastOrdinaryDate, LitGrade::FEAST_LORD)) {
+                if ($onlyMissing && !$this->keepSundayAgain('OrdSunday' . $ordSun)) {
+                    continue;
+                }
                 $this->Cal->addLiturgicalEvent('OrdSunday' . $ordSun, new LiturgicalEvent(
                     $this->PropriumDeTempore['OrdSunday' . $ordSun]->name,
                     $lastOrdinaryDate,
@@ -2901,7 +2924,7 @@ final class CalendarHandler extends AbstractHandler
                     LitCommon::NONE,
                     ''
                 ));
-            } else {
+            } elseif (!$onlyMissing) {
                 $litEvent = $this->Cal->solemnityFromDate($lastOrdinaryDate) ?? $this->Cal->feastLordFromDate($lastOrdinaryDate);
                 if (null === $litEvent) {
                     throw new ServiceUnavailableException(
@@ -2909,7 +2932,7 @@ final class CalendarHandler extends AbstractHandler
                     );
                 }
 
-                $this->Messages[] = sprintf(
+                $message = sprintf(
                     /**translators: 1: LiturgicalEvent name, 2: Superseding LiturgicalEvent grade, 3: Superseding LiturgicalEvent name, 4: Requested calendar year */
                     _('\'%1$s\' is superseded by the %2$s \'%3$s\' in the year %4$d.'),
                     $this->PropriumDeTempore['OrdSunday' . $ordSun]->name,
@@ -2919,8 +2942,32 @@ final class CalendarHandler extends AbstractHandler
                     $litEvent->name,
                     $this->CalendarParams->Year
                 );
+                $this->supersededSundayMessages['OrdSunday' . $ordSun] = $message;
+                $this->Messages[]                                      = $message;
             }
         }
+    }
+
+    /**
+     * Whether a Sunday of Ordinary Time missing from the calendar is to be created again; if so the message that said it
+     * was superseded is withdrawn. Its place is kept, empty, so that the dated messages keep their positions, and the
+     * empty messages are dropped from the response.
+     *
+     * @param string $eventKey The key of the Sunday.
+     */
+    private function keepSundayAgain(string $eventKey): bool
+    {
+        if (null !== $this->Cal->getLiturgicalEvent($eventKey)) {
+            return false;
+        }
+        $message = $this->supersededSundayMessages[$eventKey] ?? null;
+        if (null !== $message) {
+            $index = array_search($message, $this->Messages, true);
+            if (false !== $index) {
+                $this->Messages[$index] = '';
+            }
+        }
+        return true;
     }
 
     /**
@@ -5781,6 +5828,9 @@ final class CalendarHandler extends AbstractHandler
      */
     private function recalculateWeekdaysAfterSettling(): void
     {
+        // First the Sunday of Ordinary Time of a day whose Solemnity a row left out (#1199), so that no weekday is built on it
+        $this->calculateSundaysChristmasOrdinaryTime(onlyMissing: true);
+
         // The weekdays of Christmas time in January are not privileged: nothing on them is reduced
         $this->calculateChristmasWeekdaysThroughEpiphany();
         $this->calculateChristmasWeekdaysAfterEpiphany();
@@ -7227,7 +7277,8 @@ final class CalendarHandler extends AbstractHandler
         $SerializeableLitCal->litcal   = $this->Cal->getLiturgicalEventsCollection();
         $SerializeableLitCal->settings = $this->serializableSettings();
         $SerializeableLitCal->metadata = $this->serializableMetadata();
-        $SerializeableLitCal->messages = $this->Messages;
+        // A withdrawn message is left empty in its place ({@see self::keepSundayAgain()})
+        $SerializeableLitCal->messages = array_values(array_filter($this->Messages, static fn (string $message): bool => '' !== $message));
 
         // Ensure cache folder exists, except for localhost
         if (false === Router::isLocalhost() && false === $this->engineCacheBypassed) {
