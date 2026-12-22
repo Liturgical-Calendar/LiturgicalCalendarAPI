@@ -16716,6 +16716,7 @@
                             "required": [
                               "idx"
                             ],
+                            "additionalProperties": false,
                             "x-xml-text": {
                               "type": "string",
                               "enum": [
@@ -16734,7 +16735,8 @@
                           },
                           "maxItems": 3
                         }
-                      }
+                      },
+                      "additionalProperties": false
                     },
                     "ColorLcl": {
                       "description": "an array of localized strings describing the liturgical color(s) associated with the celebration; if more than one liturgical common is associated with a celebration, there may be more than one color associated with the celebration",
@@ -16757,6 +16759,7 @@
                             "required": [
                               "idx"
                             ],
+                            "additionalProperties": false,
                             "x-xml-text": {
                               "type": "string"
                             },
@@ -16766,7 +16769,8 @@
                           },
                           "maxItems": 3
                         }
-                      }
+                      },
+                      "additionalProperties": false
                     },
                     "Common": {
                       "description": "an array of enumeration values describing the Liturgical Common(s), or Proper, or Masses for Various Needs and Occasions, of the celebration",
@@ -16789,6 +16793,7 @@
                             "required": [
                               "idx"
                             ],
+                            "additionalProperties": false,
                             "x-xml-text": {
                               "type": "string"
                             },
@@ -16797,7 +16802,8 @@
                             }
                           }
                         }
-                      }
+                      },
+                      "additionalProperties": false
                     },
                     "CommonLcl": {
                       "description": "a localized string describing the liturgical Proper or common(s) (if any) associated with the celebration, according to the locale requested",
@@ -16900,6 +16906,7 @@
                             "GospelAcclamation",
                             "Gospel"
                           ],
+                          "additionalProperties": false,
                           "x-xml-order": [
                             "FirstReading",
                             "ResponsorialPsalm",
@@ -16941,6 +16948,7 @@
                             "GospelAcclamation",
                             "Gospel"
                           ],
+                          "additionalProperties": false,
                           "x-xml-order": [
                             "FirstReading",
                             "ResponsorialPsalm",
@@ -16987,6 +16995,7 @@
                             "GospelAcclamation",
                             "Gospel"
                           ],
+                          "additionalProperties": false,
                           "x-xml-order": [
                             "PalmGospel",
                             "FirstReading",
@@ -17082,6 +17091,7 @@
                             "GospelAcclamation",
                             "Gospel"
                           ],
+                          "additionalProperties": false,
                           "x-xml-order": [
                             "FirstReading",
                             "ResponsorialPsalm",
@@ -17147,6 +17157,7 @@
                                 "GospelAcclamation",
                                 "Gospel"
                               ],
+                              "additionalProperties": false,
                               "x-xml-order": [
                                 "FirstReading",
                                 "ResponsorialPsalm",
@@ -17189,6 +17200,7 @@
                                 "GospelAcclamation",
                                 "Gospel"
                               ],
+                              "additionalProperties": false,
                               "x-xml-order": [
                                 "FirstReading",
                                 "ResponsorialPsalm",
@@ -17232,6 +17244,7 @@
                                 "GospelAcclamation",
                                 "Gospel"
                               ],
+                              "additionalProperties": false,
                               "x-xml-order": [
                                 "FirstReading",
                                 "ResponsorialPsalm",
@@ -17247,6 +17260,7 @@
                             "Dawn",
                             "Day"
                           ],
+                          "additionalProperties": false,
                           "x-xml-order": [
                             "Night",
                             "Dawn",
@@ -17297,6 +17311,7 @@
                                 "GospelAcclamation",
                                 "Gospel"
                               ],
+                              "additionalProperties": false,
                               "x-xml-order": [
                                 "FirstReading",
                                 "ResponsorialPsalm",
@@ -17339,6 +17354,7 @@
                                 "GospelAcclamation",
                                 "Gospel"
                               ],
+                              "additionalProperties": false,
                               "x-xml-order": [
                                 "FirstReading",
                                 "ResponsorialPsalm",
@@ -17381,6 +17397,7 @@
                                 "GospelAcclamation",
                                 "Gospel"
                               ],
+                              "additionalProperties": false,
                               "x-xml-order": [
                                 "FirstReading",
                                 "ResponsorialPsalm",
@@ -17396,6 +17413,7 @@
                             "SchemaTwo",
                             "SchemaThree"
                           ],
+                          "additionalProperties": false,
                           "x-xml-order": [
                             "SchemaOne",
                             "SchemaTwo",
@@ -17447,6 +17465,7 @@
                                 "GospelAcclamation",
                                 "Gospel"
                               ],
+                              "additionalProperties": false,
                               "x-xml-order": [
                                 "FirstReading",
                                 "ResponsorialPsalm",
@@ -17489,6 +17508,7 @@
                                 "GospelAcclamation",
                                 "Gospel"
                               ],
+                              "additionalProperties": false,
                               "x-xml-order": [
                                 "FirstReading",
                                 "ResponsorialPsalm",
@@ -17503,6 +17523,7 @@
                             "Day",
                             "Evening"
                           ],
+                          "additionalProperties": false,
                           "x-xml-order": [
                             "Day",
                             "Evening"
@@ -17522,6 +17543,7 @@
                           "required": [
                             "readingsType"
                           ],
+                          "additionalProperties": false,
                           "x-xml-text": {
                             "type": "string"
                           }
@@ -17650,6 +17672,7 @@
                     "Type",
                     "Year"
                   ],
+                  "additionalProperties": false,
                   "xml": {
                     "name": "LitCalEvent"
                   }
@@ -17659,7 +17682,8 @@
             },
             "required": [
               "LitCalEvent"
-            ]
+            ],
+            "additionalProperties": false
           },
           "Settings": {
             "type": "object",
@@ -17776,6 +17800,7 @@
               "HolydaysOfObligation",
               "Rite"
             ],
+            "additionalProperties": false,
             "x-xml-order": [
               "Year",
               "Epiphany",
@@ -17826,6 +17851,7 @@
                     "type": "string"
                   }
                 },
+                "additionalProperties": false,
                 "x-xml-order": [
                   "Accept-Language",
                   "Accept",
@@ -17876,6 +17902,7 @@
                         "TimezoneType",
                         "Timezone"
                       ],
+                      "additionalProperties": false,
                       "x-xml-order": [
                         "EventKey",
                         "Date",
@@ -17887,7 +17914,8 @@
                       }
                     }
                   }
-                }
+                },
+                "additionalProperties": false
               },
               "SolemnitiesLordBVMKeys": {
                 "type": "object",
@@ -17909,6 +17937,7 @@
                       "required": [
                         "idx"
                       ],
+                      "additionalProperties": false,
                       "x-xml-text": {
                         "type": "string"
                       },
@@ -17917,7 +17946,8 @@
                       }
                     }
                   }
-                }
+                },
+                "additionalProperties": false
               },
               "Solemnities": {
                 "type": "object",
@@ -17962,6 +17992,7 @@
                         "TimezoneType",
                         "Timezone"
                       ],
+                      "additionalProperties": false,
                       "x-xml-order": [
                         "EventKey",
                         "Date",
@@ -17973,7 +18004,8 @@
                       }
                     }
                   }
-                }
+                },
+                "additionalProperties": false
               },
               "SolemnitiesKeys": {
                 "type": "object",
@@ -17995,6 +18027,7 @@
                       "required": [
                         "idx"
                       ],
+                      "additionalProperties": false,
                       "x-xml-text": {
                         "type": "string"
                       },
@@ -18003,7 +18036,8 @@
                       }
                     }
                   }
-                }
+                },
+                "additionalProperties": false
               },
               "FeastsLord": {
                 "type": "object",
@@ -18048,6 +18082,7 @@
                         "TimezoneType",
                         "Timezone"
                       ],
+                      "additionalProperties": false,
                       "x-xml-order": [
                         "EventKey",
                         "Date",
@@ -18059,7 +18094,8 @@
                       }
                     }
                   }
-                }
+                },
+                "additionalProperties": false
               },
               "FeastsLordKeys": {
                 "type": "object",
@@ -18081,6 +18117,7 @@
                       "required": [
                         "idx"
                       ],
+                      "additionalProperties": false,
                       "x-xml-text": {
                         "type": "string"
                       },
@@ -18089,7 +18126,8 @@
                       }
                     }
                   }
-                }
+                },
+                "additionalProperties": false
               },
               "Feasts": {
                 "type": "object",
@@ -18134,6 +18172,7 @@
                         "TimezoneType",
                         "Timezone"
                       ],
+                      "additionalProperties": false,
                       "x-xml-order": [
                         "EventKey",
                         "Date",
@@ -18145,7 +18184,8 @@
                       }
                     }
                   }
-                }
+                },
+                "additionalProperties": false
               },
               "FeastsKeys": {
                 "type": "object",
@@ -18167,6 +18207,7 @@
                       "required": [
                         "idx"
                       ],
+                      "additionalProperties": false,
                       "x-xml-text": {
                         "type": "string"
                       },
@@ -18175,7 +18216,8 @@
                       }
                     }
                   }
-                }
+                },
+                "additionalProperties": false
               },
               "Memorials": {
                 "type": "object",
@@ -18220,6 +18262,7 @@
                         "TimezoneType",
                         "Timezone"
                       ],
+                      "additionalProperties": false,
                       "x-xml-order": [
                         "EventKey",
                         "Date",
@@ -18231,7 +18274,8 @@
                       }
                     }
                   }
-                }
+                },
+                "additionalProperties": false
               },
               "MemorialsKeys": {
                 "type": "object",
@@ -18253,6 +18297,7 @@
                       "required": [
                         "idx"
                       ],
+                      "additionalProperties": false,
                       "x-xml-text": {
                         "type": "string"
                       },
@@ -18261,7 +18306,8 @@
                       }
                     }
                   }
-                }
+                },
+                "additionalProperties": false
               },
               "SuppressedEvents": {
                 "type": "object",
@@ -18306,6 +18352,7 @@
                         "TimezoneType",
                         "Timezone"
                       ],
+                      "additionalProperties": false,
                       "x-xml-order": [
                         "EventKey",
                         "Date",
@@ -18317,7 +18364,8 @@
                       }
                     }
                   }
-                }
+                },
+                "additionalProperties": false
               },
               "SuppressedEventsKeys": {
                 "type": "object",
@@ -18339,6 +18387,7 @@
                       "required": [
                         "idx"
                       ],
+                      "additionalProperties": false,
                       "x-xml-text": {
                         "type": "string"
                       },
@@ -18347,7 +18396,8 @@
                       }
                     }
                   }
-                }
+                },
+                "additionalProperties": false
               },
               "ReinstatedEvents": {
                 "type": "object",
@@ -18392,6 +18442,7 @@
                         "TimezoneType",
                         "Timezone"
                       ],
+                      "additionalProperties": false,
                       "x-xml-order": [
                         "EventKey",
                         "Date",
@@ -18403,7 +18454,8 @@
                       }
                     }
                   }
-                }
+                },
+                "additionalProperties": false
               },
               "ReinstatedEventsKeys": {
                 "type": "object",
@@ -18425,6 +18477,7 @@
                       "required": [
                         "idx"
                       ],
+                      "additionalProperties": false,
                       "x-xml-text": {
                         "type": "string"
                       },
@@ -18433,7 +18486,8 @@
                       }
                     }
                   }
-                }
+                },
+                "additionalProperties": false
               },
               "DioceseName": {
                 "type": "string"
@@ -18459,6 +18513,7 @@
               "ReinstatedEvents",
               "ReinstatedEventsKeys"
             ],
+            "additionalProperties": false,
             "x-xml-order": [
               "Version",
               "Timestamp",
@@ -18502,6 +18557,7 @@
                   "required": [
                     "idx"
                   ],
+                  "additionalProperties": false,
                   "x-xml-text": {
                     "type": "string"
                   },
@@ -18510,7 +18566,8 @@
                   }
                 }
               }
-            }
+            },
+            "additionalProperties": false
           }
         },
         "required": [
@@ -18519,6 +18576,7 @@
           "Metadata",
           "Messages"
         ],
+        "additionalProperties": false,
         "x-xml-order": [
           "LitCal",
           "Settings",

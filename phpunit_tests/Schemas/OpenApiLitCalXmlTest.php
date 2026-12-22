@@ -44,6 +44,8 @@ final class OpenApiLitCalXmlTest extends TestCase
         $schema = self::generated();
         self::assertSame(['name' => 'LiturgicalCalendar', 'namespace' => 'http://www.bibleget.io/catholicliturgy'], $schema['xml'] ?? null);
 
+        // Closed like the XSD: an undeclared element is not admitted
+        self::assertFalse($schema['additionalProperties'] ?? null);
         $properties = $schema['properties'] ?? null;
         self::assertIsArray($properties);
         $settings = $properties['Settings']['properties'] ?? null;
@@ -56,6 +58,7 @@ final class OpenApiLitCalXmlTest extends TestCase
         self::assertIsArray($events);
         self::assertSame('array', $events['type'] ?? null);
         self::assertSame(1, $events['minItems'] ?? null, 'LitCalEvent has the default minOccurs of 1');
+        self::assertFalse($events['items']['additionalProperties'] ?? null);
         $event = $events['items']['properties'] ?? null;
         self::assertIsArray($event);
         foreach (['EventKey', 'PsalterWeek', 'OnlyWhereApplicable', 'ReadingsSourceUrl', 'HolyDayOfObligation'] as $name) {

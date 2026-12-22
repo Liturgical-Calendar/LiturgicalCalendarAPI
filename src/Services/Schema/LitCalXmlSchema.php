@@ -272,6 +272,8 @@ final class LitCalXmlSchema
         if ($required !== []) {
             $schema['required'] = $required;
         }
+        // An XSD type admits only what it declares; a wildcard (xs:any) opens it again, in complexSchema()
+        $schema['additionalProperties'] = false;
         return $schema;
     }
 
