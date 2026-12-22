@@ -2836,9 +2836,11 @@ final class CalendarHandler extends AbstractHandler
      * row left out (#1199).
      *
      * @param bool $onlyMissing Whether to create only the Sundays that are not in the calendar, without messages.
+     * @return list<DateTime> The days whose Sunday was created.
      */
-    private function calculateSundaysChristmasOrdinaryTime(bool $onlyMissing = false): void
+    private function calculateSundaysChristmasOrdinaryTime(bool $onlyMissing = false): array
     {
+        $created = [];
         // If a fixed date Solemnity occurs on a Sunday of Ordinary Time or on a Sunday of Christmas,
         //  the Solemnity is celebrated in place of the Sunday. ( e.g., Birth of John the Baptist, 1990 )
         // If a fixed date Feast of the Lord occurs on a Sunday in Ordinary Time, the feast is celebrated in place of the Sunday
@@ -2873,6 +2875,7 @@ final class CalendarHandler extends AbstractHandler
                     LitCommon::NONE,
                     ''
                 ));
+                $created[] = clone $firstOrdinaryDate;
             } elseif (!$onlyMissing) {
                 $litEvent = $this->Cal->solemnityFromDate($firstOrdinaryDate) ?? $this->Cal->feastLordFromDate($firstOrdinaryDate);
                 if (null === $litEvent) {
@@ -2924,6 +2927,7 @@ final class CalendarHandler extends AbstractHandler
                     LitCommon::NONE,
                     ''
                 ));
+                $created[] = clone $lastOrdinaryDate;
             } elseif (!$onlyMissing) {
                 $litEvent = $this->Cal->solemnityFromDate($lastOrdinaryDate) ?? $this->Cal->feastLordFromDate($lastOrdinaryDate);
                 if (null === $litEvent) {
@@ -2946,6 +2950,7 @@ final class CalendarHandler extends AbstractHandler
                 $this->Messages[]                                      = $message;
             }
         }
+        return $created;
     }
 
     /**
@@ -5828,8 +5833,16 @@ final class CalendarHandler extends AbstractHandler
      */
     private function recalculateWeekdaysAfterSettling(): void
     {
-        // First the Sunday of Ordinary Time of a day whose Solemnity a row left out (#1199), so that no weekday is built on it
-        $this->calculateSundaysChristmasOrdinaryTime(onlyMissing: true);
+        // First the Sunday of Ordinary Time of a day whose Solemnity a row left out (#1199), so that no weekday is built on
+        // it; its day is settled again, as a proper Feast created on it gives way to the Sunday
+        $sundays = $this->calculateSundaysChristmasOrdinaryTime(onlyMissing: true);
+        if ([] !== $sundays) {
+            $this->touchedDays = [];
+            foreach ($sundays as $date) {
+                $this->touchDay($date);
+            }
+            $this->settleTouchedDays();
+        }
 
         // The weekdays of Christmas time in January are not privileged: nothing on them is reduced
         $this->calculateChristmasWeekdaysThroughEpiphany();
