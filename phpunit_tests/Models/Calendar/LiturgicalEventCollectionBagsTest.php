@@ -74,6 +74,31 @@ final class LiturgicalEventCollectionBagsTest extends TestCase
         self::assertNull($cal->highestRankOn(new DateTime('2025-12-07')));
     }
 
+    /** #1196: the Ascension is a Sunday of Easter only while it is on a Sunday. In 2025 it is on 29 May or 1 June. */
+    public function testTheAscensionMovedOffASundayIsNoLongerOne(): void
+    {
+        $cal = $this->makeCollection();
+        $this->add($cal, 'Ascension', '2025-06-01', LitGrade::HIGHER_SOLEMNITY);
+        self::assertTrue($cal->isSundayAdventLentEaster(new DateTime('2025-06-01')));
+
+        $cal->moveLiturgicalEventDate('Ascension', new DateTime('2025-05-29'));
+
+        self::assertFalse($cal->isSundayAdventLentEaster(new DateTime('2025-05-29')));
+        self::assertFalse($cal->isSundayAdventLentEaster(new DateTime('2025-06-01')));
+    }
+
+    /** #1196: an Ascension moved onto the Sunday is then a Sunday of Easter. */
+    public function testTheAscensionMovedOntoASundayIsOne(): void
+    {
+        $cal = $this->makeCollection();
+        $this->add($cal, 'Ascension', '2025-05-29', LitGrade::HIGHER_SOLEMNITY);
+        self::assertFalse($cal->isSundayAdventLentEaster(new DateTime('2025-05-29')));
+
+        $cal->moveLiturgicalEventDate('Ascension', new DateTime('2025-06-01'));
+
+        self::assertTrue($cal->isSundayAdventLentEaster(new DateTime('2025-06-01')));
+    }
+
     public function testRemovedWeekdayLeavesNoTrace(): void
     {
         $cal = $this->makeCollection();

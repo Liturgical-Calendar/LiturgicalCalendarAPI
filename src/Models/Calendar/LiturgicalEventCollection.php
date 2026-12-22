@@ -351,7 +351,7 @@ final class LiturgicalEventCollection
 
         // Pentecost is the Eighth Sunday of Easter, and the Ascension, where it is kept on Sunday, takes the place of the
         // Seventh: both are Sundays of Easter for the transfer of a Solemnity that falls on them (GNLY 5, #1196).
-        if ($key === 'Pentecost' || ( $key === 'Ascension' && (int) $litEvent->date->format('N') === 7 )) {
+        if ($key === 'Pentecost' || ( $key === 'Ascension' && self::dateIsSunday($litEvent->date) )) {
             $this->sundaysEaster->addEvent($litEvent);
         }
 
@@ -500,7 +500,10 @@ final class LiturgicalEventCollection
      */
     public function isSundayAdventLentEaster(DateTime $date): bool
     {
-        return $this->sundaysAdvent->hasDate($date) || $this->sundaysLent->hasDate($date) || $this->sundaysEaster->hasDate($date);
+        // The bags hold the celebrations themselves, so a celebration moved off its Sunday would still be found on its
+        // new day: only a Sunday is one
+        return self::dateIsSunday($date)
+            && ( $this->sundaysAdvent->hasDate($date) || $this->sundaysLent->hasDate($date) || $this->sundaysEaster->hasDate($date) );
     }
 
     /**
@@ -937,6 +940,15 @@ final class LiturgicalEventCollection
     public function moveLiturgicalEventDate(string $key, DateTime $newDate): void
     {
         $this->liturgicalEvents->moveEventDateByKey($key, $newDate);
+
+        // The Ascension is a Sunday of Easter only while it is on a Sunday (#1196)
+        if ($key === 'Ascension') {
+            $this->sundaysEaster->removeEvent($key);
+            $litEvent = $this->liturgicalEvents->getEvent($key);
+            if (null !== $litEvent && self::dateIsSunday($litEvent->date)) {
+                $this->sundaysEaster->addEvent($litEvent);
+            }
+        }
     }
 
     /**
