@@ -261,12 +261,12 @@ final class CalendarHandler extends AbstractHandler
     private array $datedMessages = [];
 
     /**
-     * The message that says a Sunday of Ordinary Time is superseded, by the Sunday's key: if the Sunday is kept after
-     * all, because a row left out the Solemnity that superseded it (#1199), the message is withdrawn.
+     * The messages that say a Sunday or a weekday is superseded or replaced, by the key of that Sunday or weekday: if it
+     * is kept after all, because a row left out the celebration that superseded it (#1199), they are withdrawn.
      *
-     * @var array<string,string>
+     * @var array<string,list<string>>
      */
-    private array $supersededSundayMessages = [];
+    private array $supersededMessages = [];
 
     /**
      * The year from which the Immaculate Heart of Mary is an obligatory memorial.
@@ -2296,6 +2296,7 @@ final class CalendarHandler extends AbstractHandler
         if ($this->Cal->isSuppressed($eventKey)) {
             $this->Cal->reinstateEvent($eventKey);
         }
+        $this->withdrawSupersededDayMessages($eventKey);
         return true;
     }
 
@@ -2889,8 +2890,7 @@ final class CalendarHandler extends AbstractHandler
                     $litEvent->name,
                     $this->CalendarParams->Year
                 );
-                $this->supersededSundayMessages['OrdSunday' . $ordSun] = $message;
-                $this->addDatedMessage($firstOrdinaryDate, null, $message);
+                $this->addSupersededDayMessage('OrdSunday' . $ordSun, $firstOrdinaryDate, $message);
             }
         }
 
@@ -2941,8 +2941,7 @@ final class CalendarHandler extends AbstractHandler
                     $litEvent->name,
                     $this->CalendarParams->Year
                 );
-                $this->supersededSundayMessages['OrdSunday' . $ordSun] = $message;
-                $this->addDatedMessage($lastOrdinaryDate, null, $message);
+                $this->addSupersededDayMessage('OrdSunday' . $ordSun, $lastOrdinaryDate, $message);
             }
         }
         return $created;
@@ -2960,14 +2959,39 @@ final class CalendarHandler extends AbstractHandler
         if (null !== $this->Cal->getLiturgicalEvent($eventKey)) {
             return false;
         }
-        $message = $this->supersededSundayMessages[$eventKey] ?? null;
-        if (null !== $message) {
+        $this->withdrawSupersededDayMessages($eventKey);
+        return true;
+    }
+
+    /**
+     * Adds a message, dated on its day, that a Sunday or a weekday is superseded or replaced, and remembers it under the
+     * key of that Sunday or weekday, so that it can be withdrawn if the day is given back (#1199).
+     *
+     * @param string $eventKey The key of the superseded Sunday or weekday.
+     * @param DateTime $date The day.
+     * @param string $message The message.
+     */
+    private function addSupersededDayMessage(string $eventKey, DateTime $date, string $message): void
+    {
+        $this->supersededMessages[$eventKey][] = $message;
+        $this->addDatedMessage($date, null, $message);
+    }
+
+    /**
+     * Withdraws the messages that said a Sunday or a weekday was superseded or replaced, now that it is kept. A message is
+     * blanked, not removed, so that the positions the dated messages are recorded at stay valid.
+     *
+     * @param string $eventKey The key of the Sunday or the weekday.
+     */
+    private function withdrawSupersededDayMessages(string $eventKey): void
+    {
+        foreach ($this->supersededMessages[$eventKey] ?? [] as $message) {
             $index = array_search($message, $this->Messages, true);
             if (false !== $index) {
                 $this->Messages[$index] = '';
             }
         }
-        return true;
+        unset($this->supersededMessages[$eventKey]);
     }
 
     /**
@@ -3171,6 +3195,24 @@ final class CalendarHandler extends AbstractHandler
     private static function hasNoWeekdayOfTheOctaveOfChristmas(DateTime $date): bool
     {
         return (int) $date->format('n') === 12 && in_array((int) $date->format('j'), [26, 27, 28], true);
+    }
+
+    /**
+     * Whether the day is a Sunday of Christmas time, from Christmas to the Baptism of the Lord: the Holy Family, the
+     * Second Sunday after Christmas, the Epiphany or the Baptism, none of which the weekday builders give back.
+     *
+     * @param DateTime $date The day.
+     */
+    private function isSundayOfChristmasTime(DateTime $date): bool
+    {
+        if (self::dateIsNotSunday($date)) {
+            return false;
+        }
+        if ((int) $date->format('n') === 12) {
+            return (int) $date->format('j') >= 25;
+        }
+        $baptism = $this->Cal->getBaptismLordDate();
+        return null !== $baptism && $date <= $baptism;
     }
 
     /**
@@ -3491,7 +3533,7 @@ final class CalendarHandler extends AbstractHandler
                  * 5. Requested calendar year
                  */
                 $message = _('The %1$s \'%2$s\' is superseded by the %3$s \'%4$s\' in the year %5$d.');
-                $this->addDatedMessage($weekdayEpiphany->date, null, sprintf(
+                $this->addSupersededDayMessage($key, $weekdayEpiphany->date, sprintf(
                     $message,
                     $weekdayEpiphany->grade->i18n($this->CalendarParams->Locale),
                     $weekdayEpiphany->name,
@@ -3539,7 +3581,7 @@ final class CalendarHandler extends AbstractHandler
                  * 5. Requested calendar year
                  */
                 $message = _('The %1$s \'%2$s\' is superseded by the %3$s \'%4$s\' in the year %5$d.');
-                $this->addDatedMessage($weekdayAdvent->date, null, sprintf(
+                $this->addSupersededDayMessage($key, $weekdayAdvent->date, sprintf(
                     $message,
                     $weekdayAdvent->grade->i18n($this->CalendarParams->Locale),
                     $weekdayAdvent->name,
@@ -5299,7 +5341,8 @@ final class CalendarHandler extends AbstractHandler
      * day is left out too (#1199). The row moved the saint to its own day: St Stanislaus is a Memorial on 11 April in the
      * General Roman Calendar and a Solemnity on 8 May in Poland, so a year in which Poland cannot keep 8 May does not
      * bring back 11 April. The day is named in a message, dated on that day. A Feast on 26, 27 or 28 December stays,
-     * as those days have no weekday of the Octave of Christmas to take its place.
+     * as those days have no weekday of the Octave of Christmas to take its place, and so does a celebration on a Sunday
+     * of Christmas time.
      *
      * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent the celebration that was not added
      * @param string $dateStr the day of the row, as it is shown in the messages about it
@@ -5311,8 +5354,9 @@ final class CalendarHandler extends AbstractHandler
         if (null === $earlier || $earlier->date == $liturgicalEvent->date) {
             return;
         }
-        // A day of the Octave of Christmas with no weekday of its own would be left with no celebration at all
-        if (self::hasNoWeekdayOfTheOctaveOfChristmas($earlier->date)) {
+        // A day of the Octave of Christmas with no weekday of its own, or a Sunday of Christmas time, which no builder
+        // gives back, would be left with no celebration at all
+        if (self::hasNoWeekdayOfTheOctaveOfChristmas($earlier->date) || $this->isSundayOfChristmasTime($earlier->date)) {
             return;
         }
         $this->addDatedMessage($earlier->date, null, sprintf(
@@ -5863,7 +5907,7 @@ final class CalendarHandler extends AbstractHandler
                     throw new ServiceUnavailableException('The celebrations of ' . $date->format('Y-m-d') . ' changed while their day was being settled.');
                 }
 
-                $this->reportSettledAction($action->outcome, $litEvent, $byEvent, $action->byEventKey, $date);
+                $this->reportSettledAction($action->outcome, $action->eventKey, $litEvent, $byEvent, $action->byEventKey, $date);
 
                 $this->Cal->removeLiturgicalEvent($action->eventKey);
             }
@@ -5879,20 +5923,21 @@ final class CalendarHandler extends AbstractHandler
      * week. The caller then removes the celebration acted on.
      *
      * @param SettleOutcome $outcome What the settler decided.
+     * @param string $eventKey The key of the celebration acted on.
      * @param LiturgicalEvent $litEvent The celebration acted on.
      * @param LiturgicalEvent $byEvent The celebration that causes it.
      * @param string $byEventKey The key of the celebration that causes it.
      * @param DateTime $date The day being settled.
      * @return void
      */
-    private function reportSettledAction(SettleOutcome $outcome, LiturgicalEvent $litEvent, LiturgicalEvent $byEvent, string $byEventKey, DateTime $date): void
+    private function reportSettledAction(SettleOutcome $outcome, string $eventKey, LiturgicalEvent $litEvent, LiturgicalEvent $byEvent, string $byEventKey, DateTime $date): void
     {
         switch ($outcome) {
             case SettleOutcome::OMITTED_BY_SUNDAY_OR_FEAST_OF_THE_LORD:
                 $this->addOmittedMessage($litEvent, $byEvent, $date);
                 break;
             case SettleOutcome::SUNDAY_REPLACED_BY_SOLEMNITY:
-                $this->addDatedMessage($date, null, sprintf(
+                $this->addSupersededDayMessage($eventKey, $date, sprintf(
                     /**translators:
                      * 1. Name of the Sunday
                      * 2. Grade or rank of the liturgical event that replaces it
@@ -5919,7 +5964,7 @@ final class CalendarHandler extends AbstractHandler
                 ) {
                     $this->Cal->setProperty($byEventKey, 'psalter_week', $litEvent->psalter_week);
                 }
-                $this->addSupersededMessage($litEvent, $byEvent, $date);
+                $this->addSupersededDayMessage($eventKey, $date, $this->supersededMessage($litEvent, $byEvent));
                 break;
             case SettleOutcome::FEAST_OF_THE_LORD_REPLACED_BY_SOLEMNITY:
                 $this->addSupersededMessage($litEvent, $byEvent, $date);
@@ -6091,7 +6136,18 @@ final class CalendarHandler extends AbstractHandler
      */
     private function addSupersededMessage(LiturgicalEvent $litEvent, LiturgicalEvent $byEvent, DateTime $date): void
     {
-        $this->addDatedMessage($date, null, sprintf(
+        $this->addDatedMessage($date, null, $this->supersededMessage($litEvent, $byEvent));
+    }
+
+    /**
+     * The message that a liturgical event is superseded by another one in the requested year.
+     *
+     * @param LiturgicalEvent $litEvent The superseded liturgical event.
+     * @param LiturgicalEvent $byEvent  The superseding liturgical event.
+     */
+    private function supersededMessage(LiturgicalEvent $litEvent, LiturgicalEvent $byEvent): string
+    {
+        return sprintf(
             /**translators:
              * 1. Grade or rank of the liturgical event that has been superseded
              * 2. Name of the liturgical event that has been superseded
@@ -6105,7 +6161,7 @@ final class CalendarHandler extends AbstractHandler
             $byEvent->grade->i18n($this->CalendarParams->Locale, false),
             '<i>' . $byEvent->name . '</i>',
             $this->CalendarParams->Year
-        ));
+        );
     }
 
     /**
