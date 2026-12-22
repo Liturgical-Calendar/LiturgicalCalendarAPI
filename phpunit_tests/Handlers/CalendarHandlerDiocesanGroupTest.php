@@ -15,7 +15,6 @@ use LiturgicalCalendar\Api\Http\Exception\ServiceUnavailableException;
 use LiturgicalCalendar\Api\Http\Exception\ValidationException;
 use LiturgicalCalendar\Api\Http\Logs\LoggerFactory;
 use LiturgicalCalendar\Api\Models\Calendar\GroupMemberSettingsLayer;
-use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEvent;
 use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEventCollection;
 use LiturgicalCalendar\Api\Models\Lectionary\ReadingsGeneralRoman;
 use LiturgicalCalendar\Api\Router;
@@ -653,11 +652,7 @@ final class CalendarHandlerDiocesanGroupTest extends AbstractHandlerTestCase
      */
     public function testGroupResponsesValidateAgainstLitCalJsonAndTheXsd(): void
     {
-        // event_idx is a process-lifetime counter that the schema bounds (see CalendarHandlerXmlSchemaTest): a calendar
-        // served in production starts it at 0, and the members calculated for the group give back what they take
-        $index = new \ReflectionProperty(LiturgicalEvent::class, 'internal_index');
         foreach ([['group', 'it-lazio', '2025'], ['group', 'us-test', '2024']] as $path) {
-            $index->setValue(null, 0);
             $response = $this->respond($path, ['year_type' => 'LITURGICAL']);
             self::assertSame(200, $response->getStatusCode());
             $body = json_decode((string) $response->getBody(), flags: JSON_THROW_ON_ERROR);
@@ -666,7 +661,6 @@ final class CalendarHandlerDiocesanGroupTest extends AbstractHandlerTestCase
             $this->addToAssertionCount(1);
         }
 
-        $index->setValue(null, 0);
         $xml = $this->respond(['group', 'us-test', '2024'], [], '', 'application/xml');
         self::assertSame(200, $xml->getStatusCode());
         $previous = libxml_use_internal_errors(true);
