@@ -59,6 +59,16 @@ final class CalendarLiturgicalYearMessagesTest extends AbstractHandlerTestCase
         self::assertNotSame([], array_filter(self::about($messages, 'Immaculate Conception'), static fn (string $m): bool => str_contains($m, '2024')));
     }
 
+    /**
+     * Easter 2057 is on 22 April, so the Sacred Heart is on 29 June and Sts Peter and Paul move to 30 June 2057: before
+     * liturgical year 2058, which begins on 2 December 2057.
+     */
+    public function testTheTransferOfStsPeterAndPaulIsCroppedWithItsDay(): void
+    {
+        $messages = $this->messages('/calendar/2058?year_type=LITURGICAL', ['2058']);
+        self::assertSame([], array_values(array_filter(self::about($messages, 'Paul'), static fn (string $m): bool => str_contains($m, '2057'))));
+    }
+
     public function testANationalCalendarKeepsOnlyTheMessagesAboutItsOwnDays(): void
     {
         $messages = $this->messages('/calendar/nation/US/2025?year_type=LITURGICAL', ['nation', 'US', '2025']);
