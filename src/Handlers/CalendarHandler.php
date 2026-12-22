@@ -2276,6 +2276,29 @@ final class CalendarHandler extends AbstractHandler
      * III. 13. ***Weekdays of Christmas season from 2 Jan. until the Saturday after Epiphany***
      * @return void
      */
+    /**
+     * Adds a weekday to the calendar, unless its key is already there.
+     *
+     * The weekday builders run again once the rows of the wider regions and of the nation are applied, to give back the
+     * weekday of a day whose celebration a row lowered, moved away or left out (#1199). A weekday that a celebration had
+     * suppressed is then reinstated, so it is not reported as suppressed as well.
+     *
+     * @param string $eventKey The key of the weekday.
+     * @param LiturgicalEvent $litEvent The weekday.
+     * @return bool Whether the weekday was added.
+     */
+    private function addWeekday(string $eventKey, LiturgicalEvent $litEvent): bool
+    {
+        if (null !== $this->Cal->getLiturgicalEvent($eventKey)) {
+            return false;
+        }
+        $this->Cal->addLiturgicalEvent($eventKey, $litEvent);
+        if ($this->Cal->isSuppressed($eventKey)) {
+            $this->Cal->reinstateEvent($eventKey);
+        }
+        return true;
+    }
+
     private function calculateChristmasWeekdaysThroughEpiphany(): void
     {
         $Epiphany = $this->Cal->getLiturgicalEvent('Epiphany');
@@ -2300,7 +2323,7 @@ final class CalendarHandler extends AbstractHandler
                     LitCommon::NONE,
                     null
                 );
-                $this->Cal->addLiturgicalEvent($event_key, $litEvent);
+                $this->addWeekday($event_key, $litEvent);
             }
         }
     }
@@ -2316,14 +2339,16 @@ final class CalendarHandler extends AbstractHandler
      */
     private function calculateChristmasWeekdaysAfterEpiphany(): void
     {
-        $Epiphany    = $this->Cal->getLiturgicalEvent('Epiphany');
-        $BaptismLord = $this->Cal->getLiturgicalEvent('BaptismLord');
-        if (null === $Epiphany || null === $BaptismLord) {
+        $Epiphany = $this->Cal->getLiturgicalEvent('Epiphany');
+        // A national Solemnity may have replaced the Baptism of the Lord by the time this runs again after the rows:
+        // Christmas time still ends on its day
+        $BaptismLordDate = $this->Cal->getBaptismLordDate();
+        if (null === $Epiphany || null === $BaptismLordDate) {
             throw new ServiceUnavailableException('The liturgical events "Epiphany" and/or the liturgical event "Baptism of the Lord" is/are missing');
         }
 
         $DayOfEpiphany    = (int) $Epiphany->date->format('j');
-        $DayOfBaptismLord = (int) $BaptismLord->date->format('j');
+        $DayOfBaptismLord = (int) $BaptismLordDate->format('j');
         for ($i = $DayOfEpiphany + 1; $i < $DayOfBaptismLord; $i++) {
             $dateTime = DateTime::fromFormat($i . '-1-' . $this->CalendarParams->Year);
             if (!$this->Cal->hasRankAtLeast($dateTime, LitGrade::MEMORIAL)) {
@@ -2341,7 +2366,7 @@ final class CalendarHandler extends AbstractHandler
                     LitCommon::NONE,
                     null
                 );
-                $this->Cal->addLiturgicalEvent($event_key, $litEvent);
+                $this->addWeekday($event_key, $litEvent);
             }
         }
     }
@@ -2948,9 +2973,15 @@ final class CalendarHandler extends AbstractHandler
      * on which days obligatory memorials can only be celebrated in partial form
      *
      * II. 9. ***Weekdays of Advent from 17 December to 24 December inclusive***
+     *
+     * Called again once the rows of the wider regions and of the nation are applied, it creates only the weekdays that
+     * are missing: the weekday of a day whose celebration a row lowered, moved away or left out.
+     *
+     * @return list<DateTime> The days whose weekday of Advent was created.
      */
-    private function calculateWeekdaysAdvent(): void
+    private function calculateWeekdaysAdvent(): array
     {
+        $created = [];
         // We start calculating the weekdays of Advent from the First Sunday of Advent
         $Advent1   = $this->Cal->getLiturgicalEvent('Advent1');
         $Christmas = $this->Cal->getLiturgicalEvent('Christmas');
@@ -3011,11 +3042,14 @@ final class CalendarHandler extends AbstractHandler
                         . ' Month = ' . $dayOfTheMonth . ', Day of the week = ' . $weekdayAdvent->format('j')
                     );
                 }
-                $this->Cal->addLiturgicalEvent($event_key, $litEvent);
+                if ($this->addWeekday($event_key, $litEvent)) {
+                    $created[] = clone $weekdayAdvent;
+                }
             }
 
             ++$weekdayAdventCnt;
         }
+        return $created;
     }
 
 
@@ -3025,10 +3059,15 @@ final class CalendarHandler extends AbstractHandler
      * The same will be true of the Octave of Easter and weekdays of Advent.
      *
      * II. 9. ***Weekdays of the Octave of Christmas***
-     * @return void
+     *
+     * Called again once the rows of the wider regions and of the nation are applied, it creates only the weekdays that
+     * are missing: the weekday of a day whose celebration a row lowered, moved away or left out.
+     *
+     * @return list<DateTime> The days whose weekday of the Octave of Christmas was created.
      */
-    private function calculateWeekdaysChristmasOctave(): void
+    private function calculateWeekdaysChristmasOctave(): array
     {
+        $created             = [];
         $weekdayChristmas    = DateTime::fromFormat('25-12-' . $this->CalendarParams->Year);
         $weekdayChristmasCnt = 1;
         $Christmas           = $this->Cal->getLiturgicalEvent('Christmas');
@@ -3041,7 +3080,11 @@ final class CalendarHandler extends AbstractHandler
             && $weekdayChristmas < DateTime::fromFormat('31-12-' . $this->CalendarParams->Year)
         ) {
             $weekdayChristmas = DateTime::fromFormat('25-12-' . $this->CalendarParams->Year)->add(new \DateInterval('P' . $weekdayChristmasCnt . 'D'));
-            if (!$this->Cal->hasRankAtLeast($weekdayChristmas, LitGrade::MEMORIAL) && self::dateIsNotSunday($weekdayChristmas)) {
+            if (
+                !self::hasNoWeekdayOfTheOctaveOfChristmas($weekdayChristmas)
+                && !$this->Cal->hasRankAtLeast($weekdayChristmas, LitGrade::MEMORIAL)
+                && self::dateIsNotSunday($weekdayChristmas)
+            ) {
                 $ordinal = ucfirst(Utilities::getOrdinal(( $weekdayChristmasCnt + 1 ), $this->CalendarParams->Locale, $this->formatter, LatinUtils::LATIN_ORDINAL));
                 $name    = sprintf(
                     /**translators: %s is an ordinal number (first, second...) */
@@ -3059,10 +3102,24 @@ final class CalendarHandler extends AbstractHandler
                     LitCommon::NONE,
                     null
                 );
-                $this->Cal->addLiturgicalEvent($event_key, $litEvent);
+                if ($this->addWeekday($event_key, $litEvent)) {
+                    $created[] = clone $weekdayChristmas;
+                }
             }
             $weekdayChristmasCnt++;
         }
+        return $created;
+    }
+
+    /**
+     * Whether the day is 26, 27 or 28 December, which the Missal and the Lectionary give no weekday of the Octave of
+     * Christmas: they always keep the Feasts of St Stephen, St John and the Holy Innocents.
+     *
+     * @param DateTime $date The day.
+     */
+    private static function hasNoWeekdayOfTheOctaveOfChristmas(DateTime $date): bool
+    {
+        return (int) $date->format('n') === 12 && in_array((int) $date->format('j'), [26, 27, 28], true);
     }
 
     /**
@@ -3101,8 +3158,9 @@ final class CalendarHandler extends AbstractHandler
                 && false === $this->Cal->inWeekdaysLent($weekdayLent)
             ) {
                 [$event_key, $litEvent] = $this->createLentWeekday($weekdayLent, $Lent1);
-                $this->Cal->addLiturgicalEvent($event_key, $litEvent);
-                $created[] = clone $weekdayLent;
+                if ($this->addWeekday($event_key, $litEvent)) {
+                    $created[] = clone $weekdayLent;
+                }
             }
             $weekdayLentCnt++;
         }
@@ -4274,9 +4332,7 @@ final class CalendarHandler extends AbstractHandler
                     null
                 );
                 $litEvent->psalter_week = $this->Cal::psalterWeek($currentEasterWeek);
-                if (null === $this->Cal->getLiturgicalEvent($event_key)) {
-                    $this->Cal->addLiturgicalEvent($event_key, $litEvent);
-                }
+                $this->addWeekday($event_key, $litEvent);
             }
             $weekdayEasterCnt++;
         }
@@ -4350,9 +4406,7 @@ final class CalendarHandler extends AbstractHandler
                     null
                 );
                 $litEvent->psalter_week = $this->Cal::psalterWeek($currentOrdWeek);
-                if (null === $this->Cal->getLiturgicalEvent($event_key)) {
-                    $this->Cal->addLiturgicalEvent($event_key, $litEvent);
-                }
+                $this->addWeekday($event_key, $litEvent);
             }
             $ordWeekday++;
         }
@@ -4399,9 +4453,7 @@ final class CalendarHandler extends AbstractHandler
                 );
 
                 $litEvent->psalter_week = $this->Cal::psalterWeek($currentOrdWeek);
-                if (null === $this->Cal->getLiturgicalEvent($event_key)) {
-                    $this->Cal->addLiturgicalEvent($event_key, $litEvent);
-                }
+                $this->addWeekday($event_key, $litEvent);
             }
             $ordWeekday++;
         }
@@ -5224,7 +5276,8 @@ final class CalendarHandler extends AbstractHandler
      * When a row's celebration cannot be added, the celebration of the same saint that the calendar already has on another
      * day is left out too (#1199). The row moved the saint to its own day: St Stanislaus is a Memorial on 11 April in the
      * General Roman Calendar and a Solemnity on 8 May in Poland, so a year in which Poland cannot keep 8 May does not
-     * bring back 11 April. The day is named in a message, dated on that day.
+     * bring back 11 April. The day is named in a message, dated on that day. A Feast on 26, 27 or 28 December stays,
+     * as those days have no weekday of the Octave of Christmas to take its place.
      *
      * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent the celebration that was not added
      * @param string $dateStr the day of the row, as it is shown in the messages about it
@@ -5234,6 +5287,10 @@ final class CalendarHandler extends AbstractHandler
         $earlier = $this->Cal->getLiturgicalEvent($liturgicalEvent->event_key);
         // DateTime objects cannot use strict comparison
         if (null === $earlier || $earlier->date == $liturgicalEvent->date) {
+            return;
+        }
+        // A day of the Octave of Christmas with no weekday of its own would be left with no celebration at all
+        if (self::hasNoWeekdayOfTheOctaveOfChristmas($earlier->date)) {
             return;
         }
         $this->addDatedMessage($earlier->date, null, sprintf(
@@ -5724,12 +5781,17 @@ final class CalendarHandler extends AbstractHandler
      */
     private function recalculateWeekdaysAfterSettling(): void
     {
+        // The weekdays of Christmas time in January are not privileged: nothing on them is reduced
+        $this->calculateChristmasWeekdaysThroughEpiphany();
+        $this->calculateChristmasWeekdaysAfterEpiphany();
         $this->calculateWeekdaysEaster();
         $this->calculateWeekdaysOrdinaryTime();
 
-        // So is a day of Lent whose feast was moved away or lowered in rank: a memorial on it is then reduced to a
-        // Commemoration, as it would have been had it been a memorial when the rows were applied
-        foreach ($this->calculateWeekdaysLent() as $date) {
+        // So is a day of Advent, of the Octave of Christmas or of Lent whose feast was moved away, lowered in rank or left
+        // out (#1199): a memorial on a privileged weekday is then reduced to a Commemoration, as it would have been had it
+        // been a memorial when the rows were applied
+        $restored = [...$this->calculateWeekdaysAdvent(), ...$this->calculateWeekdaysChristmasOctave(), ...$this->calculateWeekdaysLent()];
+        foreach ($restored as $date) {
             foreach (array_keys($this->Cal->getCalEventsFromDate($date)) as $key) {
                 $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration((string) $key);
             }
