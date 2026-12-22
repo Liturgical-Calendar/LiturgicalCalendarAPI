@@ -16899,6 +16899,12 @@
                             "ResponsorialPsalm",
                             "GospelAcclamation",
                             "Gospel"
+                          ],
+                          "x-xml-order": [
+                            "FirstReading",
+                            "ResponsorialPsalm",
+                            "GospelAcclamation",
+                            "Gospel"
                           ]
                         },
                         {
@@ -16929,6 +16935,13 @@
                           },
                           "required": [
                             "readingsType",
+                            "FirstReading",
+                            "ResponsorialPsalm",
+                            "SecondReading",
+                            "GospelAcclamation",
+                            "Gospel"
+                          ],
+                          "x-xml-order": [
                             "FirstReading",
                             "ResponsorialPsalm",
                             "SecondReading",
@@ -16967,6 +16980,14 @@
                           },
                           "required": [
                             "readingsType",
+                            "PalmGospel",
+                            "FirstReading",
+                            "ResponsorialPsalm",
+                            "SecondReading",
+                            "GospelAcclamation",
+                            "Gospel"
+                          ],
+                          "x-xml-order": [
                             "PalmGospel",
                             "FirstReading",
                             "ResponsorialPsalm",
@@ -17060,6 +17081,26 @@
                             "ResponsorialPsalmEpistle",
                             "GospelAcclamation",
                             "Gospel"
+                          ],
+                          "x-xml-order": [
+                            "FirstReading",
+                            "ResponsorialPsalm",
+                            "SecondReading",
+                            "ResponsorialPsalm2",
+                            "ThirdReading",
+                            "ResponsorialPsalm3",
+                            "FourthReading",
+                            "ResponsorialPsalm4",
+                            "FifthReading",
+                            "ResponsorialPsalm5",
+                            "SixthReading",
+                            "ResponsorialPsalm6",
+                            "SeventhReading",
+                            "ResponsorialPsalm7",
+                            "Epistle",
+                            "ResponsorialPsalmEpistle",
+                            "GospelAcclamation",
+                            "Gospel"
                           ]
                         },
                         {
@@ -17105,6 +17146,13 @@
                                 "SecondReading",
                                 "GospelAcclamation",
                                 "Gospel"
+                              ],
+                              "x-xml-order": [
+                                "FirstReading",
+                                "ResponsorialPsalm",
+                                "SecondReading",
+                                "GospelAcclamation",
+                                "Gospel"
                               ]
                             },
                             "Dawn": {
@@ -17135,6 +17183,13 @@
                               },
                               "required": [
                                 "readingsType",
+                                "FirstReading",
+                                "ResponsorialPsalm",
+                                "SecondReading",
+                                "GospelAcclamation",
+                                "Gospel"
+                              ],
+                              "x-xml-order": [
                                 "FirstReading",
                                 "ResponsorialPsalm",
                                 "SecondReading",
@@ -17176,11 +17231,23 @@
                                 "SecondReading",
                                 "GospelAcclamation",
                                 "Gospel"
+                              ],
+                              "x-xml-order": [
+                                "FirstReading",
+                                "ResponsorialPsalm",
+                                "SecondReading",
+                                "GospelAcclamation",
+                                "Gospel"
                               ]
                             }
                           },
                           "required": [
                             "readingsType",
+                            "Night",
+                            "Dawn",
+                            "Day"
+                          ],
+                          "x-xml-order": [
                             "Night",
                             "Dawn",
                             "Day"
@@ -17229,6 +17296,13 @@
                                 "SecondReading",
                                 "GospelAcclamation",
                                 "Gospel"
+                              ],
+                              "x-xml-order": [
+                                "FirstReading",
+                                "ResponsorialPsalm",
+                                "SecondReading",
+                                "GospelAcclamation",
+                                "Gospel"
                               ]
                             },
                             "SchemaTwo": {
@@ -17259,6 +17333,13 @@
                               },
                               "required": [
                                 "readingsType",
+                                "FirstReading",
+                                "ResponsorialPsalm",
+                                "SecondReading",
+                                "GospelAcclamation",
+                                "Gospel"
+                              ],
+                              "x-xml-order": [
                                 "FirstReading",
                                 "ResponsorialPsalm",
                                 "SecondReading",
@@ -17299,11 +17380,23 @@
                                 "SecondReading",
                                 "GospelAcclamation",
                                 "Gospel"
+                              ],
+                              "x-xml-order": [
+                                "FirstReading",
+                                "ResponsorialPsalm",
+                                "SecondReading",
+                                "GospelAcclamation",
+                                "Gospel"
                               ]
                             }
                           },
                           "required": [
                             "readingsType",
+                            "SchemaOne",
+                            "SchemaTwo",
+                            "SchemaThree"
+                          ],
+                          "x-xml-order": [
                             "SchemaOne",
                             "SchemaTwo",
                             "SchemaThree"
@@ -17353,6 +17446,13 @@
                                 "SecondReading",
                                 "GospelAcclamation",
                                 "Gospel"
+                              ],
+                              "x-xml-order": [
+                                "FirstReading",
+                                "ResponsorialPsalm",
+                                "SecondReading",
+                                "GospelAcclamation",
+                                "Gospel"
                               ]
                             },
                             "Evening": {
@@ -17388,11 +17488,22 @@
                                 "SecondReading",
                                 "GospelAcclamation",
                                 "Gospel"
+                              ],
+                              "x-xml-order": [
+                                "FirstReading",
+                                "ResponsorialPsalm",
+                                "SecondReading",
+                                "GospelAcclamation",
+                                "Gospel"
                               ]
                             }
                           },
                           "required": [
                             "readingsType",
+                            "Day",
+                            "Evening"
+                          ],
+                          "x-xml-order": [
                             "Day",
                             "Evening"
                           ]
@@ -17664,6 +17775,24 @@
               "EternalHighPriest",
               "HolydaysOfObligation",
               "Rite"
+            ],
+            "x-xml-order": [
+              "Year",
+              "Epiphany",
+              "Ascension",
+              "CorpusChristi",
+              "Assumption",
+              "AllSaints",
+              "ImpededSolemnityTransfer",
+              "Locale",
+              "ReturnType",
+              "YearType",
+              "EternalHighPriest",
+              "HolydaysOfObligation",
+              "Rite",
+              "NationalCalendar",
+              "DiocesanCalendar",
+              "DiocesanGroup"
             ]
           },
           "Metadata": {
@@ -17696,7 +17825,13 @@
                   "X-Requested-With": {
                     "type": "string"
                   }
-                }
+                },
+                "x-xml-order": [
+                  "Accept-Language",
+                  "Accept",
+                  "Origin",
+                  "X-Requested-With"
+                ]
               },
               "SolemnitiesLordBVM": {
                 "type": "object",
@@ -17736,6 +17871,12 @@
                       },
                       "required": [
                         "idx",
+                        "EventKey",
+                        "Date",
+                        "TimezoneType",
+                        "Timezone"
+                      ],
+                      "x-xml-order": [
                         "EventKey",
                         "Date",
                         "TimezoneType",
@@ -17821,6 +17962,12 @@
                         "TimezoneType",
                         "Timezone"
                       ],
+                      "x-xml-order": [
+                        "EventKey",
+                        "Date",
+                        "TimezoneType",
+                        "Timezone"
+                      ],
                       "xml": {
                         "name": "LitCalEvent"
                       }
@@ -17896,6 +18043,12 @@
                       },
                       "required": [
                         "idx",
+                        "EventKey",
+                        "Date",
+                        "TimezoneType",
+                        "Timezone"
+                      ],
+                      "x-xml-order": [
                         "EventKey",
                         "Date",
                         "TimezoneType",
@@ -17981,6 +18134,12 @@
                         "TimezoneType",
                         "Timezone"
                       ],
+                      "x-xml-order": [
+                        "EventKey",
+                        "Date",
+                        "TimezoneType",
+                        "Timezone"
+                      ],
                       "xml": {
                         "name": "LitCalEvent"
                       }
@@ -18056,6 +18215,12 @@
                       },
                       "required": [
                         "idx",
+                        "EventKey",
+                        "Date",
+                        "TimezoneType",
+                        "Timezone"
+                      ],
+                      "x-xml-order": [
                         "EventKey",
                         "Date",
                         "TimezoneType",
@@ -18141,6 +18306,12 @@
                         "TimezoneType",
                         "Timezone"
                       ],
+                      "x-xml-order": [
+                        "EventKey",
+                        "Date",
+                        "TimezoneType",
+                        "Timezone"
+                      ],
                       "xml": {
                         "name": "LitCalEvent"
                       }
@@ -18221,6 +18392,12 @@
                         "TimezoneType",
                         "Timezone"
                       ],
+                      "x-xml-order": [
+                        "EventKey",
+                        "Date",
+                        "TimezoneType",
+                        "Timezone"
+                      ],
                       "xml": {
                         "name": "LitCalEvent"
                       }
@@ -18281,6 +18458,27 @@
               "SuppressedEventsKeys",
               "ReinstatedEvents",
               "ReinstatedEventsKeys"
+            ],
+            "x-xml-order": [
+              "Version",
+              "Timestamp",
+              "DateTime",
+              "RequestHeaders",
+              "SolemnitiesLordBVM",
+              "SolemnitiesLordBVMKeys",
+              "Solemnities",
+              "SolemnitiesKeys",
+              "FeastsLord",
+              "FeastsLordKeys",
+              "Feasts",
+              "FeastsKeys",
+              "Memorials",
+              "MemorialsKeys",
+              "SuppressedEvents",
+              "SuppressedEventsKeys",
+              "ReinstatedEvents",
+              "ReinstatedEventsKeys",
+              "DioceseName"
             ]
           },
           "Messages": {
@@ -18316,6 +18514,12 @@
           }
         },
         "required": [
+          "LitCal",
+          "Settings",
+          "Metadata",
+          "Messages"
+        ],
+        "x-xml-order": [
           "LitCal",
           "Settings",
           "Metadata",

@@ -13,7 +13,8 @@ namespace LiturgicalCalendar\Api\Services\Schema;
  * properties are the same values under snake_case names, so the two documents describe a field in the same words.
  *
  * OpenAPI cannot describe an element that has both attributes and text. Such an element (a color, a message) is an
- * object whose attributes are its properties, and its text is described under `x-xml-text`.
+ * object whose attributes are its properties, and its text is described under `x-xml-text`. The elements of an
+ * `xs:sequence` must appear in the order `x-xml-order` lists; those of an `xs:all`, in any order.
  *
  * Regenerate with `php scripts/generate-openapi-xml.php --write`.
  */
@@ -225,17 +226,27 @@ final class LitCalXmlSchema
         $content                 = $this->nodes('xs:complexContent/xs:extension', $type)[0] ?? $type;
         [$properties, $required] = $this->attributes($content);
         $any                     = false;
+        $order                   = [];
         foreach ($this->nodes('xs:sequence | xs:all', $content) as $group) {
+            $names = [];
             foreach ($this->nodes('xs:element', $group) as $child) {
                 [$name, $property, $isRequired] = $this->childProperty($child, $context);
                 $properties[$name]              = $property;
+                $names[]                        = $name;
                 if ($isRequired) {
                     $required[] = $name;
                 }
             }
+            // Object properties have no order: the order an xs:sequence requires of its elements is kept apart
+            if ('sequence' === $group->localName) {
+                $order = [...$order, ...$names];
+            }
             $any = $any || $this->nodes('xs:any', $group) !== [];
         }
         $schema = $this->objectSchema($properties, $required);
+        if (count($order) > 1) {
+            $schema['x-xml-order'] = $order;
+        }
         if ($any) {
             $schema['additionalProperties'] = true;
         }

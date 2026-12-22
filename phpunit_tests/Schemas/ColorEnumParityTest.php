@@ -240,13 +240,13 @@ final class ColorEnumParityTest extends TestCase
     private static function collectColorOptionEnums(array $node, array &$found): void
     {
         foreach ($node as $key => $value) {
+            // Every copy must yield its enum, whatever its shape: an empty placeholder for one that does not fails the comparison
+            if ($key === 'Color') {
+                $enum    = is_array($value) ? ( $value['properties']['Option']['items']['x-xml-text']['enum'] ?? null ) : null;
+                $found[] = is_array($enum) ? $enum : [];
+            }
             if (!is_array($value)) {
                 continue;
-            }
-            // Every copy must yield its enum: an empty placeholder for one that does not fails the comparison
-            $enum = $value['properties']['Option']['items']['x-xml-text']['enum'] ?? null;
-            if ($key === 'Color') {
-                $found[] = is_array($enum) ? $enum : [];
             }
             self::collectColorOptionEnums($value, $found);
         }

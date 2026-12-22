@@ -74,6 +74,8 @@ final class OpenApiLitCalXmlTest extends TestCase
         self::assertIsArray($readings);
         $kinds = array_map(static fn (array $variant): mixed => $variant['properties']['readingsType']['const'] ?? null, $readings);
         self::assertSame(['ferial', 'festive', 'palmSunday', 'easterVigil', 'christmas', 'multipleSchemas', 'withEveningMass', 'fromCommons'], $kinds);
+        // The ferial readings are an xs:sequence: their order is kept, which object properties do not have
+        self::assertSame(['FirstReading', 'ResponsorialPsalm', 'GospelAcclamation', 'Gospel'], $readings[0]['x-xml-order'] ?? null);
         // Only the readings taken from a Common carry text, the name of the Common
         $text = array_map(static fn (array $variant): bool => isset($variant['x-xml-text']), $readings);
         self::assertSame([false, false, false, false, false, false, false, true], $text);
