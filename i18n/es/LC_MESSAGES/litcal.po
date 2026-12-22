@@ -11,9 +11,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-22 23:08+0000\n"
-"PO-Revision-Date: 2026-12-22 16:51+0000\n"
+"PO-Revision-Date: 2026-12-22 23:27+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Spanish <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/es/>\n"
@@ -288,7 +288,7 @@ msgstr "m*"
 #. translators: liturgical rank. Keep lowercase
 #: src/Enum/LitGrade.php:152
 msgid "optional memorial"
-msgstr "memoria opcional"
+msgstr "memoria libre"
 
 #. translators: liturgical rank 'OPTIONAL MEMORIAL' in abbreviated form
 #: src/Enum/LitGrade.php:154
@@ -1161,7 +1161,7 @@ msgid ""
 "They are both reduced in rank to optional memorials (%4$s)."
 msgstr ""
 "La Memoria '%1$s' coincide con otra Memoria '%2$s' en el año %3$d. Ambas se "
-"reducen en rango a memorias opcionales (%4$s)."
+"reducen en rango a memorias libres (%4$s)."
 
 #. translators: 1. Name of the mobile liturgical event being created, 2. Name of the liturgical event that it is relative to
 #: src/Handlers/CalendarHandler.php:3815
@@ -1291,7 +1291,7 @@ msgid ""
 "The optional memorial '%1$s' has been transferred from Dec. 12 to Aug. 12 "
 "since the year 2002 (%2$s), applicable to the year %3$d."
 msgstr ""
-"La memoria opcional '%1$s' ha sido trasladada del 12 de diciembre al 12 de "
+"La memoria libre '%1$s' ha sido trasladada del 12 de diciembre al 12 de "
 "agosto desde el año 2002 (%2$s), aplicable al año %3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year
@@ -1302,9 +1302,9 @@ msgid ""
 "a Sunday or Solemnity were it on Dec. 12, has however been transferred to "
 "Aug. 12 since the year 2002 (%2$s), applicable to the year %3$d."
 msgstr ""
-"La memoria opcional '%1$s', que habría sido reemplazada este año por un "
-"domingo o solemnidad si fuera el 12 de diciembre, ha sido transferida al 12 "
-"de agosto desde el año 2002 (%2$s), aplicable al año %3$d."
+"La memoria libre '%1$s', que habría sido reemplazada este año por un domingo "
+"o solemnidad si fuera el 12 de diciembre, ha sido transferida al 12 de "
+"agosto desde el año 2002 (%2$s), aplicable al año %3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year, 4: Coinciding LiturgicalEvent grade, 5: Coinciding LiturgicalEvent name
 #: src/Handlers/CalendarHandler.php:4343
@@ -1314,9 +1314,9 @@ msgid ""
 "since the year 2002 (%2$s), applicable to the year %3$d. However, it is "
 "superseded by the %4$s '%5$s' in the year %3$d."
 msgstr ""
-"La memoria opcional '%1$s' se ha trasladado del 12 de diciembre al 12 de "
-"agosto desde el año 2002 (%2$s), aplicable al año %3$d. Sin embargo, es "
-"superada por la %4$s '%5$s' en el año %3$d."
+"La memoria libre '%1$s' se ha trasladado del 12 de diciembre al 12 de agosto "
+"desde el año 2002 (%2$s), aplicable al año %3$d. Sin embargo, es superada "
+"por la %4$s '%5$s' en el año %3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information
 #: src/Handlers/CalendarHandler.php:4382
@@ -1399,7 +1399,7 @@ msgid ""
 "They are both reduced in rank to optional memorials."
 msgstr ""
 "La Memoria '%1$s' coincide con otra Memoria '%2$s' en el año %3$d. Ambas se "
-"reducen en rango a memorias opcionales."
+"reducen en rango a memorias libres."
 
 #. translators: 1. LiturgicalEvent name, 2. LiturgicalEvent date, 3. Coinciding liturgical event name, 4. Requested calendar year
 #: src/Handlers/CalendarHandler.php:4923
