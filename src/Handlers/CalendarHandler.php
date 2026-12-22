@@ -5697,7 +5697,9 @@ final class CalendarHandler extends AbstractHandler
             $this->handleNationalCalendarEvents($this->NationalData->litcal);
         }
 
-        // Once every row is applied, each day they touched follows the Table of Liturgical Days (#1155, #1168, #1174)
+        // Once every row is applied, each day they touched follows the Table of Liturgical Days (#1155, #1168, #1174), a
+        // privileged weekday that a row gave back taking precedence over the memorials on it
+        $this->restorePrivilegedWeekdays();
         $this->settleTouchedDays();
         $this->recalculateWeekdaysAfterSettling();
     }
@@ -5848,9 +5850,18 @@ final class CalendarHandler extends AbstractHandler
         $this->calculateWeekdaysEaster();
         $this->calculateWeekdaysOrdinaryTime();
 
-        // So is a day of Advent, of the Octave of Christmas or of Lent whose feast was moved away, lowered in rank or left
-        // out (#1199): a memorial on a privileged weekday is then reduced to a Commemoration, as it would have been had it
-        // been a memorial when the rows were applied
+        // A privileged weekday the settlement itself gave back, if any
+        $this->restorePrivilegedWeekdays();
+    }
+
+    /**
+     * Gives back a weekday of Advent, of the Octave of Christmas or of Lent whose feast a row moved away, lowered in rank
+     * or left out (#1199). It runs before the touched days are settled, so that the weekday takes precedence over the
+     * memorials on its day: each is reduced to a Commemoration, as it would have been had the weekday been there when
+     * the rows were applied, and none is then suppressed by another.
+     */
+    private function restorePrivilegedWeekdays(): void
+    {
         $restored = [...$this->calculateWeekdaysAdvent(), ...$this->calculateWeekdaysChristmasOctave(), ...$this->calculateWeekdaysLent()];
         foreach ($restored as $date) {
             foreach (array_keys($this->Cal->getCalEventsFromDate($date)) as $key) {
@@ -6643,6 +6654,7 @@ final class CalendarHandler extends AbstractHandler
 
         if ($mode === DiocesanLayerMode::SETTLED) {
             // Once every row is applied, each day they touched follows the Table of Liturgical Days, as for a nation
+            $this->restorePrivilegedWeekdays();
             $this->settleTouchedDays();
             $this->recalculateWeekdaysAfterSettling();
         }

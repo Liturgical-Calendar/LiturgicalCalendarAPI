@@ -127,23 +127,28 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             'metadata'         => ['action' => 'createNew', 'since_year' => 2030, 'until_year' => 2031],
         ];
         $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'TestOptionalMemorialDec30', 'color' => ['white'], 'grade' => LitGrade::MEMORIAL_OPT->value, 'day' => 30, 'month' => 12, 'common' => ['Proper']],
+            'metadata'         => ['action' => 'createNew', 'since_year' => 2033, 'until_year' => 2034],
+        ];
+        $calendar['litcal'][] = [
             'liturgical_event' => ['event_key' => 'TestMemorialDec30', 'color' => ['white'], 'grade' => LitGrade::MEMORIAL->value, 'day' => 30, 'month' => 12, 'common' => ['Proper']],
             'metadata'         => ['action' => 'createNew', 'since_year' => 2033, 'until_year' => 2034],
         ];
         file_put_contents($nlFile, json_encode($calendar, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
 
         $names    = [
-            'Transfiguration'     => 'Gedaanteverandering van de Heer (test)',
-            'TestFeastAug6'       => 'Testfeest op 6 augustus',
-            'TestAdventMemorial'  => 'Testgedachtenis op 5 december',
-            'StStanislaus'        => 'H. Stanislaus (test)',
-            'StFrancisXavier'     => 'H. Franciscus Xaverius (test)',
-            'StJohnEvangelist'    => 'H. Johannes (test)',
-            'StsBasilGreg'        => 'HH. Basilius en Gregorius (test)',
-            'NativityJohnBaptist' => 'Geboorte van de H. Johannes de Doper (test)',
-            'TestFeastJun24'      => 'Testfeest op 24 juni',
-            'HolyFamily'          => 'De Heilige Familie (test)',
-            'TestMemorialDec30'   => 'Testgedachtenis op 30 december'
+            'Transfiguration'           => 'Gedaanteverandering van de Heer (test)',
+            'TestFeastAug6'             => 'Testfeest op 6 augustus',
+            'TestAdventMemorial'        => 'Testgedachtenis op 5 december',
+            'StStanislaus'              => 'H. Stanislaus (test)',
+            'StFrancisXavier'           => 'H. Franciscus Xaverius (test)',
+            'StJohnEvangelist'          => 'H. Johannes (test)',
+            'StsBasilGreg'              => 'HH. Basilius en Gregorius (test)',
+            'NativityJohnBaptist'       => 'Geboorte van de H. Johannes de Doper (test)',
+            'TestFeastJun24'            => 'Testfeest op 24 juni',
+            'HolyFamily'                => 'De Heilige Familie (test)',
+            'TestMemorialDec30'         => 'Testgedachtenis op 30 december',
+            'TestOptionalMemorialDec30' => 'Facultatieve testgedachtenis op 30 december'
         ];
         $i18nFile = strtr(JsonData::NATIONAL_CALENDAR_I18N_FILE->path(), ['{nation}' => 'NL', '{locale}' => 'nl_NL']);
         $i18n     = json_decode((string) file_get_contents($i18nFile), true, 512, JSON_THROW_ON_ERROR);
@@ -158,7 +163,7 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             throw new \RuntimeException("No readings in {$lectionaryFile}");
         }
         $readings    = ['first_reading' => '', 'responsorial_psalm' => '', 'second_reading' => '', 'gospel_acclamation' => '', 'gospel' => ''];
-        $lectionary += ['TestFeastAug6' => $readings, 'TestAdventMemorial' => $readings, 'StStanislaus' => $readings, 'StFrancisXavier' => $readings, 'StJohnEvangelist' => $readings, 'StsBasilGreg' => $readings, 'NativityJohnBaptist' => $readings, 'TestFeastJun24' => $readings, 'HolyFamily' => $readings, 'TestMemorialDec30' => $readings];
+        $lectionary += ['TestFeastAug6' => $readings, 'TestAdventMemorial' => $readings, 'StStanislaus' => $readings, 'StFrancisXavier' => $readings, 'StJohnEvangelist' => $readings, 'StsBasilGreg' => $readings, 'NativityJohnBaptist' => $readings, 'TestFeastJun24' => $readings, 'HolyFamily' => $readings, 'TestMemorialDec30' => $readings, 'TestOptionalMemorialDec30' => $readings];
         file_put_contents($lectionaryFile, json_encode($lectionary, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
     }
 
@@ -296,6 +301,9 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         self::assertContains('ChristmasWeekdayDec30', $day);
         self::assertContains('TestMemorialDec30', $day);
         self::assertSame(LitGrade::COMMEMORATION->value, $calendar['events']['TestMemorialDec30']['grade'] ?? null);
+        // An optional memorial created on that day before it is not lost to the obligatory one: both are Commemorations
+        self::assertContains('TestOptionalMemorialDec30', $day);
+        self::assertSame(LitGrade::COMMEMORATION->value, $calendar['events']['TestOptionalMemorialDec30']['grade'] ?? null);
     }
 
     /** #1199: a weekday that comes back is no longer listed among the suppressed celebrations. */
