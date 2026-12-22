@@ -7,10 +7,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-22 23:08+0000\n"
-"PO-Revision-Date: 2026-12-22 16:51+0000\n"
-"Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
+"PO-Revision-Date: 2026-12-22 23:28+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Slovak <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/sk/>\n"
 "Language: sk\n"
@@ -1460,13 +1460,13 @@ msgstr ""
 #.  5. The day this calendar celebrates it on, where it could not be added that year
 #.
 #: src/Handlers/CalendarHandler.php:5396
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "The %1$s '%2$s' is not kept on %3$s in the year %4$d either, because this "
 "calendar celebrates it on %5$s."
 msgstr ""
-"V roku %3$d sa vynecháva slávenie '%2$s' (%1$s), pretože pripadá na ten istý "
-"deň ako '%5$s' (%4$s)."
+"Tento \" %1$s \" \" %2$s \" sa ani v roku %3$s neudržíva na %4$d jednak "
+"preto, že tento kalendár ho oslavuje v %5$s."
 
 #. translators:
 #.  1. Liturgical grade
