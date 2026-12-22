@@ -448,7 +448,8 @@ files under that key only when the diocese adds a title of its own (patron of th
 **Schemas:** `jsondata/schemas/`
 
 - JSON Schema definitions for API responses and source data validation
-- OpenAPI specification (`openapi.json`)
+- OpenAPI specification (`openapi.json`). Its `LitCalXML` component (the XML response) is generated from `LiturgicalCalendar.xsd`, with
+  descriptions from `LitCal.json`: after changing either, run `php scripts/generate-openapi-xml.php --write` (`OpenApiLitCalXmlTest` fails until you do)
 - **Source data schemas:**
   - `DiocesanCalendar.json`: Schema for diocesan calendar source files
   - `NationalCalendar.json`: Schema for national calendar source files

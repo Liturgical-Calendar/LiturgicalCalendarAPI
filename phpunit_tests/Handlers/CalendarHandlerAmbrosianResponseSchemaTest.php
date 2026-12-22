@@ -8,7 +8,6 @@ use LiturgicalCalendar\Api\Enum\LitSchema;
 use LiturgicalCalendar\Api\Enum\Rite;
 use LiturgicalCalendar\Api\Handlers\CalendarHandler;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
-use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEvent;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Swaggest\JsonSchema\Schema;
 
@@ -29,15 +28,6 @@ final class CalendarHandlerAmbrosianResponseSchemaTest extends AbstractHandlerTe
 {
     private function handle(array $pathParts, string $uri): \Psr\Http\Message\ResponseInterface
     {
-        // LiturgicalEvent::$internal_index (the source of event_idx) is a process-lifetime static
-        // counter — see GoldenMaster::normalize()'s docblock, which strips event_idx from golden
-        // fixture comparisons for the same reason. LitCal.json caps event_idx at 2000 (documented
-        // there as "starting from 0 for the first event that is calculated"), an assumption that
-        // only holds for a fresh process/request. Reset it here so this schema-validity assertion
-        // doesn't depend on how many other tests ran earlier in the same PHPUnit process.
-        $prop = new \ReflectionProperty(LiturgicalEvent::class, 'internal_index');
-        $prop->setValue(null, 0);
-
         $handler = new CalendarHandler($pathParts, Rite::AMBROSIAN);
         $handler->setAllowedReturnTypes([ReturnTypeParam::JSON]);
         return $handler->handle($this->requestFor('GET', $uri, ['Accept' => 'application/json']));

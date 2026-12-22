@@ -8,7 +8,6 @@ use LiturgicalCalendar\Api\Enum\LitSchema;
 use LiturgicalCalendar\Api\Handlers\CalendarHandler;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
 use LiturgicalCalendar\Api\Http\Exception\ServiceUnavailableException;
-use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEvent;
 use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEventCollection;
 use LiturgicalCalendar\Api\Models\Lectionary\ReadingsGeneralRoman;
 use LiturgicalCalendar\Api\Router;
@@ -68,7 +67,6 @@ final class CalendarWithoutLectionaryTest extends AbstractHandlerTestCase
 
     private function calendar(string $locale, int $year, string $yearType): \stdClass
     {
-        ( new \ReflectionProperty(LiturgicalEvent::class, 'internal_index') )->setValue(null, 0);
         $handler = new CalendarHandler([(string) $year]);
         $handler->setAllowedReturnTypes([ReturnTypeParam::JSON]);
         $response = $handler->handle($this->requestFor('GET', "/calendar/{$year}?year_type={$yearType}", [

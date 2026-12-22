@@ -156,8 +156,6 @@ final class CalendarOnlyWhereApplicableTest extends AbstractHandlerTestCase
         self::assertIsArray($body->litcal);
         $dedication = array_find($body->litcal, static fn (\stdClass $event): bool => $event->event_key === 'DedicationUnknown');
         self::assertInstanceOf(\stdClass::class, $dedication);
-        // event_idx grows with every calendar built in the process, so the event is checked without it
-        $dedication->event_idx = 1;
         Schema::import(LitSchema::LITCAL->path() . '#/definitions/LiturgicalEvent')->in($dedication);
 
         $xml = new \DOMDocument();
