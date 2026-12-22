@@ -2330,14 +2330,16 @@ final class CalendarHandler extends AbstractHandler
      */
     private function calculateChristmasWeekdaysAfterEpiphany(): void
     {
-        $Epiphany    = $this->Cal->getLiturgicalEvent('Epiphany');
-        $BaptismLord = $this->Cal->getLiturgicalEvent('BaptismLord');
-        if (null === $Epiphany || null === $BaptismLord) {
+        $Epiphany = $this->Cal->getLiturgicalEvent('Epiphany');
+        // A national Solemnity may have replaced the Baptism of the Lord by the time this runs again after the rows:
+        // Christmas time still ends on its day
+        $BaptismLordDate = $this->Cal->getBaptismLordDate();
+        if (null === $Epiphany || null === $BaptismLordDate) {
             throw new ServiceUnavailableException('The liturgical events "Epiphany" and/or the liturgical event "Baptism of the Lord" is/are missing');
         }
 
         $DayOfEpiphany    = (int) $Epiphany->date->format('j');
-        $DayOfBaptismLord = (int) $BaptismLord->date->format('j');
+        $DayOfBaptismLord = (int) $BaptismLordDate->format('j');
         for ($i = $DayOfEpiphany + 1; $i < $DayOfBaptismLord; $i++) {
             $dateTime = DateTime::fromFormat($i . '-1-' . $this->CalendarParams->Year);
             if (!$this->Cal->hasRankAtLeast($dateTime, LitGrade::MEMORIAL)) {
