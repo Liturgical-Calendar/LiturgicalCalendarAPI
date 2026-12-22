@@ -65,6 +65,8 @@ final class OpenApiLitCalXmlTest extends TestCase
         self::assertIsArray($eventIdx);
         self::assertSame(['type' => 'integer', 'minimum' => 0, 'maximum' => 65535], array_intersect_key($eventIdx, ['type' => 1, 'minimum' => 1, 'maximum' => 1]));
         self::assertSame(['string', 'null'], $event['GradeDisplay']['type'] ?? null);
+        self::assertIsString($event['GradeDisplay']['description'] ?? null);
+        self::assertStringContainsString('xsi:nil="true"', $event['GradeDisplay']['description']);
         self::assertIsString($event['Name']['description'] ?? null, 'descriptions come from LitCal.json');
         self::assertIsString($event['Color']['description'] ?? null, 'a $ref takes the CommonDef.json description');
 

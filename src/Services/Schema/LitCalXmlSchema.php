@@ -24,6 +24,9 @@ final class LitCalXmlSchema
     /** XML element names whose LitCal.json property is not their snake_case form. */
     private const JSON_NAMES = ['LitCal' => 'litcal'];
 
+    /** How a nillable element tells null from an empty string in the XML document. */
+    private const NIL_NOTE = 'In XML, null is an empty element with the attribute xsi:nil="true"; an empty string is an empty element without it.';
+
     private \DOMXPath $xpath;
 
     /** @var array<string, \DOMElement> named complex and simple types, by local name */
@@ -166,6 +169,8 @@ final class LitCalXmlSchema
         }
         if ('true' === $element->getAttribute('nillable') && is_string($schema['type'] ?? null)) {
             $schema['type'] = [$schema['type'], 'null'];
+            // How the two are told apart in the document: Utilities::convertArray2XML() writes null as xsi:nil
+            $schema['description'] = ltrim(( is_string($description) ? $description : '' ) . ' ' . self::NIL_NOTE);
         }
         return $schema;
     }

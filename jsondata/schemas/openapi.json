@@ -16857,7 +16857,7 @@
                       "type": "string"
                     },
                     "GradeDisplay": {
-                      "description": "a localized string for display purposes that may differ from the standard name of the liturgical grade; can be null if no special display name is needed, or an empty string if no particular grade is meant to be shown. For example, for Higher Grade Solemnities it would be undesirable to display 'Solemnity with precedence over other solemnities', so this property would be an empty string in that case; or for All Souls Day which is logically treated as a Solemnity but displayed as a 'Commemoration' or as an 'Optional memorial' (according to local translations), so a localized string such as 'Commemoration' or 'Optional memorial' would be appropriate.",
+                      "description": "a localized string for display purposes that may differ from the standard name of the liturgical grade; can be null if no special display name is needed, or an empty string if no particular grade is meant to be shown. For example, for Higher Grade Solemnities it would be undesirable to display 'Solemnity with precedence over other solemnities', so this property would be an empty string in that case; or for All Souls Day which is logically treated as a Solemnity but displayed as a 'Commemoration' or as an 'Optional memorial' (according to local translations), so a localized string such as 'Commemoration' or 'Optional memorial' would be appropriate. In XML, null is an empty element with the attribute xsi:nil=\"true\"; an empty string is an empty element without it.",
                       "type": [
                         "string",
                         "null"

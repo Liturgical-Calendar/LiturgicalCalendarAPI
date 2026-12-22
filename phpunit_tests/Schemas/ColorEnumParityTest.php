@@ -243,9 +243,10 @@ final class ColorEnumParityTest extends TestCase
             if (!is_array($value)) {
                 continue;
             }
+            // Every copy must yield its enum: an empty placeholder for one that does not fails the comparison
             $enum = $value['properties']['Option']['items']['x-xml-text']['enum'] ?? null;
-            if ($key === 'Color' && is_array($enum)) {
-                $found[] = $enum;
+            if ($key === 'Color') {
+                $found[] = is_array($enum) ? $enum : [];
             }
             self::collectColorOptionEnums($value, $found);
         }
