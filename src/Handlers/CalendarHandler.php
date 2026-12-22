@@ -269,11 +269,12 @@ final class CalendarHandler extends AbstractHandler
      */
     private const IMMACULATE_HEART_OBLIGATORY_SINCE = 1996;
 
+    /** In the order, and with the spelling, of the RequestHeaders sequence of LiturgicalCalendar.xsd. */
     private const ONLY_USEFUL_HEADERS = [
-        'Accept',
         'Accept-Language',
-        'X-Requested-With',
-        'Origin'
+        'Accept',
+        'Origin',
+        'X-Requested-With'
     ];
 
     /** @var array<string,string> */
@@ -7834,7 +7835,8 @@ final class CalendarHandler extends AbstractHandler
 
     /**
      * The headers of the request that are worth echoing in the response metadata ({@see self::ONLY_USEFUL_HEADERS}),
-     * each with its values joined.
+     * each with its values joined, in the order and spelling of {@see self::ONLY_USEFUL_HEADERS} whatever the request's:
+     * header names are case-insensitive, and HTTP/2 sends them all lowercase, but an XML element is not.
      *
      * @param ServerRequestInterface $request The request.
      * @return array<string,string>
@@ -7843,12 +7845,9 @@ final class CalendarHandler extends AbstractHandler
     {
         /** @var array<string,string> */
         $usefulHeaders = [];
-        $allowed       = array_map('strtolower', self::ONLY_USEFUL_HEADERS);
-        /** @var array<string, string[]> $headers */
-        $headers = $request->getHeaders();
-        foreach ($headers as $header => $values) {
-            if (in_array(strtolower($header), $allowed, true)) {
-                $usefulHeaders[$header] = implode(', ', $values);
+        foreach (self::ONLY_USEFUL_HEADERS as $header) {
+            if ($request->hasHeader($header)) {
+                $usefulHeaders[$header] = implode(', ', $request->getHeader($header));
             }
         }
         return $usefulHeaders;
