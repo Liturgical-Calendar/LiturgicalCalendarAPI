@@ -349,6 +349,12 @@ final class LiturgicalEventCollection
             }
         }
 
+        // Pentecost is the Eighth Sunday of Easter, and the Ascension, where it is kept on Sunday, takes the place of the
+        // Seventh: both are Sundays of Easter for the transfer of a Solemnity that falls on them (GNLY 5, #1196).
+        if ($key === 'Pentecost' || ( $key === 'Ascension' && (int) $litEvent->date->format('N') === 7 )) {
+            $this->sundaysEaster->addEvent($litEvent);
+        }
+
         // Sundays of Ordinary Time (also calculate Psalter Week)
         if (preg_match('/OrdSunday([1-9][0-9]*)/', $key, $matches) === 1) {
             $litEvent->psalter_week = self::psalterWeek(intval($matches[1]));
@@ -486,7 +492,8 @@ final class LiturgicalEventCollection
     }
 
     /**
-     * Checks if a given date falls on a Sunday during the seasons of Advent, Lent, or Easter.
+     * Checks if a given date falls on a Sunday during the seasons of Advent, Lent, or Easter: Pentecost and the Ascension
+     * kept on Sunday included, Palm Sunday and Easter Sunday not.
      *
      * @param DateTime $date The date to check.
      * @return bool True if the date is a Sunday in Advent, Lent, or Easter, otherwise false.
