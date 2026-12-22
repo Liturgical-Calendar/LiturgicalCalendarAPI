@@ -18728,6 +18728,15 @@
               }
             },
             "additionalProperties": false
+          },
+          "schemaLocation": {
+            "type": "string",
+            "xml": {
+              "name": "schemaLocation",
+              "prefix": "xsi",
+              "namespace": "http://www.w3.org/2001/XMLSchema-instance",
+              "attribute": true
+            }
           }
         },
         "required": [

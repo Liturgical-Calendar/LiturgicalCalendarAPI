@@ -139,8 +139,15 @@ final class LitCalXmlSchema
         if (null === $root) {
             throw new \RuntimeException('The XSD declares no root element');
         }
-        $schema        = $this->elementSchema($root, '');
-        $schema['xml'] = [
+        $schema = $this->elementSchema($root, '');
+        // The root names the schema it follows, as CalendarHandler writes it: the namespace, then the XSD's URL
+        $schema['properties'] = ( is_array($schema['properties'] ?? null) ? $schema['properties'] : [] ) + [
+            'schemaLocation' => [
+                'type' => 'string',
+                'xml'  => ['name' => 'schemaLocation', 'prefix' => 'xsi', 'namespace' => self::XSI, 'attribute' => true],
+            ],
+        ];
+        $schema['xml']        = [
             'name'      => $root->getAttribute('name'),
             'namespace' => (string) $root->ownerDocument?->documentElement?->getAttribute('targetNamespace'),
         ];

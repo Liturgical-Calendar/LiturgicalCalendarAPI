@@ -48,6 +48,8 @@ final class OpenApiLitCalXmlTest extends TestCase
         self::assertFalse($schema['additionalProperties'] ?? null);
         $properties = $schema['properties'] ?? null;
         self::assertIsArray($properties);
+        // The root admits the xsi:schemaLocation the server writes on it
+        self::assertSame(['name' => 'schemaLocation', 'prefix' => 'xsi', 'namespace' => 'http://www.w3.org/2001/XMLSchema-instance', 'attribute' => true], $properties['schemaLocation']['xml'] ?? null);
         $settings = $properties['Settings']['properties'] ?? null;
         self::assertIsArray($settings);
         foreach (['Assumption', 'AllSaints', 'ImpededSolemnityTransfer', 'Rite', 'HolydaysOfObligation'] as $name) {
