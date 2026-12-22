@@ -55,6 +55,7 @@ final class OpenApiLitCalXmlTest extends TestCase
         $events = $properties['LitCal']['properties']['LitCalEvent'] ?? null;
         self::assertIsArray($events);
         self::assertSame('array', $events['type'] ?? null);
+        self::assertSame(1, $events['minItems'] ?? null, 'LitCalEvent has the default minOccurs of 1');
         $event = $events['items']['properties'] ?? null;
         self::assertIsArray($event);
         foreach (['EventKey', 'PsalterWeek', 'OnlyWhereApplicable', 'ReadingsSourceUrl', 'HolyDayOfObligation'] as $name) {
@@ -71,5 +72,9 @@ final class OpenApiLitCalXmlTest extends TestCase
         self::assertIsArray($readings);
         $kinds = array_map(static fn (array $variant): mixed => $variant['properties']['readingsType']['const'] ?? null, $readings);
         self::assertSame(['ferial', 'festive', 'palmSunday', 'easterVigil', 'christmas', 'multipleSchemas', 'withEveningMass', 'fromCommons'], $kinds);
+        // Only the readings taken from a Common carry text, the name of the Common
+        $text = array_map(static fn (array $variant): bool => isset($variant['x-xml-text']), $readings);
+        self::assertSame([false, false, false, false, false, false, false, true], $text);
+        self::assertSame(['type' => 'string'], $readings[7]['x-xml-text']);
     }
 }

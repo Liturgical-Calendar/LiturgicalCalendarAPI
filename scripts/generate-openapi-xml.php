@@ -58,5 +58,9 @@ if (!$write) {
     exit(1);
 }
 array_splice($lines, $start, $end - $start + 1, $block);
-file_put_contents($openApi, implode("\n", $lines));
+$output = implode("\n", $lines);
+if (file_put_contents($openApi, $output) !== strlen($output)) {
+    fwrite(STDERR, "Could not write {$openApi}: LitCalXML is still stale.\n");
+    exit(1);
+}
 echo "LitCalXML rewritten from LiturgicalCalendar.xsd.\n";

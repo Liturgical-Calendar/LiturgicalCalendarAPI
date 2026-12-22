@@ -17410,7 +17410,10 @@
                           },
                           "required": [
                             "readingsType"
-                          ]
+                          ],
+                          "x-xml-text": {
+                            "type": "string"
+                          }
                         }
                       ]
                     },
@@ -17539,7 +17542,8 @@
                   "xml": {
                     "name": "LitCalEvent"
                   }
-                }
+                },
+                "minItems": 1
               }
             },
             "required": [

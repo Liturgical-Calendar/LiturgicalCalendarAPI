@@ -234,6 +234,11 @@ final class LitCalXmlSchema
         if ($any) {
             $schema['additionalProperties'] = true;
         }
+        // A mixed type with no child elements carries its value as text: the Common whose readings are used
+        // (ReadingsCommonsType). A mixed type with child elements carries none.
+        if ('true' === $type->getAttribute('mixed') && $this->nodes('xs:sequence/xs:element | xs:all/xs:element', $content) === []) {
+            $schema['x-xml-text'] = ['type' => 'string'];
+        }
         return $schema;
     }
 
@@ -266,6 +271,9 @@ final class LitCalXmlSchema
         $required = $min > 0;
         if ('1' !== $max) {
             $array = ['type' => 'array', 'items' => $schema + ['xml' => ['name' => $name]]];
+            if ($min > 0) {
+                $array['minItems'] = $min;
+            }
             if ('unbounded' !== $max) {
                 $array['maxItems'] = (int) $max;
             }
