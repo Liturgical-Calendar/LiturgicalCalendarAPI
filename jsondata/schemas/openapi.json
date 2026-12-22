@@ -17187,6 +17187,16 @@
                                 },
                                 "Gospel": {
                                   "type": "string"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "const": "cl:ReadingsFestiveType",
+                                  "xml": {
+                                    "name": "type",
+                                    "prefix": "xsi",
+                                    "namespace": "http://www.w3.org/2001/XMLSchema-instance",
+                                    "attribute": true
+                                  }
                                 }
                               },
                               "required": [
@@ -17230,6 +17240,16 @@
                                 },
                                 "Gospel": {
                                   "type": "string"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "const": "cl:ReadingsFestiveType",
+                                  "xml": {
+                                    "name": "type",
+                                    "prefix": "xsi",
+                                    "namespace": "http://www.w3.org/2001/XMLSchema-instance",
+                                    "attribute": true
+                                  }
                                 }
                               },
                               "required": [
@@ -17274,6 +17294,16 @@
                                 },
                                 "Gospel": {
                                   "type": "string"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "const": "cl:ReadingsFestiveType",
+                                  "xml": {
+                                    "name": "type",
+                                    "prefix": "xsi",
+                                    "namespace": "http://www.w3.org/2001/XMLSchema-instance",
+                                    "attribute": true
+                                  }
                                 }
                               },
                               "required": [
@@ -17351,6 +17381,16 @@
                                 },
                                 "Gospel": {
                                   "type": "string"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "const": "cl:ReadingsFestiveType",
+                                  "xml": {
+                                    "name": "type",
+                                    "prefix": "xsi",
+                                    "namespace": "http://www.w3.org/2001/XMLSchema-instance",
+                                    "attribute": true
+                                  }
                                 }
                               },
                               "required": [
@@ -17394,6 +17434,16 @@
                                 },
                                 "Gospel": {
                                   "type": "string"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "const": "cl:ReadingsFestiveType",
+                                  "xml": {
+                                    "name": "type",
+                                    "prefix": "xsi",
+                                    "namespace": "http://www.w3.org/2001/XMLSchema-instance",
+                                    "attribute": true
+                                  }
                                 }
                               },
                               "required": [
@@ -17437,6 +17487,16 @@
                                 },
                                 "Gospel": {
                                   "type": "string"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "const": "cl:ReadingsFestiveType",
+                                  "xml": {
+                                    "name": "type",
+                                    "prefix": "xsi",
+                                    "namespace": "http://www.w3.org/2001/XMLSchema-instance",
+                                    "attribute": true
+                                  }
                                 }
                               },
                               "required": [
@@ -17515,6 +17575,16 @@
                                 },
                                 "Gospel": {
                                   "type": "string"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "const": "cl:ReadingsFestiveType",
+                                  "xml": {
+                                    "name": "type",
+                                    "prefix": "xsi",
+                                    "namespace": "http://www.w3.org/2001/XMLSchema-instance",
+                                    "attribute": true
+                                  }
                                 }
                               },
                               "required": [
@@ -17558,6 +17628,16 @@
                                 },
                                 "Gospel": {
                                   "type": "string"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "const": "cl:ReadingsFestiveType",
+                                  "xml": {
+                                    "name": "type",
+                                    "prefix": "xsi",
+                                    "namespace": "http://www.w3.org/2001/XMLSchema-instance",
+                                    "attribute": true
+                                  }
                                 }
                               },
                               "required": [

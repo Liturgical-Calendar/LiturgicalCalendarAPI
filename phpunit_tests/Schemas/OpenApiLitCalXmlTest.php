@@ -84,6 +84,8 @@ final class OpenApiLitCalXmlTest extends TestCase
         self::assertSame('cl:ReadingsFerialType', $xsiTypes[0]);
         self::assertSame('cl:ReadingsCommonsType', $xsiTypes[7]);
         self::assertSame(['name' => 'type', 'prefix' => 'xsi', 'namespace' => 'http://www.w3.org/2001/XMLSchema-instance', 'attribute' => true], $readings[0]['properties']['type']['xml'] ?? null);
+        // So do the nested readings, of a concrete type: the Christmas Masses
+        self::assertSame('cl:ReadingsFestiveType', $readings[4]['properties']['Night']['properties']['type']['const'] ?? null);
         // Only the readings taken from a Common carry text, the name of the Common
         $text = array_map(static fn (array $variant): bool => isset($variant['x-xml-text']), $readings);
         self::assertSame([false, false, false, false, false, false, false, true], $text);

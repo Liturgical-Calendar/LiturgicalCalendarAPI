@@ -208,17 +208,7 @@ final class LitCalXmlSchema
         foreach ($this->types as $type) {
             $extension = $this->nodes('xs:complexContent/xs:extension', $type)[0] ?? null;
             if (null !== $extension && self::localName($extension->getAttribute('base')) === $local) {
-                // An element of an abstract type names the type that stands in for it, as Utilities::convertArray2XML()
-                // writes it: xsi:type="cl:ReadingsFerialType"
-                $variant               = $this->complexSchema($type, $context);
-                $variant['properties'] = ( is_array($variant['properties'] ?? null) ? $variant['properties'] : [] ) + [
-                    'type' => [
-                        'type'  => 'string',
-                        'const' => 'cl:' . $type->getAttribute('name'),
-                        'xml'   => ['name' => 'type', 'prefix' => 'xsi', 'namespace' => self::XSI, 'attribute' => true],
-                    ],
-                ];
-                $variants[]            = $variant;
+                $variants[] = $this->complexSchema($type, $context);
             }
         }
         return ['oneOf' => $variants];
@@ -254,6 +244,16 @@ final class LitCalXmlSchema
                 $order = [...$order, ...$names];
             }
             $any = $any || $this->nodes('xs:any', $group) !== [];
+        }
+        // Utilities::convertArray2XML() names the type of every readings element, the abstract Readings and the nested
+        // Night, Dawn, Day, Evening and Schema* alike: xsi:type="cl:ReadingsFestiveType"
+        $extension = $this->nodes('xs:complexContent/xs:extension', $type)[0] ?? null;
+        if ($type->hasAttribute('name') && null !== $extension && self::localName($extension->getAttribute('base')) === 'ReadingsType') {
+            $properties['type'] = [
+                'type'  => 'string',
+                'const' => 'cl:' . $type->getAttribute('name'),
+                'xml'   => ['name' => 'type', 'prefix' => 'xsi', 'namespace' => self::XSI, 'attribute' => true],
+            ];
         }
         $schema = $this->objectSchema($properties, $required);
         if (count($order) > 1) {
