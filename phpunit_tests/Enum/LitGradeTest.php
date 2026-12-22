@@ -64,8 +64,8 @@ final class LitGradeTest extends TestCase
 
     public function testI18nNonLatinDelegatesToGettext(): void
     {
-        // Without a gettext catalog _() returns the msgid, so we only assert
-        // it doesn't blow up and that the format markers around the value match.
+        // A non-Latin locale goes through gettext; set one, as an earlier test may have left another catalogue active
+        $this->useGettextLocale('en_US');
         $result = LitGrade::SOLEMNITY->i18n('en_US', html: false);
         self::assertIsString($result);
         self::assertNotEmpty($result);

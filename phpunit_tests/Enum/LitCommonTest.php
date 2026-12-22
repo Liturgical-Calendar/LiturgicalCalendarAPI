@@ -71,7 +71,8 @@ final class LitCommonTest extends TestCase
 
     public function testEveryGeneralCommonButTheProperHasBothPhrases(): void
     {
-        // Without a catalogue gettext returns the msgid: the wording of The Roman Missal (2011).
+        // The English wording, of The Roman Missal (2011): an earlier test may have left another catalogue active
+        $this->useGettextLocale('en_US');
         $expected = [
             'DEDICATIONIS_ECCLESIAE' => 'the Dedication of a Church',
             'BEATAE_MARIAE_VIRGINIS' => 'the Blessed Virgin Mary',
