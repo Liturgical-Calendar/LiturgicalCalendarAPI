@@ -350,7 +350,11 @@ final class LiturgicalEventCollection
         }
 
         // Pentecost is the Eighth Sunday of Easter, and the Ascension, where it is kept on Sunday, takes the place of the
-        // Seventh: both are Sundays of Easter for the transfer of a Solemnity that falls on them (GNLY 5, #1196).
+        // Seventh: both are Sundays of Easter for the transfer of a Solemnity that falls on them (GNLY 5, #1196). An
+        // Ascension that replaces one already in the calendar first leaves its place, which may have been the Sunday.
+        if ($key === 'Ascension') {
+            $this->sundaysEaster->removeEvent($key);
+        }
         if ($key === 'Pentecost' || ( $key === 'Ascension' && self::dateIsSunday($litEvent->date) )) {
             $this->sundaysEaster->addEvent($litEvent);
         }

@@ -87,6 +87,17 @@ final class LiturgicalEventCollectionBagsTest extends TestCase
         self::assertFalse($cal->isSundayAdventLentEaster(new DateTime('2025-06-01')));
     }
 
+    /** #1196: an Ascension added again on its Thursday, replacing the one on the Sunday, is no longer a Sunday of Easter. */
+    public function testTheAscensionReplacedOnItsThursdayIsNoLongerASundayOfEaster(): void
+    {
+        $cal = $this->makeCollection();
+        $this->add($cal, 'Ascension', '2025-06-01', LitGrade::HIGHER_SOLEMNITY);
+        self::assertTrue($cal->isSundayAdventLentEaster(new DateTime('2025-06-01')));
+
+        $this->add($cal, 'Ascension', '2025-05-29', LitGrade::HIGHER_SOLEMNITY);
+        self::assertFalse($cal->isSundayAdventLentEaster(new DateTime('2025-06-01')));
+    }
+
     /** #1196: an Ascension moved onto the Sunday is then a Sunday of Easter. */
     public function testTheAscensionMovedOntoASundayIsOne(): void
     {
