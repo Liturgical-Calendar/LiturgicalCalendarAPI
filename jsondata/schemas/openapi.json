@@ -16681,324 +16681,936 @@
         "type": "object",
         "properties": {
           "LitCal": {
-            "type": "object",
             "description": "the liturgical events that make up the requested Liturgical Calendar for the given year",
+            "type": "object",
             "properties": {
               "LitCalEvent": {
-                "type": "object",
-                "description": "a liturgical event",
-                "properties": {
-                  "eventKey": {
-                    "type": "string",
-                    "examples": [
-                      "StsBasilGreg"
-                    ],
-                    "xml": {
-                      "attribute": true
-                    }
-                  },
-                  "Name": {
-                    "type": "string",
-                    "description": "the name of the Liturgical Event, localized according to the requested locale or the requested calendar (will be in English for the national USA calendar, Italian for the national Italian calendar, etc.)",
-                    "examples": [
-                      "Saints Basil the Great and Gregory Nazianzen, bishops and doctors"
-                    ]
-                  },
-                  "Color": {
-                    "type": "object",
-                    "description": "the liturgical color used for the current liturgical event. The color name is CSS ready, therefore it will always be in English. For display in other locales, the ***colorLcl*** element can be used",
-                    "properties": {
-                      "option": {
-                        "type": "string",
-                        "enum": [
-                          "green",
-                          "red",
-                          "white",
-                          "purple",
-                          "rose",
-                          "morello",
-                          "black"
-                        ],
-                        "examples": [
-                          "green",
-                          "red",
-                          "white",
-                          "purple",
-                          "rose",
-                          "morello",
-                          "black"
-                        ]
-                      },
-                      "idx": {
-                        "type": "integer",
-                        "xml": {
-                          "attribute": true
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "idx": {
+                      "type": "integer",
+                      "xml": {
+                        "attribute": true
+                      }
+                    },
+                    "Color": {
+                      "description": "an array of enumeration values describing the liturgical color(s) associated with the celebration; if more than one liturgical common is associated with a celebration, there may be more than one color associated with the celebration",
+                      "type": "object",
+                      "properties": {
+                        "Option": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "idx": {
+                                "type": "integer",
+                                "minimum": -128,
+                                "maximum": 127,
+                                "xml": {
+                                  "attribute": true
+                                }
+                              }
+                            },
+                            "required": [
+                              "idx"
+                            ],
+                            "x-xml-text": {
+                              "type": "string",
+                              "enum": [
+                                "green",
+                                "red",
+                                "white",
+                                "purple",
+                                "rose",
+                                "morello",
+                                "black"
+                              ]
+                            },
+                            "xml": {
+                              "name": "Option"
+                            }
+                          },
+                          "maxItems": 3
                         }
                       }
-                    }
-                  },
-                  "ColorLcl": {
-                    "type": "object",
-                    "description": "the liturgical color used for the current liturgical event, localized according to the current requested locale",
-                    "properties": {
-                      "option": {
-                        "type": "string",
-                        "examples": [
-                          "verde",
-                          "rosso",
-                          "bianco",
-                          "viola",
-                          "rosa"
-                        ]
-                      },
-                      "idx": {
-                        "type": "integer",
-                        "xml": {
-                          "attribute": true
+                    },
+                    "ColorLcl": {
+                      "description": "an array of localized strings describing the liturgical color(s) associated with the celebration; if more than one liturgical common is associated with a celebration, there may be more than one color associated with the celebration",
+                      "type": "object",
+                      "properties": {
+                        "Option": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "idx": {
+                                "type": "integer",
+                                "minimum": -128,
+                                "maximum": 127,
+                                "xml": {
+                                  "attribute": true
+                                }
+                              }
+                            },
+                            "required": [
+                              "idx"
+                            ],
+                            "x-xml-text": {
+                              "type": "string"
+                            },
+                            "xml": {
+                              "name": "Option"
+                            }
+                          },
+                          "maxItems": 3
                         }
                       }
-                    }
-                  },
-                  "Type": {
-                    "type": "string",
-                    "description": "whether the liturgical event is a fixed or a mobile liturgical event",
-                    "enum": [
-                      "fixed",
-                      "mobile"
-                    ],
-                    "examples": [
-                      "fixed",
-                      "mobile"
-                    ]
-                  },
-                  "Grade": {
-                    "description": "The logical importance of the celebration, represented as a number from 0 to 7, used to calculate precedence compared to other possible events. The importance or precedence value will determine whether one event may suppress another event or have it moved to the next possible open slot according to certain criteria. A general association with liturgical terminology would be as follows * 0 = WEEKDAY * 1 = COMMEMORATION * 2 = OPTIONAL MEMORIAL * 3 = MEMORIAL * 4 = FEAST * 5 = FEAST OF THE LORD * 6 = SOLEMNITY * 7 = event that has precedence over a solemnity However this association is not suitable for displaying the actual *grade* (or *rank*) of the liturgical event in liturgical terms, because some events have a logical importance that does not correspond with their portrayed grade, for example \"All Souls Day\" is called a \"Commemoration\" and yet it is given the same importance as a solemnity. Thus \"All Souls Day\" will have a grade of 6, but should be displayed as \"Commemoration\" rather than as \"Solemnity\". Therefore the ***displayGrade*** property should be checked first, and if empty then the above indicated association should be valid and can be used",
-                    "type": "integer",
-                    "format": "int32",
-                    "enum": [
-                      0,
-                      1,
-                      2,
-                      3,
-                      4,
-                      5,
-                      6,
-                      7
-                    ],
-                    "examples": [
-                      0,
-                      1,
-                      2,
-                      3,
-                      4,
-                      5,
-                      6,
-                      7
-                    ]
-                  },
-                  "GradeLcl": {
-                    "description": "The logical importance of the celebration, represented in human readable form and localized according to the current requested locale",
-                    "type": "string",
-                    "examples": [
-                      "weekday",
-                      "Feast",
-                      "SOLEMNITY"
-                    ]
-                  },
-                  "GradeAbbr": {
-                    "description": "The logical importance of the celebration, represented in abbreviated human readable form and localized according to the current requested locale",
-                    "type": "string",
-                    "examples": [
-                      "w",
-                      "F",
-                      "S"
-                    ]
-                  },
-                  "DisplayGrade": {
-                    "type": "string",
-                    "description": "will often be empty, in which case the ***grade*** or ***gradeLcl*** properties can be used, for the purpose of displaying the rank of the current liturgical event. If non empty, will contain the localized rank of the liturgical event and should be used instead of the ***grade*** or ***gradeLcl*** properties for display purposes"
-                  },
-                  "Common": {
-                    "type": "object",
-                    "description": "if the current liturgical event commemorates a saint, this value if non empty will indicate whether the readings are to be taken from the Proper of Saints (in which case it will have a value of \"Proper\") or from one of the Commons. In the latter case, if there is more than one possible common, the multiple possible commons will be listed as a comma separated list. Each common can be further specified by a particular category, in which case the specific category within the common will be separated from the common by a colon. Since we are dealing with a logical data structure the values are not localized, localization should be handled by the requesting application",
-                    "properties": {
-                      "option": {
-                        "type": "string",
-                        "examples": [
-                          "Proper",
-                          "Martyrs"
-                        ]
-                      },
-                      "idx": {
-                        "type": "integer",
-                        "xml": {
-                          "attribute": true
+                    },
+                    "Common": {
+                      "description": "an array of enumeration values describing the Liturgical Common(s), or Proper, or Masses for Various Needs and Occasions, of the celebration",
+                      "type": "object",
+                      "properties": {
+                        "Option": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "idx": {
+                                "type": "integer",
+                                "minimum": -128,
+                                "maximum": 127,
+                                "xml": {
+                                  "attribute": true
+                                }
+                              }
+                            },
+                            "required": [
+                              "idx"
+                            ],
+                            "x-xml-text": {
+                              "type": "string"
+                            },
+                            "xml": {
+                              "name": "Option"
+                            }
+                          }
                         }
                       }
+                    },
+                    "CommonLcl": {
+                      "description": "a localized string describing the liturgical Proper or common(s) (if any) associated with the celebration, according to the locale requested",
+                      "type": "string"
+                    },
+                    "Date": {
+                      "description": "the date of the liturgical event in ISO 8601 (RFC 3339) format, always at midnight UTC time",
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "Day": {
+                      "description": "the day of the month for the liturgical event, represented as an integer from 1 to 31 depending on the month",
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 31
+                    },
+                    "DayOfTheWeekIso8601": {
+                      "description": "the day of the week for the liturgical event, following the ISO 8601 standard where Monday is 1 and Sunday is 7",
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 7
+                    },
+                    "DayOfTheWeekLong": {
+                      "description": "a localized full string for the day of the week of the liturgical event, such as 'lunedì' for Monday if Italian was requested",
+                      "type": "string"
+                    },
+                    "DayOfTheWeekShort": {
+                      "description": "a localized abbreviated string for the day of the week of the liturgical event, such as 'lun.' for Monday if Italian was requested",
+                      "type": "string"
+                    },
+                    "EventIdx": {
+                      "description": "A sequential index number assigned to each liturgical event in the calendar, starting from 0 for the first event that is calculated. This index helps to uniquely identify and reference each event within the liturgical calendar for that year, seeing that the `event_key` property might not be unique.",
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "EventKey": {
+                      "description": "the `event_key` property of the main celebration of a liturgical event in the output of the LitCal API and similar endpoints",
+                      "type": "string"
+                    },
+                    "Grade": {
+                      "description": "0 = WEEKDAY, 1 = COMMEMORATION, 2 = MEMORIAL_OPT, 3 = MEMORIAL, 4 = FEAST, 5 = FEAST_LORD, 6 = SOLEMNITY, 7 = HIGHER_SOLEMNITY",
+                      "type": "integer",
+                      "enum": [
+                        0,
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                      ]
+                    },
+                    "GradeAbbr": {
+                      "description": "a localized abbreviation for the liturgical grade of the celebration, such as 'S' for Solemnity, 'F' for Feast, 'M' for Memorial, etc.",
+                      "type": "string"
+                    },
+                    "GradeDisplay": {
+                      "description": "a localized string for display purposes that may differ from the standard name of the liturgical grade; can be null if no special display name is needed, or an empty string if no particular grade is meant to be shown. For example, for Higher Grade Solemnities it would be undesirable to display 'Solemnity with precedence over other solemnities', so this property would be an empty string in that case; or for All Souls Day which is logically treated as a Solemnity but displayed as a 'Commemoration' or as an 'Optional memorial' (according to local translations), so a localized string such as 'Commemoration' or 'Optional memorial' would be appropriate.",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "GradeLcl": {
+                      "description": "a localized string describing the liturgical grade of the celebration, such as 'Solemnity', 'Feast', 'Memorial', etc., according to the locale requested",
+                      "type": "string"
+                    },
+                    "Readings": {
+                      "description": "the lectionary readings for the Mass associated with this liturgical event, following one of several possible schemas depending on the type of celebration",
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "readingsType": {
+                              "type": "string",
+                              "const": "ferial",
+                              "xml": {
+                                "attribute": true
+                              }
+                            },
+                            "FirstReading": {
+                              "type": "string"
+                            },
+                            "ResponsorialPsalm": {
+                              "type": "string"
+                            },
+                            "GospelAcclamation": {
+                              "type": "string"
+                            },
+                            "Gospel": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "readingsType",
+                            "FirstReading",
+                            "ResponsorialPsalm",
+                            "GospelAcclamation",
+                            "Gospel"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "readingsType": {
+                              "type": "string",
+                              "const": "festive",
+                              "xml": {
+                                "attribute": true
+                              }
+                            },
+                            "FirstReading": {
+                              "type": "string"
+                            },
+                            "ResponsorialPsalm": {
+                              "type": "string"
+                            },
+                            "SecondReading": {
+                              "type": "string"
+                            },
+                            "GospelAcclamation": {
+                              "type": "string"
+                            },
+                            "Gospel": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "readingsType",
+                            "FirstReading",
+                            "ResponsorialPsalm",
+                            "SecondReading",
+                            "GospelAcclamation",
+                            "Gospel"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "readingsType": {
+                              "type": "string",
+                              "const": "palmSunday",
+                              "xml": {
+                                "attribute": true
+                              }
+                            },
+                            "PalmGospel": {
+                              "type": "string"
+                            },
+                            "FirstReading": {
+                              "type": "string"
+                            },
+                            "ResponsorialPsalm": {
+                              "type": "string"
+                            },
+                            "SecondReading": {
+                              "type": "string"
+                            },
+                            "GospelAcclamation": {
+                              "type": "string"
+                            },
+                            "Gospel": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "readingsType",
+                            "PalmGospel",
+                            "FirstReading",
+                            "ResponsorialPsalm",
+                            "SecondReading",
+                            "GospelAcclamation",
+                            "Gospel"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "readingsType": {
+                              "type": "string",
+                              "const": "easterVigil",
+                              "xml": {
+                                "attribute": true
+                              }
+                            },
+                            "FirstReading": {
+                              "type": "string"
+                            },
+                            "ResponsorialPsalm": {
+                              "type": "string"
+                            },
+                            "SecondReading": {
+                              "type": "string"
+                            },
+                            "ResponsorialPsalm2": {
+                              "type": "string"
+                            },
+                            "ThirdReading": {
+                              "type": "string"
+                            },
+                            "ResponsorialPsalm3": {
+                              "type": "string"
+                            },
+                            "FourthReading": {
+                              "type": "string"
+                            },
+                            "ResponsorialPsalm4": {
+                              "type": "string"
+                            },
+                            "FifthReading": {
+                              "type": "string"
+                            },
+                            "ResponsorialPsalm5": {
+                              "type": "string"
+                            },
+                            "SixthReading": {
+                              "type": "string"
+                            },
+                            "ResponsorialPsalm6": {
+                              "type": "string"
+                            },
+                            "SeventhReading": {
+                              "type": "string"
+                            },
+                            "ResponsorialPsalm7": {
+                              "type": "string"
+                            },
+                            "Epistle": {
+                              "type": "string"
+                            },
+                            "ResponsorialPsalmEpistle": {
+                              "type": "string"
+                            },
+                            "GospelAcclamation": {
+                              "type": "string"
+                            },
+                            "Gospel": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "readingsType",
+                            "FirstReading",
+                            "ResponsorialPsalm",
+                            "SecondReading",
+                            "ResponsorialPsalm2",
+                            "ThirdReading",
+                            "ResponsorialPsalm3",
+                            "FourthReading",
+                            "ResponsorialPsalm4",
+                            "FifthReading",
+                            "ResponsorialPsalm5",
+                            "SixthReading",
+                            "ResponsorialPsalm6",
+                            "SeventhReading",
+                            "ResponsorialPsalm7",
+                            "Epistle",
+                            "ResponsorialPsalmEpistle",
+                            "GospelAcclamation",
+                            "Gospel"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "readingsType": {
+                              "type": "string",
+                              "const": "christmas",
+                              "xml": {
+                                "attribute": true
+                              }
+                            },
+                            "Night": {
+                              "type": "object",
+                              "properties": {
+                                "readingsType": {
+                                  "type": "string",
+                                  "const": "festive",
+                                  "xml": {
+                                    "attribute": true
+                                  }
+                                },
+                                "FirstReading": {
+                                  "type": "string"
+                                },
+                                "ResponsorialPsalm": {
+                                  "type": "string"
+                                },
+                                "SecondReading": {
+                                  "type": "string"
+                                },
+                                "GospelAcclamation": {
+                                  "type": "string"
+                                },
+                                "Gospel": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "readingsType",
+                                "FirstReading",
+                                "ResponsorialPsalm",
+                                "SecondReading",
+                                "GospelAcclamation",
+                                "Gospel"
+                              ]
+                            },
+                            "Dawn": {
+                              "type": "object",
+                              "properties": {
+                                "readingsType": {
+                                  "type": "string",
+                                  "const": "festive",
+                                  "xml": {
+                                    "attribute": true
+                                  }
+                                },
+                                "FirstReading": {
+                                  "type": "string"
+                                },
+                                "ResponsorialPsalm": {
+                                  "type": "string"
+                                },
+                                "SecondReading": {
+                                  "type": "string"
+                                },
+                                "GospelAcclamation": {
+                                  "type": "string"
+                                },
+                                "Gospel": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "readingsType",
+                                "FirstReading",
+                                "ResponsorialPsalm",
+                                "SecondReading",
+                                "GospelAcclamation",
+                                "Gospel"
+                              ]
+                            },
+                            "Day": {
+                              "description": "the day of the month for the liturgical event, represented as an integer from 1 to 31 depending on the month",
+                              "type": "object",
+                              "properties": {
+                                "readingsType": {
+                                  "type": "string",
+                                  "const": "festive",
+                                  "xml": {
+                                    "attribute": true
+                                  }
+                                },
+                                "FirstReading": {
+                                  "type": "string"
+                                },
+                                "ResponsorialPsalm": {
+                                  "type": "string"
+                                },
+                                "SecondReading": {
+                                  "type": "string"
+                                },
+                                "GospelAcclamation": {
+                                  "type": "string"
+                                },
+                                "Gospel": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "readingsType",
+                                "FirstReading",
+                                "ResponsorialPsalm",
+                                "SecondReading",
+                                "GospelAcclamation",
+                                "Gospel"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "readingsType",
+                            "Night",
+                            "Dawn",
+                            "Day"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "readingsType": {
+                              "type": "string",
+                              "const": "multipleSchemas",
+                              "xml": {
+                                "attribute": true
+                              }
+                            },
+                            "SchemaOne": {
+                              "type": "object",
+                              "properties": {
+                                "readingsType": {
+                                  "type": "string",
+                                  "const": "festive",
+                                  "xml": {
+                                    "attribute": true
+                                  }
+                                },
+                                "FirstReading": {
+                                  "type": "string"
+                                },
+                                "ResponsorialPsalm": {
+                                  "type": "string"
+                                },
+                                "SecondReading": {
+                                  "type": "string"
+                                },
+                                "GospelAcclamation": {
+                                  "type": "string"
+                                },
+                                "Gospel": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "readingsType",
+                                "FirstReading",
+                                "ResponsorialPsalm",
+                                "SecondReading",
+                                "GospelAcclamation",
+                                "Gospel"
+                              ]
+                            },
+                            "SchemaTwo": {
+                              "type": "object",
+                              "properties": {
+                                "readingsType": {
+                                  "type": "string",
+                                  "const": "festive",
+                                  "xml": {
+                                    "attribute": true
+                                  }
+                                },
+                                "FirstReading": {
+                                  "type": "string"
+                                },
+                                "ResponsorialPsalm": {
+                                  "type": "string"
+                                },
+                                "SecondReading": {
+                                  "type": "string"
+                                },
+                                "GospelAcclamation": {
+                                  "type": "string"
+                                },
+                                "Gospel": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "readingsType",
+                                "FirstReading",
+                                "ResponsorialPsalm",
+                                "SecondReading",
+                                "GospelAcclamation",
+                                "Gospel"
+                              ]
+                            },
+                            "SchemaThree": {
+                              "type": "object",
+                              "properties": {
+                                "readingsType": {
+                                  "type": "string",
+                                  "const": "festive",
+                                  "xml": {
+                                    "attribute": true
+                                  }
+                                },
+                                "FirstReading": {
+                                  "type": "string"
+                                },
+                                "ResponsorialPsalm": {
+                                  "type": "string"
+                                },
+                                "SecondReading": {
+                                  "type": "string"
+                                },
+                                "GospelAcclamation": {
+                                  "type": "string"
+                                },
+                                "Gospel": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "readingsType",
+                                "FirstReading",
+                                "ResponsorialPsalm",
+                                "SecondReading",
+                                "GospelAcclamation",
+                                "Gospel"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "readingsType",
+                            "SchemaOne",
+                            "SchemaTwo",
+                            "SchemaThree"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "readingsType": {
+                              "type": "string",
+                              "const": "withEveningMass",
+                              "xml": {
+                                "attribute": true
+                              }
+                            },
+                            "Day": {
+                              "description": "the day of the month for the liturgical event, represented as an integer from 1 to 31 depending on the month",
+                              "type": "object",
+                              "properties": {
+                                "readingsType": {
+                                  "type": "string",
+                                  "const": "festive",
+                                  "xml": {
+                                    "attribute": true
+                                  }
+                                },
+                                "FirstReading": {
+                                  "type": "string"
+                                },
+                                "ResponsorialPsalm": {
+                                  "type": "string"
+                                },
+                                "SecondReading": {
+                                  "type": "string"
+                                },
+                                "GospelAcclamation": {
+                                  "type": "string"
+                                },
+                                "Gospel": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "readingsType",
+                                "FirstReading",
+                                "ResponsorialPsalm",
+                                "SecondReading",
+                                "GospelAcclamation",
+                                "Gospel"
+                              ]
+                            },
+                            "Evening": {
+                              "type": "object",
+                              "properties": {
+                                "readingsType": {
+                                  "type": "string",
+                                  "const": "festive",
+                                  "xml": {
+                                    "attribute": true
+                                  }
+                                },
+                                "FirstReading": {
+                                  "type": "string"
+                                },
+                                "ResponsorialPsalm": {
+                                  "type": "string"
+                                },
+                                "SecondReading": {
+                                  "type": "string"
+                                },
+                                "GospelAcclamation": {
+                                  "type": "string"
+                                },
+                                "Gospel": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "readingsType",
+                                "FirstReading",
+                                "ResponsorialPsalm",
+                                "SecondReading",
+                                "GospelAcclamation",
+                                "Gospel"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "readingsType",
+                            "Day",
+                            "Evening"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "readingsType": {
+                              "type": "string",
+                              "const": "fromCommons",
+                              "xml": {
+                                "attribute": true
+                              }
+                            }
+                          },
+                          "required": [
+                            "readingsType"
+                          ]
+                        }
+                      ]
+                    },
+                    "ReadingsSourceUrl": {
+                      "description": "The page with this event's readings on the website of the bishops' conference that follows the requested calendar: the USCCB (bible.usccb.org) for the calendar of the United States and its dioceses, the CEI (chiesacattolica.it) for the calendar of Italy and its dioceses. Present only when the event's date is within the range the site publishes; absent for the General Roman Calendar, for other calendars, and for a vigil Mass whose page the site does not list.",
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "HasVesperI": {
+                      "description": "indicates whether the celebration has First Vespers (the vespers of the evening prior to the main celebration)",
+                      "type": "boolean"
+                    },
+                    "HasVesperII": {
+                      "description": "indicates whether the celebration has Second Vespers (the vespers of the evening of the day of the main celebration)",
+                      "type": "boolean"
+                    },
+                    "HasVigilMass": {
+                      "description": "indicates whether the celebration has an associated Vigil Mass (i.e., the evening Mass on the day before the main celebration where the readings may be the same as those used on the day itself)",
+                      "type": "boolean"
+                    },
+                    "HolyDayOfObligation": {
+                      "description": "the property will only exist and will be true if the celebration is a Holy Day of Obligation, according to the calendar requested; otherwise the property will be absent",
+                      "type": "boolean"
+                    },
+                    "IsAliturgical": {
+                      "description": "True if the event is aliturgical (no Mass celebrated), e.g. the aliturgical Fridays of Ambrosian Lent.",
+                      "type": "boolean"
+                    },
+                    "IsDominical": {
+                      "description": "True if the event is 'of the Lord' (dominical). Present only for rites that classify dominical events (Ambrosian).",
+                      "type": "boolean"
+                    },
+                    "IsVigilFor": {
+                      "description": "the `event_key` of the main celebration for which this vigil mass is being held",
+                      "type": "string"
+                    },
+                    "IsVigilMass": {
+                      "description": "the property will only exist and will be true if the celebration is a Vigil Mass (i.e., the evening Mass on the day before a solemnity or sunday where the readings may be the same as those used on the day itself); otherwise the property will be absent",
+                      "type": "boolean"
+                    },
+                    "LiturgicalSeason": {
+                      "description": "an enumeration value of the liturgical season in which the event falls, one of: ADVENT, CHRISTMAS, LENT, EASTER_TRIDUUM, EASTER, ORDINARY_TIME, AFTER_EPIPHANY, AFTER_PENTECOST",
+                      "type": "string"
+                    },
+                    "LiturgicalSeasonLcl": {
+                      "description": "a localized string representing the name of the liturgical season in which the event falls, according to the locale requested",
+                      "type": "string"
+                    },
+                    "LiturgicalYear": {
+                      "description": "a localized string representing the liturgical year designation (YEAR A, YEAR B, or YEAR C for Sundays and Solemnities; YEAR I or YEAR II for weekdays) according to the liturgical calendar cycle in use for the requested year",
+                      "type": "string"
+                    },
+                    "Month": {
+                      "description": "the month for the liturgical event, represented as an integer from 1 (January) to 12 (December)",
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 12
+                    },
+                    "MonthLong": {
+                      "description": "a localized full string for the month of the liturgical event, such as 'gennaio' for January if Italian was requested",
+                      "type": "string"
+                    },
+                    "MonthShort": {
+                      "description": "a localized abbreviated string for the month of the liturgical event, such as 'gen.' for January if Italian was requested",
+                      "type": "string"
+                    },
+                    "Name": {
+                      "description": "the localized full name of the liturgical event in the locale requested and according to the current requested calendar (i.e. General Roman Calendar, National Calendar, Diocesan Calendar)",
+                      "type": "string"
+                    },
+                    "OnlyWhereApplicable": {
+                      "description": "Celebrated only in the churches it concerns, such as the anniversary of the dedication of churches whose date is unknown, or an observance offered beside the celebration of the day, such as the Mass of a civic holiday (Thanksgiving Day, Remembrance Day): in either case shown in the calendar but takes no part in precedence. The property will only exist and will be true for such a celebration, and for its vigil Mass; otherwise the property will be absent.",
+                      "type": "boolean"
+                    },
+                    "PsalterWeek": {
+                      "description": "the psalter week (1 to 4) for the liturgical event, used in the Liturgy of the Hours, if applicable; otherwise 0",
+                      "type": "integer",
+                      "enum": [
+                        0,
+                        1,
+                        2,
+                        3,
+                        4
+                      ]
+                    },
+                    "Type": {
+                      "description": "an enumeration value indicating whether the liturgical event is of type `fixed` or `mobile`",
+                      "type": "string",
+                      "enum": [
+                        "mobile",
+                        "fixed"
+                      ]
+                    },
+                    "Year": {
+                      "description": "the year for the liturgical event, between 1969 and 9999; will have the same value for all events when requesting a CIVIL year calendar, but may differ when requesting a LITURGICAL year calendar (i.e. events from the first Sunday of Advent to December 31 will have the previous year as their year value, and events from January 1 to the last Saturday following Christ the King will have the requested year as their year value)",
+                      "type": "integer",
+                      "minimum": 1969,
+                      "maximum": 9999
                     }
                   },
-                  "CommonLcl": {
-                    "type": "string",
-                    "description": "human readable form of the ***common***, localized according to the current requested locale",
-                    "examples": [
-                      "Proprio",
-                      "Martiri"
-                    ]
-                  },
-                  "Date": {
-                    "type": "string",
-                    "format": "date-time",
-                    "description": "an ISO 8601 (RFC 3339) date-time string in UTC time. The time part is always a zero value seeing that we deal only with all day events, and time is not of importance.",
-                    "pattern": "^(?:1969-(?:11-(?:29|30)|12-(?:0[1-9]|[12][0-9]|3[01]))|19[7-9]\\d-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])|[2-9]\\d{3}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01]))T00:00:00\\+00:00$",
-                    "examples": [
-                      "2020-01-02T00:00:00+00:00"
-                    ]
-                  },
-                  "EventIdx": {
-                    "type": "integer",
-                    "format": "int32",
-                    "description": "progressive index, one for each liturgical event. Not really very useful. The ***eventKey*** attribute that identifies the liturgical event is more useful.",
-                    "examples": [
-                      157
-                    ]
-                  },
-                  "LiturgicalYear": {
-                    "type": "string",
-                    "description": "description of the liturgical cycle localized according to the requested locale (or national calendar). This property will only be present for events where it is applicable (Sundays or weekdays of Ordinary Time, Solemnities, Feasts of the Lord, in practice those liturgical events the texts of which are based on the liturgical cycle). When present, it will have a localized value of `YEAR A`, `YEAR B`, or `YEAR C` for festive events or a value of `YEAR I`, `YEAR II` for weekday events (whereas if an application makes a request for the Italian language or the national Italian calendar, the values will contain `ANNO` instead of `YEAR`, and likewise for any localization requested).",
-                    "examples": [
-                      "YEAR I",
-                      "YEAR II",
-                      "YEAR A",
-                      "YEAR B",
-                      "YEAR C"
-                    ]
-                  },
-                  "LiturgicalSeason": {
-                    "type": "string",
-                    "enum": [
-                      "ORDINARY_TIME",
-                      "ADVENT",
-                      "CHRISTMAS",
-                      "LENT",
-                      "EASTER_TRIDUUM",
-                      "EASTER"
-                    ],
-                    "description": "Liturgical season that the current liturgical event falls in. Is not present for Vigil Mass events, however in this case it can be retrieved from the 'parent' event using the `isVigilFor` property"
-                  },
-                  "DayOfTheWeekIso8601": {
-                    "type": "integer",
-                    "minimum": 1,
-                    "maximum": 7,
-                    "description": "ISO 8601 representation of the day of the week, 1 for Monday, 7 for Sunday"
-                  },
-                  "Month": {
-                    "type": "integer",
-                    "minimum": 1,
-                    "maximum": 12,
-                    "description": "Numeric representation of the month of the current liturgical event, 1 for January, 12 for December"
-                  },
-                  "Day": {
-                    "type": "integer",
-                    "minimum": 1,
-                    "maximum": 31,
-                    "description": "Numeric representation of the day of the month of the current liturgical event"
-                  },
-                  "Year": {
-                    "type": "integer",
-                    "minimum": 1970,
-                    "maximum": 9999,
-                    "description": "Year of the current liturgical event"
-                  },
-                  "HasVigilMass": {
-                    "type": "boolean",
-                    "description": "present for applicable events such as Solemnities or Sundays. Will have a boolean value of `true` if the expected Vigil Mass is confirmed, and of `false` if the expected Vigil Mass is superseded by another liturgical event. Sometimes this will be established from year to year for specific coincidences by the Dicastery for Divine Worship and the Discipline of the Sacraments.",
-                    "examples": [
-                      false,
-                      true
-                    ]
-                  },
-                  "HasVesperI": {
-                    "type": "boolean",
-                    "description": "present for applicable events such as Solemnities or Sundays. Will have a boolean value of `true` if the expected First Vespers are confirmed, and of `false` if the expected First Vespers are superseded by another liturgical event. Sometimes this will be established from year to year for specific coincidences by the Dicastery for Divine Worship and the Discipline of the Sacraments.",
-                    "examples": [
-                      false,
-                      true
-                    ]
-                  },
-                  "HasVesperII": {
-                    "type": "boolean",
-                    "description": "present for applicable events such as Solemnities or Sundays. Will have a boolean value of `true` if the expected Second Vespers are confirmed, and of `false` if the expected Second Vespers are superseded by another liturgical event. Sometimes this will be established from year to year for specific coincidences by the Dicastery for Divine Worship and the Discipline of the Sacraments.",
-                    "examples": [
-                      false,
-                      true
-                    ]
-                  },
-                  "IsVigilMass": {
-                    "type": "boolean",
-                    "description": "present for applicable events such as Solemnities or Sundays. Will have a boolean value of 'true' if the event is a Vigil Mass for a Solemnity or Sunday",
-                    "examples": [
-                      false,
-                      true
-                    ]
-                  },
-                  "IsVigilFor": {
-                    "type": "string",
-                    "description": "present for applicable events such as Solemnities or Sundays. If the event is a Vigil Mass, will indicate the `eventKey` attribute of the `LitCalEvent` for which the current event is a Vigil Mass",
-                    "examples": [
-                      "Advent3",
-                      "Christmas"
-                    ]
+                  "required": [
+                    "idx",
+                    "Color",
+                    "ColorLcl",
+                    "Common",
+                    "CommonLcl",
+                    "Date",
+                    "Day",
+                    "DayOfTheWeekIso8601",
+                    "DayOfTheWeekLong",
+                    "DayOfTheWeekShort",
+                    "EventIdx",
+                    "EventKey",
+                    "Grade",
+                    "GradeAbbr",
+                    "GradeDisplay",
+                    "GradeLcl",
+                    "Readings",
+                    "Month",
+                    "MonthLong",
+                    "MonthShort",
+                    "Name",
+                    "Type",
+                    "Year"
+                  ],
+                  "xml": {
+                    "name": "LitCalEvent"
                   }
                 }
               }
-            }
+            },
+            "required": [
+              "LitCalEvent"
+            ]
           },
           "Settings": {
             "type": "object",
-            "description": "echoes back the settings that were requested for the generation of this specific liturgical calendar, as feedback to be sure that the requested settings were correctly applied",
             "properties": {
               "Year": {
+                "description": "the year for the liturgical event or for the current requested calendar, represented as a four-digit integer",
                 "type": "integer",
-                "format": "int32",
-                "description": "the year for which the liturgical calendar was requested",
-                "examples": [
-                  2020
-                ]
+                "minimum": 1970,
+                "maximum": 9999
               },
               "Epiphany": {
+                "description": "Enumeration that describes when Epiphany is celebrated in the current calendar",
                 "type": "string",
                 "enum": [
-                  "JAN6",
-                  "SUNDAY_JAN2_JAN8"
-                ],
-                "description": "whether Epiphany was set to be celebrated on January 6th or on the Sunday between January 2nd and January 8th",
-                "examples": [
-                  "JAN6",
-                  "SUNDAY_JAN2_JAN8"
+                  "SUNDAY_JAN2_JAN8",
+                  "JAN6"
                 ]
               },
               "Ascension": {
+                "description": "Enumeration that describes when Ascension is celebrated in the current calendar",
                 "type": "string",
                 "enum": [
-                  "SUNDAY",
-                  "THURSDAY"
-                ],
-                "description": "whether Ascension was set to be celebrated on Thursday or on Sunday",
-                "examples": [
-                  "SUNDAY",
-                  "THURSDAY"
+                  "THURSDAY",
+                  "SUNDAY"
                 ]
               },
               "CorpusChristi": {
+                "description": "Enumeration that describes when Corpus Christi is celebrated in the current calendar",
                 "type": "string",
                 "enum": [
-                  "SUNDAY",
-                  "THURSDAY"
-                ],
-                "description": "whether Corpus Christi was set to be celebrated on Thursday or on Sunday",
-                "examples": [
-                  "SUNDAY",
-                  "THURSDAY"
+                  "THURSDAY",
+                  "SUNDAY"
+                ]
+              },
+              "Assumption": {
+                "description": "when a calendar celebrates a solemnity that has a fixed date: on that date (`FIXED_DATE`), or on the Sunday after it, unless the date itself is a Sunday (`SUNDAY_AFTER`). `FIXED_DATE` when not given",
+                "type": "string",
+                "enum": [
+                  "FIXED_DATE",
+                  "SUNDAY_AFTER"
+                ]
+              },
+              "AllSaints": {
+                "description": "when a calendar celebrates a solemnity that has a fixed date: on that date (`FIXED_DATE`), or on the Sunday after it, unless the date itself is a Sunday (`SUNDAY_AFTER`). `FIXED_DATE` when not given",
+                "type": "string",
+                "enum": [
+                  "FIXED_DATE",
+                  "SUNDAY_AFTER"
+                ]
+              },
+              "ImpededSolemnityTransfer": {
+                "description": "where a national calendar transfers its proper solemnity that falls on a Sunday of Advent, Lent or Easter, other than Palm Sunday and Easter Sunday (General Norms for the Liturgical Year and the Calendar, n. 5): to the Monday after (`MONDAY_AFTER`) or to the Saturday before (`SATURDAY_BEFORE`), when that day is free of the celebrations of nn. 1-8 of the Table of Liturgical Days. `MONDAY_AFTER` when not given",
+                "type": "string",
+                "enum": [
+                  "MONDAY_AFTER",
+                  "SATURDAY_BEFORE"
+                ]
+              },
+              "Locale": {
+                "description": "IETF language codes comprehensive of region and optionally an ISO 15924 script code, following the BCP 47 standard as implemented in PHP intl",
+                "type": "string"
+              },
+              "ReturnType": {
+                "type": "string",
+                "enum": [
+                  "XML"
                 ]
               },
               "YearType": {
@@ -17006,84 +17618,317 @@
                 "enum": [
                   "CIVIL",
                   "LITURGICAL"
-                ],
-                "description": "whether the API calculated a calendar for the solar year (Jan 1 - Dec 31) or the liturgical year (First Sunday of Advent of the preceding year including vigil Mass - Saturday of the 34th week of Ordinary Time)",
-                "examples": [
-                  "CIVIL",
-                  "LITURGICAL"
-                ]
-              },
-              "Locale": {
-                "type": "string",
-                "description": "the locale which has either been specifically requested using the `locale` parameter, or set by the requested national calendar",
-                "examples": [
-                  "en",
-                  "nl_NL"
-                ]
-              },
-              "ReturnType": {
-                "type": "string",
-                "enum": [
-                  "JSON",
-                  "XML",
-                  "ICS",
-                  "YML"
-                ],
-                "description": "the type of data that was requested",
-                "examples": [
-                  "XML"
                 ]
               },
               "EternalHighPriest": {
-                "type": "boolean",
-                "description": "whether the celebration of Jesus Christ Eternal High Priest is applicable to the current requested calendar",
-                "examples": [
-                  false,
-                  true
+                "type": "boolean"
+              },
+              "HolydaysOfObligation": {
+                "description": "a map of `event_key`s to booleans, that indicate which of the standard holy days of obligation are observed in the current requested calendar, plus any additional holy days of obligation proper to the calendar",
+                "type": "object",
+                "additionalProperties": true
+              },
+              "Rite": {
+                "description": "the liturgical rite the calendar was computed under, as selected by the optional leading rite path segment (`roman` when the segment is absent)",
+                "type": "string",
+                "enum": [
+                  "roman",
+                  "ambrosian"
                 ]
+              },
+              "NationalCalendar": {
+                "description": "an enumeration of ISO 3166-1 alpha-2 country codes representing nations for which national liturgical calendars can be defined, plus `XK` (Kosovo), a user-assigned code in general use (CLDR, ICU)",
+                "type": "string"
+              },
+              "DiocesanCalendar": {
+                "description": "a unique identifier for a diocesan calendar",
+                "type": "string"
+              },
+              "DiocesanGroup": {
+                "description": "the id of the group of dioceses: the lowercase nation code, then a kebab-case name",
+                "type": "string"
               }
-            }
+            },
+            "required": [
+              "Year",
+              "Epiphany",
+              "Ascension",
+              "CorpusChristi",
+              "Locale",
+              "ReturnType",
+              "YearType",
+              "EternalHighPriest",
+              "HolydaysOfObligation",
+              "Rite"
+            ]
           },
           "Metadata": {
+            "description": "contains information about the current API version, how and when the current response was produced, and keys of liturgical events that can have precedence over others, useful for further calculations of a local calendar",
             "type": "object",
-            "description": "contains information about the current endpoint versioning, and keys of liturgical events that can have precedence over others, useful for further calculations of a local calendar",
             "properties": {
-              "Solemnities": {
+              "Version": {
+                "type": "number"
+              },
+              "Timestamp": {
+                "description": "Certainly cannot be any earlier than the start of the project itself July 26, 2017; we'll set the max to Dec 12th, 9999",
+                "type": "integer"
+              },
+              "DateTime": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "RequestHeaders": {
                 "type": "object",
-                "description": "the keys of this object identify the liturgical event",
+                "properties": {
+                  "Accept-Language": {
+                    "type": "string"
+                  },
+                  "Accept": {
+                    "type": "string"
+                  },
+                  "Origin": {
+                    "type": "string"
+                  },
+                  "X-Requested-With": {
+                    "type": "string"
+                  }
+                }
+              },
+              "SolemnitiesLordBVM": {
+                "type": "object",
                 "properties": {
                   "LitCalEvent": {
-                    "type": "object",
-                    "description": "a liturgical event that has a rank of solemnity, and which can therefore supersede a feast or a memorial",
-                    "properties": {
-                      "idx": {
-                        "type": "integer",
-                        "xml": {
-                          "attribute": true
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "idx": {
+                          "type": "integer",
+                          "xml": {
+                            "attribute": true
+                          }
+                        },
+                        "EventKey": {
+                          "description": "the `event_key` property of the main celebration of a liturgical event in the output of the LitCal API and similar endpoints",
+                          "type": "string"
+                        },
+                        "Date": {
+                          "description": "the date of the liturgical event in ISO 8601 (RFC 3339) format, always at midnight UTC time",
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "TimezoneType": {
+                          "type": "integer",
+                          "enum": [
+                            3
+                          ]
+                        },
+                        "Timezone": {
+                          "type": "string",
+                          "enum": [
+                            "UTC"
+                          ]
                         }
                       },
-                      "EventKey": {
+                      "required": [
+                        "idx",
+                        "EventKey",
+                        "Date",
+                        "TimezoneType",
+                        "Timezone"
+                      ],
+                      "xml": {
+                        "name": "LitCalEvent"
+                      }
+                    }
+                  }
+                }
+              },
+              "SolemnitiesLordBVMKeys": {
+                "type": "object",
+                "properties": {
+                  "Key": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "idx": {
+                          "type": "integer",
+                          "minimum": -32768,
+                          "maximum": 32767,
+                          "xml": {
+                            "attribute": true
+                          }
+                        }
+                      },
+                      "required": [
+                        "idx"
+                      ],
+                      "x-xml-text": {
                         "type": "string"
                       },
-                      "Date": {
-                        "type": "string",
-                        "format": "date-time",
-                        "description": "the date of the liturgical event in the liturgical calendar for the given year (the time will be zeroed out because it is not of importance), in RFC 3339 format"
+                      "xml": {
+                        "name": "Key"
+                      }
+                    }
+                  }
+                }
+              },
+              "Solemnities": {
+                "type": "object",
+                "properties": {
+                  "LitCalEvent": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "idx": {
+                          "type": "integer",
+                          "xml": {
+                            "attribute": true
+                          }
+                        },
+                        "EventKey": {
+                          "description": "the `event_key` property of the main celebration of a liturgical event in the output of the LitCal API and similar endpoints",
+                          "type": "string"
+                        },
+                        "Date": {
+                          "description": "the date of the liturgical event in ISO 8601 (RFC 3339) format, always at midnight UTC time",
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "TimezoneType": {
+                          "type": "integer",
+                          "enum": [
+                            3
+                          ]
+                        },
+                        "Timezone": {
+                          "type": "string",
+                          "enum": [
+                            "UTC"
+                          ]
+                        }
                       },
-                      "TimezoneType": {
-                        "type": "integer",
-                        "description": "describes the timezone type set on the DateTime object in the endpoint's PHP backend (only DateTime objects with type 3 timezones attached will allow for DST correction). The timezone will always be set to \"UTC\" and therefore the timezone type should always be of type 3, see https://www.php.net/manual/en/timezones.others.php",
-                        "format": "int32",
-                        "enum": [
-                          3
-                        ]
+                      "required": [
+                        "idx",
+                        "EventKey",
+                        "Date",
+                        "TimezoneType",
+                        "Timezone"
+                      ],
+                      "xml": {
+                        "name": "LitCalEvent"
+                      }
+                    }
+                  }
+                }
+              },
+              "SolemnitiesKeys": {
+                "type": "object",
+                "properties": {
+                  "Key": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "idx": {
+                          "type": "integer",
+                          "minimum": -32768,
+                          "maximum": 32767,
+                          "xml": {
+                            "attribute": true
+                          }
+                        }
                       },
-                      "Timezone": {
-                        "type": "string",
-                        "description": "the timezone set on the DateTime object in the endpoint's PHP backend (it will always be set to \"UTC\", in order to ensure the date will remain unchanged anywhere in the world)",
-                        "enum": [
-                          "UTC"
-                        ]
+                      "required": [
+                        "idx"
+                      ],
+                      "x-xml-text": {
+                        "type": "string"
+                      },
+                      "xml": {
+                        "name": "Key"
+                      }
+                    }
+                  }
+                }
+              },
+              "FeastsLord": {
+                "type": "object",
+                "properties": {
+                  "LitCalEvent": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "idx": {
+                          "type": "integer",
+                          "xml": {
+                            "attribute": true
+                          }
+                        },
+                        "EventKey": {
+                          "description": "the `event_key` property of the main celebration of a liturgical event in the output of the LitCal API and similar endpoints",
+                          "type": "string"
+                        },
+                        "Date": {
+                          "description": "the date of the liturgical event in ISO 8601 (RFC 3339) format, always at midnight UTC time",
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "TimezoneType": {
+                          "type": "integer",
+                          "enum": [
+                            3
+                          ]
+                        },
+                        "Timezone": {
+                          "type": "string",
+                          "enum": [
+                            "UTC"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "idx",
+                        "EventKey",
+                        "Date",
+                        "TimezoneType",
+                        "Timezone"
+                      ],
+                      "xml": {
+                        "name": "LitCalEvent"
+                      }
+                    }
+                  }
+                }
+              },
+              "FeastsLordKeys": {
+                "type": "object",
+                "properties": {
+                  "Key": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "idx": {
+                          "type": "integer",
+                          "minimum": -32768,
+                          "maximum": 32767,
+                          "xml": {
+                            "attribute": true
+                          }
+                        }
+                      },
+                      "required": [
+                        "idx"
+                      ],
+                      "x-xml-text": {
+                        "type": "string"
+                      },
+                      "xml": {
+                        "name": "Key"
                       }
                     }
                   }
@@ -17091,40 +17936,79 @@
               },
               "Feasts": {
                 "type": "object",
-                "description": "the keys of this object identify the liturgical event",
                 "properties": {
                   "LitCalEvent": {
-                    "type": "object",
-                    "description": "a liturgical event that has a rank of feast or memorial, and which can therefore supersede a feast (if this event is a higher ranking feast of the Lord, of the BVM, of John the Baptist etc.), a memorial (if this event is a feast) or an optional memorial  (if this event is a memorial)",
-                    "properties": {
-                      "idx": {
-                        "type": "integer",
-                        "xml": {
-                          "attribute": true
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "idx": {
+                          "type": "integer",
+                          "xml": {
+                            "attribute": true
+                          }
+                        },
+                        "EventKey": {
+                          "description": "the `event_key` property of the main celebration of a liturgical event in the output of the LitCal API and similar endpoints",
+                          "type": "string"
+                        },
+                        "Date": {
+                          "description": "the date of the liturgical event in ISO 8601 (RFC 3339) format, always at midnight UTC time",
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "TimezoneType": {
+                          "type": "integer",
+                          "enum": [
+                            3
+                          ]
+                        },
+                        "Timezone": {
+                          "type": "string",
+                          "enum": [
+                            "UTC"
+                          ]
                         }
                       },
-                      "EventKey": {
+                      "required": [
+                        "idx",
+                        "EventKey",
+                        "Date",
+                        "TimezoneType",
+                        "Timezone"
+                      ],
+                      "xml": {
+                        "name": "LitCalEvent"
+                      }
+                    }
+                  }
+                }
+              },
+              "FeastsKeys": {
+                "type": "object",
+                "properties": {
+                  "Key": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "idx": {
+                          "type": "integer",
+                          "minimum": -32768,
+                          "maximum": 32767,
+                          "xml": {
+                            "attribute": true
+                          }
+                        }
+                      },
+                      "required": [
+                        "idx"
+                      ],
+                      "x-xml-text": {
                         "type": "string"
                       },
-                      "Date": {
-                        "type": "string",
-                        "format": "date-time",
-                        "description": "the date of the liturgical event in the liturgical calendar for the given year (the time will be zeroed out because it is not of importance), in RFC 3339 format"
-                      },
-                      "TimezoneType": {
-                        "type": "integer",
-                        "description": "describes the timezone type set on the DateTime object in the endpoint's PHP backend (only DateTime objects with type 3 timezones attached will allow for DST correction). The timezone will always be set to \"UTC\" and therefore the timezone type should always be of type 3, see https://www.php.net/manual/en/timezones.others.php",
-                        "format": "int32",
-                        "enum": [
-                          3
-                        ]
-                      },
-                      "Timezone": {
-                        "type": "string",
-                        "description": "the timezone set on the DateTime object in the endpoint's PHP backend (it will always be set to \"UTC\", in order to ensure the date will remain unchanged anywhere in the world)",
-                        "enum": [
-                          "UTC"
-                        ]
+                      "xml": {
+                        "name": "Key"
                       }
                     }
                   }
@@ -17132,107 +18016,307 @@
               },
               "Memorials": {
                 "type": "object",
-                "description": "the keys of this object identify the liturgical event",
                 "properties": {
                   "LitCalEvent": {
-                    "type": "object",
-                    "description": "a liturgical event that has a rank of feast or memorial, and which can therefore supersede a feast (if this event is a higher ranking feast of the Lord, of the BVM, of John the Baptist etc.), a memorial (if this event is a feast) or an optional memorial  (if this event is a memorial)",
-                    "properties": {
-                      "idx": {
-                        "type": "integer",
-                        "xml": {
-                          "attribute": true
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "idx": {
+                          "type": "integer",
+                          "xml": {
+                            "attribute": true
+                          }
+                        },
+                        "EventKey": {
+                          "description": "the `event_key` property of the main celebration of a liturgical event in the output of the LitCal API and similar endpoints",
+                          "type": "string"
+                        },
+                        "Date": {
+                          "description": "the date of the liturgical event in ISO 8601 (RFC 3339) format, always at midnight UTC time",
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "TimezoneType": {
+                          "type": "integer",
+                          "enum": [
+                            3
+                          ]
+                        },
+                        "Timezone": {
+                          "type": "string",
+                          "enum": [
+                            "UTC"
+                          ]
                         }
                       },
-                      "EventKey": {
-                        "type": "string"
-                      },
-                      "Date": {
-                        "type": "string",
-                        "format": "date-time",
-                        "description": "the date of the liturgical event in the liturgical calendar for the given year (the time will be zeroed out because it is not of importance), in RFC 3339 format"
-                      },
-                      "TimezoneType": {
-                        "type": "integer",
-                        "description": "describes the timezone type set on the DateTime object in the endpoint's PHP backend (only DateTime objects with type 3 timezones attached will allow for DST correction). The timezone will always be set to \"UTC\" and therefore the timezone type should always be of type 3, see https://www.php.net/manual/en/timezones.others.php",
-                        "format": "int32",
-                        "enum": [
-                          3
-                        ]
-                      },
-                      "Timezone": {
-                        "type": "string",
-                        "description": "the timezone set on the DateTime object in the endpoint's PHP backend (it will always be set to \"UTC\", in order to ensure the date will remain unchanged anywhere in the world)",
-                        "enum": [
-                          "UTC"
-                        ]
+                      "required": [
+                        "idx",
+                        "EventKey",
+                        "Date",
+                        "TimezoneType",
+                        "Timezone"
+                      ],
+                      "xml": {
+                        "name": "LitCalEvent"
                       }
                     }
                   }
                 }
               },
-              "Version": {
-                "type": "string",
-                "description": "current endpoint version"
-              },
-              "Timestamp": {
-                "description": "timestamp at which the current calendar calculation was first requested / produced",
-                "type": "integer",
-                "format": "int64",
-                "minimum": 1501027200,
-                "maximum": 253402300799
-              },
-              "DateTime": {
-                "type": "string",
-                "format": "date-time",
-                "description": "RFC 3339 representation of the date and time at which the current calendar calculation was first requested / produced"
-              },
-              "RequestHeaders": {
+              "MemorialsKeys": {
                 "type": "object",
-                "description": "echoes back the request headers that were received by the endpoint, for debugging purposes",
                 "properties": {
-                  "Accept-Language": {
-                    "type": "string",
-                    "examples": [
-                      "la-VA",
-                      "it-IT",
-                      "en-US"
-                    ]
-                  },
-                  "Accept": {
-                    "type": "string",
-                    "examples": [
-                      "application/json",
-                      "application/yaml",
-                      "application/xml",
-                      "text/calendar"
-                    ]
+                  "Key": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "idx": {
+                          "type": "integer",
+                          "minimum": -32768,
+                          "maximum": 32767,
+                          "xml": {
+                            "attribute": true
+                          }
+                        }
+                      },
+                      "required": [
+                        "idx"
+                      ],
+                      "x-xml-text": {
+                        "type": "string"
+                      },
+                      "xml": {
+                        "name": "Key"
+                      }
+                    }
                   }
                 }
+              },
+              "SuppressedEvents": {
+                "type": "object",
+                "properties": {
+                  "LitCalEvent": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "idx": {
+                          "type": "integer",
+                          "xml": {
+                            "attribute": true
+                          }
+                        },
+                        "EventKey": {
+                          "description": "the `event_key` property of the main celebration of a liturgical event in the output of the LitCal API and similar endpoints",
+                          "type": "string"
+                        },
+                        "Date": {
+                          "description": "the date of the liturgical event in ISO 8601 (RFC 3339) format, always at midnight UTC time",
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "TimezoneType": {
+                          "type": "integer",
+                          "enum": [
+                            3
+                          ]
+                        },
+                        "Timezone": {
+                          "type": "string",
+                          "enum": [
+                            "UTC"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "idx",
+                        "EventKey",
+                        "Date",
+                        "TimezoneType",
+                        "Timezone"
+                      ],
+                      "xml": {
+                        "name": "LitCalEvent"
+                      }
+                    }
+                  }
+                }
+              },
+              "SuppressedEventsKeys": {
+                "type": "object",
+                "properties": {
+                  "Key": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "idx": {
+                          "type": "integer",
+                          "minimum": -32768,
+                          "maximum": 32767,
+                          "xml": {
+                            "attribute": true
+                          }
+                        }
+                      },
+                      "required": [
+                        "idx"
+                      ],
+                      "x-xml-text": {
+                        "type": "string"
+                      },
+                      "xml": {
+                        "name": "Key"
+                      }
+                    }
+                  }
+                }
+              },
+              "ReinstatedEvents": {
+                "type": "object",
+                "properties": {
+                  "LitCalEvent": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "idx": {
+                          "type": "integer",
+                          "xml": {
+                            "attribute": true
+                          }
+                        },
+                        "EventKey": {
+                          "description": "the `event_key` property of the main celebration of a liturgical event in the output of the LitCal API and similar endpoints",
+                          "type": "string"
+                        },
+                        "Date": {
+                          "description": "the date of the liturgical event in ISO 8601 (RFC 3339) format, always at midnight UTC time",
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "TimezoneType": {
+                          "type": "integer",
+                          "enum": [
+                            3
+                          ]
+                        },
+                        "Timezone": {
+                          "type": "string",
+                          "enum": [
+                            "UTC"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "idx",
+                        "EventKey",
+                        "Date",
+                        "TimezoneType",
+                        "Timezone"
+                      ],
+                      "xml": {
+                        "name": "LitCalEvent"
+                      }
+                    }
+                  }
+                }
+              },
+              "ReinstatedEventsKeys": {
+                "type": "object",
+                "properties": {
+                  "Key": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "idx": {
+                          "type": "integer",
+                          "minimum": -32768,
+                          "maximum": 32767,
+                          "xml": {
+                            "attribute": true
+                          }
+                        }
+                      },
+                      "required": [
+                        "idx"
+                      ],
+                      "x-xml-text": {
+                        "type": "string"
+                      },
+                      "xml": {
+                        "name": "Key"
+                      }
+                    }
+                  }
+                }
+              },
+              "DioceseName": {
+                "type": "string"
               }
-            }
+            },
+            "required": [
+              "Version",
+              "Timestamp",
+              "DateTime",
+              "RequestHeaders",
+              "SolemnitiesLordBVM",
+              "SolemnitiesLordBVMKeys",
+              "Solemnities",
+              "SolemnitiesKeys",
+              "FeastsLord",
+              "FeastsLordKeys",
+              "Feasts",
+              "FeastsKeys",
+              "Memorials",
+              "MemorialsKeys",
+              "SuppressedEvents",
+              "SuppressedEventsKeys",
+              "ReinstatedEvents",
+              "ReinstatedEventsKeys"
+            ]
           },
           "Messages": {
-            "type": "object",
             "description": "an array containing all of the significant operations done in the calculation of the requested Liturgical Calendar, with links to the Decrees of the Dicastery for Divine Worship and the Discipline of the Sacraments where applicable. Useful for understanding how or why the calculations were done, and what changes have been applied in the generation of the Calendar for the specific year requested.",
+            "type": "object",
             "properties": {
               "Message": {
-                "type": "string",
-                "examples": [
-                  "<i>'4th Sunday of Ordinary Time'</i> is superseded by the FEAST OF THE LORD <i>'Presentation of the Lord'</i> in the year 2020.",
-                  "<i>'31st Sunday of Ordinary Time'</i> is superseded by the SOLEMNITY <i>'All Saints Day'</i> in the year 2020.",
-                  "The FEAST <i>'Saints Philip and James, Apostles'</i>, usually celebrated on <b>May 3rd</b>, is suppressed by the <i>celebration with precedence over solemnities</i> <i>'Fourth Sunday of Easter'</i> in the year 2020."
-                ]
-              },
-              "idx": {
-                "type": "integer",
-                "xml": {
-                  "attribute": true
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "idx": {
+                      "type": "integer",
+                      "minimum": -32768,
+                      "maximum": 32767,
+                      "xml": {
+                        "attribute": true
+                      }
+                    }
+                  },
+                  "required": [
+                    "idx"
+                  ],
+                  "x-xml-text": {
+                    "type": "string"
+                  },
+                  "xml": {
+                    "name": "Message"
+                  }
                 }
               }
             }
           }
         },
+        "required": [
+          "LitCal",
+          "Settings",
+          "Metadata",
+          "Messages"
+        ],
         "xml": {
           "name": "LiturgicalCalendar",
           "namespace": "http://www.bibleget.io/catholicliturgy"
