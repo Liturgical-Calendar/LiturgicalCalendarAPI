@@ -3048,7 +3048,10 @@ final class CalendarHandler extends AbstractHandler
             }
 
             //if we're not dealing with a sunday or a solemnity or an obligatory memorial, then create the weekday
-            if (!$this->Cal->hasRankAtLeast($weekdayAdvent, LitGrade::MEMORIAL) && self::dateIsNotSunday($weekdayAdvent)) {
+            // Only a feast precedes a weekday of Advent from 17 December (Table of Liturgical Days, n. 9): a memorial on it
+            // is then reduced to a Commemoration
+            $privileged = (int) $weekdayAdvent->format('n') === 12 && (int) $weekdayAdvent->format('j') >= 17;
+            if (!$this->Cal->hasRankAtLeast($weekdayAdvent, $privileged ? LitGrade::FEAST : LitGrade::MEMORIAL) && self::dateIsNotSunday($weekdayAdvent)) {
                 $upper          = (int) $weekdayAdvent->format('z');
                 $diff           = $upper - (int) $Advent1->date->format('z'); //day count between current day and First Sunday of Advent
                 $currentAdvWeek = ( ( $diff - $diff % 7 ) / 7 ) + 1; //week count between current day and First Sunday of Advent
@@ -3125,7 +3128,8 @@ final class CalendarHandler extends AbstractHandler
             $weekdayChristmas = DateTime::fromFormat('25-12-' . $this->CalendarParams->Year)->add(new \DateInterval('P' . $weekdayChristmasCnt . 'D'));
             if (
                 !self::hasNoWeekdayOfTheOctaveOfChristmas($weekdayChristmas)
-                && !$this->Cal->hasRankAtLeast($weekdayChristmas, LitGrade::MEMORIAL)
+                // Only a feast precedes a weekday of the Octave (Table of Liturgical Days, n. 9)
+                && !$this->Cal->hasRankAtLeast($weekdayChristmas, LitGrade::FEAST)
                 && self::dateIsNotSunday($weekdayChristmas)
             ) {
                 $ordinal = ucfirst(Utilities::getOrdinal(( $weekdayChristmasCnt + 1 ), $this->CalendarParams->Locale, $this->formatter, LatinUtils::LATIN_ORDINAL));
