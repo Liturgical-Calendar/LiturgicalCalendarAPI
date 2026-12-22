@@ -32,12 +32,15 @@ final class LitColorAmbrosianTest extends TestCase
         $this->assertSame(LitColor::BLACK, LitColor::from('black'));
     }
 
+    /**
+     * The test loads the Italian catalogue itself. It used to assume that none was loaded and assert the English source
+     * strings, which held only until another test left Italian set (#1197).
+     */
     public function testI18nItalian(): void
     {
-        // No gettext catalog is loaded in unit tests; _() falls through to the
-        // source string, so these assert the source strings, not real Italian.
+        $this->useGettextLocale('it_IT');
         $this->assertSame('morello', LitColor::MORELLO->i18n('it_IT'));
-        $this->assertSame('black', LitColor::BLACK->i18n('it_IT'));
+        $this->assertSame('nero', LitColor::BLACK->i18n('it_IT'));
     }
 
     public function testI18nLatin(): void

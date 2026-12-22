@@ -84,7 +84,8 @@ final class LitSeasonTest extends TestCase
 
     public function testI18nNonLatinReturnsTranslatedString(): void
     {
-        // No catalog loaded → falls back to msgid.
+        // In English: an earlier test may have left another catalogue active
+        $this->useGettextLocale('en_US');
         self::assertSame('Advent', LitSeason::ADVENT->i18n('en_US'));
         self::assertSame('Christmas', LitSeason::CHRISTMAS->i18n('en_US'));
     }

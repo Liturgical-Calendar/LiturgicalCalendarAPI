@@ -7,7 +7,6 @@ namespace LiturgicalCalendar\Tests\Handlers;
 use LiturgicalCalendar\Api\Enum\LitColor;
 use LiturgicalCalendar\Api\Enum\Rite;
 use LiturgicalCalendar\Api\Handlers\CalendarHandler;
-use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEvent;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -40,23 +39,9 @@ final class AmbrosianAdLibitumColorTest extends AbstractHandlerTestCase
 
     /**
      * Builds an Ambrosian calendar for the given year.
-     *
-     * `LiturgicalEvent::$internal_index` (the source of `event_idx`) is a process-lifetime
-     * static, and `LitCal.json` caps `event_idx` at 2000 on the assumption of a fresh
-     * process per request — true in production, false inside one PHPUnit process. This
-     * class builds nine calendars, so without the reset the counter climbs past the cap.
-     *
-     * That matters beyond this file: `engineCache/` keys on `md5(serialize(CalendarParams))`
-     * and stores the *serialized response*, `event_idx` values included. A calendar computed
-     * here with an inflated counter is therefore handed to any later test requesting the
-     * same year — defeating that test's own reset and failing its schema assertion. Resetting
-     * before every build keeps what lands in the shared cache within the documented bounds.
      */
     private function ambrosianCalendarFor(int $year): \Psr\Http\Message\ResponseInterface
     {
-        $prop = new \ReflectionProperty(LiturgicalEvent::class, 'internal_index');
-        $prop->setValue(null, 0);
-
         $handler = new CalendarHandler([(string) $year], Rite::AMBROSIAN);
         $handler->setAllowedReturnTypes([ReturnTypeParam::JSON]);
 
