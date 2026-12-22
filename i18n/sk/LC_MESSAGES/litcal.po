@@ -7,10 +7,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-22 16:13+0000\n"
-"PO-Revision-Date: 2026-12-21 17:22+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"PO-Revision-Date: 2026-12-22 16:51+0000\n"
+"Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Slovak <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/sk/>\n"
 "Language: sk\n"
@@ -194,72 +194,72 @@ msgstr "Za sväté ženy"
 #. translators: introduces the texts of a Mass: copy the wording of the Roman Missal in your language
 #: src/Enum/LitCommon.php:199
 msgid "From the Common of the Dedication of a Church"
-msgstr "Z bežného z Posviacka kostola"
+msgstr "Zo spoločných textov na výročie posviacky chrámu"
 
 #. translators: introduces the texts of a Mass: copy the wording of the Roman Missal in your language
 #: src/Enum/LitCommon.php:201
 msgid "From the Common of the Blessed Virgin Mary"
-msgstr "Z bežného z Blahoslavená Panna Mária"
+msgstr "Zo spoločných textov o Panne Márii"
 
 #. translators: introduces the texts of a Mass: copy the wording of the Roman Missal in your language
 #: src/Enum/LitCommon.php:203
 msgid "From the Common of Martyrs"
-msgstr "Z bežného z Mučeníci"
+msgstr "Zo spoločných textov o mučeníkoch"
 
 #. translators: introduces the texts of a Mass: copy the wording of the Roman Missal in your language
 #: src/Enum/LitCommon.php:205
 msgid "From the Common of Pastors"
-msgstr "Z bežného z Pastori"
+msgstr "Zo spoločných textov o duchovných pastieroch"
 
 #. translators: introduces the texts of a Mass: copy the wording of the Roman Missal in your language
 #: src/Enum/LitCommon.php:207
 msgid "From the Common of Doctors of the Church"
-msgstr "Z bežného z Učitelia Cirkvi"
+msgstr "Zo spoločných textov o učiteľoch Cirkvi"
 
 #. translators: introduces the texts of a Mass: copy the wording of the Roman Missal in your language
 #: src/Enum/LitCommon.php:209
 msgid "From the Common of Virgins"
-msgstr "Z bežného z Panny"
+msgstr "Zo spoločných textov o pannách"
 
 #. translators: introduces the texts of a Mass: copy the wording of the Roman Missal in your language
 #: src/Enum/LitCommon.php:211
 msgid "From the Common of Holy Men and Women"
-msgstr "Z bežného z Svätí muži a ženy"
+msgstr "Zo spoločných textov o svätých mužoch a ženách"
 
 #. translators: an alternative to the Common named before it, e.g. "From the Common of Martyrs: For a Virgin Martyr, or from the Common of the Dedication of a Church": copy the wording of the Roman Missal in your language
 #: src/Enum/LitCommon.php:227
 msgid "or from the Common of the Dedication of a Church"
-msgstr "alebo Z bežného z Posviacka kostola"
+msgstr "alebo zo spoločných textov na výročie posviacky chrámu"
 
 #. translators: an alternative to the Common named before it, e.g. "From the Common of Virgins: For One Virgin, or from the Common of the Blessed Virgin Mary": copy the wording of the Roman Missal in your language
 #: src/Enum/LitCommon.php:229
 msgid "or from the Common of the Blessed Virgin Mary"
-msgstr "alebo Z bežného z Blahoslavená Panna Mária"
+msgstr "alebo zo spoločných textov o Panne Márii"
 
 #. translators: an alternative to the Common named before it, e.g. "From the Common of Pastors: For a Bishop, or from the Common of Martyrs": copy the wording of the Roman Missal in your language
 #: src/Enum/LitCommon.php:231
 msgid "or from the Common of Martyrs"
-msgstr "alebo Z bežného z Mučeníci"
+msgstr "alebo zo spoločných textov o mučeníkoch"
 
 #. translators: an alternative to the Common named before it, e.g. "From the Common of Martyrs: For One Martyr, or from the Common of Pastors": copy the wording of the Roman Missal in your language
 #: src/Enum/LitCommon.php:233
 msgid "or from the Common of Pastors"
-msgstr "alebo Z bežného z Pastori"
+msgstr "alebo zo spoločných textov o duchovných pastieroch"
 
 #. translators: an alternative to the Common named before it, e.g. "From the Common of Pastors: For a Bishop, or from the Common of Doctors of the Church": copy the wording of the Roman Missal in your language
 #: src/Enum/LitCommon.php:235
 msgid "or from the Common of Doctors of the Church"
-msgstr "alebo Z bežného z Učitelia Cirkvi"
+msgstr "alebo zo spoločných textov o učiteľoch Cirkvi"
 
 #. translators: an alternative to the Common named before it, e.g. "From the Common of Martyrs: For a Virgin Martyr, or from the Common of Virgins": copy the wording of the Roman Missal in your language
 #: src/Enum/LitCommon.php:237
 msgid "or from the Common of Virgins"
-msgstr "alebo Z bežného z Panny"
+msgstr "alebo zo spoločných textov o pannách"
 
 #. translators: an alternative to the Common named before it, e.g. "From the Common of Pastors: For One Pastor, or from the Common of Holy Men and Women": copy the wording of the Roman Missal in your language
 #: src/Enum/LitCommon.php:239
 msgid "or from the Common of Holy Men and Women"
-msgstr "alebo Z bežného z Svätí muži a ženy"
+msgstr "alebo zo spoločných textov o svätých mužoch a ženách"
 
 #. translators: liturgical rank. Keep lowercase
 #: src/Enum/LitGrade.php:138
