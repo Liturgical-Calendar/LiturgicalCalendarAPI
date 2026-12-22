@@ -109,6 +109,11 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             'liturgical_event' => ['event_key' => 'NativityJohnBaptist', 'color' => ['white'], 'grade' => LitGrade::SOLEMNITY->value, 'day' => 29, 'month' => 6, 'common' => ['Proper']],
             'metadata'         => ['action' => 'createNew', 'since_year' => 2029, 'until_year' => 2030],
         ];
+        // and a later row creates a Feast on 24 June, free once the Solemnity is left out, but a Sunday that year
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'TestFeastJun24', 'color' => ['white'], 'grade' => LitGrade::FEAST->value, 'day' => 24, 'month' => 6, 'common' => ['Proper']],
+            'metadata'         => ['action' => 'createNew', 'since_year' => 2029, 'until_year' => 2030],
+        ];
         file_put_contents($nlFile, json_encode($calendar, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
 
         $names    = [
@@ -119,7 +124,8 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             'StFrancisXavier'     => 'H. Franciscus Xaverius (test)',
             'StJohnEvangelist'    => 'H. Johannes (test)',
             'StsBasilGreg'        => 'HH. Basilius en Gregorius (test)',
-            'NativityJohnBaptist' => 'Geboorte van de H. Johannes de Doper (test)'
+            'NativityJohnBaptist' => 'Geboorte van de H. Johannes de Doper (test)',
+            'TestFeastJun24'      => 'Testfeest op 24 juni'
         ];
         $i18nFile = strtr(JsonData::NATIONAL_CALENDAR_I18N_FILE->path(), ['{nation}' => 'NL', '{locale}' => 'nl_NL']);
         $i18n     = json_decode((string) file_get_contents($i18nFile), true, 512, JSON_THROW_ON_ERROR);
@@ -134,7 +140,7 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             throw new \RuntimeException("No readings in {$lectionaryFile}");
         }
         $readings    = ['first_reading' => '', 'responsorial_psalm' => '', 'second_reading' => '', 'gospel_acclamation' => '', 'gospel' => ''];
-        $lectionary += ['TestFeastAug6' => $readings, 'TestAdventMemorial' => $readings, 'StStanislaus' => $readings, 'StFrancisXavier' => $readings, 'StJohnEvangelist' => $readings, 'StsBasilGreg' => $readings, 'NativityJohnBaptist' => $readings];
+        $lectionary += ['TestFeastAug6' => $readings, 'TestAdventMemorial' => $readings, 'StStanislaus' => $readings, 'StFrancisXavier' => $readings, 'StJohnEvangelist' => $readings, 'StsBasilGreg' => $readings, 'NativityJohnBaptist' => $readings, 'TestFeastJun24' => $readings];
         file_put_contents($lectionaryFile, json_encode($lectionary, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
     }
 
@@ -246,7 +252,10 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         self::assertSame(['AdventWeekday1Wednesday'], $calendar['days']['2031-12-03'] ?? []);
     }
 
-    /** #1199: the Sunday of Ordinary Time that the left-out Solemnity had superseded is kept again. */
+    /**
+     * #1199: the Sunday of Ordinary Time that the left-out Solemnity had superseded is kept again, and its day is settled
+     * again: the national Feast created on it gives way to the Sunday.
+     */
     public function testTheSundayLeftEmptyIsKeptAgain(): void
     {
         $calendar = $this->calendar('NL', 2029, '?year_type=CIVIL');
