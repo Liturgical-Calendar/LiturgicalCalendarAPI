@@ -94,13 +94,23 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             'liturgical_event' => ['event_key' => 'StStanislaus', 'color' => ['red'], 'grade' => LitGrade::SOLEMNITY->value, 'day' => 29, 'month' => 6, 'common' => ['Proper']],
             'metadata'         => ['action' => 'createNew', 'since_year' => 2030],
         ];
+        // From 2031 St Francis Xavier (3 December, in Advent) and St John (27 December, in the Octave of Christmas) are
+        // national Solemnities on 29 June too, and so cannot be added either (#1199)
+        foreach (['StFrancisXavier' => ['white'], 'StJohnEvangelist' => ['white']] as $eventKey => $color) {
+            $calendar['litcal'][] = [
+                'liturgical_event' => ['event_key' => $eventKey, 'color' => $color, 'grade' => LitGrade::SOLEMNITY->value, 'day' => 29, 'month' => 6, 'common' => ['Proper']],
+                'metadata'         => ['action' => 'createNew', 'since_year' => 2031],
+            ];
+        }
         file_put_contents($nlFile, json_encode($calendar, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
 
         $names    = [
             'Transfiguration'    => 'Gedaanteverandering van de Heer (test)',
             'TestFeastAug6'      => 'Testfeest op 6 augustus',
             'TestAdventMemorial' => 'Testgedachtenis op 5 december',
-            'StStanislaus'       => 'H. Stanislaus (test)'
+            'StStanislaus'       => 'H. Stanislaus (test)',
+            'StFrancisXavier'    => 'H. Franciscus Xaverius (test)',
+            'StJohnEvangelist'   => 'H. Johannes (test)'
         ];
         $i18nFile = strtr(JsonData::NATIONAL_CALENDAR_I18N_FILE->path(), ['{nation}' => 'NL', '{locale}' => 'nl_NL']);
         $i18n     = json_decode((string) file_get_contents($i18nFile), true, 512, JSON_THROW_ON_ERROR);
@@ -115,7 +125,7 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             throw new \RuntimeException("No readings in {$lectionaryFile}");
         }
         $readings    = ['first_reading' => '', 'responsorial_psalm' => '', 'second_reading' => '', 'gospel_acclamation' => '', 'gospel' => ''];
-        $lectionary += ['TestFeastAug6' => $readings, 'TestAdventMemorial' => $readings, 'StStanislaus' => $readings];
+        $lectionary += ['TestFeastAug6' => $readings, 'TestAdventMemorial' => $readings, 'StStanislaus' => $readings, 'StFrancisXavier' => $readings, 'StJohnEvangelist' => $readings];
         file_put_contents($lectionaryFile, json_encode($lectionary, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
     }
 
@@ -212,6 +222,31 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         self::assertArrayNotHasKey('StStanislaus', $calendar['events'], 'kept on 11 April at the General Calendar grade');
         self::assertContains('StsPeterPaulAp', $calendar['days']['2030-06-29'] ?? []);
         self::assertSomeMessageContains($calendar['messages'], 'Stanislaus', '11 april', '29 juni');
+    }
+
+    /**
+     * #1199: the day in Advent that a refused national Solemnity leaves empty has its weekday again, as a day of Easter,
+     * Lent or Ordinary Time does.
+     */
+    public function testTheDayLeftEmptyInAdventHasItsWeekday(): void
+    {
+        // Liturgical year 2032 begins with Advent 2031
+        $calendar = $this->calendar('NL', 2032);
+        self::assertArrayNotHasKey('StFrancisXavier', $calendar['events']);
+        // The First Sunday of Advent 2031 is on 30 November, so 3 December is its Wednesday
+        self::assertSame(['AdventWeekday1Wednesday'], $calendar['days']['2031-12-03'] ?? []);
+    }
+
+    /**
+     * #1199: 27 December has no weekday of the Octave of Christmas in the Missal or the Lectionary, so the Feast of
+     * St John stays on it when the nation's Solemnity of him cannot be added.
+     */
+    public function testAFeastOfTheOctaveOfChristmasStaysWhenItsSolemnityIsRefused(): void
+    {
+        $calendar = $this->calendar('NL', 2032);
+        // 28 December 2031 is a Sunday, so the vigil Mass of the Holy Family is on the 27th too
+        self::assertContains('StJohnEvangelist', $calendar['days']['2031-12-27'] ?? []);
+        self::assertSame(LitGrade::FEAST->value, $calendar['events']['StJohnEvangelist']['grade'] ?? null);
     }
 
     /** #1155: a new national Feast on a Sunday in Ordinary Time is omitted that year. */
