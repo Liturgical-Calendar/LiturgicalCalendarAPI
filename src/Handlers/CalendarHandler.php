@@ -2267,6 +2267,29 @@ final class CalendarHandler extends AbstractHandler
      * III. 13. ***Weekdays of Christmas season from 2 Jan. until the Saturday after Epiphany***
      * @return void
      */
+    /**
+     * Adds a weekday to the calendar, unless its key is already there.
+     *
+     * The weekday builders run again once the rows of the wider regions and of the nation are applied, to give back the
+     * weekday of a day whose celebration a row lowered, moved away or left out (#1199). A weekday that a celebration had
+     * suppressed is then reinstated, so it is not reported as suppressed as well.
+     *
+     * @param string $eventKey The key of the weekday.
+     * @param LiturgicalEvent $litEvent The weekday.
+     * @return bool Whether the weekday was added.
+     */
+    private function addWeekday(string $eventKey, LiturgicalEvent $litEvent): bool
+    {
+        if (null !== $this->Cal->getLiturgicalEvent($eventKey)) {
+            return false;
+        }
+        $this->Cal->addLiturgicalEvent($eventKey, $litEvent);
+        if ($this->Cal->isSuppressed($eventKey)) {
+            $this->Cal->reinstateEvent($eventKey);
+        }
+        return true;
+    }
+
     private function calculateChristmasWeekdaysThroughEpiphany(): void
     {
         $Epiphany = $this->Cal->getLiturgicalEvent('Epiphany');
@@ -2291,7 +2314,7 @@ final class CalendarHandler extends AbstractHandler
                     LitCommon::NONE,
                     null
                 );
-                $this->Cal->addLiturgicalEvent($event_key, $litEvent);
+                $this->addWeekday($event_key, $litEvent);
             }
         }
     }
@@ -2332,7 +2355,7 @@ final class CalendarHandler extends AbstractHandler
                     LitCommon::NONE,
                     null
                 );
-                $this->Cal->addLiturgicalEvent($event_key, $litEvent);
+                $this->addWeekday($event_key, $litEvent);
             }
         }
     }
@@ -3008,8 +3031,7 @@ final class CalendarHandler extends AbstractHandler
                         . ' Month = ' . $dayOfTheMonth . ', Day of the week = ' . $weekdayAdvent->format('j')
                     );
                 }
-                if (null === $this->Cal->getLiturgicalEvent($event_key)) {
-                    $this->Cal->addLiturgicalEvent($event_key, $litEvent);
+                if ($this->addWeekday($event_key, $litEvent)) {
                     $created[] = clone $weekdayAdvent;
                 }
             }
@@ -3069,8 +3091,7 @@ final class CalendarHandler extends AbstractHandler
                     LitCommon::NONE,
                     null
                 );
-                if (null === $this->Cal->getLiturgicalEvent($event_key)) {
-                    $this->Cal->addLiturgicalEvent($event_key, $litEvent);
+                if ($this->addWeekday($event_key, $litEvent)) {
                     $created[] = clone $weekdayChristmas;
                 }
             }
@@ -3126,8 +3147,9 @@ final class CalendarHandler extends AbstractHandler
                 && false === $this->Cal->inWeekdaysLent($weekdayLent)
             ) {
                 [$event_key, $litEvent] = $this->createLentWeekday($weekdayLent, $Lent1);
-                $this->Cal->addLiturgicalEvent($event_key, $litEvent);
-                $created[] = clone $weekdayLent;
+                if ($this->addWeekday($event_key, $litEvent)) {
+                    $created[] = clone $weekdayLent;
+                }
             }
             $weekdayLentCnt++;
         }
@@ -4299,9 +4321,7 @@ final class CalendarHandler extends AbstractHandler
                     null
                 );
                 $litEvent->psalter_week = $this->Cal::psalterWeek($currentEasterWeek);
-                if (null === $this->Cal->getLiturgicalEvent($event_key)) {
-                    $this->Cal->addLiturgicalEvent($event_key, $litEvent);
-                }
+                $this->addWeekday($event_key, $litEvent);
             }
             $weekdayEasterCnt++;
         }
@@ -4375,9 +4395,7 @@ final class CalendarHandler extends AbstractHandler
                     null
                 );
                 $litEvent->psalter_week = $this->Cal::psalterWeek($currentOrdWeek);
-                if (null === $this->Cal->getLiturgicalEvent($event_key)) {
-                    $this->Cal->addLiturgicalEvent($event_key, $litEvent);
-                }
+                $this->addWeekday($event_key, $litEvent);
             }
             $ordWeekday++;
         }
@@ -4424,9 +4442,7 @@ final class CalendarHandler extends AbstractHandler
                 );
 
                 $litEvent->psalter_week = $this->Cal::psalterWeek($currentOrdWeek);
-                if (null === $this->Cal->getLiturgicalEvent($event_key)) {
-                    $this->Cal->addLiturgicalEvent($event_key, $litEvent);
-                }
+                $this->addWeekday($event_key, $litEvent);
             }
             $ordWeekday++;
         }
@@ -5718,6 +5734,9 @@ final class CalendarHandler extends AbstractHandler
      */
     private function recalculateWeekdaysAfterSettling(): void
     {
+        // The weekdays of Christmas time in January are not privileged: nothing on them is reduced
+        $this->calculateChristmasWeekdaysThroughEpiphany();
+        $this->calculateChristmasWeekdaysAfterEpiphany();
         $this->calculateWeekdaysEaster();
         $this->calculateWeekdaysOrdinaryTime();
 

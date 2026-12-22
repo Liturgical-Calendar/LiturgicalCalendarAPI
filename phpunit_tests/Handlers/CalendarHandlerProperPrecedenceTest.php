@@ -96,10 +96,11 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         ];
         // From 2031 St Francis Xavier (3 December, in Advent) and St John (27 December, in the Octave of Christmas) are
         // national Solemnities on 29 June too, and so cannot be added either (#1199)
-        foreach (['StFrancisXavier' => ['white'], 'StJohnEvangelist' => ['white']] as $eventKey => $color) {
+        // and from 2030 Sts Basil and Gregory (2 January, a weekday of Christmas time) are as well
+        foreach (['StFrancisXavier' => 2031, 'StJohnEvangelist' => 2031, 'StsBasilGreg' => 2030] as $eventKey => $sinceYear) {
             $calendar['litcal'][] = [
-                'liturgical_event' => ['event_key' => $eventKey, 'color' => $color, 'grade' => LitGrade::SOLEMNITY->value, 'day' => 29, 'month' => 6, 'common' => ['Proper']],
-                'metadata'         => ['action' => 'createNew', 'since_year' => 2031],
+                'liturgical_event' => ['event_key' => $eventKey, 'color' => ['white'], 'grade' => LitGrade::SOLEMNITY->value, 'day' => 29, 'month' => 6, 'common' => ['Proper']],
+                'metadata'         => ['action' => 'createNew', 'since_year' => $sinceYear],
             ];
         }
         file_put_contents($nlFile, json_encode($calendar, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
@@ -110,7 +111,8 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             'TestAdventMemorial' => 'Testgedachtenis op 5 december',
             'StStanislaus'       => 'H. Stanislaus (test)',
             'StFrancisXavier'    => 'H. Franciscus Xaverius (test)',
-            'StJohnEvangelist'   => 'H. Johannes (test)'
+            'StJohnEvangelist'   => 'H. Johannes (test)',
+            'StsBasilGreg'       => 'HH. Basilius en Gregorius (test)'
         ];
         $i18nFile = strtr(JsonData::NATIONAL_CALENDAR_I18N_FILE->path(), ['{nation}' => 'NL', '{locale}' => 'nl_NL']);
         $i18n     = json_decode((string) file_get_contents($i18nFile), true, 512, JSON_THROW_ON_ERROR);
@@ -125,7 +127,7 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             throw new \RuntimeException("No readings in {$lectionaryFile}");
         }
         $readings    = ['first_reading' => '', 'responsorial_psalm' => '', 'second_reading' => '', 'gospel_acclamation' => '', 'gospel' => ''];
-        $lectionary += ['TestFeastAug6' => $readings, 'TestAdventMemorial' => $readings, 'StStanislaus' => $readings, 'StFrancisXavier' => $readings, 'StJohnEvangelist' => $readings];
+        $lectionary += ['TestFeastAug6' => $readings, 'TestAdventMemorial' => $readings, 'StStanislaus' => $readings, 'StFrancisXavier' => $readings, 'StJohnEvangelist' => $readings, 'StsBasilGreg' => $readings];
         file_put_contents($lectionaryFile, json_encode($lectionary, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
     }
 
@@ -153,12 +155,12 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
     }
 
     /** @return array{days:array<string,list<string>>,events:array<string,array<string,mixed>>,messages:list<string>,suppressed:list<string>} */
-    private function calendar(string $nation, int $year): array
+    private function calendar(string $nation, int $year, string $query = ''): array
     {
         $handler = new CalendarHandler(['nation', $nation, (string) $year]);
         $handler->setAllowedReturnTypes([ReturnTypeParam::JSON]);
         $response = $handler->handle(
-            $this->requestFor('GET', "/calendar/nation/{$nation}/{$year}", ['Accept' => 'application/json'])
+            $this->requestFor('GET', "/calendar/nation/{$nation}/{$year}{$query}", ['Accept' => 'application/json'])
         );
         self::assertSame(200, $response->getStatusCode());
         $body = $this->decodeJsonBody($response);
@@ -235,6 +237,23 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         self::assertArrayNotHasKey('StFrancisXavier', $calendar['events']);
         // The First Sunday of Advent 2031 is on 30 November, so 3 December is its Wednesday
         self::assertSame(['AdventWeekday1Wednesday'], $calendar['days']['2031-12-03'] ?? []);
+    }
+
+    /** #1199: a weekday that comes back is no longer listed among the suppressed celebrations. */
+    public function testARestoredWeekdayIsNotAlsoSuppressed(): void
+    {
+        $calendar = $this->calendar('NL', 2031, '?year_type=CIVIL');
+        self::assertSame(['AdventWeekday1Wednesday'], $calendar['days']['2031-12-03'] ?? []);
+        self::assertNotContains('AdventWeekday1Wednesday', $calendar['suppressed']);
+    }
+
+    /** #1199: the weekday of Christmas time that a refused national Solemnity leaves empty in January comes back. */
+    public function testTheDayLeftEmptyInJanuaryHasItsWeekday(): void
+    {
+        $calendar = $this->calendar('NL', 2030, '?year_type=CIVIL');
+        self::assertArrayNotHasKey('StsBasilGreg', $calendar['events']);
+        self::assertSame(['ChristmasWeekdayJan2'], $calendar['days']['2030-01-02'] ?? []);
+        self::assertNotContains('ChristmasWeekdayJan2', $calendar['suppressed']);
     }
 
     /**
