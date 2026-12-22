@@ -135,6 +135,39 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             'liturgical_event' => ['event_key' => 'TestFeastJun24', 'color' => ['white'], 'grade' => LitGrade::FEAST->value, 'day' => 24, 'month' => 6, 'common' => ['Proper']],
             'metadata'         => ['action' => 'createNew', 'since_year' => 2029, 'until_year' => 2030],
         ];
+        // In 2033, when Christmas is on a Sunday, the Holy Family is on Friday 30 December; a row makes it a national
+        // Solemnity on 29 June, where it cannot be added, and a later one creates an obligatory memorial on 30 December
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'HolyFamily', 'color' => ['white'], 'grade' => LitGrade::SOLEMNITY->value, 'day' => 29, 'month' => 6, 'common' => ['Proper']],
+            'metadata'         => ['action' => 'createNew', 'since_year' => 2033, 'until_year' => 2034],
+        ];
+        // In 2030, when Christmas is on a Wednesday, the Holy Family is on Sunday 29 December, which has nothing to give
+        // back if it is left out
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'HolyFamily', 'color' => ['white'], 'grade' => LitGrade::SOLEMNITY->value, 'day' => 29, 'month' => 6, 'common' => ['Proper']],
+            'metadata'         => ['action' => 'createNew', 'since_year' => 2030, 'until_year' => 2031],
+        ];
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'TestOptionalMemorialDec30', 'color' => ['white'], 'grade' => LitGrade::MEMORIAL_OPT->value, 'day' => 30, 'month' => 12, 'common' => ['Proper']],
+            'metadata'         => ['action' => 'createNew', 'since_year' => 2033, 'until_year' => 2034],
+        ];
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'TestMemorialDec30', 'color' => ['white'], 'grade' => LitGrade::MEMORIAL->value, 'day' => 30, 'month' => 12, 'common' => ['Proper']],
+            'metadata'         => ['action' => 'createNew', 'since_year' => 2033, 'until_year' => 2034],
+        ];
+        // In 2039, also with Christmas on a Sunday, the same, but the obligatory memorial is created before the optional one
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'HolyFamily', 'color' => ['white'], 'grade' => LitGrade::SOLEMNITY->value, 'day' => 29, 'month' => 6, 'common' => ['Proper']],
+            'metadata'         => ['action' => 'createNew', 'since_year' => 2039, 'until_year' => 2040],
+        ];
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'TestMemorialDec30', 'color' => ['white'], 'grade' => LitGrade::MEMORIAL->value, 'day' => 30, 'month' => 12, 'common' => ['Proper']],
+            'metadata'         => ['action' => 'createNew', 'since_year' => 2039, 'until_year' => 2040],
+        ];
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'TestOptionalMemorialDec30', 'color' => ['white'], 'grade' => LitGrade::MEMORIAL_OPT->value, 'day' => 30, 'month' => 12, 'common' => ['Proper']],
+            'metadata'         => ['action' => 'createNew', 'since_year' => 2039, 'until_year' => 2040],
+        ];
         file_put_contents($nlFile, json_encode($calendar, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
 
         $names    = [
@@ -149,7 +182,10 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             'StJohnEvangelist'          => 'H. Johannes (test)',
             'StsBasilGreg'              => 'HH. Basilius en Gregorius (test)',
             'NativityJohnBaptist'       => 'Geboorte van de H. Johannes de Doper (test)',
-            'TestFeastJun24'            => 'Testfeest op 24 juni'
+            'TestFeastJun24'            => 'Testfeest op 24 juni',
+            'HolyFamily'                => 'De Heilige Familie (test)',
+            'TestMemorialDec30'         => 'Testgedachtenis op 30 december',
+            'TestOptionalMemorialDec30' => 'Facultatieve testgedachtenis op 30 december'
         ];
         $i18nFile = strtr(JsonData::NATIONAL_CALENDAR_I18N_FILE->path(), ['{nation}' => 'NL', '{locale}' => 'nl_NL']);
         $i18n     = json_decode((string) file_get_contents($i18nFile), true, 512, JSON_THROW_ON_ERROR);
@@ -164,7 +200,7 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             throw new \RuntimeException("No readings in {$lectionaryFile}");
         }
         $readings    = ['first_reading' => '', 'responsorial_psalm' => '', 'second_reading' => '', 'gospel_acclamation' => '', 'gospel' => ''];
-        $lectionary += ['TestFeastAug6' => $readings, 'TestAdventMemorial' => $readings, 'StStanislaus' => $readings, 'StFrancisXavier' => $readings, 'StJohnEvangelist' => $readings, 'StsBasilGreg' => $readings, 'NativityJohnBaptist' => $readings, 'TestFeastJun24' => $readings];
+        $lectionary += ['TestFeastAug6' => $readings, 'TestAdventMemorial' => $readings, 'StStanislaus' => $readings, 'StFrancisXavier' => $readings, 'StJohnEvangelist' => $readings, 'StsBasilGreg' => $readings, 'NativityJohnBaptist' => $readings, 'TestFeastJun24' => $readings, 'HolyFamily' => $readings, 'TestMemorialDec30' => $readings, 'TestOptionalMemorialDec30' => $readings];
         $lectionary += ['TestSolemnityA' => $readings, 'TestSolemnityB' => $readings, 'TestOptionalMemorialFeb22' => $readings];
         file_put_contents($lectionaryFile, json_encode($lectionary, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
     }
@@ -332,12 +368,61 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         self::assertNoMessageContains($calendar['messages'], 'Twaalfde zondag door het jaar', 'wordt vervangen');
     }
 
+    /**
+     * #1199: a privileged weekday given back is given back beneath the obligatory memorial that a later row created on
+     * its day, and the memorial is reduced to a Commemoration, as when the weekday had been there all along.
+     */
+    public function testAPrivilegedWeekdayComesBackBeneathAMemorial(): void
+    {
+        $calendar = $this->calendar('NL', 2033, '?year_type=CIVIL');
+        self::assertArrayNotHasKey('HolyFamily', $calendar['events']);
+        $day = $calendar['days']['2033-12-30'] ?? [];
+        self::assertContains('ChristmasWeekdayDec30', $day);
+        self::assertContains('TestMemorialDec30', $day);
+        self::assertSame(LitGrade::COMMEMORATION->value, $calendar['events']['TestMemorialDec30']['grade'] ?? null);
+        // An optional memorial created on that day before it is not lost to the obligatory one: both are Commemorations
+        self::assertContains('TestOptionalMemorialDec30', $day);
+        self::assertSame(LitGrade::COMMEMORATION->value, $calendar['events']['TestOptionalMemorialDec30']['grade'] ?? null);
+    }
+
+    /**
+     * #1199: on a privileged weekday an optional memorial is not refused because of an obligatory one created before it,
+     * when the weekday comes back only after both rows: both are Commemorations there.
+     */
+    public function testAPrivilegedWeekdayComesBackBeneathMemorialsInEitherOrder(): void
+    {
+        $calendar = $this->calendar('NL', 2039, '?year_type=CIVIL');
+        self::assertArrayNotHasKey('HolyFamily', $calendar['events']);
+        $day = $calendar['days']['2039-12-30'] ?? [];
+        self::assertContains('ChristmasWeekdayDec30', $day);
+        self::assertContains('TestMemorialDec30', $day);
+        self::assertContains('TestOptionalMemorialDec30', $day);
+        self::assertSame(LitGrade::COMMEMORATION->value, $calendar['events']['TestMemorialDec30']['grade'] ?? null);
+        self::assertSame(LitGrade::COMMEMORATION->value, $calendar['events']['TestOptionalMemorialDec30']['grade'] ?? null);
+    }
+
     /** #1199: a weekday that comes back is no longer listed among the suppressed celebrations. */
     public function testARestoredWeekdayIsNotAlsoSuppressed(): void
     {
         $calendar = $this->calendar('NL', 2031, '?year_type=CIVIL');
         self::assertSame(['AdventWeekday1Wednesday'], $calendar['days']['2031-12-03'] ?? []);
         self::assertNotContains('AdventWeekday1Wednesday', $calendar['suppressed']);
+    }
+
+    /** #1199: the notice that a memorial superseded a weekday is withdrawn when the weekday comes back. */
+    public function testARestoredWeekdayIsNoLongerSaidToBeSuperseded(): void
+    {
+        $calendar = $this->calendar('NL', 2031, '?year_type=CIVIL');
+        $weekday  = $calendar['events']['AdventWeekday1Wednesday']['name'] ?? null;
+        self::assertIsString($weekday);
+        self::assertNoMessageContains($calendar['messages'], strip_tags($weekday), 'Xaverius');
+    }
+
+    /** #1199: a celebration on a Sunday of Christmas time stays when its row is refused: the Sunday has nothing to give back. */
+    public function testACelebrationOnASundayOfChristmasTimeStaysWhenItsSolemnityIsRefused(): void
+    {
+        $calendar = $this->calendar('NL', 2030, '?year_type=CIVIL');
+        self::assertSame(['HolyFamily'], $calendar['days']['2030-12-29'] ?? []);
     }
 
     /** #1199: the weekday of Christmas time that a refused national Solemnity leaves empty in January comes back. */

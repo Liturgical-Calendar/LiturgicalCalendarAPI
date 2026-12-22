@@ -138,7 +138,7 @@ final class ColorEnumParityTest extends TestCase
 
         $enums = [];
         self::collectColorOptionEnums($decoded, $enums);
-        self::assertNotEmpty($enums, 'openapi.json: no Color.properties.option.enum found');
+        self::assertNotEmpty($enums, 'openapi.json: no Color.properties.Option.items.x-xml-text.enum found');
 
         foreach ($enums as $enum) {
             self::assertSame(
@@ -230,7 +230,8 @@ final class ColorEnumParityTest extends TestCase
     }
 
     /**
-     * Recursively collect every `Color.properties.option.enum` array, so the test
+     * Recursively collect every `Color.properties.Option.items.x-xml-text.enum` array (the colours of the XML response,
+     * generated from the XSD by scripts/generate-openapi-xml.php), so the test
      * keeps working if the OpenAPI document grows further copies of the schema.
      *
      * @param array<int|string,mixed> $node
@@ -239,11 +240,13 @@ final class ColorEnumParityTest extends TestCase
     private static function collectColorOptionEnums(array $node, array &$found): void
     {
         foreach ($node as $key => $value) {
+            // Every copy must yield its enum, whatever its shape: an empty placeholder for one that does not fails the comparison
+            if ($key === 'Color') {
+                $enum    = is_array($value) ? ( $value['properties']['Option']['items']['x-xml-text']['enum'] ?? null ) : null;
+                $found[] = is_array($enum) ? $enum : [];
+            }
             if (!is_array($value)) {
                 continue;
-            }
-            if ($key === 'Color' && isset($value['properties']['option']['enum']) && is_array($value['properties']['option']['enum'])) {
-                $found[] = $value['properties']['option']['enum'];
             }
             self::collectColorOptionEnums($value, $found);
         }

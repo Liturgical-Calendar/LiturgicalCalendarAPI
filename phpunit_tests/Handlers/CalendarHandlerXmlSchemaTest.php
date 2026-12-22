@@ -7,7 +7,6 @@ namespace LiturgicalCalendar\Tests\Handlers;
 use LiturgicalCalendar\Api\Enum\Rite;
 use LiturgicalCalendar\Api\Handlers\CalendarHandler;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
-use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEvent;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -67,12 +66,6 @@ final class CalendarHandlerXmlSchemaTest extends AbstractHandlerTestCase
         $xsd = dirname(__DIR__, 2) . '/jsondata/schemas/LiturgicalCalendar.xsd';
         self::assertFileExists($xsd, 'XSD not found: ' . $xsd);
 
-        // EventIdx is an xs:unsignedShort, and LiturgicalEvent::$internal_index (its source) is a process-lifetime
-        // static counter: reset it so the assertion does not depend on how many calendars earlier tests built
-        // (see CalendarHandlerAmbrosianResponseSchemaTest::handle())
-        $index = new \ReflectionProperty(LiturgicalEvent::class, 'internal_index');
-        $index->setValue(null, 0);
-
         $handler = new CalendarHandler($pathParts, $rite);
         $handler->setAllowedReturnTypes([
             ReturnTypeParam::JSON,
@@ -103,6 +96,44 @@ final class CalendarHandlerXmlSchemaTest extends AbstractHandlerTestCase
                 $valid,
                 $uri . ' XML does not validate against LiturgicalCalendar.xsd:' . PHP_EOL . self::formatLibxmlErrors()
             );
+        } finally {
+            libxml_clear_errors();
+            libxml_use_internal_errors($previous);
+        }
+    }
+
+    /**
+     * The request headers echoed in Metadata follow the XSD's sequence and spelling, whatever order and case the request
+     * gave them in: HTTP/2 lowercases every header name, and an element <accept> is not the <Accept> the XSD declares.
+     */
+    public function testEchoedRequestHeadersValidateInAnyOrderAndCase(): void
+    {
+        $xsd     = dirname(__DIR__, 2) . '/jsondata/schemas/LiturgicalCalendar.xsd';
+        $handler = new CalendarHandler([], Rite::ROMAN);
+        $handler->setAllowedReturnTypes([ReturnTypeParam::XML]);
+        // Built directly: requestFor() adds its own Accept, which a lowercase accept would join
+        $response = $handler->handle(new \Nyholm\Psr7\ServerRequest('GET', '/calendar', [
+            'x-requested-with' => 'XMLHttpRequest',
+            'accept'           => 'application/xml',
+            'origin'           => 'https://example.org',
+            'accept-language'  => 'en',
+        ]));
+        self::assertSame(200, $response->getStatusCode(), (string) $response->getBody());
+
+        $previous = libxml_use_internal_errors(true);
+        libxml_clear_errors();
+        try {
+            $dom = new \DOMDocument();
+            self::assertTrue($dom->loadXML((string) $response->getBody()), self::formatLibxmlErrors());
+            libxml_clear_errors();
+            self::assertTrue($dom->schemaValidate($xsd), 'XML does not validate against LiturgicalCalendar.xsd:' . PHP_EOL . self::formatLibxmlErrors());
+            $names = [];
+            foreach ($dom->getElementsByTagName('RequestHeaders')->item(0)?->childNodes ?? [] as $child) {
+                if ($child instanceof \DOMElement) {
+                    $names[] = $child->localName;
+                }
+            }
+            self::assertSame(['Accept-Language', 'Accept', 'Origin', 'X-Requested-With'], $names);
         } finally {
             libxml_clear_errors();
             libxml_use_internal_errors($previous);
