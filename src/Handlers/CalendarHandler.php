@@ -5019,6 +5019,7 @@ final class CalendarHandler extends AbstractHandler
                 // A Solemnity that meets a Sunday or a Solemnity is either transferred to a free day, or not added
                 if (false === $this->transferImpededProperSolemnity($liturgicalEvent)) {
                     $this->reportLiturgicalEventNotAdded($liturgicalEvent, $dateStr);
+                    $this->leaveOutTheEarlierDay($liturgicalEvent, $dateStr);
                     return;
                 }
                 // The day it is transferred to is settled like any other day a row touches, and named in its messages
@@ -5041,6 +5042,7 @@ final class CalendarHandler extends AbstractHandler
                 // not added, and the message about the coincidence does not say which of the two was left out
                 if ($grade !== LitGrade::MEMORIAL) {
                     $this->reportLiturgicalEventNotAdded($liturgicalEvent, $dateStr);
+                    $this->leaveOutTheEarlierDay($liturgicalEvent, $dateStr);
                     return;
                 }
             }
@@ -5190,6 +5192,40 @@ final class CalendarHandler extends AbstractHandler
             $dateStr,
             $this->CalendarParams->Year
         ));
+    }
+
+    /**
+     * When a row's celebration cannot be added, the celebration of the same saint that the calendar already has on another
+     * day is left out too (#1199). The row moved the saint to its own day: St Stanislaus is a Memorial on 11 April in the
+     * General Roman Calendar and a Solemnity on 8 May in Poland, so a year in which Poland cannot keep 8 May does not
+     * bring back 11 April. The day is named in a message, dated on that day.
+     *
+     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent the celebration that was not added
+     * @param string $dateStr the day of the row, as it is shown in the messages about it
+     */
+    private function leaveOutTheEarlierDay(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent, string $dateStr): void
+    {
+        $earlier = $this->Cal->getLiturgicalEvent($liturgicalEvent->event_key);
+        // DateTime objects cannot use strict comparison
+        if (null === $earlier || $earlier->date == $liturgicalEvent->date) {
+            return;
+        }
+        $this->addDatedMessage($earlier->date, null, sprintf(
+            /**translators:
+             * 1. Grade or rank of the liturgical event where it was
+             * 2. Name of the liturgical event
+             * 3. The day it was on
+             * 4. Requested calendar year
+             * 5. The day this calendar celebrates it on, where it could not be added that year
+             */
+            _('The %1$s \'%2$s\' is not kept on %3$s in the year %4$d either, because this calendar celebrates it on %5$s.'),
+            $earlier->grade->i18n($this->CalendarParams->Locale, false),
+            $earlier->name,
+            $this->localeDateFormatter->formatLocalizedDate($earlier->date),
+            $this->CalendarParams->Year,
+            $dateStr
+        ));
+        $this->Cal->removeLiturgicalEvent($liturgicalEvent->event_key);
     }
 
     /**

@@ -88,12 +88,19 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             'liturgical_event' => ['event_key' => 'TestAdventMemorial', 'color' => ['white'], 'grade' => LitGrade::MEMORIAL->value, 'day' => 5, 'month' => 12, 'common' => ['Proper']],
             'metadata'         => ['action' => 'createNew', 'since_year' => 2029],
         ];
+        // From 2030 St Stanislaus, a Memorial on 11 April in the General Roman Calendar, is a national Solemnity on 29 June,
+        // where it always meets the Solemnity of Sts Peter and Paul and cannot be added (#1199)
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'StStanislaus', 'color' => ['red'], 'grade' => LitGrade::SOLEMNITY->value, 'day' => 29, 'month' => 6, 'common' => ['Proper']],
+            'metadata'         => ['action' => 'createNew', 'since_year' => 2030],
+        ];
         file_put_contents($nlFile, json_encode($calendar, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
 
         $names    = [
             'Transfiguration'    => 'Gedaanteverandering van de Heer (test)',
             'TestFeastAug6'      => 'Testfeest op 6 augustus',
-            'TestAdventMemorial' => 'Testgedachtenis op 5 december'
+            'TestAdventMemorial' => 'Testgedachtenis op 5 december',
+            'StStanislaus'       => 'H. Stanislaus (test)'
         ];
         $i18nFile = strtr(JsonData::NATIONAL_CALENDAR_I18N_FILE->path(), ['{nation}' => 'NL', '{locale}' => 'nl_NL']);
         $i18n     = json_decode((string) file_get_contents($i18nFile), true, 512, JSON_THROW_ON_ERROR);
@@ -108,7 +115,7 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             throw new \RuntimeException("No readings in {$lectionaryFile}");
         }
         $readings    = ['first_reading' => '', 'responsorial_psalm' => '', 'second_reading' => '', 'gospel_acclamation' => '', 'gospel' => ''];
-        $lectionary += ['TestFeastAug6' => $readings, 'TestAdventMemorial' => $readings];
+        $lectionary += ['TestFeastAug6' => $readings, 'TestAdventMemorial' => $readings, 'StStanislaus' => $readings];
         file_put_contents($lectionaryFile, json_encode($lectionary, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
     }
 
@@ -193,6 +200,18 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
                 'Unexpected message: ' . $plain
             );
         }
+    }
+
+    /**
+     * #1199: a national Solemnity that cannot be added does not leave the saint on the General Roman Calendar's day. The
+     * nation moved the celebration to its own day, so the General Calendar's day does not come back.
+     */
+    public function testARefusedNationalSolemnityDoesNotLeaveTheGeneralCalendarDay(): void
+    {
+        $calendar = $this->calendar('NL', 2030);
+        self::assertArrayNotHasKey('StStanislaus', $calendar['events'], 'kept on 11 April at the General Calendar grade');
+        self::assertContains('StsPeterPaulAp', $calendar['days']['2030-06-29'] ?? []);
+        self::assertSomeMessageContains($calendar['messages'], 'Stanislaus', '11 april', '29 juni');
     }
 
     /** #1155: a new national Feast on a Sunday in Ordinary Time is omitted that year. */
@@ -395,7 +414,7 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         self::assertContains('AdventWeekdayDec21', $calendar['days']['2024-12-21']);
     }
 
-    /** #1155: "has been added" is said only of a celebration that was really added. */
+    /** #1155: "has been added" is said only of a celebration that is in the calendar. */
     public function testAFeastRefusedForACoincidenceIsNotSaidToHaveBeenAdded(): void
     {
         $calendar = $this->calendar('NL', 2027);
@@ -406,8 +425,12 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             $calendar['messages'],
             static fn (string $message): bool => str_contains($message, 'Brandsma') && str_contains($message, 'is toegevoegd op') && str_contains($message, '2027')
         );
-        self::assertCount(1, $added, 'Only the memorial of 27 July is added: ' . implode(' | ', $added));
+        // The row that moves Titus Brandsma to 8 July cannot be applied, and his memorial of 27 July is not kept either
+        // (#1199): no message says he has been added
+        self::assertSame([], array_values($added));
+        self::assertArrayNotHasKey('Brandsma', $calendar['events']);
         self::assertSomeMessageContains($calendar['messages'], 'Brandsma', 'is niet toegevoegd aan de kalender op 8 juli');
+        self::assertSomeMessageContains($calendar['messages'], 'Brandsma', '27 juli', '8 juli');
     }
 
     /** Rule 2 (#1155): a national Solemnity on a Sunday in Ordinary Time replaces the Sunday. */
