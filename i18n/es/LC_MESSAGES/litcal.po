@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-22 23:08+0000\n"
-"PO-Revision-Date: 2026-12-22 23:27+0000\n"
+"PO-Revision-Date: 2026-12-22 23:32+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Spanish <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/es/>\n"
@@ -1479,13 +1479,13 @@ msgstr ""
 #.  5. The day this calendar celebrates it on, where it could not be added that year
 #.
 #: src/Handlers/CalendarHandler.php:5396
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "The %1$s '%2$s' is not kept on %3$s in the year %4$d either, because this "
 "calendar celebrates it on %5$s."
 msgstr ""
-"En el año %3$d se omite la celebración de '%2$s' (%1$s), porque coincide con "
-"'%5$s' (%4$s)."
+"En el año %4$d, la celebración de '%2$s' (%1$s) tampoco se mantiene el %3$s, "
+"porque este calendario la celebra el %5$s."
 
 #. translators:
 #.  1. Liturgical grade
