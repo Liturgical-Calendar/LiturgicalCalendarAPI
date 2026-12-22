@@ -14,6 +14,7 @@ points elsewhere.
 | `patron_grades.py` | fragments if present, else the register   | the same files, with unprinted patron grades nulled (B4) |
 | `patron_dates.py`  | fragments if present, else the register   | the same files, with unprinted patron month/day nulled   |
 | `issue_tokens.py`  | fragments if present, else the register   | the same files, with `source.issue` set from the pdf     |
+| `wiki.py`          | the register, calendars, `country_names`  | `scripts/notitiae/out/wiki/*.md`, the wiki checklist     |
 
 Run from `scripts/`, as a module (a bare `python3 notitiae/locate.py` fails on the
 package-relative imports): `python3 -m notitiae.locate`, `python3 -m notitiae.gate`,
@@ -21,6 +22,13 @@ package-relative imports): `python3 -m notitiae.locate`, `python3 -m notitiae.ga
 `python3 -m unittest discover -s notitiae/tests -t .`.
 
 `worklist.json` and `out/` are build products and are gitignored.
+
+`wiki.py` renders the register as the wiki's *Decrees and responsa ad dubia* checklist: `Decrees-and-responsa.md` holds
+the acts on calendars the API has, marked ✅ (`api.status` is `applied`) or ⬜, and one sub-page per country
+(`Decrees-and-responsa-<ISO>.md`), one for religious institutes and one for acts that name no country hold the rest,
+marked ➖. A page left over from an earlier run is removed. Country names come from `country_names.json`, generated once
+from ICU's English region names; add a nation there when the register gains one. The pages are published by copying them
+into the wiki repository: they are never edited there.
 
 `merge.py` canonicalises every id before folding (`normalise_id`: protocol-less ids gain the issue
 token, a bare `N.` token is dropped) and refuses — with both citations named — to fold two entries that

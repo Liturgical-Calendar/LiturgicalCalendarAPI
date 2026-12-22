@@ -1,9 +1,12 @@
 import json
+import tempfile
 import unittest
 from pathlib import Path
 
 import notitiae
 from notitiae.issues import REGISTER
+from notitiae.tests.test_merge import entry
+from notitiae.wiki import MAIN_PAGE, line, mark, render_wiki, write_pages
 
 COUNTRY_NAMES = Path(notitiae.__file__).with_name("country_names.json")
 
@@ -17,6 +20,102 @@ class CountryNamesTest(unittest.TestCase):
         for code, name in names.items():
             self.assertIsInstance(name, str, code)
             self.assertTrue(name.strip(), code)
+
+
+
+def implemented(e):
+    e["api"]["calendar_implemented"] = True
+    return e
+
+
+class RenderWikiTest(unittest.TestCase):
+    def test_marks(self):
+        applied = implemented(entry("N1", "P 1", "1976-01-01"))
+        applied["api"]["status"] = "applied"
+        self.assertEqual(mark(applied), "✅")
+        self.assertEqual(mark(implemented(entry("N2", "P 2", "1976-01-01"))), "⬜")
+        self.assertEqual(mark(entry("N3", "P 3", "1976-01-01")), "➖")
+        outside = entry("N4", "P 4", "1976-01-01")
+        outside["api"]["status"] = "applied"
+        self.assertEqual(mark(outside), "✅")
+
+    def test_line_layout(self):
+        e = entry("N1976-1-76", "CD 1/76", "1976-01-01")
+        e["needs_review"] = True
+        e["api"].update(status="applied", applied_in="decrees.json")
+        self.assertEqual(
+            line(e),
+            "- ✅ 1976-01-01 · CD 1/76 · s ([Notitiae 1976 p. ?](https://x/y.pdf#page=5))"
+            " — followed in decrees.json ⚠ summary not yet checked against the source",
+        )
+
+    def test_main_page_holds_implemented_and_index(self):
+        g = implemented(entry("N-GEN", "P 1", "1970-01-01", level="general", nation=None))
+        it = entry("N-IT", "P 2", "1971-01-01", nation="IT")
+        pages = render_wiki([g, it], {}, {"IT": "Italy"})
+        main = pages[MAIN_PAGE]
+        self.assertIn("## General Roman Calendar", main)
+        self.assertNotIn("N-IT", main)
+        self.assertNotIn("1971-01-01", main)
+        row = next(l for l in main.splitlines() if "[Italy](Decrees-and-responsa-IT)" in l)
+        self.assertEqual([c.strip() for c in row.strip().strip("|").split("|")][1], "1")
+        self.assertIn("Decrees-and-responsa-IT.md", pages)
+
+    def test_country_page_sections(self):
+        nat = entry("N-NAT", "P 1", "1970-01-01", nation="IT")
+        dio = entry("N-DIO", "P 2", "1970-01-01", level="diocesan", nation="IT")
+        dio["target"]["diocese"] = "Adriensis"
+        oth = entry("N-OTH", "P 3", "1970-01-01", level="other", nation="IT")
+        page = render_wiki([oth, dio, nat], {}, {"IT": "Italy"})["Decrees-and-responsa-IT.md"]
+        self.assertTrue(page.startswith("<!-- markdownlint-disable MD013"))
+        self.assertIn("# Italy", page)
+        a = page.index("## National calendar")
+        b = page.index("## Adriensis")
+        c = page.index("## Towns, parishes and shrines")
+        self.assertLess(a, b)
+        self.assertLess(b, c)
+
+    def test_unimplemented_diocese_of_implemented_nation_goes_to_country_page(self):
+        us = implemented(entry("N-USN", "P 1", "1970-01-01", nation="US"))
+        dio = entry("N-USD", "P 2", "1972-02-02", level="diocesan", nation="US")
+        pages = render_wiki([us, dio], {}, {"US": "United States"})
+        self.assertIn("1972-02-02", pages["Decrees-and-responsa-US.md"])
+        self.assertNotIn("1972-02-02", pages[MAIN_PAGE])
+
+    def test_religious_act_naming_a_country(self):
+        e = entry("N-SJ", "P 1", "1973-03-03", level="religious", nation="IT")
+        e["target"]["institute"] = "Societas Iesu"
+        pages = render_wiki([e], {}, {"IT": "Italy"})
+        page = pages["Decrees-and-responsa-religious-institutes.md"]
+        self.assertIn("## Societas Iesu", page)
+        self.assertIn("1973-03-03", page)
+        self.assertNotIn("Decrees-and-responsa-IT.md", pages)
+
+    def test_no_country_page(self):
+        e = entry("N-X", "P 1", "1974-04-04", level="other", nation=None)
+        self.assertIn("1974-04-04", render_wiki([e], {}, {})["Decrees-and-responsa-other.md"])
+
+    def test_unknown_country_code(self):
+        e = entry("N-ZZ", "P 1", "1975-05-05", nation="ZZ")
+        page = render_wiki([e], {}, {})["Decrees-and-responsa-ZZ.md"]
+        self.assertIn("# ZZ", page)
+
+    def test_undated_sorted_last(self):
+        undated = entry("N-A", "P 1", None, nation="IT")
+        dated = entry("N-B", "P 2", "1980-01-01", nation="IT")
+        page = render_wiki([undated, dated], {}, {"IT": "Italy"})["Decrees-and-responsa-IT.md"]
+        self.assertIn("????-??-??", page)
+        self.assertLess(page.index("1980-01-01"), page.index("????-??-??"))
+
+    def test_write_pages_removes_stale_pages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            (out / "Decrees-and-responsa-FR.md").write_text("old", encoding="utf-8")
+            (out / "unrelated.txt").write_text("keep", encoding="utf-8")
+            write_pages({MAIN_PAGE: "x"}, out)
+            self.assertFalse((out / "Decrees-and-responsa-FR.md").exists())
+            self.assertTrue((out / "unrelated.txt").exists())
+            self.assertEqual((out / MAIN_PAGE).read_text(encoding="utf-8").strip(), "x")
 
 
 if __name__ == "__main__":
