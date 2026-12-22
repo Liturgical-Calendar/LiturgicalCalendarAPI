@@ -65,8 +65,13 @@ final class CalendarLiturgicalYearMessagesTest extends AbstractHandlerTestCase
      */
     public function testTheTransferOfStsPeterAndPaulIsCroppedWithItsDay(): void
     {
-        $messages = $this->messages('/calendar/2058?year_type=LITURGICAL', ['2058']);
-        self::assertSame([], array_values(array_filter(self::about($messages, 'Paul'), static fn (string $m): bool => str_contains($m, '2057'))));
+        $transfer = static fn (array $messages): array => array_values(array_filter(
+            self::about($messages, 'Paul'),
+            static fn (string $m): bool => str_contains($m, 'has been transferred to') && str_contains($m, '2057')
+        ));
+        // Liturgical year 2057 ends on 1 December 2057, so it keeps the notice
+        self::assertCount(1, $transfer($this->messages('/calendar/2057?year_type=LITURGICAL', ['2057'])));
+        self::assertSame([], $transfer($this->messages('/calendar/2058?year_type=LITURGICAL', ['2058'])));
     }
 
     public function testANationalCalendarKeepsOnlyTheMessagesAboutItsOwnDays(): void
