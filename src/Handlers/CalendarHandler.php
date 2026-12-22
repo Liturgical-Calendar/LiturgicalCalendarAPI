@@ -7821,6 +7821,10 @@ final class CalendarHandler extends AbstractHandler
 
         $this->validateMinMaxYear();
 
+        // event_idx numbers the events of this calendar from 0, however many calendars this process built before (#1197).
+        // A group member calendar is built through here too; the group restores its own checkpoint afterwards.
+        LiturgicalEvent::restoreIndex(0);
+
         $this->prepareL10N();
 
         $this->loadDiocesanGroupMembers();

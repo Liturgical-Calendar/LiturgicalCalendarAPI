@@ -7,7 +7,6 @@ namespace LiturgicalCalendar\Tests\Handlers;
 use LiturgicalCalendar\Api\Enum\Rite;
 use LiturgicalCalendar\Api\Handlers\CalendarHandler;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
-use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEvent;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -66,12 +65,6 @@ final class CalendarHandlerXmlSchemaTest extends AbstractHandlerTestCase
     {
         $xsd = dirname(__DIR__, 2) . '/jsondata/schemas/LiturgicalCalendar.xsd';
         self::assertFileExists($xsd, 'XSD not found: ' . $xsd);
-
-        // EventIdx is an xs:unsignedShort, and LiturgicalEvent::$internal_index (its source) is a process-lifetime
-        // static counter: reset it so the assertion does not depend on how many calendars earlier tests built
-        // (see CalendarHandlerAmbrosianResponseSchemaTest::handle())
-        $index = new \ReflectionProperty(LiturgicalEvent::class, 'internal_index');
-        $index->setValue(null, 0);
 
         $handler = new CalendarHandler($pathParts, $rite);
         $handler->setAllowedReturnTypes([

@@ -11,7 +11,6 @@ use LiturgicalCalendar\Api\Handlers\CalendarHandler;
 use LiturgicalCalendar\Api\Handlers\EventsHandler;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
 use LiturgicalCalendar\Api\Http\Logs\LoggerFactory;
-use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEvent;
 use LiturgicalCalendar\Api\Router;
 use LiturgicalCalendar\Tests\Support\ShadowProjectRootTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -276,8 +275,6 @@ final class CalendarRelativeDateTest extends AbstractHandlerTestCase
 
     public function testTheCalendarValidatesAgainstTheOutputSchema(): void
     {
-        // event_idx counts events over the whole process, and the schema caps it at 2000.
-        ( new \ReflectionProperty(LiturgicalEvent::class, 'internal_index') )->setValue(null, 0);
         Schema::import(LitSchema::LITCAL->path())->in($this->calendar('HR', 2027)['body']);
         $this->addToAssertionCount(1);
     }

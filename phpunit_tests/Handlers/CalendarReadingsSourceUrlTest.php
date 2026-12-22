@@ -8,7 +8,6 @@ use LiturgicalCalendar\Api\Enum\LitSchema;
 use LiturgicalCalendar\Api\Enum\Rite;
 use LiturgicalCalendar\Api\Handlers\CalendarHandler;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
-use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEvent;
 use Swaggest\JsonSchema\Schema;
 
 /**
@@ -22,9 +21,6 @@ final class CalendarReadingsSourceUrlTest extends AbstractHandlerTestCase
      */
     private function body(array $pathParts, string $uri, Rite $rite = Rite::ROMAN): \stdClass
     {
-        // event_idx is a process-lifetime counter that LitCal.json caps; see CalendarHandlerAmbrosianResponseSchemaTest.
-        ( new \ReflectionProperty(LiturgicalEvent::class, 'internal_index') )->setValue(null, 0);
-
         $handler = new CalendarHandler($pathParts, $rite);
         $handler->setAllowedReturnTypes([ReturnTypeParam::JSON]);
         $response = $handler->handle($this->requestFor('GET', $uri, ['Accept' => 'application/json']));

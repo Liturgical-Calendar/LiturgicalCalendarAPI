@@ -302,12 +302,6 @@ final class CalendarHandlerAmbrosianDiocesanTest extends AbstractHandlerTestCase
      */
     private function handleFullRequest(array $pathParts, string $uri): \Psr\Http\Message\ResponseInterface
     {
-        // See CalendarHandlerAmbrosianResponseSchemaTest::handle() docblock: LiturgicalEvent's
-        // process-lifetime internal_index counter must be reset so event_idx assertions don't
-        // depend on how many other tests ran earlier in the same PHPUnit process.
-        $prop = new \ReflectionProperty(LiturgicalEvent::class, 'internal_index');
-        $prop->setValue(null, 0);
-
         $handler = new CalendarHandler($pathParts, Rite::AMBROSIAN);
         $handler->setAllowedReturnTypes([ReturnTypeParam::JSON]);
         return $handler->handle($this->requestFor('GET', $uri, ['Accept' => 'application/json']));
