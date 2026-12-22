@@ -9,10 +9,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-22 16:13+0000\n"
-"PO-Revision-Date: 2026-12-21 17:22+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"PO-Revision-Date: 2026-12-22 16:51+0000\n"
+"Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Dutch <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/nl/>\n"
 "Language: nl\n"
@@ -196,72 +196,72 @@ msgstr "Voor heilige vrouwen"
 #. translators: introduces the texts of a Mass: copy the wording of the Roman Missal in your language
 #: src/Enum/LitCommon.php:199
 msgid "From the Common of the Dedication of a Church"
-msgstr "Gemeenschappelijke voor de Kerkwijding"
+msgstr "Uit de gemeenschappelijke teksten voor de kerkwijding"
 
 #. translators: introduces the texts of a Mass: copy the wording of the Roman Missal in your language
 #: src/Enum/LitCommon.php:201
 msgid "From the Common of the Blessed Virgin Mary"
-msgstr "Gemeenschappelijke voor de H. Maagd Maria"
+msgstr "Uit de gemeenschappelijke teksten voor de heilige Maagd Maria"
 
 #. translators: introduces the texts of a Mass: copy the wording of the Roman Missal in your language
 #: src/Enum/LitCommon.php:203
 msgid "From the Common of Martyrs"
-msgstr "Gemeenschappelijke voor Martelaren"
+msgstr "Uit de gemeenschappelijke teksten voor martelaren"
 
 #. translators: introduces the texts of a Mass: copy the wording of the Roman Missal in your language
 #: src/Enum/LitCommon.php:205
 msgid "From the Common of Pastors"
-msgstr "Gemeenschappelijke voor Herders"
+msgstr "Uit de gemeenschappelijke teksten voor herders"
 
 #. translators: introduces the texts of a Mass: copy the wording of the Roman Missal in your language
 #: src/Enum/LitCommon.php:207
 msgid "From the Common of Doctors of the Church"
-msgstr "Gemeenschappelijke voor Kerkleraren"
+msgstr "Uit de gemeenschappelijke teksten voor kerkleraren"
 
 #. translators: introduces the texts of a Mass: copy the wording of the Roman Missal in your language
 #: src/Enum/LitCommon.php:209
 msgid "From the Common of Virgins"
-msgstr "Gemeenschappelijke voor Maagden"
+msgstr "Uit de gemeenschappelijke teksten voor maagden"
 
 #. translators: introduces the texts of a Mass: copy the wording of the Roman Missal in your language
 #: src/Enum/LitCommon.php:211
 msgid "From the Common of Holy Men and Women"
-msgstr "Gemeenschappelijke voor Heilige mannen en vrouwen"
+msgstr "Uit de gemeenschappelijke teksten voor heilige mannen en vrouwen"
 
 #. translators: an alternative to the Common named before it, e.g. "From the Common of Martyrs: For a Virgin Martyr, or from the Common of the Dedication of a Church": copy the wording of the Roman Missal in your language
 #: src/Enum/LitCommon.php:227
 msgid "or from the Common of the Dedication of a Church"
-msgstr "of Gemeenschappelijke voor de Kerkwijding"
+msgstr "of uit de gemeenschappelijke teksten voor de kerkwijding"
 
 #. translators: an alternative to the Common named before it, e.g. "From the Common of Virgins: For One Virgin, or from the Common of the Blessed Virgin Mary": copy the wording of the Roman Missal in your language
 #: src/Enum/LitCommon.php:229
 msgid "or from the Common of the Blessed Virgin Mary"
-msgstr "of Gemeenschappelijke voor de H. Maagd Maria"
+msgstr "of uit de gemeenschappelijke teksten voor de heilige Maagd Maria"
 
 #. translators: an alternative to the Common named before it, e.g. "From the Common of Pastors: For a Bishop, or from the Common of Martyrs": copy the wording of the Roman Missal in your language
 #: src/Enum/LitCommon.php:231
 msgid "or from the Common of Martyrs"
-msgstr "of Gemeenschappelijke voor Martelaren"
+msgstr "of uit de gemeenschappelijke teksten voor martelaren"
 
 #. translators: an alternative to the Common named before it, e.g. "From the Common of Martyrs: For One Martyr, or from the Common of Pastors": copy the wording of the Roman Missal in your language
 #: src/Enum/LitCommon.php:233
 msgid "or from the Common of Pastors"
-msgstr "of Gemeenschappelijke voor Herders"
+msgstr "of uit de gemeenschappelijke teksten voor herders"
 
 #. translators: an alternative to the Common named before it, e.g. "From the Common of Pastors: For a Bishop, or from the Common of Doctors of the Church": copy the wording of the Roman Missal in your language
 #: src/Enum/LitCommon.php:235
 msgid "or from the Common of Doctors of the Church"
-msgstr "of Gemeenschappelijke voor Kerkleraren"
+msgstr "of uit de gemeenschappelijke teksten voor kerkleraren"
 
 #. translators: an alternative to the Common named before it, e.g. "From the Common of Martyrs: For a Virgin Martyr, or from the Common of Virgins": copy the wording of the Roman Missal in your language
 #: src/Enum/LitCommon.php:237
 msgid "or from the Common of Virgins"
-msgstr "of Gemeenschappelijke voor Maagden"
+msgstr "of uit de gemeenschappelijke teksten voor maagden"
 
 #. translators: an alternative to the Common named before it, e.g. "From the Common of Pastors: For One Pastor, or from the Common of Holy Men and Women": copy the wording of the Roman Missal in your language
 #: src/Enum/LitCommon.php:239
 msgid "or from the Common of Holy Men and Women"
-msgstr "of Gemeenschappelijke voor Heilige mannen en vrouwen"
+msgstr "of uit de gemeenschappelijke teksten voor heilige mannen en vrouwen"
 
 #. translators: liturgical rank. Keep lowercase
 #: src/Enum/LitGrade.php:138
