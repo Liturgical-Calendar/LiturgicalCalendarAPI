@@ -3198,6 +3198,27 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
+     * Whether the day is a privileged weekday by its place in the year, whether or not its weekday is in the calendar: a
+     * weekday of Advent from 17 December, of the Octave of Christmas from 29 December, or of Lent before Palm Sunday
+     * (Table of Liturgical Days, n. 9).
+     *
+     * @param DateTime $date The day.
+     */
+    private function isPrivilegedWeekdayDate(DateTime $date): bool
+    {
+        if (!self::dateIsNotSunday($date)) {
+            return false;
+        }
+        if ((int) $date->format('n') === 12) {
+            $day = (int) $date->format('j');
+            return ( $day >= 17 && $day <= 24 ) || $day >= 29;
+        }
+        $ashWednesday = $this->Cal->getLiturgicalEvent('AshWednesday');
+        $palmSunday   = $this->Cal->getLiturgicalEvent('PalmSun');
+        return null !== $ashWednesday && null !== $palmSunday && $date > $ashWednesday->date && $date < $palmSunday->date;
+    }
+
+    /**
      * Whether the day is a Sunday of Christmas time, from Christmas to the Baptism of the Lord: the Holy Family, the
      * Second Sunday after Christmas, the Epiphany or the Baptism, none of which the weekday builders give back.
      *
@@ -4800,7 +4821,12 @@ final class CalendarHandler extends AbstractHandler
         }
         switch ($liturgicalEvent->grade) {
             case LitGrade::MEMORIAL_OPT:
-                return !$this->Cal->hasRankAtLeast($liturgicalEvent->date, LitGrade::MEMORIAL);
+                // On a privileged weekday every memorial is only a Commemoration, so an obligatory one does not exclude
+                // it, whether or not the weekday is already there: a row may give it back only later (#1199)
+                return !$this->Cal->hasRankAtLeast(
+                    $liturgicalEvent->date,
+                    $this->isPrivilegedWeekdayDate($liturgicalEvent->date) ? LitGrade::FEAST : LitGrade::MEMORIAL
+                );
             case LitGrade::MEMORIAL:
                 return !$this->Cal->hasRankAtLeast($liturgicalEvent->date, LitGrade::FEAST);
                 //however we still have to handle possible coincidences with another memorial

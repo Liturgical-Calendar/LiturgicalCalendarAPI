@@ -134,6 +134,19 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             'liturgical_event' => ['event_key' => 'TestMemorialDec30', 'color' => ['white'], 'grade' => LitGrade::MEMORIAL->value, 'day' => 30, 'month' => 12, 'common' => ['Proper']],
             'metadata'         => ['action' => 'createNew', 'since_year' => 2033, 'until_year' => 2034],
         ];
+        // In 2039, also with Christmas on a Sunday, the same, but the obligatory memorial is created before the optional one
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'HolyFamily', 'color' => ['white'], 'grade' => LitGrade::SOLEMNITY->value, 'day' => 29, 'month' => 6, 'common' => ['Proper']],
+            'metadata'         => ['action' => 'createNew', 'since_year' => 2039, 'until_year' => 2040],
+        ];
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'TestMemorialDec30', 'color' => ['white'], 'grade' => LitGrade::MEMORIAL->value, 'day' => 30, 'month' => 12, 'common' => ['Proper']],
+            'metadata'         => ['action' => 'createNew', 'since_year' => 2039, 'until_year' => 2040],
+        ];
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'TestOptionalMemorialDec30', 'color' => ['white'], 'grade' => LitGrade::MEMORIAL_OPT->value, 'day' => 30, 'month' => 12, 'common' => ['Proper']],
+            'metadata'         => ['action' => 'createNew', 'since_year' => 2039, 'until_year' => 2040],
+        ];
         file_put_contents($nlFile, json_encode($calendar, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
 
         $names    = [
@@ -303,6 +316,22 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         self::assertSame(LitGrade::COMMEMORATION->value, $calendar['events']['TestMemorialDec30']['grade'] ?? null);
         // An optional memorial created on that day before it is not lost to the obligatory one: both are Commemorations
         self::assertContains('TestOptionalMemorialDec30', $day);
+        self::assertSame(LitGrade::COMMEMORATION->value, $calendar['events']['TestOptionalMemorialDec30']['grade'] ?? null);
+    }
+
+    /**
+     * #1199: on a privileged weekday an optional memorial is not refused because of an obligatory one created before it,
+     * when the weekday comes back only after both rows: both are Commemorations there.
+     */
+    public function testAPrivilegedWeekdayComesBackBeneathMemorialsInEitherOrder(): void
+    {
+        $calendar = $this->calendar('NL', 2039, '?year_type=CIVIL');
+        self::assertArrayNotHasKey('HolyFamily', $calendar['events']);
+        $day = $calendar['days']['2039-12-30'] ?? [];
+        self::assertContains('ChristmasWeekdayDec30', $day);
+        self::assertContains('TestMemorialDec30', $day);
+        self::assertContains('TestOptionalMemorialDec30', $day);
+        self::assertSame(LitGrade::COMMEMORATION->value, $calendar['events']['TestMemorialDec30']['grade'] ?? null);
         self::assertSame(LitGrade::COMMEMORATION->value, $calendar['events']['TestOptionalMemorialDec30']['grade'] ?? null);
     }
 
