@@ -31,6 +31,10 @@ MAIN_INTRO = (
     "[*Notitiae*](https://www.cultodivino.va/it/rivista-notitiae.html) from 1965 to 2022 are listed; the acts "
     "published only on the Dicastery's website are still to be added."
 )
+DIOCESE_NOTE = (
+    "Dioceses are named as *Notitiae* prints them, mostly in Latin, until the register links them to a diocese the API "
+    "knows, so one diocese may appear under more than one spelling."
+)
 LEGEND = (
     "- ✅ the API follows the act\n"
     "- ⬜ the API has the calendar the act concerns, but the act is still to be considered\n"
@@ -137,8 +141,26 @@ def render_wiki(entries: list[dict], diocese_names: dict[str, str], country_name
         code = file[len(PREFIX) + 1 : -len(".md")]
         return country_names.get(code, code)
 
-    back = [f"Acts whose calendar is not in the API yet. See [Decrees and responsa ad dubia]({PREFIX}) for the others.", ""]
+    nations_in_api = {
+        e["target"]["nation"] for e in main if e["target"]["level"] == "national" and e["target"].get("nation")
+    }
+
+    def code(file: str) -> str | None:
+        if file in (RELIGIOUS_PAGE, OTHER_PAGE):
+            return None
+        return file[len(PREFIX) + 1 : -len(".md")]
+
     for file, items in by_page.items():
+        intro = f"Acts whose calendar is not in the API yet. See [Decrees and responsa ad dubia]({PREFIX}) for the others."
+        if code(file) in nations_in_api:
+            intro = (
+                f"The national calendar of {title(file)} is in the API, and its acts are on "
+                f"[Decrees and responsa ad dubia]({PREFIX}). This page lists the acts for its dioceses and places whose "
+                "calendar is not in the API yet."
+            )
+        back = [intro, "", LEGEND, ""]
+        if code(file) is not None:
+            back += [DIOCESE_NOTE, ""]
         if file == RELIGIOUS_PAGE:
             groups: dict[str, list[dict]] = defaultdict(list)
             for e in items:
@@ -161,9 +183,14 @@ def render_wiki(entries: list[dict], diocese_names: dict[str, str], country_name
 
     countries = sorted((f for f in by_page if f not in (RELIGIOUS_PAGE, OTHER_PAGE)), key=title)
     ordered = countries + [f for f in (RELIGIOUS_PAGE, OTHER_PAGE) if f in by_page]
-    rows = [(f"[{title(f)}]({f[: -len('.md')]})", len(by_page[f])) for f in ordered]
+    def label(f: str) -> str:
+        if code(f) in nations_in_api:
+            return f"[{title(f)}: dioceses and places]({f[: -len('.md')]})"
+        return f"[{title(f)}]({f[: -len('.md')]})"
+
+    rows = [(label(f), len(by_page[f])) for f in ordered]
     if rows:
-        sections += ["## Calendars not yet in the API", "", *_index_table(rows), ""]
+        sections += ["## Acts on calendars not yet in the API, by country", "", *_index_table(rows), ""]
 
     pages[MAIN_PAGE] = _page("Decrees and responsa ad dubia", [MAIN_INTRO, "", LEGEND, "", totals, ""], sections)
     return pages

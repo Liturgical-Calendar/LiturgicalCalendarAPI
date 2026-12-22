@@ -91,6 +91,29 @@ class RenderWikiTest(unittest.TestCase):
         self.assertIn("1973-03-03", page)
         self.assertNotIn("Decrees-and-responsa-IT.md", pages)
 
+    def test_sub_page_has_the_legend(self):
+        page = render_wiki([entry("N-L", "P 1", "1970-01-01", nation="FR")], {}, {"FR": "France"})["Decrees-and-responsa-FR.md"]
+        self.assertIn("- ➖ the calendar the act concerns is not in the API yet", page)
+
+    def test_diocese_headings_are_said_to_be_printed_spellings(self):
+        dio = entry("N-D", "P 1", "1970-01-01", level="diocesan", nation="IT")
+        dio["target"]["diocese"] = "Aquensis"
+        page = render_wiki([dio], {}, {"IT": "Italy"})["Decrees-and-responsa-IT.md"]
+        self.assertIn("as *Notitiae* prints them", page)
+
+    def test_a_nation_the_api_has_is_named_as_such_on_its_sub_page_and_in_the_index(self):
+        nat = implemented(entry("N-USN", "P 1", "1970-01-01", nation="US"))
+        dio = entry("N-USD", "P 2", "1972-02-02", level="diocesan", nation="US")
+        fr = entry("N-FR", "P 3", "1973-03-03", nation="FR")
+        pages = render_wiki([nat, dio, fr], {}, {"US": "United States", "FR": "France"})
+        self.assertIn("The national calendar of United States is in the API", pages["Decrees-and-responsa-US.md"])
+        self.assertNotIn("is in the API", pages["Decrees-and-responsa-FR.md"])
+        main = pages[MAIN_PAGE]
+        self.assertIn("## Acts on calendars not yet in the API, by country", main)
+        self.assertNotIn("## Calendars not yet in the API", main)
+        row = next(l for l in main.splitlines() if "(Decrees-and-responsa-US)" in l)
+        self.assertIn("dioceses and places", row)
+
     def test_no_country_page(self):
         e = entry("N-X", "P 1", "1974-04-04", level="other", nation=None)
         self.assertIn("1974-04-04", render_wiki([e], {}, {})["Decrees-and-responsa-other.md"])
