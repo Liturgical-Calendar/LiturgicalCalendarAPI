@@ -103,16 +103,23 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
                 'metadata'         => ['action' => 'createNew', 'since_year' => $sinceYear],
             ];
         }
+        // In 2029 the Nativity of St John the Baptist, on Sunday 24 June in the General Roman Calendar, is a national
+        // Solemnity on 29 June too, and so cannot be added either (#1199)
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'NativityJohnBaptist', 'color' => ['white'], 'grade' => LitGrade::SOLEMNITY->value, 'day' => 29, 'month' => 6, 'common' => ['Proper']],
+            'metadata'         => ['action' => 'createNew', 'since_year' => 2029, 'until_year' => 2030],
+        ];
         file_put_contents($nlFile, json_encode($calendar, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
 
         $names    = [
-            'Transfiguration'    => 'Gedaanteverandering van de Heer (test)',
-            'TestFeastAug6'      => 'Testfeest op 6 augustus',
-            'TestAdventMemorial' => 'Testgedachtenis op 5 december',
-            'StStanislaus'       => 'H. Stanislaus (test)',
-            'StFrancisXavier'    => 'H. Franciscus Xaverius (test)',
-            'StJohnEvangelist'   => 'H. Johannes (test)',
-            'StsBasilGreg'       => 'HH. Basilius en Gregorius (test)'
+            'Transfiguration'     => 'Gedaanteverandering van de Heer (test)',
+            'TestFeastAug6'       => 'Testfeest op 6 augustus',
+            'TestAdventMemorial'  => 'Testgedachtenis op 5 december',
+            'StStanislaus'        => 'H. Stanislaus (test)',
+            'StFrancisXavier'     => 'H. Franciscus Xaverius (test)',
+            'StJohnEvangelist'    => 'H. Johannes (test)',
+            'StsBasilGreg'        => 'HH. Basilius en Gregorius (test)',
+            'NativityJohnBaptist' => 'Geboorte van de H. Johannes de Doper (test)'
         ];
         $i18nFile = strtr(JsonData::NATIONAL_CALENDAR_I18N_FILE->path(), ['{nation}' => 'NL', '{locale}' => 'nl_NL']);
         $i18n     = json_decode((string) file_get_contents($i18nFile), true, 512, JSON_THROW_ON_ERROR);
@@ -127,7 +134,7 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             throw new \RuntimeException("No readings in {$lectionaryFile}");
         }
         $readings    = ['first_reading' => '', 'responsorial_psalm' => '', 'second_reading' => '', 'gospel_acclamation' => '', 'gospel' => ''];
-        $lectionary += ['TestFeastAug6' => $readings, 'TestAdventMemorial' => $readings, 'StStanislaus' => $readings, 'StFrancisXavier' => $readings, 'StJohnEvangelist' => $readings, 'StsBasilGreg' => $readings];
+        $lectionary += ['TestFeastAug6' => $readings, 'TestAdventMemorial' => $readings, 'StStanislaus' => $readings, 'StFrancisXavier' => $readings, 'StJohnEvangelist' => $readings, 'StsBasilGreg' => $readings, 'NativityJohnBaptist' => $readings];
         file_put_contents($lectionaryFile, json_encode($lectionary, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
     }
 
@@ -237,6 +244,17 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         self::assertArrayNotHasKey('StFrancisXavier', $calendar['events']);
         // The First Sunday of Advent 2031 is on 30 November, so 3 December is its Wednesday
         self::assertSame(['AdventWeekday1Wednesday'], $calendar['days']['2031-12-03'] ?? []);
+    }
+
+    /** #1199: the Sunday of Ordinary Time that the left-out Solemnity had superseded is kept again. */
+    public function testTheSundayLeftEmptyIsKeptAgain(): void
+    {
+        $calendar = $this->calendar('NL', 2029, '?year_type=CIVIL');
+        self::assertArrayNotHasKey('NativityJohnBaptist', $calendar['events']);
+        // Easter 2029 is on 1 April and Christ the King on 25 November, so 24 June is the 12th Sunday
+        self::assertSame(['OrdSunday12'], $calendar['days']['2029-06-24'] ?? []);
+        // The calendar of the Netherlands speaks Dutch: the Sunday is no longer said to be replaced by the Solemnity
+        self::assertNoMessageContains($calendar['messages'], 'Twaalfde zondag door het jaar', 'wordt vervangen');
     }
 
     /** #1199: a weekday that comes back is no longer listed among the suppressed celebrations. */
