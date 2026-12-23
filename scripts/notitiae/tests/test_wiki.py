@@ -57,7 +57,7 @@ class RenderWikiTest(unittest.TestCase):
         self.assertIn("## General Roman Calendar", main)
         self.assertNotIn("N-IT", main)
         self.assertNotIn("1971-01-01", main)
-        row = next(l for l in main.splitlines() if "[Italy](Decrees-and-responsa-IT)" in l)
+        row = next(row for row in main.splitlines() if "[Italy](Decrees-and-responsa-IT)" in row)
         self.assertEqual([c.strip() for c in row.strip().strip("|").split("|")][1], "1")
         self.assertIn("Decrees-and-responsa-IT.md", pages)
 
@@ -111,7 +111,7 @@ class RenderWikiTest(unittest.TestCase):
         main = pages[MAIN_PAGE]
         self.assertIn("## Acts on calendars not yet in the API, by country", main)
         self.assertNotIn("## Calendars not yet in the API", main)
-        row = next(l for l in main.splitlines() if "(Decrees-and-responsa-US)" in l)
+        row = next(row for row in main.splitlines() if "(Decrees-and-responsa-US)" in row)
         self.assertIn("dioceses and places", row)
 
     def test_no_country_page(self):
