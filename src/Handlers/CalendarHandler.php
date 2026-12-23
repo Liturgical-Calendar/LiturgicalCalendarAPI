@@ -5164,36 +5164,10 @@ final class CalendarHandler extends AbstractHandler
         $this->properKeys[$liturgicalEvent->event_key] = true;
         $this->touchDayOf($liturgicalEvent->event_key);
 
-        if (
-            property_exists($liturgicalEvent, 'strtotime')
-            && $liturgicalEvent->strtotime !== ''
-        ) {
-            /** @var LitCalItemCreateNewMobile $liturgicalEvent */
-            $mobileEventDate = $this->interpretStrtotime($liturgicalEvent);
-            if (false === $mobileEventDate) {
-                // interpretStrtotime() has already added a message that explains why.
-                return;
-            }
-            $liturgicalEvent->setDate($mobileEventDate);
-        } elseif (
-            property_exists($liturgicalEvent, 'month')
-            && property_exists($liturgicalEvent, 'day')
-        ) {
-            /** @var LitCalItemCreateNewMetadata */
-            $liturgicalEventMetadata = $litEvent->metadata;
-
-            /** @var LitCalItemCreateNewFixed $liturgicalEvent */
-            if (false === $this->setFixedDateOfNewCelebration($liturgicalEvent, $liturgicalEventMetadata)) {
-                return;
-            }
-        } else {
-            ob_start();
-            var_dump($litEvent);
-            $a = ob_get_contents();
-            ob_end_clean();
-            $this->Messages[] = _('We should be creating a new liturgical event, however we do not seem to have the correct date information in order to proceed') . ' :: ' . $a;
+        if (false === $this->setDateOfNewCelebration($litEvent)) {
             return;
         }
+        /** @var LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent */
 
         $this->touchDay($liturgicalEvent->date);
 
@@ -5204,12 +5178,7 @@ final class CalendarHandler extends AbstractHandler
             if (false === $doesNotCoincide && $liturgicalEvent->grade === LitGrade::SOLEMNITY) {
                 // A Solemnity that meets a Sunday or a Solemnity is either transferred to a free day, or not added
                 if (false === $this->transferProperSolemnityFromASunday($liturgicalEvent)) {
-                    if ($this->postponeRefusedRow($litEvent, $messageMark)) {
-                        return;
-                    }
-                    $this->reportImpededProperSolemnity($liturgicalEvent);
-                    $this->reportLiturgicalEventNotAdded($liturgicalEvent, $dateStr);
-                    $this->leaveOutTheEarlierDay($liturgicalEvent, $dateStr);
+                    $this->refuseNewCelebration($litEvent, $messageMark, $dateStr, true);
                     return;
                 }
                 // The day it is transferred to is settled like any other day a row touches, and named in its messages
@@ -5235,8 +5204,7 @@ final class CalendarHandler extends AbstractHandler
                 // Only two coinciding memorials are both kept, as optional memorials: a Feast that meets another one is
                 // not added, and the message about the coincidence does not say which of the two was left out
                 if ($grade !== LitGrade::MEMORIAL) {
-                    $this->reportLiturgicalEventNotAdded($liturgicalEvent, $dateStr);
-                    $this->leaveOutTheEarlierDay($liturgicalEvent, $dateStr);
+                    $this->reportNewCelebrationNotAdded($liturgicalEvent, $dateStr);
                     return;
                 }
             }
@@ -5277,13 +5245,88 @@ final class CalendarHandler extends AbstractHandler
             // Once the liturgical event has been created, a memorial that falls on a privileged weekday is reduced to a commemoration
             $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($liturgicalEvent->event_key);
         } else {
-            if ($this->postponeRefusedRow($litEvent, $messageMark)) {
-                return;
-            }
-            $this->reportLiturgicalEventNotAdded($liturgicalEvent, $dateStr);
-            // St Paul VI is on 29 May in the General Roman Calendar, and on 27 May in Poland
-            $this->leaveOutTheEarlierDay($liturgicalEvent, $dateStr);
+            $this->refuseNewCelebration($litEvent, $messageMark, $dateStr);
         }
+    }
+
+    /**
+     * Sets the date of the celebration a wider region or national `createNew` row creates: from its `strtotime` for a
+     * mobile celebration, or from its month and day, and its conditional rules, for a fixed one.
+     *
+     * @param LitCalItem $litEvent the row
+     * @return bool false if the date cannot be set: a message says why
+     */
+    private function setDateOfNewCelebration(LitCalItem $litEvent): bool
+    {
+        /** @var LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent */
+        $liturgicalEvent = $litEvent->liturgical_event;
+        if (
+            property_exists($liturgicalEvent, 'strtotime')
+            && $liturgicalEvent->strtotime !== ''
+        ) {
+            /** @var LitCalItemCreateNewMobile $liturgicalEvent */
+            $mobileEventDate = $this->interpretStrtotime($liturgicalEvent);
+            if (false === $mobileEventDate) {
+                // interpretStrtotime() has already added a message that explains why.
+                return false;
+            }
+            $liturgicalEvent->setDate($mobileEventDate);
+        } elseif (
+            property_exists($liturgicalEvent, 'month')
+            && property_exists($liturgicalEvent, 'day')
+        ) {
+            /** @var LitCalItemCreateNewMetadata */
+            $liturgicalEventMetadata = $litEvent->metadata;
+
+            /** @var LitCalItemCreateNewFixed $liturgicalEvent */
+            return $this->setFixedDateOfNewCelebration($liturgicalEvent, $liturgicalEventMetadata);
+        } else {
+            ob_start();
+            var_dump($litEvent);
+            $a = ob_get_contents();
+            ob_end_clean();
+            $this->Messages[] = _('We should be creating a new liturgical event, however we do not seem to have the correct date information in order to proceed') . ' :: ' . $a;
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * Refuses a `createNew` row, unless a later row of the layer may unblock it ({@see self::postponeRefusedRow()}): it is
+     * reported, and the day the celebration may already have is left out ({@see self::reportNewCelebrationNotAdded()}).
+     *
+     * @param LitCalItem $litEvent the row
+     * @param int $messageMark the number of messages before the row was applied
+     * @param string $dateStr the date, as it is shown in the messages about the celebration
+     * @param bool $impededSolemnity whether the row is a Solemnity that cannot be transferred (GNLY n. 60)
+     * @return void
+     */
+    private function refuseNewCelebration(LitCalItem $litEvent, int $messageMark, string $dateStr, bool $impededSolemnity = false): void
+    {
+        if ($this->postponeRefusedRow($litEvent, $messageMark)) {
+            return;
+        }
+        /** @var LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent */
+        $liturgicalEvent = $litEvent->liturgical_event;
+        if ($impededSolemnity) {
+            $this->reportImpededProperSolemnity($liturgicalEvent);
+        }
+        $this->reportNewCelebrationNotAdded($liturgicalEvent, $dateStr);
+    }
+
+    /**
+     * Reports that a celebration was not added, and leaves out the day it may already have.
+     *
+     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent
+     * @param string $dateStr the date, as it is shown in the messages about the celebration
+     * @return void
+     */
+    private function reportNewCelebrationNotAdded(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent, string $dateStr): void
+    {
+        $this->reportLiturgicalEventNotAdded($liturgicalEvent, $dateStr);
+        // St Paul VI is on 29 May in the General Roman Calendar, and on 27 May in Poland
+        $this->leaveOutTheEarlierDay($liturgicalEvent, $dateStr);
     }
 
     /**
