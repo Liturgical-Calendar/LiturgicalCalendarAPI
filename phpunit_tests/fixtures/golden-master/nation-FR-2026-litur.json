@@ -200,7 +200,7 @@
                 "Pastors:For One Pastor",
                 "Doctors"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des docteurs de l'Église",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des docteurs de l'Église",
             "type": "fixed",
             "date": "2025-12-04T00:00:00+00:00",
             "year": 2025,
@@ -289,7 +289,7 @@
             "common": [
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque",
             "type": "fixed",
             "date": "2025-12-06T00:00:00+00:00",
             "year": 2025,
@@ -448,7 +448,7 @@
             "common": [
                 "Holy Men and Women:For One Saint"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour un saint",
+            "common_lcl": "Du Commun des saints et des saintes: Pour un saint",
             "type": "fixed",
             "date": "2025-12-09T00:00:00+00:00",
             "year": 2025,
@@ -508,7 +508,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "fixed",
             "date": "2025-12-10T00:00:00+00:00",
             "year": 2025,
@@ -568,7 +568,7 @@
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pape",
+            "common_lcl": "Du Commun des pasteurs: Pour un pape",
             "type": "fixed",
             "date": "2025-12-11T00:00:00+00:00",
             "year": 2025,
@@ -628,7 +628,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "fixed",
             "date": "2025-12-12T00:00:00+00:00",
             "year": 2025,
@@ -662,7 +662,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour une vierge martyre; ou Du Commun des vierges: Pour une vierge",
+            "common_lcl": "Du Commun des martyrs: Pour une vierge martyre; ou du Commun des vierges: Pour une vierge",
             "type": "fixed",
             "date": "2025-12-13T00:00:00+00:00",
             "year": 2025,
@@ -1060,7 +1060,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des saints et saintes: Pour les saints ayant exercé une activité caritative",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des saints et des saintes: Pour les saints ayant exercé une activité caritative",
             "type": "fixed",
             "date": "2025-12-23T00:00:00+00:00",
             "year": 2025,
@@ -1344,7 +1344,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou Du Commun des pasteurs: Pour un Évêque",
+            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou du Commun des pasteurs: Pour un évêque",
             "type": "fixed",
             "date": "2025-12-29T00:00:00+00:00",
             "year": 2025,
@@ -1433,7 +1433,7 @@
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pape",
+            "common_lcl": "Du Commun des pasteurs: Pour un pape",
             "type": "fixed",
             "date": "2025-12-31T00:00:00+00:00",
             "year": 2025,
@@ -1797,7 +1797,7 @@
             "common": [
                 "Pastors:For One Pastor"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur",
             "type": "fixed",
             "date": "2026-01-07T00:00:00+00:00",
             "year": 2026,
@@ -1966,7 +1966,7 @@
         },
         {
             "event_key": "OrdWeekday1Monday",
-            "name": "Lundi de la Première Semaine du Temps Ordinaire",
+            "name": "Lundi de la Première semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -1996,7 +1996,7 @@
         },
         {
             "event_key": "OrdWeekday1Tuesday",
-            "name": "Mardi de la Première Semaine du Temps Ordinaire",
+            "name": "Mardi de la Première semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2041,7 +2041,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque; ou Du Commun des docteurs de l'Église",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque; ou du Commun des docteurs de l'Église",
             "type": "fixed",
             "date": "2026-01-13T00:00:00+00:00",
             "year": 2026,
@@ -2058,7 +2058,7 @@
         },
         {
             "event_key": "OrdWeekday1Wednesday",
-            "name": "Mercredi de la Première Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Première semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2088,7 +2088,7 @@
         },
         {
             "event_key": "OrdWeekday1Thursday",
-            "name": "Jeudi de la Première Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Première semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2147,7 +2147,7 @@
         },
         {
             "event_key": "OrdWeekday1Friday",
-            "name": "Vendredi de la Première Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Première semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2273,7 +2273,7 @@
         },
         {
             "event_key": "OrdWeekday2Monday",
-            "name": "Lundi de la Deuxième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2303,7 +2303,7 @@
         },
         {
             "event_key": "OrdWeekday2Tuesday",
-            "name": "Mardi de la Deuxième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2350,7 +2350,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou Du Commun des pasteurs: Pour un Pape",
+            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou du Commun des pasteurs: Pour un pape",
             "type": "fixed",
             "date": "2026-01-20T00:00:00+00:00",
             "year": 2026,
@@ -2415,7 +2415,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour une vierge martyre; ou Du Commun des vierges: Pour une vierge",
+            "common_lcl": "Du Commun des martyrs: Pour une vierge martyre; ou du Commun des vierges: Pour une vierge",
             "type": "fixed",
             "date": "2026-01-21T00:00:00+00:00",
             "year": 2026,
@@ -2432,7 +2432,7 @@
         },
         {
             "event_key": "OrdWeekday2Thursday",
-            "name": "Jeudi de la Deuxième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2493,7 +2493,7 @@
         },
         {
             "event_key": "OrdWeekday2Friday",
-            "name": "Vendredi de la Deuxième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2538,7 +2538,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque; ou Du Commun des docteurs de l'Église",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque; ou du Commun des docteurs de l'Église",
             "type": "fixed",
             "date": "2026-01-24T00:00:00+00:00",
             "year": 2026,
@@ -2651,7 +2651,7 @@
         },
         {
             "event_key": "OrdWeekday3Tuesday",
-            "name": "Mardi de la Troisième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2696,7 +2696,7 @@
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "Du Commun des vierges: Pour une vierge; ou Du Commun des saints et saintes: Pour les éducateurs",
+            "common_lcl": "Du Commun des vierges: Pour une vierge; ou du Commun des saints et des saintes: Pour les éducateurs",
             "type": "fixed",
             "date": "2026-01-27T00:00:00+00:00",
             "year": 2026,
@@ -2728,7 +2728,7 @@
                 "Pastors:For One Pastor",
                 "Doctors"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des docteurs de l'Église",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des docteurs de l'Église",
             "type": "fixed",
             "date": "2026-01-28T00:00:00+00:00",
             "year": 2026,
@@ -2745,7 +2745,7 @@
         },
         {
             "event_key": "OrdWeekday3Thursday",
-            "name": "Jeudi de la Troisième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2775,7 +2775,7 @@
         },
         {
             "event_key": "OrdWeekday3Friday",
-            "name": "Vendredi de la Troisième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2820,7 +2820,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des saints et saintes: Pour les éducateurs",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des saints et des saintes: Pour les éducateurs",
             "type": "fixed",
             "date": "2026-01-31T00:00:00+00:00",
             "year": 2026,
@@ -2933,7 +2933,7 @@
         },
         {
             "event_key": "OrdWeekday4Tuesday",
-            "name": "Mardi de la Quatrième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2980,7 +2980,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou Du Commun des pasteurs: Pour un Évêque",
+            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou du Commun des pasteurs: Pour un évêque",
             "type": "fixed",
             "date": "2026-02-03T00:00:00+00:00",
             "year": 2026,
@@ -3012,7 +3012,7 @@
                 "Pastors:For a Bishop",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque; ou Du Commun des pasteurs: Pour des missionnaires",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque; ou du Commun des pasteurs: Pour des missionnaires",
             "type": "fixed",
             "date": "2026-02-03T00:00:00+00:00",
             "year": 2026,
@@ -3029,7 +3029,7 @@
         },
         {
             "event_key": "OrdWeekday4Wednesday",
-            "name": "Mercredi de la Quatrième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3076,7 +3076,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour une vierge martyre; ou Du Commun des vierges: Pour une vierge",
+            "common_lcl": "Du Commun des martyrs: Pour une vierge martyre; ou du Commun des vierges: Pour une vierge",
             "type": "fixed",
             "date": "2026-02-05T00:00:00+00:00",
             "year": 2026,
@@ -3124,7 +3124,7 @@
         },
         {
             "event_key": "OrdWeekday4Saturday",
-            "name": "Samedi de la Quatrième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3168,7 +3168,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2026-02-07T00:00:00+00:00",
             "year": 2026,
@@ -3250,7 +3250,7 @@
         },
         {
             "event_key": "OrdWeekday5Monday",
-            "name": "Lundi de la Cinquième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Cinquième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3295,7 +3295,7 @@
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For a Nun"
             ],
-            "common_lcl": "Du Commun des vierges: Pour une vierge; ou Du Commun des saints et saintes: Pour une moniale",
+            "common_lcl": "Du Commun des vierges: Pour une vierge; ou du Commun des saints et des saintes: Pour une moniale",
             "type": "fixed",
             "date": "2026-02-10T00:00:00+00:00",
             "year": 2026,
@@ -3312,7 +3312,7 @@
         },
         {
             "event_key": "OrdWeekday5Wednesday",
-            "name": "Mercredi de la Cinquième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Cinquième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3356,7 +3356,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "fixed",
             "date": "2026-02-11T00:00:00+00:00",
             "year": 2026,
@@ -3373,7 +3373,7 @@
         },
         {
             "event_key": "OrdWeekday5Thursday",
-            "name": "Jeudi de la Cinquième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Cinquième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3403,7 +3403,7 @@
         },
         {
             "event_key": "OrdWeekday5Friday",
-            "name": "Vendredi de la Cinquième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Cinquième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3529,7 +3529,7 @@
         },
         {
             "event_key": "OrdWeekday6Monday",
-            "name": "Lundi de la Sixième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Sixième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3559,7 +3559,7 @@
         },
         {
             "event_key": "OrdWeekday6Tuesday",
-            "name": "Mardi de la Sixième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Sixième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3603,7 +3603,7 @@
             "common": [
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour les religieux et les religieuses",
+            "common_lcl": "Du Commun des saints et des saintes: Pour les religieux et les religieuses",
             "type": "fixed",
             "date": "2026-02-17T00:00:00+00:00",
             "year": 2026,
@@ -3751,7 +3751,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque; ou Du Commun des docteurs de l'Église",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque; ou du Commun des docteurs de l'Église",
             "type": "fixed",
             "date": "2026-02-21T00:00:00+00:00",
             "year": 2026,
@@ -3879,7 +3879,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou Du Commun des pasteurs: Pour un Évêque",
+            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou du Commun des pasteurs: Pour un évêque",
             "type": "fixed",
             "date": "2026-02-23T00:00:00+00:00",
             "year": 2026,
@@ -4027,7 +4027,7 @@
                 "Holy Men and Women:For an Abbot",
                 "Doctors"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour un abbé; ou Du Commun des docteurs de l'Église",
+            "common_lcl": "Du Commun des saints et des saintes: Pour un abbé; ou du Commun des docteurs de l'Église",
             "type": "fixed",
             "date": "2026-02-27T00:00:00+00:00",
             "year": 2026,
@@ -4239,7 +4239,7 @@
             "common": [
                 "Holy Men and Women:For One Saint"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour un saint",
+            "common_lcl": "Du Commun des saints et des saintes: Pour un saint",
             "type": "fixed",
             "date": "2026-03-04T00:00:00+00:00",
             "year": 2026,
@@ -4483,7 +4483,7 @@
                 "Holy Men and Women:For Religious",
                 "Holy Men and Women:For Holy Women"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour les religieux et les religieuses; ou Du Commun des saints et saintes: Pour les saintes femmes",
+            "common_lcl": "Du Commun des saints et des saintes: Pour les religieux et les religieuses; ou du Commun des saints et des saintes: Pour les saintes femmes",
             "type": "fixed",
             "date": "2026-03-09T00:00:00+00:00",
             "year": 2026,
@@ -4787,7 +4787,7 @@
                 "Pastors:For a Bishop",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque; ou Du Commun des pasteurs: Pour des missionnaires",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque; ou du Commun des pasteurs: Pour des missionnaires",
             "type": "fixed",
             "date": "2026-03-17T00:00:00+00:00",
             "year": 2026,
@@ -4848,7 +4848,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque; ou Du Commun des docteurs de l'Église",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque; ou du Commun des docteurs de l'Église",
             "type": "fixed",
             "date": "2026-03-18T00:00:00+00:00",
             "year": 2026,
@@ -5098,7 +5098,7 @@
             "common": [
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque",
             "type": "fixed",
             "date": "2026-03-23T00:00:00+00:00",
             "year": 2026,
@@ -5889,7 +5889,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou Du Commun des pasteurs: Pour un Pape",
+            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou du Commun des pasteurs: Pour un pape",
             "type": "fixed",
             "date": "2026-04-13T00:00:00+00:00",
             "year": 2026,
@@ -6189,7 +6189,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque; ou Du Commun des docteurs de l'Église",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque; ou du Commun des docteurs de l'Église",
             "type": "fixed",
             "date": "2026-04-21T00:00:00+00:00",
             "year": 2026,
@@ -6312,7 +6312,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou Du Commun des pasteurs: Pour un Évêque",
+            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou du Commun des pasteurs: Pour un évêque",
             "type": "fixed",
             "date": "2026-04-23T00:00:00+00:00",
             "year": 2026,
@@ -6375,7 +6375,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For One Pastor"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou Du Commun des pasteurs: Pour un Pasteur",
+            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou du Commun des pasteurs: Pour un pasteur",
             "type": "fixed",
             "date": "2026-04-24T00:00:00+00:00",
             "year": 2026,
@@ -6563,7 +6563,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou Du Commun des pasteurs: Pour des missionnaires",
+            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou du Commun des pasteurs: Pour des missionnaires",
             "type": "fixed",
             "date": "2026-04-28T00:00:00+00:00",
             "year": 2026,
@@ -6594,7 +6594,7 @@
             "common": [
                 "Pastors:For One Pastor"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur",
             "type": "fixed",
             "date": "2026-04-28T00:00:00+00:00",
             "year": 2026,
@@ -6685,7 +6685,7 @@
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pape",
+            "common_lcl": "Du Commun des pasteurs: Pour un pape",
             "type": "fixed",
             "date": "2026-04-30T00:00:00+00:00",
             "year": 2026,
@@ -7289,7 +7289,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "fixed",
             "date": "2026-05-13T00:00:00+00:00",
             "year": 2026,
@@ -7542,7 +7542,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou Du Commun des pasteurs: Pour un Pape",
+            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou du Commun des pasteurs: Pour un pape",
             "type": "fixed",
             "date": "2026-05-18T00:00:00+00:00",
             "year": 2026,
@@ -7661,7 +7661,7 @@
                 "Pastors:For Missionaries",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour des missionnaires; ou Du Commun des saints et saintes: Pour les religieux et les religieuses",
+            "common_lcl": "Du Commun des pasteurs: Pour des missionnaires; ou du Commun des saints et des saintes: Pour les religieux et les religieuses",
             "type": "fixed",
             "date": "2026-05-20T00:00:00+00:00",
             "year": 2026,
@@ -7781,7 +7781,7 @@
             "common": [
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour les religieux et les religieuses",
+            "common_lcl": "Du Commun des saints et des saintes: Pour les religieux et les religieuses",
             "type": "fixed",
             "date": "2026-05-22T00:00:00+00:00",
             "year": 2026,
@@ -7954,7 +7954,7 @@
         },
         {
             "event_key": "OrdWeekday8Wednesday",
-            "name": "Mercredi de la Huitième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Huitième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -7999,7 +7999,7 @@
                 "Pastors:For a Bishop",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque; ou Du Commun des pasteurs: Pour des missionnaires",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque; ou du Commun des pasteurs: Pour des missionnaires",
             "type": "fixed",
             "date": "2026-05-27T00:00:00+00:00",
             "year": 2026,
@@ -8016,7 +8016,7 @@
         },
         {
             "event_key": "OrdWeekday8Thursday",
-            "name": "Jeudi de la Huitième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Huitième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -8046,7 +8046,7 @@
         },
         {
             "event_key": "OrdWeekday8Friday",
-            "name": "Vendredi de la Huitième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Huitième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -8090,7 +8090,7 @@
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pape",
+            "common_lcl": "Du Commun des pasteurs: Pour un pape",
             "type": "fixed",
             "date": "2026-05-29T00:00:00+00:00",
             "year": 2026,
@@ -8232,7 +8232,7 @@
         },
         {
             "event_key": "OrdWeekday9Tuesday",
-            "name": "Mardi de la Neuvième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -8353,7 +8353,7 @@
         },
         {
             "event_key": "OrdWeekday9Thursday",
-            "name": "Jeudi de la Neuvième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -8429,7 +8429,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou Du Commun des pasteurs: Pour des missionnaires",
+            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou du Commun des pasteurs: Pour des missionnaires",
             "type": "fixed",
             "date": "2026-06-05T00:00:00+00:00",
             "year": 2026,
@@ -8446,7 +8446,7 @@
         },
         {
             "event_key": "OrdWeekday9Saturday",
-            "name": "Samedi de la Neuvième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -8491,7 +8491,7 @@
                 "Pastors:For a Bishop",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque; ou Du Commun des saints et saintes: Pour les religieux et les religieuses",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque; ou du Commun des saints et des saintes: Pour les religieux et les religieuses",
             "type": "fixed",
             "date": "2026-06-06T00:00:00+00:00",
             "year": 2026,
@@ -8522,7 +8522,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2026-06-06T00:00:00+00:00",
             "year": 2026,
@@ -8604,7 +8604,7 @@
         },
         {
             "event_key": "OrdWeekday10Monday",
-            "name": "Lundi de la Dixième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Dixième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -8634,7 +8634,7 @@
         },
         {
             "event_key": "OrdWeekday10Tuesday",
-            "name": "Mardi de la Dixième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Dixième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -8695,7 +8695,7 @@
         },
         {
             "event_key": "OrdWeekday10Wednesday",
-            "name": "Mercredi de la Dixième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Dixième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -8821,7 +8821,7 @@
         },
         {
             "event_key": "OrdWeekday10Saturday",
-            "name": "Samedi de la Dixième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Dixième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -8896,7 +8896,7 @@
                 "Doctors",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des docteurs de l'Église; ou Du Commun des saints et saintes: Pour les religieux et les religieuses",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des docteurs de l'Église; ou du Commun des saints et des saintes: Pour les religieux et les religieuses",
             "type": "fixed",
             "date": "2026-06-13T00:00:00+00:00",
             "year": 2026,
@@ -8927,7 +8927,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2026-06-13T00:00:00+00:00",
             "year": 2026,
@@ -9009,7 +9009,7 @@
         },
         {
             "event_key": "OrdWeekday11Monday",
-            "name": "Lundi de la Onzième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Onzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9039,7 +9039,7 @@
         },
         {
             "event_key": "OrdWeekday11Tuesday",
-            "name": "Mardi de la Onzième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Onzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9069,7 +9069,7 @@
         },
         {
             "event_key": "OrdWeekday11Wednesday",
-            "name": "Mercredi de la Onzième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Onzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9099,7 +9099,7 @@
         },
         {
             "event_key": "OrdWeekday11Thursday",
-            "name": "Jeudi de la Onzième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Onzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9129,7 +9129,7 @@
         },
         {
             "event_key": "OrdWeekday11Friday",
-            "name": "Vendredi de la Onzième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Onzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9173,7 +9173,7 @@
             "common": [
                 "Holy Men and Women:For an Abbot"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour un abbé",
+            "common_lcl": "Du Commun des saints et des saintes: Pour un abbé",
             "type": "fixed",
             "date": "2026-06-19T00:00:00+00:00",
             "year": 2026,
@@ -9190,7 +9190,7 @@
         },
         {
             "event_key": "OrdWeekday11Saturday",
-            "name": "Samedi de la Onzième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Onzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9234,7 +9234,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2026-06-20T00:00:00+00:00",
             "year": 2026,
@@ -9316,7 +9316,7 @@
         },
         {
             "event_key": "OrdWeekday12Monday",
-            "name": "Lundi de la Douzième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Douzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9360,7 +9360,7 @@
             "common": [
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque",
             "type": "fixed",
             "date": "2026-06-22T00:00:00+00:00",
             "year": 2026,
@@ -9408,7 +9408,7 @@
         },
         {
             "event_key": "OrdWeekday12Tuesday",
-            "name": "Mardi de la Douzième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Douzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9505,7 +9505,7 @@
         },
         {
             "event_key": "OrdWeekday12Thursday",
-            "name": "Jeudi de la Douzième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Douzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9535,7 +9535,7 @@
         },
         {
             "event_key": "OrdWeekday12Friday",
-            "name": "Vendredi de la Douzième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Douzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9565,7 +9565,7 @@
         },
         {
             "event_key": "OrdWeekday12Saturday",
-            "name": "Samedi de la Douzième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Douzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9610,7 +9610,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque; ou Du Commun des docteurs de l'Église",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque; ou du Commun des docteurs de l'Église",
             "type": "fixed",
             "date": "2026-06-27T00:00:00+00:00",
             "year": 2026,
@@ -9641,7 +9641,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2026-06-27T00:00:00+00:00",
             "year": 2026,
@@ -9757,7 +9757,7 @@
         },
         {
             "event_key": "OrdWeekday13Tuesday",
-            "name": "Mardi de la Treizième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Treizième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9818,7 +9818,7 @@
         },
         {
             "event_key": "OrdWeekday13Wednesday",
-            "name": "Mercredi de la Treizième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Treizième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9848,7 +9848,7 @@
         },
         {
             "event_key": "OrdWeekday13Thursday",
-            "name": "Jeudi de la Treizième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Treizième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9909,7 +9909,7 @@
         },
         {
             "event_key": "OrdWeekday13Saturday",
-            "name": "Samedi de la Treizième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Treizième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9953,7 +9953,7 @@
             "common": [
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour les saints ayant exercé une activité caritative",
+            "common_lcl": "Du Commun des saints et des saintes: Pour les saints ayant exercé une activité caritative",
             "type": "fixed",
             "date": "2026-07-04T00:00:00+00:00",
             "year": 2026,
@@ -9984,7 +9984,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2026-07-04T00:00:00+00:00",
             "year": 2026,
@@ -10066,7 +10066,7 @@
         },
         {
             "event_key": "OrdWeekday14Monday",
-            "name": "Lundi de la Quatorzième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Quatorzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10113,7 +10113,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour une vierge martyre; ou Du Commun des vierges: Pour une vierge",
+            "common_lcl": "Du Commun des martyrs: Pour une vierge martyre; ou du Commun des vierges: Pour une vierge",
             "type": "fixed",
             "date": "2026-07-06T00:00:00+00:00",
             "year": 2026,
@@ -10130,7 +10130,7 @@
         },
         {
             "event_key": "OrdWeekday14Tuesday",
-            "name": "Mardi de la Quatorzième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Quatorzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10160,7 +10160,7 @@
         },
         {
             "event_key": "OrdWeekday14Wednesday",
-            "name": "Mercredi de la Quatorzième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Quatorzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10190,7 +10190,7 @@
         },
         {
             "event_key": "OrdWeekday14Thursday",
-            "name": "Jeudi de la Quatorzième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Quatorzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10251,7 +10251,7 @@
         },
         {
             "event_key": "OrdWeekday14Friday",
-            "name": "Vendredi de la Quatorzième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Quatorzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10377,7 +10377,7 @@
         },
         {
             "event_key": "OrdWeekday15Monday",
-            "name": "Lundi de la Quinzième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Quinzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10421,7 +10421,7 @@
             "common": [
                 "Holy Men and Women:For One Saint"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour un saint",
+            "common_lcl": "Du Commun des saints et des saintes: Pour un saint",
             "type": "fixed",
             "date": "2026-07-13T00:00:00+00:00",
             "year": 2026,
@@ -10438,7 +10438,7 @@
         },
         {
             "event_key": "OrdWeekday15Tuesday",
-            "name": "Mardi de la Quinzième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Quinzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10482,7 +10482,7 @@
             "common": [
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour les saints ayant exercé une activité caritative",
+            "common_lcl": "Du Commun des saints et des saintes: Pour les saints ayant exercé une activité caritative",
             "type": "fixed",
             "date": "2026-07-14T00:00:00+00:00",
             "year": 2026,
@@ -10514,7 +10514,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque; ou Du Commun des docteurs de l'Église",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque; ou du Commun des docteurs de l'Église",
             "type": "fixed",
             "date": "2026-07-15T00:00:00+00:00",
             "year": 2026,
@@ -10531,7 +10531,7 @@
         },
         {
             "event_key": "OrdWeekday15Thursday",
-            "name": "Jeudi de la Quinzième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Quinzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10575,7 +10575,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "fixed",
             "date": "2026-07-16T00:00:00+00:00",
             "year": 2026,
@@ -10592,7 +10592,7 @@
         },
         {
             "event_key": "OrdWeekday15Friday",
-            "name": "Vendredi de la Quinzième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Quinzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10622,7 +10622,7 @@
         },
         {
             "event_key": "OrdWeekday15Saturday",
-            "name": "Samedi de la Quinzième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Quinzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10666,7 +10666,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2026-07-18T00:00:00+00:00",
             "year": 2026,
@@ -10748,7 +10748,7 @@
         },
         {
             "event_key": "OrdWeekday16Monday",
-            "name": "Lundi de la Seizième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Seizième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10795,7 +10795,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou Du Commun des pasteurs: Pour un Évêque",
+            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou du Commun des pasteurs: Pour un évêque",
             "type": "fixed",
             "date": "2026-07-20T00:00:00+00:00",
             "year": 2026,
@@ -10812,7 +10812,7 @@
         },
         {
             "event_key": "OrdWeekday16Tuesday",
-            "name": "Mardi de la Seizième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Seizième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10858,7 +10858,7 @@
                 "Doctors",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des docteurs de l'Église; ou Du Commun des saints et saintes: Pour les religieux et les religieuses",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des docteurs de l'Église; ou du Commun des saints et des saintes: Pour les religieux et les religieuses",
             "type": "fixed",
             "date": "2026-07-21T00:00:00+00:00",
             "year": 2026,
@@ -10921,7 +10921,7 @@
                 "Holy Men and Women:For Religious",
                 "Holy Men and Women:For Holy Women"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour les religieux et les religieuses; ou Du Commun des saints et saintes: Pour les saintes femmes",
+            "common_lcl": "Du Commun des saints et des saintes: Pour les religieux et les religieuses; ou du Commun des saints et des saintes: Pour les saintes femmes",
             "type": "fixed",
             "date": "2026-07-23T00:00:00+00:00",
             "year": 2026,
@@ -10938,7 +10938,7 @@
         },
         {
             "event_key": "OrdWeekday16Friday",
-            "name": "Vendredi de la Seizième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Seizième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10983,7 +10983,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For a Monk"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des saints et saintes: Pour un moine",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des saints et des saintes: Pour un moine",
             "type": "fixed",
             "date": "2026-07-24T00:00:00+00:00",
             "year": 2026,
@@ -11096,7 +11096,7 @@
         },
         {
             "event_key": "OrdWeekday17Monday",
-            "name": "Lundi de la Dix-septième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Dix-septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -11126,7 +11126,7 @@
         },
         {
             "event_key": "OrdWeekday17Tuesday",
-            "name": "Mardi de la Dix-septième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Dix-septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -11187,7 +11187,7 @@
         },
         {
             "event_key": "OrdWeekday17Thursday",
-            "name": "Jeudi de la Dix-septième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Dix-septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -11232,7 +11232,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque; ou Du Commun des docteurs de l'Église",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque; ou du Commun des docteurs de l'Église",
             "type": "fixed",
             "date": "2026-07-30T00:00:00+00:00",
             "year": 2026,
@@ -11295,7 +11295,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque; ou Du Commun des docteurs de l'Église",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque; ou du Commun des docteurs de l'Église",
             "type": "fixed",
             "date": "2026-08-01T00:00:00+00:00",
             "year": 2026,
@@ -11377,7 +11377,7 @@
         },
         {
             "event_key": "OrdWeekday18Monday",
-            "name": "Lundi de la Dix-huitième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Dix-huitième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -11421,7 +11421,7 @@
             "common": [
                 "Pastors:For One Pastor"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur",
             "type": "fixed",
             "date": "2026-08-04T00:00:00+00:00",
             "year": 2026,
@@ -11438,7 +11438,7 @@
         },
         {
             "event_key": "OrdWeekday18Wednesday",
-            "name": "Mercredi de la Dix-huitième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Dix-huitième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -11482,7 +11482,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "fixed",
             "date": "2026-08-05T00:00:00+00:00",
             "year": 2026,
@@ -11530,7 +11530,7 @@
         },
         {
             "event_key": "OrdWeekday18Friday",
-            "name": "Vendredi de la Dix-huitième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Dix-huitième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -11606,7 +11606,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des saints et saintes: Pour les religieux et les religieuses",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des saints et des saintes: Pour les religieux et les religieuses",
             "type": "fixed",
             "date": "2026-08-07T00:00:00+00:00",
             "year": 2026,
@@ -11767,7 +11767,7 @@
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For a Nun"
             ],
-            "common_lcl": "Du Commun des vierges: Pour une vierge; ou Du Commun des saints et saintes: Pour une moniale",
+            "common_lcl": "Du Commun des vierges: Pour une vierge; ou du Commun des saints et des saintes: Pour une moniale",
             "type": "fixed",
             "date": "2026-08-11T00:00:00+00:00",
             "year": 2026,
@@ -11784,7 +11784,7 @@
         },
         {
             "event_key": "OrdWeekday19Wednesday",
-            "name": "Mercredi de la Dix-neuvième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Dix-neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -11828,7 +11828,7 @@
             "common": [
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour les religieux et les religieuses",
+            "common_lcl": "Du Commun des saints et des saintes: Pour les religieux et les religieuses",
             "type": "fixed",
             "date": "2026-08-12T00:00:00+00:00",
             "year": 2026,
@@ -11845,7 +11845,7 @@
         },
         {
             "event_key": "OrdWeekday19Thursday",
-            "name": "Jeudi de la Dix-neuvième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Dix-neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -11892,7 +11892,7 @@
                 "Martyrs:For Several Martyrs",
                 "Pastors:For Several Pastors"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour plusieurs martyrs; ou Du Commun des pasteurs: Pour plusieurs pasteurs",
+            "common_lcl": "Du Commun des martyrs: Pour plusieurs martyrs; ou du Commun des pasteurs: Pour plusieurs pasteurs",
             "type": "fixed",
             "date": "2026-08-13T00:00:00+00:00",
             "year": 2026,
@@ -12076,7 +12076,7 @@
         },
         {
             "event_key": "OrdWeekday20Monday",
-            "name": "Lundi de la Vingtième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Vingtième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12106,7 +12106,7 @@
         },
         {
             "event_key": "OrdWeekday20Tuesday",
-            "name": "Mardi de la Vingtième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Vingtième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12136,7 +12136,7 @@
         },
         {
             "event_key": "OrdWeekday20Wednesday",
-            "name": "Mercredi de la Vingtième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Vingtième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12181,7 +12181,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des saints et saintes: Pour les religieux et les religieuses",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des saints et des saintes: Pour les religieux et les religieuses",
             "type": "fixed",
             "date": "2026-08-19T00:00:00+00:00",
             "year": 2026,
@@ -12243,7 +12243,7 @@
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pape",
+            "common_lcl": "Du Commun des pasteurs: Pour un pape",
             "type": "fixed",
             "date": "2026-08-21T00:00:00+00:00",
             "year": 2026,
@@ -12401,7 +12401,7 @@
             "common": [
                 "Holy Men and Women:For One Saint"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour un saint",
+            "common_lcl": "Du Commun des saints et des saintes: Pour un saint",
             "type": "fixed",
             "date": "2026-08-25T00:00:00+00:00",
             "year": 2026,
@@ -12418,7 +12418,7 @@
         },
         {
             "event_key": "OrdWeekday21Wednesday",
-            "name": "Mercredi de la Vingt-et-unième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Vingt-et-unième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12463,7 +12463,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des saints et saintes: Pour les éducateurs",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des saints et des saintes: Pour les éducateurs",
             "type": "fixed",
             "date": "2026-08-26T00:00:00+00:00",
             "year": 2026,
@@ -12523,7 +12523,7 @@
             "common": [
                 "Holy Men and Women:For Holy Women"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour les saintes femmes",
+            "common_lcl": "Du Commun des saints et des saintes: Pour les saintes femmes",
             "type": "fixed",
             "date": "2026-08-27T00:00:00+00:00",
             "year": 2026,
@@ -12667,7 +12667,7 @@
         },
         {
             "event_key": "OrdWeekday22Monday",
-            "name": "Lundi de la Vingt-deuxième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Vingt-deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12697,7 +12697,7 @@
         },
         {
             "event_key": "OrdWeekday22Tuesday",
-            "name": "Mardi de la Vingt-deuxième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Vingt-deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12727,7 +12727,7 @@
         },
         {
             "event_key": "OrdWeekday22Wednesday",
-            "name": "Mercredi de la Vingt-deuxième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Vingt-deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12788,7 +12788,7 @@
         },
         {
             "event_key": "OrdWeekday22Friday",
-            "name": "Vendredi de la Vingt-deuxième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Vingt-deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12818,7 +12818,7 @@
         },
         {
             "event_key": "OrdWeekday22Saturday",
-            "name": "Samedi de la Vingt-deuxième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Vingt-deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12863,7 +12863,7 @@
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Du Commun des vierges: Pour une vierge; ou Du Commun des saints et saintes: Pour les saints ayant exercé une activité caritative",
+            "common_lcl": "Du Commun des vierges: Pour une vierge; ou du Commun des saints et des saintes: Pour les saints ayant exercé une activité caritative",
             "type": "fixed",
             "date": "2026-09-05T00:00:00+00:00",
             "year": 2026,
@@ -12894,7 +12894,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2026-09-05T00:00:00+00:00",
             "year": 2026,
@@ -12976,7 +12976,7 @@
         },
         {
             "event_key": "OrdWeekday23Monday",
-            "name": "Lundi de la Vingt-troisième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Vingt-troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13037,7 +13037,7 @@
         },
         {
             "event_key": "OrdWeekday23Wednesday",
-            "name": "Mercredi de la Vingt-troisième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Vingt-troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13082,7 +13082,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des saints et saintes: Pour les saints ayant exercé une activité caritative",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des saints et des saintes: Pour les saints ayant exercé une activité caritative",
             "type": "fixed",
             "date": "2026-09-09T00:00:00+00:00",
             "year": 2026,
@@ -13099,7 +13099,7 @@
         },
         {
             "event_key": "OrdWeekday23Thursday",
-            "name": "Jeudi de la Vingt-troisième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Vingt-troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13129,7 +13129,7 @@
         },
         {
             "event_key": "OrdWeekday23Friday",
-            "name": "Vendredi de la Vingt-troisième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Vingt-troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13159,7 +13159,7 @@
         },
         {
             "event_key": "OrdWeekday23Saturday",
-            "name": "Samedi de la Vingt-troisième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Vingt-troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13234,7 +13234,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2026-09-12T00:00:00+00:00",
             "year": 2026,
@@ -13395,7 +13395,7 @@
                 "Martyrs:For Several Martyrs",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour plusieurs martyrs; ou Du Commun des pasteurs: Pour un Évêque",
+            "common_lcl": "Du Commun des martyrs: Pour plusieurs martyrs; ou du Commun des pasteurs: Pour un évêque",
             "type": "fixed",
             "date": "2026-09-16T00:00:00+00:00",
             "year": 2026,
@@ -13412,7 +13412,7 @@
         },
         {
             "event_key": "OrdWeekday24Thursday",
-            "name": "Jeudi de la Vingt-quatrième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Vingt-quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13457,7 +13457,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque; ou Du Commun des docteurs de l'Église",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque; ou du Commun des docteurs de l'Église",
             "type": "fixed",
             "date": "2026-09-17T00:00:00+00:00",
             "year": 2026,
@@ -13489,7 +13489,7 @@
                 "Virgins:For One Virgin",
                 "Doctors"
             ],
-            "common_lcl": "Du Commun des vierges: Pour une vierge; ou Du Commun des docteurs de l'Église",
+            "common_lcl": "Du Commun des vierges: Pour une vierge; ou du Commun des docteurs de l'Église",
             "type": "fixed",
             "date": "2026-09-17T00:00:00+00:00",
             "year": 2026,
@@ -13506,7 +13506,7 @@
         },
         {
             "event_key": "OrdWeekday24Friday",
-            "name": "Vendredi de la Vingt-quatrième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Vingt-quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13536,7 +13536,7 @@
         },
         {
             "event_key": "OrdWeekday24Saturday",
-            "name": "Samedi de la Vingt-quatrième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Vingt-quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13583,7 +13583,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou Du Commun des pasteurs: Pour un Évêque",
+            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou du Commun des pasteurs: Pour un évêque",
             "type": "fixed",
             "date": "2026-09-19T00:00:00+00:00",
             "year": 2026,
@@ -13643,7 +13643,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2026-09-19T00:00:00+00:00",
             "year": 2026,
@@ -13756,7 +13756,7 @@
         },
         {
             "event_key": "OrdWeekday25Tuesday",
-            "name": "Mardi de la Vingt-cinquième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Vingt-cinquième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13801,7 +13801,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des saints et saintes: Pour les religieux et les religieuses",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des saints et des saintes: Pour les religieux et les religieuses",
             "type": "fixed",
             "date": "2026-09-23T00:00:00+00:00",
             "year": 2026,
@@ -13818,7 +13818,7 @@
         },
         {
             "event_key": "OrdWeekday25Thursday",
-            "name": "Jeudi de la Vingt-cinquième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Vingt-cinquième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13848,7 +13848,7 @@
         },
         {
             "event_key": "OrdWeekday25Friday",
-            "name": "Vendredi de la Vingt-cinquième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Vingt-cinquième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13878,7 +13878,7 @@
         },
         {
             "event_key": "OrdWeekday25Saturday",
-            "name": "Samedi de la Vingt-cinquième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Vingt-cinquième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13953,7 +13953,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2026-09-26T00:00:00+00:00",
             "year": 2026,
@@ -14035,7 +14035,7 @@
         },
         {
             "event_key": "OrdWeekday26Monday",
-            "name": "Lundi de la Vingt-sixième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Vingt-sixième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14251,7 +14251,7 @@
         },
         {
             "event_key": "OrdWeekday26Saturday",
-            "name": "Samedi de la Vingt-sixième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Vingt-sixième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14295,7 +14295,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2026-10-03T00:00:00+00:00",
             "year": 2026,
@@ -14377,7 +14377,7 @@
         },
         {
             "event_key": "OrdWeekday27Monday",
-            "name": "Lundi de la Vingt-septième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Vingt-septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14421,7 +14421,7 @@
             "common": [
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour les religieux et les religieuses",
+            "common_lcl": "Du Commun des saints et des saintes: Pour les religieux et les religieuses",
             "type": "fixed",
             "date": "2026-10-05T00:00:00+00:00",
             "year": 2026,
@@ -14438,7 +14438,7 @@
         },
         {
             "event_key": "OrdWeekday27Tuesday",
-            "name": "Mardi de la Vingt-septième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Vingt-septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14483,7 +14483,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For a Monk"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des saints et saintes: Pour un moine",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des saints et des saintes: Pour un moine",
             "type": "fixed",
             "date": "2026-10-06T00:00:00+00:00",
             "year": 2026,
@@ -14531,7 +14531,7 @@
         },
         {
             "event_key": "OrdWeekday27Thursday",
-            "name": "Jeudi de la Vingt-septième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Vingt-septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14561,7 +14561,7 @@
         },
         {
             "event_key": "OrdWeekday27Friday",
-            "name": "Vendredi de la Vingt-septième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Vingt-septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14637,7 +14637,7 @@
                 "Pastors:For Missionaries",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour des missionnaires; ou Du Commun des saints et saintes: Pour les saints ayant exercé une activité caritative",
+            "common_lcl": "Du Commun des pasteurs: Pour des missionnaires; ou du Commun des saints et des saintes: Pour les saints ayant exercé une activité caritative",
             "type": "fixed",
             "date": "2026-10-09T00:00:00+00:00",
             "year": 2026,
@@ -14669,7 +14669,7 @@
                 "Pastors:For One Pastor",
                 "Doctors"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des docteurs de l'Église",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des docteurs de l'Église",
             "type": "fixed",
             "date": "2026-10-09T00:00:00+00:00",
             "year": 2026,
@@ -14686,7 +14686,7 @@
         },
         {
             "event_key": "OrdWeekday27Saturday",
-            "name": "Samedi de la Vingt-septième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Vingt-septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14730,7 +14730,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2026-10-10T00:00:00+00:00",
             "year": 2026,
@@ -14812,7 +14812,7 @@
         },
         {
             "event_key": "OrdWeekday28Monday",
-            "name": "Lundi de la Vingt-huitième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Vingt-huitième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14842,7 +14842,7 @@
         },
         {
             "event_key": "OrdWeekday28Tuesday",
-            "name": "Mardi de la Vingt-huitième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Vingt-huitième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14872,7 +14872,7 @@
         },
         {
             "event_key": "OrdWeekday28Wednesday",
-            "name": "Mercredi de la Vingt-huitième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Vingt-huitième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14919,7 +14919,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou Du Commun des pasteurs: Pour un Pape",
+            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou du Commun des pasteurs: Pour un pape",
             "type": "fixed",
             "date": "2026-10-14T00:00:00+00:00",
             "year": 2026,
@@ -14967,7 +14967,7 @@
         },
         {
             "event_key": "OrdWeekday28Friday",
-            "name": "Vendredi de la Vingt-huitième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Vingt-huitième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15012,7 +15012,7 @@
                 "Holy Men and Women:For Religious",
                 "Holy Men and Women:For Holy Women"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour les religieux et les religieuses; ou Du Commun des saints et saintes: Pour les saintes femmes",
+            "common_lcl": "Du Commun des saints et des saintes: Pour les religieux et les religieuses; ou du Commun des saints et des saintes: Pour les saintes femmes",
             "type": "fixed",
             "date": "2026-10-16T00:00:00+00:00",
             "year": 2026,
@@ -15158,7 +15158,7 @@
         },
         {
             "event_key": "OrdWeekday29Monday",
-            "name": "Lundi de la Vingt-neuvième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Vingt-neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15250,7 +15250,7 @@
         },
         {
             "event_key": "OrdWeekday29Tuesday",
-            "name": "Mardi de la Vingt-neuvième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Vingt-neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15280,7 +15280,7 @@
         },
         {
             "event_key": "OrdWeekday29Wednesday",
-            "name": "Mercredi de la Vingt-neuvième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Vingt-neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15310,7 +15310,7 @@
         },
         {
             "event_key": "OrdWeekday29Thursday",
-            "name": "Jeudi de la Vingt-neuvième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Vingt-neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15354,7 +15354,7 @@
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pape",
+            "common_lcl": "Du Commun des pasteurs: Pour un pape",
             "type": "fixed",
             "date": "2026-10-22T00:00:00+00:00",
             "year": 2026,
@@ -15371,7 +15371,7 @@
         },
         {
             "event_key": "OrdWeekday29Friday",
-            "name": "Vendredi de la Vingt-neuvième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Vingt-neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15416,7 +15416,7 @@
                 "Pastors:For Missionaries",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour des missionnaires; ou Du Commun des saints et saintes: Pour les religieux et les religieuses",
+            "common_lcl": "Du Commun des pasteurs: Pour des missionnaires; ou du Commun des saints et des saintes: Pour les religieux et les religieuses",
             "type": "fixed",
             "date": "2026-10-23T00:00:00+00:00",
             "year": 2026,
@@ -15433,7 +15433,7 @@
         },
         {
             "event_key": "OrdWeekday29Saturday",
-            "name": "Samedi de la Vingt-neuvième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Vingt-neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15478,7 +15478,7 @@
                 "Pastors:For a Bishop",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque; ou Du Commun des pasteurs: Pour des missionnaires",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque; ou du Commun des pasteurs: Pour des missionnaires",
             "type": "fixed",
             "date": "2026-10-24T00:00:00+00:00",
             "year": 2026,
@@ -15509,7 +15509,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2026-10-24T00:00:00+00:00",
             "year": 2026,
@@ -15540,7 +15540,7 @@
             "common": [
                 "Dedication of a Church"
             ],
-            "common_lcl": "Du Commun de la Dédicace d'une église",
+            "common_lcl": "Du Commun de la dédicace d'une église",
             "type": "mobile",
             "date": "2026-10-24T00:00:00+00:00",
             "year": 2026,
@@ -15639,7 +15639,7 @@
             "common": [
                 "Dedication of a Church"
             ],
-            "common_lcl": "Du Commun de la Dédicace d'une église",
+            "common_lcl": "Du Commun de la dédicace d'une église",
             "type": "mobile",
             "date": "2026-10-25T00:00:00+00:00",
             "year": 2026,
@@ -15660,7 +15660,7 @@
         },
         {
             "event_key": "OrdWeekday30Monday",
-            "name": "Lundi de la Trentième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Trentième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15690,7 +15690,7 @@
         },
         {
             "event_key": "OrdWeekday30Tuesday",
-            "name": "Mardi de la Trentième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Trentième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15751,7 +15751,7 @@
         },
         {
             "event_key": "OrdWeekday30Thursday",
-            "name": "Jeudi de la Trentième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Trentième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15781,7 +15781,7 @@
         },
         {
             "event_key": "OrdWeekday30Friday",
-            "name": "Vendredi de la Trentième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Trentième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15811,7 +15811,7 @@
         },
         {
             "event_key": "OrdWeekday30Saturday",
-            "name": "Samedi de la Trentième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Trentième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15855,7 +15855,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2026-10-31T00:00:00+00:00",
             "year": 2026,
@@ -15974,7 +15974,7 @@
         },
         {
             "event_key": "OrdWeekday31Tuesday",
-            "name": "Mardi de la Trente-et-unième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Trente-et-unième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16018,7 +16018,7 @@
             "common": [
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour les religieux et les religieuses",
+            "common_lcl": "Du Commun des saints et des saintes: Pour les religieux et les religieuses",
             "type": "fixed",
             "date": "2026-11-03T00:00:00+00:00",
             "year": 2026,
@@ -16049,7 +16049,7 @@
             "common": [
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque",
             "type": "fixed",
             "date": "2026-11-04T00:00:00+00:00",
             "year": 2026,
@@ -16066,7 +16066,7 @@
         },
         {
             "event_key": "OrdWeekday31Thursday",
-            "name": "Jeudi de la Trente-et-unième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Trente-et-unième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16096,7 +16096,7 @@
         },
         {
             "event_key": "OrdWeekday31Friday",
-            "name": "Vendredi de la Trente-et-unième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Trente-et-unième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16126,7 +16126,7 @@
         },
         {
             "event_key": "OrdWeekday31Saturday",
-            "name": "Samedi de la Trente-et-unième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Trente-et-unième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16170,7 +16170,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2026-11-07T00:00:00+00:00",
             "year": 2026,
@@ -16378,7 +16378,7 @@
         },
         {
             "event_key": "OrdWeekday32Friday",
-            "name": "Vendredi de la Trente-deuxième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Trente-deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16408,7 +16408,7 @@
         },
         {
             "event_key": "OrdWeekday32Saturday",
-            "name": "Samedi de la Trente-deuxième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Trente-deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16452,7 +16452,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2026-11-14T00:00:00+00:00",
             "year": 2026,
@@ -16534,7 +16534,7 @@
         },
         {
             "event_key": "OrdWeekday33Monday",
-            "name": "Lundi de la Trente-troisième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Trente-troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16578,7 +16578,7 @@
             "common": [
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour les saints ayant exercé une activité caritative",
+            "common_lcl": "Du Commun des saints et des saintes: Pour les saints ayant exercé une activité caritative",
             "type": "fixed",
             "date": "2026-11-16T00:00:00+00:00",
             "year": 2026,
@@ -16610,7 +16610,7 @@
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For a Nun"
             ],
-            "common_lcl": "Du Commun des vierges: Pour une vierge; ou Du Commun des saints et saintes: Pour une moniale",
+            "common_lcl": "Du Commun des vierges: Pour une vierge; ou du Commun des saints et des saintes: Pour une moniale",
             "type": "fixed",
             "date": "2026-11-16T00:00:00+00:00",
             "year": 2026,
@@ -16641,7 +16641,7 @@
             "common": [
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour les saints ayant exercé une activité caritative",
+            "common_lcl": "Du Commun des saints et des saintes: Pour les saints ayant exercé une activité caritative",
             "type": "fixed",
             "date": "2026-11-17T00:00:00+00:00",
             "year": 2026,
@@ -16658,7 +16658,7 @@
         },
         {
             "event_key": "OrdWeekday33Wednesday",
-            "name": "Mercredi de la Trente-troisième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Trente-troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16719,7 +16719,7 @@
         },
         {
             "event_key": "OrdWeekday33Thursday",
-            "name": "Jeudi de la Trente-troisième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Trente-troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16749,7 +16749,7 @@
         },
         {
             "event_key": "OrdWeekday33Friday",
-            "name": "Vendredi de la Trente-troisième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Trente-troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16875,7 +16875,7 @@
         },
         {
             "event_key": "OrdWeekday34Monday",
-            "name": "Lundi de la Trente-quatrième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Trente-quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16922,7 +16922,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou Du Commun des pasteurs: Pour un Pape",
+            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou du Commun des pasteurs: Pour un pape",
             "type": "fixed",
             "date": "2026-11-23T00:00:00+00:00",
             "year": 2026,
@@ -16954,7 +16954,7 @@
                 "Pastors:For Missionaries",
                 "Holy Men and Women:For an Abbot"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour des missionnaires; ou Du Commun des saints et saintes: Pour un abbé",
+            "common_lcl": "Du Commun des pasteurs: Pour des missionnaires; ou du Commun des saints et des saintes: Pour un abbé",
             "type": "fixed",
             "date": "2026-11-23T00:00:00+00:00",
             "year": 2026,
@@ -17002,7 +17002,7 @@
         },
         {
             "event_key": "OrdWeekday34Wednesday",
-            "name": "Mercredi de la Trente-quatrième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Trente-quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -17049,7 +17049,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour une vierge martyre; ou Du Commun des vierges: Pour une vierge",
+            "common_lcl": "Du Commun des martyrs: Pour une vierge martyre; ou du Commun des vierges: Pour une vierge",
             "type": "fixed",
             "date": "2026-11-25T00:00:00+00:00",
             "year": 2026,
@@ -17066,7 +17066,7 @@
         },
         {
             "event_key": "OrdWeekday34Thursday",
-            "name": "Jeudi de la Trente-quatrième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Trente-quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -17096,7 +17096,7 @@
         },
         {
             "event_key": "OrdWeekday34Friday",
-            "name": "Vendredi de la Trente-quatrième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Trente-quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -17126,7 +17126,7 @@
         },
         {
             "event_key": "OrdWeekday34Saturday",
-            "name": "Samedi de la Trente-quatrième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Trente-quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -17170,7 +17170,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2026-11-28T00:00:00+00:00",
             "year": 2026,
@@ -18674,119 +18674,119 @@
         "reinstated_events_keys": []
     },
     "messages": [
-        "Le FÊTE 'Saint André, apôtre', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 30 novembre, est supprimé par le <i>célébration qui prime sur les solennités</i> '1er Dimanche de l'Avent' en l'année 2025.",
-        "Le FÊTE 'Les Saints Innocents, martyrs', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 28 décembre, est supprimé par le Dimanche 'La Sainte Famille de Jésus, Marie et Joseph' en l'année 2025.",
-        "Le <I>jour de la semaine</I> 'Mercredi de la Première semaine de l'Avent' est supplanté par le Mémoire 'Saint François-Xavier, prêtre' en l'année 2025.",
-        "Le Mémoire 'Saint Ambroise, évêque et docteur de l'Église', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 7 décembre, est supprimé par le <i>célébration qui prime sur les solennités</i> '2ème Dimanche de l'Avent' en l'année 2025.",
-        "Le <I>jour de la semaine</I> 'Samedi de la Deuxième semaine de l'Avent' est supplanté par le Mémoire 'Sainte Lucie, vierge et martyre' en l'année 2025.",
-        "Le Mémoire 'Saint Jean de La Croix, prêtre et docteur de l'Église', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 14 décembre, est supprimé par le <i>célébration qui prime sur les solennités</i> '3ème Dimanche de l'Avent (Gaudete)' en l'année 2025.",
-        "Le mémoire facultative 'Saint Pierre Canisius, prêtre et docteur de l'Église', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 21 décembre, est supprimé par le <i>célébration qui prime sur les solennités</i> '4ème Dimanche de l'Avent' en l'année 2025.",
-        "Le mémoire facultative 'Saint Jean de Kenty, prêtre' tombe soit entre le 17 déc. et le 24 déc., soit pendant l'Octave de Noël, soit pendant les jours de semaine de la saison de Carême en l'année 2025, rang réduit à Commémoration.",
-        "Le mémoire facultative 'Saint Thomas Becket, évêque et martyr' tombe soit entre le 17 déc. et le 24 déc., soit pendant l'Octave de Noël, soit pendant les jours de semaine de la saison de Carême en l'année 2025, rang réduit à Commémoration.",
-        "Le mémoire facultative 'Saint Sylvestre 1er, pape' tombe soit entre le 17 déc. et le 24 déc., soit pendant l'Octave de Noël, soit pendant les jours de semaine de la saison de Carême en l'année 2025, rang réduit à Commémoration.",
-        "Le mémoire facultative 'Bienheureuse Vierge Marie de Guadaloupé' a été ajouté le 12 décembre depuis l'année 2008 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_lt.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2025.",
-        "Le mémoire facultative 'Saint Juan Diego Cuauhtlatoatzin' a été ajouté le 9 décembre depuis l'année 2008 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_lt.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2025.",
-        "Le mémoire facultative 'Bienheureuse Vierge Marie de Lorette' a été ajouté le 10 décembre depuis l'année 2019 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20191007_decreto-celebrazione-verginediloreto_fr.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2025.",
+        "La célébration 'Saint André, apôtre' (FÊTE), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 30 novembre, est supprimée par '1er Dimanche de l'Avent' (<i>célébration qui prime sur les solennités</i>) en l'année 2025.",
+        "La célébration 'Les Saints Innocents, martyrs' (FÊTE), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 28 décembre, est supprimée par 'La Sainte Famille de Jésus, Marie et Joseph' (Dimanche) en l'année 2025.",
+        "La célébration 'Mercredi de la Première semaine de l'Avent' (<I>jour de la semaine</I>) est supplantée par 'Saint François-Xavier, prêtre' (Mémoire) en l'année 2025.",
+        "La célébration 'Saint Ambroise, évêque et docteur de l'Église' (Mémoire), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 7 décembre, est supprimée par '2ème Dimanche de l'Avent' (<i>célébration qui prime sur les solennités</i>) en l'année 2025.",
+        "La célébration 'Samedi de la Deuxième semaine de l'Avent' (<I>jour de la semaine</I>) est supplantée par 'Sainte Lucie, vierge et martyre' (Mémoire) en l'année 2025.",
+        "La célébration 'Saint Jean de La Croix, prêtre et docteur de l'Église' (Mémoire), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 14 décembre, est supprimée par '3ème Dimanche de l'Avent (Gaudete)' (<i>célébration qui prime sur les solennités</i>) en l'année 2025.",
+        "La célébration 'Saint Pierre Canisius, prêtre et docteur de l'Église' (mémoire facultative), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 21 décembre, est supprimée par '4ème Dimanche de l'Avent' (<i>célébration qui prime sur les solennités</i>) en l'année 2025.",
+        "En l'année 2025, la célébration 'Saint Jean de Kenty, prêtre' (mémoire facultative) tombe entre le 17 et le 24 décembre, dans l'octave de Noël ou en une férie de Carême : elle est réduite au rang de commémoration.",
+        "En l'année 2025, la célébration 'Saint Thomas Becket, évêque et martyr' (mémoire facultative) tombe entre le 17 et le 24 décembre, dans l'octave de Noël ou en une férie de Carême : elle est réduite au rang de commémoration.",
+        "En l'année 2025, la célébration 'Saint Sylvestre 1er, pape' (mémoire facultative) tombe entre le 17 et le 24 décembre, dans l'octave de Noël ou en une férie de Carême : elle est réduite au rang de commémoration.",
+        "La célébration 'Bienheureuse Vierge Marie de Guadaloupé' (mémoire facultative) a été ajoutée le 12 décembre depuis l'année 2008 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_lt.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2025.",
+        "La célébration 'Saint Juan Diego Cuauhtlatoatzin' (mémoire facultative) a été ajoutée le 9 décembre depuis l'année 2008 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_lt.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2025.",
+        "La célébration 'Bienheureuse Vierge Marie de Lorette' (mémoire facultative) a été ajoutée le 10 décembre depuis l'année 2019 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20191007_decreto-celebrazione-verginediloreto_fr.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2025.",
         "Missels trouvés pour la région France : FR_2021.",
-        "Impossible de trouver un fichier de données sanctorale pour Missel romain éd. 2021 approuvé par la Conférence des évêques de France",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> La Messe de la Veillée pour le SOLENNITÉ 'Immaculée Conception de la Bienheureuse Vierge Marie' coïncide avec la <i>célébration qui prime sur les solennités</i> '2ème Dimanche de l'Avent' dans l'année 2025. Le dernier a la priorité : il gardera les Vêpres II et la messe du soir, tandis que 'Immaculée Conception de la Bienheureuse Vierge Marie' n'aura ni une Messe de la Veillée ni les Vêpres I. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
-        "'31ème dimanche du temps ordinaire' est supplanté par le SOLENNITÉ 'Tous les saints' en l'année 2026.",
-        "'10ème dimanche du temps ordinaire' est supplanté par le <i>célébration qui prime sur les solennités</i> 'Le Saint-Sacrement du Corps et du Sang du Christ' en l'année 2026.",
-        "Le FÊTE 'Conversion de Saint Paul, Apôtre', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 25 janvier, est supprimé par le Dimanche '3ème dimanche «du Temps Ordinaire»' en l'année 2026.",
-        "Le FÊTE 'La Chaire de Saint-Pierre, Apôtre', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 22 février, est supprimé par le <i>célébration qui prime sur les solennités</i> '1ère Dimanche de Carême' en l'année 2026.",
-        "Le FÊTE 'Saints Philippe et Jacques, Apôtres', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 3 mai, est supprimé par le <i>célébration qui prime sur les solennités</i> '5ème Dimanche de Pâques' en l'année 2026.",
-        "Le FÊTE 'Saint Matthias, Apôtre', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 14 mai, est supprimé par le <i>célébration qui prime sur les solennités</i> 'Ascension du Seigeur' en l'année 2026.",
-        "Le FÊTE 'La Visitation de la Bienheureuse Vierge Marie', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 31 mai, est supprimé par le <i>célébration qui prime sur les solennités</i> 'Dimanche de la Sainte Trinité' en l'année 2026.",
-        "Le FÊTE 'Saint Luc, évangéliste', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 18 octobre, est supprimé par le Dimanche '29ème dimanche du temps ordinaire' en l'année 2026.",
-        "Le Mémoire 'Saint Polycarpe, évêque et martyr' tombe soit entre le 17 déc. et le 24 déc., soit pendant l'Octave de Noël, soit pendant les jours de semaine de la saison de Carême en l'année 2026, rang réduit à Commémoration.",
-        "Le Mémoire 'Saintes Perpétue et Félicité, martyres' tombe soit entre le 17 déc. et le 24 déc., soit pendant l'Octave de Noël, soit pendant les jours de semaine de la saison de Carême en l'année 2026, rang réduit à Commémoration.",
-        "Le Mémoire 'Saint Jean-Baptiste de la Salle, prêtre', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 7 avril, est supprimé par le <i>célébration qui prime sur les solennités</i> 'Mardi dans l'Octave de Pâques' en l'année 2026.",
-        "Le Mémoire 'Saint Stanislas, évêque et martyr', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 11 avril, est supprimé par le <i>célébration qui prime sur les solennités</i> 'Samedi dans l'Octave de Pâques' en l'année 2026.",
-        "La Mémoire 'Cœur Immaculé de la bienheureuse Vierge Marie' coïncide avec une autre Mémoire 'Saint Antoine de Padoue, prêtre et docteur de l'Église' en l'année 2026. Elles sont toutes deux réduites en rang à des mémoires facultatives (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000630_memoria-immaculati-cordis-mariae-virginis_lt.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>).",
-        "Le Mémoire 'Saint Louis de Gonzague, religieux', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 21 juin, est supprimé par le Dimanche '12ème dimanche du temps ordinaire' en l'année 2026.",
-        "Le Mémoire 'Saint Irénée, évêque et martyr', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 28 juin, est supprimé par le Dimanche '13ème dimanche du temps ordinaire' en l'année 2026.",
-        "Le Mémoire 'Saint Joachim et sainte Anne, parents de la bienheureuse Vierge Marie', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 26 juillet, est supprimé par le Dimanche '17ème dimanche du temps ordinaire' en l'année 2026.",
-        "Le Mémoire 'Saint Jean Chrysostome, évêque et docteur de l'Église', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 13 septembre, est supprimé par le Dimanche '24ème dimanche du temps ordinaire' en l'année 2026.",
-        "Le Mémoire 'Saint Vincent de Paul, prêtre', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 27 septembre, est supprimé par le Dimanche '26ème dimanche du temps ordinaire' en l'année 2026.",
-        "Le Mémoire 'Saint François d'Assise', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 4 octobre, est supprimé par le Dimanche '27ème dimanche du temps ordinaire' en l'année 2026.",
-        "Le Mémoire 'Sainte Cécile, vierge et martyre', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 22 novembre, est supprimé par le SOLENNITÉ 'Notre Seigneur Jésus-Christ Roi de l'Univers' en l'année 2026.",
-        "Le Mémoire 'Saint Maximilien-Marie Kolbe, prêtre et martyr' a été ajouté le 14 août depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
-        "Le Mémoire 'Saint André Kim Tae-gon, prêtre, et saint Paul Chong Ha-sang et leurs compagnons, martyrs', ajouté dans le Editio Typica Tertia 2002 du Missel Romain depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>) et habituellement célébré le 20 septembre, est supprimé par le Dimanche '25ème dimanche du temps ordinaire' en l'année 2026.",
-        "Le Mémoire 'Saint André Dung-Lac, prêtre, et ses compagnons, martyrs' a été ajouté le 24 novembre depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
-        "Le Mémoire 'Saint Pio de Pietrelcina, prêtre' a été ajouté le 23 septembre depuis l'année 2008 (Editio Typica Tertia Emendata 2008), applicable à l'année 2026.",
-        "Le Mémoire 'Sainte Marie Mère de Dieu' a été ajouté le Monday after Pentecost depuis l'année 2018 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2018/03/03/0168/00350.html#francD\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2026.",
-        "Le Mémoire 'Sainte Marie-Madeleine' a été élevé au rang de FÊTE depuis l'année 2016, applicable à l'année 2026 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/articolo-roche-maddalena_fr.pdf\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>).",
-        "Le mémoire facultative 'Saint Jérôme Émilien', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 8 février, est supprimé par le Dimanche '5ème dimanche du temps ordinaire' en l'année 2026.",
-        "Le mémoire facultative 'Saint Pierre Damien, évêque et docteur de l'Église' tombe soit entre le 17 déc. et le 24 déc., soit pendant l'Octave de Noël, soit pendant les jours de semaine de la saison de Carême en l'année 2026, rang réduit à Commémoration.",
-        "Le mémoire facultative 'Saint Casimir' tombe soit entre le 17 déc. et le 24 déc., soit pendant l'Octave de Noël, soit pendant les jours de semaine de la saison de Carême en l'année 2026, rang réduit à Commémoration.",
-        "Le mémoire facultative 'Saint Jean de Dieu, religieux', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 8 mars, est supprimé par le <i>célébration qui prime sur les solennités</i> '3ème Dimanche de Carême' en l'année 2026.",
-        "Le mémoire facultative 'Sainte Françoise Romaine, religieuse' tombe soit entre le 17 déc. et le 24 déc., soit pendant l'Octave de Noël, soit pendant les jours de semaine de la saison de Carême en l'année 2026, rang réduit à Commémoration.",
-        "Le mémoire facultative 'Saint Patrick, évêque' tombe soit entre le 17 déc. et le 24 déc., soit pendant l'Octave de Noël, soit pendant les jours de semaine de la saison de Carême en l'année 2026, rang réduit à Commémoration.",
-        "Le mémoire facultative 'Saint Cyrille de Jérusalem, évêque et docteur de l'Église' tombe soit entre le 17 déc. et le 24 déc., soit pendant l'Octave de Noël, soit pendant les jours de semaine de la saison de Carême en l'année 2026, rang réduit à Commémoration.",
-        "Le mémoire facultative 'Saint Turibio de Mogrovejo, évêque' tombe soit entre le 17 déc. et le 24 déc., soit pendant l'Octave de Noël, soit pendant les jours de semaine de la saison de Carême en l'année 2026, rang réduit à Commémoration.",
-        "Le mémoire facultative 'Saint François de Paule, ermite', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 2 avril, est supprimé par le <i>célébration qui prime sur les solennités</i> 'Jeudi Saint' en l'année 2026.",
-        "Le mémoire facultative 'Saint Isidore, évêque et docteur de l'Église', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 4 avril, est supprimé par le <i>célébration qui prime sur les solennités</i> 'Vigile pascale' en l'année 2026.",
-        "Le mémoire facultative 'Saint Vincent Ferrier, prêtre', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 5 avril, est supprimé par le <i>célébration qui prime sur les solennités</i> 'Dimanche de Pâques la Résurrection du Seigneur' en l'année 2026.",
-        "Le mémoire facultative 'Saint Bède le Vénérable, prêtre et docteur de l'Église', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 25 mai, est supprimé par le Mémoire 'Sainte Marie Mère de Dieu' en l'année 2026.",
-        "Le mémoire facultative 'Saint Grégoire VII, pape', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 25 mai, est supprimé par le Mémoire 'Sainte Marie Mère de Dieu' en l'année 2026.",
-        "Le mémoire facultative 'Sainte Marie-Madeleine de Pazzi, vierge', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 25 mai, est supprimé par le Mémoire 'Sainte Marie Mère de Dieu' en l'année 2026.",
-        "Le mémoire facultative 'Saint Antoine-Marie Zaccaria, prêtre', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 5 juillet, est supprimé par le Dimanche '14ème dimanche du temps ordinaire' en l'année 2026.",
-        "Le mémoire facultative 'Saint Eusèbe de Verceil, évêque', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 2 août, est supprimé par le Dimanche '18ème dimanche du temps ordinaire' en l'année 2026.",
-        "Le mémoire facultative 'Saint Étienne de Hongrie', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 16 août, est supprimé par le Dimanche '20ème dimanche du temps ordinaire' en l'année 2026.",
-        "Le mémoire facultative 'Sainte Rose de Lima, vierge', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 23 août, est supprimé par le Dimanche '21ème dimanche du temps ordinaire' en l'année 2026.",
-        "Le mémoire facultative 'Saint Albert le Grand, évêque et docteur de l'Église', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 15 novembre, est supprimé par le Dimanche '33ème dimanche du temps ordinaire' en l'année 2026.",
-        "Le mémoire facultative 'Le Saint Nom de Jésus' a été ajouté le 3 janvier depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
-        "Le mémoire facultative 'Sainte Joséphine Bakhita, vierge', ajouté dans le Editio Typica Tertia 2002 du Missel Romain depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>) et habituellement célébré le 8 février, est supprimé par le Dimanche '5ème dimanche du temps ordinaire' en l'année 2026.",
-        "Le mémoire facultative 'Saint Adalbert, évêque et martyr' a été ajouté le 23 avril depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
-        "Le mémoire facultative 'Saint Louis-Marie Grignion de Montfort, prêtre' a été ajouté le 28 avril depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
-        "Le mémoire facultative 'Bienheureuse Vierge Marie de Fatima' a été ajouté le 13 mai depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
-        "Le mémoire facultative 'Saint Christophe Magallanès, prêtre, et ses compagnons, martyrs' a été ajouté le 21 mai depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
-        "Le mémoire facultative 'Sainte Rita de Cascia, religieuse' a été ajouté le 22 mai depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
-        "Le mémoire facultative 'Saints Augustin Zhao Rong, prêtre, et ses compagnons, martyrs' a été ajouté le 9 juillet depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
-        "Le mémoire facultative 'Saint Apollinaire, évêque et martyr' a été ajouté le 20 juillet depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
-        "Le mémoire facultative 'Saint Charbel Makhlouf, prêtre' a été ajouté le 24 juillet depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
-        "Le mémoire facultative 'Saint Pierre-Julien Eymard, prêtre', ajouté dans le Editio Typica Tertia 2002 du Missel Romain depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>) et habituellement célébré le 2 août, est supprimé par le Dimanche '18ème dimanche du temps ordinaire' en l'année 2026.",
-        "Le mémoire facultative 'Sainte Thérèse-Bénédicte de la Croix, vierge et martyre', ajouté dans le Editio Typica Tertia 2002 du Missel Romain depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>) et habituellement célébré le 9 août, est supprimé par le Dimanche '19ème dimanche du temps ordinaire' en l'année 2026.",
-        "Le mémoire facultative 'Saint Pierre Claver, prêtre' a été ajouté le 9 septembre depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
-        "Le mémoire facultative 'Le Saint Nom de Marie' a été ajouté le 12 septembre depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
-        "Le mémoire facultative 'Saint Laurent Ruiz et ses compagnons, martyrs' a été ajouté le 28 septembre depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
-        "Le mémoire facultative 'Sainte Catherine d'Alexandrie, vierge et martyre' a été ajouté le 25 novembre depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
+        "Impossible de trouver un fichier de données du sanctoral pour Missel romain éd. 2021 approuvé par la Conférence des évêques de France",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> En l'année 2025, la Messe de la Veillée de 'Immaculée Conception de la Bienheureuse Vierge Marie' (SOLENNITÉ) coïncide avec '2ème Dimanche de l'Avent' (<i>célébration qui prime sur les solennités</i>). La seconde célébration a la préséance : elle garde les Vêpres II et la messe du soir, tandis que 'Immaculée Conception de la Bienheureuse Vierge Marie' n'aura ni Messe de la Veillée ni Vêpres I. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "La célébration '31ème dimanche du temps ordinaire' est supplantée par 'Tous les saints' (SOLENNITÉ) en l'année 2026.",
+        "La célébration '10ème dimanche du temps ordinaire' est supplantée par 'Le Saint-Sacrement du Corps et du Sang du Christ' (<i>célébration qui prime sur les solennités</i>) en l'année 2026.",
+        "La célébration 'Conversion de Saint Paul, Apôtre' (FÊTE), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 25 janvier, est supprimée par '3ème dimanche «du Temps Ordinaire»' (Dimanche) en l'année 2026.",
+        "La célébration 'La Chaire de Saint-Pierre, Apôtre' (FÊTE), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 22 février, est supprimée par '1ère Dimanche de Carême' (<i>célébration qui prime sur les solennités</i>) en l'année 2026.",
+        "La célébration 'Saints Philippe et Jacques, Apôtres' (FÊTE), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 3 mai, est supprimée par '5ème Dimanche de Pâques' (<i>célébration qui prime sur les solennités</i>) en l'année 2026.",
+        "La célébration 'Saint Matthias, Apôtre' (FÊTE), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 14 mai, est supprimée par 'Ascension du Seigeur' (<i>célébration qui prime sur les solennités</i>) en l'année 2026.",
+        "La célébration 'La Visitation de la Bienheureuse Vierge Marie' (FÊTE), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 31 mai, est supprimée par 'Dimanche de la Sainte Trinité' (<i>célébration qui prime sur les solennités</i>) en l'année 2026.",
+        "La célébration 'Saint Luc, évangéliste' (FÊTE), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 18 octobre, est supprimée par '29ème dimanche du temps ordinaire' (Dimanche) en l'année 2026.",
+        "En l'année 2026, la célébration 'Saint Polycarpe, évêque et martyr' (Mémoire) tombe entre le 17 et le 24 décembre, dans l'octave de Noël ou en une férie de Carême : elle est réduite au rang de commémoration.",
+        "En l'année 2026, la célébration 'Saintes Perpétue et Félicité, martyres' (Mémoire) tombe entre le 17 et le 24 décembre, dans l'octave de Noël ou en une férie de Carême : elle est réduite au rang de commémoration.",
+        "La célébration 'Saint Jean-Baptiste de la Salle, prêtre' (Mémoire), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 7 avril, est supprimée par 'Mardi dans l'Octave de Pâques' (<i>célébration qui prime sur les solennités</i>) en l'année 2026.",
+        "La célébration 'Saint Stanislas, évêque et martyr' (Mémoire), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 11 avril, est supprimée par 'Samedi dans l'Octave de Pâques' (<i>célébration qui prime sur les solennités</i>) en l'année 2026.",
+        "La mémoire 'Cœur Immaculé de la bienheureuse Vierge Marie' coïncide avec une autre mémoire, 'Saint Antoine de Padoue, prêtre et docteur de l'Église', en l'année 2026. Elles sont toutes deux réduites au rang de mémoires facultatives (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000630_memoria-immaculati-cordis-mariae-virginis_lt.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>).",
+        "La célébration 'Saint Louis de Gonzague, religieux' (Mémoire), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 21 juin, est supprimée par '12ème dimanche du temps ordinaire' (Dimanche) en l'année 2026.",
+        "La célébration 'Saint Irénée, évêque et martyr' (Mémoire), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 28 juin, est supprimée par '13ème dimanche du temps ordinaire' (Dimanche) en l'année 2026.",
+        "La célébration 'Saint Joachim et sainte Anne, parents de la bienheureuse Vierge Marie' (Mémoire), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 26 juillet, est supprimée par '17ème dimanche du temps ordinaire' (Dimanche) en l'année 2026.",
+        "La célébration 'Saint Jean Chrysostome, évêque et docteur de l'Église' (Mémoire), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 13 septembre, est supprimée par '24ème dimanche du temps ordinaire' (Dimanche) en l'année 2026.",
+        "La célébration 'Saint Vincent de Paul, prêtre' (Mémoire), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 27 septembre, est supprimée par '26ème dimanche du temps ordinaire' (Dimanche) en l'année 2026.",
+        "La célébration 'Saint François d'Assise' (Mémoire), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 4 octobre, est supprimée par '27ème dimanche du temps ordinaire' (Dimanche) en l'année 2026.",
+        "La célébration 'Sainte Cécile, vierge et martyre' (Mémoire), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 22 novembre, est supprimée par 'Notre Seigneur Jésus-Christ Roi de l'Univers' (SOLENNITÉ) en l'année 2026.",
+        "La célébration 'Saint Maximilien-Marie Kolbe, prêtre et martyr' (Mémoire) a été ajoutée le 14 août depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
+        "La célébration 'Saint André Kim Tae-gon, prêtre, et saint Paul Chong Ha-sang et leurs compagnons, martyrs' (Mémoire), ajoutée au Missel romain (Editio Typica Tertia 2002) depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>) et habituellement célébrée le 20 septembre, est supprimée par '25ème dimanche du temps ordinaire' (Dimanche) en l'année 2026.",
+        "La célébration 'Saint André Dung-Lac, prêtre, et ses compagnons, martyrs' (Mémoire) a été ajoutée le 24 novembre depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
+        "La célébration 'Saint Pio de Pietrelcina, prêtre' (Mémoire) a été ajoutée le 23 septembre depuis l'année 2008 (Editio Typica Tertia Emendata 2008), applicable à l'année 2026.",
+        "La célébration 'Sainte Marie Mère de Dieu' (Mémoire) a été ajoutée le Monday after Pentecost depuis l'année 2018 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2018/03/03/0168/00350.html#francD\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2026.",
+        "La célébration 'Sainte Marie-Madeleine' (Mémoire) a été élevée au rang de FÊTE depuis l'année 2016, applicable à l'année 2026 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/articolo-roche-maddalena_fr.pdf\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>).",
+        "La célébration 'Saint Jérôme Émilien' (mémoire facultative), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 8 février, est supprimée par '5ème dimanche du temps ordinaire' (Dimanche) en l'année 2026.",
+        "En l'année 2026, la célébration 'Saint Pierre Damien, évêque et docteur de l'Église' (mémoire facultative) tombe entre le 17 et le 24 décembre, dans l'octave de Noël ou en une férie de Carême : elle est réduite au rang de commémoration.",
+        "En l'année 2026, la célébration 'Saint Casimir' (mémoire facultative) tombe entre le 17 et le 24 décembre, dans l'octave de Noël ou en une férie de Carême : elle est réduite au rang de commémoration.",
+        "La célébration 'Saint Jean de Dieu, religieux' (mémoire facultative), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 8 mars, est supprimée par '3ème Dimanche de Carême' (<i>célébration qui prime sur les solennités</i>) en l'année 2026.",
+        "En l'année 2026, la célébration 'Sainte Françoise Romaine, religieuse' (mémoire facultative) tombe entre le 17 et le 24 décembre, dans l'octave de Noël ou en une férie de Carême : elle est réduite au rang de commémoration.",
+        "En l'année 2026, la célébration 'Saint Patrick, évêque' (mémoire facultative) tombe entre le 17 et le 24 décembre, dans l'octave de Noël ou en une férie de Carême : elle est réduite au rang de commémoration.",
+        "En l'année 2026, la célébration 'Saint Cyrille de Jérusalem, évêque et docteur de l'Église' (mémoire facultative) tombe entre le 17 et le 24 décembre, dans l'octave de Noël ou en une férie de Carême : elle est réduite au rang de commémoration.",
+        "En l'année 2026, la célébration 'Saint Turibio de Mogrovejo, évêque' (mémoire facultative) tombe entre le 17 et le 24 décembre, dans l'octave de Noël ou en une férie de Carême : elle est réduite au rang de commémoration.",
+        "La célébration 'Saint François de Paule, ermite' (mémoire facultative), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 2 avril, est supprimée par 'Jeudi Saint' (<i>célébration qui prime sur les solennités</i>) en l'année 2026.",
+        "La célébration 'Saint Isidore, évêque et docteur de l'Église' (mémoire facultative), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 4 avril, est supprimée par 'Vigile pascale' (<i>célébration qui prime sur les solennités</i>) en l'année 2026.",
+        "La célébration 'Saint Vincent Ferrier, prêtre' (mémoire facultative), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 5 avril, est supprimée par 'Dimanche de Pâques la Résurrection du Seigneur' (<i>célébration qui prime sur les solennités</i>) en l'année 2026.",
+        "La célébration 'Saint Bède le Vénérable, prêtre et docteur de l'Église' (mémoire facultative), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 25 mai, est supprimée par 'Sainte Marie Mère de Dieu' (Mémoire) en l'année 2026.",
+        "La célébration 'Saint Grégoire VII, pape' (mémoire facultative), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 25 mai, est supprimée par 'Sainte Marie Mère de Dieu' (Mémoire) en l'année 2026.",
+        "La célébration 'Sainte Marie-Madeleine de Pazzi, vierge' (mémoire facultative), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 25 mai, est supprimée par 'Sainte Marie Mère de Dieu' (Mémoire) en l'année 2026.",
+        "La célébration 'Saint Antoine-Marie Zaccaria, prêtre' (mémoire facultative), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 5 juillet, est supprimée par '14ème dimanche du temps ordinaire' (Dimanche) en l'année 2026.",
+        "La célébration 'Saint Eusèbe de Verceil, évêque' (mémoire facultative), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 2 août, est supprimée par '18ème dimanche du temps ordinaire' (Dimanche) en l'année 2026.",
+        "La célébration 'Saint Étienne de Hongrie' (mémoire facultative), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 16 août, est supprimée par '20ème dimanche du temps ordinaire' (Dimanche) en l'année 2026.",
+        "La célébration 'Sainte Rose de Lima, vierge' (mémoire facultative), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 23 août, est supprimée par '21ème dimanche du temps ordinaire' (Dimanche) en l'année 2026.",
+        "La célébration 'Saint Albert le Grand, évêque et docteur de l'Église' (mémoire facultative), ajoutée au Missel romain (Editio Typica 1970) depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébrée le 15 novembre, est supprimée par '33ème dimanche du temps ordinaire' (Dimanche) en l'année 2026.",
+        "La célébration 'Le Saint Nom de Jésus' (mémoire facultative) a été ajoutée le 3 janvier depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
+        "La célébration 'Sainte Joséphine Bakhita, vierge' (mémoire facultative), ajoutée au Missel romain (Editio Typica Tertia 2002) depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>) et habituellement célébrée le 8 février, est supprimée par '5ème dimanche du temps ordinaire' (Dimanche) en l'année 2026.",
+        "La célébration 'Saint Adalbert, évêque et martyr' (mémoire facultative) a été ajoutée le 23 avril depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
+        "La célébration 'Saint Louis-Marie Grignion de Montfort, prêtre' (mémoire facultative) a été ajoutée le 28 avril depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
+        "La célébration 'Bienheureuse Vierge Marie de Fatima' (mémoire facultative) a été ajoutée le 13 mai depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
+        "La célébration 'Saint Christophe Magallanès, prêtre, et ses compagnons, martyrs' (mémoire facultative) a été ajoutée le 21 mai depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
+        "La célébration 'Sainte Rita de Cascia, religieuse' (mémoire facultative) a été ajoutée le 22 mai depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
+        "La célébration 'Saints Augustin Zhao Rong, prêtre, et ses compagnons, martyrs' (mémoire facultative) a été ajoutée le 9 juillet depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
+        "La célébration 'Saint Apollinaire, évêque et martyr' (mémoire facultative) a été ajoutée le 20 juillet depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
+        "La célébration 'Saint Charbel Makhlouf, prêtre' (mémoire facultative) a été ajoutée le 24 juillet depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
+        "La célébration 'Saint Pierre-Julien Eymard, prêtre' (mémoire facultative), ajoutée au Missel romain (Editio Typica Tertia 2002) depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>) et habituellement célébrée le 2 août, est supprimée par '18ème dimanche du temps ordinaire' (Dimanche) en l'année 2026.",
+        "La célébration 'Sainte Thérèse-Bénédicte de la Croix, vierge et martyre' (mémoire facultative), ajoutée au Missel romain (Editio Typica Tertia 2002) depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>) et habituellement célébrée le 9 août, est supprimée par '19ème dimanche du temps ordinaire' (Dimanche) en l'année 2026.",
+        "La célébration 'Saint Pierre Claver, prêtre' (mémoire facultative) a été ajoutée le 9 septembre depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
+        "La célébration 'Le Saint Nom de Marie' (mémoire facultative) a été ajoutée le 12 septembre depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
+        "La célébration 'Saint Laurent Ruiz et ses compagnons, martyrs' (mémoire facultative) a été ajoutée le 28 septembre depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
+        "La célébration 'Sainte Catherine d'Alexandrie, vierge et martyre' (mémoire facultative) a été ajoutée le 25 novembre depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2026.",
         "La mémoire facultative 'Sainte Jeanne-Françoise de Chantal, religieuse' a été transférée du 12 déc. au 12 août depuis l'année 2002 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_lt.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2026.",
-        "Le mémoire facultative 'Saint Jean XXIII, pape', ajouté le 11 octobre depuis l'année 2014 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20140529_decreto-calendario-generale-gxxiii-gpii_fr.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), est cependant remplacé par le Dimanche '28ème dimanche du temps ordinaire' en l'année 2026.",
-        "Le mémoire facultative 'Saint Jean-Paul II, pape' a été ajouté le 22 octobre depuis l'année 2014 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20140529_decreto-calendario-generale-gxxiii-gpii_fr.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2026.",
-        "Le mémoire facultative 'Saint Paul VI, pape' a été ajouté le 29 mai depuis l'année 2019 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20190125_decreto-celebrazione-paolovi_fr.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2026.",
-        "Le mémoire facultative 'Sainte Faustine Kowalska' a été ajouté le 5 octobre depuis l'année 2020 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20200518_decreto-celebrazione-santafaustina_fr.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2026.",
-        "Le mémoire facultative 'Saint Grégoire de Narek, abbé et docteur de l'Église' a été ajouté le 27 février depuis l'année 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_fr.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2026.",
-        "Le mémoire facultative 'Saint Grégoire de Narek, abbé et docteur de l'Église' tombe soit entre le 17 déc. et le 24 déc., soit pendant l'Octave de Noël, soit pendant les jours de semaine de la saison de Carême en l'année 2026, rang réduit à Commémoration.",
-        "Le mémoire facultative 'Saint Jean d'Avila, prêtre et docteur de l'Église', ajouté le 10 mai depuis l'année 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_fr.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), est cependant remplacé par le <i>célébration qui prime sur les solennités</i> '6ème Dimanche de Pâques' en l'année 2026.",
-        "Le mémoire facultative 'Sainte Hildegarde de Bingen, vierge et docteur de l'Église' a été ajouté le 17 septembre depuis l'année 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_fr.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2026.",
-        "Le mémoire facultative 'Sainte Teresa de Calcutta, vierge' a été ajouté le 5 septembre depuis l'année 2025 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2025/02/11/0125/00250.html#francese\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2026.",
-        "Le mémoire facultative 'Saint John Henry Newman, prêtre et docteur de l’Église' a été ajouté le 9 octobre depuis l'année 2026 (<a href=\"https://www.vatican.va/content/romancuria/fr/dicasteri/dicastero-culto-divino-e-disciplina-sacramenti/documenti/20251109-decreto-iscrizione-newman.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2026.",
+        "La célébration 'Saint Jean XXIII, pape' (mémoire facultative), ajoutée le 11 octobre depuis l'année 2014 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20140529_decreto-calendario-generale-gxxiii-gpii_fr.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), est cependant supplantée par '28ème dimanche du temps ordinaire' (Dimanche) en l'année 2026.",
+        "La célébration 'Saint Jean-Paul II, pape' (mémoire facultative) a été ajoutée le 22 octobre depuis l'année 2014 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20140529_decreto-calendario-generale-gxxiii-gpii_fr.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2026.",
+        "La célébration 'Saint Paul VI, pape' (mémoire facultative) a été ajoutée le 29 mai depuis l'année 2019 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20190125_decreto-celebrazione-paolovi_fr.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2026.",
+        "La célébration 'Sainte Faustine Kowalska' (mémoire facultative) a été ajoutée le 5 octobre depuis l'année 2020 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20200518_decreto-celebrazione-santafaustina_fr.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2026.",
+        "La célébration 'Saint Grégoire de Narek, abbé et docteur de l'Église' (mémoire facultative) a été ajoutée le 27 février depuis l'année 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_fr.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2026.",
+        "En l'année 2026, la célébration 'Saint Grégoire de Narek, abbé et docteur de l'Église' (mémoire facultative) tombe entre le 17 et le 24 décembre, dans l'octave de Noël ou en une férie de Carême : elle est réduite au rang de commémoration.",
+        "La célébration 'Saint Jean d'Avila, prêtre et docteur de l'Église' (mémoire facultative), ajoutée le 10 mai depuis l'année 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_fr.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), est cependant supplantée par '6ème Dimanche de Pâques' (<i>célébration qui prime sur les solennités</i>) en l'année 2026.",
+        "La célébration 'Sainte Hildegarde de Bingen, vierge et docteur de l'Église' (mémoire facultative) a été ajoutée le 17 septembre depuis l'année 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_fr.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2026.",
+        "La célébration 'Sainte Teresa de Calcutta, vierge' (mémoire facultative) a été ajoutée le 5 septembre depuis l'année 2025 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2025/02/11/0125/00250.html#francese\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2026.",
+        "La célébration 'Saint John Henry Newman, prêtre et docteur de l’Église' (mémoire facultative) a été ajoutée le 9 octobre depuis l'année 2026 (<a href=\"https://www.vatican.va/content/romancuria/fr/dicasteri/dicastero-culto-divino-e-disciplina-sacramenti/documenti/20251109-decreto-iscrizione-newman.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2026.",
         "'<i>Sainte Thérèse d'Avila, vierge</i>' a été déclarée Docteur de l'Église depuis l'année 1971, applicable à l'année 2026 ( <a href=\"https://www.vatican.va/content/paul-vi/la/apost_letters/documents/hf_p-vi_apl_19700927_multiformis-sapientia.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a> ).",
         "'<i>Sainte Catherine de Sienne, vierge</i>' a été déclarée Docteur de l'Église depuis l'année 1971, applicable à l'année 2026 ( <a href=\"https://www.vatican.va/content/paul-vi/la/apost_letters/documents/hf_p-vi_apl_19701004_mirabilis-in-ecclesia.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a> ).",
         "'<i>Sainte Thérèse de l'Enfant-Jésus, vierge</i>' a été déclarée Docteur de l'Église depuis l'année 1998, applicable à l'année 2026 ( <a href=\"https://www.vatican.va/content/john-paul-ii/fr/apost_letters/1997/documents/hf_jp-ii_apl_19101997_divini-amoris.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a> ).",
         "Missels trouvés pour la région France : FR_2021.",
-        "Impossible de trouver un fichier de données sanctorale pour Missel romain éd. 2021 approuvé par la Conférence des évêques de France",
+        "Impossible de trouver un fichier de données du sanctoral pour Missel romain éd. 2021 approuvé par la Conférence des évêques de France",
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> La FÊTE 'Sainte Thérèse-Bénédicte de la Croix, vierge et martyre, patronne de l'Europe', habituellement célébrée le 9 août, a été supprimée par le Dimanche '19ème dimanche du temps ordinaire' en l'année 2026, et bien qu'elle ait été élevée à une fête patronale pour le calendrier FR, elle n'a pas été rétablie.",
-        "Le mémoire facultative 'Sainte Geneviève, vierge' a été ajouté le 3 janvier depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2026.",
-        "Le mémoire facultative 'Saint Remi, évêque' a été ajouté le 15 janvier depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2026.",
+        "La célébration 'Sainte Geneviève, vierge' (mémoire facultative) a été ajoutée le 3 janvier depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2026.",
+        "La célébration 'Saint Remi, évêque' (mémoire facultative) a été ajoutée le 15 janvier depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2026.",
         "L'mémoire facultative 'Sainte Bernadette Soubirous, vierge' n'a pas été ajouté au calendrier le 18 février car il est en conflit avec un événement liturgique existant dans l'année 2026.",
-        "Le mémoire facultative 'Sainte Louise de Marillac' a été ajouté le 9 mai depuis l'année 2022 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2026.",
-        "Le mémoire facultative 'Saint Yves, prêtre' a été ajouté le 19 mai depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2026.",
-        "Le Mémoire 'Sainte Jeanne d'Arc, vierge, patronne secondaire de la France' a été ajouté le 30 mai depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2026.",
-        "Le mémoire facultative 'Saints Pothin, évêque, Blandine, vierge, et leurs compagnons, martyrs' a été ajouté le 2 juin depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2026.",
-        "Le mémoire facultative 'Sainte Clotilde' a été ajouté le 4 juin depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2026.",
+        "La célébration 'Sainte Louise de Marillac' (mémoire facultative) a été ajoutée le 9 mai depuis l'année 2022 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2026.",
+        "La célébration 'Saint Yves, prêtre' (mémoire facultative) a été ajoutée le 19 mai depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2026.",
+        "La célébration 'Sainte Jeanne d'Arc, vierge, patronne secondaire de la France' (Mémoire) a été ajoutée le 30 mai depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2026.",
+        "La célébration 'Saints Pothin, évêque, Blandine, vierge, et leurs compagnons, martyrs' (mémoire facultative) a été ajoutée le 2 juin depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2026.",
+        "La célébration 'Sainte Clotilde' (mémoire facultative) a été ajoutée le 4 juin depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2026.",
         "Le grade de la mémoire facultative 'Saint Louis' a été changé en 'Mémoire' dans le calendrier national 'FR' depuis l'année 2022 (source unknown #handleNationalCalendarEvents), applicable à l'année 2026.",
-        "Le mémoire facultative '<i>Saint Joseph de Calasanz, prêtre</i>' est transféré de 25 août à 26 août selon le Missel romain éd. 2021 approuvé par la Conférence des évêques de France, pour faire de la place à '<i>make way for Saint Louis, an obligatory memorial on August 25</i>' : applicable à l'année 2026.",
-        "Le mémoire facultative 'Saint Césaire d'Arles, évêque' a été ajouté le 26 août depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2026.",
-        "Le mémoire facultative 'Bienheureuse Vierge Marie de La Salette' a été ajouté le 19 septembre depuis l'année 2022 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2026.",
+        "La célébration '<i>Saint Joseph de Calasanz, prêtre</i>' (mémoire facultative) est transférée du 25 août au 26 août selon le Missel romain éd. 2021 approuvé par la Conférence des évêques de France, pour laisser place à '<i>make way for Saint Louis, an obligatory memorial on August 25</i>' : applicable à l'année 2026.",
+        "La célébration 'Saint Césaire d'Arles, évêque' (mémoire facultative) a été ajoutée le 26 août depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2026.",
+        "La célébration 'Bienheureuse Vierge Marie de La Salette' (mémoire facultative) a été ajoutée le 19 septembre depuis l'année 2022 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2026.",
         "Le nom de Mémoire 'Sainte Thérèse de l'Enfant Jésus, vierge et docteur de l'Église' a été changé en 'Sainte Thérèse de l'Enfant-Jésus, vierge et docteur de l'Église, patronne secondaire de la France' dans le calendrier national 'FR' depuis l'année 1998, applicable à l'année 2026.",
-        "Le SOLENNITÉ 'Dédicace des églises consacrées dont on ne connaît pas la date de consécration' a été ajouté le <i>last sunday of october</i> depuis l'année 1972 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2026.",
-        "Le jour de la semaine '<i>Samedi de la Huitième Semaine du Temps Ordinaire</i>' est supplanté par le Mémoire '<i>Sainte Jeanne d'Arc, vierge, patronne secondaire de la France</i>' en l'année 2026.",
-        "Le jour de la semaine '<i>Jeudi de la Seizième Semaine du Temps Ordinaire</i>' est supplanté par le FÊTE '<i>Sainte Brigitte, religieuse, patronne de l'Europe</i>' en l'année 2026.",
-        "Le jour de la semaine '<i>Mardi de la Vingt-et-unième Semaine du Temps Ordinaire</i>' est supplanté par le Mémoire '<i>Saint Louis</i>' en l'année 2026.",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> La Messe de la Veillée pour le SOLENNITÉ 'Saints Pierre et Paul, Apôtres' coïncide avec la Dimanche '13ème dimanche du temps ordinaire' dans l'année 2026. Les Vêpres sont les Vêpres I de 'Saints Pierre et Paul, Apôtres', qui est de rang supérieur, tandis que la messe du soir est celle de '13ème dimanche du temps ordinaire', le jour de précepte. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> La Messe de la Veillée pour le Dimanche '20ème dimanche du temps ordinaire' coïncide avec la SOLENNITÉ 'Assomption de la Bienheureuse Vierge Marie, patronne principale de la France' dans l'année 2026. La messe du soir est la Messe de la Veillée de '20ème dimanche du temps ordinaire', le jour de précepte, tandis que les Vêpres sont les Vêpres II de 'Assomption de la Bienheureuse Vierge Marie, patronne principale de la France', qui est de rang supérieur. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "La célébration 'Dédicace des églises consacrées dont on ne connaît pas la date de consécration' (SOLENNITÉ) a été ajoutée le <i>last sunday of october</i> depuis l'année 1972 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2026.",
+        "La célébration '<i>Samedi de la Huitième semaine du temps ordinaire</i>' (jour de la semaine) est supplantée par '<i>Sainte Jeanne d'Arc, vierge, patronne secondaire de la France</i>' (Mémoire) en l'année 2026.",
+        "La célébration '<i>Jeudi de la Seizième semaine du temps ordinaire</i>' (jour de la semaine) est supplantée par '<i>Sainte Brigitte, religieuse, patronne de l'Europe</i>' (FÊTE) en l'année 2026.",
+        "La célébration '<i>Mardi de la Vingt-et-unième semaine du temps ordinaire</i>' (jour de la semaine) est supplantée par '<i>Saint Louis</i>' (Mémoire) en l'année 2026.",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> En l'année 2026, la Messe de la Veillée de 'Saints Pierre et Paul, Apôtres' (SOLENNITÉ) coïncide avec '13ème dimanche du temps ordinaire' (Dimanche). Les Vêpres sont les Vêpres I de 'Saints Pierre et Paul, Apôtres', qui est de rang supérieur, tandis que la messe du soir est celle de '13ème dimanche du temps ordinaire', le jour de précepte. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> En l'année 2026, la Messe de la Veillée de '20ème dimanche du temps ordinaire' (Dimanche) coïncide avec 'Assomption de la Bienheureuse Vierge Marie, patronne principale de la France' (SOLENNITÉ). La messe du soir est la Messe de la Veillée de '20ème dimanche du temps ordinaire', le jour de précepte, tandis que les Vêpres sont les Vêpres II de 'Assomption de la Bienheureuse Vierge Marie, patronne principale de la France', qui est de rang supérieur. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;\">À DÉCIDER PAR L'ORDINAIRE</span> 'Assomption de la Bienheureuse Vierge Marie, patronne principale de la France' et '20ème dimanche du temps ordinaire', le jour suivant, sont tous deux des jours de précepte en l'année 2026. Aucune norme universelle ne précise quelle Messe est célébrée ce soir-là : ce calendrier suit les indications générales données ci-dessus, et l'Ordinaire du lieu indique la pratique à suivre dans le diocèse au début de l'année, en s'en écartant si des raisons pastorales le demandent. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf\" target=\"_blank\">Notitiae 10 (1974) 222-223, n. 4</a>)"
     ]
 }
