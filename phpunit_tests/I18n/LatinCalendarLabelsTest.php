@@ -63,7 +63,7 @@ final class LatinCalendarLabelsTest extends TestCase
             'hr'    => ['hr', 'X ili Nedjelja Božjeg milosrđa'],
             'hu'    => ['hu', 'X vagy Az Isteni Irgalmasság vasárnapja'],
             'id'    => ['id', 'X atau Minggu Kerahiman Ilahi'],
-            'it'    => ['it', 'X oppure Domenica della Divina Misericordia'],
+            'it'    => ['it', 'X o della Divina Misericordia'],
             'nl'    => ['nl', 'X of Barmhartige zondag'],
             'pl'    => ['pl', 'X lub Niedziela Miłosierdzia Bożego'],
             'pt'    => ['pt', 'X ou Domingo da Divina Misericórdia'],
@@ -85,7 +85,7 @@ final class LatinCalendarLabelsTest extends TestCase
         $this->useGettextLocale(LitLocale::LATIN);
         self::assertSame('X seu de divina Misericordia', sprintf(_('%s or Divine Mercy Sunday'), 'X'));
         $this->useGettextLocale('it');
-        self::assertSame('X oppure Domenica della Divina Misericordia', sprintf(_('%s or Divine Mercy Sunday'), 'X'));
+        self::assertSame('X o della Divina Misericordia', sprintf(_('%s or Divine Mercy Sunday'), 'X'));
     }
 
     /**

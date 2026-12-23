@@ -2,7 +2,7 @@
     "litcal": [
         {
             "event_key": "Advent1_vigil",
-            "name": "Prima Domenica dell'Avvento Messa della vigilia",
+            "name": "I Domenica di Avvento Messa vespertina nella vigilia",
             "color": [
                 "purple"
             ],
@@ -35,7 +35,7 @@
         },
         {
             "event_key": "Advent1",
-            "name": "Prima Domenica dell'Avvento",
+            "name": "I Domenica di Avvento",
             "color": [
                 "purple"
             ],
@@ -69,7 +69,7 @@
         },
         {
             "event_key": "AdventWeekday1Monday",
-            "name": "Lunedì della Prima Settimana dell'Avvento",
+            "name": "Lunedì della Prima settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -99,7 +99,7 @@
         },
         {
             "event_key": "StFrancisXavier",
-            "name": "San Francesco Saverio, sacerdote",
+            "name": "San Francesco Saverio, presbitero",
             "color": [
                 "white"
             ],
@@ -131,7 +131,7 @@
         },
         {
             "event_key": "AdventWeekday1Wednesday",
-            "name": "Mercoledì della Prima Settimana dell'Avvento",
+            "name": "Mercoledì della Prima settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -161,7 +161,7 @@
         },
         {
             "event_key": "StJohnDamascene",
-            "name": "San Giovanni Damasceno, sacerdote e dottore",
+            "name": "San Giovanni Damasceno, presbitero e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -194,7 +194,7 @@
         },
         {
             "event_key": "AdventWeekday1Thursday",
-            "name": "Giovedì della Prima Settimana dell'Avvento",
+            "name": "Giovedì della Prima settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -256,7 +256,7 @@
         },
         {
             "event_key": "StAmbrose",
-            "name": "Sant'Ambrogio, vescovo e dottore",
+            "name": "Sant'Ambrogio, vescovo e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -288,7 +288,7 @@
         },
         {
             "event_key": "ImmaculateConception_vigil",
-            "name": "Immacolata Concezione della Beata Vergine Maria Messa della vigilia",
+            "name": "Immacolata Concezione della Beata Vergine Maria Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -359,7 +359,7 @@
         },
         {
             "event_key": "AdventWeekday2Monday",
-            "name": "Lunedì della Seconda Settimana dell'Avvento",
+            "name": "Lunedì della Seconda settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -421,7 +421,7 @@
         },
         {
             "event_key": "AdventWeekday2Tuesday",
-            "name": "Martedì della Seconda Settimana dell'Avvento",
+            "name": "Martedì della Seconda settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -451,7 +451,7 @@
         },
         {
             "event_key": "OurLadyOfLoreto",
-            "name": "Beata Maria Vergine di Loreto",
+            "name": "Beata Vergine Maria di Loreto",
             "color": [
                 "white"
             ],
@@ -483,7 +483,7 @@
         },
         {
             "event_key": "AdventWeekday2Wednesday",
-            "name": "Mercoledì della Seconda Settimana dell'Avvento",
+            "name": "Mercoledì della Seconda settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -545,7 +545,7 @@
         },
         {
             "event_key": "AdventWeekday2Thursday",
-            "name": "Giovedì della Seconda Settimana dell'Avvento",
+            "name": "Giovedì della Seconda settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -642,7 +642,7 @@
         },
         {
             "event_key": "StJohnCross",
-            "name": "San Giovanni della Croce, sacerdote e dottore",
+            "name": "San Giovanni della Croce, presbitero e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -674,7 +674,7 @@
         },
         {
             "event_key": "Advent3_vigil",
-            "name": "Terza Domenica dell'Avvento (Gaudete) Messa della vigilia",
+            "name": "Terza Domenica dell'Avvento (Gaudete) Messa vespertina nella vigilia",
             "color": [
                 "rose",
                 "purple"
@@ -745,7 +745,7 @@
         },
         {
             "event_key": "AdventWeekday3Monday",
-            "name": "Lunedì della Terza Settimana dell'Avvento",
+            "name": "Lunedì della Terza settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -775,7 +775,7 @@
         },
         {
             "event_key": "AdventWeekdayDec17",
-            "name": "Martedì della Terza Settimana dell'Avvento",
+            "name": "Martedì della Terza settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -805,7 +805,7 @@
         },
         {
             "event_key": "AdventWeekdayDec18",
-            "name": "Mercoledì della Terza Settimana dell'Avvento",
+            "name": "Mercoledì della Terza settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -835,7 +835,7 @@
         },
         {
             "event_key": "AdventWeekdayDec19",
-            "name": "Giovedì della Terza Settimana dell'Avvento",
+            "name": "Giovedì della Terza settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -865,7 +865,7 @@
         },
         {
             "event_key": "AdventWeekdayDec20",
-            "name": "Venerdì della Terza Settimana dell'Avvento",
+            "name": "Venerdì della Terza settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -895,7 +895,7 @@
         },
         {
             "event_key": "AdventWeekdayDec21",
-            "name": "Sabato della Terza Settimana dell'Avvento",
+            "name": "Sabato della Terza settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -958,7 +958,7 @@
         },
         {
             "event_key": "Advent4_vigil",
-            "name": "Quarta Domenica dell'Avvento Messa della vigilia",
+            "name": "IV Domenica di Avvento Messa vespertina nella vigilia",
             "color": [
                 "purple"
             ],
@@ -991,7 +991,7 @@
         },
         {
             "event_key": "Advent4",
-            "name": "Quarta Domenica dell'Avvento",
+            "name": "IV Domenica di Avvento",
             "color": [
                 "purple"
             ],
@@ -1025,7 +1025,7 @@
         },
         {
             "event_key": "AdventWeekdayDec23",
-            "name": "Lunedì della Quarta Settimana dell'Avvento",
+            "name": "Lunedì della Quarta settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -1088,7 +1088,7 @@
         },
         {
             "event_key": "AdventWeekdayDec24",
-            "name": "Martedì della Quarta Settimana dell'Avvento",
+            "name": "Martedì della Quarta settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -1118,7 +1118,7 @@
         },
         {
             "event_key": "Christmas_vigil",
-            "name": "Natale Messa della vigilia",
+            "name": "Natale del Signore Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -1150,7 +1150,7 @@
         },
         {
             "event_key": "Christmas",
-            "name": "Natale",
+            "name": "Natale del Signore",
             "color": [
                 "white"
             ],
@@ -1184,7 +1184,7 @@
         },
         {
             "event_key": "StStephenProtomartyr",
-            "name": "Santo Stefano, protomartire",
+            "name": "Santo Stefano, primo martire",
             "color": [
                 "red"
             ],
@@ -1216,7 +1216,7 @@
         },
         {
             "event_key": "StJohnEvangelist",
-            "name": "San Giovanni apostolo ed evangelista",
+            "name": "San Giovanni, apostolo ed evangelista",
             "color": [
                 "white"
             ],
@@ -1280,7 +1280,7 @@
         },
         {
             "event_key": "HolyFamily_vigil",
-            "name": "Sacra Famiglia di Gesù, Maria e Giuseppe Messa della vigilia",
+            "name": "Santa Famiglia di Gesù, Maria e Giuseppe Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -1313,7 +1313,7 @@
         },
         {
             "event_key": "HolyFamily",
-            "name": "Sacra Famiglia di Gesù, Maria e Giuseppe",
+            "name": "Santa Famiglia di Gesù, Maria e Giuseppe",
             "color": [
                 "white"
             ],
@@ -1347,7 +1347,7 @@
         },
         {
             "event_key": "ChristmasWeekdayDec30",
-            "name": "Sesto Giorno dell'Ottava di Natale",
+            "name": "Sesto giorno fra l'Ottava di Natale",
             "color": [
                 "white"
             ],
@@ -1377,7 +1377,7 @@
         },
         {
             "event_key": "ChristmasWeekdayDec31",
-            "name": "Settimo Giorno dell'Ottava di Natale",
+            "name": "Settimo giorno fra l'Ottava di Natale",
             "color": [
                 "white"
             ],
@@ -1439,7 +1439,7 @@
         },
         {
             "event_key": "MaryMotherOfGod_vigil",
-            "name": "Maria Ss.ma Madre di Dio Messa della vigilia",
+            "name": "Maria Santissima Madre di Dio Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -1472,7 +1472,7 @@
         },
         {
             "event_key": "MaryMotherOfGod",
-            "name": "Maria Ss.ma Madre di Dio",
+            "name": "Maria Santissima Madre di Dio",
             "color": [
                 "white"
             ],
@@ -1506,7 +1506,7 @@
         },
         {
             "event_key": "StsBasilGreg",
-            "name": "Santi Basilio Magno e Gregorio Nazianzeno, vescovi e dottori",
+            "name": "Santi Basilio Magno e Gregorio Nazianzeno, vescovi e dottori della Chiesa",
             "color": [
                 "white"
             ],
@@ -1600,7 +1600,7 @@
         },
         {
             "event_key": "Christmas2_vigil",
-            "name": "Seconda Domenica dopo Natale Messa della vigilia",
+            "name": "II Domenica dopo Natale Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -1632,7 +1632,7 @@
         },
         {
             "event_key": "Christmas2",
-            "name": "Seconda Domenica dopo Natale",
+            "name": "II Domenica dopo Natale",
             "color": [
                 "white"
             ],
@@ -1665,7 +1665,7 @@
         },
         {
             "event_key": "Epiphany_vigil",
-            "name": "Epifania Messa della vigilia",
+            "name": "Epifania del Signore Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -1698,7 +1698,7 @@
         },
         {
             "event_key": "Epiphany",
-            "name": "Epifania",
+            "name": "Epifania del Signore",
             "color": [
                 "white"
             ],
@@ -1884,7 +1884,7 @@
         },
         {
             "event_key": "BaptismLord_vigil",
-            "name": "Battesimo del Signore Messa della vigilia",
+            "name": "Battesimo del Signore Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -1951,7 +1951,7 @@
         },
         {
             "event_key": "OrdWeekday1Monday",
-            "name": "Lunedì della Prima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Prima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -1982,7 +1982,7 @@
         },
         {
             "event_key": "StHilaryPoitiers",
-            "name": "Sant'Ilario di Poitiers, vescovo e dottore",
+            "name": "Sant'Ilario di Poitiers, vescovo e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -2015,7 +2015,7 @@
         },
         {
             "event_key": "OrdWeekday1Tuesday",
-            "name": "Martedì della Prima Settimana del Tempo Ordinario",
+            "name": "Martedì della Prima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -2046,7 +2046,7 @@
         },
         {
             "event_key": "OrdWeekday1Wednesday",
-            "name": "Mercoledì della Prima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Prima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -2077,7 +2077,7 @@
         },
         {
             "event_key": "OrdWeekday1Thursday",
-            "name": "Giovedì della Prima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Prima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -2108,7 +2108,7 @@
         },
         {
             "event_key": "StAnthonyEgypt",
-            "name": "Sant'Antonio di Egitto, abate",
+            "name": "Sant'Antonio, abate",
             "color": [
                 "white"
             ],
@@ -2140,7 +2140,7 @@
         },
         {
             "event_key": "OrdWeekday1Saturday",
-            "name": "Sabato della Prima Settimana del Tempo Ordinario",
+            "name": "Sabato della Prima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -2203,7 +2203,7 @@
         },
         {
             "event_key": "OrdSunday2_vigil",
-            "name": "II Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "II Domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -2270,7 +2270,7 @@
         },
         {
             "event_key": "OrdWeekday2Monday",
-            "name": "Lunedì della Seconda Settimana del Tempo Ordinario",
+            "name": "Lunedì della Seconda settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -2403,7 +2403,7 @@
         },
         {
             "event_key": "OrdWeekday2Wednesday",
-            "name": "Mercoledì della Seconda Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Seconda settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -2466,7 +2466,7 @@
         },
         {
             "event_key": "OrdWeekday2Thursday",
-            "name": "Giovedì della Seconda Settimana del Tempo Ordinario",
+            "name": "Giovedì della Seconda settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -2497,7 +2497,7 @@
         },
         {
             "event_key": "StFrancisDeSales",
-            "name": "San Francesco de Sales, vescovo e dottore",
+            "name": "San Francesco di Sales, vescovo e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -2562,7 +2562,7 @@
         },
         {
             "event_key": "OrdSunday3_vigil",
-            "name": "III Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "III Domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -2629,7 +2629,7 @@
         },
         {
             "event_key": "OrdWeekday3Monday",
-            "name": "Lunedì della Terza Settimana del Tempo Ordinario",
+            "name": "Lunedì della Terza settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -2693,7 +2693,7 @@
         },
         {
             "event_key": "StThomasAquinas",
-            "name": "San Tommaso d'Aquino, sacerdote e dottore",
+            "name": "San Tommaso d'Aquino, presbitero e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -2726,7 +2726,7 @@
         },
         {
             "event_key": "OrdWeekday3Wednesday",
-            "name": "Mercoledì della Terza Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Terza settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -2757,7 +2757,7 @@
         },
         {
             "event_key": "OrdWeekday3Thursday",
-            "name": "Giovedì della Terza Settimana del Tempo Ordinario",
+            "name": "Giovedì della Terza settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -2820,7 +2820,7 @@
         },
         {
             "event_key": "StJohnBosco",
-            "name": "San Giovanni Bosco, sacerdote",
+            "name": "San Giovanni Bosco, presbitero",
             "color": [
                 "white"
             ],
@@ -2853,7 +2853,7 @@
         },
         {
             "event_key": "OrdWeekday3Saturday",
-            "name": "Sabato della Terza Settimana del Tempo Ordinario",
+            "name": "Sabato della Terza settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -2916,7 +2916,7 @@
         },
         {
             "event_key": "Presentation_vigil",
-            "name": "Presentazione del Signore Messa della vigilia",
+            "name": "Presentazione del Signore Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -2985,7 +2985,7 @@
         },
         {
             "event_key": "OrdWeekday4Monday",
-            "name": "Lunedì della Quarta Settimana del Tempo Ordinario",
+            "name": "Lunedì della Quarta settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3084,7 +3084,7 @@
         },
         {
             "event_key": "OrdWeekday4Tuesday",
-            "name": "Martedì della Quarta Settimana del Tempo Ordinario",
+            "name": "Martedì della Quarta settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3150,7 +3150,7 @@
         },
         {
             "event_key": "StsPaulMiki",
-            "name": "Santi Paolo Miki e compagni, martiri",
+            "name": "Santi Paolo Miki, presbitero, e compagni, martiri",
             "color": [
                 "red"
             ],
@@ -3182,7 +3182,7 @@
         },
         {
             "event_key": "OrdWeekday4Friday",
-            "name": "Venerdì della Quarta Settimana del Tempo Ordinario",
+            "name": "Venerdì della Quarta settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3213,7 +3213,7 @@
         },
         {
             "event_key": "OrdWeekday4Saturday",
-            "name": "Sabato della Quarta Settimana del Tempo Ordinario",
+            "name": "Sabato della Quarta settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3340,7 +3340,7 @@
         },
         {
             "event_key": "OrdSunday5_vigil",
-            "name": "V Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "V Domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -3440,7 +3440,7 @@
         },
         {
             "event_key": "OrdWeekday5Tuesday",
-            "name": "Martedì della Quinta Settimana del Tempo Ordinario",
+            "name": "Martedì della Quinta settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3503,7 +3503,7 @@
         },
         {
             "event_key": "OrdWeekday5Wednesday",
-            "name": "Mercoledì della Quinta Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Quinta settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3534,7 +3534,7 @@
         },
         {
             "event_key": "OrdWeekday5Thursday",
-            "name": "Giovedì della Quinta Settimana del Tempo Ordinario",
+            "name": "Giovedì della Quinta settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3597,7 +3597,7 @@
         },
         {
             "event_key": "OrdWeekday5Saturday",
-            "name": "Sabato della Quinta Settimana del Tempo Ordinario",
+            "name": "Sabato della Quinta settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3660,7 +3660,7 @@
         },
         {
             "event_key": "OrdSunday6_vigil",
-            "name": "VI Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "VI Domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -3727,7 +3727,7 @@
         },
         {
             "event_key": "OrdWeekday6Monday",
-            "name": "Lunedì della Sesta Settimana del Tempo Ordinario",
+            "name": "Lunedì della Sesta settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3790,7 +3790,7 @@
         },
         {
             "event_key": "OrdWeekday6Tuesday",
-            "name": "Martedì della Sesta Settimana del Tempo Ordinario",
+            "name": "Martedì della Sesta settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3821,7 +3821,7 @@
         },
         {
             "event_key": "OrdWeekday6Wednesday",
-            "name": "Mercoledì della Sesta Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Sesta settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3852,7 +3852,7 @@
         },
         {
             "event_key": "OrdWeekday6Thursday",
-            "name": "Giovedì della Sesta Settimana del Tempo Ordinario",
+            "name": "Giovedì della Sesta settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3883,7 +3883,7 @@
         },
         {
             "event_key": "OrdWeekday6Friday",
-            "name": "Venerdì della Sesta Settimana del Tempo Ordinario",
+            "name": "Venerdì della Sesta settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3947,7 +3947,7 @@
         },
         {
             "event_key": "ChairStPeter",
-            "name": "Cattedra di San Pietro, apostolo",
+            "name": "Cattedra di San Pietro apostolo",
             "color": [
                 "white"
             ],
@@ -3979,7 +3979,7 @@
         },
         {
             "event_key": "OrdSunday7_vigil",
-            "name": "VII Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "VII Domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -4046,7 +4046,7 @@
         },
         {
             "event_key": "OrdWeekday7Monday",
-            "name": "Lunedì della Settima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Settima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -4077,7 +4077,7 @@
         },
         {
             "event_key": "agrige_it_SanGerlando_vigil",
-            "name": "[ Arcidiocesi di Agrigento ] San Gerlando Messa della vigilia",
+            "name": "[ Arcidiocesi di Agrigento ] San Gerlando Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -4146,7 +4146,7 @@
         },
         {
             "event_key": "OrdWeekday7Wednesday",
-            "name": "Mercoledì della Settima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Settima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -4177,7 +4177,7 @@
         },
         {
             "event_key": "OrdWeekday7Thursday",
-            "name": "Giovedì della Settima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Settima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -4241,7 +4241,7 @@
         },
         {
             "event_key": "OrdWeekday7Friday",
-            "name": "Venerdì della Settima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Settima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -4272,7 +4272,7 @@
         },
         {
             "event_key": "OrdWeekday7Saturday",
-            "name": "Sabato della Settima Settimana del Tempo Ordinario",
+            "name": "Sabato della Settima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -4335,7 +4335,7 @@
         },
         {
             "event_key": "OrdSunday8_vigil",
-            "name": "VIII Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "VIII Domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -4402,7 +4402,7 @@
         },
         {
             "event_key": "OrdWeekday8Monday",
-            "name": "Lunedì della Ottava Settimana del Tempo Ordinario",
+            "name": "Lunedì della Ottava settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -4433,7 +4433,7 @@
         },
         {
             "event_key": "OrdWeekday8Tuesday",
-            "name": "Martedì della Ottava Settimana del Tempo Ordinario",
+            "name": "Martedì della Ottava settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -4526,7 +4526,7 @@
         },
         {
             "event_key": "ThursdayAfterAshWednesday",
-            "name": "Giovedì dopo il Mercoledì delle Ceneri",
+            "name": "Giovedì dopo le Ceneri",
             "color": [
                 "purple"
             ],
@@ -4556,7 +4556,7 @@
         },
         {
             "event_key": "FridayAfterAshWednesday",
-            "name": "Venerdì dopo il Mercoledì delle Ceneri",
+            "name": "Venerdì dopo le Ceneri",
             "color": [
                 "purple"
             ],
@@ -4618,7 +4618,7 @@
         },
         {
             "event_key": "SaturdayAfterAshWednesday",
-            "name": "Sabato dopo il Mercoledì delle Ceneri",
+            "name": "Sabato dopo le Ceneri",
             "color": [
                 "purple"
             ],
@@ -4681,7 +4681,7 @@
         },
         {
             "event_key": "Lent1_vigil",
-            "name": "Prima Domenica della Quaresima Messa della vigilia",
+            "name": "I Domenica di Quaresima Messa vespertina nella vigilia",
             "color": [
                 "purple"
             ],
@@ -4714,7 +4714,7 @@
         },
         {
             "event_key": "Lent1",
-            "name": "Prima Domenica della Quaresima",
+            "name": "I Domenica di Quaresima",
             "color": [
                 "purple"
             ],
@@ -4748,7 +4748,7 @@
         },
         {
             "event_key": "LentWeekday1Monday",
-            "name": "Lunedì della Prima Settimana di Quaresima",
+            "name": "Lunedì della Prima settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -4778,7 +4778,7 @@
         },
         {
             "event_key": "LentWeekday1Tuesday",
-            "name": "Martedì della Prima Settimana di Quaresima",
+            "name": "Martedì della Prima settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -4808,7 +4808,7 @@
         },
         {
             "event_key": "LentWeekday1Wednesday",
-            "name": "Mercoledì della Prima Settimana di Quaresima",
+            "name": "Mercoledì della Prima settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -4838,7 +4838,7 @@
         },
         {
             "event_key": "LentWeekday1Thursday",
-            "name": "Giovedì della Prima Settimana di Quaresima",
+            "name": "Giovedì della Prima settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -4868,7 +4868,7 @@
         },
         {
             "event_key": "LentWeekday1Friday",
-            "name": "Venerdì della Prima Settimana di Quaresima",
+            "name": "Venerdì della Prima settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -4930,7 +4930,7 @@
         },
         {
             "event_key": "LentWeekday1Saturday",
-            "name": "Sabato della Prima Settimana di Quaresima",
+            "name": "Sabato della Prima settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -4960,7 +4960,7 @@
         },
         {
             "event_key": "Lent2_vigil",
-            "name": "Seconda Domenica della Quaresima Messa della vigilia",
+            "name": "II Domenica di Quaresima Messa vespertina nella vigilia",
             "color": [
                 "purple"
             ],
@@ -4993,7 +4993,7 @@
         },
         {
             "event_key": "Lent2",
-            "name": "Seconda Domenica della Quaresima",
+            "name": "II Domenica di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5027,7 +5027,7 @@
         },
         {
             "event_key": "LentWeekday2Monday",
-            "name": "Lunedì della Seconda Settimana di Quaresima",
+            "name": "Lunedì della Seconda settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5090,7 +5090,7 @@
         },
         {
             "event_key": "LentWeekday2Tuesday",
-            "name": "Martedì della Seconda Settimana di Quaresima",
+            "name": "Martedì della Seconda settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5153,7 +5153,7 @@
         },
         {
             "event_key": "StJoseph_vigil",
-            "name": "San Giuseppe Sposo della Beata Vergine Maria Messa della vigilia",
+            "name": "San Giuseppe, sposo della Beata Vergine Maria Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -5187,7 +5187,7 @@
         },
         {
             "event_key": "StJoseph",
-            "name": "San Giuseppe Sposo della Beata Vergine Maria",
+            "name": "San Giuseppe, sposo della Beata Vergine Maria",
             "color": [
                 "white"
             ],
@@ -5222,7 +5222,7 @@
         },
         {
             "event_key": "LentWeekday2Thursday",
-            "name": "Giovedì della Seconda Settimana di Quaresima",
+            "name": "Giovedì della Seconda settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5252,7 +5252,7 @@
         },
         {
             "event_key": "LentWeekday2Friday",
-            "name": "Venerdì della Seconda Settimana di Quaresima",
+            "name": "Venerdì della Seconda settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5282,7 +5282,7 @@
         },
         {
             "event_key": "LentWeekday2Saturday",
-            "name": "Sabato della Seconda Settimana di Quaresima",
+            "name": "Sabato della Seconda settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5312,7 +5312,7 @@
         },
         {
             "event_key": "Lent3_vigil",
-            "name": "Terza Domenica della Quaresima Messa della vigilia",
+            "name": "III Domenica di Quaresima Messa vespertina nella vigilia",
             "color": [
                 "purple"
             ],
@@ -5345,7 +5345,7 @@
         },
         {
             "event_key": "Lent3",
-            "name": "Terza Domenica della Quaresima",
+            "name": "III Domenica di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5379,7 +5379,7 @@
         },
         {
             "event_key": "LentWeekday3Monday",
-            "name": "Lunedì della Terza Settimana di Quaresima",
+            "name": "Lunedì della Terza settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5409,7 +5409,7 @@
         },
         {
             "event_key": "Annunciation_vigil",
-            "name": "Annunciazione del Signore Messa della vigilia",
+            "name": "Annunciazione del Signore Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -5478,7 +5478,7 @@
         },
         {
             "event_key": "LentWeekday3Wednesday",
-            "name": "Mercoledì della Terza Settimana di Quaresima",
+            "name": "Mercoledì della Terza settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5508,7 +5508,7 @@
         },
         {
             "event_key": "LentWeekday3Thursday",
-            "name": "Giovedì della Terza Settimana di Quaresima",
+            "name": "Giovedì della Terza settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5538,7 +5538,7 @@
         },
         {
             "event_key": "LentWeekday3Friday",
-            "name": "Venerdì della Terza Settimana di Quaresima",
+            "name": "Venerdì della Terza settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5568,7 +5568,7 @@
         },
         {
             "event_key": "LentWeekday3Saturday",
-            "name": "Sabato della Terza Settimana di Quaresima",
+            "name": "Sabato della Terza settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5598,7 +5598,7 @@
         },
         {
             "event_key": "Lent4_vigil",
-            "name": "Quarta Domenica della Quaresima Messa della vigilia",
+            "name": "IV Domenica di Quaresima Messa vespertina nella vigilia",
             "color": [
                 "rose",
                 "purple"
@@ -5633,7 +5633,7 @@
         },
         {
             "event_key": "Lent4",
-            "name": "Quarta Domenica della Quaresima",
+            "name": "IV Domenica di Quaresima",
             "color": [
                 "rose",
                 "purple"
@@ -5669,7 +5669,7 @@
         },
         {
             "event_key": "LentWeekday4Monday",
-            "name": "Lunedì della Quarta Settimana di Quaresima",
+            "name": "Lunedì della Quarta settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5699,7 +5699,7 @@
         },
         {
             "event_key": "LentWeekday4Tuesday",
-            "name": "Martedì della Quarta Settimana di Quaresima",
+            "name": "Martedì della Quarta settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5729,7 +5729,7 @@
         },
         {
             "event_key": "LentWeekday4Wednesday",
-            "name": "Mercoledì della Quarta Settimana di Quaresima",
+            "name": "Mercoledì della Quarta settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5791,7 +5791,7 @@
         },
         {
             "event_key": "LentWeekday4Thursday",
-            "name": "Giovedì della Quarta Settimana di Quaresima",
+            "name": "Giovedì della Quarta settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5853,7 +5853,7 @@
         },
         {
             "event_key": "LentWeekday4Friday",
-            "name": "Venerdì della Quarta Settimana di Quaresima",
+            "name": "Venerdì della Quarta settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5916,7 +5916,7 @@
         },
         {
             "event_key": "LentWeekday4Saturday",
-            "name": "Sabato della Quarta Settimana di Quaresima",
+            "name": "Sabato della Quarta settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5978,7 +5978,7 @@
         },
         {
             "event_key": "Lent5_vigil",
-            "name": "Quinta Domenica della Quaresima Messa della vigilia",
+            "name": "V Domenica di Quaresima Messa vespertina nella vigilia",
             "color": [
                 "purple"
             ],
@@ -6011,7 +6011,7 @@
         },
         {
             "event_key": "Lent5",
-            "name": "Quinta Domenica della Quaresima",
+            "name": "V Domenica di Quaresima",
             "color": [
                 "purple"
             ],
@@ -6045,7 +6045,7 @@
         },
         {
             "event_key": "LentWeekday5Monday",
-            "name": "Lunedì della Quinta Settimana di Quaresima",
+            "name": "Lunedì della Quinta settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -6108,7 +6108,7 @@
         },
         {
             "event_key": "LentWeekday5Tuesday",
-            "name": "Martedì della Quinta Settimana di Quaresima",
+            "name": "Martedì della Quinta settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -6138,7 +6138,7 @@
         },
         {
             "event_key": "LentWeekday5Wednesday",
-            "name": "Mercoledì della Quinta Settimana di Quaresima",
+            "name": "Mercoledì della Quinta settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -6168,7 +6168,7 @@
         },
         {
             "event_key": "LentWeekday5Thursday",
-            "name": "Giovedì della Quinta Settimana di Quaresima",
+            "name": "Giovedì della Quinta settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -6198,7 +6198,7 @@
         },
         {
             "event_key": "LentWeekday5Friday",
-            "name": "Venerdì della Quinta Settimana di Quaresima",
+            "name": "Venerdì della Quinta settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -6228,7 +6228,7 @@
         },
         {
             "event_key": "StStanislaus",
-            "name": "San Stanislao, vescovo e martire",
+            "name": "Santo Stanislao, vescovo e martire",
             "color": [
                 "white",
                 "red"
@@ -6263,7 +6263,7 @@
         },
         {
             "event_key": "LentWeekday5Saturday",
-            "name": "Sabato della Quinta Settimana di Quaresima",
+            "name": "Sabato della Quinta settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -6293,7 +6293,7 @@
         },
         {
             "event_key": "PalmSun_vigil",
-            "name": "Domenica delle Palme Messa della vigilia",
+            "name": "Domenica delle Palme Messa vespertina nella vigilia",
             "color": [
                 "red"
             ],
@@ -6549,7 +6549,7 @@
         },
         {
             "event_key": "EasterVigil",
-            "name": "Vigilia Pasquale",
+            "name": "Veglia pasquale nella notte santa",
             "color": [
                 "white"
             ],
@@ -6609,7 +6609,7 @@
         },
         {
             "event_key": "MonOctaveEaster",
-            "name": "Lunedì dell'Ottava di Pasqua",
+            "name": "Lunedì fra l'Ottava di Pasqua",
             "color": [
                 "white"
             ],
@@ -6639,7 +6639,7 @@
         },
         {
             "event_key": "TueOctaveEaster",
-            "name": "Martedì dell'Ottava di Pasqua",
+            "name": "Martedì fra l'Ottava di Pasqua",
             "color": [
                 "white"
             ],
@@ -6669,7 +6669,7 @@
         },
         {
             "event_key": "WedOctaveEaster",
-            "name": "Mercoledì dell'Ottava di Pasqua",
+            "name": "Mercoledì fra l'Ottava di Pasqua",
             "color": [
                 "white"
             ],
@@ -6699,7 +6699,7 @@
         },
         {
             "event_key": "ThuOctaveEaster",
-            "name": "Giovedì dell'Ottava di Pasqua",
+            "name": "Giovedì fra l'Ottava di Pasqua",
             "color": [
                 "white"
             ],
@@ -6729,7 +6729,7 @@
         },
         {
             "event_key": "FriOctaveEaster",
-            "name": "Venerdì dell'Ottava di Pasqua",
+            "name": "Venerdì fra l'Ottava di Pasqua",
             "color": [
                 "white"
             ],
@@ -6759,7 +6759,7 @@
         },
         {
             "event_key": "SatOctaveEaster",
-            "name": "Sabato dell'Ottava di Pasqua",
+            "name": "Sabato fra l'Ottava di Pasqua",
             "color": [
                 "white"
             ],
@@ -6789,7 +6789,7 @@
         },
         {
             "event_key": "Easter2_vigil",
-            "name": "Seconda Domenica della Pasqua oppure Domenica della Divina Misericordia Messa della vigilia",
+            "name": "II Domenica di Pasqua o della Divina Misericordia Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -6822,7 +6822,7 @@
         },
         {
             "event_key": "Easter2",
-            "name": "Seconda Domenica della Pasqua oppure Domenica della Divina Misericordia",
+            "name": "II Domenica di Pasqua o della Divina Misericordia",
             "color": [
                 "white"
             ],
@@ -6856,7 +6856,7 @@
         },
         {
             "event_key": "EasterWeekday2Monday",
-            "name": "Lunedì della Seconda Settimana di Pasqua",
+            "name": "Lunedì della Seconda settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -6886,7 +6886,7 @@
         },
         {
             "event_key": "StPeterChanel",
-            "name": "San Pietro Chanel, sacerdote e martire",
+            "name": "San Pietro Chanel, presbitero e martire",
             "color": [
                 "white",
                 "red"
@@ -6985,7 +6985,7 @@
         },
         {
             "event_key": "EasterWeekday2Wednesday",
-            "name": "Mercoledì della Seconda Settimana di Pasqua",
+            "name": "Mercoledì della Seconda settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7047,7 +7047,7 @@
         },
         {
             "event_key": "EasterWeekday2Thursday",
-            "name": "Giovedì della Seconda Settimana di Pasqua",
+            "name": "Giovedì della Seconda settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7109,7 +7109,7 @@
         },
         {
             "event_key": "StAthanasius",
-            "name": "Sant'Atanasio, vescovo e dottore",
+            "name": "Sant'Atanasio, vescovo e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -7173,7 +7173,7 @@
         },
         {
             "event_key": "Easter3_vigil",
-            "name": "Terza Domenica della Pasqua Messa della vigilia",
+            "name": "III Domenica di Pasqua Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -7206,7 +7206,7 @@
         },
         {
             "event_key": "Easter3",
-            "name": "Terza Domenica della Pasqua",
+            "name": "III Domenica di Pasqua",
             "color": [
                 "white"
             ],
@@ -7272,7 +7272,7 @@
         },
         {
             "event_key": "EasterWeekday3Tuesday",
-            "name": "Martedì della Terza Settimana di Pasqua",
+            "name": "Martedì della Terza settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7302,7 +7302,7 @@
         },
         {
             "event_key": "EasterWeekday3Wednesday",
-            "name": "Mercoledì della Terza Settimana di Pasqua",
+            "name": "Mercoledì della Terza settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7364,7 +7364,7 @@
         },
         {
             "event_key": "EasterWeekday3Friday",
-            "name": "Venerdì della Terza Settimana di Pasqua",
+            "name": "Venerdì della Terza settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7394,7 +7394,7 @@
         },
         {
             "event_key": "EasterWeekday3Saturday",
-            "name": "Sabato della Terza Settimana di Pasqua",
+            "name": "Sabato della Terza settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7424,7 +7424,7 @@
         },
         {
             "event_key": "StJohnAvila",
-            "name": "San Giovanni d'Avila, sacerdote e dottore della Chiesa",
+            "name": "San Giovanni de Avila, presbitero e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -7457,7 +7457,7 @@
         },
         {
             "event_key": "Easter4_vigil",
-            "name": "Quarta Domenica della Pasqua Messa della vigilia",
+            "name": "IV Domenica di Pasqua Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -7490,7 +7490,7 @@
         },
         {
             "event_key": "Easter4",
-            "name": "Quarta Domenica della Pasqua",
+            "name": "IV Domenica di Pasqua",
             "color": [
                 "white"
             ],
@@ -7524,7 +7524,7 @@
         },
         {
             "event_key": "EasterWeekday4Monday",
-            "name": "Lunedì della Quarta Settimana di Pasqua",
+            "name": "Lunedì della Quarta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7554,7 +7554,7 @@
         },
         {
             "event_key": "StsNereusAchilleus",
-            "name": "Santi Nereo e Achille, martiri",
+            "name": "Santi Nereo e Achilleo, martiri",
             "color": [
                 "red"
             ],
@@ -7618,7 +7618,7 @@
         },
         {
             "event_key": "EasterWeekday4Tuesday",
-            "name": "Martedì della Quarta Settimana di Pasqua",
+            "name": "Martedì della Quarta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7712,7 +7712,7 @@
         },
         {
             "event_key": "EasterWeekday4Thursday",
-            "name": "Giovedì della Quarta Settimana di Pasqua",
+            "name": "Giovedì della Quarta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7742,7 +7742,7 @@
         },
         {
             "event_key": "EasterWeekday4Friday",
-            "name": "Venerdì della Quarta Settimana di Pasqua",
+            "name": "Venerdì della Quarta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7772,7 +7772,7 @@
         },
         {
             "event_key": "EasterWeekday4Saturday",
-            "name": "Sabato della Quarta Settimana di Pasqua",
+            "name": "Sabato della Quarta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7802,7 +7802,7 @@
         },
         {
             "event_key": "Easter5_vigil",
-            "name": "Quinta Domenica della Pasqua Messa della vigilia",
+            "name": "V Domenica di Pasqua Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -7835,7 +7835,7 @@
         },
         {
             "event_key": "Easter5",
-            "name": "Quinta Domenica della Pasqua",
+            "name": "V Domenica di Pasqua",
             "color": [
                 "white"
             ],
@@ -7869,7 +7869,7 @@
         },
         {
             "event_key": "EasterWeekday5Monday",
-            "name": "Lunedì della Quinta Settimana di Pasqua",
+            "name": "Lunedì della Quinta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7899,7 +7899,7 @@
         },
         {
             "event_key": "EasterWeekday5Tuesday",
-            "name": "Martedì della Quinta Settimana di Pasqua",
+            "name": "Martedì della Quinta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7929,7 +7929,7 @@
         },
         {
             "event_key": "StBernardineSiena",
-            "name": "San Bernardino da Siena, sacerdote",
+            "name": "San Bernardino da Siena, presbitero",
             "color": [
                 "white"
             ],
@@ -7962,7 +7962,7 @@
         },
         {
             "event_key": "EasterWeekday5Wednesday",
-            "name": "Mercoledì della Quinta Settimana di Pasqua",
+            "name": "Mercoledì della Quinta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7992,7 +7992,7 @@
         },
         {
             "event_key": "StChristopherMagallanes",
-            "name": "San Cristoforo Magallanes e compagni martiri",
+            "name": "Santi Cristoforo Magallanes, presbitero, e compagni, martiri",
             "color": [
                 "red"
             ],
@@ -8024,7 +8024,7 @@
         },
         {
             "event_key": "EasterWeekday5Thursday",
-            "name": "Giovedì della Quinta Settimana di Pasqua",
+            "name": "Giovedì della Quinta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -8086,7 +8086,7 @@
         },
         {
             "event_key": "EasterWeekday5Friday",
-            "name": "Venerdì della Quinta Settimana di Pasqua",
+            "name": "Venerdì della Quinta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -8116,7 +8116,7 @@
         },
         {
             "event_key": "EasterWeekday5Saturday",
-            "name": "Sabato della Quinta Settimana di Pasqua",
+            "name": "Sabato della Quinta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -8146,7 +8146,7 @@
         },
         {
             "event_key": "Easter6_vigil",
-            "name": "Sesta Domenica della Pasqua Messa della vigilia",
+            "name": "VI Domenica di Pasqua Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -8179,7 +8179,7 @@
         },
         {
             "event_key": "Easter6",
-            "name": "Sesta Domenica della Pasqua",
+            "name": "VI Domenica di Pasqua",
             "color": [
                 "white"
             ],
@@ -8213,7 +8213,7 @@
         },
         {
             "event_key": "StPhilipNeri",
-            "name": "San Filippo Neri, sacerdote",
+            "name": "San Filippo Neri, presbitero",
             "color": [
                 "white"
             ],
@@ -8245,7 +8245,7 @@
         },
         {
             "event_key": "EasterWeekday6Tuesday",
-            "name": "Martedì della Sesta Settimana di Pasqua",
+            "name": "Martedì della Sesta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -8308,7 +8308,7 @@
         },
         {
             "event_key": "EasterWeekday6Wednesday",
-            "name": "Mercoledì della Sesta Settimana di Pasqua",
+            "name": "Mercoledì della Sesta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -8338,7 +8338,7 @@
         },
         {
             "event_key": "EasterWeekday6Thursday",
-            "name": "Giovedì della Sesta Settimana di Pasqua",
+            "name": "Giovedì della Sesta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -8368,7 +8368,7 @@
         },
         {
             "event_key": "StPaulVI",
-            "name": "San Paolo VI, Papa",
+            "name": "San Paolo VI, papa",
             "color": [
                 "white"
             ],
@@ -8400,7 +8400,7 @@
         },
         {
             "event_key": "EasterWeekday6Friday",
-            "name": "Venerdì della Sesta Settimana di Pasqua",
+            "name": "Venerdì della Sesta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -8462,7 +8462,7 @@
         },
         {
             "event_key": "Ascension_vigil",
-            "name": "Ascensione Messa della vigilia",
+            "name": "Ascensione del Signore Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -8495,7 +8495,7 @@
         },
         {
             "event_key": "Ascension",
-            "name": "Ascensione",
+            "name": "Ascensione del Signore",
             "color": [
                 "white"
             ],
@@ -8529,7 +8529,7 @@
         },
         {
             "event_key": "EasterWeekday7Monday",
-            "name": "Lunedì della Settima Settimana di Pasqua",
+            "name": "Lunedì della Settima settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -8623,7 +8623,7 @@
         },
         {
             "event_key": "EasterWeekday7Wednesday",
-            "name": "Mercoledì della Settima Settimana di Pasqua",
+            "name": "Mercoledì della Settima settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -8688,7 +8688,7 @@
         },
         {
             "event_key": "EasterWeekday7Friday",
-            "name": "Venerdì della Settima Settimana di Pasqua",
+            "name": "Venerdì della Settima settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -8718,7 +8718,7 @@
         },
         {
             "event_key": "StNorbert",
-            "name": "San Norberto",
+            "name": "San Norberto, vescovo",
             "color": [
                 "white"
             ],
@@ -8751,7 +8751,7 @@
         },
         {
             "event_key": "EasterWeekday7Saturday",
-            "name": "Sabato della Settima Settimana di Pasqua",
+            "name": "Sabato della Settima settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -8781,7 +8781,7 @@
         },
         {
             "event_key": "Pentecost_vigil",
-            "name": "Pentecoste Messa della vigilia",
+            "name": "Domenica di Pentecoste Messa vespertina nella vigilia",
             "color": [
                 "red"
             ],
@@ -8813,7 +8813,7 @@
         },
         {
             "event_key": "Pentecost",
-            "name": "Pentecoste",
+            "name": "Domenica di Pentecoste",
             "color": [
                 "red"
             ],
@@ -8847,7 +8847,7 @@
         },
         {
             "event_key": "MaryMotherChurch",
-            "name": "Beata Vergine Maria, Madre della Chiesa",
+            "name": "Beata Vergine Maria Madre della Chiesa",
             "color": [
                 "white"
             ],
@@ -8879,7 +8879,7 @@
         },
         {
             "event_key": "OrdWeekday10Tuesday",
-            "name": "Martedì della Decima Settimana del Tempo Ordinario",
+            "name": "Martedì della Decima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -8942,7 +8942,7 @@
         },
         {
             "event_key": "OrdWeekday10Thursday",
-            "name": "Giovedì della Decima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Decima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -9007,7 +9007,7 @@
         },
         {
             "event_key": "OrdWeekday10Saturday",
-            "name": "Sabato della Decima Settimana del Tempo Ordinario",
+            "name": "Sabato della Decima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -9070,7 +9070,7 @@
         },
         {
             "event_key": "Trinity_vigil",
-            "name": "Domenica della Santissima Trinità Messa della vigilia",
+            "name": "Santissima Trinità Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -9103,7 +9103,7 @@
         },
         {
             "event_key": "Trinity",
-            "name": "Domenica della Santissima Trinità",
+            "name": "Santissima Trinità",
             "color": [
                 "white"
             ],
@@ -9137,7 +9137,7 @@
         },
         {
             "event_key": "OrdWeekday11Monday",
-            "name": "Lunedì della Undicesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Undicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -9168,7 +9168,7 @@
         },
         {
             "event_key": "OrdWeekday11Tuesday",
-            "name": "Martedì della Undicesima Settimana del Tempo Ordinario",
+            "name": "Martedì della Undicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -9231,7 +9231,7 @@
         },
         {
             "event_key": "OrdWeekday11Thursday",
-            "name": "Giovedì della Undicesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Undicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -9294,7 +9294,7 @@
         },
         {
             "event_key": "OrdWeekday11Friday",
-            "name": "Venerdì della Undicesima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Undicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -9357,7 +9357,7 @@
         },
         {
             "event_key": "CorpusChristi_vigil",
-            "name": "Santissimo Corpo e Sangue di Cristo Messa della vigilia",
+            "name": "Santissimo Corpo e Sangue di Cristo Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -9424,7 +9424,7 @@
         },
         {
             "event_key": "OrdWeekday12Monday",
-            "name": "Lunedì della Dodicesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Dodicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -9455,7 +9455,7 @@
         },
         {
             "event_key": "NativityJohnBaptist_vigil",
-            "name": "Natività di San Giovanni Battista Messa della vigilia",
+            "name": "Natività di San Giovanni Battista Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -9523,7 +9523,7 @@
         },
         {
             "event_key": "OrdWeekday12Wednesday",
-            "name": "Mercoledì della Dodicesima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Dodicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -9554,7 +9554,7 @@
         },
         {
             "event_key": "OrdWeekday12Thursday",
-            "name": "Giovedì della Dodicesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Dodicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -9585,7 +9585,7 @@
         },
         {
             "event_key": "SacredHeart_vigil",
-            "name": "Sacratissimo Cuore di Gesù Messa della vigilia",
+            "name": "Sacratissimo Cuore di Gesù Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -9652,7 +9652,7 @@
         },
         {
             "event_key": "OrdWeekday12Saturday",
-            "name": "Sabato della Dodicesima Settimana del Tempo Ordinario",
+            "name": "Sabato della Dodicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -9779,7 +9779,7 @@
         },
         {
             "event_key": "StsPeterPaulAp_vigil",
-            "name": "Santi Pietro e Paolo, Apostoli Messa della vigilia",
+            "name": "Santi Pietro e Paolo, apostoli Messa vespertina nella vigilia",
             "color": [
                 "red"
             ],
@@ -9812,7 +9812,7 @@
         },
         {
             "event_key": "StsPeterPaulAp",
-            "name": "Santi Pietro e Paolo, Apostoli",
+            "name": "Santi Pietro e Paolo, apostoli",
             "color": [
                 "red"
             ],
@@ -9847,7 +9847,7 @@
         },
         {
             "event_key": "OrdWeekday13Monday",
-            "name": "Lunedì della Tredicesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Tredicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -9910,7 +9910,7 @@
         },
         {
             "event_key": "OrdWeekday13Tuesday",
-            "name": "Martedì della Tredicesima Settimana del Tempo Ordinario",
+            "name": "Martedì della Tredicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -9941,7 +9941,7 @@
         },
         {
             "event_key": "OrdWeekday13Wednesday",
-            "name": "Mercoledì della Tredicesima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Tredicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -9972,7 +9972,7 @@
         },
         {
             "event_key": "StThomasAp",
-            "name": "San Tommaso Apostolo",
+            "name": "San Tommaso, apostolo",
             "color": [
                 "red"
             ],
@@ -10004,7 +10004,7 @@
         },
         {
             "event_key": "OrdWeekday13Friday",
-            "name": "Venerdì della Tredicesima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Tredicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10067,7 +10067,7 @@
         },
         {
             "event_key": "OrdWeekday13Saturday",
-            "name": "Sabato della Tredicesima Settimana del Tempo Ordinario",
+            "name": "Sabato della Tredicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10098,7 +10098,7 @@
         },
         {
             "event_key": "StAnthonyZaccaria",
-            "name": "Sant'Antonio Zaccaria, sacerdote",
+            "name": "Sant'Antonio Maria Zaccaria, presbitero",
             "color": [
                 "white"
             ],
@@ -10164,7 +10164,7 @@
         },
         {
             "event_key": "OrdSunday14_vigil",
-            "name": "XIV Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XIV Domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -10231,7 +10231,7 @@
         },
         {
             "event_key": "OrdWeekday14Monday",
-            "name": "Lunedì della Quattordicesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Quattordicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10262,7 +10262,7 @@
         },
         {
             "event_key": "OrdWeekday14Tuesday",
-            "name": "Martedì della Quattordicesima Settimana del Tempo Ordinario",
+            "name": "Martedì della Quattordicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10293,7 +10293,7 @@
         },
         {
             "event_key": "OrdWeekday14Wednesday",
-            "name": "Mercoledì della Quattordicesima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Quattordicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10324,7 +10324,7 @@
         },
         {
             "event_key": "StAugustineZhaoRong",
-            "name": "Santi Agostino Zhao Rong e compagni martiri",
+            "name": "Santi Agostino Zhao Rong, presbitero e compagni, martiri",
             "color": [
                 "red"
             ],
@@ -10356,7 +10356,7 @@
         },
         {
             "event_key": "OrdWeekday14Thursday",
-            "name": "Giovedì della Quattordicesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Quattordicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10419,7 +10419,7 @@
         },
         {
             "event_key": "OrdWeekday14Saturday",
-            "name": "Sabato della Quattordicesima Settimana del Tempo Ordinario",
+            "name": "Sabato della Quattordicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10482,7 +10482,7 @@
         },
         {
             "event_key": "OrdSunday15_vigil",
-            "name": "XV Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XV Domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -10549,7 +10549,7 @@
         },
         {
             "event_key": "OrdWeekday15Monday",
-            "name": "Lunedì della Quindicesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Quindicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10580,7 +10580,7 @@
         },
         {
             "event_key": "StCamillusDeLellis",
-            "name": "San Camillo de Lellis, sacerdote",
+            "name": "San Camillo de Lellis, presbitero",
             "color": [
                 "white"
             ],
@@ -10612,7 +10612,7 @@
         },
         {
             "event_key": "StBonaventure",
-            "name": "San Bonaventura, vescovo e dottore",
+            "name": "San Bonaventura, vescovo e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -10645,7 +10645,7 @@
         },
         {
             "event_key": "OrdWeekday15Wednesday",
-            "name": "Mercoledì della Quindicesima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Quindicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10676,7 +10676,7 @@
         },
         {
             "event_key": "OurLadyOfMountCarmel",
-            "name": "Beata Maria Vergine del Monte Carmelo",
+            "name": "Beata Vergine Maria del Monte Carmelo",
             "color": [
                 "white"
             ],
@@ -10708,7 +10708,7 @@
         },
         {
             "event_key": "OrdWeekday15Thursday",
-            "name": "Giovedì della Quindicesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Quindicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10739,7 +10739,7 @@
         },
         {
             "event_key": "OrdWeekday15Friday",
-            "name": "Venerdì della Quindicesima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Quindicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10770,7 +10770,7 @@
         },
         {
             "event_key": "OrdWeekday15Saturday",
-            "name": "Sabato della Quindicesima Settimana del Tempo Ordinario",
+            "name": "Sabato della Quindicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10833,7 +10833,7 @@
         },
         {
             "event_key": "OrdSunday16_vigil",
-            "name": "XVI Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XVI Domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -10900,7 +10900,7 @@
         },
         {
             "event_key": "OrdWeekday16Monday",
-            "name": "Lunedì della Sedicesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Sedicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10931,7 +10931,7 @@
         },
         {
             "event_key": "StLawrenceBrindisi",
-            "name": "San Lorenzo da Brindisi, sacerdote e dottore",
+            "name": "San Lorenzo da Brindisi, presbitero e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -11030,7 +11030,7 @@
         },
         {
             "event_key": "OrdWeekday16Thursday",
-            "name": "Giovedì della Sedicesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Sedicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -11158,7 +11158,7 @@
         },
         {
             "event_key": "OrdSunday17_vigil",
-            "name": "XVII Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XVII Domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -11225,7 +11225,7 @@
         },
         {
             "event_key": "OrdWeekday17Monday",
-            "name": "Lunedì della Diciassettesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Diciassettesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -11288,7 +11288,7 @@
         },
         {
             "event_key": "OrdWeekday17Wednesday",
-            "name": "Mercoledì della Diciassettesima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Diciassettesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -11319,7 +11319,7 @@
         },
         {
             "event_key": "StPeterChrysologus",
-            "name": "San Pietro Crisologo, vescovo e dottore",
+            "name": "San Pietro Crisologo, vescovo e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -11352,7 +11352,7 @@
         },
         {
             "event_key": "StIgnatiusLoyola",
-            "name": "Sant'Ignazio da Loyola, sacerdote",
+            "name": "Sant'Ignazio di Loyola, presbitero",
             "color": [
                 "white"
             ],
@@ -11384,7 +11384,7 @@
         },
         {
             "event_key": "StAlphonsusMariaDeLiguori",
-            "name": "Sant'Alfonso Maria de Liguori, vescovo e dottore",
+            "name": "Sant'Alfonso Maria de' Liguori, vescovo e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -11417,7 +11417,7 @@
         },
         {
             "event_key": "OrdWeekday17Saturday",
-            "name": "Sabato della Diciassettesima Settimana del Tempo Ordinario",
+            "name": "Sabato della Diciassettesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -11480,7 +11480,7 @@
         },
         {
             "event_key": "StPeterJulianEymard",
-            "name": "San Pier Giuliano Eymard, sacerdote",
+            "name": "San Pier Giuliano Eymard, presbitero",
             "color": [
                 "white"
             ],
@@ -11545,7 +11545,7 @@
         },
         {
             "event_key": "OrdSunday18_vigil",
-            "name": "XVIII Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XVIII Domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -11612,7 +11612,7 @@
         },
         {
             "event_key": "StJeanVianney",
-            "name": "San Giovanni Vianney (il Curato d'Ars), sacerdote",
+            "name": "San Giovanni Maria Vianney, presbitero",
             "color": [
                 "white"
             ],
@@ -11644,7 +11644,7 @@
         },
         {
             "event_key": "OrdWeekday18Tuesday",
-            "name": "Martedì della Diciottesima Settimana del Tempo Ordinario",
+            "name": "Martedì della Diciottesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -11739,7 +11739,7 @@
         },
         {
             "event_key": "OrdWeekday18Thursday",
-            "name": "Giovedì della Diciottesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Diciottesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -11802,7 +11802,7 @@
         },
         {
             "event_key": "StCajetan",
-            "name": "San Gaetano, sacerdote",
+            "name": "San Gaetano, presbitero",
             "color": [
                 "white"
             ],
@@ -11835,7 +11835,7 @@
         },
         {
             "event_key": "StDominic",
-            "name": "San Domenico, sacerdote",
+            "name": "San Domenico, presbitero",
             "color": [
                 "white"
             ],
@@ -11902,7 +11902,7 @@
         },
         {
             "event_key": "OrdSunday19_vigil",
-            "name": "XIX Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XIX Domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -12002,7 +12002,7 @@
         },
         {
             "event_key": "OrdWeekday19Tuesday",
-            "name": "Martedì della Diciannovesima Settimana del Tempo Ordinario",
+            "name": "Martedì della Diciannovesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -12065,7 +12065,7 @@
         },
         {
             "event_key": "OrdWeekday19Wednesday",
-            "name": "Mercoledì della Diciannovesima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Diciannovesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -12096,7 +12096,7 @@
         },
         {
             "event_key": "StsPontianHippolytus",
-            "name": "Santi Ponziano, papa, e Ippolito, sacerdote, martiri",
+            "name": "Santi Ponziano, papa, e Ippolito, presbitero, martiri",
             "color": [
                 "white",
                 "red"
@@ -12165,7 +12165,7 @@
         },
         {
             "event_key": "Assumption_vigil",
-            "name": "Assunzione della Beata Vergine Maria Messa della vigilia",
+            "name": "Assunzione della Beata Vergine Maria Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -12235,7 +12235,7 @@
         },
         {
             "event_key": "OrdWeekday19Saturday",
-            "name": "Sabato della Diciannovesima Settimana del Tempo Ordinario",
+            "name": "Sabato della Diciannovesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -12362,7 +12362,7 @@
         },
         {
             "event_key": "OrdSunday20_vigil",
-            "name": "XX Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XX Domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -12429,7 +12429,7 @@
         },
         {
             "event_key": "OrdWeekday20Monday",
-            "name": "Lunedì della Ventesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Ventesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -12460,7 +12460,7 @@
         },
         {
             "event_key": "OrdWeekday20Tuesday",
-            "name": "Martedì della Ventesima Settimana del Tempo Ordinario",
+            "name": "Martedì della Ventesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -12491,7 +12491,7 @@
         },
         {
             "event_key": "StJohnEudes",
-            "name": "San Giovanni Eudes, sacerdote",
+            "name": "San Giovanni Eudes, presbitero",
             "color": [
                 "white"
             ],
@@ -12524,7 +12524,7 @@
         },
         {
             "event_key": "StBernardClairvaux",
-            "name": "San Bernardo di Chiaravalle, abate e dottore della Chiesa",
+            "name": "San Bernardo, abate e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -12588,7 +12588,7 @@
         },
         {
             "event_key": "QueenshipMary",
-            "name": "Beata Maria Vergine Regina",
+            "name": "Beata Vergine Maria Regina",
             "color": [
                 "white"
             ],
@@ -12620,7 +12620,7 @@
         },
         {
             "event_key": "OrdWeekday20Saturday",
-            "name": "Sabato della Ventesima Settimana del Tempo Ordinario",
+            "name": "Sabato della Ventesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -12715,7 +12715,7 @@
         },
         {
             "event_key": "OrdSunday21_vigil",
-            "name": "XXI Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XXI Domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -12782,7 +12782,7 @@
         },
         {
             "event_key": "OrdWeekday21Monday",
-            "name": "Lunedì della Vent­unesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Vent­unesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -12845,7 +12845,7 @@
         },
         {
             "event_key": "StJosephCalasanz",
-            "name": "San Giuseppe da Calasanzio, sacerdote",
+            "name": "San Giuseppe Calasanzio, presbitero",
             "color": [
                 "white"
             ],
@@ -12878,7 +12878,7 @@
         },
         {
             "event_key": "OrdWeekday21Tuesday",
-            "name": "Martedì della Vent­unesima Settimana del Tempo Ordinario",
+            "name": "Martedì della Vent­unesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -12941,7 +12941,7 @@
         },
         {
             "event_key": "StAugustineHippo",
-            "name": "Sant'Agostino di Ippona, vescovo e dottore della Chiesa",
+            "name": "Sant'Agostino, vescovo e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -13005,7 +13005,7 @@
         },
         {
             "event_key": "OrdWeekday21Saturday",
-            "name": "Sabato della Vent­unesima Settimana del Tempo Ordinario",
+            "name": "Sabato della Vent­unesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -13068,7 +13068,7 @@
         },
         {
             "event_key": "OrdSunday22_vigil",
-            "name": "XXII Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XXII Domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -13135,7 +13135,7 @@
         },
         {
             "event_key": "OrdWeekday22Monday",
-            "name": "Lunedì della Venti­duesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Venti­duesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -13166,7 +13166,7 @@
         },
         {
             "event_key": "OrdWeekday22Tuesday",
-            "name": "Martedì della Venti­duesima Settimana del Tempo Ordinario",
+            "name": "Martedì della Venti­duesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -13197,7 +13197,7 @@
         },
         {
             "event_key": "StGregoryGreat",
-            "name": "San Gregorio Magno, papa e dottore",
+            "name": "San Gregorio Magno, papa e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -13261,7 +13261,7 @@
         },
         {
             "event_key": "OrdWeekday22Friday",
-            "name": "Venerdì della Venti­duesima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Venti­duesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -13357,7 +13357,7 @@
         },
         {
             "event_key": "OrdSunday23_vigil",
-            "name": "XXIII Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XXIII Domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -13456,7 +13456,7 @@
         },
         {
             "event_key": "OrdWeekday23Tuesday",
-            "name": "Martedì della Venti­treesima Settimana del Tempo Ordinario",
+            "name": "Martedì della Venti­treesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -13487,7 +13487,7 @@
         },
         {
             "event_key": "StPeterClaver",
-            "name": "San Pietro Claver, sacerdote",
+            "name": "San Pietro Claver, presbitero",
             "color": [
                 "white"
             ],
@@ -13520,7 +13520,7 @@
         },
         {
             "event_key": "OrdWeekday23Wednesday",
-            "name": "Mercoledì della Venti­treesima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Venti­treesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -13551,7 +13551,7 @@
         },
         {
             "event_key": "OrdWeekday23Thursday",
-            "name": "Giovedì della Venti­treesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Venti­treesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -13582,7 +13582,7 @@
         },
         {
             "event_key": "OrdWeekday23Friday",
-            "name": "Venerdì della Venti­treesima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Venti­treesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -13645,7 +13645,7 @@
         },
         {
             "event_key": "StJohnChrysostom",
-            "name": "San Giovanni Crisostomo, vescovo e dottore",
+            "name": "San Giovanni Crisostomo, vescovo e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -13677,7 +13677,7 @@
         },
         {
             "event_key": "ExaltationCross_vigil",
-            "name": "Esaltazione della Santa Croce Messa della vigilia",
+            "name": "Esaltazione della Santa Croce Messa vespertina nella vigilia",
             "color": [
                 "red"
             ],
@@ -13813,7 +13813,7 @@
         },
         {
             "event_key": "OrdWeekday24Wednesday",
-            "name": "Mercoledì della Venti­quattresima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Venti­quattresima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -13844,7 +13844,7 @@
         },
         {
             "event_key": "StRobertBellarmine",
-            "name": "San Roberto Bellarmino, vescovo e dottore",
+            "name": "San Roberto Bellarmino, vescovo e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -13877,7 +13877,7 @@
         },
         {
             "event_key": "StHildegardBingen",
-            "name": "Santa Ildegarda de Bingen, vergine e dottore della Chiesa",
+            "name": "Santa Ildegarda di Bingen, vergine e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -13910,7 +13910,7 @@
         },
         {
             "event_key": "OrdWeekday24Thursday",
-            "name": "Giovedì della Venti­quattresima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Venti­quattresima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -13941,7 +13941,7 @@
         },
         {
             "event_key": "OrdWeekday24Friday",
-            "name": "Venerdì della Venti­quattresima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Venti­quattresima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -14039,7 +14039,7 @@
         },
         {
             "event_key": "OrdSunday25_vigil",
-            "name": "XXV Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XXV Domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -14106,7 +14106,7 @@
         },
         {
             "event_key": "OrdWeekday25Monday",
-            "name": "Lunedì della Venti­cinquesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Venti­cinquesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -14170,7 +14170,7 @@
         },
         {
             "event_key": "OrdWeekday25Wednesday",
-            "name": "Mercoledì della Venti­cinquesima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Venti­cinquesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -14265,7 +14265,7 @@
         },
         {
             "event_key": "OrdWeekday25Thursday",
-            "name": "Giovedì della Venti­cinquesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Venti­cinquesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -14296,7 +14296,7 @@
         },
         {
             "event_key": "OrdWeekday25Friday",
-            "name": "Venerdì della Venti­cinquesima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Venti­cinquesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -14359,7 +14359,7 @@
         },
         {
             "event_key": "StVincentDePaul",
-            "name": "San Vincenzo de Paoli, sacerdote",
+            "name": "San Vincenzo de' Paoli, presbitero",
             "color": [
                 "white"
             ],
@@ -14391,7 +14391,7 @@
         },
         {
             "event_key": "OrdSunday26_vigil",
-            "name": "XXVI Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XXVI Domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -14490,7 +14490,7 @@
         },
         {
             "event_key": "StJerome",
-            "name": "San Girolamo, sacerdote e dottore",
+            "name": "San Girolamo, presbitero e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -14586,7 +14586,7 @@
         },
         {
             "event_key": "OrdWeekday26Friday",
-            "name": "Venerdì della Venti­seiesima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Venti­seiesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -14649,7 +14649,7 @@
         },
         {
             "event_key": "OrdSunday27_vigil",
-            "name": "XXVII Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XXVII Domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -14716,7 +14716,7 @@
         },
         {
             "event_key": "OrdWeekday27Monday",
-            "name": "Lunedì della Venti­settesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Venti­settesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -14747,7 +14747,7 @@
         },
         {
             "event_key": "StBruno",
-            "name": "San Bruno, sacerdote",
+            "name": "San Bruno, presbitero",
             "color": [
                 "white"
             ],
@@ -14780,7 +14780,7 @@
         },
         {
             "event_key": "OurLadyOfTheRosary",
-            "name": "Beata Maria Vergine del Rosario",
+            "name": "Beata Vergine Maria del Rosario",
             "color": [
                 "white"
             ],
@@ -14812,7 +14812,7 @@
         },
         {
             "event_key": "OrdWeekday27Wednesday",
-            "name": "Mercoledì della Venti­settesima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Venti­settesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -14843,7 +14843,7 @@
         },
         {
             "event_key": "OrdWeekday27Thursday",
-            "name": "Giovedì della Venti­settesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Venti­settesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -14906,7 +14906,7 @@
         },
         {
             "event_key": "StJohnLeonardi",
-            "name": "San Giovanni Leonardi, sacerdote",
+            "name": "San Giovanni Leonardi, presbitero",
             "color": [
                 "white"
             ],
@@ -14939,7 +14939,7 @@
         },
         {
             "event_key": "OrdWeekday27Friday",
-            "name": "Venerdì della Venti­settesima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Venti­settesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -14970,7 +14970,7 @@
         },
         {
             "event_key": "OrdWeekday27Saturday",
-            "name": "Sabato della Venti­settesima Settimana del Tempo Ordinario",
+            "name": "Sabato della Venti­settesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -15065,7 +15065,7 @@
         },
         {
             "event_key": "OrdSunday28_vigil",
-            "name": "XXVIII Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XXVIII Domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -15132,7 +15132,7 @@
         },
         {
             "event_key": "OrdWeekday28Monday",
-            "name": "Lunedì della Vent­ottesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Vent­ottesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -15163,7 +15163,7 @@
         },
         {
             "event_key": "OrdWeekday28Tuesday",
-            "name": "Martedì della Vent­ottesima Settimana del Tempo Ordinario",
+            "name": "Martedì della Vent­ottesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -15261,7 +15261,7 @@
         },
         {
             "event_key": "OrdWeekday28Thursday",
-            "name": "Giovedì della Vent­ottesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Vent­ottesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -15391,7 +15391,7 @@
         },
         {
             "event_key": "StLukeEvangelist",
-            "name": "San Luca Evangelista",
+            "name": "San Luca, evangelista",
             "color": [
                 "red"
             ],
@@ -15423,7 +15423,7 @@
         },
         {
             "event_key": "OrdSunday29_vigil",
-            "name": "XXIX Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XXIX Domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -15490,7 +15490,7 @@
         },
         {
             "event_key": "OrdWeekday29Monday",
-            "name": "Lunedì della Venti­novesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Venti­novesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -15521,7 +15521,7 @@
         },
         {
             "event_key": "OrdWeekday29Tuesday",
-            "name": "Martedì della Venti­novesima Settimana del Tempo Ordinario",
+            "name": "Martedì della Venti­novesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -15552,7 +15552,7 @@
         },
         {
             "event_key": "OrdWeekday29Wednesday",
-            "name": "Mercoledì della Venti­novesima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Venti­novesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -15615,7 +15615,7 @@
         },
         {
             "event_key": "OrdWeekday29Thursday",
-            "name": "Giovedì della Venti­novesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Venti­novesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -15646,7 +15646,7 @@
         },
         {
             "event_key": "StJohnCapistrano",
-            "name": "San Giovanni da Capestrano, sacerdote",
+            "name": "San Giovanni da Capestrano, presbitero",
             "color": [
                 "white"
             ],
@@ -15679,7 +15679,7 @@
         },
         {
             "event_key": "OrdWeekday29Friday",
-            "name": "Venerdì della Venti­novesima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Venti­novesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -15743,7 +15743,7 @@
         },
         {
             "event_key": "agrige_it_DedicazioneDellaPropriaChiesa_vigil",
-            "name": "[ Arcidiocesi di Agrigento ] Dedicazione della Propria Chiesa Messa della vigilia",
+            "name": "[ Arcidiocesi di Agrigento ] Dedicazione della Propria Chiesa Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -15778,7 +15778,7 @@
         },
         {
             "event_key": "OrdWeekday29Saturday",
-            "name": "Sabato della Venti­novesima Settimana del Tempo Ordinario",
+            "name": "Sabato della Venti­novesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -15877,7 +15877,7 @@
         },
         {
             "event_key": "OrdSunday30_vigil",
-            "name": "XXX Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XXX Domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -15944,7 +15944,7 @@
         },
         {
             "event_key": "OrdWeekday30Monday",
-            "name": "Lunedì della Trentesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Trentesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -16007,7 +16007,7 @@
         },
         {
             "event_key": "OrdWeekday30Wednesday",
-            "name": "Mercoledì della Trentesima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Trentesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -16038,7 +16038,7 @@
         },
         {
             "event_key": "OrdWeekday30Thursday",
-            "name": "Giovedì della Trentesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Trentesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -16069,7 +16069,7 @@
         },
         {
             "event_key": "OrdWeekday30Friday",
-            "name": "Venerdì della Trentesima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Trentesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -16100,7 +16100,7 @@
         },
         {
             "event_key": "AllSaints_vigil",
-            "name": "Tutti i Santi Messa della vigilia",
+            "name": "Tutti i Santi Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -16171,7 +16171,7 @@
         },
         {
             "event_key": "AllSouls",
-            "name": "Commemorazione di tutti i defunti",
+            "name": "Commemorazione di tutti i fedeli defunti",
             "color": [
                 "purple"
             ],
@@ -16301,7 +16301,7 @@
         },
         {
             "event_key": "OrdWeekday31Thursday",
-            "name": "Giovedì della Trent­unesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Trent­unesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -16332,7 +16332,7 @@
         },
         {
             "event_key": "OrdWeekday31Friday",
-            "name": "Venerdì della Trent­unesima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Trent­unesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -16363,7 +16363,7 @@
         },
         {
             "event_key": "OrdWeekday31Saturday",
-            "name": "Sabato della Trent­unesima Settimana del Tempo Ordinario",
+            "name": "Sabato della Trent­unesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -16426,7 +16426,7 @@
         },
         {
             "event_key": "DedicationLateran_vigil",
-            "name": "Dedicazione della Basilica lateranense Messa della vigilia",
+            "name": "Dedicazione della Basilica lateranense Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -16495,7 +16495,7 @@
         },
         {
             "event_key": "StLeoGreat",
-            "name": "San Leone Magno, papa e dottore",
+            "name": "San Leone Magno, papa e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -16593,7 +16593,7 @@
         },
         {
             "event_key": "OrdWeekday32Thursday",
-            "name": "Giovedì della Trenta­duesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Trenta­duesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -16624,7 +16624,7 @@
         },
         {
             "event_key": "OrdWeekday32Friday",
-            "name": "Venerdì della Trenta­duesima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Trenta­duesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -16655,7 +16655,7 @@
         },
         {
             "event_key": "OrdWeekday32Saturday",
-            "name": "Sabato della Trenta­duesima Settimana del Tempo Ordinario",
+            "name": "Sabato della Trenta­duesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -16686,7 +16686,7 @@
         },
         {
             "event_key": "StAlbertGreat",
-            "name": "Sant'Alberto Magno, vescovo e dottore",
+            "name": "Sant'Alberto Magno, vescovo e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -16751,7 +16751,7 @@
         },
         {
             "event_key": "OrdSunday33_vigil",
-            "name": "XXXIII Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XXXIII Domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -16818,7 +16818,7 @@
         },
         {
             "event_key": "StElizabethHungary",
-            "name": "Santa Elisabetta di Ungheria, religiosa",
+            "name": "Santa Elisabetta d'Ungheria, religiosa",
             "color": [
                 "white"
             ],
@@ -16850,7 +16850,7 @@
         },
         {
             "event_key": "OrdWeekday33Tuesday",
-            "name": "Martedì della Trenta­treesima Settimana del Tempo Ordinario",
+            "name": "Martedì della Trenta­treesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -16945,7 +16945,7 @@
         },
         {
             "event_key": "OrdWeekday33Thursday",
-            "name": "Giovedì della Trenta­treesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Trenta­treesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -17043,7 +17043,7 @@
         },
         {
             "event_key": "ChristKing_vigil",
-            "name": "Cristo Re dell'Universo Messa della vigilia",
+            "name": "Nostro Signore Gesù Cristo Re dell'Universo Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -17076,7 +17076,7 @@
         },
         {
             "event_key": "ChristKing",
-            "name": "Cristo Re dell'Universo",
+            "name": "Nostro Signore Gesù Cristo Re dell'Universo",
             "color": [
                 "white"
             ],
@@ -17110,7 +17110,7 @@
         },
         {
             "event_key": "StAndrewDungLac",
-            "name": "Sant'Andrea Dung-Lac e compagni martiri",
+            "name": "Santi Andrea Dung-Lac, presbitero e compagni, martiri",
             "color": [
                 "red"
             ],
@@ -17174,7 +17174,7 @@
         },
         {
             "event_key": "OrdWeekday34Wednesday",
-            "name": "Mercoledì della Trenta­quattresima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Trenta­quattresima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -17205,7 +17205,7 @@
         },
         {
             "event_key": "OrdWeekday34Thursday",
-            "name": "Giovedì della Trenta­quattresima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Trenta­quattresima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -17236,7 +17236,7 @@
         },
         {
             "event_key": "OrdWeekday34Friday",
-            "name": "Venerdì della Trenta­quattresima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Trenta­quattresima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -17267,7 +17267,7 @@
         },
         {
             "event_key": "OrdWeekday34Saturday",
-            "name": "Sabato della Trenta­quattresima Settimana del Tempo Ordinario",
+            "name": "Sabato della Trenta­quattresima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -19065,97 +19065,97 @@
     },
     "messages": [
         "La solennità dell'Immacolata Concezione' coincide con la Seconda Domenica dell'Avvento nell'anno 2024, e per <a href=\"https://liturgico.chiesacattolica.it/solennita-dellimmacolata-concezione-2024/\" target=\"_blank\">decreto della Congregazione per il Culto Divino</a> del 6 ottobre 2023 viene fatta deroga alla regola del trasferimento al lunedì seguente per tutte le diocesi dell'Italia, per le quali verrà celebrata comunque il giorno 8 dicembre.",
-        "La <I>feria</I> 'Martedì della Prima Settimana dell'Avvento' è soppiantata dalla Memoria 'San Francesco Saverio, sacerdote' nell'anno 2024.",
-        "La <I>feria</I> 'Sabato della Prima Settimana dell'Avvento' è soppiantata dalla Memoria 'Sant'Ambrogio, vescovo e dottore' nell'anno 2024.",
-        "La <I>feria</I> 'Venerdì della Seconda Settimana dell'Avvento' è soppiantata dalla Memoria 'Santa Lucia, vergine e martire' nell'anno 2024.",
-        "La <I>feria</I> 'Sabato della Seconda Settimana dell'Avvento' è soppiantata dalla Memoria 'San Giovanni della Croce, sacerdote e dottore' nell'anno 2024.",
+        "La <I>feria</I> 'Martedì della Prima settimana di Avvento' è soppiantata dalla Memoria 'San Francesco Saverio, presbitero' nell'anno 2024.",
+        "La <I>feria</I> 'Sabato della Prima settimana di Avvento' è soppiantata dalla Memoria 'Sant'Ambrogio, vescovo e dottore della Chiesa' nell'anno 2024.",
+        "La <I>feria</I> 'Venerdì della Seconda settimana di Avvento' è soppiantata dalla Memoria 'Santa Lucia, vergine e martire' nell'anno 2024.",
+        "La <I>feria</I> 'Sabato della Seconda settimana di Avvento' è soppiantata dalla Memoria 'San Giovanni della Croce, presbitero e dottore della Chiesa' nell'anno 2024.",
         "La memoria facoltativa 'San Pietro Canisio, sacerdote e dottore' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2024, pertanto il grado è stato ridotto a Commemorazione.",
         "La memoria facoltativa 'San Giovanni da Kęty, sacerdote' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2024, pertanto il grado è stato ridotto a Commemorazione.",
-        "La memoria facoltativa 'San Tommaso Becket, vescovo e martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 29 dicembre, è soppressa dalla Domenica 'Sacra Famiglia di Gesù, Maria e Giuseppe' nell'anno 2024.",
+        "La memoria facoltativa 'San Tommaso Becket, vescovo e martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 29 dicembre, è soppressa dalla Domenica 'Santa Famiglia di Gesù, Maria e Giuseppe' nell'anno 2024.",
         "La memoria facoltativa 'San Silvestro I, papa' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2024, pertanto il grado è stato ridotto a Commemorazione.",
         "La memoria facoltativa 'Beata Vergine Maria di Guadalupe' è stata inserita il giorno 12 dicembre a partire dall'anno 2008 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_lt.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), applicabile pertanto all'anno 2024.",
         "La memoria facoltativa 'San Juan Diego Cuauhtlatouatzin' è stata inserita il giorno 9 dicembre a partire dall'anno 2008 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_lt.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), applicabile pertanto all'anno 2024.",
-        "La memoria facoltativa 'Beata Maria Vergine di Loreto' è stata inserita il giorno 10 dicembre a partire dall'anno 2019 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20191007_decreto-celebrazione-verginediloreto_it.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), applicabile pertanto all'anno 2024.",
+        "La memoria facoltativa 'Beata Vergine Maria di Loreto' è stata inserita il giorno 10 dicembre a partire dall'anno 2019 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20191007_decreto-celebrazione-verginediloreto_it.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), applicabile pertanto all'anno 2024.",
         "Trovati Messali per la regione Italia: IT_1983, IT_2020.",
         "Non è stato trovato un file con i dati del santorale di: Messale Romano ed. 2020 pubblicata dalla CEI",
         "Il grado del memoria facoltativa 'San Nicola, vescovo' è stato cambiato in 'Memoria' nel calendario nazionale 'IT' a partire dall'anno 2017 (<a href=\"https://liturgico.chiesacattolica.it/memoria-di-san-nicola/\" target=\"_blank\">https://liturgico.chiesacattolica.it/memoria-di-san-nicola/</a>), applicabile all'anno 2024.",
-        "La feria '<i>Venerdì della Prima Settimana dell'Avvento</i>' è soppiantata dalla Memoria '<i>San Nicola, vescovo</i>' nell'anno 2024.",
+        "La feria '<i>Venerdì della Prima settimana di Avvento</i>' è soppiantata dalla Memoria '<i>San Nicola, vescovo</i>' nell'anno 2024.",
         "'IV Domenica del Tempo Ordinario' è soppiantata dalla FESTA DEL SIGNORE 'Presentazione del Signore' nell'anno 2025.",
         "'XXXII Domenica del Tempo Ordinario' è soppiantata dalla FESTA DEL SIGNORE 'Dedicazione della Basilica lateranense' nell'anno 2025.",
-        "'XXXI Domenica del Tempo Ordinario' è soppiantata dalla SOLENNITÀ 'Commemorazione di tutti i defunti' nell'anno 2025.",
+        "'XXXI Domenica del Tempo Ordinario' è soppiantata dalla SOLENNITÀ 'Commemorazione di tutti i fedeli defunti' nell'anno 2025.",
         "'XXIV Domenica del Tempo Ordinario' è soppiantata dalla FESTA DEL SIGNORE 'Esaltazione della Santa Croce' nell'anno 2025.",
-        "'XIII Domenica del Tempo Ordinario' è soppiantata dalla SOLENNITÀ 'Santi Pietro e Paolo, Apostoli' nell'anno 2025.",
+        "'XIII Domenica del Tempo Ordinario' è soppiantata dalla SOLENNITÀ 'Santi Pietro e Paolo, apostoli' nell'anno 2025.",
         "'XII Domenica del Tempo Ordinario' è soppiantata dalla <i>celebrazione con precedenza sulle solennità</i> 'Santissimo Corpo e Sangue di Cristo' nell'anno 2025.",
-        "La FESTA 'San Marco Evangelista', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 25 aprile, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Venerdì dell'Ottava di Pasqua' nell'anno 2025.",
+        "La FESTA 'San Marco, evangelista', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 25 aprile, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Venerdì fra l'Ottava di Pasqua' nell'anno 2025.",
         "La FESTA 'San Lorenzo, diacono e martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 10 agosto, è soppressa dalla Domenica 'XIX Domenica del Tempo Ordinario' nell'anno 2025.",
         "La FESTA 'San Bartolomeo, apostolo', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 24 agosto, è soppressa dalla Domenica 'XXI Domenica del Tempo Ordinario' nell'anno 2025.",
-        "La FESTA 'San Matteo apostolo ed evangelista', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 21 settembre, è soppressa dalla Domenica 'XXV Domenica del Tempo Ordinario' nell'anno 2025.",
+        "La FESTA 'San Matteo, apostolo ed evangelista', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 21 settembre, è soppressa dalla Domenica 'XXV Domenica del Tempo Ordinario' nell'anno 2025.",
         "La Memoria 'Santi Timoteo e Tito, vescovi', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 26 gennaio, è soppressa dalla Domenica 'III Domenica del Tempo Ordinario' nell'anno 2025.",
         "La Memoria 'San Policarpo, vescovo e martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 23 febbraio, è soppressa dalla Domenica 'VII Domenica del Tempo Ordinario' nell'anno 2025.",
         "La Memoria 'Sante Perpetua e Felicita, martiri' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2025, pertanto il grado è stato ridotto a Commemorazione.",
         "La Memoria 'San Giovanni Battista de la Salle, sacerdote' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2025, pertanto il grado è stato ridotto a Commemorazione.",
-        "La Memoria 'San Stanislao, vescovo e martire' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2025, pertanto il grado è stato ridotto a Commemorazione.",
-        "La Memoria 'San Giustino martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 1 giugno, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Ascensione' nell'anno 2025.",
+        "La Memoria 'Santo Stanislao, vescovo e martire' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2025, pertanto il grado è stato ridotto a Commemorazione.",
+        "La Memoria 'San Giustino, martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 1 giugno, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Ascensione del Signore' nell'anno 2025.",
         "La Memoria 'Cuore Immacolato della Beata Vergine Maria' coincide con un'altra Memoria 'Sant'Ireneo, vescovo e martire' nell'anno 2025. Tutte e due sono ridotte al grado di memorie facoltative (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000630_memoria-immaculati-cordis-mariae-virginis_lt.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>).",
         "La Memoria 'San Massimiliano Kolbe, sacerdote e martire' è stata inserita il giorno 14 agosto a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
         "La Memoria 'Santi Andrea Kim Taegon, sacerdote, Paolo Chong Hasang e compagni martiri' è stata inserita il giorno 20 settembre a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
-        "La Memoria 'Sant'Andrea Dung-Lac e compagni martiri' è stata inserita il giorno 24 novembre a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
+        "La Memoria 'Santi Andrea Dung-Lac, presbitero e compagni, martiri' è stata inserita il giorno 24 novembre a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
         "La Memoria 'San Pio da Pietrelcina, presbitero' è stata inserita il giorno 23 settembre a partire dall'anno 2008 (Editio Typica Tertia Emendata 2008), applicabile pertanto all'anno 2025.",
-        "La Memoria 'Beata Vergine Maria, Madre della Chiesa' è stata inserita il giorno Monday after Pentecost a partire dall'anno 2018 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2018/03/03/0168/00350.html#italD\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), applicabile pertanto all'anno 2025.",
+        "La Memoria 'Beata Vergine Maria Madre della Chiesa' è stata inserita il giorno Monday after Pentecost a partire dall'anno 2018 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2018/03/03/0168/00350.html#italD\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), applicabile pertanto all'anno 2025.",
         "La Memoria 'Santa Maria Maddalena' è stata promossa al grado di FESTA sin dal 2016, applicabile pertanto all'anno 2025 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/articolo-roche-maddalena_it.pdf\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>).",
         "La memoria facoltativa 'San Giovanni di Dio, religioso' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2025, pertanto il grado è stato ridotto a Commemorazione.",
-        "La memoria facoltativa 'Santa Francesca Romana, religiosa', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 9 marzo, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Prima Domenica della Quaresima' nell'anno 2025.",
+        "La memoria facoltativa 'Santa Francesca Romana, religiosa', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 9 marzo, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'I Domenica di Quaresima' nell'anno 2025.",
         "La memoria facoltativa 'San Patrizio, vescovo' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2025, pertanto il grado è stato ridotto a Commemorazione.",
         "La memoria facoltativa 'San Cirillo di Gerusalemme, vescovo e dottore' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2025, pertanto il grado è stato ridotto a Commemorazione.",
-        "La memoria facoltativa 'San Turibio di Mongrovejo, vescovo', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 23 marzo, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Terza Domenica della Quaresima' nell'anno 2025.",
+        "La memoria facoltativa 'San Turibio di Mongrovejo, vescovo', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 23 marzo, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'III Domenica di Quaresima' nell'anno 2025.",
         "La memoria facoltativa 'San Francesco di Paola, eremita' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2025, pertanto il grado è stato ridotto a Commemorazione.",
         "La memoria facoltativa 'Sant'Isidoro, vescovo e dottore della Chiesa' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2025, pertanto il grado è stato ridotto a Commemorazione.",
         "La memoria facoltativa 'San Vincenzo Ferrer, sacerdote' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2025, pertanto il grado è stato ridotto a Commemorazione.",
         "La memoria facoltativa 'San Martino I, papa e martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 13 aprile, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Domenica delle Palme' nell'anno 2025.",
-        "La memoria facoltativa 'Sant'Anselmo di Canterbury, vescovo e dottore della Chiesa', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 21 aprile, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Lunedì dell'Ottava di Pasqua' nell'anno 2025.",
-        "La memoria facoltativa 'San Giorgio, martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 23 aprile, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Mercoledì dell'Ottava di Pasqua' nell'anno 2025.",
-        "La memoria facoltativa 'San Fedele di Sigmaringen, sacerdote e martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 24 aprile, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Giovedì dell'Ottava di Pasqua' nell'anno 2025.",
-        "La memoria facoltativa 'San Giovanni I, papa e martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 18 maggio, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Quinta Domenica della Pasqua' nell'anno 2025.",
-        "La memoria facoltativa 'San Beda il Venerabile, sacerdote e dottore', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 25 maggio, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Sesta Domenica della Pasqua' nell'anno 2025.",
-        "La memoria facoltativa 'San Gregorio VII, papa', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 25 maggio, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Sesta Domenica della Pasqua' nell'anno 2025.",
-        "La memoria facoltativa 'Santa Maria Maddalena de Pazzi, vergine', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 25 maggio, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Sesta Domenica della Pasqua' nell'anno 2025.",
-        "La memoria facoltativa 'Sant'Efrem, diacono e dottore', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 9 giugno, è soppressa dalla Memoria 'Beata Vergine Maria, Madre della Chiesa' nell'anno 2025.",
+        "La memoria facoltativa 'Sant'Anselmo, vescovo e dottore della Chiesa', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 21 aprile, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Lunedì fra l'Ottava di Pasqua' nell'anno 2025.",
+        "La memoria facoltativa 'San Giorgio, martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 23 aprile, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Mercoledì fra l'Ottava di Pasqua' nell'anno 2025.",
+        "La memoria facoltativa 'San Fedele da Sigmaringen, presbitero e martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 24 aprile, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Giovedì fra l'Ottava di Pasqua' nell'anno 2025.",
+        "La memoria facoltativa 'San Giovanni I, papa e martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 18 maggio, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'V Domenica di Pasqua' nell'anno 2025.",
+        "La memoria facoltativa 'San Beda il Venerabile, sacerdote e dottore', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 25 maggio, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'VI Domenica di Pasqua' nell'anno 2025.",
+        "La memoria facoltativa 'San Gregorio VII, papa', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 25 maggio, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'VI Domenica di Pasqua' nell'anno 2025.",
+        "La memoria facoltativa 'Santa Maria Maddalena de' Pazzi, vergine', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 25 maggio, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'VI Domenica di Pasqua' nell'anno 2025.",
+        "La memoria facoltativa 'Sant'Efrem, diacono e dottore della Chiesa', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 9 giugno, è soppressa dalla Memoria 'Beata Vergine Maria Madre della Chiesa' nell'anno 2025.",
         "La memoria facoltativa 'San Paolino da Nola, vescovo', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 22 giugno, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Santissimo Corpo e Sangue di Cristo' nell'anno 2025.",
-        "La memoria facoltativa 'Santi Giovanni Fisher, vescovo e martire e Tommaso Moro, martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 22 giugno, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Santissimo Corpo e Sangue di Cristo' nell'anno 2025.",
-        "La memoria facoltativa 'San Cirillo di Alessandria, vescovo e dottore', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 27 giugno, è soppressa dalla SOLENNITÀ 'Sacratissimo Cuore di Gesù' nell'anno 2025.",
+        "La memoria facoltativa 'Santi Giovanni Fisher, vescovo, e Tommaso Moro, martiri', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 22 giugno, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Santissimo Corpo e Sangue di Cristo' nell'anno 2025.",
+        "La memoria facoltativa 'San Cirillo di Alessandria, vescovo e dottore della Chiesa', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 27 giugno, è soppressa dalla SOLENNITÀ 'Sacratissimo Cuore di Gesù' nell'anno 2025.",
         "La memoria facoltativa 'Santa Maria Goretti, vergine e martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 6 luglio, è soppressa dalla Domenica 'XIV Domenica del Tempo Ordinario' nell'anno 2025.",
         "La memoria facoltativa 'Sant'Enrico', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 13 luglio, è soppressa dalla Domenica 'XV Domenica del Tempo Ordinario' nell'anno 2025.",
         "La memoria facoltativa 'San Venceslao, martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 28 settembre, è soppressa dalla Domenica 'XXVI Domenica del Tempo Ordinario' nell'anno 2025.",
         "La memoria facoltativa 'Santi Giovanni Brebeuf e Isacco Jogues, sacerdoti e compagni martiri', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 19 ottobre, è soppressa dalla Domenica 'XXIX Domenica del Tempo Ordinario' nell'anno 2025.",
-        "La memoria facoltativa 'San Paolo della Croce, sacerdote', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 19 ottobre, è soppressa dalla Domenica 'XXIX Domenica del Tempo Ordinario' nell'anno 2025.",
+        "La memoria facoltativa 'San Paolo della Croce, presbitero', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 19 ottobre, è soppressa dalla Domenica 'XXIX Domenica del Tempo Ordinario' nell'anno 2025.",
         "La memoria facoltativa 'Santa Margherita di Scozia', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 16 novembre, è soppressa dalla Domenica 'XXXIII Domenica del Tempo Ordinario' nell'anno 2025.",
-        "La memoria facoltativa 'Santa Geltrude, vergine', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 16 novembre, è soppressa dalla Domenica 'XXXIII Domenica del Tempo Ordinario' nell'anno 2025.",
-        "La memoria facoltativa 'San Clemente I, papa e martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 23 novembre, è soppressa dalla SOLENNITÀ 'Cristo Re dell'Universo' nell'anno 2025.",
-        "La memoria facoltativa 'San Colombano, abate', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 23 novembre, è soppressa dalla SOLENNITÀ 'Cristo Re dell'Universo' nell'anno 2025.",
+        "La memoria facoltativa 'Santa Gertrude, vergine', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 16 novembre, è soppressa dalla Domenica 'XXXIII Domenica del Tempo Ordinario' nell'anno 2025.",
+        "La memoria facoltativa 'San Clemente I, papa e martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 23 novembre, è soppressa dalla SOLENNITÀ 'Nostro Signore Gesù Cristo Re dell'Universo' nell'anno 2025.",
+        "La memoria facoltativa 'San Colombano, abate', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 23 novembre, è soppressa dalla SOLENNITÀ 'Nostro Signore Gesù Cristo Re dell'Universo' nell'anno 2025.",
         "La memoria facoltativa 'Santissimo Nome di Gesù' è stata inserita il giorno 3 gennaio a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
         "La memoria facoltativa 'Santa Giuseppina Bakhita, vergine' è stata inserita il giorno 8 febbraio a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
-        "La memoria facoltativa 'Sant'Adalberto, vescovo e martire', aggiunta nella Editio Typica Tertia 2002 del Messale Romano dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>) e celebrata solitamente il giorno 23 aprile, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Mercoledì dell'Ottava di Pasqua' nell'anno 2025.",
+        "La memoria facoltativa 'Sant'Adalberto, vescovo e martire', aggiunta nella Editio Typica Tertia 2002 del Messale Romano dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>) e celebrata solitamente il giorno 23 aprile, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Mercoledì fra l'Ottava di Pasqua' nell'anno 2025.",
         "La memoria facoltativa 'San Luigi Maria Grignion de Montfort, presbitero' è stata inserita il giorno 28 aprile a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
         "La memoria facoltativa 'Beata Vergine Maria di Fatima' è stata inserita il giorno 13 maggio a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
-        "La memoria facoltativa 'San Cristoforo Magallanes e compagni martiri' è stata inserita il giorno 21 maggio a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
+        "La memoria facoltativa 'Santi Cristoforo Magallanes, presbitero, e compagni, martiri' è stata inserita il giorno 21 maggio a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
         "La memoria facoltativa 'Santa Rita da Cascia, religiosa' è stata inserita il giorno 22 maggio a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
-        "La memoria facoltativa 'Santi Agostino Zhao Rong e compagni martiri' è stata inserita il giorno 9 luglio a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
+        "La memoria facoltativa 'Santi Agostino Zhao Rong, presbitero e compagni, martiri' è stata inserita il giorno 9 luglio a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
         "La memoria facoltativa 'Sant'Apollinare, vescovo e martire', aggiunta nella Editio Typica Tertia 2002 del Messale Romano dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>) e celebrata solitamente il giorno 20 luglio, è soppressa dalla Domenica 'XVI Domenica del Tempo Ordinario' nell'anno 2025.",
         "La memoria facoltativa 'San Charbel Makhlūf, presbitero' è stata inserita il giorno 24 luglio a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
-        "La memoria facoltativa 'San Pier Giuliano Eymard, sacerdote' è stata inserita il giorno 2 agosto a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
-        "La memoria facoltativa 'Santa Teresa Benedetta della Croce (Edith Stein), vergine e martire' è stata inserita il giorno 9 agosto a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
-        "La memoria facoltativa 'San Pietro Claver, sacerdote' è stata inserita il giorno 9 settembre a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
+        "La memoria facoltativa 'San Pier Giuliano Eymard, presbitero' è stata inserita il giorno 2 agosto a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
+        "La memoria facoltativa 'Santa Teresa Benedetta della Croce, vergine e martire' è stata inserita il giorno 9 agosto a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
+        "La memoria facoltativa 'San Pietro Claver, presbitero' è stata inserita il giorno 9 settembre a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
         "La memoria facoltativa 'Santissimo Nome di Maria' è stata inserita il giorno 12 settembre a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
-        "La memoria facoltativa 'Santi Lorenzo Ruiz e compagni martiri', aggiunta nella Editio Typica Tertia 2002 del Messale Romano dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>) e celebrata solitamente il giorno 28 settembre, è soppressa dalla Domenica 'XXVI Domenica del Tempo Ordinario' nell'anno 2025.",
-        "La memoria facoltativa 'Santa Caterina da Alessandria, vergine e martire' è stata inserita il giorno 25 novembre a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
+        "La memoria facoltativa 'Santi Lorenzo Ruiz e compagni, martiri', aggiunta nella Editio Typica Tertia 2002 del Messale Romano dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>) e celebrata solitamente il giorno 28 settembre, è soppressa dalla Domenica 'XXVI Domenica del Tempo Ordinario' nell'anno 2025.",
+        "La memoria facoltativa 'Santa Caterina di Alessandria, vergine e martire' è stata inserita il giorno 25 novembre a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
         "La memoria facoltativa 'Santa Giovanna Francesca de Chantal, religiosa' è stata trasferita dal 12 Dic. al 12 Agosto sin dal 2002 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_lt.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), applicabile pertanto all'anno 2025.",
         "La memoria facoltativa 'San Giovanni XXIII, papa' è stata inserita il giorno 11 ottobre a partire dall'anno 2014 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20140529_decreto-calendario-generale-gxxiii-gpii_it.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), applicabile pertanto all'anno 2025.",
         "La memoria facoltativa 'San Giovanni Paolo II, papa' è stata inserita il giorno 22 ottobre a partire dall'anno 2014 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20140529_decreto-calendario-generale-gxxiii-gpii_it.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), applicabile pertanto all'anno 2025.",
-        "La memoria facoltativa 'San Paolo VI, Papa' è stata inserita il giorno 29 maggio a partire dall'anno 2019 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20190125_decreto-celebrazione-paolovi_it.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), applicabile pertanto all'anno 2025.",
+        "La memoria facoltativa 'San Paolo VI, papa' è stata inserita il giorno 29 maggio a partire dall'anno 2019 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20190125_decreto-celebrazione-paolovi_it.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), applicabile pertanto all'anno 2025.",
         "La memoria facoltativa 'Santa Faustina Kowalska', aggiunta nel giorno 5 ottobre sin dal 2020 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20200518_decreto-celebrazione-santafaustina_it.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), è tuttavia superata dalla Domenica 'XXVII Domenica del Tempo Ordinario' nell'anno 2025.",
         "La memoria facoltativa 'San Gregorio di Narek, abate e dottore della Chiesa' è stata inserita il giorno 27 febbraio a partire dall'anno 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_it.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), applicabile pertanto all'anno 2025.",
-        "La memoria facoltativa 'San Giovanni d'Avila, sacerdote e dottore della Chiesa' è stata inserita il giorno 10 maggio a partire dall'anno 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_it.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), applicabile pertanto all'anno 2025.",
-        "La memoria facoltativa 'Santa Ildegarda de Bingen, vergine e dottore della Chiesa' è stata inserita il giorno 17 settembre a partire dall'anno 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_it.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), applicabile pertanto all'anno 2025.",
+        "La memoria facoltativa 'San Giovanni de Avila, presbitero e dottore della Chiesa' è stata inserita il giorno 10 maggio a partire dall'anno 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_it.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), applicabile pertanto all'anno 2025.",
+        "La memoria facoltativa 'Santa Ildegarda di Bingen, vergine e dottore della Chiesa' è stata inserita il giorno 17 settembre a partire dall'anno 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_it.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), applicabile pertanto all'anno 2025.",
         "La memoria facoltativa 'Santa Teresa di Calcutta, vergine' è stata inserita il giorno 5 settembre a partire dall'anno 2025 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2025/02/11/0125/00250.html#italiana\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), applicabile pertanto all'anno 2025.",
         "'<i>Santa Teresa di Gesù, vergine</i>' è stata dichiarata Dottore della Chiesa sin dal 1971, applicabile pertanto all'anno 2025 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_letters/documents/hf_p-vi_apl_19700927_multiformis-sapientia.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>).",
         "'<i>Santa Caterina da Siena, vergine</i>' è stata dichiarata Dottore della Chiesa sin dal 1971, applicabile pertanto all'anno 2025 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_letters/documents/hf_p-vi_apl_19701004_mirabilis-in-ecclesia.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>).",
@@ -19163,30 +19163,30 @@
         "'<i>Sant'Ireneo, vescovo e martire</i>' è stato dichiarato Dottore della Chiesa sin dal 2022, applicabile pertanto all'anno 2025 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2022/01/21/0048/00099.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>).",
         "Trovati Messali per la regione Italia: IT_1983, IT_2020.",
         "Non è stato trovato un file con i dati del santorale di: Messale Romano ed. 2020 pubblicata dalla CEI",
-        "La feria '<i>Mercoledì della Sedicesima Settimana del Tempo Ordinario</i>' è soppiantata dalla FESTA '<i>Santa Brigida, religiosa, patrona d'Europa</i>' nell'anno 2025.",
-        "La feria '<i>Sabato della Diciottesima Settimana del Tempo Ordinario</i>' è soppiantata dalla FESTA '<i>Santa Teresa Benedetta della Croce, vergine e martire, patrona d'Europa</i>' nell'anno 2025.",
+        "La feria '<i>Mercoledì della Sedicesima settimana del Tempo Ordinario</i>' è soppiantata dalla FESTA '<i>Santa Brigida, religiosa, patrona d'Europa</i>' nell'anno 2025.",
+        "La feria '<i>Sabato della Diciottesima settimana del Tempo Ordinario</i>' è soppiantata dalla FESTA '<i>Santa Teresa Benedetta della Croce, vergine e martire, patrona d'Europa</i>' nell'anno 2025.",
         "La memoria facoltativa '[ Arcidiocesi di Agrigento ] Beato Giacomo Cusmano' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2025, pertanto il grado è stato ridotto a Commemorazione.",
         "La memoria facoltativa '[ Arcidiocesi di Agrigento ] San Pancrazio,  martire' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2025, pertanto il grado è stato ridotto a Commemorazione.",
-        "agrige_it: La memoria facoltativa '<i>San Vito, martire</i>', propria del calendario del Arcidiocesi di Agrigento e solitamente celebrata il <b>15 giugno</b>, viene soppressa dalla <i>celebrazione con precedenza sulle solennità</i> <i>Domenica della Santissima Trinità</i> nell'anno 2025.",
+        "agrige_it: La memoria facoltativa '<i>San Vito, martire</i>', propria del calendario del Arcidiocesi di Agrigento e solitamente celebrata il <b>15 giugno</b>, viene soppressa dalla <i>celebrazione con precedenza sulle solennità</i> <i>Santissima Trinità</i> nell'anno 2025.",
         "agrige_it: La memoria facoltativa '<i>Santa Venera, vergine e martire</i>', propria del calendario del Arcidiocesi di Agrigento e solitamente celebrata il <b>26 luglio</b>, viene soppressa dalla Memoria <i>Santi Gioacchino e Anna</i> nell'anno 2025.",
         "La memoria facoltativa '<i>Santissimo Nome di Gesù</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] San Giuseppe Maria Tomasi</i>' nell'anno 2025.",
         "La feria '<i>Feria propria del 3 gennaio</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] San Giuseppe Maria Tomasi</i>' nell'anno 2025.",
         "La memoria facoltativa '<i>San Raimondo di Peñafort, sacerdote</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] Beato Matteo Cimarra</i>' nell'anno 2025.",
         "La feria '<i>Feria propria del 7 gennaio</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] Beato Matteo Cimarra</i>' nell'anno 2025.",
-        "La feria '<i>Martedì della Settima Settimana del Tempo Ordinario</i>' è soppiantata dalla SOLENNITÀ '<i>[ Arcidiocesi di Agrigento ] San Gerlando</i>' nell'anno 2025.",
-        "La feria '<i>Lunedì della Terza Settimana di Pasqua</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] Sant'Angelo Martire</i>' nell'anno 2025.",
-        "La feria '<i>Giovedì della Terza Settimana di Pasqua</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] Maria Madre della Chiesa</i>' nell'anno 2025.",
-        "La feria '<i>Mercoledì della Undicesima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] San Calogero eremita</i>' nell'anno 2025.",
-        "La feria '<i>Giovedì della Venti­duesima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] Santa Rosalia</i>' nell'anno 2025.",
+        "La feria '<i>Martedì della Settima settimana del Tempo Ordinario</i>' è soppiantata dalla SOLENNITÀ '<i>[ Arcidiocesi di Agrigento ] San Gerlando</i>' nell'anno 2025.",
+        "La feria '<i>Lunedì della Terza settimana di Pasqua</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] Sant'Angelo Martire</i>' nell'anno 2025.",
+        "La feria '<i>Giovedì della Terza settimana di Pasqua</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] Maria Madre della Chiesa</i>' nell'anno 2025.",
+        "La feria '<i>Mercoledì della Undicesima settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] San Calogero eremita</i>' nell'anno 2025.",
+        "La feria '<i>Giovedì della Venti­duesima settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] Santa Rosalia</i>' nell'anno 2025.",
         "La memoria facoltativa '<i>Memoria di Santa Maria in sabato</i>' è soppiantata dalla FESTA '<i>[ Arcidiocesi di Agrigento ] Dedicazione della Cattedrale</i>' nell'anno 2025.",
-        "La feria '<i>Sabato della Venti­duesima Settimana del Tempo Ordinario</i>' è soppiantata dalla FESTA '<i>[ Arcidiocesi di Agrigento ] Dedicazione della Cattedrale</i>' nell'anno 2025.",
+        "La feria '<i>Sabato della Venti­duesima settimana del Tempo Ordinario</i>' è soppiantata dalla FESTA '<i>[ Arcidiocesi di Agrigento ] Dedicazione della Cattedrale</i>' nell'anno 2025.",
         "La memoria facoltativa '<i>San Martino de Porres, religioso</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] San Libertino</i>' nell'anno 2025.",
-        "La feria '<i>Lunedì della Trent­unesima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] San Libertino</i>' nell'anno 2025.",
-        "La feria '<i>Mercoledì della Trent­unesima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] Tutti i santi delle chiese di Sicilia</i>' nell'anno 2025.",
-        "La feria '<i>Mercoledì della Trenta­treesima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] San Giacinto Giordano Ansalone e compagni martiri</i>' nell'anno 2025.",
-        "La memoria facoltativa '<i>Santa Caterina da Alessandria, vergine e martire</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] San Gregorio Agrigentino</i>' nell'anno 2025.",
-        "La feria '<i>Martedì della Trenta­quattresima Settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] San Gregorio Agrigentino</i>' nell'anno 2025.",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> La Messa nella vigilia di 'Epifania' (<i>celebrazione con precedenza sulle solennità</i>) coincide con 'Seconda Domenica dopo Natale' (Domenica) nell'anno 2025. La prima celebrazione ha la precedenza: avrà i Primi Vespri e la Messa nella vigilia, mentre 'Seconda Domenica dopo Natale' non avrà né i Secondi Vespri né la Messa serale. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;\">DA DECIDERE DA PARTE DELL'ORDINARIO</span> 'Seconda Domenica dopo Natale' e 'Epifania', il giorno dopo, sono entrambi giorni di precetto nell'anno 2025. Nessuna norma universale stabilisce quale Messa si celebri quella sera: questo calendario segue le indicazioni generali fornite sopra, e l'Ordinario del luogo indica la prassi da seguire nella diocesi all'inizio dell'anno, discostandosene se ragioni pastorali lo richiedono. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf\" target=\"_blank\">Notitiae 10 (1974) 222-223, n. 4</a>)"
+        "La feria '<i>Lunedì della Trent­unesima settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] San Libertino</i>' nell'anno 2025.",
+        "La feria '<i>Mercoledì della Trent­unesima settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] Tutti i santi delle chiese di Sicilia</i>' nell'anno 2025.",
+        "La feria '<i>Mercoledì della Trenta­treesima settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] San Giacinto Giordano Ansalone e compagni martiri</i>' nell'anno 2025.",
+        "La memoria facoltativa '<i>Santa Caterina di Alessandria, vergine e martire</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] San Gregorio Agrigentino</i>' nell'anno 2025.",
+        "La feria '<i>Martedì della Trenta­quattresima settimana del Tempo Ordinario</i>' è soppiantata dalla Memoria '<i>[ Arcidiocesi di Agrigento ] San Gregorio Agrigentino</i>' nell'anno 2025.",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> La Messa nella vigilia di 'Epifania del Signore' (<i>celebrazione con precedenza sulle solennità</i>) coincide con 'II Domenica dopo Natale' (Domenica) nell'anno 2025. La prima celebrazione ha la precedenza: avrà i Primi Vespri e la Messa nella vigilia, mentre 'II Domenica dopo Natale' non avrà né i Secondi Vespri né la Messa serale. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;\">DA DECIDERE DA PARTE DELL'ORDINARIO</span> 'II Domenica dopo Natale' e 'Epifania del Signore', il giorno dopo, sono entrambi giorni di precetto nell'anno 2025. Nessuna norma universale stabilisce quale Messa si celebri quella sera: questo calendario segue le indicazioni generali fornite sopra, e l'Ordinario del luogo indica la prassi da seguire nella diocesi all'inizio dell'anno, discostandosene se ragioni pastorali lo richiedono. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf\" target=\"_blank\">Notitiae 10 (1974) 222-223, n. 4</a>)"
     ]
 }
