@@ -321,13 +321,26 @@ final class GoldenMaster
      * comparison keeps the gate deterministic without weakening its actual
      * purpose. The gate still covers `event_key`, `date`, `grade`, `color`,
      * `liturgical_season`, `psalter_week`, the precedence buckets in
-     * `metadata`, and `messages`.
+     * `metadata`, and, for English calendars, `messages`.
+     *
+     * `messages` is dropped for every calendar whose locale is not English.
+     * Their wording comes from the Weblate catalogues, so each translation
+     * update changed it and broke the gate without any change in calendar
+     * content. The English calendars keep it: their messages are the source
+     * strings, which only a code change can alter, so they still catch a
+     * message that appears, disappears or changes in the logic.
      *
      * @param array<string,mixed> $decoded
      * @return array<string,mixed>
      */
     public static function normalize(array $decoded): array
     {
+        $settings = $decoded['settings'] ?? null;
+        $locale   = is_array($settings) ? ( $settings['locale'] ?? null ) : null;
+        if (!is_string($locale) || !str_starts_with(strtolower($locale), 'en')) {
+            unset($decoded['messages']);
+        }
+
         unset(
             $decoded['metadata']['date_time'],
             $decoded['metadata']['request_headers'],
