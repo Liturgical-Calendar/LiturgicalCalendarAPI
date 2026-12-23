@@ -7,9 +7,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-23 00:24+0000\n"
-"PO-Revision-Date: 2026-12-22 23:32+0000\n"
+"PO-Revision-Date: 2026-12-23 00:50+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Slovak <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/sk/>\n"
@@ -274,7 +274,7 @@ msgstr "pd"
 #. translators: liturgical rank. Keep lowercase
 #: src/Enum/LitGrade.php:145
 msgid "commemoration"
-msgstr "spomienka"
+msgstr "pripomienka"
 
 #. translators: liturgical rank 'COMMEMORATION' in abbreviated form
 #: src/Enum/LitGrade.php:147
@@ -309,7 +309,7 @@ msgstr "SVIATOK"
 #. translators: liturgical rank 'FEAST' in abbreviated form
 #: src/Enum/LitGrade.php:168
 msgid "F"
-msgstr "F"
+msgstr "Sv"
 
 #. translators: liturgical rank. Keep UPPERCASE
 #: src/Enum/LitGrade.php:173
@@ -319,7 +319,7 @@ msgstr "SVIATOK PÁNA"
 #. translators: liturgical rank 'FEAST OF THE LORD' in abbreviated form
 #: src/Enum/LitGrade.php:175
 msgid "F✝"
-msgstr "F✝"
+msgstr "Sv✝"
 
 #. translators: liturgical rank. Keep UPPERCASE
 #: src/Enum/LitGrade.php:180
@@ -654,7 +654,7 @@ msgstr "Po Turícach"
 #: src/FerialEventNameGenerator.php:265
 #, php-format
 msgid "December %s"
-msgstr "december %s"
+msgstr "%s. decembra"
 
 #. translators: %s is an ordinal number (1st, 2nd, 3rd)
 #. translators: %s is an ordinal number (first, second...)
@@ -675,7 +675,7 @@ msgstr "%s deň oktávy Vianoc"
 #: src/FerialEventNameGenerator.php:311 src/FerialEventNameGenerator.php:341
 #, php-format
 msgid "January %s"
-msgstr "január %s"
+msgstr "%s. januára"
 
 #. translators: %s is a day of the week - for days after Epiphany
 #: src/FerialEventNameGenerator.php:324
@@ -732,7 +732,7 @@ msgstr "Názov diecézy sa nedal odvodiť z ID diecézy \"%s\"."
 msgid ""
 "The diocesan group %1$s does not agree with the calendars of its members: "
 "%2$s."
-msgstr "Diecézna skupina %1$s nesúhlasí s kalendármi svojich členov: %2$s."
+msgstr "Diecézna skupina %1$s sa nezhoduje s kalendármi svojich členov: %2$s."
 
 #. translators: 1: id of a diocese, 2: id of a group of dioceses
 #: src/Handlers/CalendarHandler.php:851
@@ -751,8 +751,8 @@ msgid ""
 "The calendar of the diocese %1$s has no translation in the locale %2$s: it "
 "is left out of the calendar of the group %3$s."
 msgstr ""
-"Kalendár diecézy %1$s nemá preklad v lokalite %2$s: je vynechaný z kalendára "
-"skupiny %3$s."
+"Kalendár diecézy %1$s nemá preklad pre lokalizáciu %2$s: je vynechaný z "
+"kalendára skupiny %3$s."
 
 #. translators: 1: Name of the diocese, 2: comma separated keys of the holy days of obligation
 #: src/Handlers/CalendarHandler.php:953
@@ -761,8 +761,8 @@ msgid ""
 "In the %1$s the holy days of obligation differ from those of the national "
 "calendar: %2$s."
 msgstr ""
-"V %1$s sa sviatky prikázanej povinnosti líšia od tých v národnom kalendári: "
-"%2$s."
+"V %1$s sa prikázané sviatky líšia od prikázaných sviatkov národného "
+"kalendára: %2$s."
 
 #. translators: %s: id of a diocese
 #: src/Handlers/CalendarHandler.php:1036
@@ -771,8 +771,8 @@ msgid ""
 "The calendar of the diocese %s could not be calculated with its own "
 "settings, so the celebrations they move are not shown for it."
 msgstr ""
-"Kalendár diecézy %s sa nedal vypočítať pomocou vlastných nastavení, takže sa "
-"pre ňu nezobrazia slávnosti, ktoré presúvajú."
+"Kalendár diecézy %s sa nepodarilo vypočítať s jej vlastnými nastaveniami, "
+"preto sa pri nej nezobrazujú slávenia, ktoré tieto nastavenia presúvajú."
 
 #: src/Handlers/CalendarHandler.php:1434
 #, php-format
@@ -826,11 +826,11 @@ msgid ""
 "(`grade`, `name`, or `common`) instead of re-declaring it with `createNew`. "
 "The declaration was skipped."
 msgstr ""
-"Diecézny kalendár %1$s sa pokúsil vyhlásiť novú liturgickú udalosť `%2$s` "
-"pre rok %3$d, ale udalosť s týmto kľúčom už existuje v kalendári. Ak chcete "
-"prekonať existujúcu oslavu, použite riadok `setProperty` (`grade`, `name` "
-"alebo `common`) namiesto opätovného vyhlásenia s `createNew`. Vyhlásenie "
-"bolo preskočené."
+"Diecézny kalendár %1$s sa pokúsil deklarovať pre rok %3$d novú liturgickú "
+"udalosť `%2$s`, ale udalosť s týmto kľúčom už v kalendári existuje. Ak "
+"chcete zmeniť existujúce slávenie, použite namiesto opätovného deklarovania "
+"pomocou `createNew` riadok `setProperty` (`grade`, `name` alebo `common`). "
+"Deklarácia bola vynechaná."
 
 #. translators: 1. Diocese name, 2. Event key, 3. Requested calendar year
 #: src/Handlers/CalendarHandler.php:1873
@@ -851,9 +851,9 @@ msgid ""
 "the liturgical event `%2$s` for the year %3$d, but the grade was already set "
 "to that value. The override had no effect."
 msgstr ""
-"Diecézny kalendár %1$s vyhlásil `setProperty:grade` prepis pre liturgickú "
-"udalosť `%2$s` pre rok %3$d, ale hodnosť už bola nastavená na túto hodnotu. "
-"Prepis nemal žiadny efekt."
+"Diecézny kalendár %1$s deklaroval pre liturgickú udalosť `%2$s` v roku %3$d "
+"zmenu `setProperty:grade`, ale stupeň slávenia už mal túto hodnotu. Zmena "
+"nemala žiadny účinok."
 
 #. translators: 1. Diocese name, 2. Event key, 3. Requested calendar year
 #: src/Handlers/CalendarHandler.php:1959
@@ -863,9 +863,9 @@ msgid ""
 "the liturgical event `%2$s` for the year %3$d, but the Common was already "
 "set to that value. The override had no effect."
 msgstr ""
-"Diecézny kalendár %1$s vyhlásil `setProperty:common` prepis pre liturgickú "
-"udalosť `%2$s` pre rok %3$d, ale Common už bol nastavený na túto hodnotu. "
-"Prepis nemal žiadny efekt."
+"Diecézny kalendár %1$s deklaroval pre liturgickú udalosť `%2$s` v roku %3$d "
+"zmenu `setProperty:common`, ale spoločné texty už mali túto hodnotu. Zmena "
+"nemala žiadny účinok."
 
 #. translators: 1. Diocese name, 2. Event key, 3. Requested calendar year
 #: src/Handlers/CalendarHandler.php:1986
@@ -875,9 +875,9 @@ msgid ""
 "liturgical event `%2$s` for the year %3$d, but the name was already set to "
 "that value. The override had no effect."
 msgstr ""
-"Diecézny kalendár %1$s vyhlásil `setProperty:name` prepis pre liturgickú "
-"udalosť `%2$s` pre rok %3$d, ale názov už bol nastavený na túto hodnotu. "
-"Prepis nemal žiadny efekt."
+"Diecézny kalendár %1$s deklaroval pre liturgickú udalosť `%2$s` v roku %3$d "
+"zmenu `setProperty:name`, ale názov už mal túto hodnotu. Zmena nemala žiadny "
+"účinok."
 
 #. translators: 1: Name of the celebration, 2: Its usual date, 3: The date to which it is transferred, 4: Requested calendar year
 #: src/Handlers/CalendarHandler.php:2404
@@ -941,7 +941,7 @@ msgstr "nasledujúci deň"
 
 #: src/Handlers/CalendarHandler.php:2634 src/Handlers/CalendarHandler.php:5037
 msgid "General Norms for the Liturgical Year and the Calendar"
-msgstr "Všeobecné normy pre liturgický rok a kalendár"
+msgstr "Všeobecné normy liturgického roka a kalendára"
 
 #. translators: 1: Solemnity name, 2: Coinciding Solemnity name, 3: Requested calendar year
 #: src/Handlers/CalendarHandler.php:2639 src/Handlers/CalendarHandler.php:2654
@@ -1153,8 +1153,8 @@ msgid ""
 "Cannot create mobile liturgical event '%1$s': can only be relative to "
 "liturgical event with key '%2$s' using keywords %3$s"
 msgstr ""
-"Nemožno vytvoriť mobilnú liturgickú udalosť '%1$s': možno ju vytvoriť iba vo "
-"vzťahu k liturgickej udalosti s kľúčom '%2$s' pomocou kľúčových slov %3$s."
+"Nemožno vytvoriť pohyblivú liturgickú udalosť '%1$s': môže byť určená iba "
+"vzhľadom na liturgickú udalosť s kľúčom '%2$s' pomocou kľúčových slov %3$s"
 
 #. translators: 1. Name of the mobile liturgical event being created, 2. Name of the liturgical event that it is relative to
 #: src/Handlers/CalendarHandler.php:3829
@@ -1163,8 +1163,8 @@ msgid ""
 "Cannot create mobile liturgical event '%1$s' relative to liturgical event "
 "with key '%2$s'"
 msgstr ""
-"Nemožno vytvoriť mobilnú liturgickú udalosť '%1$s' vo vzťahu k liturgickej "
-"udalosti s kľúčom '%2$s'."
+"Nemožno vytvoriť pohyblivú liturgickú udalosť '%1$s' vzhľadom na liturgickú "
+"udalosť s kľúčom '%2$s'"
 
 #. translators:
 #.  1. Grade or rank of the liturgical event
@@ -1571,9 +1571,9 @@ msgid ""
 "the national calendar '%4$s', but cannot be applied in the year %5$d simply "
 "because we could not find the data for it from the Roman Missal events."
 msgstr ""
-"Liturgická udalosť '%1$s' bola v národnom kalendári '%4$s' presunutá na %2$s "
-"od roku %3$d, ale nemôže byť aplikovaná v roku %5$d, pretože sme nenašli "
-"údaje o nej z Rímskeho misála."
+"Liturgická udalosť '%1$s' bola v národnom kalendári '%4$s' od roku %3$d "
+"presunutá na %2$s, ale v roku %5$d ju nemožno uplatniť, pretože sme v "
+"udalostiach Rímskeho misála nenašli jej údaje."
 
 #. translators:
 #.  1. event_key of the liturgical event
@@ -1590,9 +1590,10 @@ msgid ""
 "since the new date %2$s seems to be a Sunday or a liturgical event of "
 "greater rank."
 msgstr ""
-"Liturgická udalosť '%1$s' bola v národnom kalendári '%4$s' presunutá na %2$s "
-"od roku %3$d, ale nemohla sa uskutočniť v roku %5$d, pretože nový dátum %2$s "
-"sa zdá byť nedeľou alebo liturgickou udalosťou vyššieho rangu."
+"Liturgická udalosť '%1$s' bola v národnom kalendári '%4$s' od roku %3$d "
+"presunutá na %2$s, ale v roku %5$d sa to nemohlo uskutočniť, pretože nový "
+"dátum %2$s pripadá zrejme na nedeľu alebo na liturgickú udalosť vyššieho "
+"stupňa."
 
 #. translators: 1. Country name, 2. List of missals
 #: src/Handlers/CalendarHandler.php:5756
@@ -1722,8 +1723,8 @@ msgid ""
 "Cannot create mobile liturgical event '%1$s': the 'strtotime' property with "
 "value '%2$s' is not a valid date expression."
 msgstr ""
-"Nedá sa vytvoriť mobilná liturgická udalosť „%1$s“: vlastnosť „strtotime“ s "
-"hodnotou „%2$s“ nie je platný výraz dátumu."
+"Nemožno vytvoriť pohyblivú liturgickú udalosť '%1$s': vlastnosť 'strtotime' "
+"s hodnotou '%2$s' nie je platným výrazom dátumu."
 
 #. translators: Do not translate 'strtotime'! 1. Name of the mobile liturgical event being created
 #: src/Handlers/CalendarHandler.php:6570
@@ -1791,7 +1792,9 @@ msgstr "Omšová vigília"
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
 "year %5$d."
-msgstr "Vigilná omša pre %1$s '%2$s' sa zhoduje s %3$s '%4$s' v roku %5$d."
+msgstr ""
+"Vigílna omša pre '%2$s' (%1$s) pripadá v roku %5$d na ten istý deň ako "
+"'%4$s' (%3$s)."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2209
 #, php-format
@@ -1799,8 +1802,8 @@ msgid ""
 "The first has precedence: it will have Vespers I and a Vigil Mass, whereas "
 "'%s' will have neither Vespers II nor an evening Mass."
 msgstr ""
-"Prvá má prednosť: bude mať Vešpery I a vigilnú omšu, kým '%s' nebude mať ani "
-"Vešpery II, ani večernú omšu."
+"Prednosť má prvé slávenie: bude mať prvé vešpery a vigílnu omšu, kým '%s' "
+"nebude mať ani druhé vešpery, ani večernú omšu."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2214
 #, php-format
@@ -1808,8 +1811,8 @@ msgid ""
 "The last has precedence: it will keep Vespers II and the evening Mass, "
 "whereas '%s' will have neither a Vigil Mass nor Vespers I."
 msgstr ""
-"Posledná má prednosť: zachová Vešpery II a večernú omšu, kým '%s' nebude mať "
-"ani vigilnú omšu, ani Vešpery I."
+"Prednosť má druhé slávenie: zachová si druhé vešpery a večernú omšu, kým "
+"'%s' nebude mať ani vigílnu omšu, ani prvé vešpery."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2219
 #, php-format
