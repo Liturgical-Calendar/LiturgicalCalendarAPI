@@ -296,7 +296,7 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
     }
 
     /**
-     * Rows for 2049–2054, each year a Feast refused on 20 July (a weekday) beside a Solemnity, then later rows that do not
+     * Rows for 2049–2060, each year a Feast refused on 20 July (a weekday) beside a Solemnity, then later rows that do not
      * unblock it, or no longer need to (#1202):
      * - 2049: an obligatory memorial on the same day until it is settled, then a row that lowers only the memorial;
      * - 2050: a row that gives the Solemnity the grade it already has;
@@ -306,7 +306,10 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
      * - 2055: instead, a Feast of the Lord refused beside another Feast of the Lord and the Solemnity, created again on
      *   21 July, then a row that lowers only the Solemnity;
      * - 2056: a Feast of the Lord, which does not impede a Feast, the Feast created again on 21 July, then a row that
-     *   lowers only the Feast of the Lord.
+     *   lowers only the Feast of the Lord;
+     * - 2057: as 2055, but the other Feast of the Lord is lowered and raised back before the Solemnity is lowered;
+     * - 2060: a row of grade Higher Solemnity, which a national row never adds, created again on 21 July as a Feast of
+     *   the Lord, then a row that lowers the Solemnity.
      *
      * @return list<array<string,array<string,mixed>>>
      */
@@ -348,6 +351,17 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             ...$refused(2056),
             $create(2056, 'TestFeastO', LitGrade::FEAST, 21),
             $grade(2056, 'TestFeastLordZ', LitGrade::MEMORIAL),
+            $create(2057, 'TestFeastLordZ', LitGrade::FEAST_LORD),
+            $create(2057, 'TestSolemnityN', LitGrade::SOLEMNITY),
+            $create(2057, 'TestFeastLordW', LitGrade::FEAST_LORD),
+            $grade(2057, 'TestFeastLordZ', LitGrade::MEMORIAL),
+            $grade(2057, 'TestFeastLordZ', LitGrade::FEAST_LORD),
+            $create(2057, 'TestFeastLordW', LitGrade::FEAST_LORD, 21),
+            $grade(2057, 'TestSolemnityN', LitGrade::MEMORIAL),
+            $create(2060, 'TestSolemnityN', LitGrade::SOLEMNITY),
+            $create(2060, 'TestFeastLordW', LitGrade::HIGHER_SOLEMNITY),
+            $create(2060, 'TestFeastLordW', LitGrade::FEAST_LORD, 21),
+            $grade(2060, 'TestSolemnityN', LitGrade::MEMORIAL),
         ];
     }
 
@@ -531,6 +545,8 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         return [
             'one of two blockers lowered'                              => [2055, 'TestFeastLordW'],
             'a Feast of the Lord lowered, which never impeded a Feast' => [2056, 'TestFeastO'],
+            'a blocker lowered, then raised back'                      => [2057, 'TestFeastLordW'],
+            'a Higher Solemnity, never added'                          => [2060, 'TestFeastLordW'],
         ];
     }
 
