@@ -194,7 +194,31 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
                 ];
             }
         }
-        foreach ([2049 => ['TestMemorialM', LitGrade::MEMORIAL_OPT], 2050 => ['TestSolemnityN', LitGrade::SOLEMNITY]] as $year => [$eventKey, $grade]) {
+        // In 2051 a Solemnity kept only where it applies, which takes no part in precedence, is lowered by a later row,
+        // and in 2052 the refused Feast is created again on Wednesday 24 July, then a later row makes the Solemnity a patron with the
+        // grade it already has
+        foreach ([2051 => ['TestSolemnityN' => false, 'TestSolemnityX' => true, 'TestFeastO' => false], 2052 => ['TestSolemnityN' => false, 'TestFeastO' => false]] as $year => $rows) {
+            foreach ($rows as $eventKey => $onlyWhereApplicable) {
+                $grade = $eventKey === 'TestFeastO' ? LitGrade::FEAST : LitGrade::SOLEMNITY;
+                $event = ['event_key' => $eventKey, 'color' => ['white'], 'grade' => $grade->value, 'day' => 20, 'month' => 7, 'common' => ['Proper']];
+                if ($onlyWhereApplicable) {
+                    $event['only_where_applicable'] = true;
+                }
+                $calendar['litcal'][] = [
+                    'liturgical_event' => $event,
+                    'metadata'         => ['action' => 'createNew', 'since_year' => $year, 'until_year' => $year + 1],
+                ];
+            }
+        }
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'TestFeastO', 'color' => ['white'], 'grade' => LitGrade::FEAST->value, 'day' => 24, 'month' => 7, 'common' => ['Proper']],
+            'metadata'         => ['action' => 'createNew', 'since_year' => 2052, 'until_year' => 2053],
+        ];
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'TestSolemnityN', 'grade' => LitGrade::SOLEMNITY->value],
+            'metadata'         => ['action' => 'makePatron', 'since_year' => 2052, 'until_year' => 2053],
+        ];
+        foreach ([2049 => ['TestMemorialM', LitGrade::MEMORIAL_OPT], 2050 => ['TestSolemnityN', LitGrade::SOLEMNITY], 2051 => ['TestSolemnityX', LitGrade::MEMORIAL_OPT]] as $year => [$eventKey, $grade]) {
             $calendar['litcal'][] = [
                 'liturgical_event' => ['event_key' => $eventKey, 'grade' => $grade->value],
                 'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => $year, 'until_year' => $year + 1],
@@ -285,7 +309,8 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             'TestSolemnityL'            => 'Testhoogfeest L',
             'TestMemorialM'             => 'Testgedachtenis M',
             'TestSolemnityN'            => 'Testhoogfeest N',
-            'TestFeastO'                => 'Testfeest O'
+            'TestFeastO'                => 'Testfeest O',
+            'TestSolemnityX'            => 'Testhoogfeest X'
         ];
         $i18nFile = strtr(JsonData::NATIONAL_CALENDAR_I18N_FILE->path(), ['{nation}' => 'NL', '{locale}' => 'nl_NL']);
         $i18n     = json_decode((string) file_get_contents($i18nFile), true, 512, JSON_THROW_ON_ERROR);
@@ -302,7 +327,7 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         $readings    = ['first_reading' => '', 'responsorial_psalm' => '', 'second_reading' => '', 'gospel_acclamation' => '', 'gospel' => ''];
         $lectionary += ['TestFeastAug6' => $readings, 'TestAdventMemorial' => $readings, 'StStanislaus' => $readings, 'StFrancisXavier' => $readings, 'StJohnEvangelist' => $readings, 'StsBasilGreg' => $readings, 'NativityJohnBaptist' => $readings, 'TestFeastJun24' => $readings, 'HolyFamily' => $readings, 'TestMemorialDec30' => $readings, 'TestOptionalMemorialDec30' => $readings];
         $lectionary += ['TestSolemnityA' => $readings, 'TestSolemnityB' => $readings];
-        foreach (['TestSolemnityC', 'TestFeastMoved', 'TestSolemnityD', 'TestFeastD', 'TestMemorialE', 'TestFeastY', 'TestSolemnityF', 'TestFeastH', 'TestSolemnityG', 'TestFeastI', 'TestSolemnityJ', 'TestFeastK', 'TestSolemnityL', 'TestMemorialM', 'TestSolemnityN', 'TestFeastO'] as $eventKey) {
+        foreach (['TestSolemnityC', 'TestFeastMoved', 'TestSolemnityD', 'TestFeastD', 'TestMemorialE', 'TestFeastY', 'TestSolemnityF', 'TestFeastH', 'TestSolemnityG', 'TestFeastI', 'TestSolemnityJ', 'TestFeastK', 'TestSolemnityL', 'TestMemorialM', 'TestSolemnityN', 'TestFeastO', 'TestSolemnityX'] as $eventKey) {
             $lectionary += [$eventKey => $readings];
         }
         file_put_contents($lectionaryFile, json_encode($lectionary, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
@@ -454,6 +479,7 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         return [
             'a later row lowers a memorial that never impeded the Feast' => [2049, "'Testgedachtenis M'"],
             'a later row gives the Solemnity the grade it already has'   => [2050, "'Testhoogfeest N'"],
+            'a later row lowers a Solemnity kept only where it applies'  => [2051, "'Testhoogfeest X'"],
         ];
     }
 
@@ -466,6 +492,11 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         self::assertIsInt($refusal, implode(' | ', $messages));
         self::assertIsInt($later, implode(' | ', $messages));
         self::assertLessThan($later, $refusal, 'The Feast is refused before the later row: ' . implode(' | ', $messages));
+    }
+
+    public function testAPatronRowAtTheSameGradeDoesNotUndoALaterCreation(): void
+    {
+        self::assertContains('TestFeastO', $this->calendar('NL', 2052)['days']['2052-07-24'] ?? []);
     }
 
     public function testALaterRowOnTheSameCelebrationStandsAfterARefusedRow(): void

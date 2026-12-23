@@ -5446,14 +5446,8 @@ final class CalendarHandler extends AbstractHandler
         }
         /** @var LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent */
         $liturgicalEvent = $litEvent->liturgical_event;
-        // Only what can impede the row blocks it: a Memorial kept beside a Solemnity until its day is settled does not
-        $impedingGrade = $this->impedingGrade($liturgicalEvent);
-        $blockingKeys  = [];
-        foreach ($this->Cal->getCalEventsFromDate($liturgicalEvent->date) as $key => $event) {
-            if ($key !== $liturgicalEvent->event_key && $event->grade->value >= $impedingGrade->value) {
-                $blockingKeys[] = $key;
-            }
-        }
+        $impedingGrade   = $this->impedingGrade($liturgicalEvent);
+        $blockingKeys    = $this->blockingKeys($liturgicalEvent, $impedingGrade);
         if ($blockingKeys === []) {
             return false;
         }
@@ -5461,15 +5455,7 @@ final class CalendarHandler extends AbstractHandler
         $unblockingIndex = null;
         $rowCount        = count($this->layerRows);
         for ($index = $this->layerRowIndex + 1; $index < $rowCount; $index++) {
-            $laterRow = $this->layerRows[$index];
-            /** @var LitCalItemCreateNewMetadata|LitCalItemMakePatronMetadata|LitCalItemSetPropertyGradeMetadata|LitCalItemSetPropertyNameMetadata|LitCalItemMoveEventMetadata $laterMetadata */
-            $laterMetadata = $laterRow->metadata;
-            // A grade row unblocks the row only if it lowers the celebration below the grade that impedes the row
-            $changesGrade = $laterMetadata instanceof LitCalItemSetPropertyGradeMetadata
-                ? $laterRow->liturgical_event instanceof LitCalItemSetPropertyGrade
-                    && $laterRow->liturgical_event->grade->value < $impedingGrade->value
-                : $laterMetadata->action === CalEventAction::MoveEvent || $laterMetadata->action === CalEventAction::MakePatron;
-            if ($changesGrade && in_array($laterRow->liturgical_event->event_key, $blockingKeys, true)) {
+            if ($this->unblocksRefusedRow($this->layerRows[$index], $blockingKeys, $impedingGrade, $liturgicalEvent->date)) {
                 $unblockingIndex = $index;
             }
         }
@@ -5485,6 +5471,50 @@ final class CalendarHandler extends AbstractHandler
             ARRAY_FILTER_USE_KEY
         );
         return true;
+    }
+
+    /**
+     * The celebrations that keep a new one off its day: those of the impeding grade or higher that take part in
+     * precedence. A Memorial kept beside a Solemnity until its day is settled does not, nor does a celebration kept only
+     * where it applies.
+     *
+     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent the new celebration
+     * @param LitGrade $impedingGrade the grade from {@see self::impedingGrade()}
+     * @return list<string> the keys of the celebrations
+     */
+    private function blockingKeys(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent, LitGrade $impedingGrade): array
+    {
+        $blockingKeys = [];
+        foreach ($this->Cal->getCalEventsFromDate($liturgicalEvent->date) as $key => $event) {
+            if ($key !== $liturgicalEvent->event_key && false === $event->takesNoPartInPrecedence() && $event->grade->value >= $impedingGrade->value) {
+                $blockingKeys[] = $key;
+            }
+        }
+        return $blockingKeys;
+    }
+
+    /**
+     * Whether a later row of the layer takes a blocking celebration out of the way: a grade row or a patron row that puts
+     * it below the impeding grade, or a move to another day.
+     *
+     * @param LitCalItem $laterRow the later row
+     * @param list<string> $blockingKeys the keys from {@see self::blockingKeys()}
+     * @param LitGrade $impedingGrade the grade from {@see self::impedingGrade()}
+     * @param DateTime $date the day the refused row asks for
+     */
+    private function unblocksRefusedRow(LitCalItem $laterRow, array $blockingKeys, LitGrade $impedingGrade, DateTime $date): bool
+    {
+        $later = $laterRow->liturgical_event;
+        if (false === in_array($later->event_key, $blockingKeys, true)) {
+            return false;
+        }
+        if ($later instanceof LitCalItemSetPropertyGrade || $later instanceof LitCalItemMakePatron) {
+            return $later->grade->value < $impedingGrade->value;
+        }
+        if ($later instanceof LitCalItemMoveEvent) {
+            return $later->day !== (int) $date->format('j') || $later->month !== (int) $date->format('n');
+        }
+        return false;
     }
 
     /**
