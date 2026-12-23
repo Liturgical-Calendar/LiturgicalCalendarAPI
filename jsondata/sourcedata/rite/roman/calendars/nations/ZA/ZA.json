@@ -309,6 +309,8 @@
         "epiphany": "SUNDAY_JAN2_JAN8",
         "ascension": "SUNDAY",
         "corpus_christi": "SUNDAY",
+        "assumption": "SUNDAY_AFTER",
+        "all_saints": "SUNDAY_AFTER",
         "eternal_high_priest": false,
         "holydays_of_obligation": {
             "Christmas": true,
@@ -323,6 +325,13 @@
             "AllSaints": false
         }
     },
+    "settings_history": [
+        {
+            "until_year": 2016,
+            "ascension": "THURSDAY",
+            "assumption": "FIXED_DATE"
+        }
+    ],
     "metadata": {
         "nation": "ZA",
         "locales": [ "en_ZA" ],

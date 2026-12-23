@@ -942,7 +942,8 @@
                 "NL",
                 "PL",
                 "US",
-                "VA"
+                "VA",
+                "ZA"
               ],
               "summary": "uppercase two letter ISO 3166 code of a nation for which the liturgical calendar has been defined"
             }
@@ -1114,7 +1115,8 @@
                 "NL",
                 "PL",
                 "US",
-                "VA"
+                "VA",
+                "ZA"
               ],
               "summary": "uppercase two letter ISO 3166 code of a nation for which the liturgical calendar has been defined"
             }
@@ -1289,7 +1291,8 @@
                 "NL",
                 "PL",
                 "US",
-                "VA"
+                "VA",
+                "ZA"
               ]
             }
           },
@@ -1474,7 +1477,8 @@
                 "NL",
                 "PL",
                 "US",
-                "VA"
+                "VA",
+                "ZA"
               ]
             }
           },
@@ -8483,7 +8487,8 @@
                 "NL",
                 "PL",
                 "US",
-                "VA"
+                "VA",
+                "ZA"
               ]
             }
           },
@@ -8564,7 +8569,8 @@
                 "NL",
                 "PL",
                 "US",
-                "VA"
+                "VA",
+                "ZA"
               ]
             }
           },
@@ -8646,7 +8652,8 @@
                 "NL",
                 "PL",
                 "US",
-                "VA"
+                "VA",
+                "ZA"
               ]
             }
           },
@@ -8716,7 +8723,8 @@
                 "NL",
                 "PL",
                 "US",
-                "VA"
+                "VA",
+                "ZA"
               ]
             }
           },
@@ -22846,7 +22854,8 @@
             "NL",
             "PL",
             "US",
-            "VA"
+            "VA",
+            "ZA"
           ]
         }
       },
