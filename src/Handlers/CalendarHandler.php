@@ -246,6 +246,33 @@ final class CalendarHandler extends AbstractHandler
     private array $properOrigins = [];
 
     /**
+     * While the rows of one wider region or of the nation are applied, those rows in order and the position of the one
+     * being applied; null otherwise. A `createNew` row refused for a celebration that a later row of the same layer
+     * lowers, moves or makes patron is applied again right after the last such row, instead of being refused (#1202).
+     *
+     * @var ?list<LitCalItem>
+     */
+    private ?array $layerRows = null;
+
+    private int $layerRowIndex = 0;
+
+    /**
+     * The refused `createNew` rows to apply again right after a later row of the layer, by that row's position.
+     *
+     * @var array<int,list<LitCalItem>>
+     */
+    private array $postponedRows = [];
+
+    /**
+     * For each postponed row, by the id of its celebration object, the celebration of the same key the calendar had when
+     * the row was refused, or null if it had none. A row still refused when applied again leaves out only that one, not
+     * one a row written in between created since, on another day or the same one, nor one a row moved since.
+     *
+     * @var array<int,?array{event:LiturgicalEvent,date:DateTime}>
+     */
+    private array $postponedEarlierEvents = [];
+
+    /**
      * The messages about one day, in any layer, by their index in the messages: the day, and for a message that says a
      * celebration of a wider region, national or diocesan row has been added, the key of the celebration. They are the
      * messages that a celebration has been added, moved, reduced or was not added, and the notices of settling a day
@@ -4872,7 +4899,7 @@ final class CalendarHandler extends AbstractHandler
      * Handles a liturgical event that coincides with another liturgical event of equal or higher rank in the calendar.
      * If the coinciding liturgical event is a Memorial, both are reduced in rank to optional memorials.
      * If the coinciding liturgical event is a Feast, a message is added to the Messages array.
-     * A Solemnity is handled by {@see self::transferImpededProperSolemnity()}.
+     * A Solemnity is handled by {@see self::transferProperSolemnityFromASunday()} and {@see self::reportImpededProperSolemnity()}.
      * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewFixed|DiocesanLitCalItemCreateNewMobile $liturgicalEvent the row of data from the JSON file containing the information about the liturgical event
      * @param ?string $calendarId The calendar the row belongs to, for the message about two Feasts: the national calendar when null.
      * @return void
@@ -4932,8 +4959,8 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
-     * Decides what becomes of a proper Solemnity of a wider region or a nation whose day already ranks as a Solemnity
-     * or higher.
+     * Reports a proper Solemnity of a wider region or a nation whose day already ranks as a Solemnity or higher, and
+     * that cannot be transferred off a Sunday ({@see self::transferProperSolemnityFromASunday()}).
      *
      * On a Sunday of Advent, Lent or Easter, other than Palm Sunday and Easter Sunday, it is transferred to the Monday
      * after, or where the national calendar says so to the Saturday before (General Norms for the Liturgical Year and
@@ -4943,16 +4970,11 @@ final class CalendarHandler extends AbstractHandler
      * added. The same Solemnity meeting itself is not a conflict, and is handled by the `makePatron` action.
      *
      * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $solemnity The Solemnity, on the day it would have.
-     * @return bool true if the Solemnity has been transferred, and its date changed: it can then be added there.
      */
-    private function transferImpededProperSolemnity(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $solemnity): bool
+    private function reportImpededProperSolemnity(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $solemnity): void
     {
         $impededOn     = $solemnity->date;
         $impedingEvent = $this->impedingSolemnity($impededOn);
-
-        if ($this->transferProperSolemnityFromASunday($solemnity)) {
-            return true;
-        }
 
         $dayBefore = $this->nearestDayFreeOfTableNn1To8($impededOn, false);
         $dayAfter  = $this->nearestDayFreeOfTableNn1To8($impededOn, true);
@@ -4973,7 +4995,6 @@ final class CalendarHandler extends AbstractHandler
                 null === $dayBefore ? '—' : '<b>' . $this->localeDateFormatter->formatLocalizedDate($dayBefore) . '</b>',
                 null === $dayAfter ? '—' : '<b>' . $this->localeDateFormatter->formatLocalizedDate($dayAfter) . '</b>'
             ));
-        return false;
     }
 
     /**
@@ -5145,41 +5166,17 @@ final class CalendarHandler extends AbstractHandler
     {
         /** @var LitCalItemCreateNewFixed|LitCalItemCreateNewMobile|LitCalItemMakePatron $liturgicalEvent */
         $liturgicalEvent = $litEvent->liturgical_event;
+        // What the row says before it is postponed, such as a conditional move, is said again when it is applied again
+        $messageMark = count($this->Messages);
 
         // The celebration is proper to the layer whether or not it is added; the day it may already have is touched too
         $this->properKeys[$liturgicalEvent->event_key] = true;
         $this->touchDayOf($liturgicalEvent->event_key);
 
-        if (
-            property_exists($liturgicalEvent, 'strtotime')
-            && $liturgicalEvent->strtotime !== ''
-        ) {
-            /** @var LitCalItemCreateNewMobile $liturgicalEvent */
-            $mobileEventDate = $this->interpretStrtotime($liturgicalEvent);
-            if (false === $mobileEventDate) {
-                // interpretStrtotime() has already added a message that explains why.
-                return;
-            }
-            $liturgicalEvent->setDate($mobileEventDate);
-        } elseif (
-            property_exists($liturgicalEvent, 'month')
-            && property_exists($liturgicalEvent, 'day')
-        ) {
-            /** @var LitCalItemCreateNewMetadata */
-            $liturgicalEventMetadata = $litEvent->metadata;
-
-            /** @var LitCalItemCreateNewFixed $liturgicalEvent */
-            if (false === $this->setFixedDateOfNewCelebration($liturgicalEvent, $liturgicalEventMetadata)) {
-                return;
-            }
-        } else {
-            ob_start();
-            var_dump($litEvent);
-            $a = ob_get_contents();
-            ob_end_clean();
-            $this->Messages[] = _('We should be creating a new liturgical event, however we do not seem to have the correct date information in order to proceed') . ' :: ' . $a;
+        if (false === $this->setDateOfNewCelebration($litEvent)) {
             return;
         }
+        /** @var LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent */
 
         $this->touchDay($liturgicalEvent->date);
 
@@ -5189,9 +5186,8 @@ final class CalendarHandler extends AbstractHandler
             $doesNotCoincide = $this->liturgicalEventDoesNotCoincide($liturgicalEvent);
             if (false === $doesNotCoincide && $liturgicalEvent->grade === LitGrade::SOLEMNITY) {
                 // A Solemnity that meets a Sunday or a Solemnity is either transferred to a free day, or not added
-                if (false === $this->transferImpededProperSolemnity($liturgicalEvent)) {
-                    $this->reportLiturgicalEventNotAdded($liturgicalEvent, $dateStr);
-                    $this->leaveOutTheEarlierDay($liturgicalEvent, $dateStr);
+                if (false === $this->transferProperSolemnityFromASunday($liturgicalEvent)) {
+                    $this->refuseNewCelebration($litEvent, $messageMark, $dateStr, true);
                     return;
                 }
                 // The day it is transferred to is settled like any other day a row touches, and named in its messages
@@ -5209,12 +5205,15 @@ final class CalendarHandler extends AbstractHandler
                 $this->Cal->addLiturgicalEvent($liturgicalEvent->event_key, $newLitEvent);
             } else {
                 $grade = $liturgicalEvent->grade;
+                // Two coinciding memorials are both kept: only a Feast that meets another one is refused
+                if ($grade !== LitGrade::MEMORIAL && $this->postponeRefusedRow($litEvent, $messageMark)) {
+                    return;
+                }
                 $this->handleLiturgicalEventCreationWithCoincidence($liturgicalEvent);
                 // Only two coinciding memorials are both kept, as optional memorials: a Feast that meets another one is
                 // not added, and the message about the coincidence does not say which of the two was left out
                 if ($grade !== LitGrade::MEMORIAL) {
-                    $this->reportLiturgicalEventNotAdded($liturgicalEvent, $dateStr);
-                    $this->leaveOutTheEarlierDay($liturgicalEvent, $dateStr);
+                    $this->reportNewCelebrationNotAdded($liturgicalEvent, $dateStr);
                     return;
                 }
             }
@@ -5255,10 +5254,88 @@ final class CalendarHandler extends AbstractHandler
             // Once the liturgical event has been created, a memorial that falls on a privileged weekday is reduced to a commemoration
             $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($liturgicalEvent->event_key);
         } else {
-            $this->reportLiturgicalEventNotAdded($liturgicalEvent, $dateStr);
-            // St Paul VI is on 29 May in the General Roman Calendar, and on 27 May in Poland
-            $this->leaveOutTheEarlierDay($liturgicalEvent, $dateStr);
+            $this->refuseNewCelebration($litEvent, $messageMark, $dateStr);
         }
+    }
+
+    /**
+     * Sets the date of the celebration a wider region or national `createNew` row creates: from its `strtotime` for a
+     * mobile celebration, or from its month and day, and its conditional rules, for a fixed one.
+     *
+     * @param LitCalItem $litEvent the row
+     * @return bool false if the date cannot be set: a message says why
+     */
+    private function setDateOfNewCelebration(LitCalItem $litEvent): bool
+    {
+        /** @var LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent */
+        $liturgicalEvent = $litEvent->liturgical_event;
+        if (
+            property_exists($liturgicalEvent, 'strtotime')
+            && $liturgicalEvent->strtotime !== ''
+        ) {
+            /** @var LitCalItemCreateNewMobile $liturgicalEvent */
+            $mobileEventDate = $this->interpretStrtotime($liturgicalEvent);
+            if (false === $mobileEventDate) {
+                // interpretStrtotime() has already added a message that explains why.
+                return false;
+            }
+            $liturgicalEvent->setDate($mobileEventDate);
+        } elseif (
+            property_exists($liturgicalEvent, 'month')
+            && property_exists($liturgicalEvent, 'day')
+        ) {
+            /** @var LitCalItemCreateNewMetadata */
+            $liturgicalEventMetadata = $litEvent->metadata;
+
+            /** @var LitCalItemCreateNewFixed $liturgicalEvent */
+            return $this->setFixedDateOfNewCelebration($liturgicalEvent, $liturgicalEventMetadata);
+        } else {
+            ob_start();
+            var_dump($litEvent);
+            $a = ob_get_contents();
+            ob_end_clean();
+            $this->Messages[] = _('We should be creating a new liturgical event, however we do not seem to have the correct date information in order to proceed') . ' :: ' . $a;
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * Refuses a `createNew` row, unless a later row of the layer may unblock it ({@see self::postponeRefusedRow()}): it is
+     * reported, and the day the celebration may already have is left out ({@see self::reportNewCelebrationNotAdded()}).
+     *
+     * @param LitCalItem $litEvent the row
+     * @param int $messageMark the number of messages before the row was applied
+     * @param string $dateStr the date, as it is shown in the messages about the celebration
+     * @param bool $impededSolemnity whether the row is a Solemnity that cannot be transferred (GNLY n. 60)
+     * @return void
+     */
+    private function refuseNewCelebration(LitCalItem $litEvent, int $messageMark, string $dateStr, bool $impededSolemnity = false): void
+    {
+        if ($this->postponeRefusedRow($litEvent, $messageMark)) {
+            return;
+        }
+        /** @var LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent */
+        $liturgicalEvent = $litEvent->liturgical_event;
+        if ($impededSolemnity) {
+            $this->reportImpededProperSolemnity($liturgicalEvent);
+        }
+        $this->reportNewCelebrationNotAdded($liturgicalEvent, $dateStr);
+    }
+
+    /**
+     * Reports that a celebration was not added, and leaves out the day it may already have.
+     *
+     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent
+     * @param string $dateStr the date, as it is shown in the messages about the celebration
+     * @return void
+     */
+    private function reportNewCelebrationNotAdded(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent, string $dateStr): void
+    {
+        $this->reportLiturgicalEventNotAdded($liturgicalEvent, $dateStr);
+        // St Paul VI is on 29 May in the General Roman Calendar, and on 27 May in Poland
+        $this->leaveOutTheEarlierDay($liturgicalEvent, $dateStr);
     }
 
     /**
@@ -5363,6 +5440,143 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
+     * Postpones a refused `createNew` row when a later row of the same layer lowers, moves or makes patron a celebration
+     * on the day the row asks for: the row is applied again right after the last of those rows ({@see self::$layerRows}).
+     * The messages the row added since it began to be applied are taken back, since it says them again then.
+     *
+     * @param LitCalItem $litEvent the row
+     * @param int $messageMark the number of messages before the row was applied
+     * @return bool true if the row is postponed; false if it is refused now
+     */
+    private function postponeRefusedRow(LitCalItem $litEvent, int $messageMark): bool
+    {
+        if (null === $this->layerRows) {
+            return false;
+        }
+        /** @var LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent */
+        $liturgicalEvent = $litEvent->liturgical_event;
+        $blockingKeys    = $this->blockingKeys($liturgicalEvent);
+        // A Higher Solemnity is never added by a national row, whatever the later rows do
+        if ($blockingKeys === [] || $liturgicalEvent->grade === LitGrade::HIGHER_SOLEMNITY) {
+            return false;
+        }
+
+        $unblockingIndex = null;
+        $rowCount        = count($this->layerRows);
+        $clearedKeys     = [];
+        // A row on a celebration already lowered or moved away does not delay the row again, unless it raises it back
+        for ($index = $this->layerRowIndex + 1; $index < $rowCount && $blockingKeys !== []; $index++) {
+            $laterRow = $this->layerRows[$index];
+            $laterKey = $laterRow->liturgical_event->event_key;
+            if ($this->unblocksRefusedRow($laterRow, $blockingKeys, $liturgicalEvent)) {
+                $unblockingIndex = $index;
+                $blockingKeys    = array_values(array_diff($blockingKeys, [$laterKey]));
+                // A celebration moved to another day is no longer on the refused day, whatever its grade becomes
+                if (false === $laterRow->liturgical_event instanceof LitCalItemMoveEvent) {
+                    $clearedKeys[] = $laterKey;
+                }
+            } elseif (in_array($laterKey, $clearedKeys, true) && $this->reblocksRefusedRow($laterRow, $liturgicalEvent)) {
+                $blockingKeys[] = $laterKey;
+                $clearedKeys    = array_values(array_diff($clearedKeys, [$laterKey]));
+            }
+        }
+        // A row still refused once applied again would only undo what the rows written in between did
+        if (null === $unblockingIndex || $blockingKeys !== []) {
+            return false;
+        }
+
+        $this->postponedRows[$unblockingIndex][] = $litEvent;
+        $earlier                                 = $this->Cal->getLiturgicalEvent($liturgicalEvent->event_key);
+        if (false === array_key_exists(spl_object_id($liturgicalEvent), $this->postponedEarlierEvents)) {
+            $this->postponedEarlierEvents[spl_object_id($liturgicalEvent)] = null === $earlier ? null : ['event' => $earlier, 'date' => clone $earlier->date];
+        }
+        $this->Messages      = array_slice($this->Messages, 0, $messageMark);
+        $this->datedMessages = array_filter(
+            $this->datedMessages,
+            static fn (int $index): bool => $index < $messageMark,
+            ARRAY_FILTER_USE_KEY
+        );
+        return true;
+    }
+
+    /**
+     * The celebrations that keep a new one off its day, by {@see self::gradeImpedes()}, of those that take part in
+     * precedence. A Memorial kept beside a Solemnity until its day is settled does not, nor does a celebration kept only
+     * where it applies.
+     *
+     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent the new celebration
+     * @return list<string> the keys of the celebrations
+     */
+    private function blockingKeys(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent): array
+    {
+        $blockingKeys = [];
+        foreach ($this->Cal->getCalEventsFromDate($liturgicalEvent->date) as $key => $event) {
+            if ($key !== $liturgicalEvent->event_key && false === $event->takesNoPartInPrecedence() && $this->gradeImpedes($liturgicalEvent, $event->grade)) {
+                $blockingKeys[] = $key;
+            }
+        }
+        return $blockingKeys;
+    }
+
+    /**
+     * Whether a later row of the layer takes a blocking celebration out of the way: a grade row or a patron row that puts
+     * it at a grade that no longer impedes the refused row, or a move to another day.
+     *
+     * @param LitCalItem $laterRow the later row
+     * @param list<string> $blockingKeys the keys from {@see self::blockingKeys()}
+     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent the celebration of the refused row
+     */
+    private function unblocksRefusedRow(LitCalItem $laterRow, array $blockingKeys, LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent): bool
+    {
+        $later = $laterRow->liturgical_event;
+        if (false === in_array($later->event_key, $blockingKeys, true)) {
+            return false;
+        }
+        if ($later instanceof LitCalItemSetPropertyGrade || $later instanceof LitCalItemMakePatron) {
+            return false === $this->gradeImpedes($liturgicalEvent, $later->grade);
+        }
+        if ($later instanceof LitCalItemMoveEvent) {
+            return $later->day !== (int) $liturgicalEvent->date->format('j') || $later->month !== (int) $liturgicalEvent->date->format('n');
+        }
+        return false;
+    }
+
+    /**
+     * Whether a later row raises a celebration already out of the way of a refused row back to a grade that impedes it.
+     *
+     * @param LitCalItem $laterRow the later row
+     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent the celebration of the refused row
+     */
+    private function reblocksRefusedRow(LitCalItem $laterRow, LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent): bool
+    {
+        $later = $laterRow->liturgical_event;
+        return ( $later instanceof LitCalItemSetPropertyGrade || $later instanceof LitCalItemMakePatron )
+            && $this->gradeImpedes($liturgicalEvent, $later->grade);
+    }
+
+    /**
+     * Whether a celebration of the given grade keeps a new one off its day, by {@see self::liturgicalEventCanBeCreated()}
+     * and {@see self::liturgicalEventDoesNotCoincide()}: an Optional Memorial meets a Memorial or higher (a Feast or
+     * higher on a privileged weekday), a Memorial a Feast or higher, a Feast another Feast or a Solemnity, a Feast of the
+     * Lord another Feast of the Lord or a Solemnity, and a Solemnity another Solemnity.
+     *
+     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent the new celebration
+     * @param LitGrade $grade the grade of the celebration it meets
+     */
+    private function gradeImpedes(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent, LitGrade $grade): bool
+    {
+        if ($grade->value >= LitGrade::SOLEMNITY->value) {
+            return true;
+        }
+        return match ($liturgicalEvent->grade) {
+            LitGrade::MEMORIAL_OPT => $grade->value >= ( $this->isPrivilegedWeekdayDate($liturgicalEvent->date) ? LitGrade::FEAST : LitGrade::MEMORIAL )->value,
+            LitGrade::MEMORIAL => $grade->value >= LitGrade::FEAST->value,
+            LitGrade::FEAST, LitGrade::FEAST_LORD => $grade === $liturgicalEvent->grade,
+            default => false
+        };
+    }
+
+    /**
      * When a row's celebration cannot be added, the celebration of the same saint that the calendar already has on another
      * day is left out too (#1199). The row moved the saint to its own day: St Stanislaus is a Memorial on 11 April in the
      * General Roman Calendar and a Solemnity on 8 May in Poland, so a year in which Poland cannot keep 8 May does not
@@ -5383,6 +5597,14 @@ final class CalendarHandler extends AbstractHandler
         // A day of the Octave of Christmas with no weekday of its own, or a Sunday of Christmas time, which no builder
         // gives back, would be left with no celebration at all
         if (self::hasNoWeekdayOfTheOctaveOfChristmas($earlier->date) || $this->isSundayOfChristmasTime($earlier->date)) {
+            return;
+        }
+        // A postponed row still refused leaves out only the day the celebration had when the row was refused: a row written
+        // in between may have created it on another day since (#1202)
+        $id       = spl_object_id($liturgicalEvent);
+        $recorded = $this->postponedEarlierEvents[$id] ?? null;
+        // DateTime objects cannot use strict comparison
+        if (array_key_exists($id, $this->postponedEarlierEvents) && ( null === $recorded || $recorded['event'] !== $earlier || $recorded['date'] != $earlier->date )) {
             return;
         }
         $this->addDatedMessage($earlier->date, null, sprintf(
@@ -5421,31 +5643,59 @@ final class CalendarHandler extends AbstractHandler
      */
     private function handleNationalCalendarEvents(LitCalItemCollection $litItemCollection): void
     {
+        $rows = [];
         foreach ($litItemCollection as $litEventItem) {
-            if ($this->CalendarParams->Year >= $litEventItem->metadata->since_year) {
-                // Until year is exclusive with this logic
-                if ($litEventItem->metadata->until_year !== null && $this->CalendarParams->Year >= $litEventItem->metadata->until_year) {
-                    continue;
-                }
-                /** @var LitCalItemCreateNewMetadata|LitCalItemMakePatronMetadata|LitCalItemSetPropertyGradeMetadata|LitCalItemSetPropertyNameMetadata|LitCalItemMoveEventMetadata $litEventItemMetadata */
-                $litEventItemMetadata = $litEventItem->metadata;
-                switch ($litEventItemMetadata->action) {
-                    case CalEventAction::MakePatron:
-                        $this->applyNationalMakePatron($litEventItem);
-                        break;
-                    case CalEventAction::CreateNew:
-                        $this->createNewRegionalOrNationalLiturgicalEvent($litEventItem);
-                        break;
-                    case CalEventAction::SetProperty:
-                        $this->applyNationalSetProperty($litEventItem);
-                        break;
-                    case CalEventAction::MoveEvent:
-                        $this->applyNationalMoveEvent($litEventItem);
-                        break;
-                }
+            // Until year is exclusive with this logic
+            if (
+                $this->CalendarParams->Year >= $litEventItem->metadata->since_year
+                && ( $litEventItem->metadata->until_year === null || $this->CalendarParams->Year < $litEventItem->metadata->until_year )
+            ) {
+                $rows[] = $litEventItem;
             }
         }
+
+        // A refused row that a later row unblocks is applied again right after it, and may be postponed again (#1202)
+        $this->layerRows              = $rows;
+        $this->postponedRows          = [];
+        $this->postponedEarlierEvents = [];
+        foreach ($rows as $index => $litEventItem) {
+            $this->layerRowIndex = $index;
+            $this->applyNationalRow($litEventItem);
+            while (( $this->postponedRows[$index] ?? [] ) !== []) {
+                $this->createNewRegionalOrNationalLiturgicalEvent(array_shift($this->postponedRows[$index]));
+            }
+        }
+        $this->layerRows              = null;
+        $this->postponedRows          = [];
+        $this->postponedEarlierEvents = [];
     }
+
+    /**
+     * Applies one row of a wider region or of the nation.
+     *
+     * @param LitCalItem $litEventItem the row
+     * @return void
+     */
+    private function applyNationalRow(LitCalItem $litEventItem): void
+    {
+        /** @var LitCalItemCreateNewMetadata|LitCalItemMakePatronMetadata|LitCalItemSetPropertyGradeMetadata|LitCalItemSetPropertyNameMetadata|LitCalItemMoveEventMetadata $litEventItemMetadata */
+        $litEventItemMetadata = $litEventItem->metadata;
+        switch ($litEventItemMetadata->action) {
+            case CalEventAction::MakePatron:
+                $this->applyNationalMakePatron($litEventItem);
+                break;
+            case CalEventAction::CreateNew:
+                $this->createNewRegionalOrNationalLiturgicalEvent($litEventItem);
+                break;
+            case CalEventAction::SetProperty:
+                $this->applyNationalSetProperty($litEventItem);
+                break;
+            case CalEventAction::MoveEvent:
+                $this->applyNationalMoveEvent($litEventItem);
+                break;
+        }
+    }
+
 
     /**
      * Applies a wider region or national `makePatron` row: the celebration takes the patron's grade and name where it
