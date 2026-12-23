@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-23 00:24+0000\n"
-"PO-Revision-Date: 2026-12-23 03:01+0000\n"
+"PO-Revision-Date: 2026-12-23 03:39+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Italian <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/it/>\n"
@@ -75,17 +75,17 @@ msgstr "per più martiri"
 #. translators: after "From the Common of Martyrs: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
 #: src/Enum/LitCommon.php:136
 msgid "For Missionary Martyrs"
-msgstr "per i martiri missionari"
+msgstr "per i missionari martiri"
 
 #. translators: after "From the Common of Martyrs: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
 #: src/Enum/LitCommon.php:138
 msgid "For One Missionary Martyr"
-msgstr "per un martire missionario"
+msgstr "per un missionario martire"
 
 #. translators: after "From the Common of Martyrs: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
 #: src/Enum/LitCommon.php:140
 msgid "For Several Missionary Martyrs"
-msgstr "per più martiri missionari"
+msgstr "per più missionari martiri"
 
 #. translators: after "From the Common of Martyrs: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
 #: src/Enum/LitCommon.php:142
@@ -120,7 +120,7 @@ msgstr "per più pastori"
 #. translators: after "From the Common of Pastors: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
 #: src/Enum/LitCommon.php:154
 msgid "For Founders of a Church"
-msgstr "per i fondatori delle chiese"
+msgstr "per i fondatori di una Chiesa"
 
 #. translators: after "From the Common of Pastors: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
 #: src/Enum/LitCommon.php:156
@@ -346,7 +346,7 @@ msgstr "S✝"
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:144
 msgid "For the Church"
-msgstr "Per la Chiesa"
+msgstr "Per la santa Chiesa"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:146
@@ -527,7 +527,7 @@ msgstr "Per i profughi e gli esuli"
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:216
 msgid "In Time of Famine or for Those Suffering Hunger"
-msgstr "In tempo di fame o per quanti soffrono la fame"
+msgstr "In tempo di fame o per quanti soffrono per la fame"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:218
@@ -611,7 +611,7 @@ msgstr "Per il rendimento di grazie"
 
 #: src/Enum/LitMassVariousNeeds.php:263
 msgid "Masses and Prayers for Various Needs and Occasions"
-msgstr "Messe e Orazioni per varie necessità"
+msgstr "Messe e orazioni per varie necessità"
 
 #. translators: context = liturgical season
 #: src/Enum/LitSeason.php:161
@@ -1335,7 +1335,7 @@ msgstr ""
 
 #: src/Handlers/CalendarHandler.php:4595
 msgid "Saturday Memorial of the Blessed Virgin Mary"
-msgstr "Memoria di Santa Maria in sabato"
+msgstr "Memoria di santa Maria in sabato"
 
 #. translators: 1: Event key, 2: Original date, 3: New date, 4: Requested calendar year
 #: src/Handlers/CalendarHandler.php:4667
