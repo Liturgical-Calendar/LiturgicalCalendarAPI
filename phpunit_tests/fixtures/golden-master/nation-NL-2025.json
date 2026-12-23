@@ -11,7 +11,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -43,7 +43,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -105,7 +105,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -165,13 +165,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For One Pastor",
                 "Doctors"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor één priester; of Gemeenschappelijke voor Kerkleraren",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor één priester; of uit de gemeenschappelijke teksten voor kerkleraren",
             "type": "fixed",
             "date": "2024-12-04T00:00:00+00:00",
             "year": 2024,
@@ -255,12 +255,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor een bisschop",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor een bisschop",
             "type": "fixed",
             "date": "2024-12-06T00:00:00+00:00",
             "year": 2024,
@@ -286,7 +286,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -317,7 +317,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -349,7 +349,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -382,7 +382,7 @@
             ],
             "grade": 6,
             "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
+            "grade_abbr": "H",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -445,12 +445,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Gemeenschappelijke voor de H. Maagd Maria",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor de heilige Maagd Maria",
             "type": "fixed",
             "date": "2024-12-10T00:00:00+00:00",
             "year": 2024,
@@ -505,12 +505,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor een Paus",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor een Paus",
             "type": "fixed",
             "date": "2024-12-11T00:00:00+00:00",
             "year": 2024,
@@ -565,12 +565,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Gemeenschappelijke voor de H. Maagd Maria",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor de heilige Maagd Maria",
             "type": "fixed",
             "date": "2024-12-12T00:00:00+00:00",
             "year": 2024,
@@ -598,13 +598,13 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Gemeenschappelijke voor Martelaren: Voor een maagd-martelares; of Gemeenschappelijke voor Maagden: Voor één maagd",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor martelaren: Voor een maagd-martelares; of uit de gemeenschappelijke teksten voor maagden: Voor één maagd",
             "type": "fixed",
             "date": "2024-12-13T00:00:00+00:00",
             "year": 2024,
@@ -630,7 +630,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -663,7 +663,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -697,7 +697,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -903,14 +903,14 @@
                 "wit"
             ],
             "grade": 1,
-            "grade_lcl": "gedachtenis",
-            "grade_abbr": "m*",
+            "grade_lcl": "commemoratie",
+            "grade_abbr": "c*",
             "grade_display": null,
             "common": [
                 "Pastors:For One Pastor",
                 "Doctors"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor één priester; of Gemeenschappelijke voor Kerkleraren",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor één priester; of uit de gemeenschappelijke teksten voor kerkleraren",
             "type": "fixed",
             "date": "2024-12-21T00:00:00+00:00",
             "year": 2024,
@@ -936,7 +936,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -968,7 +968,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -1029,14 +1029,14 @@
                 "wit"
             ],
             "grade": 1,
-            "grade_lcl": "gedachtenis",
-            "grade_abbr": "m*",
+            "grade_lcl": "commemoratie",
+            "grade_abbr": "c*",
             "grade_display": null,
             "common": [
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor één priester; of Gemeenschappelijke voor Heilige mannen en vrouwen: Voor hen die werken van barmhartigheid hebben verricht",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor één priester; of uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor hen die werken van barmhartigheid hebben verricht",
             "type": "fixed",
             "date": "2024-12-23T00:00:00+00:00",
             "year": 2024,
@@ -1091,7 +1091,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -1123,7 +1123,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -1371,13 +1371,13 @@
                 "wit"
             ],
             "grade": 1,
-            "grade_lcl": "gedachtenis",
-            "grade_abbr": "m*",
+            "grade_lcl": "commemoratie",
+            "grade_abbr": "c*",
             "grade_display": null,
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor een Paus",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor een Paus",
             "type": "fixed",
             "date": "2024-12-31T00:00:00+00:00",
             "year": 2024,
@@ -1403,7 +1403,7 @@
             ],
             "grade": 6,
             "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
+            "grade_abbr": "H",
             "grade_display": null,
             "common": [],
             "common_lcl": "",
@@ -1435,7 +1435,7 @@
             ],
             "grade": 6,
             "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
+            "grade_abbr": "H",
             "grade_display": null,
             "common": [],
             "common_lcl": "",
@@ -1468,7 +1468,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -1528,7 +1528,7 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -1588,7 +1588,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -1619,7 +1619,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -1709,12 +1709,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For One Pastor"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor één priester",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor één priester",
             "type": "fixed",
             "date": "2025-01-07T00:00:00+00:00",
             "year": 2025,
@@ -1951,13 +1951,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor een bisschop; of Gemeenschappelijke voor Kerkleraren",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor een bisschop; of uit de gemeenschappelijke teksten voor kerkleraren",
             "type": "fixed",
             "date": "2025-01-13T00:00:00+00:00",
             "year": 2025,
@@ -2073,7 +2073,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -2134,12 +2134,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Gemeenschappelijke voor de H. Maagd Maria",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor de heilige Maagd Maria",
             "type": "mobile",
             "date": "2025-01-18T00:00:00+00:00",
             "year": 2025,
@@ -2262,13 +2262,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Martyrs:For One Martyr",
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Gemeenschappelijke voor Martelaren: Voor een martelaar; of Gemeenschappelijke voor Herders: Voor een Paus",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor martelaren: Voor een martelaar; of uit de gemeenschappelijke teksten voor herders: Voor een Paus",
             "type": "fixed",
             "date": "2025-01-20T00:00:00+00:00",
             "year": 2025,
@@ -2294,12 +2294,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Martyrs:For One Martyr"
             ],
-            "common_lcl": "Gemeenschappelijke voor Martelaren: Voor een martelaar",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor martelaren: Voor een martelaar",
             "type": "fixed",
             "date": "2025-01-20T00:00:00+00:00",
             "year": 2025,
@@ -2327,13 +2327,13 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Gemeenschappelijke voor Martelaren: Voor een maagd-martelares; of Gemeenschappelijke voor Maagden: Voor één maagd",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor martelaren: Voor een maagd-martelares; of uit de gemeenschappelijke teksten voor maagden: Voor één maagd",
             "type": "fixed",
             "date": "2025-01-21T00:00:00+00:00",
             "year": 2025,
@@ -2389,12 +2389,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Martyrs:For One Martyr"
             ],
-            "common_lcl": "Gemeenschappelijke voor Martelaren: Voor een martelaar",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor martelaren: Voor een martelaar",
             "type": "fixed",
             "date": "2025-01-22T00:00:00+00:00",
             "year": 2025,
@@ -2450,13 +2450,13 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor een bisschop; of Gemeenschappelijke voor Kerkleraren",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor een bisschop; of uit de gemeenschappelijke teksten voor kerkleraren",
             "type": "fixed",
             "date": "2025-01-24T00:00:00+00:00",
             "year": 2025,
@@ -2608,13 +2608,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "Gemeenschappelijke voor Maagden: Voor één maagd; of Gemeenschappelijke voor Heilige mannen en vrouwen: Voor opvoeders",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor maagden: Voor één maagd; of uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor opvoeders",
             "type": "fixed",
             "date": "2025-01-27T00:00:00+00:00",
             "year": 2025,
@@ -2640,13 +2640,13 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Pastors:For One Pastor",
                 "Doctors"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor één priester; of Gemeenschappelijke voor Kerkleraren",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor één priester; of uit de gemeenschappelijke teksten voor kerkleraren",
             "type": "fixed",
             "date": "2025-01-28T00:00:00+00:00",
             "year": 2025,
@@ -2732,13 +2732,13 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor één priester; of Gemeenschappelijke voor Heilige mannen en vrouwen: Voor opvoeders",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor één priester; of uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor opvoeders",
             "type": "fixed",
             "date": "2025-01-31T00:00:00+00:00",
             "year": 2025,
@@ -2794,12 +2794,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Gemeenschappelijke voor de H. Maagd Maria",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor de heilige Maagd Maria",
             "type": "mobile",
             "date": "2025-02-01T00:00:00+00:00",
             "year": 2025,
@@ -2924,13 +2924,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Gemeenschappelijke voor Martelaren: Voor een martelaar; of Gemeenschappelijke voor Herders: Voor een bisschop",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor martelaren: Voor een martelaar; of uit de gemeenschappelijke teksten voor herders: Voor een bisschop",
             "type": "fixed",
             "date": "2025-02-03T00:00:00+00:00",
             "year": 2025,
@@ -2956,13 +2956,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For a Bishop",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor een bisschop; of Gemeenschappelijke voor Herders: Voor missionarissen",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor een bisschop; of uit de gemeenschappelijke teksten voor herders: Voor missionarissen",
             "type": "fixed",
             "date": "2025-02-03T00:00:00+00:00",
             "year": 2025,
@@ -3020,13 +3020,13 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Gemeenschappelijke voor Martelaren: Voor een maagd-martelares; of Gemeenschappelijke voor Maagden: Voor één maagd",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor martelaren: Voor een maagd-martelares; of uit de gemeenschappelijke teksten voor maagden: Voor één maagd",
             "type": "fixed",
             "date": "2025-02-05T00:00:00+00:00",
             "year": 2025,
@@ -3052,12 +3052,12 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "Gemeenschappelijke voor Martelaren: Voor meer martelaren",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor martelaren: Voor meer martelaren",
             "type": "fixed",
             "date": "2025-02-06T00:00:00+00:00",
             "year": 2025,
@@ -3143,12 +3143,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "Gemeenschappelijke voor Heilige mannen en vrouwen: Voor opvoeders",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor opvoeders",
             "type": "fixed",
             "date": "2025-02-08T00:00:00+00:00",
             "year": 2025,
@@ -3174,12 +3174,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Gemeenschappelijke voor Maagden: Voor één maagd",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor maagden: Voor één maagd",
             "type": "fixed",
             "date": "2025-02-08T00:00:00+00:00",
             "year": 2025,
@@ -3205,12 +3205,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Gemeenschappelijke voor de H. Maagd Maria",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor de heilige Maagd Maria",
             "type": "mobile",
             "date": "2025-02-08T00:00:00+00:00",
             "year": 2025,
@@ -3301,13 +3301,13 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For a Nun"
             ],
-            "common_lcl": "Gemeenschappelijke voor Maagden: Voor één maagd; of Gemeenschappelijke voor Heilige mannen en vrouwen: Voor een non",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor maagden: Voor één maagd; of uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor een non",
             "type": "fixed",
             "date": "2025-02-10T00:00:00+00:00",
             "year": 2025,
@@ -3363,12 +3363,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Gemeenschappelijke voor de H. Maagd Maria",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor de heilige Maagd Maria",
             "type": "fixed",
             "date": "2025-02-11T00:00:00+00:00",
             "year": 2025,
@@ -3515,12 +3515,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Gemeenschappelijke voor de H. Maagd Maria",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor de heilige Maagd Maria",
             "type": "mobile",
             "date": "2025-02-15T00:00:00+00:00",
             "year": 2025,
@@ -3641,12 +3641,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Gemeenschappelijke voor Heilige mannen en vrouwen: Voor kloosterlingen",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor kloosterlingen",
             "type": "fixed",
             "date": "2025-02-17T00:00:00+00:00",
             "year": 2025,
@@ -3792,13 +3792,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor een bisschop; of Gemeenschappelijke voor Kerkleraren",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor een bisschop; of uit de gemeenschappelijke teksten voor kerkleraren",
             "type": "fixed",
             "date": "2025-02-21T00:00:00+00:00",
             "year": 2025,
@@ -4040,13 +4040,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Holy Men and Women:For an Abbot",
                 "Doctors"
             ],
-            "common_lcl": "Gemeenschappelijke voor Heilige mannen en vrouwen: Voor een abt; of Gemeenschappelijke voor Kerkleraren",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor een abt; of uit de gemeenschappelijke teksten voor kerkleraren",
             "type": "fixed",
             "date": "2025-02-27T00:00:00+00:00",
             "year": 2025,
@@ -4132,12 +4132,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Gemeenschappelijke voor de H. Maagd Maria",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor de heilige Maagd Maria",
             "type": "mobile",
             "date": "2025-03-01T00:00:00+00:00",
             "year": 2025,
@@ -4288,12 +4288,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Holy Men and Women:For One Saint"
             ],
-            "common_lcl": "Gemeenschappelijke voor Heilige mannen en vrouwen: Voor één heilige",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor één heilige",
             "type": "fixed",
             "date": "2025-03-04T00:00:00+00:00",
             "year": 2025,
@@ -4319,7 +4319,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -4405,8 +4405,8 @@
                 "rood"
             ],
             "grade": 1,
-            "grade_lcl": "gedachtenis",
-            "grade_abbr": "m*",
+            "grade_lcl": "commemoratie",
+            "grade_abbr": "c*",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -4465,14 +4465,14 @@
                 "wit"
             ],
             "grade": 1,
-            "grade_lcl": "gedachtenis",
-            "grade_abbr": "m*",
+            "grade_lcl": "commemoratie",
+            "grade_abbr": "c*",
             "grade_display": null,
             "common": [
                 "Holy Men and Women:For Religious",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Gemeenschappelijke voor Heilige mannen en vrouwen: Voor kloosterlingen; of Gemeenschappelijke voor Heilige mannen en vrouwen: Voor hen die werken van barmhartigheid hebben verricht",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor kloosterlingen; of uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor hen die werken van barmhartigheid hebben verricht",
             "type": "fixed",
             "date": "2025-03-08T00:00:00+00:00",
             "year": 2025,
@@ -4498,7 +4498,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -4530,7 +4530,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -4737,7 +4737,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -4769,7 +4769,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -4830,14 +4830,14 @@
                 "wit"
             ],
             "grade": 1,
-            "grade_lcl": "gedachtenis",
-            "grade_abbr": "m*",
+            "grade_lcl": "commemoratie",
+            "grade_abbr": "c*",
             "grade_display": null,
             "common": [
                 "Pastors:For a Bishop",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor een bisschop; of Gemeenschappelijke voor Herders: Voor missionarissen",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor een bisschop; of uit de gemeenschappelijke teksten voor herders: Voor missionarissen",
             "type": "fixed",
             "date": "2025-03-17T00:00:00+00:00",
             "year": 2025,
@@ -4891,14 +4891,14 @@
                 "wit"
             ],
             "grade": 1,
-            "grade_lcl": "gedachtenis",
-            "grade_abbr": "m*",
+            "grade_lcl": "commemoratie",
+            "grade_abbr": "c*",
             "grade_display": null,
             "common": [
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor een bisschop; of Gemeenschappelijke voor Kerkleraren",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor een bisschop; of uit de gemeenschappelijke teksten voor kerkleraren",
             "type": "fixed",
             "date": "2025-03-18T00:00:00+00:00",
             "year": 2025,
@@ -4924,7 +4924,7 @@
             ],
             "grade": 6,
             "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
+            "grade_abbr": "H",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -4957,7 +4957,7 @@
             ],
             "grade": 6,
             "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
+            "grade_abbr": "H",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -5078,7 +5078,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -5110,7 +5110,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -5172,7 +5172,7 @@
             ],
             "grade": 6,
             "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
+            "grade_abbr": "H",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -5205,7 +5205,7 @@
             ],
             "grade": 6,
             "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
+            "grade_abbr": "H",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -5357,7 +5357,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -5391,7 +5391,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -5510,13 +5510,13 @@
                 "wit"
             ],
             "grade": 1,
-            "grade_lcl": "gedachtenis",
-            "grade_abbr": "m*",
+            "grade_lcl": "commemoratie",
+            "grade_abbr": "c*",
             "grade_display": null,
             "common": [
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Gemeenschappelijke voor Heilige mannen en vrouwen: Voor kloosterlingen",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor kloosterlingen",
             "type": "fixed",
             "date": "2025-04-02T00:00:00+00:00",
             "year": 2025,
@@ -5599,14 +5599,14 @@
                 "wit"
             ],
             "grade": 1,
-            "grade_lcl": "gedachtenis",
-            "grade_abbr": "m*",
+            "grade_lcl": "commemoratie",
+            "grade_abbr": "c*",
             "grade_display": null,
             "common": [
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor een bisschop; of Gemeenschappelijke voor Kerkleraren",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor een bisschop; of uit de gemeenschappelijke teksten voor kerkleraren",
             "type": "fixed",
             "date": "2025-04-04T00:00:00+00:00",
             "year": 2025,
@@ -5660,13 +5660,13 @@
                 "wit"
             ],
             "grade": 1,
-            "grade_lcl": "gedachtenis",
-            "grade_abbr": "m*",
+            "grade_lcl": "commemoratie",
+            "grade_abbr": "c*",
             "grade_display": null,
             "common": [
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor missionarissen",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor missionarissen",
             "type": "fixed",
             "date": "2025-04-05T00:00:00+00:00",
             "year": 2025,
@@ -5692,7 +5692,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -5724,7 +5724,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -5785,14 +5785,14 @@
                 "wit"
             ],
             "grade": 1,
-            "grade_lcl": "gedachtenis",
-            "grade_abbr": "m*",
+            "grade_lcl": "commemoratie",
+            "grade_abbr": "c*",
             "grade_display": null,
             "common": [
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor één priester; of Gemeenschappelijke voor Heilige mannen en vrouwen: Voor opvoeders",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor één priester; of uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor opvoeders",
             "type": "fixed",
             "date": "2025-04-07T00:00:00+00:00",
             "year": 2025,
@@ -5935,14 +5935,14 @@
                 "rood"
             ],
             "grade": 1,
-            "grade_lcl": "gedachtenis",
-            "grade_abbr": "m*",
+            "grade_lcl": "commemoratie",
+            "grade_abbr": "c*",
             "grade_display": null,
             "common": [
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Gemeenschappelijke voor Martelaren: Voor een martelaar; of Gemeenschappelijke voor Herders: Voor een bisschop",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor martelaren: Voor een martelaar; of uit de gemeenschappelijke teksten voor herders: Voor een bisschop",
             "type": "fixed",
             "date": "2025-04-11T00:00:00+00:00",
             "year": 2025,
@@ -5997,7 +5997,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -6029,7 +6029,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -6062,7 +6062,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -6094,7 +6094,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -6126,7 +6126,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -6158,7 +6158,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -6187,7 +6187,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -6216,7 +6216,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -6245,7 +6245,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -6274,7 +6274,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -6303,7 +6303,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -6332,7 +6332,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -6361,7 +6361,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -6390,7 +6390,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -6419,7 +6419,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -6448,7 +6448,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -6477,7 +6477,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -6509,7 +6509,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -6573,13 +6573,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Martyrs:For One Martyr",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Gemeenschappelijke voor Martelaren: Voor een martelaar; of Gemeenschappelijke voor Herders: Voor missionarissen",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor martelaren: Voor een martelaar; of uit de gemeenschappelijke teksten voor herders: Voor missionarissen",
             "type": "fixed",
             "date": "2025-04-28T00:00:00+00:00",
             "year": 2025,
@@ -6605,12 +6605,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For One Pastor"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor één priester",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor één priester",
             "type": "fixed",
             "date": "2025-04-28T00:00:00+00:00",
             "year": 2025,
@@ -6696,12 +6696,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor een Paus",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor een Paus",
             "type": "fixed",
             "date": "2025-04-30T00:00:00+00:00",
             "year": 2025,
@@ -6756,7 +6756,7 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -6787,7 +6787,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -6849,7 +6849,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -6881,7 +6881,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -7088,13 +7088,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For One Pastor",
                 "Doctors"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor één priester; of Gemeenschappelijke voor Kerkleraren",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor één priester; of uit de gemeenschappelijke teksten voor kerkleraren",
             "type": "fixed",
             "date": "2025-05-10T00:00:00+00:00",
             "year": 2025,
@@ -7120,7 +7120,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -7152,7 +7152,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -7214,12 +7214,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "Gemeenschappelijke voor Martelaren: Voor meer martelaren",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor martelaren: Voor meer martelaren",
             "type": "fixed",
             "date": "2025-05-12T00:00:00+00:00",
             "year": 2025,
@@ -7245,12 +7245,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Martyrs:For One Martyr"
             ],
-            "common_lcl": "Gemeenschappelijke voor Martelaren: Voor een martelaar",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor martelaren: Voor een martelaar",
             "type": "fixed",
             "date": "2025-05-12T00:00:00+00:00",
             "year": 2025,
@@ -7305,12 +7305,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Gemeenschappelijke voor de H. Maagd Maria",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor de heilige Maagd Maria",
             "type": "fixed",
             "date": "2025-05-13T00:00:00+00:00",
             "year": 2025,
@@ -7454,7 +7454,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -7486,7 +7486,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -7577,13 +7577,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For Missionaries",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor missionarissen; of Gemeenschappelijke voor Heilige mannen en vrouwen: Voor kloosterlingen",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor missionarissen; of uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor kloosterlingen",
             "type": "fixed",
             "date": "2025-05-20T00:00:00+00:00",
             "year": 2025,
@@ -7638,12 +7638,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "Gemeenschappelijke voor Martelaren: Voor meer martelaren",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor martelaren: Voor meer martelaren",
             "type": "fixed",
             "date": "2025-05-21T00:00:00+00:00",
             "year": 2025,
@@ -7698,12 +7698,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Gemeenschappelijke voor Heilige mannen en vrouwen: Voor kloosterlingen",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor kloosterlingen",
             "type": "fixed",
             "date": "2025-05-22T00:00:00+00:00",
             "year": 2025,
@@ -7787,7 +7787,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -7819,7 +7819,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -7852,7 +7852,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -7912,13 +7912,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For a Bishop",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor een bisschop; of Gemeenschappelijke voor Herders: Voor missionarissen",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor een bisschop; of uit de gemeenschappelijke teksten voor herders: Voor missionarissen",
             "type": "fixed",
             "date": "2025-05-27T00:00:00+00:00",
             "year": 2025,
@@ -7973,7 +7973,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -8006,7 +8006,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -8100,7 +8100,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -8132,7 +8132,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -8194,12 +8194,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "Gemeenschappelijke voor Martelaren: Voor meer martelaren",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor martelaren: Voor meer martelaren",
             "type": "fixed",
             "date": "2025-06-02T00:00:00+00:00",
             "year": 2025,
@@ -8225,7 +8225,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -8289,13 +8289,13 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Martyrs:For One Martyr",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Gemeenschappelijke voor Martelaren: Voor een martelaar; of Gemeenschappelijke voor Herders: Voor missionarissen",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor martelaren: Voor een martelaar; of uit de gemeenschappelijke teksten voor herders: Voor missionarissen",
             "type": "fixed",
             "date": "2025-06-05T00:00:00+00:00",
             "year": 2025,
@@ -8350,13 +8350,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For a Bishop",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor een bisschop; of Gemeenschappelijke voor Heilige mannen en vrouwen: Voor kloosterlingen",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor een bisschop; of uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor kloosterlingen",
             "type": "fixed",
             "date": "2025-06-06T00:00:00+00:00",
             "year": 2025,
@@ -8411,7 +8411,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -8443,7 +8443,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -8476,7 +8476,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -8537,7 +8537,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -8600,14 +8600,14 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Pastors:For One Pastor",
                 "Doctors",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor één priester; of Gemeenschappelijke voor Kerkleraren; of Gemeenschappelijke voor Heilige mannen en vrouwen: Voor kloosterlingen",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor één priester; of uit de gemeenschappelijke teksten voor kerkleraren; of uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor kloosterlingen",
             "type": "fixed",
             "date": "2025-06-13T00:00:00+00:00",
             "year": 2025,
@@ -8663,12 +8663,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Gemeenschappelijke voor de H. Maagd Maria",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor de heilige Maagd Maria",
             "type": "mobile",
             "date": "2025-06-14T00:00:00+00:00",
             "year": 2025,
@@ -8694,7 +8694,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -8726,7 +8726,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -8879,12 +8879,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Holy Men and Women:For an Abbot"
             ],
-            "common_lcl": "Gemeenschappelijke voor Heilige mannen en vrouwen: Voor een abt",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor een abt",
             "type": "fixed",
             "date": "2025-06-19T00:00:00+00:00",
             "year": 2025,
@@ -8940,7 +8940,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -8971,7 +8971,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -9003,7 +9003,7 @@
             ],
             "grade": 7,
             "grade_lcl": "viering met voorrang op hoogfeesten",
-            "grade_abbr": "S✝",
+            "grade_abbr": "H✝",
             "grade_display": "",
             "common": [],
             "common_lcl": "",
@@ -9066,7 +9066,7 @@
             ],
             "grade": 6,
             "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
+            "grade_abbr": "H",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -9099,7 +9099,7 @@
             ],
             "grade": 6,
             "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
+            "grade_abbr": "H",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -9193,7 +9193,7 @@
             ],
             "grade": 6,
             "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
+            "grade_abbr": "H",
             "grade_display": null,
             "common": [],
             "common_lcl": "",
@@ -9225,7 +9225,7 @@
             ],
             "grade": 6,
             "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
+            "grade_abbr": "H",
             "grade_display": null,
             "common": [],
             "common_lcl": "",
@@ -9288,7 +9288,7 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [],
             "common_lcl": "",
@@ -9319,7 +9319,7 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -9350,12 +9350,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Gemeenschappelijke voor de H. Maagd Maria",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor de heilige Maagd Maria",
             "type": "mobile",
             "date": "2025-06-28T00:00:00+00:00",
             "year": 2025,
@@ -9381,7 +9381,7 @@
             ],
             "grade": 6,
             "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
+            "grade_abbr": "H",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -9414,7 +9414,7 @@
             ],
             "grade": 6,
             "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
+            "grade_abbr": "H",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -9478,12 +9478,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "Gemeenschappelijke voor Martelaren: Voor meer martelaren",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor martelaren: Voor meer martelaren",
             "type": "fixed",
             "date": "2025-06-30T00:00:00+00:00",
             "year": 2025,
@@ -9630,12 +9630,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Gemeenschappelijke voor Heilige mannen en vrouwen: Voor hen die werken van barmhartigheid hebben verricht",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor hen die werken van barmhartigheid hebben verricht",
             "type": "fixed",
             "date": "2025-07-04T00:00:00+00:00",
             "year": 2025,
@@ -9691,14 +9691,14 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Religious",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor één priester; of Gemeenschappelijke voor Heilige mannen en vrouwen: Voor kloosterlingen; of Gemeenschappelijke voor Heilige mannen en vrouwen: Voor opvoeders",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor één priester; of uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor kloosterlingen; of uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor opvoeders",
             "type": "fixed",
             "date": "2025-07-05T00:00:00+00:00",
             "year": 2025,
@@ -9724,12 +9724,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Gemeenschappelijke voor de H. Maagd Maria",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor de heilige Maagd Maria",
             "type": "mobile",
             "date": "2025-07-05T00:00:00+00:00",
             "year": 2025,
@@ -10002,12 +10002,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Gemeenschappelijke voor de H. Maagd Maria",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor de heilige Maagd Maria",
             "type": "mobile",
             "date": "2025-07-12T00:00:00+00:00",
             "year": 2025,
@@ -10128,12 +10128,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Gemeenschappelijke voor Heilige mannen en vrouwen: Voor hen die werken van barmhartigheid hebben verricht",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor hen die werken van barmhartigheid hebben verricht",
             "type": "fixed",
             "date": "2025-07-14T00:00:00+00:00",
             "year": 2025,
@@ -10159,13 +10159,13 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor een bisschop; of Gemeenschappelijke voor Kerkleraren",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor een bisschop; of uit de gemeenschappelijke teksten voor kerkleraren",
             "type": "fixed",
             "date": "2025-07-15T00:00:00+00:00",
             "year": 2025,
@@ -10221,12 +10221,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Gemeenschappelijke voor de H. Maagd Maria",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor de heilige Maagd Maria",
             "type": "fixed",
             "date": "2025-07-16T00:00:00+00:00",
             "year": 2025,
@@ -10342,12 +10342,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Gemeenschappelijke voor de H. Maagd Maria",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor de heilige Maagd Maria",
             "type": "mobile",
             "date": "2025-07-19T00:00:00+00:00",
             "year": 2025,
@@ -10468,14 +10468,14 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For One Pastor",
                 "Doctors",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor één priester; of Gemeenschappelijke voor Kerkleraren; of Gemeenschappelijke voor Heilige mannen en vrouwen: Voor kloosterlingen",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor één priester; of uit de gemeenschappelijke teksten voor kerkleraren; of uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor kloosterlingen",
             "type": "fixed",
             "date": "2025-07-21T00:00:00+00:00",
             "year": 2025,
@@ -10538,7 +10538,7 @@
                 "Holy Men and Women:For Religious",
                 "Holy Men and Women:For Holy Women"
             ],
-            "common_lcl": "Gemeenschappelijke voor Heilige mannen en vrouwen: Voor kloosterlingen; of Gemeenschappelijke voor Heilige mannen en vrouwen: Voor heilige vrouwen",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor kloosterlingen; of uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor heilige vrouwen",
             "type": "fixed",
             "date": "2025-07-23T00:00:00+00:00",
             "year": 2025,
@@ -10594,13 +10594,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For a Monk"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor één priester; of Gemeenschappelijke voor Heilige mannen en vrouwen: Voor een monnik",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor één priester; of uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor een monnik",
             "type": "fixed",
             "date": "2025-07-24T00:00:00+00:00",
             "year": 2025,
@@ -10657,7 +10657,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -10783,7 +10783,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -10844,13 +10844,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor een bisschop; of Gemeenschappelijke voor Kerkleraren",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor een bisschop; of uit de gemeenschappelijke teksten voor kerkleraren",
             "type": "fixed",
             "date": "2025-07-30T00:00:00+00:00",
             "year": 2025,
@@ -10876,7 +10876,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -10907,13 +10907,13 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor een bisschop; of Gemeenschappelijke voor Kerkleraren",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor een bisschop; of uit de gemeenschappelijke teksten voor kerkleraren",
             "type": "fixed",
             "date": "2025-08-01T00:00:00+00:00",
             "year": 2025,
@@ -10969,12 +10969,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor een bisschop",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor een bisschop",
             "type": "fixed",
             "date": "2025-08-02T00:00:00+00:00",
             "year": 2025,
@@ -11000,13 +11000,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor één priester; of Gemeenschappelijke voor Heilige mannen en vrouwen: Voor kloosterlingen",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor één priester; of uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor kloosterlingen",
             "type": "fixed",
             "date": "2025-08-02T00:00:00+00:00",
             "year": 2025,
@@ -11032,12 +11032,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Gemeenschappelijke voor de H. Maagd Maria",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor de heilige Maagd Maria",
             "type": "mobile",
             "date": "2025-08-02T00:00:00+00:00",
             "year": 2025,
@@ -11128,12 +11128,12 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Pastors:For One Pastor"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor één priester",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor één priester",
             "type": "fixed",
             "date": "2025-08-04T00:00:00+00:00",
             "year": 2025,
@@ -11189,12 +11189,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Gemeenschappelijke voor de H. Maagd Maria",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor de heilige Maagd Maria",
             "type": "fixed",
             "date": "2025-08-05T00:00:00+00:00",
             "year": 2025,
@@ -11281,12 +11281,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "Gemeenschappelijke voor Martelaren: Voor meer martelaren",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor martelaren: Voor meer martelaren",
             "type": "fixed",
             "date": "2025-08-07T00:00:00+00:00",
             "year": 2025,
@@ -11312,13 +11312,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor één priester; of Gemeenschappelijke voor Heilige mannen en vrouwen: Voor kloosterlingen",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor één priester; of uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor kloosterlingen",
             "type": "fixed",
             "date": "2025-08-07T00:00:00+00:00",
             "year": 2025,
@@ -11344,7 +11344,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -11383,7 +11383,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Gemeenschappelijke voor Martelaren: Voor een maagd-martelares; of Gemeenschappelijke voor Maagden: Voor één maagd",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor martelaren: Voor een maagd-martelares; of uit de gemeenschappelijke teksten voor maagden: Voor één maagd",
             "type": "fixed",
             "date": "2025-08-09T00:00:00+00:00",
             "year": 2025,
@@ -11474,13 +11474,13 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For a Nun"
             ],
-            "common_lcl": "Gemeenschappelijke voor Maagden: Voor één maagd; of Gemeenschappelijke voor Heilige mannen en vrouwen: Voor een non",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor maagden: Voor één maagd; of uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor een non",
             "type": "fixed",
             "date": "2025-08-11T00:00:00+00:00",
             "year": 2025,
@@ -11536,12 +11536,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Gemeenschappelijke voor Heilige mannen en vrouwen: Voor kloosterlingen",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor kloosterlingen",
             "type": "fixed",
             "date": "2025-08-12T00:00:00+00:00",
             "year": 2025,
@@ -11599,13 +11599,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Martyrs:For Several Martyrs",
                 "Pastors:For Several Pastors"
             ],
-            "common_lcl": "Gemeenschappelijke voor Martelaren: Voor meer martelaren; of Gemeenschappelijke voor Herders: Voor meerdere priesters",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor martelaren: Voor meer martelaren; of uit de gemeenschappelijke teksten voor herders: Voor meerdere priesters",
             "type": "fixed",
             "date": "2025-08-13T00:00:00+00:00",
             "year": 2025,
@@ -11633,7 +11633,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -11664,7 +11664,7 @@
             ],
             "grade": 6,
             "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
+            "grade_abbr": "H",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -11698,7 +11698,7 @@
             ],
             "grade": 6,
             "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
+            "grade_abbr": "H",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -11763,12 +11763,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Holy Men and Women:For One Saint"
             ],
-            "common_lcl": "Gemeenschappelijke voor Heilige mannen en vrouwen: Voor één heilige",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor één heilige",
             "type": "fixed",
             "date": "2025-08-16T00:00:00+00:00",
             "year": 2025,
@@ -11794,12 +11794,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Gemeenschappelijke voor de H. Maagd Maria",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor de heilige Maagd Maria",
             "type": "mobile",
             "date": "2025-08-16T00:00:00+00:00",
             "year": 2025,
@@ -11950,13 +11950,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor één priester; of Gemeenschappelijke voor Heilige mannen en vrouwen: Voor kloosterlingen",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor één priester; of uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor kloosterlingen",
             "type": "fixed",
             "date": "2025-08-19T00:00:00+00:00",
             "year": 2025,
@@ -11982,7 +11982,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -12013,12 +12013,12 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor een Paus",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor een Paus",
             "type": "fixed",
             "date": "2025-08-21T00:00:00+00:00",
             "year": 2025,
@@ -12044,7 +12044,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -12105,12 +12105,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Gemeenschappelijke voor Maagden: Voor één maagd",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor maagden: Voor één maagd",
             "type": "fixed",
             "date": "2025-08-23T00:00:00+00:00",
             "year": 2025,
@@ -12136,12 +12136,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Gemeenschappelijke voor de H. Maagd Maria",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor de heilige Maagd Maria",
             "type": "mobile",
             "date": "2025-08-23T00:00:00+00:00",
             "year": 2025,
@@ -12262,12 +12262,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Holy Men and Women:For One Saint"
             ],
-            "common_lcl": "Gemeenschappelijke voor Heilige mannen en vrouwen: Voor één heilige",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor één heilige",
             "type": "fixed",
             "date": "2025-08-25T00:00:00+00:00",
             "year": 2025,
@@ -12293,13 +12293,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor één priester; of Gemeenschappelijke voor Heilige mannen en vrouwen: Voor opvoeders",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor één priester; of uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor opvoeders",
             "type": "fixed",
             "date": "2025-08-25T00:00:00+00:00",
             "year": 2025,
@@ -12355,12 +12355,12 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Holy Men and Women:For Holy Women"
             ],
-            "common_lcl": "Gemeenschappelijke voor Heilige mannen en vrouwen: Voor heilige vrouwen",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor heilige vrouwen",
             "type": "fixed",
             "date": "2025-08-27T00:00:00+00:00",
             "year": 2025,
@@ -12386,7 +12386,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -12417,7 +12417,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -12478,12 +12478,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Gemeenschappelijke voor de H. Maagd Maria",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor de heilige Maagd Maria",
             "type": "mobile",
             "date": "2025-08-30T00:00:00+00:00",
             "year": 2025,
@@ -12634,7 +12634,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -12725,13 +12725,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Gemeenschappelijke voor Maagden: Voor één maagd; of Gemeenschappelijke voor Heilige mannen en vrouwen: Voor hen die werken van barmhartigheid hebben verricht",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor maagden: Voor één maagd; of uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor hen die werken van barmhartigheid hebben verricht",
             "type": "fixed",
             "date": "2025-09-05T00:00:00+00:00",
             "year": 2025,
@@ -12787,12 +12787,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Gemeenschappelijke voor de H. Maagd Maria",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor de heilige Maagd Maria",
             "type": "mobile",
             "date": "2025-09-06T00:00:00+00:00",
             "year": 2025,
@@ -12944,13 +12944,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor één priester; of Gemeenschappelijke voor Heilige mannen en vrouwen: Voor hen die werken van barmhartigheid hebben verricht",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor één priester; of uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor hen die werken van barmhartigheid hebben verricht",
             "type": "fixed",
             "date": "2025-09-09T00:00:00+00:00",
             "year": 2025,
@@ -13066,7 +13066,7 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -13097,7 +13097,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -13195,7 +13195,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -13228,13 +13228,13 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Martyrs:For Several Martyrs",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Gemeenschappelijke voor Martelaren: Voor meer martelaren; of Gemeenschappelijke voor Herders: Voor een bisschop",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor martelaren: Voor meer martelaren; of uit de gemeenschappelijke teksten voor herders: Voor een bisschop",
             "type": "fixed",
             "date": "2025-09-16T00:00:00+00:00",
             "year": 2025,
@@ -13290,13 +13290,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor een bisschop; of Gemeenschappelijke voor Kerkleraren",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor een bisschop; of uit de gemeenschappelijke teksten voor kerkleraren",
             "type": "fixed",
             "date": "2025-09-17T00:00:00+00:00",
             "year": 2025,
@@ -13322,13 +13322,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Virgins:For One Virgin",
                 "Doctors"
             ],
-            "common_lcl": "Gemeenschappelijke voor Maagden: Voor één maagd; of Gemeenschappelijke voor Kerkleraren",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor maagden: Voor één maagd; of uit de gemeenschappelijke teksten voor kerkleraren",
             "type": "fixed",
             "date": "2025-09-17T00:00:00+00:00",
             "year": 2025,
@@ -13416,13 +13416,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Gemeenschappelijke voor Martelaren: Voor een martelaar; of Gemeenschappelijke voor Herders: Voor een bisschop",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor martelaren: Voor een martelaar; of uit de gemeenschappelijke teksten voor herders: Voor een bisschop",
             "type": "fixed",
             "date": "2025-09-19T00:00:00+00:00",
             "year": 2025,
@@ -13448,7 +13448,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -13574,13 +13574,13 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor één priester; of Gemeenschappelijke voor Heilige mannen en vrouwen: Voor kloosterlingen",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor één priester; of uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor kloosterlingen",
             "type": "fixed",
             "date": "2025-09-23T00:00:00+00:00",
             "year": 2025,
@@ -13696,12 +13696,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "Gemeenschappelijke voor Martelaren: Voor meer martelaren",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor martelaren: Voor meer martelaren",
             "type": "fixed",
             "date": "2025-09-26T00:00:00+00:00",
             "year": 2025,
@@ -13727,7 +13727,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -13854,7 +13854,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -13885,7 +13885,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -13916,7 +13916,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -13977,7 +13977,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -14103,13 +14103,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For a Monk"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor één priester; of Gemeenschappelijke voor Heilige mannen en vrouwen: Voor een monnik",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor één priester; of uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor een monnik",
             "type": "fixed",
             "date": "2025-10-06T00:00:00+00:00",
             "year": 2025,
@@ -14135,7 +14135,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -14226,12 +14226,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Martyrs:For Several Martyrs"
             ],
-            "common_lcl": "Gemeenschappelijke voor Martelaren: Voor meer martelaren",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor martelaren: Voor meer martelaren",
             "type": "fixed",
             "date": "2025-10-09T00:00:00+00:00",
             "year": 2025,
@@ -14257,13 +14257,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For Missionaries",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor missionarissen; of Gemeenschappelijke voor Heilige mannen en vrouwen: Voor hen die werken van barmhartigheid hebben verricht",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor missionarissen; of uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor hen die werken van barmhartigheid hebben verricht",
             "type": "fixed",
             "date": "2025-10-09T00:00:00+00:00",
             "year": 2025,
@@ -14349,12 +14349,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor een Paus",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor een Paus",
             "type": "fixed",
             "date": "2025-10-11T00:00:00+00:00",
             "year": 2025,
@@ -14380,12 +14380,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Gemeenschappelijke voor de H. Maagd Maria",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor de heilige Maagd Maria",
             "type": "mobile",
             "date": "2025-10-11T00:00:00+00:00",
             "year": 2025,
@@ -14538,13 +14538,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Martyrs:For One Martyr",
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Gemeenschappelijke voor Martelaren: Voor een martelaar; of Gemeenschappelijke voor Herders: Voor een Paus",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor martelaren: Voor een martelaar; of uit de gemeenschappelijke teksten voor herders: Voor een Paus",
             "type": "fixed",
             "date": "2025-10-14T00:00:00+00:00",
             "year": 2025,
@@ -14570,7 +14570,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -14631,13 +14631,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Holy Men and Women:For Religious",
                 "Holy Men and Women:For Holy Women"
             ],
-            "common_lcl": "Gemeenschappelijke voor Heilige mannen en vrouwen: Voor kloosterlingen; of Gemeenschappelijke voor Heilige mannen en vrouwen: Voor heilige vrouwen",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor kloosterlingen; of uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor heilige vrouwen",
             "type": "fixed",
             "date": "2025-10-16T00:00:00+00:00",
             "year": 2025,
@@ -14663,12 +14663,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Gemeenschappelijke voor Maagden: Voor één maagd",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor maagden: Voor één maagd",
             "type": "fixed",
             "date": "2025-10-16T00:00:00+00:00",
             "year": 2025,
@@ -14696,7 +14696,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -14913,12 +14913,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor een Paus",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor een Paus",
             "type": "fixed",
             "date": "2025-10-22T00:00:00+00:00",
             "year": 2025,
@@ -14974,13 +14974,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For Missionaries",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor missionarissen; of Gemeenschappelijke voor Heilige mannen en vrouwen: Voor kloosterlingen",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor missionarissen; of uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor kloosterlingen",
             "type": "fixed",
             "date": "2025-10-23T00:00:00+00:00",
             "year": 2025,
@@ -15036,13 +15036,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For a Bishop",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor een bisschop; of Gemeenschappelijke voor Herders: Voor missionarissen",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor een bisschop; of uit de gemeenschappelijke teksten voor herders: Voor missionarissen",
             "type": "fixed",
             "date": "2025-10-24T00:00:00+00:00",
             "year": 2025,
@@ -15068,7 +15068,7 @@
             ],
             "grade": 6,
             "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
+            "grade_abbr": "H",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -15132,12 +15132,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Gemeenschappelijke voor de H. Maagd Maria",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor de heilige Maagd Maria",
             "type": "mobile",
             "date": "2025-10-25T00:00:00+00:00",
             "year": 2025,
@@ -15163,7 +15163,7 @@
             ],
             "grade": 6,
             "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
+            "grade_abbr": "H",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -15414,7 +15414,7 @@
             ],
             "grade": 6,
             "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
+            "grade_abbr": "H",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -15448,7 +15448,7 @@
             ],
             "grade": 6,
             "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
+            "grade_abbr": "H",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -15483,7 +15483,7 @@
             ],
             "grade": 6,
             "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
+            "grade_abbr": "H",
             "grade_display": "",
             "common": [
                 "Proper"
@@ -15546,12 +15546,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Gemeenschappelijke voor Heilige mannen en vrouwen: Voor kloosterlingen",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor kloosterlingen",
             "type": "fixed",
             "date": "2025-11-03T00:00:00+00:00",
             "year": 2025,
@@ -15577,12 +15577,12 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor een bisschop",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor een bisschop",
             "type": "fixed",
             "date": "2025-11-04T00:00:00+00:00",
             "year": 2025,
@@ -15669,7 +15669,7 @@
             ],
             "grade": 6,
             "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
+            "grade_abbr": "H",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -15702,7 +15702,7 @@
             ],
             "grade": 6,
             "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
+            "grade_abbr": "H",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -15766,12 +15766,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Gemeenschappelijke voor de H. Maagd Maria",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor de heilige Maagd Maria",
             "type": "mobile",
             "date": "2025-11-08T00:00:00+00:00",
             "year": 2025,
@@ -15864,7 +15864,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -15895,7 +15895,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -15928,7 +15928,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -16049,13 +16049,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Gemeenschappelijke voor Herders: Voor een bisschop; of Gemeenschappelijke voor Kerkleraren",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor herders: Voor een bisschop; of uit de gemeenschappelijke teksten voor kerkleraren",
             "type": "fixed",
             "date": "2025-11-15T00:00:00+00:00",
             "year": 2025,
@@ -16081,12 +16081,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Gemeenschappelijke voor de H. Maagd Maria",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor de heilige Maagd Maria",
             "type": "mobile",
             "date": "2025-11-15T00:00:00+00:00",
             "year": 2025,
@@ -16177,12 +16177,12 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Gemeenschappelijke voor Heilige mannen en vrouwen: Voor hen die werken van barmhartigheid hebben verricht",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor heilige mannen en vrouwen: Voor hen die werken van barmhartigheid hebben verricht",
             "type": "fixed",
             "date": "2025-11-17T00:00:00+00:00",
             "year": 2025,
@@ -16238,7 +16238,7 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -16329,7 +16329,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -16362,13 +16362,13 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Gemeenschappelijke voor Martelaren: Voor een maagd-martelares; of Gemeenschappelijke voor Maagden: Voor één maagd",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor martelaren: Voor een maagd-martelares; of uit de gemeenschappelijke teksten voor maagden: Voor één maagd",
             "type": "fixed",
             "date": "2025-11-22T00:00:00+00:00",
             "year": 2025,
@@ -16394,7 +16394,7 @@
             ],
             "grade": 6,
             "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
+            "grade_abbr": "H",
             "grade_display": null,
             "common": [],
             "common_lcl": "",
@@ -16426,7 +16426,7 @@
             ],
             "grade": 6,
             "grade_lcl": "HOOGFEEST",
-            "grade_abbr": "S",
+            "grade_abbr": "H",
             "grade_display": null,
             "common": [],
             "common_lcl": "",
@@ -16459,7 +16459,7 @@
             ],
             "grade": 3,
             "grade_lcl": "Gedachtenis",
-            "grade_abbr": "M",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -16522,13 +16522,13 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Gemeenschappelijke voor Martelaren: Voor een maagd-martelares; of Gemeenschappelijke voor Maagden: Voor één maagd",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor martelaren: Voor een maagd-martelares; of uit de gemeenschappelijke teksten voor maagden: Voor één maagd",
             "type": "fixed",
             "date": "2025-11-25T00:00:00+00:00",
             "year": 2025,
@@ -16674,12 +16674,12 @@
             ],
             "grade": 2,
             "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "m",
+            "grade_abbr": "g",
             "grade_display": null,
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Gemeenschappelijke voor de H. Maagd Maria",
+            "common_lcl": "Uit de gemeenschappelijke teksten voor de heilige Maagd Maria",
             "type": "mobile",
             "date": "2025-11-29T00:00:00+00:00",
             "year": 2025,
