@@ -18530,6 +18530,7 @@
         "De graad van de viering 'StPeterCanisius' is veranderd naar 'Gedachtenis' in de nationale kalender 'NL' sinds het jaar 1979 (source unknown #handleNationalCalendarEvents), maar kon niet worden toegepast op het jaar 2025 omdat de viering niet werd gevonden.",
         "De FEEST 'H. Lidwina, maagd' is toegevoegd op 4 juni vanaf 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent), van toepassing in het jaar 2025.",
         "De FEEST 'HH. Martelaren van Gorcum' is toegevoegd op 9 juli vanaf 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent), van toepassing in het jaar 2025.",
+        "De Gedachtenis 'Z. Titus Brandsma, priester en martelaar' is niet toegevoegd aan de kalender op 27 juli omdat het conflicteert met een bestaand liturgisch evenement in het jaar 2025.",
         "De HOOGFEEST 'Verjaardag van de Wijding van alle kerken waarvan de wijdingsdatum niet bekend is' is toegevoegd op 25 oktober vanaf 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent), van toepassing in het jaar 2025.",
         "De FEEST 'Alle HH. Verkondigers van het geloof in onze streken' is toegevoegd op 6 november vanaf 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent), van toepassing in het jaar 2025.",
         "De HOOGFEEST 'H. Willibrord, bisschop, verkondiger van ons geloof, patroon van de Nederlandse kerkprovincie' is toegevoegd op 7 november vanaf 1979 (unknown #createNewRegionalOrNationalLiturgicalEvent), van toepassing in het jaar 2025.",
@@ -18540,7 +18541,6 @@
         "De weekdag '<i>Zaterdag in de Achttiende week door het jaar</i>' wordt in het jaar 2025 vervangen door de FEEST '<i>H. Teresia Benedicta van het Kruis, maagd en martelares, patrones van Europa</i>'.",
         "De weekdag '<i>Donderdag in de Een­en­dertigste week door het jaar</i>' wordt in het jaar 2025 vervangen door de FEEST '<i>Alle HH. Verkondigers van het geloof in onze streken</i>'.",
         "De weekdag '<i>Vrijdag in de Een­en­dertigste week door het jaar</i>' wordt in het jaar 2025 vervangen door de HOOGFEEST '<i>H. Willibrord, bisschop, verkondiger van ons geloof, patroon van de Nederlandse kerkprovincie</i>'.",
-        "De Gedachtenis 'Z. Titus Brandsma, priester en martelaar' is niet toegevoegd aan de kalender op 27 juli omdat het conflicteert met een bestaand liturgisch evenement in het jaar 2025.",
         "bredad_nl: vrije gedachtenis '<i>H. Amandus, bisschop</i>', eigen aan de kalender van Breda en gewoonlijk gevierd op <b>6 februari</b>, vervalt in het jaar 2025; voorrang heeft Gedachtenis <i>HH. Paulus Miki en gezellen, martelaren</i>.",
         "De vrije gedachtenis '[ Breda ] H. Gertrudis, maagd' valt tussen 17 en 24 december, of tijdens het Octaaf van Kerstmis, of op de weekdagen van de veertigdagentijd in 2025, de rang is teruggebracht naar vrije gedachtenis.",
         "De weekdag '<i>Dinsdag in de Veertiende week door het jaar</i>' wordt in het jaar 2025 vervangen door de FEEST '<i>[ Breda ] HH. Maria Adolfina en.gezellinnen, maagden en martelaressen</i>'."
