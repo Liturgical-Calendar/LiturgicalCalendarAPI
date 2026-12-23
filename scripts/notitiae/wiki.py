@@ -123,76 +123,99 @@ def _index_table(rows: list[tuple[str, int]]) -> list[str]:
     return [fmt(*headers), f"| {'-' * widths[0]} | {'-' * widths[1]} |"] + [fmt(a, str(n)) for a, n in rows]
 
 
-def render_wiki(entries: list[dict], diocese_names: dict[str, str], country_names: dict[str, str]) -> dict[str, str]:
-    """Map each wiki file name to its Markdown."""
-    main = [e for e in entries if e["api"]["calendar_implemented"]]
-    rest = [e for e in entries if not e["api"]["calendar_implemented"]]
-    pages: dict[str, str] = {}
+def _page_code(file: str) -> str | None:
+    """The country code a country sub-page is named after; None for the religious and other pages."""
+    if file in (RELIGIOUS_PAGE, OTHER_PAGE):
+        return None
+    return file[len(PREFIX) + 1 : -len(".md")]
 
-    by_page: dict[str, list[dict]] = defaultdict(list)
-    for e in rest:
-        by_page[_sub_page(e)].append(e)
 
-    def title(file: str) -> str:
-        if file == RELIGIOUS_PAGE:
-            return "Religious institutes"
-        if file == OTHER_PAGE:
-            return "Acts that name no country"
-        code = file[len(PREFIX) + 1 : -len(".md")]
-        return country_names.get(code, code)
+def _page_title(file: str, country_names: dict[str, str]) -> str:
+    if file == RELIGIOUS_PAGE:
+        return "Religious institutes"
+    if file == OTHER_PAGE:
+        return "Acts that name no country"
+    code = _page_code(file) or ""
+    return country_names.get(code, code)
 
-    nations_in_api = {
-        e["target"]["nation"] for e in main if e["target"]["level"] == "national" and e["target"].get("nation")
-    }
 
-    def code(file: str) -> str | None:
-        if file in (RELIGIOUS_PAGE, OTHER_PAGE):
-            return None
-        return file[len(PREFIX) + 1 : -len(".md")]
+def _religious_sections(items: list[dict]) -> list[str]:
+    groups: dict[str, list[dict]] = defaultdict(list)
+    for e in items:
+        groups[e["target"].get("institute") or "Unnamed institute"].append(e)
+    return [s for name in sorted(groups) for s in _section(name, groups[name])]
 
-    for file, items in by_page.items():
-        intro = f"Acts whose calendar is not in the API yet. See [Decrees and responsa ad dubia]({PREFIX}) for the others."
-        if code(file) in nations_in_api:
-            intro = (
-                f"The national calendar of {title(file)} is in the API, and its acts are on "
-                f"[Decrees and responsa ad dubia]({PREFIX}). This page lists the acts for its dioceses and places whose "
-                "calendar is not in the API yet."
-            )
-        back = [intro, "", LEGEND, ""]
-        if code(file) is not None:
-            back += [DIOCESE_NOTE, ""]
-        if file == RELIGIOUS_PAGE:
-            groups: dict[str, list[dict]] = defaultdict(list)
-            for e in items:
-                groups[e["target"].get("institute") or "Unnamed institute"].append(e)
-            sections = [s for name in sorted(groups) for s in _section(name, groups[name])]
-        elif file == OTHER_PAGE:
-            sections = _section("Other acts", items)
-        else:
-            sections = _country_sections(items, diocese_names)
-        pages[file] = _page(title(file), back, sections)
 
+def _sub_page_markdown(
+    file: str, items: list[dict], nations_in_api: set[str], diocese_names: dict[str, str], country_names: dict[str, str]
+) -> str:
+    title = _page_title(file, country_names)
+    code = _page_code(file)
+    intro = f"Acts whose calendar is not in the API yet. See [Decrees and responsa ad dubia]({PREFIX}) for the others."
+    if code in nations_in_api:
+        intro = (
+            f"The national calendar of {title} is in the API, and its acts are on "
+            f"[Decrees and responsa ad dubia]({PREFIX}). This page lists the acts for its dioceses and places whose "
+            "calendar is not in the API yet."
+        )
+    back = [intro, "", LEGEND, ""]
+    if code is not None:
+        back += [DIOCESE_NOTE, ""]
+    if file == RELIGIOUS_PAGE:
+        sections = _religious_sections(items)
+    elif file == OTHER_PAGE:
+        sections = _section("Other acts", items)
+    else:
+        sections = _country_sections(items, diocese_names)
+    return _page(title, back, sections)
+
+
+def _sub_page_index(by_page: dict[str, list[dict]], nations_in_api: set[str], country_names: dict[str, str]) -> list[str]:
+    """The main page's table of sub-pages: countries by name, then religious institutes, then the other acts."""
+    countries = sorted(
+        (f for f in by_page if f not in (RELIGIOUS_PAGE, OTHER_PAGE)), key=lambda f: _page_title(f, country_names)
+    )
+    rows = []
+    for f in countries + [f for f in (RELIGIOUS_PAGE, OTHER_PAGE) if f in by_page]:
+        title = _page_title(f, country_names)
+        if _page_code(f) in nations_in_api:
+            title += ": dioceses and places"
+        rows.append((f"[{title}]({f[: -len('.md')]})", len(by_page[f])))
+    if not rows:
+        return []
+    return ["## Acts on calendars not yet in the API, by country", "", *_index_table(rows), ""]
+
+
+def _main_page_markdown(
+    entries: list[dict], in_api: list[dict], index: list[str], diocese_names: dict[str, str], country_names: dict[str, str]
+) -> str:
     counts = Counter(mark(e) for e in entries)
     totals = f"Followed: {counts['✅']} · still to consider: {counts['⬜']} · calendar not in the API yet: {counts['➖']}."
-    groups_main: dict[tuple[str, str], list[dict]] = defaultdict(list)
-    for e in main:
-        groups_main[_main_heading(e, diocese_names, country_names)].append(e)
-    sections = []
-    for (_, name), items in sorted(groups_main.items(), key=lambda kv: (LEVEL_ORDER[kv[0][0]], kv[0][1])):
+    groups: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    for e in in_api:
+        groups[_main_heading(e, diocese_names, country_names)].append(e)
+    sections: list[str] = []
+    for (_, name), items in sorted(groups.items(), key=lambda kv: (LEVEL_ORDER[kv[0][0]], kv[0][1])):
         sections += _section(name, items)
+    return _page("Decrees and responsa ad dubia", [MAIN_INTRO, "", LEGEND, "", totals, ""], sections + index)
 
-    countries = sorted((f for f in by_page if f not in (RELIGIOUS_PAGE, OTHER_PAGE)), key=title)
-    ordered = countries + [f for f in (RELIGIOUS_PAGE, OTHER_PAGE) if f in by_page]
-    def label(f: str) -> str:
-        if code(f) in nations_in_api:
-            return f"[{title(f)}: dioceses and places]({f[: -len('.md')]})"
-        return f"[{title(f)}]({f[: -len('.md')]})"
 
-    rows = [(label(f), len(by_page[f])) for f in ordered]
-    if rows:
-        sections += ["## Acts on calendars not yet in the API, by country", "", *_index_table(rows), ""]
-
-    pages[MAIN_PAGE] = _page("Decrees and responsa ad dubia", [MAIN_INTRO, "", LEGEND, "", totals, ""], sections)
+def render_wiki(entries: list[dict], diocese_names: dict[str, str], country_names: dict[str, str]) -> dict[str, str]:
+    """Map each wiki file name to its Markdown."""
+    in_api = [e for e in entries if e["api"]["calendar_implemented"]]
+    by_page: dict[str, list[dict]] = defaultdict(list)
+    for e in entries:
+        if not e["api"]["calendar_implemented"]:
+            by_page[_sub_page(e)].append(e)
+    nations_in_api = {
+        e["target"]["nation"] for e in in_api if e["target"]["level"] == "national" and e["target"].get("nation")
+    }
+    pages = {
+        file: _sub_page_markdown(file, items, nations_in_api, diocese_names, country_names)
+        for file, items in by_page.items()
+    }
+    index = _sub_page_index(by_page, nations_in_api, country_names)
+    pages[MAIN_PAGE] = _main_page_markdown(entries, in_api, index, diocese_names, country_names)
     return pages
 
 
