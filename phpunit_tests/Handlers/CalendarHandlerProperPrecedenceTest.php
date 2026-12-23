@@ -183,47 +183,7 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             'liturgical_event' => ['event_key' => 'StCamillusDeLellis', 'day' => 9, 'month' => 7],
             'metadata'         => ['action' => 'moveEvent', 'since_year' => 2048, 'until_year' => 2049, 'missal' => 'NL_1978', 'reason' => 'test'],
         ];
-        // In 2049 a Feast refused on Tuesday 20 July beside a Solemnity, where an obligatory memorial also is until the day
-        // is settled, and a later row that lowers only the memorial, which never kept the Feast off its day (#1202)
-        // and in 2050 the same Feast with a later row that gives the Solemnity the grade it already has
-        foreach ([2049 => ['TestMemorialM' => LitGrade::MEMORIAL, 'TestSolemnityN' => LitGrade::SOLEMNITY, 'TestFeastO' => LitGrade::FEAST], 2050 => ['TestSolemnityN' => LitGrade::SOLEMNITY, 'TestFeastO' => LitGrade::FEAST]] as $year => $rows) {
-            foreach ($rows as $eventKey => $grade) {
-                $calendar['litcal'][] = [
-                    'liturgical_event' => ['event_key' => $eventKey, 'color' => ['white'], 'grade' => $grade->value, 'day' => 20, 'month' => 7, 'common' => ['Proper']],
-                    'metadata'         => ['action' => 'createNew', 'since_year' => $year, 'until_year' => $year + 1],
-                ];
-            }
-        }
-        // In 2051 a Solemnity kept only where it applies, which takes no part in precedence, is lowered by a later row,
-        // and in 2052 the refused Feast is created again on Wednesday 24 July, then a later row makes the Solemnity a patron with the
-        // grade it already has
-        foreach ([2051 => ['TestSolemnityN' => false, 'TestSolemnityX' => true, 'TestFeastO' => false], 2052 => ['TestSolemnityN' => false, 'TestFeastO' => false]] as $year => $rows) {
-            foreach ($rows as $eventKey => $onlyWhereApplicable) {
-                $grade = $eventKey === 'TestFeastO' ? LitGrade::FEAST : LitGrade::SOLEMNITY;
-                $event = ['event_key' => $eventKey, 'color' => ['white'], 'grade' => $grade->value, 'day' => 20, 'month' => 7, 'common' => ['Proper']];
-                if ($onlyWhereApplicable) {
-                    $event['only_where_applicable'] = true;
-                }
-                $calendar['litcal'][] = [
-                    'liturgical_event' => $event,
-                    'metadata'         => ['action' => 'createNew', 'since_year' => $year, 'until_year' => $year + 1],
-                ];
-            }
-        }
-        $calendar['litcal'][] = [
-            'liturgical_event' => ['event_key' => 'TestFeastO', 'color' => ['white'], 'grade' => LitGrade::FEAST->value, 'day' => 24, 'month' => 7, 'common' => ['Proper']],
-            'metadata'         => ['action' => 'createNew', 'since_year' => 2052, 'until_year' => 2053],
-        ];
-        $calendar['litcal'][] = [
-            'liturgical_event' => ['event_key' => 'TestSolemnityN', 'grade' => LitGrade::SOLEMNITY->value],
-            'metadata'         => ['action' => 'makePatron', 'since_year' => 2052, 'until_year' => 2053],
-        ];
-        foreach ([2049 => ['TestMemorialM', LitGrade::MEMORIAL_OPT], 2050 => ['TestSolemnityN', LitGrade::SOLEMNITY], 2051 => ['TestSolemnityX', LitGrade::MEMORIAL_OPT]] as $year => [$eventKey, $grade]) {
-            $calendar['litcal'][] = [
-                'liturgical_event' => ['event_key' => $eventKey, 'grade' => $grade->value],
-                'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => $year, 'until_year' => $year + 1],
-            ];
-        }
+        array_push($calendar['litcal'], ...self::rowsThatDoNotUnblockFixture());
         // From 2031 St Francis Xavier (3 December, in Advent) and St John (27 December, in the Octave of Christmas) are
         // national Solemnities on 29 June too, and so cannot be added either (#1199)
         // and from 2030 Sts Basil and Gregory (2 January, a weekday of Christmas time) are as well
@@ -331,6 +291,49 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             $lectionary += [$eventKey => $readings];
         }
         file_put_contents($lectionaryFile, json_encode($lectionary, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
+    }
+
+    /**
+     * Rows for 2049–2054, each year a Feast refused on 20 July (a weekday) beside a Solemnity, then later rows that do not
+     * unblock it, or no longer need to (#1202):
+     * - 2049: an obligatory memorial on the same day until it is settled, then a row that lowers only the memorial;
+     * - 2050: a row that gives the Solemnity the grade it already has;
+     * - 2051: a Solemnity kept only where it applies, which takes no part in precedence, then a row that lowers it;
+     * - 2052: the Feast created again on Wednesday 24 July, then a row that makes the Solemnity a patron at its own grade;
+     * - 2054: a row that lowers the Solemnity to a memorial, then one that lowers it again.
+     *
+     * @return list<array<string,array<string,mixed>>>
+     */
+    private static function rowsThatDoNotUnblockFixture(): array
+    {
+        $create  = static function (int $year, string $eventKey, LitGrade $grade, int $day = 20, bool $onlyWhereApplicable = false): array {
+            $event = ['event_key' => $eventKey, 'color' => ['white'], 'grade' => $grade->value, 'day' => $day, 'month' => 7, 'common' => ['Proper']];
+            if ($onlyWhereApplicable) {
+                $event['only_where_applicable'] = true;
+            }
+            return ['liturgical_event' => $event, 'metadata' => ['action' => 'createNew', 'since_year' => $year, 'until_year' => $year + 1]];
+        };
+        $grade   = static fn (int $year, string $eventKey, LitGrade $grade, string $action = 'setProperty'): array => [
+            'liturgical_event' => ['event_key' => $eventKey, 'grade' => $grade->value],
+            'metadata'         => ['action' => $action, 'since_year' => $year, 'until_year' => $year + 1] + ( $action === 'setProperty' ? ['property' => 'grade'] : [] ),
+        ];
+        $refused = static fn (int $year): array => [$create($year, 'TestSolemnityN', LitGrade::SOLEMNITY), $create($year, 'TestFeastO', LitGrade::FEAST)];
+        return [
+            $create(2049, 'TestMemorialM', LitGrade::MEMORIAL),
+            ...$refused(2049),
+            $grade(2049, 'TestMemorialM', LitGrade::MEMORIAL_OPT),
+            ...$refused(2050),
+            $grade(2050, 'TestSolemnityN', LitGrade::SOLEMNITY),
+            $create(2051, 'TestSolemnityX', LitGrade::SOLEMNITY, 20, true),
+            ...$refused(2051),
+            $grade(2051, 'TestSolemnityX', LitGrade::MEMORIAL_OPT),
+            ...$refused(2052),
+            $create(2052, 'TestFeastO', LitGrade::FEAST, 24),
+            $grade(2052, 'TestSolemnityN', LitGrade::SOLEMNITY, 'makePatron'),
+            ...$refused(2054),
+            $grade(2054, 'TestSolemnityN', LitGrade::MEMORIAL),
+            $grade(2054, 'TestSolemnityN', LitGrade::MEMORIAL_OPT),
+        ];
     }
 
     public static function tearDownAfterClass(): void
@@ -492,6 +495,17 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         self::assertIsInt($refusal, implode(' | ', $messages));
         self::assertIsInt($later, implode(' | ', $messages));
         self::assertLessThan($later, $refusal, 'The Feast is refused before the later row: ' . implode(' | ', $messages));
+    }
+
+    public function testARowOnABlockerAlreadyLoweredDoesNotDelayARefusedRow(): void
+    {
+        $messages = array_values($this->calendar('NL', 2054)['messages']);
+        $added    = array_find_key($messages, static fn (string $m): bool => str_contains($m, "'Testfeest O'"));
+        $rows     = array_keys(array_filter($messages, static fn (string $m): bool => str_contains($m, "'Testhoogfeest N'") && str_contains($m, "'NL'")));
+        self::assertIsInt($added, implode(' | ', $messages));
+        self::assertCount(2, $rows, implode(' | ', $messages));
+        self::assertGreaterThan($rows[0], $added, implode(' | ', $messages));
+        self::assertLessThan($rows[1], $added, 'The Feast is added before the second row: ' . implode(' | ', $messages));
     }
 
     public function testAPatronRowAtTheSameGradeDoesNotUndoALaterCreation(): void

@@ -5454,9 +5454,12 @@ final class CalendarHandler extends AbstractHandler
 
         $unblockingIndex = null;
         $rowCount        = count($this->layerRows);
-        for ($index = $this->layerRowIndex + 1; $index < $rowCount; $index++) {
-            if ($this->unblocksRefusedRow($this->layerRows[$index], $blockingKeys, $impedingGrade, $liturgicalEvent->date)) {
+        // Each blocker counts once: a row on a celebration already lowered or moved away does not delay the row again
+        for ($index = $this->layerRowIndex + 1; $index < $rowCount && $blockingKeys !== []; $index++) {
+            $laterRow = $this->layerRows[$index];
+            if ($this->unblocksRefusedRow($laterRow, $blockingKeys, $impedingGrade, $liturgicalEvent->date)) {
                 $unblockingIndex = $index;
+                $blockingKeys    = array_values(array_diff($blockingKeys, [$laterRow->liturgical_event->event_key]));
             }
         }
         if (null === $unblockingIndex) {
