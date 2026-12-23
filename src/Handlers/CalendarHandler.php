@@ -246,16 +246,22 @@ final class CalendarHandler extends AbstractHandler
     private array $properOrigins = [];
 
     /**
-     * While the rows of the wider regions and of the nation are applied, the `createNew` rows refused for what the
-     * calendar has on their day, in order; null outside those rows. A later row may still lower or move what refused
-     * them, so each is tried again once all the rows are applied, and only then reported (#1202). They are keyed by the
-     * celebration. A later row that creates, makes patron or moves the same celebration takes the place of the one held;
-     * a later row that sets one of its properties, or that moves another celebration to the day the held one still has,
-     * waits behind it and is applied right after it is tried again, as the rows are written.
+     * While the rows of one wider region or of the nation are applied, those rows in order and the position of the one
+     * being applied; null otherwise. A `createNew` row refused for a celebration that a later row of the same layer
+     * lowers, moves or makes patron is applied again right after the last such row, instead of being refused (#1202).
      *
-     * @var ?array<string,array{row:LitCalItem,after:list<LitCalItem>}>
+     * @var ?list<LitCalItem>
      */
-    private ?array $heldRows = null;
+    private ?array $layerRows = null;
+
+    private int $layerRowIndex = 0;
+
+    /**
+     * The refused `createNew` rows to apply again right after a later row of the layer, by that row's position.
+     *
+     * @var array<int,list<LitCalItem>>
+     */
+    private array $postponedRows = [];
 
     /**
      * The messages about one day, in any layer, by their index in the messages: the day, and for a message that says a
@@ -5151,7 +5157,7 @@ final class CalendarHandler extends AbstractHandler
     {
         /** @var LitCalItemCreateNewFixed|LitCalItemCreateNewMobile|LitCalItemMakePatron $liturgicalEvent */
         $liturgicalEvent = $litEvent->liturgical_event;
-        // What the row says before it is held, such as a conditional move, is said again when it is tried again
+        // What the row says before it is postponed, such as a conditional move, is said again when it is applied again
         $messageMark = count($this->Messages);
 
         // The celebration is proper to the layer whether or not it is added; the day it may already have is touched too
@@ -5198,7 +5204,7 @@ final class CalendarHandler extends AbstractHandler
             if (false === $doesNotCoincide && $liturgicalEvent->grade === LitGrade::SOLEMNITY) {
                 // A Solemnity that meets a Sunday or a Solemnity is either transferred to a free day, or not added
                 if (false === $this->transferProperSolemnityFromASunday($liturgicalEvent)) {
-                    if ($this->holdRefusedRow($litEvent, $messageMark)) {
+                    if ($this->postponeRefusedRow($litEvent, $messageMark)) {
                         return;
                     }
                     $this->reportImpededProperSolemnity($liturgicalEvent);
@@ -5222,7 +5228,7 @@ final class CalendarHandler extends AbstractHandler
             } else {
                 $grade = $liturgicalEvent->grade;
                 // Two coinciding memorials are both kept: only a Feast that meets another one is refused
-                if ($grade !== LitGrade::MEMORIAL && $this->holdRefusedRow($litEvent, $messageMark)) {
+                if ($grade !== LitGrade::MEMORIAL && $this->postponeRefusedRow($litEvent, $messageMark)) {
                     return;
                 }
                 $this->handleLiturgicalEventCreationWithCoincidence($liturgicalEvent);
@@ -5271,7 +5277,7 @@ final class CalendarHandler extends AbstractHandler
             // Once the liturgical event has been created, a memorial that falls on a privileged weekday is reduced to a commemoration
             $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($liturgicalEvent->event_key);
         } else {
-            if ($this->holdRefusedRow($litEvent, $messageMark)) {
+            if ($this->postponeRefusedRow($litEvent, $messageMark)) {
                 return;
             }
             $this->reportLiturgicalEventNotAdded($liturgicalEvent, $dateStr);
@@ -5382,23 +5388,46 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
-     * Holds a refused `createNew` row while the rows of the wider regions and of the nation are applied
-     * ({@see self::$heldRows}).
+     * Postpones a refused `createNew` row when a later row of the same layer lowers, moves or makes patron a celebration
+     * on the day the row asks for: the row is applied again right after the last of those rows ({@see self::$layerRows}).
+     * The messages the row added since it began to be applied are taken back, since it says them again then.
      *
      * @param LitCalItem $litEvent the row
-     * @param int $messageMark the number of messages before the row was applied: those it added since are taken back
-     * @return bool true if the row is held, to be tried again; false if it is refused now
+     * @param int $messageMark the number of messages before the row was applied
+     * @return bool true if the row is postponed; false if it is refused now
      */
-    private function holdRefusedRow(LitCalItem $litEvent, int $messageMark): bool
+    private function postponeRefusedRow(LitCalItem $litEvent, int $messageMark): bool
     {
-        if (null === $this->heldRows) {
+        if (null === $this->layerRows) {
             return false;
         }
         /** @var LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent */
-        $liturgicalEvent                             = $litEvent->liturgical_event;
-        $this->heldRows[$liturgicalEvent->event_key] = ['row' => $litEvent, 'after' => []];
-        $this->Messages                              = array_slice($this->Messages, 0, $messageMark);
-        $this->datedMessages                         = array_filter(
+        $liturgicalEvent = $litEvent->liturgical_event;
+        $blockingKeys    = array_diff(array_keys($this->Cal->getCalEventsFromDate($liturgicalEvent->date)), [$liturgicalEvent->event_key]);
+        if ($blockingKeys === []) {
+            return false;
+        }
+
+        $unblockingIndex = null;
+        $rowCount        = count($this->layerRows);
+        for ($index = $this->layerRowIndex + 1; $index < $rowCount; $index++) {
+            $laterRow = $this->layerRows[$index];
+            /** @var LitCalItemCreateNewMetadata|LitCalItemMakePatronMetadata|LitCalItemSetPropertyGradeMetadata|LitCalItemSetPropertyNameMetadata|LitCalItemMoveEventMetadata $laterMetadata */
+            $laterMetadata = $laterRow->metadata;
+            $changesGrade  = $laterMetadata instanceof LitCalItemSetPropertyGradeMetadata
+                || $laterMetadata->action === CalEventAction::MoveEvent
+                || $laterMetadata->action === CalEventAction::MakePatron;
+            if ($changesGrade && in_array($laterRow->liturgical_event->event_key, $blockingKeys, true)) {
+                $unblockingIndex = $index;
+            }
+        }
+        if (null === $unblockingIndex) {
+            return false;
+        }
+
+        $this->postponedRows[$unblockingIndex][] = $litEvent;
+        $this->Messages                          = array_slice($this->Messages, 0, $messageMark);
+        $this->datedMessages                     = array_filter(
             $this->datedMessages,
             static fn (int $index): bool => $index < $messageMark,
             ARRAY_FILTER_USE_KEY
@@ -5465,28 +5494,39 @@ final class CalendarHandler extends AbstractHandler
      */
     private function handleNationalCalendarEvents(LitCalItemCollection $litItemCollection): void
     {
+        $rows = [];
         foreach ($litItemCollection as $litEventItem) {
-            if ($this->CalendarParams->Year >= $litEventItem->metadata->since_year) {
-                // Until year is exclusive with this logic
-                if ($litEventItem->metadata->until_year !== null && $this->CalendarParams->Year >= $litEventItem->metadata->until_year) {
-                    continue;
-                }
-                $this->applyNationalRow($litEventItem);
+            // Until year is exclusive with this logic
+            if (
+                $this->CalendarParams->Year >= $litEventItem->metadata->since_year
+                && ( $litEventItem->metadata->until_year === null || $this->CalendarParams->Year < $litEventItem->metadata->until_year )
+            ) {
+                $rows[] = $litEventItem;
             }
         }
+
+        // A refused row that a later row unblocks is applied again right after it, and may be postponed again (#1202)
+        $this->layerRows     = $rows;
+        $this->postponedRows = [];
+        foreach ($rows as $index => $litEventItem) {
+            $this->layerRowIndex = $index;
+            $this->applyNationalRow($litEventItem);
+            while (( $this->postponedRows[$index] ?? [] ) !== []) {
+                $this->createNewRegionalOrNationalLiturgicalEvent(array_shift($this->postponedRows[$index]));
+            }
+        }
+        $this->layerRows     = null;
+        $this->postponedRows = [];
     }
 
     /**
-     * Applies one row of a wider region or of the nation, unless it waits behind a held row ({@see self::$heldRows}).
+     * Applies one row of a wider region or of the nation.
      *
      * @param LitCalItem $litEventItem the row
      * @return void
      */
     private function applyNationalRow(LitCalItem $litEventItem): void
     {
-        if (null !== $this->heldRows && $this->waitsBehindAHeldRow($litEventItem)) {
-            return;
-        }
         /** @var LitCalItemCreateNewMetadata|LitCalItemMakePatronMetadata|LitCalItemSetPropertyGradeMetadata|LitCalItemSetPropertyNameMetadata|LitCalItemMoveEventMetadata $litEventItemMetadata */
         $litEventItemMetadata = $litEventItem->metadata;
         switch ($litEventItemMetadata->action) {
@@ -5505,53 +5545,6 @@ final class CalendarHandler extends AbstractHandler
         }
     }
 
-    /**
-     * Whether a row waits behind a held row, to be applied right after the held row is tried again: a row that sets a
-     * property of the held celebration, or that moves another celebration to the day the held one still has. A row that
-     * creates, makes patron or moves the held celebration itself takes the place of the held row, and the rows waiting
-     * behind it are applied first (#1202).
-     *
-     * @param LitCalItem $litEventItem the row
-     * @return bool true if the row waits
-     */
-    private function waitsBehindAHeldRow(LitCalItem $litEventItem): bool
-    {
-        if (null === $this->heldRows) {
-            return false;
-        }
-        /** @var LitCalItemCreateNewMetadata|LitCalItemMakePatronMetadata|LitCalItemSetPropertyGradeMetadata|LitCalItemSetPropertyNameMetadata|LitCalItemMoveEventMetadata $metadata */
-        $metadata = $litEventItem->metadata;
-        $eventKey = $litEventItem->liturgical_event->event_key;
-        $action   = $metadata->action;
-
-        if (isset($this->heldRows[$eventKey])) {
-            if ($action === CalEventAction::SetProperty) {
-                $this->heldRows[$eventKey]['after'][] = $litEventItem;
-                return true;
-            }
-            $waiting = $this->heldRows[$eventKey]['after'];
-            unset($this->heldRows[$eventKey]);
-            foreach ($waiting as $waitingRow) {
-                $this->applyNationalRow($waitingRow);
-            }
-            return false;
-        }
-
-        if ($action === CalEventAction::MoveEvent) {
-            /** @var LitCalItemMoveEvent $moved */
-            $moved   = $litEventItem->liturgical_event;
-            $newDate = DateTime::fromFormat($moved->day . '-' . $moved->month . '-' . $this->CalendarParams->Year);
-            foreach (array_keys($this->heldRows) as $heldKey) {
-                $heldEvent = $this->Cal->getLiturgicalEvent($heldKey);
-                if (null !== $heldEvent && $heldEvent->date->format('Y-m-d') === $newDate->format('Y-m-d')) {
-                    $this->heldRows[$heldKey]['after'][] = $litEventItem;
-                    return true;
-                }
-            }
-        }
-
-        return false;
-    }
 
     /**
      * Applies a wider region or national `makePatron` row: the celebration takes the patron's grade and name where it
@@ -5820,7 +5813,6 @@ final class CalendarHandler extends AbstractHandler
 
         // Apply each wider region's layer in the nation's declared order, most general first, so a more specific
         // region acts after a more general one and the nation, below, after all of them (#1005).
-        $this->heldRows = [];
         foreach ($this->WiderRegionLayers as $layer) {
             $this->handleNationalCalendarEvents($layer->data->litcal);
         }
@@ -5830,39 +5822,11 @@ final class CalendarHandler extends AbstractHandler
             $this->handleNationalCalendarEvents($this->NationalData->litcal);
         }
 
-        $heldRows       = $this->heldRows ?? [];
-        $this->heldRows = null;
-
-        // The day a held row's celebration has now is settled only once the row is tried again, which moves it or leaves
-        // it out: settled first, that day would lose for good the memorials the celebration suppressed there
-        foreach (array_keys($heldRows) as $heldKey) {
-            $heldEvent = $this->Cal->getLiturgicalEvent($heldKey);
-            if (null !== $heldEvent) {
-                unset($this->touchedDays[$heldEvent->date->format('Y-m-d')]);
-            }
-        }
-
         // Once every row is applied, each day they touched follows the Table of Liturgical Days (#1155, #1168, #1174), a
         // privileged weekday that a row gave back taking precedence over the memorials on it
         $this->restorePrivilegedWeekdays();
         $this->settleTouchedDays();
         $this->recalculateWeekdaysAfterSettling();
-
-        // A row refused for what an earlier row made of its day is judged again against what all the rows made of it, a
-        // memorial of Lent already reduced to a commemoration, and the days it touches are settled in turn (#1202)
-        if ($heldRows !== []) {
-            $this->touchedDays = [];
-            foreach ($heldRows as $heldRow) {
-                $this->createNewRegionalOrNationalLiturgicalEvent($heldRow['row']);
-                foreach ($heldRow['after'] as $waitingRow) {
-                    $this->applyNationalRow($waitingRow);
-                }
-            }
-            // A held row left out in the end may empty a privileged day only now (#1199)
-            $this->restorePrivilegedWeekdays();
-            $this->settleTouchedDays();
-            $this->recalculateWeekdaysAfterSettling();
-        }
     }
 
     /**

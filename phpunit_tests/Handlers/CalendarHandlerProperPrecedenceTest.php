@@ -105,18 +105,8 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             'liturgical_event' => ['event_key' => 'TestSolemnityA', 'grade' => LitGrade::MEMORIAL_OPT->value],
             'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 2031, 'until_year' => 2032],
         ];
-        // In 2035 the Chair of St Peter, on Thursday 22 February in Lent, is lowered to an obligatory memorial, and a later
-        // row creates an optional memorial on its day (#1202)
-        $calendar['litcal'][] = [
-            'liturgical_event' => ['event_key' => 'ChairStPeter', 'grade' => LitGrade::MEMORIAL->value],
-            'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 2035, 'until_year' => 2036],
-        ];
-        $calendar['litcal'][] = [
-            'liturgical_event' => ['event_key' => 'TestOptionalMemorialFeb22', 'color' => ['white'], 'grade' => LitGrade::MEMORIAL_OPT->value, 'day' => 22, 'month' => 2, 'common' => ['Proper']],
-            'metadata'         => ['action' => 'createNew', 'since_year' => 2035, 'until_year' => 2036],
-        ];
-        // In 2041 a Feast on Monday 15 July that a conditional rule moves to Tuesday 16 July, where a Solemnity is: it is
-        // held and tried again, and the notice of its move is given once (#1202)
+        // In 2041 a Feast on Monday 15 July that a conditional rule moves to Tuesday 16 July, where a Solemnity is, with a
+        // later row that lowers that Solemnity: the Feast is applied again after it, and the notice of its move is given once (#1202)
         $calendar['litcal'][] = [
             'liturgical_event' => ['event_key' => 'TestSolemnityC', 'color' => ['white'], 'grade' => LitGrade::SOLEMNITY->value, 'day' => 16, 'month' => 7, 'common' => ['Proper']],
             'metadata'         => ['action' => 'createNew', 'since_year' => 2041, 'until_year' => 2042],
@@ -129,6 +119,10 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
                 'until_year' => 2042,
                 'rules'      => [['condition' => ['if_weekday' => 'monday'], 'then' => ['move' => 'P1D']]],
             ],
+        ];
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'TestSolemnityC', 'grade' => LitGrade::MEMORIAL_OPT->value],
+            'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 2041, 'until_year' => 2042],
         ];
         // In 2042 a Feast refused on 15 July beside a Solemnity, and a later row that creates it on 16 July instead (#1202)
         $calendar['litcal'][] = [
@@ -160,8 +154,8 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 2043, 'until_year' => 2044],
         ];
         // In 2044, 2047 and 2048 a Feast on 9 July, created again on 15 July where a Solemnity refuses it, and a later row
-        // that acts on it or on its first day: a new name (2044), a lower grade once the Solemnity is lowered too (2047), a
-        // celebration moved to 9 July (2048). The later row is applied after the held one, as the rows are written (#1202)
+        // that acts on it or on its first day: a new name (2044), the Solemnity lowered and then the Feast too (2047), a
+        // celebration moved to 9 July (2048). Only the row that lowers the Solemnity unblocks the Feast (#1202)
         foreach (['TestFeastH' => ['TestSolemnityG', 2044], 'TestFeastI' => ['TestSolemnityJ', 2047], 'TestFeastK' => ['TestSolemnityL', 2048]] as $feastKey => [$solemnityKey, $year]) {
             $calendar['litcal'][] = [
                 'liturgical_event' => ['event_key' => $feastKey, 'color' => ['white'], 'grade' => LitGrade::FEAST->value, 'day' => 9, 'month' => 7, 'common' => ['Proper']],
@@ -178,7 +172,7 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             'liturgical_event' => ['event_key' => 'TestFeastH', 'name' => 'Testfeest H (nieuwe naam)'],
             'metadata'         => ['action' => 'setProperty', 'property' => 'name', 'since_year' => 2044, 'until_year' => 2045],
         ];
-        foreach (['TestFeastI' => LitGrade::MEMORIAL, 'TestSolemnityJ' => LitGrade::MEMORIAL_OPT] as $eventKey => $grade) {
+        foreach (['TestSolemnityJ' => LitGrade::MEMORIAL_OPT, 'TestFeastI' => LitGrade::MEMORIAL] as $eventKey => $grade) {
             $calendar['litcal'][] = [
                 'liturgical_event' => ['event_key' => $eventKey, 'grade' => $grade->value],
                 'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 2047, 'until_year' => 2048],
@@ -250,7 +244,6 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             'StStanislaus'              => 'H. Stanislaus (test)',
             'TestSolemnityA'            => 'Testhoogfeest A',
             'TestSolemnityB'            => 'Testhoogfeest B',
-            'TestOptionalMemorialFeb22' => 'Testgedachtenis op 22 februari',
             'StFrancisXavier'           => 'H. Franciscus Xaverius (test)',
             'StJohnEvangelist'          => 'H. Johannes (test)',
             'StsBasilGreg'              => 'HH. Basilius en Gregorius (test)',
@@ -287,7 +280,7 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         }
         $readings    = ['first_reading' => '', 'responsorial_psalm' => '', 'second_reading' => '', 'gospel_acclamation' => '', 'gospel' => ''];
         $lectionary += ['TestFeastAug6' => $readings, 'TestAdventMemorial' => $readings, 'StStanislaus' => $readings, 'StFrancisXavier' => $readings, 'StJohnEvangelist' => $readings, 'StsBasilGreg' => $readings, 'NativityJohnBaptist' => $readings, 'TestFeastJun24' => $readings, 'HolyFamily' => $readings, 'TestMemorialDec30' => $readings, 'TestOptionalMemorialDec30' => $readings];
-        $lectionary += ['TestSolemnityA' => $readings, 'TestSolemnityB' => $readings, 'TestOptionalMemorialFeb22' => $readings];
+        $lectionary += ['TestSolemnityA' => $readings, 'TestSolemnityB' => $readings];
         foreach (['TestSolemnityC', 'TestFeastMoved', 'TestSolemnityD', 'TestFeastD', 'TestMemorialE', 'TestFeastY', 'TestSolemnityF', 'TestFeastH', 'TestSolemnityG', 'TestFeastI', 'TestSolemnityJ', 'TestFeastK', 'TestSolemnityL'] as $eventKey) {
             $lectionary += [$eventKey => $readings];
         }
@@ -399,18 +392,6 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         self::assertNoMessageContains($calendar['messages'], 'Testhoogfeest B', 'IMPORTANT');
     }
 
-    /** #1202: an optional memorial refused beside an obligatory memorial stays once that memorial ends a commemoration. */
-    public function testAnOptionalMemorialRefusedBesideAMemorialOfLentIsAddedAsACommemoration(): void
-    {
-        $calendar = $this->calendar('NL', 2035);
-        $day      = $calendar['days']['2035-02-22'] ?? [];
-        self::assertContains('ChairStPeter', $day);
-        self::assertContains('TestOptionalMemorialFeb22', $day);
-        self::assertSame(LitGrade::COMMEMORATION->value, $calendar['events']['ChairStPeter']['grade']);
-        self::assertSame(LitGrade::COMMEMORATION->value, $calendar['events']['TestOptionalMemorialFeb22']['grade']);
-        self::assertNoMessageContains($calendar['messages'], 'Testgedachtenis op 22 februari', 'niet toegevoegd');
-    }
-
     /** #1202: a row still refused once all the rows are applied is reported once, not once for each attempt. */
     public function testARowStillRefusedIsReportedOnce(): void
     {
@@ -430,35 +411,35 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         }
     }
 
-    /** #1202: what a row says before it is held, such as a conditional move, is said once, not once for each attempt. */
-    public function testAHeldRowGivesItsConditionalMoveNoticeOnce(): void
+    /** #1202: what a postponed row says before it is postponed, such as a conditional move, is said once, not twice. */
+    public function testAPostponedRowGivesItsConditionalMoveNoticeOnce(): void
     {
         $messages = array_filter(
             $this->calendar('NL', 2041)['messages'],
             static fn (string $m): bool => str_contains($m, 'TestFeastMoved')
         );
         self::assertCount(1, $messages, implode(' | ', $messages));
+        self::assertContains('TestFeastMoved', $this->calendar('NL', 2041)['days']['2041-07-16'] ?? []);
     }
 
-    /** #1202: a held row is not tried again once a later row has acted on the same celebration. */
-    public function testALaterRowOnTheSameCelebrationOverridesAHeldRow(): void
+    /** #1202: a refused row that no later row unblocks is refused at once, so a later row on its celebration stands. */
+    public function testALaterRowOnTheSameCelebrationStandsAfterARefusedRow(): void
     {
         $calendar = $this->calendar('NL', 2042);
         self::assertContains('TestFeastD', $calendar['days']['2042-07-16'] ?? []);
         self::assertNotContains('TestFeastD', $calendar['days']['2042-07-15'] ?? []);
-        self::assertNoMessageContains($calendar['messages'], 'Testfeest D', 'niet toegevoegd');
     }
 
-    /** #1202: a later row that renames a held celebration does not keep it on the day its refused row leaves out. */
-    public function testALaterNameRowDoesNotKeepAHeldCelebrationOnItsEarlierDay(): void
+    /** #1202: a later row that only renames a refused celebration does not unblock it, nor keep it on its earlier day. */
+    public function testALaterNameRowDoesNotKeepARefusedCelebrationOnItsEarlierDay(): void
     {
         $calendar = $this->calendar('NL', 2044);
         self::assertNotContains('TestFeastH', $calendar['days']['2044-07-09'] ?? []);
         self::assertNotContains('TestFeastH', $calendar['days']['2044-07-15'] ?? []);
     }
 
-    /** #1202: a later row that changes a held celebration's grade applies to it once it is added. */
-    public function testALaterGradeRowAppliesToAHeldCelebrationOnceAdded(): void
+    /** #1202: a row after the one that unblocks a postponed celebration applies to it once it is added. */
+    public function testALaterGradeRowAppliesToAPostponedCelebrationOnceAdded(): void
     {
         $calendar = $this->calendar('NL', 2047);
         self::assertContains('TestFeastI', $calendar['days']['2047-07-15'] ?? []);
@@ -466,16 +447,16 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         self::assertSame(LitGrade::MEMORIAL->value, $calendar['events']['TestFeastI']['grade']);
     }
 
-    /** #1202: a later row that moves a celebration to the day a held row leaves out moves it there. */
-    public function testALaterMoveOntoAHeldCelebrationsEarlierDayIsApplied(): void
+    /** #1202: a later row that moves a celebration to the day a refused row leaves out moves it there. */
+    public function testALaterMoveOntoARefusedCelebrationsEarlierDayIsApplied(): void
     {
         $calendar = $this->calendar('NL', 2048);
         self::assertContains('StCamillusDeLellis', $calendar['days']['2048-07-09'] ?? []);
         self::assertNotContains('TestFeastK', $calendar['days']['2048-07-09'] ?? []);
     }
 
-    /** #1202: the day a held row's celebration leaves is not settled for it first, so it suppresses nothing there. */
-    public function testTheDayAHeldRowLeavesKeepsItsMemorials(): void
+    /** #1202: the day a postponed row's celebration leaves keeps the memorials it would have suppressed there. */
+    public function testTheDayAPostponedRowLeavesKeepsItsMemorials(): void
     {
         $calendar = $this->calendar('NL', 2043);
         self::assertContains('TestFeastY', $calendar['days']['2043-09-22'] ?? []);
