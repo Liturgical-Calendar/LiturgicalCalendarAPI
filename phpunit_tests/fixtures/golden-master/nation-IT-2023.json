@@ -2,7 +2,7 @@
     "litcal": [
         {
             "event_key": "Advent1_vigil",
-            "name": "Prima Domenica dell'Avvento Messa della vigilia",
+            "name": "I domenica di Avvento Messa vespertina nella vigilia",
             "color": [
                 "purple"
             ],
@@ -35,7 +35,7 @@
         },
         {
             "event_key": "Advent1",
-            "name": "Prima Domenica dell'Avvento",
+            "name": "I domenica di Avvento",
             "color": [
                 "purple"
             ],
@@ -69,7 +69,7 @@
         },
         {
             "event_key": "AdventWeekday1Monday",
-            "name": "Lunedì della Prima Settimana dell'Avvento",
+            "name": "Lunedì della Prima settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -99,7 +99,7 @@
         },
         {
             "event_key": "AdventWeekday1Tuesday",
-            "name": "Martedì della Prima Settimana dell'Avvento",
+            "name": "Martedì della Prima settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -129,7 +129,7 @@
         },
         {
             "event_key": "StAndrewAp",
-            "name": "Sant'Andrea apostolo",
+            "name": "Sant'Andrea, apostolo",
             "color": [
                 "red"
             ],
@@ -161,7 +161,7 @@
         },
         {
             "event_key": "AdventWeekday1Thursday",
-            "name": "Giovedì della Prima Settimana dell'Avvento",
+            "name": "Giovedì della Prima settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -191,7 +191,7 @@
         },
         {
             "event_key": "AdventWeekday1Friday",
-            "name": "Venerdì della Prima Settimana dell'Avvento",
+            "name": "Venerdì della Prima settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -221,7 +221,7 @@
         },
         {
             "event_key": "StFrancisXavier",
-            "name": "San Francesco Saverio, sacerdote",
+            "name": "San Francesco Saverio, presbitero",
             "color": [
                 "white"
             ],
@@ -253,7 +253,7 @@
         },
         {
             "event_key": "Advent2_vigil",
-            "name": "Seconda Domenica dell'Avvento Messa della vigilia",
+            "name": "II domenica di Avvento Messa vespertina nella vigilia",
             "color": [
                 "purple"
             ],
@@ -286,7 +286,7 @@
         },
         {
             "event_key": "Advent2",
-            "name": "Seconda Domenica dell'Avvento",
+            "name": "II domenica di Avvento",
             "color": [
                 "purple"
             ],
@@ -320,7 +320,7 @@
         },
         {
             "event_key": "AdventWeekday2Monday",
-            "name": "Lunedì della Seconda Settimana dell'Avvento",
+            "name": "Lunedì della Seconda settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -382,7 +382,7 @@
         },
         {
             "event_key": "StAmbrose",
-            "name": "Sant'Ambrogio, vescovo e dottore",
+            "name": "Sant'Ambrogio, vescovo e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -414,7 +414,7 @@
         },
         {
             "event_key": "ImmaculateConception_vigil",
-            "name": "Immacolata Concezione della Beata Vergine Maria Messa della vigilia",
+            "name": "Immacolata Concezione della beata Vergine Maria Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -449,7 +449,7 @@
         },
         {
             "event_key": "ImmaculateConception",
-            "name": "Immacolata Concezione della Beata Vergine Maria",
+            "name": "Immacolata Concezione della beata Vergine Maria",
             "color": [
                 "white"
             ],
@@ -485,7 +485,7 @@
         },
         {
             "event_key": "AdventWeekday2Friday",
-            "name": "Venerdì della Seconda Settimana dell'Avvento",
+            "name": "Venerdì della Seconda settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -515,7 +515,7 @@
         },
         {
             "event_key": "JuanDiego",
-            "name": "San Juan Diego Cuauhtlatouatzin",
+            "name": "San Giovanni Diego Cuauhtlatoatzin",
             "color": [
                 "white"
             ],
@@ -547,7 +547,7 @@
         },
         {
             "event_key": "AdventWeekday2Saturday",
-            "name": "Sabato della Seconda Settimana dell'Avvento",
+            "name": "Sabato della Seconda settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -577,7 +577,7 @@
         },
         {
             "event_key": "OurLadyOfLoreto",
-            "name": "Beata Maria Vergine di Loreto",
+            "name": "Beata Vergine Maria di Loreto",
             "color": [
                 "white"
             ],
@@ -609,7 +609,7 @@
         },
         {
             "event_key": "Advent3_vigil",
-            "name": "Terza Domenica dell'Avvento (Gaudete) Messa della vigilia",
+            "name": "III domenica di Avvento Messa vespertina nella vigilia",
             "color": [
                 "rose",
                 "purple"
@@ -644,7 +644,7 @@
         },
         {
             "event_key": "Advent3",
-            "name": "Terza Domenica dell'Avvento (Gaudete)",
+            "name": "III domenica di Avvento",
             "color": [
                 "rose",
                 "purple"
@@ -680,7 +680,7 @@
         },
         {
             "event_key": "AdventWeekday3Monday",
-            "name": "Lunedì della Terza Settimana dell'Avvento",
+            "name": "Lunedì della Terza settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -777,7 +777,7 @@
         },
         {
             "event_key": "StJohnCross",
-            "name": "San Giovanni della Croce, sacerdote e dottore",
+            "name": "San Giovanni della Croce, presbitero e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -809,7 +809,7 @@
         },
         {
             "event_key": "AdventWeekday3Thursday",
-            "name": "Giovedì della Terza Settimana dell'Avvento",
+            "name": "Giovedì della Terza settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -839,7 +839,7 @@
         },
         {
             "event_key": "AdventWeekday3Friday",
-            "name": "Venerdì della Terza Settimana dell'Avvento",
+            "name": "Venerdì della Terza settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -869,7 +869,7 @@
         },
         {
             "event_key": "AdventWeekdayDec17",
-            "name": "Sabato della Terza Settimana dell'Avvento",
+            "name": "Sabato della Terza settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -899,7 +899,7 @@
         },
         {
             "event_key": "Advent4_vigil",
-            "name": "Quarta Domenica dell'Avvento Messa della vigilia",
+            "name": "IV domenica di Avvento Messa vespertina nella vigilia",
             "color": [
                 "purple"
             ],
@@ -932,7 +932,7 @@
         },
         {
             "event_key": "Advent4",
-            "name": "Quarta Domenica dell'Avvento",
+            "name": "IV domenica di Avvento",
             "color": [
                 "purple"
             ],
@@ -966,7 +966,7 @@
         },
         {
             "event_key": "AdventWeekdayDec19",
-            "name": "Lunedì della Quarta Settimana dell'Avvento",
+            "name": "Lunedì della Quarta settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -996,7 +996,7 @@
         },
         {
             "event_key": "AdventWeekdayDec20",
-            "name": "Martedì della Quarta Settimana dell'Avvento",
+            "name": "Martedì della Quarta settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -1026,7 +1026,7 @@
         },
         {
             "event_key": "AdventWeekdayDec21",
-            "name": "Mercoledì della Quarta Settimana dell'Avvento",
+            "name": "Mercoledì della Quarta settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -1056,7 +1056,7 @@
         },
         {
             "event_key": "StPeterCanisius",
-            "name": "San Pietro Canisio, sacerdote e dottore",
+            "name": "San Pietro Canisio, presbitero e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -1089,7 +1089,7 @@
         },
         {
             "event_key": "AdventWeekdayDec22",
-            "name": "Giovedì della Quarta Settimana dell'Avvento",
+            "name": "Giovedì della Quarta settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -1119,7 +1119,7 @@
         },
         {
             "event_key": "AdventWeekdayDec23",
-            "name": "Venerdì della Quarta Settimana dell'Avvento",
+            "name": "Venerdì della Quarta settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -1149,7 +1149,7 @@
         },
         {
             "event_key": "StJohnKanty",
-            "name": "San Giovanni da Kęty, sacerdote",
+            "name": "San Giovanni da Kęty, presbitero",
             "color": [
                 "white"
             ],
@@ -1182,7 +1182,7 @@
         },
         {
             "event_key": "AdventWeekdayDec24",
-            "name": "Sabato della Quarta Settimana dell'Avvento",
+            "name": "Sabato della Quarta settimana di Avvento",
             "color": [
                 "purple"
             ],
@@ -1212,7 +1212,7 @@
         },
         {
             "event_key": "Christmas_vigil",
-            "name": "Natale Messa della vigilia",
+            "name": "Natale del Signore Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -1244,7 +1244,7 @@
         },
         {
             "event_key": "Christmas",
-            "name": "Natale",
+            "name": "Natale del Signore",
             "color": [
                 "white"
             ],
@@ -1278,7 +1278,7 @@
         },
         {
             "event_key": "StStephenProtomartyr",
-            "name": "Santo Stefano, protomartire",
+            "name": "Santo Stefano, primo martire",
             "color": [
                 "red"
             ],
@@ -1310,7 +1310,7 @@
         },
         {
             "event_key": "StJohnEvangelist",
-            "name": "San Giovanni apostolo ed evangelista",
+            "name": "San Giovanni, apostolo ed evangelista",
             "color": [
                 "white"
             ],
@@ -1374,7 +1374,7 @@
         },
         {
             "event_key": "ChristmasWeekdayDec29",
-            "name": "Quinto Giorno dell'Ottava di Natale",
+            "name": "Quinto giorno fra l'Ottava di Natale",
             "color": [
                 "white"
             ],
@@ -1439,7 +1439,7 @@
         },
         {
             "event_key": "HolyFamily",
-            "name": "Sacra Famiglia di Gesù, Maria e Giuseppe",
+            "name": "Santa Famiglia di Gesù, Maria e Giuseppe",
             "color": [
                 "white"
             ],
@@ -1470,7 +1470,7 @@
         },
         {
             "event_key": "ChristmasWeekdayDec31",
-            "name": "Settimo Giorno dell'Ottava di Natale",
+            "name": "Settimo giorno fra l'Ottava di Natale",
             "color": [
                 "white"
             ],
@@ -1532,7 +1532,7 @@
         },
         {
             "event_key": "MaryMotherOfGod_vigil",
-            "name": "Maria Ss.ma Madre di Dio Messa della vigilia",
+            "name": "Maria santissima Madre di Dio Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -1565,7 +1565,7 @@
         },
         {
             "event_key": "MaryMotherOfGod",
-            "name": "Maria Ss.ma Madre di Dio",
+            "name": "Maria santissima Madre di Dio",
             "color": [
                 "white"
             ],
@@ -1599,7 +1599,7 @@
         },
         {
             "event_key": "StsBasilGreg",
-            "name": "Santi Basilio Magno e Gregorio Nazianzeno, vescovi e dottori",
+            "name": "Santi Basilio Magno e Gregorio Nazianzeno, vescovi e dottori della Chiesa",
             "color": [
                 "white"
             ],
@@ -1753,7 +1753,7 @@
         },
         {
             "event_key": "Epiphany_vigil",
-            "name": "Epifania Messa della vigilia",
+            "name": "Epifania del Signore Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -1786,7 +1786,7 @@
         },
         {
             "event_key": "Epiphany",
-            "name": "Epifania",
+            "name": "Epifania del Signore",
             "color": [
                 "white"
             ],
@@ -1850,7 +1850,7 @@
         },
         {
             "event_key": "StRayPenyafort",
-            "name": "San Raimondo di Peñafort, sacerdote",
+            "name": "San Raimondo da Penyafort, presbitero",
             "color": [
                 "white"
             ],
@@ -1882,7 +1882,7 @@
         },
         {
             "event_key": "BaptismLord_vigil",
-            "name": "Battesimo del Signore Messa della vigilia",
+            "name": "Battesimo del Signore Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -1949,7 +1949,7 @@
         },
         {
             "event_key": "OrdWeekday1Monday",
-            "name": "Lunedì della Prima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Prima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -1980,7 +1980,7 @@
         },
         {
             "event_key": "OrdWeekday1Tuesday",
-            "name": "Martedì della Prima Settimana del Tempo Ordinario",
+            "name": "Martedì della Prima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -2011,7 +2011,7 @@
         },
         {
             "event_key": "OrdWeekday1Wednesday",
-            "name": "Mercoledì della Prima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Prima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -2042,7 +2042,7 @@
         },
         {
             "event_key": "OrdWeekday1Thursday",
-            "name": "Giovedì della Prima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Prima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -2073,7 +2073,7 @@
         },
         {
             "event_key": "OrdWeekday1Friday",
-            "name": "Venerdì della Prima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Prima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -2104,7 +2104,7 @@
         },
         {
             "event_key": "StHilaryPoitiers",
-            "name": "Sant'Ilario di Poitiers, vescovo e dottore",
+            "name": "Sant'Ilario, vescovo e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -2137,7 +2137,7 @@
         },
         {
             "event_key": "OrdWeekday1Saturday",
-            "name": "Sabato della Prima Settimana del Tempo Ordinario",
+            "name": "Sabato della Prima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -2168,7 +2168,7 @@
         },
         {
             "event_key": "SatMemBVM1",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -2200,7 +2200,7 @@
         },
         {
             "event_key": "OrdSunday2_vigil",
-            "name": "II Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "II domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -2233,7 +2233,7 @@
         },
         {
             "event_key": "OrdSunday2",
-            "name": "II Domenica del Tempo Ordinario",
+            "name": "II domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -2267,7 +2267,7 @@
         },
         {
             "event_key": "OrdWeekday2Monday",
-            "name": "Lunedì della Seconda Settimana del Tempo Ordinario",
+            "name": "Lunedì della Seconda settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -2298,7 +2298,7 @@
         },
         {
             "event_key": "StAnthonyEgypt",
-            "name": "Sant'Antonio di Egitto, abate",
+            "name": "Sant'Antonio, abate",
             "color": [
                 "white"
             ],
@@ -2330,7 +2330,7 @@
         },
         {
             "event_key": "OrdWeekday2Wednesday",
-            "name": "Mercoledì della Seconda Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Seconda settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -2361,7 +2361,7 @@
         },
         {
             "event_key": "OrdWeekday2Thursday",
-            "name": "Giovedì della Seconda Settimana del Tempo Ordinario",
+            "name": "Giovedì della Seconda settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -2392,7 +2392,7 @@
         },
         {
             "event_key": "OrdWeekday2Friday",
-            "name": "Venerdì della Seconda Settimana del Tempo Ordinario",
+            "name": "Venerdì della Seconda settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -2525,7 +2525,7 @@
         },
         {
             "event_key": "OrdSunday3_vigil",
-            "name": "III Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "III domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -2558,7 +2558,7 @@
         },
         {
             "event_key": "OrdSunday3",
-            "name": "III Domenica del Tempo Ordinario",
+            "name": "III domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -2592,7 +2592,7 @@
         },
         {
             "event_key": "OrdWeekday3Monday",
-            "name": "Lunedì della Terza Settimana del Tempo Ordinario",
+            "name": "Lunedì della Terza settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -2623,7 +2623,7 @@
         },
         {
             "event_key": "StFrancisDeSales",
-            "name": "San Francesco de Sales, vescovo e dottore",
+            "name": "San Francesco di Sales, vescovo e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -2656,7 +2656,7 @@
         },
         {
             "event_key": "ConversionStPaul",
-            "name": "Conversione di San Paolo, apostolo",
+            "name": "Conversione di san Paolo, apostolo",
             "color": [
                 "white"
             ],
@@ -2720,7 +2720,7 @@
         },
         {
             "event_key": "OrdWeekday3Friday",
-            "name": "Venerdì della Terza Settimana del Tempo Ordinario",
+            "name": "Venerdì della Terza settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -2784,7 +2784,7 @@
         },
         {
             "event_key": "StThomasAquinas",
-            "name": "San Tommaso d'Aquino, sacerdote e dottore",
+            "name": "San Tommaso d'Aquino, presbitero e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -2817,7 +2817,7 @@
         },
         {
             "event_key": "OrdSunday4_vigil",
-            "name": "IV Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "IV domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -2850,7 +2850,7 @@
         },
         {
             "event_key": "OrdSunday4",
-            "name": "IV Domenica del Tempo Ordinario",
+            "name": "IV domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -2884,7 +2884,7 @@
         },
         {
             "event_key": "OrdWeekday4Monday",
-            "name": "Lunedì della Quarta Settimana del Tempo Ordinario",
+            "name": "Lunedì della Quarta settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -2915,7 +2915,7 @@
         },
         {
             "event_key": "StJohnBosco",
-            "name": "San Giovanni Bosco, sacerdote",
+            "name": "San Giovanni Bosco, presbitero",
             "color": [
                 "white"
             ],
@@ -2948,7 +2948,7 @@
         },
         {
             "event_key": "OrdWeekday4Wednesday",
-            "name": "Mercoledì della Quarta Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Quarta settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3011,7 +3011,7 @@
         },
         {
             "event_key": "OrdWeekday4Friday",
-            "name": "Venerdì della Quarta Settimana del Tempo Ordinario",
+            "name": "Venerdì della Quarta settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3110,7 +3110,7 @@
         },
         {
             "event_key": "OrdWeekday4Saturday",
-            "name": "Sabato della Quarta Settimana del Tempo Ordinario",
+            "name": "Sabato della Quarta settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3141,7 +3141,7 @@
         },
         {
             "event_key": "SatMemBVM2",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -3173,7 +3173,7 @@
         },
         {
             "event_key": "OrdSunday5_vigil",
-            "name": "V Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "V domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -3206,7 +3206,7 @@
         },
         {
             "event_key": "OrdSunday5",
-            "name": "V Domenica del Tempo Ordinario",
+            "name": "V domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3240,7 +3240,7 @@
         },
         {
             "event_key": "StsPaulMiki",
-            "name": "Santi Paolo Miki e compagni, martiri",
+            "name": "Santi Paolo Miki, presbitero, e compagni, martiri",
             "color": [
                 "red"
             ],
@@ -3272,7 +3272,7 @@
         },
         {
             "event_key": "OrdWeekday5Tuesday",
-            "name": "Martedì della Quinta Settimana del Tempo Ordinario",
+            "name": "Martedì della Quinta settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3303,7 +3303,7 @@
         },
         {
             "event_key": "OrdWeekday5Wednesday",
-            "name": "Mercoledì della Quinta Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Quinta settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3398,7 +3398,7 @@
         },
         {
             "event_key": "OrdWeekday5Thursday",
-            "name": "Giovedì della Quinta Settimana del Tempo Ordinario",
+            "name": "Giovedì della Quinta settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3462,7 +3462,7 @@
         },
         {
             "event_key": "OrdWeekday5Saturday",
-            "name": "Sabato della Quinta Settimana del Tempo Ordinario",
+            "name": "Sabato della Quinta settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3493,7 +3493,7 @@
         },
         {
             "event_key": "OurLadyOfLourdes",
-            "name": "Beata Maria Vergine di Lourdes",
+            "name": "Beata Vergine Maria di Lourdes",
             "color": [
                 "white"
             ],
@@ -3525,7 +3525,7 @@
         },
         {
             "event_key": "SatMemBVM3",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -3557,7 +3557,7 @@
         },
         {
             "event_key": "OrdSunday6_vigil",
-            "name": "VI Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "VI domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -3590,7 +3590,7 @@
         },
         {
             "event_key": "OrdSunday6",
-            "name": "VI Domenica del Tempo Ordinario",
+            "name": "VI domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3624,7 +3624,7 @@
         },
         {
             "event_key": "OrdWeekday6Monday",
-            "name": "Lunedì della Sesta Settimana del Tempo Ordinario",
+            "name": "Lunedì della Sesta settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3687,7 +3687,7 @@
         },
         {
             "event_key": "OrdWeekday6Wednesday",
-            "name": "Mercoledì della Sesta Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Sesta settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3718,7 +3718,7 @@
         },
         {
             "event_key": "OrdWeekday6Thursday",
-            "name": "Giovedì della Sesta Settimana del Tempo Ordinario",
+            "name": "Giovedì della Sesta settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3749,7 +3749,7 @@
         },
         {
             "event_key": "OrdWeekday6Friday",
-            "name": "Venerdì della Sesta Settimana del Tempo Ordinario",
+            "name": "Venerdì della Sesta settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3780,7 +3780,7 @@
         },
         {
             "event_key": "SevenHolyFounders",
-            "name": "Santi Sette Fondatori dei Servi della Beata Maria Vergine",
+            "name": "Santi Sette Fondatori dell'Ordine dei Servi della beata Vergine Maria",
             "color": [
                 "white"
             ],
@@ -3812,7 +3812,7 @@
         },
         {
             "event_key": "OrdWeekday6Saturday",
-            "name": "Sabato della Sesta Settimana del Tempo Ordinario",
+            "name": "Sabato della Sesta settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3843,7 +3843,7 @@
         },
         {
             "event_key": "SatMemBVM4",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -3875,7 +3875,7 @@
         },
         {
             "event_key": "OrdSunday7_vigil",
-            "name": "VII Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "VII domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -3908,7 +3908,7 @@
         },
         {
             "event_key": "OrdSunday7",
-            "name": "VII Domenica del Tempo Ordinario",
+            "name": "VII domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3942,7 +3942,7 @@
         },
         {
             "event_key": "OrdWeekday7Monday",
-            "name": "Lunedì della Settima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Settima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3973,7 +3973,7 @@
         },
         {
             "event_key": "OrdWeekday7Tuesday",
-            "name": "Martedì della Settima Settimana del Tempo Ordinario",
+            "name": "Martedì della Settima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -4067,7 +4067,7 @@
         },
         {
             "event_key": "ThursdayAfterAshWednesday",
-            "name": "Giovedì dopo il Mercoledì delle Ceneri",
+            "name": "Giovedì dopo le Ceneri",
             "color": [
                 "purple"
             ],
@@ -4132,7 +4132,7 @@
         },
         {
             "event_key": "FridayAfterAshWednesday",
-            "name": "Venerdì dopo il Mercoledì delle Ceneri",
+            "name": "Venerdì dopo le Ceneri",
             "color": [
                 "purple"
             ],
@@ -4162,7 +4162,7 @@
         },
         {
             "event_key": "SaturdayAfterAshWednesday",
-            "name": "Sabato dopo il Mercoledì delle Ceneri",
+            "name": "Sabato dopo le Ceneri",
             "color": [
                 "purple"
             ],
@@ -4192,7 +4192,7 @@
         },
         {
             "event_key": "Lent1_vigil",
-            "name": "Prima Domenica della Quaresima Messa della vigilia",
+            "name": "I domenica di Quaresima Messa vespertina nella vigilia",
             "color": [
                 "purple"
             ],
@@ -4225,7 +4225,7 @@
         },
         {
             "event_key": "Lent1",
-            "name": "Prima Domenica della Quaresima",
+            "name": "I domenica di Quaresima",
             "color": [
                 "purple"
             ],
@@ -4259,7 +4259,7 @@
         },
         {
             "event_key": "LentWeekday1Monday",
-            "name": "Lunedì della Prima Settimana di Quaresima",
+            "name": "Lunedì della Prima settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -4322,7 +4322,7 @@
         },
         {
             "event_key": "LentWeekday1Tuesday",
-            "name": "Martedì della Prima Settimana di Quaresima",
+            "name": "Martedì della Prima settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -4352,7 +4352,7 @@
         },
         {
             "event_key": "LentWeekday1Wednesday",
-            "name": "Mercoledì della Prima Settimana di Quaresima",
+            "name": "Mercoledì della Prima settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -4382,7 +4382,7 @@
         },
         {
             "event_key": "LentWeekday1Thursday",
-            "name": "Giovedì della Prima Settimana di Quaresima",
+            "name": "Giovedì della Prima settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -4412,7 +4412,7 @@
         },
         {
             "event_key": "LentWeekday1Friday",
-            "name": "Venerdì della Prima Settimana di Quaresima",
+            "name": "Venerdì della Prima settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -4442,7 +4442,7 @@
         },
         {
             "event_key": "LentWeekday1Saturday",
-            "name": "Sabato della Prima Settimana di Quaresima",
+            "name": "Sabato della Prima settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -4504,7 +4504,7 @@
         },
         {
             "event_key": "Lent2_vigil",
-            "name": "Seconda Domenica della Quaresima Messa della vigilia",
+            "name": "II domenica di Quaresima Messa vespertina nella vigilia",
             "color": [
                 "purple"
             ],
@@ -4537,7 +4537,7 @@
         },
         {
             "event_key": "Lent2",
-            "name": "Seconda Domenica della Quaresima",
+            "name": "II domenica di Quaresima",
             "color": [
                 "purple"
             ],
@@ -4571,7 +4571,7 @@
         },
         {
             "event_key": "LentWeekday2Monday",
-            "name": "Lunedì della Seconda Settimana di Quaresima",
+            "name": "Lunedì della Seconda settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -4601,7 +4601,7 @@
         },
         {
             "event_key": "LentWeekday2Tuesday",
-            "name": "Martedì della Seconda Settimana di Quaresima",
+            "name": "Martedì della Seconda settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -4663,7 +4663,7 @@
         },
         {
             "event_key": "LentWeekday2Wednesday",
-            "name": "Mercoledì della Seconda Settimana di Quaresima",
+            "name": "Mercoledì della Seconda settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -4726,7 +4726,7 @@
         },
         {
             "event_key": "LentWeekday2Thursday",
-            "name": "Giovedì della Seconda Settimana di Quaresima",
+            "name": "Giovedì della Seconda settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -4789,7 +4789,7 @@
         },
         {
             "event_key": "LentWeekday2Friday",
-            "name": "Venerdì della Seconda Settimana di Quaresima",
+            "name": "Venerdì della Seconda settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -4819,7 +4819,7 @@
         },
         {
             "event_key": "LentWeekday2Saturday",
-            "name": "Sabato della Seconda Settimana di Quaresima",
+            "name": "Sabato della Seconda settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -4849,7 +4849,7 @@
         },
         {
             "event_key": "Lent3_vigil",
-            "name": "Terza Domenica della Quaresima Messa della vigilia",
+            "name": "III domenica di Quaresima Messa vespertina nella vigilia",
             "color": [
                 "purple"
             ],
@@ -4882,7 +4882,7 @@
         },
         {
             "event_key": "Lent3",
-            "name": "Terza Domenica della Quaresima",
+            "name": "III domenica di Quaresima",
             "color": [
                 "purple"
             ],
@@ -4916,7 +4916,7 @@
         },
         {
             "event_key": "LentWeekday3Monday",
-            "name": "Lunedì della Terza Settimana di Quaresima",
+            "name": "Lunedì della Terza settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -4946,7 +4946,7 @@
         },
         {
             "event_key": "LentWeekday3Tuesday",
-            "name": "Martedì della Terza Settimana di Quaresima",
+            "name": "Martedì della Terza settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -4976,7 +4976,7 @@
         },
         {
             "event_key": "LentWeekday3Wednesday",
-            "name": "Mercoledì della Terza Settimana di Quaresima",
+            "name": "Mercoledì della Terza settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5006,7 +5006,7 @@
         },
         {
             "event_key": "LentWeekday3Thursday",
-            "name": "Giovedì della Terza Settimana di Quaresima",
+            "name": "Giovedì della Terza settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5036,7 +5036,7 @@
         },
         {
             "event_key": "LentWeekday3Friday",
-            "name": "Venerdì della Terza Settimana di Quaresima",
+            "name": "Venerdì della Terza settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5099,7 +5099,7 @@
         },
         {
             "event_key": "LentWeekday3Saturday",
-            "name": "Sabato della Terza Settimana di Quaresima",
+            "name": "Sabato della Terza settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5129,7 +5129,7 @@
         },
         {
             "event_key": "StCyrilJerusalem",
-            "name": "San Cirillo di Gerusalemme, vescovo e dottore",
+            "name": "San Cirillo di Gerusalemme, vescovo e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -5162,7 +5162,7 @@
         },
         {
             "event_key": "Lent4_vigil",
-            "name": "Quarta Domenica della Quaresima Messa della vigilia",
+            "name": "IV domenica di Quaresima Messa vespertina nella vigilia",
             "color": [
                 "rose",
                 "purple"
@@ -5197,7 +5197,7 @@
         },
         {
             "event_key": "Lent4",
-            "name": "Quarta Domenica della Quaresima",
+            "name": "IV domenica di Quaresima",
             "color": [
                 "rose",
                 "purple"
@@ -5233,7 +5233,7 @@
         },
         {
             "event_key": "StJoseph",
-            "name": "San Giuseppe Sposo della Beata Vergine Maria",
+            "name": "San Giuseppe, sposo della beata Vergine Maria",
             "color": [
                 "white"
             ],
@@ -5268,7 +5268,7 @@
         },
         {
             "event_key": "LentWeekday4Tuesday",
-            "name": "Martedì della Quarta Settimana di Quaresima",
+            "name": "Martedì della Quarta settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5298,7 +5298,7 @@
         },
         {
             "event_key": "LentWeekday4Wednesday",
-            "name": "Mercoledì della Quarta Settimana di Quaresima",
+            "name": "Mercoledì della Quarta settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5328,7 +5328,7 @@
         },
         {
             "event_key": "LentWeekday4Thursday",
-            "name": "Giovedì della Quarta Settimana di Quaresima",
+            "name": "Giovedì della Quarta settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5358,7 +5358,7 @@
         },
         {
             "event_key": "StTuribius",
-            "name": "San Turibio di Mongrovejo, vescovo",
+            "name": "San Turibio di Mogrovejo, vescovo",
             "color": [
                 "white"
             ],
@@ -5390,7 +5390,7 @@
         },
         {
             "event_key": "LentWeekday4Friday",
-            "name": "Venerdì della Quarta Settimana di Quaresima",
+            "name": "Venerdì della Quarta settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5420,7 +5420,7 @@
         },
         {
             "event_key": "Annunciation_vigil",
-            "name": "Annunciazione del Signore Messa della vigilia",
+            "name": "Annunciazione del Signore Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -5489,7 +5489,7 @@
         },
         {
             "event_key": "Lent5_vigil",
-            "name": "Quinta Domenica della Quaresima Messa della vigilia",
+            "name": "V domenica di Quaresima Messa vespertina nella vigilia",
             "color": [
                 "purple"
             ],
@@ -5522,7 +5522,7 @@
         },
         {
             "event_key": "Lent5",
-            "name": "Quinta Domenica della Quaresima",
+            "name": "V domenica di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5556,7 +5556,7 @@
         },
         {
             "event_key": "LentWeekday5Monday",
-            "name": "Lunedì della Quinta Settimana di Quaresima",
+            "name": "Lunedì della Quinta settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5586,7 +5586,7 @@
         },
         {
             "event_key": "LentWeekday5Tuesday",
-            "name": "Martedì della Quinta Settimana di Quaresima",
+            "name": "Martedì della Quinta settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5616,7 +5616,7 @@
         },
         {
             "event_key": "LentWeekday5Wednesday",
-            "name": "Mercoledì della Quinta Settimana di Quaresima",
+            "name": "Mercoledì della Quinta settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5646,7 +5646,7 @@
         },
         {
             "event_key": "LentWeekday5Thursday",
-            "name": "Giovedì della Quinta Settimana di Quaresima",
+            "name": "Giovedì della Quinta settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5676,7 +5676,7 @@
         },
         {
             "event_key": "LentWeekday5Friday",
-            "name": "Venerdì della Quinta Settimana di Quaresima",
+            "name": "Venerdì della Quinta settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5706,7 +5706,7 @@
         },
         {
             "event_key": "LentWeekday5Saturday",
-            "name": "Sabato della Quinta Settimana di Quaresima",
+            "name": "Sabato della Quinta settimana di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5736,7 +5736,7 @@
         },
         {
             "event_key": "PalmSun_vigil",
-            "name": "Domenica delle Palme Messa della vigilia",
+            "name": "Domenica delle Palme: Passione del Signore Messa vespertina nella vigilia",
             "color": [
                 "red"
             ],
@@ -5769,7 +5769,7 @@
         },
         {
             "event_key": "PalmSun",
-            "name": "Domenica delle Palme",
+            "name": "Domenica delle Palme: Passione del Signore",
             "color": [
                 "red"
             ],
@@ -5932,7 +5932,7 @@
         },
         {
             "event_key": "HolyThurs",
-            "name": "Giovedì Santo",
+            "name": "Giovedì Santo «Cena del Signore»",
             "color": [
                 "white"
             ],
@@ -5962,7 +5962,7 @@
         },
         {
             "event_key": "GoodFri",
-            "name": "Venerdì Santo",
+            "name": "Venerdì Santo «Passione del Signore»",
             "color": [
                 "red"
             ],
@@ -5992,7 +5992,7 @@
         },
         {
             "event_key": "EasterVigil",
-            "name": "Vigilia Pasquale",
+            "name": "Veglia Pasquale nella notte santa",
             "color": [
                 "white"
             ],
@@ -6022,7 +6022,7 @@
         },
         {
             "event_key": "Easter",
-            "name": "Domenica di Pasqua",
+            "name": "Domenica di Pasqua «Risurrezione del Signore»",
             "color": [
                 "white"
             ],
@@ -6052,7 +6052,7 @@
         },
         {
             "event_key": "MonOctaveEaster",
-            "name": "Lunedì dell'Ottava di Pasqua",
+            "name": "Lunedì fra l'Ottava di Pasqua",
             "color": [
                 "white"
             ],
@@ -6082,7 +6082,7 @@
         },
         {
             "event_key": "TueOctaveEaster",
-            "name": "Martedì dell'Ottava di Pasqua",
+            "name": "Martedì fra l'Ottava di Pasqua",
             "color": [
                 "white"
             ],
@@ -6112,7 +6112,7 @@
         },
         {
             "event_key": "WedOctaveEaster",
-            "name": "Mercoledì dell'Ottava di Pasqua",
+            "name": "Mercoledì fra l'Ottava di Pasqua",
             "color": [
                 "white"
             ],
@@ -6142,7 +6142,7 @@
         },
         {
             "event_key": "ThuOctaveEaster",
-            "name": "Giovedì dell'Ottava di Pasqua",
+            "name": "Giovedì fra l'Ottava di Pasqua",
             "color": [
                 "white"
             ],
@@ -6172,7 +6172,7 @@
         },
         {
             "event_key": "FriOctaveEaster",
-            "name": "Venerdì dell'Ottava di Pasqua",
+            "name": "Venerdì fra l'Ottava di Pasqua",
             "color": [
                 "white"
             ],
@@ -6202,7 +6202,7 @@
         },
         {
             "event_key": "SatOctaveEaster",
-            "name": "Sabato dell'Ottava di Pasqua",
+            "name": "Sabato fra l'Ottava di Pasqua",
             "color": [
                 "white"
             ],
@@ -6232,7 +6232,7 @@
         },
         {
             "event_key": "Easter2_vigil",
-            "name": "Seconda Domenica della Pasqua oppure Domenica della Divina Misericordia Messa della vigilia",
+            "name": "II domenica di Pasqua o della Divina Misericordia Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -6265,7 +6265,7 @@
         },
         {
             "event_key": "Easter2",
-            "name": "Seconda Domenica della Pasqua oppure Domenica della Divina Misericordia",
+            "name": "II domenica di Pasqua o della Divina Misericordia",
             "color": [
                 "white"
             ],
@@ -6299,7 +6299,7 @@
         },
         {
             "event_key": "EasterWeekday2Monday",
-            "name": "Lunedì della Seconda Settimana di Pasqua",
+            "name": "Lunedì della Seconda settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -6329,7 +6329,7 @@
         },
         {
             "event_key": "EasterWeekday2Tuesday",
-            "name": "Martedì della Seconda Settimana di Pasqua",
+            "name": "Martedì della Seconda settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -6359,7 +6359,7 @@
         },
         {
             "event_key": "EasterWeekday2Wednesday",
-            "name": "Mercoledì della Seconda Settimana di Pasqua",
+            "name": "Mercoledì della Seconda settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -6389,7 +6389,7 @@
         },
         {
             "event_key": "EasterWeekday2Thursday",
-            "name": "Giovedì della Seconda Settimana di Pasqua",
+            "name": "Giovedì della Seconda settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -6419,7 +6419,7 @@
         },
         {
             "event_key": "EasterWeekday2Friday",
-            "name": "Venerdì della Seconda Settimana di Pasqua",
+            "name": "Venerdì della Seconda settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -6449,7 +6449,7 @@
         },
         {
             "event_key": "StAnselm",
-            "name": "Sant'Anselmo di Canterbury, vescovo e dottore della Chiesa",
+            "name": "Sant'Anselmo, vescovo e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -6482,7 +6482,7 @@
         },
         {
             "event_key": "EasterWeekday2Saturday",
-            "name": "Sabato della Seconda Settimana di Pasqua",
+            "name": "Sabato della Seconda settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -6512,7 +6512,7 @@
         },
         {
             "event_key": "Easter3_vigil",
-            "name": "Terza Domenica della Pasqua Messa della vigilia",
+            "name": "III domenica di Pasqua Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -6545,7 +6545,7 @@
         },
         {
             "event_key": "Easter3",
-            "name": "Terza Domenica della Pasqua",
+            "name": "III domenica di Pasqua",
             "color": [
                 "white"
             ],
@@ -6579,7 +6579,7 @@
         },
         {
             "event_key": "EasterWeekday3Monday",
-            "name": "Lunedì della Terza Settimana di Pasqua",
+            "name": "Lunedì della Terza settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -6609,7 +6609,7 @@
         },
         {
             "event_key": "StFidelisSigmaringen",
-            "name": "San Fedele di Sigmaringen, sacerdote e martire",
+            "name": "San Fedele da Sigmaringen, presbitero e martire",
             "color": [
                 "white",
                 "red"
@@ -6644,7 +6644,7 @@
         },
         {
             "event_key": "StMarkEvangelist",
-            "name": "San Marco Evangelista",
+            "name": "San Marco, evangelista",
             "color": [
                 "red"
             ],
@@ -6676,7 +6676,7 @@
         },
         {
             "event_key": "EasterWeekday3Wednesday",
-            "name": "Mercoledì della Terza Settimana di Pasqua",
+            "name": "Mercoledì della Terza settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -6706,7 +6706,7 @@
         },
         {
             "event_key": "EasterWeekday3Thursday",
-            "name": "Giovedì della Terza Settimana di Pasqua",
+            "name": "Giovedì della Terza settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -6736,7 +6736,7 @@
         },
         {
             "event_key": "EasterWeekday3Friday",
-            "name": "Venerdì della Terza Settimana di Pasqua",
+            "name": "Venerdì della Terza settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -6766,7 +6766,7 @@
         },
         {
             "event_key": "StPeterChanel",
-            "name": "San Pietro Chanel, sacerdote e martire",
+            "name": "San Pietro Chanel, presbitero e martire",
             "color": [
                 "white",
                 "red"
@@ -6865,7 +6865,7 @@
         },
         {
             "event_key": "Easter4_vigil",
-            "name": "Quarta Domenica della Pasqua Messa della vigilia",
+            "name": "IV domenica di Pasqua Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -6898,7 +6898,7 @@
         },
         {
             "event_key": "Easter4",
-            "name": "Quarta Domenica della Pasqua",
+            "name": "IV domenica di Pasqua",
             "color": [
                 "white"
             ],
@@ -6932,7 +6932,7 @@
         },
         {
             "event_key": "EasterWeekday4Monday",
-            "name": "Lunedì della Quarta Settimana di Pasqua",
+            "name": "Lunedì della Quarta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -6962,7 +6962,7 @@
         },
         {
             "event_key": "StJosephWorker",
-            "name": "San Giuseppe Lavoratore",
+            "name": "San Giuseppe lavoratore",
             "color": [
                 "white"
             ],
@@ -6994,7 +6994,7 @@
         },
         {
             "event_key": "StAthanasius",
-            "name": "Sant'Atanasio, vescovo e dottore",
+            "name": "Sant'Atanasio, vescovo e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -7058,7 +7058,7 @@
         },
         {
             "event_key": "EasterWeekday4Thursday",
-            "name": "Giovedì della Quarta Settimana di Pasqua",
+            "name": "Giovedì della Quarta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7088,7 +7088,7 @@
         },
         {
             "event_key": "EasterWeekday4Friday",
-            "name": "Venerdì della Quarta Settimana di Pasqua",
+            "name": "Venerdì della Quarta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7118,7 +7118,7 @@
         },
         {
             "event_key": "EasterWeekday4Saturday",
-            "name": "Sabato della Quarta Settimana di Pasqua",
+            "name": "Sabato della Quarta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7148,7 +7148,7 @@
         },
         {
             "event_key": "Easter5_vigil",
-            "name": "Quinta Domenica della Pasqua Messa della vigilia",
+            "name": "V domenica di Pasqua Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -7181,7 +7181,7 @@
         },
         {
             "event_key": "Easter5",
-            "name": "Quinta Domenica della Pasqua",
+            "name": "V domenica di Pasqua",
             "color": [
                 "white"
             ],
@@ -7215,7 +7215,7 @@
         },
         {
             "event_key": "EasterWeekday5Monday",
-            "name": "Lunedì della Quinta Settimana di Pasqua",
+            "name": "Lunedì della Quinta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7245,7 +7245,7 @@
         },
         {
             "event_key": "EasterWeekday5Tuesday",
-            "name": "Martedì della Quinta Settimana di Pasqua",
+            "name": "Martedì della Quinta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7275,7 +7275,7 @@
         },
         {
             "event_key": "EasterWeekday5Wednesday",
-            "name": "Mercoledì della Quinta Settimana di Pasqua",
+            "name": "Mercoledì della Quinta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7305,7 +7305,7 @@
         },
         {
             "event_key": "StJohnAvila",
-            "name": "San Giovanni d'Avila, sacerdote e dottore della Chiesa",
+            "name": "San Giovanni de Avila, presbitero e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -7338,7 +7338,7 @@
         },
         {
             "event_key": "EasterWeekday5Thursday",
-            "name": "Giovedì della Quinta Settimana di Pasqua",
+            "name": "Giovedì della Quinta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7368,7 +7368,7 @@
         },
         {
             "event_key": "EasterWeekday5Friday",
-            "name": "Venerdì della Quinta Settimana di Pasqua",
+            "name": "Venerdì della Quinta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7398,7 +7398,7 @@
         },
         {
             "event_key": "StsNereusAchilleus",
-            "name": "Santi Nereo e Achille, martiri",
+            "name": "Santi Nereo e Achilleo, martiri",
             "color": [
                 "red"
             ],
@@ -7462,7 +7462,7 @@
         },
         {
             "event_key": "EasterWeekday5Saturday",
-            "name": "Sabato della Quinta Settimana di Pasqua",
+            "name": "Sabato della Quinta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7524,7 +7524,7 @@
         },
         {
             "event_key": "Easter6_vigil",
-            "name": "Sesta Domenica della Pasqua Messa della vigilia",
+            "name": "VI domenica di Pasqua Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -7557,7 +7557,7 @@
         },
         {
             "event_key": "Easter6",
-            "name": "Sesta Domenica della Pasqua",
+            "name": "VI domenica di Pasqua",
             "color": [
                 "white"
             ],
@@ -7591,7 +7591,7 @@
         },
         {
             "event_key": "EasterWeekday6Monday",
-            "name": "Lunedì della Sesta Settimana di Pasqua",
+            "name": "Lunedì della Sesta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7621,7 +7621,7 @@
         },
         {
             "event_key": "EasterWeekday6Tuesday",
-            "name": "Martedì della Sesta Settimana di Pasqua",
+            "name": "Martedì della Sesta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7651,7 +7651,7 @@
         },
         {
             "event_key": "EasterWeekday6Wednesday",
-            "name": "Mercoledì della Sesta Settimana di Pasqua",
+            "name": "Mercoledì della Sesta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7681,7 +7681,7 @@
         },
         {
             "event_key": "EasterWeekday6Thursday",
-            "name": "Giovedì della Sesta Settimana di Pasqua",
+            "name": "Giovedì della Sesta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7746,7 +7746,7 @@
         },
         {
             "event_key": "EasterWeekday6Friday",
-            "name": "Venerdì della Sesta Settimana di Pasqua",
+            "name": "Venerdì della Sesta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7776,7 +7776,7 @@
         },
         {
             "event_key": "EasterWeekday6Saturday",
-            "name": "Sabato della Sesta Settimana di Pasqua",
+            "name": "Sabato della Sesta settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7806,7 +7806,7 @@
         },
         {
             "event_key": "StBernardineSiena",
-            "name": "San Bernardino da Siena, sacerdote",
+            "name": "San Bernardino da Siena, presbitero",
             "color": [
                 "white"
             ],
@@ -7839,7 +7839,7 @@
         },
         {
             "event_key": "Ascension_vigil",
-            "name": "Ascensione Messa della vigilia",
+            "name": "Ascensione del Signore Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -7872,7 +7872,7 @@
         },
         {
             "event_key": "Ascension",
-            "name": "Ascensione",
+            "name": "Ascensione del Signore",
             "color": [
                 "white"
             ],
@@ -7906,7 +7906,7 @@
         },
         {
             "event_key": "EasterWeekday7Monday",
-            "name": "Lunedì della Settima Settimana di Pasqua",
+            "name": "Lunedì della Settima settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7968,7 +7968,7 @@
         },
         {
             "event_key": "EasterWeekday7Tuesday",
-            "name": "Martedì della Settima Settimana di Pasqua",
+            "name": "Martedì della Settima settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -7998,7 +7998,7 @@
         },
         {
             "event_key": "EasterWeekday7Wednesday",
-            "name": "Mercoledì della Settima Settimana di Pasqua",
+            "name": "Mercoledì della Settima settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -8028,7 +8028,7 @@
         },
         {
             "event_key": "EasterWeekday7Thursday",
-            "name": "Giovedì della Settima Settimana di Pasqua",
+            "name": "Giovedì della Settima settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -8058,7 +8058,7 @@
         },
         {
             "event_key": "StBedeVenerable",
-            "name": "San Beda il Venerabile, sacerdote e dottore",
+            "name": "San Beda Venerabile, presbitero e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -8123,7 +8123,7 @@
         },
         {
             "event_key": "StMaryMagdalenePazzi",
-            "name": "Santa Maria Maddalena de Pazzi, vergine",
+            "name": "Santa Maria Maddalena de' Pazzi, vergine",
             "color": [
                 "white"
             ],
@@ -8156,7 +8156,7 @@
         },
         {
             "event_key": "StPhilipNeri",
-            "name": "San Filippo Neri, sacerdote",
+            "name": "San Filippo Neri, presbitero",
             "color": [
                 "white"
             ],
@@ -8188,7 +8188,7 @@
         },
         {
             "event_key": "EasterWeekday7Saturday",
-            "name": "Sabato della Settima Settimana di Pasqua",
+            "name": "Sabato della Settima settimana di Pasqua",
             "color": [
                 "white"
             ],
@@ -8251,7 +8251,7 @@
         },
         {
             "event_key": "Pentecost_vigil",
-            "name": "Pentecoste Messa della vigilia",
+            "name": "Domenica di Pentecoste Messa vespertina nella vigilia",
             "color": [
                 "red"
             ],
@@ -8283,7 +8283,7 @@
         },
         {
             "event_key": "Pentecost",
-            "name": "Pentecoste",
+            "name": "Domenica di Pentecoste",
             "color": [
                 "red"
             ],
@@ -8317,7 +8317,7 @@
         },
         {
             "event_key": "MaryMotherChurch",
-            "name": "Beata Vergine Maria, Madre della Chiesa",
+            "name": "Beata Vergine Maria Madre della Chiesa",
             "color": [
                 "white"
             ],
@@ -8349,7 +8349,7 @@
         },
         {
             "event_key": "OrdWeekday8Tuesday",
-            "name": "Martedì della Ottava Settimana del Tempo Ordinario",
+            "name": "Martedì della Ottava settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -8380,7 +8380,7 @@
         },
         {
             "event_key": "Visitation",
-            "name": "Visitazione della Beata Vergine Maria",
+            "name": "Visitazione della beata Vergine Maria",
             "color": [
                 "white"
             ],
@@ -8412,7 +8412,7 @@
         },
         {
             "event_key": "StJustinMartyr",
-            "name": "San Giustino martire",
+            "name": "San Giustino, martire",
             "color": [
                 "red"
             ],
@@ -8444,7 +8444,7 @@
         },
         {
             "event_key": "OrdWeekday8Friday",
-            "name": "Venerdì della Ottava Settimana del Tempo Ordinario",
+            "name": "Venerdì della Ottava settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -8539,7 +8539,7 @@
         },
         {
             "event_key": "Trinity_vigil",
-            "name": "Domenica della Santissima Trinità Messa della vigilia",
+            "name": "Santissima Trinità Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -8572,7 +8572,7 @@
         },
         {
             "event_key": "Trinity",
-            "name": "Domenica della Santissima Trinità",
+            "name": "Santissima Trinità",
             "color": [
                 "white"
             ],
@@ -8641,7 +8641,7 @@
         },
         {
             "event_key": "OrdWeekday9Tuesday",
-            "name": "Martedì della Nona Settimana del Tempo Ordinario",
+            "name": "Martedì della Nona settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -8672,7 +8672,7 @@
         },
         {
             "event_key": "StNorbert",
-            "name": "San Norberto",
+            "name": "San Norberto, vescovo",
             "color": [
                 "white"
             ],
@@ -8705,7 +8705,7 @@
         },
         {
             "event_key": "OrdWeekday9Wednesday",
-            "name": "Mercoledì della Nona Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Nona settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -8736,7 +8736,7 @@
         },
         {
             "event_key": "OrdWeekday9Thursday",
-            "name": "Giovedì della Nona Settimana del Tempo Ordinario",
+            "name": "Giovedì della Nona settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -8767,7 +8767,7 @@
         },
         {
             "event_key": "OrdWeekday9Friday",
-            "name": "Venerdì della Nona Settimana del Tempo Ordinario",
+            "name": "Venerdì della Nona settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -8798,7 +8798,7 @@
         },
         {
             "event_key": "StEphrem",
-            "name": "Sant'Efrem, diacono e dottore",
+            "name": "Sant'Efrem, diacono e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -8830,7 +8830,7 @@
         },
         {
             "event_key": "OrdWeekday9Saturday",
-            "name": "Sabato della Nona Settimana del Tempo Ordinario",
+            "name": "Sabato della Nona settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -8861,7 +8861,7 @@
         },
         {
             "event_key": "SatMemBVM5",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -8893,7 +8893,7 @@
         },
         {
             "event_key": "CorpusChristi_vigil",
-            "name": "Santissimo Corpo e Sangue di Cristo Messa della vigilia",
+            "name": "Santissimo Corpo e Sangue di Cristo Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -8960,7 +8960,7 @@
         },
         {
             "event_key": "OrdWeekday10Monday",
-            "name": "Lunedì della Decima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Decima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -8991,7 +8991,7 @@
         },
         {
             "event_key": "StAnthonyPadua",
-            "name": "Sant'Antonio da Padova, sacerdote e dottore",
+            "name": "Sant'Antonio di Padova, presbitero e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -9025,7 +9025,7 @@
         },
         {
             "event_key": "OrdWeekday10Wednesday",
-            "name": "Mercoledì della Decima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Decima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -9056,7 +9056,7 @@
         },
         {
             "event_key": "OrdWeekday10Thursday",
-            "name": "Giovedì della Decima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Decima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -9087,7 +9087,7 @@
         },
         {
             "event_key": "SacredHeart_vigil",
-            "name": "Sacratissimo Cuore di Gesù Messa della vigilia",
+            "name": "Sacratissimo Cuore di Gesù Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -9154,7 +9154,7 @@
         },
         {
             "event_key": "ImmaculateHeart",
-            "name": "Cuore Immacolato della Beata Vergine Maria",
+            "name": "Cuore Immacolato della beata Vergine Maria",
             "color": [
                 "white"
             ],
@@ -9184,7 +9184,7 @@
         },
         {
             "event_key": "OrdSunday11_vigil",
-            "name": "XI Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XI domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -9217,7 +9217,7 @@
         },
         {
             "event_key": "OrdSunday11",
-            "name": "XI Domenica del Tempo Ordinario",
+            "name": "XI domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -9251,7 +9251,7 @@
         },
         {
             "event_key": "OrdWeekday11Monday",
-            "name": "Lunedì della Undicesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Undicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -9314,7 +9314,7 @@
         },
         {
             "event_key": "OrdWeekday11Tuesday",
-            "name": "Martedì della Undicesima Settimana del Tempo Ordinario",
+            "name": "Martedì della Undicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -9377,7 +9377,7 @@
         },
         {
             "event_key": "OrdWeekday11Thursday",
-            "name": "Giovedì della Undicesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Undicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -9408,7 +9408,7 @@
         },
         {
             "event_key": "StPaulinusNola",
-            "name": "San Paolino da Nola, vescovo",
+            "name": "San Paolino di Nola, vescovo",
             "color": [
                 "white"
             ],
@@ -9440,7 +9440,7 @@
         },
         {
             "event_key": "StsJohnFisherThomasMore",
-            "name": "Santi Giovanni Fisher, vescovo e martire e Tommaso Moro, martire",
+            "name": "Santi Giovanni Fisher, vescovo, e Tommaso Moro, martiri",
             "color": [
                 "red"
             ],
@@ -9472,7 +9472,7 @@
         },
         {
             "event_key": "OrdWeekday11Friday",
-            "name": "Venerdì della Undicesima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Undicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -9503,7 +9503,7 @@
         },
         {
             "event_key": "NativityJohnBaptist_vigil",
-            "name": "Natività di San Giovanni Battista Messa della vigilia",
+            "name": "Natività di san Giovanni Battista Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -9536,7 +9536,7 @@
         },
         {
             "event_key": "NativityJohnBaptist",
-            "name": "Natività di San Giovanni Battista",
+            "name": "Natività di san Giovanni Battista",
             "color": [
                 "white"
             ],
@@ -9571,7 +9571,7 @@
         },
         {
             "event_key": "OrdSunday12_vigil",
-            "name": "XII Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XII domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -9604,7 +9604,7 @@
         },
         {
             "event_key": "OrdSunday12",
-            "name": "XII Domenica del Tempo Ordinario",
+            "name": "XII domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -9638,7 +9638,7 @@
         },
         {
             "event_key": "OrdWeekday12Monday",
-            "name": "Lunedì della Dodicesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Dodicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -9669,7 +9669,7 @@
         },
         {
             "event_key": "OrdWeekday12Tuesday",
-            "name": "Martedì della Dodicesima Settimana del Tempo Ordinario",
+            "name": "Martedì della Dodicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -9700,7 +9700,7 @@
         },
         {
             "event_key": "StCyrilAlexandria",
-            "name": "San Cirillo di Alessandria, vescovo e dottore",
+            "name": "San Cirillo di Alessandria, vescovo e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -9767,7 +9767,7 @@
         },
         {
             "event_key": "StsPeterPaulAp_vigil",
-            "name": "Santi Pietro e Paolo, Apostoli Messa della vigilia",
+            "name": "Santi Pietro e Paolo, apostoli Messa vespertina nella vigilia",
             "color": [
                 "red"
             ],
@@ -9800,7 +9800,7 @@
         },
         {
             "event_key": "StsPeterPaulAp",
-            "name": "Santi Pietro e Paolo, Apostoli",
+            "name": "Santi Pietro e Paolo, apostoli",
             "color": [
                 "red"
             ],
@@ -9835,7 +9835,7 @@
         },
         {
             "event_key": "OrdWeekday12Friday",
-            "name": "Venerdì della Dodicesima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Dodicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -9866,7 +9866,7 @@
         },
         {
             "event_key": "FirstMartyrsRome",
-            "name": "Santi Primi Martiri della Chiesa Romana",
+            "name": "Santi Primi Martiri della Chiesa romana",
             "color": [
                 "red"
             ],
@@ -9898,7 +9898,7 @@
         },
         {
             "event_key": "OrdWeekday12Saturday",
-            "name": "Sabato della Dodicesima Settimana del Tempo Ordinario",
+            "name": "Sabato della Dodicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -9929,7 +9929,7 @@
         },
         {
             "event_key": "SatMemBVM6",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -9961,7 +9961,7 @@
         },
         {
             "event_key": "OrdSunday13_vigil",
-            "name": "XIII Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XIII domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -9994,7 +9994,7 @@
         },
         {
             "event_key": "OrdSunday13",
-            "name": "XIII Domenica del Tempo Ordinario",
+            "name": "XIII domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10028,7 +10028,7 @@
         },
         {
             "event_key": "StThomasAp",
-            "name": "San Tommaso Apostolo",
+            "name": "San Tommaso, apostolo",
             "color": [
                 "red"
             ],
@@ -10060,7 +10060,7 @@
         },
         {
             "event_key": "OrdWeekday13Tuesday",
-            "name": "Martedì della Tredicesima Settimana del Tempo Ordinario",
+            "name": "Martedì della Tredicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10123,7 +10123,7 @@
         },
         {
             "event_key": "OrdWeekday13Wednesday",
-            "name": "Mercoledì della Tredicesima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Tredicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10154,7 +10154,7 @@
         },
         {
             "event_key": "StAnthonyZaccaria",
-            "name": "Sant'Antonio Zaccaria, sacerdote",
+            "name": "Sant'Antonio Maria Zaccaria, presbitero",
             "color": [
                 "white"
             ],
@@ -10188,7 +10188,7 @@
         },
         {
             "event_key": "OrdWeekday13Thursday",
-            "name": "Giovedì della Tredicesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Tredicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10254,7 +10254,7 @@
         },
         {
             "event_key": "OrdWeekday13Friday",
-            "name": "Venerdì della Tredicesima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Tredicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10285,7 +10285,7 @@
         },
         {
             "event_key": "OrdWeekday13Saturday",
-            "name": "Sabato della Tredicesima Settimana del Tempo Ordinario",
+            "name": "Sabato della Tredicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10316,7 +10316,7 @@
         },
         {
             "event_key": "SatMemBVM7",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -10348,7 +10348,7 @@
         },
         {
             "event_key": "OrdSunday14_vigil",
-            "name": "XIV Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XIV domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -10381,7 +10381,7 @@
         },
         {
             "event_key": "OrdSunday14",
-            "name": "XIV Domenica del Tempo Ordinario",
+            "name": "XIV domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10415,7 +10415,7 @@
         },
         {
             "event_key": "OrdWeekday14Monday",
-            "name": "Lunedì della Quattordicesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Quattordicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10478,7 +10478,7 @@
         },
         {
             "event_key": "OrdWeekday14Wednesday",
-            "name": "Mercoledì della Quattordicesima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Quattordicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10509,7 +10509,7 @@
         },
         {
             "event_key": "OrdWeekday14Thursday",
-            "name": "Giovedì della Quattordicesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Quattordicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10572,7 +10572,7 @@
         },
         {
             "event_key": "OrdWeekday14Friday",
-            "name": "Venerdì della Quattordicesima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Quattordicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10603,7 +10603,7 @@
         },
         {
             "event_key": "StCamillusDeLellis",
-            "name": "San Camillo de Lellis, sacerdote",
+            "name": "San Camillo de Lellis, presbitero",
             "color": [
                 "white"
             ],
@@ -10635,7 +10635,7 @@
         },
         {
             "event_key": "StBonaventure",
-            "name": "San Bonaventura, vescovo e dottore",
+            "name": "San Bonaventura, vescovo e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -10668,7 +10668,7 @@
         },
         {
             "event_key": "OrdSunday15_vigil",
-            "name": "XV Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XV domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -10701,7 +10701,7 @@
         },
         {
             "event_key": "OrdSunday15",
-            "name": "XV Domenica del Tempo Ordinario",
+            "name": "XV domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10735,7 +10735,7 @@
         },
         {
             "event_key": "OrdWeekday15Monday",
-            "name": "Lunedì della Quindicesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Quindicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10766,7 +10766,7 @@
         },
         {
             "event_key": "OrdWeekday15Tuesday",
-            "name": "Martedì della Quindicesima Settimana del Tempo Ordinario",
+            "name": "Martedì della Quindicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10797,7 +10797,7 @@
         },
         {
             "event_key": "OrdWeekday15Wednesday",
-            "name": "Mercoledì della Quindicesima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Quindicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10828,7 +10828,7 @@
         },
         {
             "event_key": "OrdWeekday15Thursday",
-            "name": "Giovedì della Quindicesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Quindicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10894,7 +10894,7 @@
         },
         {
             "event_key": "OrdWeekday15Friday",
-            "name": "Venerdì della Quindicesima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Quindicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10925,7 +10925,7 @@
         },
         {
             "event_key": "StLawrenceBrindisi",
-            "name": "San Lorenzo da Brindisi, sacerdote e dottore",
+            "name": "San Lorenzo da Brindisi, presbitero e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -10991,7 +10991,7 @@
         },
         {
             "event_key": "OrdSunday16_vigil",
-            "name": "XVI Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XVI domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -11024,7 +11024,7 @@
         },
         {
             "event_key": "OrdSunday16",
-            "name": "XVI Domenica del Tempo Ordinario",
+            "name": "XVI domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -11058,7 +11058,7 @@
         },
         {
             "event_key": "OrdWeekday16Monday",
-            "name": "Lunedì della Sedicesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Sedicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -11154,7 +11154,7 @@
         },
         {
             "event_key": "StsJoachimAnne",
-            "name": "Santi Gioacchino e Anna",
+            "name": "Santi Gioacchino e Anna, genitori della beata Vergine Maria",
             "color": [
                 "white"
             ],
@@ -11186,7 +11186,7 @@
         },
         {
             "event_key": "OrdWeekday16Thursday",
-            "name": "Giovedì della Sedicesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Sedicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -11217,7 +11217,7 @@
         },
         {
             "event_key": "OrdWeekday16Friday",
-            "name": "Venerdì della Sedicesima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Sedicesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -11280,7 +11280,7 @@
         },
         {
             "event_key": "OrdSunday17_vigil",
-            "name": "XVII Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XVII domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -11313,7 +11313,7 @@
         },
         {
             "event_key": "OrdSunday17",
-            "name": "XVII Domenica del Tempo Ordinario",
+            "name": "XVII domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -11347,7 +11347,7 @@
         },
         {
             "event_key": "StIgnatiusLoyola",
-            "name": "Sant'Ignazio da Loyola, sacerdote",
+            "name": "Sant'Ignazio di Loyola, presbitero",
             "color": [
                 "white"
             ],
@@ -11379,7 +11379,7 @@
         },
         {
             "event_key": "StAlphonsusMariaDeLiguori",
-            "name": "Sant'Alfonso Maria de Liguori, vescovo e dottore",
+            "name": "Sant'Alfonso Maria de' Liguori, vescovo e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -11412,7 +11412,7 @@
         },
         {
             "event_key": "OrdWeekday17Wednesday",
-            "name": "Mercoledì della Diciassettesima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Diciassettesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -11443,7 +11443,7 @@
         },
         {
             "event_key": "StEusebius",
-            "name": "Sant'Eusebio da Vercelli, vescovo",
+            "name": "Sant'Eusebio di Vercelli, vescovo",
             "color": [
                 "white"
             ],
@@ -11475,7 +11475,7 @@
         },
         {
             "event_key": "StPeterJulianEymard",
-            "name": "San Pier Giuliano Eymard, sacerdote",
+            "name": "San Pietro Giuliano Eymard, presbitero",
             "color": [
                 "white"
             ],
@@ -11508,7 +11508,7 @@
         },
         {
             "event_key": "OrdWeekday17Thursday",
-            "name": "Giovedì della Diciassettesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Diciassettesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -11539,7 +11539,7 @@
         },
         {
             "event_key": "StJeanVianney",
-            "name": "San Giovanni Vianney (il Curato d'Ars), sacerdote",
+            "name": "San Giovanni Maria Vianney, presbitero",
             "color": [
                 "white"
             ],
@@ -11571,7 +11571,7 @@
         },
         {
             "event_key": "OrdWeekday17Saturday",
-            "name": "Sabato della Diciassettesima Settimana del Tempo Ordinario",
+            "name": "Sabato della Diciassettesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -11602,7 +11602,7 @@
         },
         {
             "event_key": "DedicationStMaryMajor",
-            "name": "Dedicazione della Basilica di Santa Maria Maggiore",
+            "name": "Dedicazione della basilica di santa Maria Maggiore",
             "color": [
                 "white"
             ],
@@ -11634,7 +11634,7 @@
         },
         {
             "event_key": "SatMemBVM8",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -11666,7 +11666,7 @@
         },
         {
             "event_key": "Transfiguration_vigil",
-            "name": "Trasfigurazione del Signore Messa della vigilia",
+            "name": "Trasfigurazione del Signore Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -11735,7 +11735,7 @@
         },
         {
             "event_key": "OrdWeekday18Monday",
-            "name": "Lunedì della Diciottesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Diciottesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -11766,7 +11766,7 @@
         },
         {
             "event_key": "StSixtusIIPope",
-            "name": "Santi Sisto II, papa, e compagni martiri",
+            "name": "Santi Sisto II, papa, e compagni, martiri",
             "color": [
                 "red"
             ],
@@ -11798,7 +11798,7 @@
         },
         {
             "event_key": "StCajetan",
-            "name": "San Gaetano, sacerdote",
+            "name": "San Gaetano, presbitero",
             "color": [
                 "white"
             ],
@@ -11831,7 +11831,7 @@
         },
         {
             "event_key": "StDominic",
-            "name": "San Domenico, sacerdote",
+            "name": "San Domenico, presbitero",
             "color": [
                 "white"
             ],
@@ -11965,7 +11965,7 @@
         },
         {
             "event_key": "OrdWeekday18Saturday",
-            "name": "Sabato della Diciottesima Settimana del Tempo Ordinario",
+            "name": "Sabato della Diciottesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -12028,7 +12028,7 @@
         },
         {
             "event_key": "SatMemBVM9",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -12060,7 +12060,7 @@
         },
         {
             "event_key": "OrdSunday19_vigil",
-            "name": "XIX Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XIX domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -12093,7 +12093,7 @@
         },
         {
             "event_key": "OrdSunday19",
-            "name": "XIX Domenica del Tempo Ordinario",
+            "name": "XIX domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -12127,7 +12127,7 @@
         },
         {
             "event_key": "StMaximilianKolbe",
-            "name": "San Massimiliano Kolbe, sacerdote e martire",
+            "name": "San Massimiliano Maria Kolbe, presbitero e martire",
             "color": [
                 "white",
                 "red"
@@ -12161,7 +12161,7 @@
         },
         {
             "event_key": "Assumption_vigil",
-            "name": "Assunzione della Beata Vergine Maria Messa della vigilia",
+            "name": "Assunzione della beata Vergine Maria Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -12195,7 +12195,7 @@
         },
         {
             "event_key": "Assumption",
-            "name": "Assunzione della Beata Vergine Maria",
+            "name": "Assunzione della beata Vergine Maria",
             "color": [
                 "white"
             ],
@@ -12231,7 +12231,7 @@
         },
         {
             "event_key": "OrdWeekday19Wednesday",
-            "name": "Mercoledì della Diciannovesima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Diciannovesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -12294,7 +12294,7 @@
         },
         {
             "event_key": "OrdWeekday19Thursday",
-            "name": "Giovedì della Diciannovesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Diciannovesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -12325,7 +12325,7 @@
         },
         {
             "event_key": "OrdWeekday19Friday",
-            "name": "Venerdì della Diciannovesima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Diciannovesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -12356,7 +12356,7 @@
         },
         {
             "event_key": "OrdWeekday19Saturday",
-            "name": "Sabato della Diciannovesima Settimana del Tempo Ordinario",
+            "name": "Sabato della Diciannovesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -12387,7 +12387,7 @@
         },
         {
             "event_key": "StJohnEudes",
-            "name": "San Giovanni Eudes, sacerdote",
+            "name": "San Giovanni Eudes, presbitero",
             "color": [
                 "white"
             ],
@@ -12420,7 +12420,7 @@
         },
         {
             "event_key": "SatMemBVM10",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -12452,7 +12452,7 @@
         },
         {
             "event_key": "OrdSunday20_vigil",
-            "name": "XX Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XX domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -12485,7 +12485,7 @@
         },
         {
             "event_key": "OrdSunday20",
-            "name": "XX Domenica del Tempo Ordinario",
+            "name": "XX domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -12551,7 +12551,7 @@
         },
         {
             "event_key": "QueenshipMary",
-            "name": "Beata Maria Vergine Regina",
+            "name": "Beata Vergine Maria Regina",
             "color": [
                 "white"
             ],
@@ -12583,7 +12583,7 @@
         },
         {
             "event_key": "OrdWeekday20Wednesday",
-            "name": "Mercoledì della Ventesima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Ventesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -12678,7 +12678,7 @@
         },
         {
             "event_key": "OrdWeekday20Friday",
-            "name": "Venerdì della Ventesima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Ventesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -12709,7 +12709,7 @@
         },
         {
             "event_key": "StLouis",
-            "name": "San Luigi",
+            "name": "San Luigi IX",
             "color": [
                 "white"
             ],
@@ -12741,7 +12741,7 @@
         },
         {
             "event_key": "StJosephCalasanz",
-            "name": "San Giuseppe da Calasanzio, sacerdote",
+            "name": "San Giuseppe Calasanzio, presbitero",
             "color": [
                 "white"
             ],
@@ -12774,7 +12774,7 @@
         },
         {
             "event_key": "OrdWeekday20Saturday",
-            "name": "Sabato della Ventesima Settimana del Tempo Ordinario",
+            "name": "Sabato della Ventesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -12805,7 +12805,7 @@
         },
         {
             "event_key": "SatMemBVM11",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -12837,7 +12837,7 @@
         },
         {
             "event_key": "OrdSunday21_vigil",
-            "name": "XXI Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XXI domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -12870,7 +12870,7 @@
         },
         {
             "event_key": "OrdSunday21",
-            "name": "XXI Domenica del Tempo Ordinario",
+            "name": "XXI domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -12904,7 +12904,7 @@
         },
         {
             "event_key": "StAugustineHippo",
-            "name": "Sant'Agostino di Ippona, vescovo e dottore della Chiesa",
+            "name": "Sant'Agostino, vescovo e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -12936,7 +12936,7 @@
         },
         {
             "event_key": "BeheadingJohnBaptist",
-            "name": "Martirio di San Giovanni Battista",
+            "name": "Martirio di san Giovanni Battista",
             "color": [
                 "red"
             ],
@@ -12968,7 +12968,7 @@
         },
         {
             "event_key": "OrdWeekday21Wednesday",
-            "name": "Mercoledì della Vent­unesima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Vent­unesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -12999,7 +12999,7 @@
         },
         {
             "event_key": "OrdWeekday21Thursday",
-            "name": "Giovedì della Vent­unesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Vent­unesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -13030,7 +13030,7 @@
         },
         {
             "event_key": "OrdWeekday21Friday",
-            "name": "Venerdì della Vent­unesima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Vent­unesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -13061,7 +13061,7 @@
         },
         {
             "event_key": "OrdWeekday21Saturday",
-            "name": "Sabato della Vent­unesima Settimana del Tempo Ordinario",
+            "name": "Sabato della Vent­unesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -13092,7 +13092,7 @@
         },
         {
             "event_key": "SatMemBVM12",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -13124,7 +13124,7 @@
         },
         {
             "event_key": "OrdSunday22_vigil",
-            "name": "XXII Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XXII domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -13157,7 +13157,7 @@
         },
         {
             "event_key": "OrdSunday22",
-            "name": "XXII Domenica del Tempo Ordinario",
+            "name": "XXII domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -13191,7 +13191,7 @@
         },
         {
             "event_key": "OrdWeekday22Monday",
-            "name": "Lunedì della Venti­duesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Venti­duesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -13222,7 +13222,7 @@
         },
         {
             "event_key": "OrdWeekday22Tuesday",
-            "name": "Martedì della Venti­duesima Settimana del Tempo Ordinario",
+            "name": "Martedì della Venti­duesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -13253,7 +13253,7 @@
         },
         {
             "event_key": "OrdWeekday22Wednesday",
-            "name": "Mercoledì della Venti­duesima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Venti­duesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -13284,7 +13284,7 @@
         },
         {
             "event_key": "OrdWeekday22Thursday",
-            "name": "Giovedì della Venti­duesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Venti­duesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -13315,7 +13315,7 @@
         },
         {
             "event_key": "NativityVirginMary",
-            "name": "Natività della Beata Vergine Maria",
+            "name": "Natività della beata Vergine Maria",
             "color": [
                 "white"
             ],
@@ -13347,7 +13347,7 @@
         },
         {
             "event_key": "OrdWeekday22Saturday",
-            "name": "Sabato della Venti­duesima Settimana del Tempo Ordinario",
+            "name": "Sabato della Venti­duesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -13378,7 +13378,7 @@
         },
         {
             "event_key": "StPeterClaver",
-            "name": "San Pietro Claver, sacerdote",
+            "name": "San Pietro Claver, presbitero",
             "color": [
                 "white"
             ],
@@ -13411,7 +13411,7 @@
         },
         {
             "event_key": "SatMemBVM13",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -13443,7 +13443,7 @@
         },
         {
             "event_key": "OrdSunday23_vigil",
-            "name": "XXIII Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XXIII domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -13476,7 +13476,7 @@
         },
         {
             "event_key": "OrdSunday23",
-            "name": "XXIII Domenica del Tempo Ordinario",
+            "name": "XXIII domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -13510,7 +13510,7 @@
         },
         {
             "event_key": "OrdWeekday23Monday",
-            "name": "Lunedì della Venti­treesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Venti­treesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -13541,7 +13541,7 @@
         },
         {
             "event_key": "OrdWeekday23Tuesday",
-            "name": "Martedì della Venti­treesima Settimana del Tempo Ordinario",
+            "name": "Martedì della Venti­treesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -13604,7 +13604,7 @@
         },
         {
             "event_key": "StJohnChrysostom",
-            "name": "San Giovanni Crisostomo, vescovo e dottore",
+            "name": "San Giovanni Crisostomo, vescovo e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -13735,7 +13735,7 @@
         },
         {
             "event_key": "OrdSunday24_vigil",
-            "name": "XXIV Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XXIV domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -13768,7 +13768,7 @@
         },
         {
             "event_key": "OrdSunday24",
-            "name": "XXIV Domenica del Tempo Ordinario",
+            "name": "XXIV domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -13802,7 +13802,7 @@
         },
         {
             "event_key": "OrdWeekday24Monday",
-            "name": "Lunedì della Venti­quattresima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Venti­quattresima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -13833,7 +13833,7 @@
         },
         {
             "event_key": "OrdWeekday24Tuesday",
-            "name": "Martedì della Venti­quattresima Settimana del Tempo Ordinario",
+            "name": "Martedì della Venti­quattresima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -13899,7 +13899,7 @@
         },
         {
             "event_key": "StAndrewKimTaegon",
-            "name": "Santi Andrea Kim Taegon, sacerdote, Paolo Chong Hasang e compagni martiri",
+            "name": "Santi Andrea Kim Tae-gôn, presbitero, Paolo Chông Ha-sang, e compagni, martiri",
             "color": [
                 "red"
             ],
@@ -13931,7 +13931,7 @@
         },
         {
             "event_key": "StMatthewEvangelist",
-            "name": "San Matteo apostolo ed evangelista",
+            "name": "San Matteo, apostolo ed evangelista",
             "color": [
                 "red"
             ],
@@ -13963,7 +13963,7 @@
         },
         {
             "event_key": "OrdWeekday24Friday",
-            "name": "Venerdì della Venti­quattresima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Venti­quattresima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -14027,7 +14027,7 @@
         },
         {
             "event_key": "OrdSunday25_vigil",
-            "name": "XXV Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XXV domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -14060,7 +14060,7 @@
         },
         {
             "event_key": "OrdSunday25",
-            "name": "XXV Domenica del Tempo Ordinario",
+            "name": "XXV domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -14094,7 +14094,7 @@
         },
         {
             "event_key": "OrdWeekday25Monday",
-            "name": "Lunedì della Venti­cinquesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Venti­cinquesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -14125,7 +14125,7 @@
         },
         {
             "event_key": "OrdWeekday25Tuesday",
-            "name": "Martedì della Venti­cinquesima Settimana del Tempo Ordinario",
+            "name": "Martedì della Venti­cinquesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -14188,7 +14188,7 @@
         },
         {
             "event_key": "StVincentDePaul",
-            "name": "San Vincenzo de Paoli, sacerdote",
+            "name": "San Vincenzo de' Paoli, presbitero",
             "color": [
                 "white"
             ],
@@ -14220,7 +14220,7 @@
         },
         {
             "event_key": "OrdWeekday25Thursday",
-            "name": "Giovedì della Venti­cinquesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Venti­cinquesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -14283,7 +14283,7 @@
         },
         {
             "event_key": "StsLawrenceRuiz",
-            "name": "Santi Lorenzo Ruiz e compagni martiri",
+            "name": "Santi Lorenzo Ruiz e compagni, martiri",
             "color": [
                 "red"
             ],
@@ -14347,7 +14347,7 @@
         },
         {
             "event_key": "StJerome",
-            "name": "San Girolamo, sacerdote e dottore",
+            "name": "San Girolamo, presbitero e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -14379,7 +14379,7 @@
         },
         {
             "event_key": "OrdSunday26_vigil",
-            "name": "XXVI Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XXVI domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -14412,7 +14412,7 @@
         },
         {
             "event_key": "OrdSunday26",
-            "name": "XXVI Domenica del Tempo Ordinario",
+            "name": "XXVI domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -14446,7 +14446,7 @@
         },
         {
             "event_key": "GuardianAngels",
-            "name": "Santi Angeli Custodi",
+            "name": "Santi Angeli custodi",
             "color": [
                 "white"
             ],
@@ -14478,7 +14478,7 @@
         },
         {
             "event_key": "OrdWeekday26Tuesday",
-            "name": "Martedì della Venti­seiesima Settimana del Tempo Ordinario",
+            "name": "Martedì della Venti­seiesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -14541,7 +14541,7 @@
         },
         {
             "event_key": "OrdWeekday26Thursday",
-            "name": "Giovedì della Venti­seiesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Venti­seiesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -14604,7 +14604,7 @@
         },
         {
             "event_key": "OrdWeekday26Friday",
-            "name": "Venerdì della Venti­seiesima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Venti­seiesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -14635,7 +14635,7 @@
         },
         {
             "event_key": "StBruno",
-            "name": "San Bruno, sacerdote",
+            "name": "San Bruno, presbitero",
             "color": [
                 "white"
             ],
@@ -14668,7 +14668,7 @@
         },
         {
             "event_key": "OurLadyOfTheRosary",
-            "name": "Beata Maria Vergine del Rosario",
+            "name": "Beata Vergine Maria del Rosario",
             "color": [
                 "white"
             ],
@@ -14700,7 +14700,7 @@
         },
         {
             "event_key": "OrdSunday27_vigil",
-            "name": "XXVII Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XXVII domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -14733,7 +14733,7 @@
         },
         {
             "event_key": "OrdSunday27",
-            "name": "XXVII Domenica del Tempo Ordinario",
+            "name": "XXVII domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -14767,7 +14767,7 @@
         },
         {
             "event_key": "OrdWeekday27Monday",
-            "name": "Lunedì della Venti­settesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Venti­settesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -14830,7 +14830,7 @@
         },
         {
             "event_key": "StJohnLeonardi",
-            "name": "San Giovanni Leonardi, sacerdote",
+            "name": "San Giovanni Leonardi, presbitero",
             "color": [
                 "white"
             ],
@@ -14863,7 +14863,7 @@
         },
         {
             "event_key": "OrdWeekday27Tuesday",
-            "name": "Martedì della Venti­settesima Settimana del Tempo Ordinario",
+            "name": "Martedì della Venti­settesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -14894,7 +14894,7 @@
         },
         {
             "event_key": "OrdWeekday27Wednesday",
-            "name": "Mercoledì della Venti­settesima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Venti­settesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -14957,7 +14957,7 @@
         },
         {
             "event_key": "OrdWeekday27Thursday",
-            "name": "Giovedì della Venti­settesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Venti­settesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -14988,7 +14988,7 @@
         },
         {
             "event_key": "OrdWeekday27Friday",
-            "name": "Venerdì della Venti­settesima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Venti­settesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -15019,7 +15019,7 @@
         },
         {
             "event_key": "OrdWeekday27Saturday",
-            "name": "Sabato della Venti­settesima Settimana del Tempo Ordinario",
+            "name": "Sabato della Venti­settesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -15085,7 +15085,7 @@
         },
         {
             "event_key": "SatMemBVM14",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -15117,7 +15117,7 @@
         },
         {
             "event_key": "OrdSunday28_vigil",
-            "name": "XXVIII Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XXVIII domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -15150,7 +15150,7 @@
         },
         {
             "event_key": "OrdSunday28",
-            "name": "XXVIII Domenica del Tempo Ordinario",
+            "name": "XXVIII domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -15184,7 +15184,7 @@
         },
         {
             "event_key": "OrdWeekday28Monday",
-            "name": "Lunedì della Vent­ottesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Vent­ottesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -15314,7 +15314,7 @@
         },
         {
             "event_key": "StLukeEvangelist",
-            "name": "San Luca Evangelista",
+            "name": "San Luca, evangelista",
             "color": [
                 "red"
             ],
@@ -15346,7 +15346,7 @@
         },
         {
             "event_key": "OrdWeekday28Thursday",
-            "name": "Giovedì della Vent­ottesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Vent­ottesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -15377,7 +15377,7 @@
         },
         {
             "event_key": "StsJeanBrebeuf",
-            "name": "Santi Giovanni Brebeuf e Isacco Jogues, sacerdoti e compagni martiri",
+            "name": "Santi Giovanni de Brébeuf e Isacco Jogues, presbiteri e compagni, martiri",
             "color": [
                 "red"
             ],
@@ -15391,7 +15391,7 @@
             "common": [
                 "Martyrs:For Missionary Martyrs"
             ],
-            "common_lcl": "Dal Comune dei martiri: per i martiri missionari",
+            "common_lcl": "Dal Comune dei martiri: per i missionari martiri",
             "type": "fixed",
             "date": "2023-10-19T00:00:00+00:00",
             "year": 2023,
@@ -15409,7 +15409,7 @@
         },
         {
             "event_key": "StPaulCross",
-            "name": "San Paolo della Croce, sacerdote",
+            "name": "San Paolo della Croce, presbitero",
             "color": [
                 "white"
             ],
@@ -15441,7 +15441,7 @@
         },
         {
             "event_key": "OrdWeekday28Friday",
-            "name": "Venerdì della Vent­ottesima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Vent­ottesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -15472,7 +15472,7 @@
         },
         {
             "event_key": "OrdWeekday28Saturday",
-            "name": "Sabato della Vent­ottesima Settimana del Tempo Ordinario",
+            "name": "Sabato della Vent­ottesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -15503,7 +15503,7 @@
         },
         {
             "event_key": "SatMemBVM15",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -15535,7 +15535,7 @@
         },
         {
             "event_key": "OrdSunday29_vigil",
-            "name": "XXIX Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XXIX domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -15568,7 +15568,7 @@
         },
         {
             "event_key": "OrdSunday29",
-            "name": "XXIX Domenica del Tempo Ordinario",
+            "name": "XXIX domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -15602,7 +15602,7 @@
         },
         {
             "event_key": "OrdWeekday29Monday",
-            "name": "Lunedì della Venti­novesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Venti­novesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -15633,7 +15633,7 @@
         },
         {
             "event_key": "StJohnCapistrano",
-            "name": "San Giovanni da Capestrano, sacerdote",
+            "name": "San Giovanni da Capestrano, presbitero",
             "color": [
                 "white"
             ],
@@ -15666,7 +15666,7 @@
         },
         {
             "event_key": "OrdWeekday29Tuesday",
-            "name": "Martedì della Venti­novesima Settimana del Tempo Ordinario",
+            "name": "Martedì della Venti­novesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -15730,7 +15730,7 @@
         },
         {
             "event_key": "OrdWeekday29Wednesday",
-            "name": "Mercoledì della Venti­novesima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Venti­novesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -15761,7 +15761,7 @@
         },
         {
             "event_key": "OrdWeekday29Thursday",
-            "name": "Giovedì della Venti­novesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Venti­novesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -15792,7 +15792,7 @@
         },
         {
             "event_key": "OrdWeekday29Friday",
-            "name": "Venerdì della Venti­novesima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Venti­novesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -15855,7 +15855,7 @@
         },
         {
             "event_key": "OrdSunday30_vigil",
-            "name": "XXX Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XXX domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -15888,7 +15888,7 @@
         },
         {
             "event_key": "OrdSunday30",
-            "name": "XXX Domenica del Tempo Ordinario",
+            "name": "XXX domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -15922,7 +15922,7 @@
         },
         {
             "event_key": "OrdWeekday30Monday",
-            "name": "Lunedì della Trentesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Trentesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -15953,7 +15953,7 @@
         },
         {
             "event_key": "OrdWeekday30Tuesday",
-            "name": "Martedì della Trentesima Settimana del Tempo Ordinario",
+            "name": "Martedì della Trentesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -15984,7 +15984,7 @@
         },
         {
             "event_key": "AllSaints_vigil",
-            "name": "Tutti i Santi Messa della vigilia",
+            "name": "Tutti i Santi Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -16055,7 +16055,7 @@
         },
         {
             "event_key": "AllSouls",
-            "name": "Commemorazione di tutti i defunti",
+            "name": "Commemorazione di tutti i fedeli defunti",
             "color": [
                 "purple"
             ],
@@ -16089,7 +16089,7 @@
         },
         {
             "event_key": "OrdWeekday30Friday",
-            "name": "Venerdì della Trentesima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Trentesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -16184,7 +16184,7 @@
         },
         {
             "event_key": "OrdSunday31_vigil",
-            "name": "XXXI Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XXXI domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -16217,7 +16217,7 @@
         },
         {
             "event_key": "OrdSunday31",
-            "name": "XXXI Domenica del Tempo Ordinario",
+            "name": "XXXI domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -16251,7 +16251,7 @@
         },
         {
             "event_key": "OrdWeekday31Monday",
-            "name": "Lunedì della Trent­unesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Trent­unesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -16282,7 +16282,7 @@
         },
         {
             "event_key": "OrdWeekday31Tuesday",
-            "name": "Martedì della Trent­unesima Settimana del Tempo Ordinario",
+            "name": "Martedì della Trent­unesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -16313,7 +16313,7 @@
         },
         {
             "event_key": "OrdWeekday31Wednesday",
-            "name": "Mercoledì della Trent­unesima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Trent­unesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -16344,7 +16344,7 @@
         },
         {
             "event_key": "DedicationLateran",
-            "name": "Dedicazione della Basilica lateranense",
+            "name": "Dedicazione della basilica lateranense",
             "color": [
                 "white"
             ],
@@ -16376,7 +16376,7 @@
         },
         {
             "event_key": "StLeoGreat",
-            "name": "San Leone Magno, papa e dottore",
+            "name": "San Leone Magno, papa e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -16440,7 +16440,7 @@
         },
         {
             "event_key": "OrdSunday32_vigil",
-            "name": "XXXII Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XXXII domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -16473,7 +16473,7 @@
         },
         {
             "event_key": "OrdSunday32",
-            "name": "XXXII Domenica del Tempo Ordinario",
+            "name": "XXXII domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -16507,7 +16507,7 @@
         },
         {
             "event_key": "OrdWeekday32Monday",
-            "name": "Lunedì della Trenta­duesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Trenta­duesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -16538,7 +16538,7 @@
         },
         {
             "event_key": "OrdWeekday32Tuesday",
-            "name": "Martedì della Trenta­duesima Settimana del Tempo Ordinario",
+            "name": "Martedì della Trenta­duesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -16569,7 +16569,7 @@
         },
         {
             "event_key": "OrdWeekday32Wednesday",
-            "name": "Mercoledì della Trenta­duesima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Trenta­duesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -16600,7 +16600,7 @@
         },
         {
             "event_key": "StAlbertGreat",
-            "name": "Sant'Alberto Magno, vescovo e dottore",
+            "name": "Sant'Alberto Magno, vescovo e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -16633,7 +16633,7 @@
         },
         {
             "event_key": "OrdWeekday32Thursday",
-            "name": "Giovedì della Trenta­duesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Trenta­duesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -16696,7 +16696,7 @@
         },
         {
             "event_key": "StGertrudeGreat",
-            "name": "Santa Geltrude, vergine",
+            "name": "Santa Gertrude, vergine",
             "color": [
                 "white"
             ],
@@ -16761,7 +16761,7 @@
         },
         {
             "event_key": "OrdWeekday32Saturday",
-            "name": "Sabato della Trenta­duesima Settimana del Tempo Ordinario",
+            "name": "Sabato della Trenta­duesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -16824,7 +16824,7 @@
         },
         {
             "event_key": "SatMemBVM16",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -16856,7 +16856,7 @@
         },
         {
             "event_key": "OrdSunday33_vigil",
-            "name": "XXXIII Domenica del Tempo Ordinario Messa della vigilia",
+            "name": "XXXIII domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -16889,7 +16889,7 @@
         },
         {
             "event_key": "OrdSunday33",
-            "name": "XXXIII Domenica del Tempo Ordinario",
+            "name": "XXXIII domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -16923,7 +16923,7 @@
         },
         {
             "event_key": "OrdWeekday33Monday",
-            "name": "Lunedì della Trenta­treesima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Trenta­treesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -16954,7 +16954,7 @@
         },
         {
             "event_key": "PresentationMary",
-            "name": "Presentazione della Beata Vergine Maria",
+            "name": "Presentazione della beata Vergine Maria",
             "color": [
                 "white"
             ],
@@ -17021,7 +17021,7 @@
         },
         {
             "event_key": "OrdWeekday33Thursday",
-            "name": "Giovedì della Trenta­treesima Settimana del Tempo Ordinario",
+            "name": "Giovedì della Trenta­treesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -17120,7 +17120,7 @@
         },
         {
             "event_key": "StAndrewDungLac",
-            "name": "Sant'Andrea Dung-Lac e compagni martiri",
+            "name": "Santi Andrea Dung-Lac, presbitero, e compagni, martiri",
             "color": [
                 "red"
             ],
@@ -17152,7 +17152,7 @@
         },
         {
             "event_key": "OrdWeekday33Saturday",
-            "name": "Sabato della Trenta­treesima Settimana del Tempo Ordinario",
+            "name": "Sabato della Trenta­treesima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -17183,7 +17183,7 @@
         },
         {
             "event_key": "StCatherineAlexandria",
-            "name": "Santa Caterina da Alessandria, vergine e martire",
+            "name": "Santa Caterina di Alessandria, vergine e martire",
             "color": [
                 "white",
                 "red"
@@ -17218,7 +17218,7 @@
         },
         {
             "event_key": "SatMemBVM17",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -17250,7 +17250,7 @@
         },
         {
             "event_key": "ChristKing_vigil",
-            "name": "Cristo Re dell'Universo Messa della vigilia",
+            "name": "Nostro Signore Gesù Cristo Re dell'universo Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -17283,7 +17283,7 @@
         },
         {
             "event_key": "ChristKing",
-            "name": "Cristo Re dell'Universo",
+            "name": "Nostro Signore Gesù Cristo Re dell'universo",
             "color": [
                 "white"
             ],
@@ -17317,7 +17317,7 @@
         },
         {
             "event_key": "OrdWeekday34Monday",
-            "name": "Lunedì della Trenta­quattresima Settimana del Tempo Ordinario",
+            "name": "Lunedì della Trenta­quattresima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -17348,7 +17348,7 @@
         },
         {
             "event_key": "OrdWeekday34Tuesday",
-            "name": "Martedì della Trenta­quattresima Settimana del Tempo Ordinario",
+            "name": "Martedì della Trenta­quattresima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -17379,7 +17379,7 @@
         },
         {
             "event_key": "OrdWeekday34Wednesday",
-            "name": "Mercoledì della Trenta­quattresima Settimana del Tempo Ordinario",
+            "name": "Mercoledì della Trenta­quattresima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -17410,7 +17410,7 @@
         },
         {
             "event_key": "StAndrewAp",
-            "name": "Sant'Andrea apostolo",
+            "name": "Sant'Andrea, apostolo",
             "color": [
                 "red"
             ],
@@ -17442,7 +17442,7 @@
         },
         {
             "event_key": "OrdWeekday34Friday",
-            "name": "Venerdì della Trenta­quattresima Settimana del Tempo Ordinario",
+            "name": "Venerdì della Trenta­quattresima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -17473,7 +17473,7 @@
         },
         {
             "event_key": "OrdWeekday34Saturday",
-            "name": "Sabato della Trenta­quattresima Settimana del Tempo Ordinario",
+            "name": "Sabato della Trenta­quattresima settimana del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -17504,7 +17504,7 @@
         },
         {
             "event_key": "SatMemBVM18",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
