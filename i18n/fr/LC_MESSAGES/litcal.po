@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-23 00:24+0000\n"
-"PO-Revision-Date: 2026-12-23 00:50+0000\n"
+"PO-Revision-Date: 2026-12-23 01:12+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: French <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/fr/>\n"
@@ -946,7 +946,7 @@ msgstr ""
 
 #: src/Handlers/CalendarHandler.php:2529
 msgid "the Monday following the Second Sunday of Easter"
-msgstr "le lundi suivant le deuxième dimanche de Pâques"
+msgstr "lundi suivant le deuxième dimanche de Pâques"
 
 #: src/Handlers/CalendarHandler.php:2580 src/Handlers/CalendarHandler.php:5035
 msgid "the following Monday"
