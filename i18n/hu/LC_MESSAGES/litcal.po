@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-23 00:24+0000\n"
-"PO-Revision-Date: 2026-12-23 00:50+0000\n"
+"PO-Revision-Date: 2026-12-23 01:12+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Hungarian <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/hu/>\n"
@@ -661,14 +661,14 @@ msgstr "december %s."
 #: src/FerialEventNameGenerator.php:277 src/Handlers/CalendarHandler.php:3095
 #, php-format
 msgid "of the %s Week of Advent"
-msgstr "Advent %s hetében"
+msgstr "advent %s hetében"
 
 #. translators: %s is an ordinal number (2nd, 3rd, etc.) - Day of Christmas Octave
 #. translators: %s is an ordinal number (first, second...)
 #: src/FerialEventNameGenerator.php:294 src/Handlers/CalendarHandler.php:3166
 #, php-format
 msgid "%s Day of the Octave of Christmas"
-msgstr "Karácsony nyolcadának %s napja"
+msgstr "karácsony nyolcadának %s napja"
 
 #. translators: %s is a day number (2, 3, etc.) - for Christmas weekdays Jan 2-6
 #. translators: %s is a day number (7, 8, etc.) - for days after Epiphany
@@ -686,14 +686,14 @@ msgstr "Vízkereszt utáni %s"
 #. translators: Day after Ash Wednesday pattern
 #: src/FerialEventNameGenerator.php:352 src/Handlers/CalendarHandler.php:3326
 msgid "after Ash Wednesday"
-msgstr "Hamvazószerda utáni"
+msgstr "hamvazószerda után"
 
 #. translators: %s is an ordinal number (1st, 2nd, 3rd)
 #. translators: %s is an ordinal number (first, second...)
 #: src/FerialEventNameGenerator.php:365 src/Handlers/CalendarHandler.php:3305
 #, php-format
 msgid "of the %s Week of Lent"
-msgstr "Nagyböjt %s hetében"
+msgstr "nagyböjt %s hetében"
 
 #. translators: %s is a day of the week - Easter Octave pattern
 #: src/FerialEventNameGenerator.php:378
@@ -705,14 +705,14 @@ msgstr "%s a húsvét nyolcadában"
 #: src/FerialEventNameGenerator.php:390 src/Handlers/CalendarHandler.php:4435
 #, php-format
 msgid "of the %s Week of Easter"
-msgstr "Húsvét %s hetében"
+msgstr "húsvét %s hetében"
 
 #. translators: %s is an ordinal number (1st, 2nd, etc.)
 #: src/FerialEventNameGenerator.php:403 src/Handlers/CalendarHandler.php:4509
 #: src/Handlers/CalendarHandler.php:4555
 #, php-format
 msgid "of the %s Week of Ordinary Time"
-msgstr "Évközi idő %s hetében"
+msgstr "évközi idő %s hetében"
 
 #. translators: %s is a day of the week - Holy Week pattern
 #: src/FerialEventNameGenerator.php:416
@@ -1936,7 +1936,7 @@ msgid ""
 "it is suppressed as a guard (this should not happen for a real calendar)."
 msgstr ""
 "'%1$s' %3$s napján akadályozná a(z) '%2$s' nagyböjti köznapot, a 4. szabály "
-"szerint azonban a nagyböjti köznap csak Gyümölcsoltó Boldogasszony vagy "
+"szerint azonban a nagyböjti köznap csak Urunk születése hírüladásának vagy "
 "Szent József ünnepének enged, így maga '%1$s' akadályozott; %4$d napon belül "
 "nem található olyan, az 1–10. rangú ünneplésektől mentes nap, ahová át "
 "lehetne helyezni, ezért biztonsági okból elmarad (valós naptárban ennek nem "
@@ -1952,7 +1952,7 @@ msgid ""
 "of ranks 1-10, %4$s."
 msgstr ""
 "'%1$s' %3$s napján akadályozná a(z) '%2$s' nagyböjti köznapot, a 4. szabály "
-"szerint azonban a nagyböjti köznap csak Gyümölcsoltó Boldogasszony vagy "
+"szerint azonban a nagyböjti köznap csak Urunk születése hírüladásának vagy "
 "Szent József ünnepének enged; a köznap megtartja elsőbbségét, '%1$s' pedig "
 "az 56. pont szerint átkerül a legközelebbi, 1–10. rangú ünneplésektől mentes "
 "napra: %4$s."
