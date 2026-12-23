@@ -2,7 +2,7 @@
     "litcal": [
         {
             "event_key": "Advent1_vigil",
-            "name": "I Domenica di Avvento Messa vespertina nella vigilia",
+            "name": "I domenica di Avvento Messa vespertina nella vigilia",
             "color": [
                 "purple"
             ],
@@ -35,7 +35,7 @@
         },
         {
             "event_key": "Advent1",
-            "name": "I Domenica di Avvento",
+            "name": "I domenica di Avvento",
             "color": [
                 "purple"
             ],
@@ -288,7 +288,7 @@
         },
         {
             "event_key": "ImmaculateConception_vigil",
-            "name": "Immacolata Concezione della Beata Vergine Maria Messa vespertina nella vigilia",
+            "name": "Immacolata Concezione della beata Vergine Maria Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -323,7 +323,7 @@
         },
         {
             "event_key": "ImmaculateConception",
-            "name": "Immacolata Concezione della Beata Vergine Maria",
+            "name": "Immacolata Concezione della beata Vergine Maria",
             "color": [
                 "white"
             ],
@@ -389,7 +389,7 @@
         },
         {
             "event_key": "JuanDiego",
-            "name": "San Juan Diego Cuauhtlatouatzin",
+            "name": "San Giovanni Diego Cuauhtlatoatzin",
             "color": [
                 "white"
             ],
@@ -674,7 +674,7 @@
         },
         {
             "event_key": "Advent3_vigil",
-            "name": "Terza Domenica dell'Avvento (Gaudete) Messa vespertina nella vigilia",
+            "name": "III domenica di Avvento Messa vespertina nella vigilia",
             "color": [
                 "rose",
                 "purple"
@@ -709,7 +709,7 @@
         },
         {
             "event_key": "Advent3",
-            "name": "Terza Domenica dell'Avvento (Gaudete)",
+            "name": "III domenica di Avvento",
             "color": [
                 "rose",
                 "purple"
@@ -925,7 +925,7 @@
         },
         {
             "event_key": "StPeterCanisius",
-            "name": "San Pietro Canisio, sacerdote e dottore",
+            "name": "San Pietro Canisio, presbitero e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -958,7 +958,7 @@
         },
         {
             "event_key": "Advent4_vigil",
-            "name": "IV Domenica di Avvento Messa vespertina nella vigilia",
+            "name": "IV domenica di Avvento Messa vespertina nella vigilia",
             "color": [
                 "purple"
             ],
@@ -991,7 +991,7 @@
         },
         {
             "event_key": "Advent4",
-            "name": "IV Domenica di Avvento",
+            "name": "IV domenica di Avvento",
             "color": [
                 "purple"
             ],
@@ -1055,7 +1055,7 @@
         },
         {
             "event_key": "StJohnKanty",
-            "name": "San Giovanni da Kęty, sacerdote",
+            "name": "San Giovanni da Kęty, presbitero",
             "color": [
                 "white"
             ],
@@ -1439,7 +1439,7 @@
         },
         {
             "event_key": "MaryMotherOfGod_vigil",
-            "name": "Maria Santissima Madre di Dio Messa vespertina nella vigilia",
+            "name": "Maria santissima Madre di Dio Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -1472,7 +1472,7 @@
         },
         {
             "event_key": "MaryMotherOfGod",
-            "name": "Maria Santissima Madre di Dio",
+            "name": "Maria santissima Madre di Dio",
             "color": [
                 "white"
             ],
@@ -1630,7 +1630,7 @@
         },
         {
             "event_key": "Christmas2_vigil",
-            "name": "II Domenica dopo Natale Messa vespertina nella vigilia",
+            "name": "II domenica dopo Natale Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -1662,7 +1662,7 @@
         },
         {
             "event_key": "Christmas2",
-            "name": "II Domenica dopo Natale",
+            "name": "II domenica dopo Natale",
             "color": [
                 "white"
             ],
@@ -1792,7 +1792,7 @@
         },
         {
             "event_key": "StRayPenyafort",
-            "name": "San Raimondo di Peñafort, sacerdote",
+            "name": "San Raimondo da Penyafort, presbitero",
             "color": [
                 "white"
             ],
@@ -2042,7 +2042,7 @@
         },
         {
             "event_key": "StHilaryPoitiers",
-            "name": "Sant'Ilario di Poitiers, vescovo e dottore della Chiesa",
+            "name": "Sant'Ilario, vescovo e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -2231,7 +2231,7 @@
         },
         {
             "event_key": "SatMemBVM1",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -2263,7 +2263,7 @@
         },
         {
             "event_key": "OrdSunday2_vigil",
-            "name": "II Domenica del Tempo Ordinario Messa vespertina nella vigilia",
+            "name": "II domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -2296,7 +2296,7 @@
         },
         {
             "event_key": "OrdSunday2",
-            "name": "II Domenica del Tempo Ordinario",
+            "name": "II domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -2590,7 +2590,7 @@
         },
         {
             "event_key": "ConversionStPaul",
-            "name": "Conversione di San Paolo, apostolo",
+            "name": "Conversione di san Paolo, apostolo",
             "color": [
                 "white"
             ],
@@ -2622,7 +2622,7 @@
         },
         {
             "event_key": "OrdSunday3_vigil",
-            "name": "III Domenica del Tempo Ordinario Messa vespertina nella vigilia",
+            "name": "III domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -2655,7 +2655,7 @@
         },
         {
             "event_key": "OrdSunday3",
-            "name": "III Domenica del Tempo Ordinario",
+            "name": "III domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -2912,7 +2912,7 @@
         },
         {
             "event_key": "SatMemBVM2",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -3336,7 +3336,7 @@
         },
         {
             "event_key": "SatMemBVM3",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -3368,7 +3368,7 @@
         },
         {
             "event_key": "OrdSunday5_vigil",
-            "name": "V Domenica del Tempo Ordinario Messa vespertina nella vigilia",
+            "name": "V domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -3401,7 +3401,7 @@
         },
         {
             "event_key": "OrdSunday5",
-            "name": "V Domenica del Tempo Ordinario",
+            "name": "V domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3499,7 +3499,7 @@
         },
         {
             "event_key": "OurLadyOfLourdes",
-            "name": "Beata Maria Vergine di Lourdes",
+            "name": "Beata Vergine Maria di Lourdes",
             "color": [
                 "white"
             ],
@@ -3656,7 +3656,7 @@
         },
         {
             "event_key": "SatMemBVM4",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -3688,7 +3688,7 @@
         },
         {
             "event_key": "OrdSunday6_vigil",
-            "name": "VI Domenica del Tempo Ordinario Messa vespertina nella vigilia",
+            "name": "VI domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -3721,7 +3721,7 @@
         },
         {
             "event_key": "OrdSunday6",
-            "name": "VI Domenica del Tempo Ordinario",
+            "name": "VI domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -3786,7 +3786,7 @@
         },
         {
             "event_key": "SevenHolyFounders",
-            "name": "Santi Sette Fondatori dei Servi della Beata Maria Vergine",
+            "name": "Santi Sette Fondatori dell'Ordine dei Servi della beata Vergine Maria",
             "color": [
                 "white"
             ],
@@ -3975,7 +3975,7 @@
         },
         {
             "event_key": "ChairStPeter",
-            "name": "Cattedra di San Pietro apostolo",
+            "name": "Cattedra di san Pietro, apostolo",
             "color": [
                 "white"
             ],
@@ -4007,7 +4007,7 @@
         },
         {
             "event_key": "OrdSunday7_vigil",
-            "name": "VII Domenica del Tempo Ordinario Messa vespertina nella vigilia",
+            "name": "VII domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -4040,7 +4040,7 @@
         },
         {
             "event_key": "OrdSunday7",
-            "name": "VII Domenica del Tempo Ordinario",
+            "name": "VII domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -4293,7 +4293,7 @@
         },
         {
             "event_key": "SatMemBVM5",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -4325,7 +4325,7 @@
         },
         {
             "event_key": "OrdSunday8_vigil",
-            "name": "VIII Domenica del Tempo Ordinario Messa vespertina nella vigilia",
+            "name": "VIII domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -4358,7 +4358,7 @@
         },
         {
             "event_key": "OrdSunday8",
-            "name": "VIII Domenica del Tempo Ordinario",
+            "name": "VIII domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -4671,7 +4671,7 @@
         },
         {
             "event_key": "Lent1_vigil",
-            "name": "I Domenica di Quaresima Messa vespertina nella vigilia",
+            "name": "I domenica di Quaresima Messa vespertina nella vigilia",
             "color": [
                 "purple"
             ],
@@ -4704,7 +4704,7 @@
         },
         {
             "event_key": "Lent1",
-            "name": "I Domenica di Quaresima",
+            "name": "I domenica di Quaresima",
             "color": [
                 "purple"
             ],
@@ -4918,7 +4918,7 @@
         },
         {
             "event_key": "Lent2_vigil",
-            "name": "II Domenica di Quaresima Messa vespertina nella vigilia",
+            "name": "II domenica di Quaresima Messa vespertina nella vigilia",
             "color": [
                 "purple"
             ],
@@ -4951,7 +4951,7 @@
         },
         {
             "event_key": "Lent2",
-            "name": "II Domenica di Quaresima",
+            "name": "II domenica di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5078,7 +5078,7 @@
         },
         {
             "event_key": "StCyrilJerusalem",
-            "name": "San Cirillo di Gerusalemme, vescovo e dottore",
+            "name": "San Cirillo di Gerusalemme, vescovo e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -5111,7 +5111,7 @@
         },
         {
             "event_key": "StJoseph_vigil",
-            "name": "San Giuseppe, sposo della Beata Vergine Maria Messa vespertina nella vigilia",
+            "name": "San Giuseppe, sposo della beata Vergine Maria Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -5145,7 +5145,7 @@
         },
         {
             "event_key": "StJoseph",
-            "name": "San Giuseppe, sposo della Beata Vergine Maria",
+            "name": "San Giuseppe, sposo della beata Vergine Maria",
             "color": [
                 "white"
             ],
@@ -5270,7 +5270,7 @@
         },
         {
             "event_key": "Lent3_vigil",
-            "name": "III Domenica di Quaresima Messa vespertina nella vigilia",
+            "name": "III domenica di Quaresima Messa vespertina nella vigilia",
             "color": [
                 "purple"
             ],
@@ -5303,7 +5303,7 @@
         },
         {
             "event_key": "Lent3",
-            "name": "III Domenica di Quaresima",
+            "name": "III domenica di Quaresima",
             "color": [
                 "purple"
             ],
@@ -5556,7 +5556,7 @@
         },
         {
             "event_key": "Lent4_vigil",
-            "name": "IV Domenica di Quaresima Messa vespertina nella vigilia",
+            "name": "IV domenica di Quaresima Messa vespertina nella vigilia",
             "color": [
                 "rose",
                 "purple"
@@ -5591,7 +5591,7 @@
         },
         {
             "event_key": "Lent4",
-            "name": "IV Domenica di Quaresima",
+            "name": "IV domenica di Quaresima",
             "color": [
                 "rose",
                 "purple"
@@ -5717,7 +5717,7 @@
         },
         {
             "event_key": "StFrancisPaola",
-            "name": "San Francesco di Paola, eremita",
+            "name": "San Francesco da Paola, eremita",
             "color": [
                 "white"
             ],
@@ -5872,7 +5872,7 @@
         },
         {
             "event_key": "StVincentFerrer",
-            "name": "San Vincenzo Ferrer, sacerdote",
+            "name": "San Vincenzo Ferrer, presbitero",
             "color": [
                 "white"
             ],
@@ -5904,7 +5904,7 @@
         },
         {
             "event_key": "Lent5_vigil",
-            "name": "V Domenica di Quaresima Messa vespertina nella vigilia",
+            "name": "V domenica di Quaresima Messa vespertina nella vigilia",
             "color": [
                 "purple"
             ],
@@ -5937,7 +5937,7 @@
         },
         {
             "event_key": "Lent5",
-            "name": "V Domenica di Quaresima",
+            "name": "V domenica di Quaresima",
             "color": [
                 "purple"
             ],
@@ -6001,7 +6001,7 @@
         },
         {
             "event_key": "StJohnBaptistDeLaSalle",
-            "name": "San Giovanni Battista de la Salle, sacerdote",
+            "name": "San Giovanni Battista de la Salle, presbitero",
             "color": [
                 "white"
             ],
@@ -6219,7 +6219,7 @@
         },
         {
             "event_key": "PalmSun_vigil",
-            "name": "Domenica delle Palme Messa vespertina nella vigilia",
+            "name": "Domenica delle Palme: Passione del Signore Messa vespertina nella vigilia",
             "color": [
                 "red"
             ],
@@ -6252,7 +6252,7 @@
         },
         {
             "event_key": "PalmSun",
-            "name": "Domenica delle Palme",
+            "name": "Domenica delle Palme: Passione del Signore",
             "color": [
                 "red"
             ],
@@ -6415,7 +6415,7 @@
         },
         {
             "event_key": "HolyThurs",
-            "name": "Giovedì Santo",
+            "name": "Giovedì Santo «Cena del Signore»",
             "color": [
                 "white"
             ],
@@ -6445,7 +6445,7 @@
         },
         {
             "event_key": "GoodFri",
-            "name": "Venerdì Santo",
+            "name": "Venerdì Santo «Passione del Signore»",
             "color": [
                 "red"
             ],
@@ -6475,7 +6475,7 @@
         },
         {
             "event_key": "EasterVigil",
-            "name": "Veglia pasquale nella notte santa",
+            "name": "Veglia Pasquale nella notte santa",
             "color": [
                 "white"
             ],
@@ -6505,7 +6505,7 @@
         },
         {
             "event_key": "Easter",
-            "name": "Domenica di Pasqua",
+            "name": "Domenica di Pasqua «Risurrezione del Signore»",
             "color": [
                 "white"
             ],
@@ -6715,7 +6715,7 @@
         },
         {
             "event_key": "Easter2_vigil",
-            "name": "II Domenica di Pasqua o della Divina Misericordia Messa vespertina nella vigilia",
+            "name": "II domenica di Pasqua o della Divina Misericordia Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -6748,7 +6748,7 @@
         },
         {
             "event_key": "Easter2",
-            "name": "II Domenica di Pasqua o della Divina Misericordia",
+            "name": "II domenica di Pasqua o della Divina Misericordia",
             "color": [
                 "white"
             ],
@@ -7003,7 +7003,7 @@
         },
         {
             "event_key": "StJosephWorker",
-            "name": "San Giuseppe Lavoratore",
+            "name": "San Giuseppe lavoratore",
             "color": [
                 "white"
             ],
@@ -7099,7 +7099,7 @@
         },
         {
             "event_key": "Easter3_vigil",
-            "name": "III Domenica di Pasqua Messa vespertina nella vigilia",
+            "name": "III domenica di Pasqua Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -7132,7 +7132,7 @@
         },
         {
             "event_key": "Easter3",
-            "name": "III Domenica di Pasqua",
+            "name": "III domenica di Pasqua",
             "color": [
                 "white"
             ],
@@ -7379,7 +7379,7 @@
         },
         {
             "event_key": "Easter4_vigil",
-            "name": "IV Domenica di Pasqua Messa vespertina nella vigilia",
+            "name": "IV domenica di Pasqua Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -7412,7 +7412,7 @@
         },
         {
             "event_key": "Easter4",
-            "name": "IV Domenica di Pasqua",
+            "name": "IV domenica di Pasqua",
             "color": [
                 "white"
             ],
@@ -7724,7 +7724,7 @@
         },
         {
             "event_key": "Easter5_vigil",
-            "name": "V Domenica di Pasqua Messa vespertina nella vigilia",
+            "name": "V domenica di Pasqua Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -7757,7 +7757,7 @@
         },
         {
             "event_key": "Easter5",
-            "name": "V Domenica di Pasqua",
+            "name": "V domenica di Pasqua",
             "color": [
                 "white"
             ],
@@ -8068,7 +8068,7 @@
         },
         {
             "event_key": "Easter6_vigil",
-            "name": "VI Domenica di Pasqua Messa vespertina nella vigilia",
+            "name": "VI domenica di Pasqua Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -8101,7 +8101,7 @@
         },
         {
             "event_key": "Easter6",
-            "name": "VI Domenica di Pasqua",
+            "name": "VI domenica di Pasqua",
             "color": [
                 "white"
             ],
@@ -8352,7 +8352,7 @@
         },
         {
             "event_key": "Visitation",
-            "name": "Visitazione della Beata Vergine Maria",
+            "name": "Visitazione della beata Vergine Maria",
             "color": [
                 "white"
             ],
@@ -8895,7 +8895,7 @@
         },
         {
             "event_key": "StAnthonyPadua",
-            "name": "Sant'Antonio da Padova, sacerdote e dottore",
+            "name": "Sant'Antonio di Padova, presbitero e dottore della Chiesa",
             "color": [
                 "white"
             ],
@@ -8960,7 +8960,7 @@
         },
         {
             "event_key": "SatMemBVM6",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -9376,7 +9376,7 @@
         },
         {
             "event_key": "NativityJohnBaptist_vigil",
-            "name": "Natività di San Giovanni Battista Messa vespertina nella vigilia",
+            "name": "Natività di san Giovanni Battista Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -9409,7 +9409,7 @@
         },
         {
             "event_key": "NativityJohnBaptist",
-            "name": "Natività di San Giovanni Battista",
+            "name": "Natività di san Giovanni Battista",
             "color": [
                 "white"
             ],
@@ -9604,7 +9604,7 @@
         },
         {
             "event_key": "ImmaculateHeart",
-            "name": "Cuore Immacolato della Beata Vergine Maria",
+            "name": "Cuore Immacolato della beata Vergine Maria",
             "color": [
                 "white"
             ],
@@ -9668,7 +9668,7 @@
         },
         {
             "event_key": "SatMemBVM7",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -9799,7 +9799,7 @@
         },
         {
             "event_key": "FirstMartyrsRome",
-            "name": "Santi Primi Martiri della Chiesa Romana",
+            "name": "Santi Primi Martiri della Chiesa romana",
             "color": [
                 "red"
             ],
@@ -10053,7 +10053,7 @@
         },
         {
             "event_key": "SatMemBVM8",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -10085,7 +10085,7 @@
         },
         {
             "event_key": "OrdSunday14_vigil",
-            "name": "XIV Domenica del Tempo Ordinario Messa vespertina nella vigilia",
+            "name": "XIV domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -10118,7 +10118,7 @@
         },
         {
             "event_key": "OrdSunday14",
-            "name": "XIV Domenica del Tempo Ordinario",
+            "name": "XIV domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10245,7 +10245,7 @@
         },
         {
             "event_key": "StAugustineZhaoRong",
-            "name": "Santi Agostino Zhao Rong, presbitero e compagni, martiri",
+            "name": "Santi Agostino Zhao Rong, presbitero, e compagni, martiri",
             "color": [
                 "red"
             ],
@@ -10371,7 +10371,7 @@
         },
         {
             "event_key": "SatMemBVM9",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -10403,7 +10403,7 @@
         },
         {
             "event_key": "OrdSunday15_vigil",
-            "name": "XV Domenica del Tempo Ordinario Messa vespertina nella vigilia",
+            "name": "XV domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -10436,7 +10436,7 @@
         },
         {
             "event_key": "OrdSunday15",
-            "name": "XV Domenica del Tempo Ordinario",
+            "name": "XV domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -10722,7 +10722,7 @@
         },
         {
             "event_key": "SatMemBVM10",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -10754,7 +10754,7 @@
         },
         {
             "event_key": "OrdSunday16_vigil",
-            "name": "XVI Domenica del Tempo Ordinario Messa vespertina nella vigilia",
+            "name": "XVI domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -10787,7 +10787,7 @@
         },
         {
             "event_key": "OrdSunday16",
-            "name": "XVI Domenica del Tempo Ordinario",
+            "name": "XVI domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -11047,7 +11047,7 @@
         },
         {
             "event_key": "StsJoachimAnne",
-            "name": "Santi Gioacchino e Anna",
+            "name": "Santi Gioacchino e Anna, genitori della beata Vergine Maria",
             "color": [
                 "white"
             ],
@@ -11079,7 +11079,7 @@
         },
         {
             "event_key": "OrdSunday17_vigil",
-            "name": "XVII Domenica del Tempo Ordinario Messa vespertina nella vigilia",
+            "name": "XVII domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -11112,7 +11112,7 @@
         },
         {
             "event_key": "OrdSunday17",
-            "name": "XVII Domenica del Tempo Ordinario",
+            "name": "XVII domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -11369,7 +11369,7 @@
         },
         {
             "event_key": "StEusebius",
-            "name": "Sant'Eusebio da Vercelli, vescovo",
+            "name": "Sant'Eusebio di Vercelli, vescovo",
             "color": [
                 "white"
             ],
@@ -11401,7 +11401,7 @@
         },
         {
             "event_key": "StPeterJulianEymard",
-            "name": "San Pier Giuliano Eymard, presbitero",
+            "name": "San Pietro Giuliano Eymard, presbitero",
             "color": [
                 "white"
             ],
@@ -11434,7 +11434,7 @@
         },
         {
             "event_key": "SatMemBVM11",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -11466,7 +11466,7 @@
         },
         {
             "event_key": "OrdSunday18_vigil",
-            "name": "XVIII Domenica del Tempo Ordinario Messa vespertina nella vigilia",
+            "name": "XVIII domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -11499,7 +11499,7 @@
         },
         {
             "event_key": "OrdSunday18",
-            "name": "XVIII Domenica del Tempo Ordinario",
+            "name": "XVIII domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -11596,7 +11596,7 @@
         },
         {
             "event_key": "DedicationStMaryMajor",
-            "name": "Dedicazione della Basilica di Santa Maria Maggiore",
+            "name": "Dedicazione della basilica di santa Maria Maggiore",
             "color": [
                 "white"
             ],
@@ -11691,7 +11691,7 @@
         },
         {
             "event_key": "StSixtusIIPope",
-            "name": "Santi Sisto II, papa, e compagni martiri",
+            "name": "Santi Sisto II, papa, e compagni, martiri",
             "color": [
                 "red"
             ],
@@ -11823,7 +11823,7 @@
         },
         {
             "event_key": "OrdSunday19_vigil",
-            "name": "XIX Domenica del Tempo Ordinario Messa vespertina nella vigilia",
+            "name": "XIX domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -11856,7 +11856,7 @@
         },
         {
             "event_key": "OrdSunday19",
-            "name": "XIX Domenica del Tempo Ordinario",
+            "name": "XIX domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -12052,7 +12052,7 @@
         },
         {
             "event_key": "StMaximilianKolbe",
-            "name": "San Massimiliano Kolbe, sacerdote e martire",
+            "name": "San Massimiliano Maria Kolbe, presbitero e martire",
             "color": [
                 "white",
                 "red"
@@ -12086,7 +12086,7 @@
         },
         {
             "event_key": "Assumption_vigil",
-            "name": "Assunzione della Beata Vergine Maria Messa vespertina nella vigilia",
+            "name": "Assunzione della beata Vergine Maria Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -12120,7 +12120,7 @@
         },
         {
             "event_key": "Assumption",
-            "name": "Assunzione della Beata Vergine Maria",
+            "name": "Assunzione della beata Vergine Maria",
             "color": [
                 "white"
             ],
@@ -12219,7 +12219,7 @@
         },
         {
             "event_key": "SatMemBVM12",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -12251,7 +12251,7 @@
         },
         {
             "event_key": "OrdSunday20_vigil",
-            "name": "XX Domenica del Tempo Ordinario Messa vespertina nella vigilia",
+            "name": "XX domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -12284,7 +12284,7 @@
         },
         {
             "event_key": "OrdSunday20",
-            "name": "XX Domenica del Tempo Ordinario",
+            "name": "XX domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -12572,7 +12572,7 @@
         },
         {
             "event_key": "SatMemBVM13",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -12604,7 +12604,7 @@
         },
         {
             "event_key": "OrdSunday21_vigil",
-            "name": "XXI Domenica del Tempo Ordinario Messa vespertina nella vigilia",
+            "name": "XXI domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -12637,7 +12637,7 @@
         },
         {
             "event_key": "OrdSunday21",
-            "name": "XXI Domenica del Tempo Ordinario",
+            "name": "XXI domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -12702,7 +12702,7 @@
         },
         {
             "event_key": "StLouis",
-            "name": "San Luigi",
+            "name": "San Luigi IX",
             "color": [
                 "white"
             ],
@@ -12862,7 +12862,7 @@
         },
         {
             "event_key": "BeheadingJohnBaptist",
-            "name": "Martirio di San Giovanni Battista",
+            "name": "Martirio di san Giovanni Battista",
             "color": [
                 "red"
             ],
@@ -12925,7 +12925,7 @@
         },
         {
             "event_key": "SatMemBVM14",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -12957,7 +12957,7 @@
         },
         {
             "event_key": "OrdSunday22_vigil",
-            "name": "XXII Domenica del Tempo Ordinario Messa vespertina nella vigilia",
+            "name": "XXII domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -12990,7 +12990,7 @@
         },
         {
             "event_key": "OrdSunday22",
-            "name": "XXII Domenica del Tempo Ordinario",
+            "name": "XXII domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -13244,7 +13244,7 @@
         },
         {
             "event_key": "SatMemBVM15",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -13276,7 +13276,7 @@
         },
         {
             "event_key": "OrdSunday23_vigil",
-            "name": "XXIII Domenica del Tempo Ordinario Messa vespertina nella vigilia",
+            "name": "XXIII domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -13309,7 +13309,7 @@
         },
         {
             "event_key": "OrdSunday23",
-            "name": "XXIII Domenica del Tempo Ordinario",
+            "name": "XXIII domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -13343,7 +13343,7 @@
         },
         {
             "event_key": "NativityVirginMary",
-            "name": "Natività della Beata Vergine Maria",
+            "name": "Natività della beata Vergine Maria",
             "color": [
                 "white"
             ],
@@ -13926,7 +13926,7 @@
         },
         {
             "event_key": "StAndrewKimTaegon",
-            "name": "Santi Andrea Kim Taegon, sacerdote, Paolo Chong Hasang e compagni martiri",
+            "name": "Santi Andrea Kim Tae-gôn, presbitero, Paolo Chông Ha-sang, e compagni, martiri",
             "color": [
                 "red"
             ],
@@ -13958,7 +13958,7 @@
         },
         {
             "event_key": "OrdSunday25_vigil",
-            "name": "XXV Domenica del Tempo Ordinario Messa vespertina nella vigilia",
+            "name": "XXV domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -13991,7 +13991,7 @@
         },
         {
             "event_key": "OrdSunday25",
-            "name": "XXV Domenica del Tempo Ordinario",
+            "name": "XXV domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -14246,7 +14246,7 @@
         },
         {
             "event_key": "OrdSunday26_vigil",
-            "name": "XXVI Domenica del Tempo Ordinario Messa vespertina nella vigilia",
+            "name": "XXVI domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -14279,7 +14279,7 @@
         },
         {
             "event_key": "OrdSunday26",
-            "name": "XXVI Domenica del Tempo Ordinario",
+            "name": "XXVI domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -14409,7 +14409,7 @@
         },
         {
             "event_key": "GuardianAngels",
-            "name": "Santi Angeli Custodi",
+            "name": "Santi Angeli custodi",
             "color": [
                 "white"
             ],
@@ -14504,7 +14504,7 @@
         },
         {
             "event_key": "OrdSunday27_vigil",
-            "name": "XXVII Domenica del Tempo Ordinario Messa vespertina nella vigilia",
+            "name": "XXVII domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -14537,7 +14537,7 @@
         },
         {
             "event_key": "OrdSunday27",
-            "name": "XXVII Domenica del Tempo Ordinario",
+            "name": "XXVII domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -14888,7 +14888,7 @@
         },
         {
             "event_key": "SatMemBVM16",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -14920,7 +14920,7 @@
         },
         {
             "event_key": "OrdSunday28_vigil",
-            "name": "XXVIII Domenica del Tempo Ordinario Messa vespertina nella vigilia",
+            "name": "XXVIII domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -14953,7 +14953,7 @@
         },
         {
             "event_key": "OrdSunday28",
-            "name": "XXVIII Domenica del Tempo Ordinario",
+            "name": "XXVIII domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -15278,7 +15278,7 @@
         },
         {
             "event_key": "OrdSunday29_vigil",
-            "name": "XXIX Domenica del Tempo Ordinario Messa vespertina nella vigilia",
+            "name": "XXIX domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -15311,7 +15311,7 @@
         },
         {
             "event_key": "OrdSunday29",
-            "name": "XXIX Domenica del Tempo Ordinario",
+            "name": "XXIX domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -15629,7 +15629,7 @@
         },
         {
             "event_key": "SatMemBVM17",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -15661,7 +15661,7 @@
         },
         {
             "event_key": "OrdSunday30_vigil",
-            "name": "XXX Domenica del Tempo Ordinario Messa vespertina nella vigilia",
+            "name": "XXX domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -15694,7 +15694,7 @@
         },
         {
             "event_key": "OrdSunday30",
-            "name": "XXX Domenica del Tempo Ordinario",
+            "name": "XXX domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -16208,7 +16208,7 @@
         },
         {
             "event_key": "SatMemBVM18",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -16240,7 +16240,7 @@
         },
         {
             "event_key": "DedicationLateran_vigil",
-            "name": "Dedicazione della Basilica lateranense Messa vespertina nella vigilia",
+            "name": "Dedicazione della basilica lateranense Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -16274,7 +16274,7 @@
         },
         {
             "event_key": "DedicationLateran",
-            "name": "Dedicazione della Basilica lateranense",
+            "name": "Dedicazione della basilica lateranense",
             "color": [
                 "white"
             ],
@@ -16533,7 +16533,7 @@
         },
         {
             "event_key": "SatMemBVM19",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -16565,7 +16565,7 @@
         },
         {
             "event_key": "OrdSunday33_vigil",
-            "name": "XXXIII Domenica del Tempo Ordinario Messa vespertina nella vigilia",
+            "name": "XXXIII domenica del Tempo Ordinario Messa vespertina nella vigilia",
             "color": [
                 "green"
             ],
@@ -16598,7 +16598,7 @@
         },
         {
             "event_key": "OrdSunday33",
-            "name": "XXXIII Domenica del Tempo Ordinario",
+            "name": "XXXIII domenica del Tempo Ordinario",
             "color": [
                 "green"
             ],
@@ -16632,7 +16632,7 @@
         },
         {
             "event_key": "StElizabethHungary",
-            "name": "Santa Elisabetta d'Ungheria, religiosa",
+            "name": "Santa Elisabetta di Ungheria, religiosa",
             "color": [
                 "white"
             ],
@@ -16789,7 +16789,7 @@
         },
         {
             "event_key": "PresentationMary",
-            "name": "Presentazione della Beata Vergine Maria",
+            "name": "Presentazione della beata Vergine Maria",
             "color": [
                 "white"
             ],
@@ -16856,7 +16856,7 @@
         },
         {
             "event_key": "ChristKing_vigil",
-            "name": "Nostro Signore Gesù Cristo Re dell'Universo Messa vespertina nella vigilia",
+            "name": "Nostro Signore Gesù Cristo Re dell'universo Messa vespertina nella vigilia",
             "color": [
                 "white"
             ],
@@ -16889,7 +16889,7 @@
         },
         {
             "event_key": "ChristKing",
-            "name": "Nostro Signore Gesù Cristo Re dell'Universo",
+            "name": "Nostro Signore Gesù Cristo Re dell'universo",
             "color": [
                 "white"
             ],
@@ -16923,7 +16923,7 @@
         },
         {
             "event_key": "StAndrewDungLac",
-            "name": "Santi Andrea Dung-Lac, presbitero e compagni, martiri",
+            "name": "Santi Andrea Dung-Lac, presbitero, e compagni, martiri",
             "color": [
                 "red"
             ],
@@ -17145,7 +17145,7 @@
         },
         {
             "event_key": "SatMemBVM20",
-            "name": "Memoria di Santa Maria in sabato",
+            "name": "Memoria di santa Maria in sabato",
             "color": [
                 "white"
             ],
@@ -18711,69 +18711,69 @@
         "La <I>feria</I> 'Sabato della Prima settimana di Avvento' è soppiantata dalla Memoria 'Sant'Ambrogio, vescovo e dottore della Chiesa' nell'anno 2024.",
         "La <I>feria</I> 'Venerdì della Seconda settimana di Avvento' è soppiantata dalla Memoria 'Santa Lucia, vergine e martire' nell'anno 2024.",
         "La <I>feria</I> 'Sabato della Seconda settimana di Avvento' è soppiantata dalla Memoria 'San Giovanni della Croce, presbitero e dottore della Chiesa' nell'anno 2024.",
-        "La memoria facoltativa 'San Pietro Canisio, sacerdote e dottore' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2024, pertanto il grado è stato ridotto a Commemorazione.",
-        "La memoria facoltativa 'San Giovanni da Kęty, sacerdote' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2024, pertanto il grado è stato ridotto a Commemorazione.",
+        "La memoria facoltativa 'San Pietro Canisio, presbitero e dottore della Chiesa' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2024, pertanto il grado è stato ridotto a Commemorazione.",
+        "La memoria facoltativa 'San Giovanni da Kęty, presbitero' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2024, pertanto il grado è stato ridotto a Commemorazione.",
         "La memoria facoltativa 'San Tommaso Becket, vescovo e martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 29 dicembre, è soppressa dalla Domenica 'Santa Famiglia di Gesù, Maria e Giuseppe' nell'anno 2024.",
         "La memoria facoltativa 'San Silvestro I, papa' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2024, pertanto il grado è stato ridotto a Commemorazione.",
         "La memoria facoltativa 'Beata Vergine Maria di Guadalupe' è stata inserita il giorno 12 dicembre a partire dall'anno 2008 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_lt.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), applicabile pertanto all'anno 2024.",
-        "La memoria facoltativa 'San Juan Diego Cuauhtlatouatzin' è stata inserita il giorno 9 dicembre a partire dall'anno 2008 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_lt.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), applicabile pertanto all'anno 2024.",
+        "La memoria facoltativa 'San Giovanni Diego Cuauhtlatoatzin' è stata inserita il giorno 9 dicembre a partire dall'anno 2008 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_lt.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), applicabile pertanto all'anno 2024.",
         "La memoria facoltativa 'Beata Vergine Maria di Loreto' è stata inserita il giorno 10 dicembre a partire dall'anno 2019 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20191007_decreto-celebrazione-verginediloreto_it.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), applicabile pertanto all'anno 2024.",
         "Trovati Messali per la regione Italia: IT_1983, IT_2020.",
         "Non è stato trovato un file con i dati del santorale di: Messale Romano ed. 2020 pubblicata dalla CEI",
         "Il grado del memoria facoltativa 'San Nicola, vescovo' è stato cambiato in 'Memoria' nel calendario nazionale 'IT' a partire dall'anno 2017 (<a href=\"https://liturgico.chiesacattolica.it/memoria-di-san-nicola/\" target=\"_blank\">https://liturgico.chiesacattolica.it/memoria-di-san-nicola/</a>), applicabile all'anno 2024.",
         "La feria '<i>Venerdì della Prima settimana di Avvento</i>' è soppiantata dalla Memoria '<i>San Nicola, vescovo</i>' nell'anno 2024.",
-        "'IV Domenica del Tempo Ordinario' è soppiantata dalla FESTA DEL SIGNORE 'Presentazione del Signore' nell'anno 2025.",
-        "'XXXII Domenica del Tempo Ordinario' è soppiantata dalla FESTA DEL SIGNORE 'Dedicazione della Basilica lateranense' nell'anno 2025.",
-        "'XXXI Domenica del Tempo Ordinario' è soppiantata dalla SOLENNITÀ 'Commemorazione di tutti i fedeli defunti' nell'anno 2025.",
-        "'XXIV Domenica del Tempo Ordinario' è soppiantata dalla FESTA DEL SIGNORE 'Esaltazione della Santa Croce' nell'anno 2025.",
-        "'XIII Domenica del Tempo Ordinario' è soppiantata dalla SOLENNITÀ 'Santi Pietro e Paolo, apostoli' nell'anno 2025.",
-        "'XII Domenica del Tempo Ordinario' è soppiantata dalla <i>celebrazione con precedenza sulle solennità</i> 'Santissimo Corpo e Sangue di Cristo' nell'anno 2025.",
+        "'IV domenica del Tempo Ordinario' è soppiantata dalla FESTA DEL SIGNORE 'Presentazione del Signore' nell'anno 2025.",
+        "'XXXII domenica del Tempo Ordinario' è soppiantata dalla FESTA DEL SIGNORE 'Dedicazione della basilica lateranense' nell'anno 2025.",
+        "'XXXI domenica del Tempo Ordinario' è soppiantata dalla SOLENNITÀ 'Commemorazione di tutti i fedeli defunti' nell'anno 2025.",
+        "'XXIV domenica del Tempo Ordinario' è soppiantata dalla FESTA DEL SIGNORE 'Esaltazione della Santa Croce' nell'anno 2025.",
+        "'XIII domenica del Tempo Ordinario' è soppiantata dalla SOLENNITÀ 'Santi Pietro e Paolo, apostoli' nell'anno 2025.",
+        "'XII domenica del Tempo Ordinario' è soppiantata dalla <i>celebrazione con precedenza sulle solennità</i> 'Santissimo Corpo e Sangue di Cristo' nell'anno 2025.",
         "La FESTA 'San Marco, evangelista', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 25 aprile, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Venerdì fra l'Ottava di Pasqua' nell'anno 2025.",
-        "La FESTA 'San Lorenzo, diacono e martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 10 agosto, è soppressa dalla Domenica 'XIX Domenica del Tempo Ordinario' nell'anno 2025.",
-        "La FESTA 'San Bartolomeo, apostolo', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 24 agosto, è soppressa dalla Domenica 'XXI Domenica del Tempo Ordinario' nell'anno 2025.",
-        "La FESTA 'San Matteo, apostolo ed evangelista', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 21 settembre, è soppressa dalla Domenica 'XXV Domenica del Tempo Ordinario' nell'anno 2025.",
-        "La Memoria 'Santi Timoteo e Tito, vescovi', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 26 gennaio, è soppressa dalla Domenica 'III Domenica del Tempo Ordinario' nell'anno 2025.",
-        "La Memoria 'San Policarpo, vescovo e martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 23 febbraio, è soppressa dalla Domenica 'VII Domenica del Tempo Ordinario' nell'anno 2025.",
+        "La FESTA 'San Lorenzo, diacono e martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 10 agosto, è soppressa dalla Domenica 'XIX domenica del Tempo Ordinario' nell'anno 2025.",
+        "La FESTA 'San Bartolomeo, apostolo', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 24 agosto, è soppressa dalla Domenica 'XXI domenica del Tempo Ordinario' nell'anno 2025.",
+        "La FESTA 'San Matteo, apostolo ed evangelista', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 21 settembre, è soppressa dalla Domenica 'XXV domenica del Tempo Ordinario' nell'anno 2025.",
+        "La Memoria 'Santi Timoteo e Tito, vescovi', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 26 gennaio, è soppressa dalla Domenica 'III domenica del Tempo Ordinario' nell'anno 2025.",
+        "La Memoria 'San Policarpo, vescovo e martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 23 febbraio, è soppressa dalla Domenica 'VII domenica del Tempo Ordinario' nell'anno 2025.",
         "La Memoria 'Sante Perpetua e Felicita, martiri' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2025, pertanto il grado è stato ridotto a Commemorazione.",
-        "La Memoria 'San Giovanni Battista de la Salle, sacerdote' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2025, pertanto il grado è stato ridotto a Commemorazione.",
+        "La Memoria 'San Giovanni Battista de la Salle, presbitero' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2025, pertanto il grado è stato ridotto a Commemorazione.",
         "La Memoria 'Santo Stanislao, vescovo e martire' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2025, pertanto il grado è stato ridotto a Commemorazione.",
         "La Memoria 'San Giustino, martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 1 giugno, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Ascensione del Signore' nell'anno 2025.",
-        "La Memoria 'Cuore Immacolato della Beata Vergine Maria' coincide con un'altra Memoria 'Sant'Ireneo, vescovo e martire' nell'anno 2025. Tutte e due sono ridotte al grado di memorie facoltative (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000630_memoria-immaculati-cordis-mariae-virginis_lt.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>).",
-        "La Memoria 'San Massimiliano Kolbe, sacerdote e martire' è stata inserita il giorno 14 agosto a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
-        "La Memoria 'Santi Andrea Kim Taegon, sacerdote, Paolo Chong Hasang e compagni martiri' è stata inserita il giorno 20 settembre a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
-        "La Memoria 'Santi Andrea Dung-Lac, presbitero e compagni, martiri' è stata inserita il giorno 24 novembre a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
+        "La Memoria 'Cuore Immacolato della beata Vergine Maria' coincide con un'altra Memoria 'Sant'Ireneo, vescovo e martire' nell'anno 2025. Tutte e due sono ridotte al grado di memorie facoltative (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000630_memoria-immaculati-cordis-mariae-virginis_lt.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>).",
+        "La Memoria 'San Massimiliano Maria Kolbe, presbitero e martire' è stata inserita il giorno 14 agosto a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
+        "La Memoria 'Santi Andrea Kim Tae-gôn, presbitero, Paolo Chông Ha-sang, e compagni, martiri' è stata inserita il giorno 20 settembre a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
+        "La Memoria 'Santi Andrea Dung-Lac, presbitero, e compagni, martiri' è stata inserita il giorno 24 novembre a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
         "La Memoria 'San Pio da Pietrelcina, presbitero' è stata inserita il giorno 23 settembre a partire dall'anno 2008 (Editio Typica Tertia Emendata 2008), applicabile pertanto all'anno 2025.",
         "La Memoria 'Beata Vergine Maria Madre della Chiesa' è stata inserita il giorno Monday after Pentecost a partire dall'anno 2018 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2018/03/03/0168/00350.html#italD\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), applicabile pertanto all'anno 2025.",
         "La Memoria 'Santa Maria Maddalena' è stata promossa al grado di FESTA sin dal 2016, applicabile pertanto all'anno 2025 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/articolo-roche-maddalena_it.pdf\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>).",
         "La memoria facoltativa 'San Giovanni di Dio, religioso' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2025, pertanto il grado è stato ridotto a Commemorazione.",
-        "La memoria facoltativa 'Santa Francesca Romana, religiosa', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 9 marzo, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'I Domenica di Quaresima' nell'anno 2025.",
+        "La memoria facoltativa 'Santa Francesca Romana, religiosa', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 9 marzo, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'I domenica di Quaresima' nell'anno 2025.",
         "La memoria facoltativa 'San Patrizio, vescovo' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2025, pertanto il grado è stato ridotto a Commemorazione.",
-        "La memoria facoltativa 'San Cirillo di Gerusalemme, vescovo e dottore' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2025, pertanto il grado è stato ridotto a Commemorazione.",
-        "La memoria facoltativa 'San Turibio di Mongrovejo, vescovo', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 23 marzo, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'III Domenica di Quaresima' nell'anno 2025.",
-        "La memoria facoltativa 'San Francesco di Paola, eremita' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2025, pertanto il grado è stato ridotto a Commemorazione.",
+        "La memoria facoltativa 'San Cirillo di Gerusalemme, vescovo e dottore della Chiesa' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2025, pertanto il grado è stato ridotto a Commemorazione.",
+        "La memoria facoltativa 'San Turibio di Mogrovejo, vescovo', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 23 marzo, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'III domenica di Quaresima' nell'anno 2025.",
+        "La memoria facoltativa 'San Francesco da Paola, eremita' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2025, pertanto il grado è stato ridotto a Commemorazione.",
         "La memoria facoltativa 'Sant'Isidoro, vescovo e dottore della Chiesa' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2025, pertanto il grado è stato ridotto a Commemorazione.",
-        "La memoria facoltativa 'San Vincenzo Ferrer, sacerdote' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2025, pertanto il grado è stato ridotto a Commemorazione.",
-        "La memoria facoltativa 'San Martino I, papa e martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 13 aprile, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Domenica delle Palme' nell'anno 2025.",
+        "La memoria facoltativa 'San Vincenzo Ferrer, presbitero' cade o tra il 17 Dic. e il 24 Dic., o durante l'Ottava di Natale, o tra le ferie della Quaresima nell'anno 2025, pertanto il grado è stato ridotto a Commemorazione.",
+        "La memoria facoltativa 'San Martino I, papa e martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 13 aprile, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Domenica delle Palme: Passione del Signore' nell'anno 2025.",
         "La memoria facoltativa 'Sant'Anselmo, vescovo e dottore della Chiesa', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 21 aprile, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Lunedì fra l'Ottava di Pasqua' nell'anno 2025.",
         "La memoria facoltativa 'San Giorgio, martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 23 aprile, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Mercoledì fra l'Ottava di Pasqua' nell'anno 2025.",
         "La memoria facoltativa 'San Fedele da Sigmaringen, presbitero e martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 24 aprile, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Giovedì fra l'Ottava di Pasqua' nell'anno 2025.",
-        "La memoria facoltativa 'San Giovanni I, papa e martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 18 maggio, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'V Domenica di Pasqua' nell'anno 2025.",
-        "La memoria facoltativa 'San Beda il Venerabile, sacerdote e dottore', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 25 maggio, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'VI Domenica di Pasqua' nell'anno 2025.",
-        "La memoria facoltativa 'San Gregorio VII, papa', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 25 maggio, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'VI Domenica di Pasqua' nell'anno 2025.",
-        "La memoria facoltativa 'Santa Maria Maddalena de' Pazzi, vergine', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 25 maggio, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'VI Domenica di Pasqua' nell'anno 2025.",
+        "La memoria facoltativa 'San Giovanni I, papa e martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 18 maggio, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'V domenica di Pasqua' nell'anno 2025.",
+        "La memoria facoltativa 'San Beda Venerabile, presbitero e dottore della Chiesa', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 25 maggio, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'VI domenica di Pasqua' nell'anno 2025.",
+        "La memoria facoltativa 'San Gregorio VII, papa', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 25 maggio, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'VI domenica di Pasqua' nell'anno 2025.",
+        "La memoria facoltativa 'Santa Maria Maddalena de' Pazzi, vergine', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 25 maggio, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'VI domenica di Pasqua' nell'anno 2025.",
         "La memoria facoltativa 'Sant'Efrem, diacono e dottore della Chiesa', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 9 giugno, è soppressa dalla Memoria 'Beata Vergine Maria Madre della Chiesa' nell'anno 2025.",
-        "La memoria facoltativa 'San Paolino da Nola, vescovo', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 22 giugno, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Santissimo Corpo e Sangue di Cristo' nell'anno 2025.",
+        "La memoria facoltativa 'San Paolino di Nola, vescovo', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 22 giugno, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Santissimo Corpo e Sangue di Cristo' nell'anno 2025.",
         "La memoria facoltativa 'Santi Giovanni Fisher, vescovo, e Tommaso Moro, martiri', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 22 giugno, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Santissimo Corpo e Sangue di Cristo' nell'anno 2025.",
         "La memoria facoltativa 'San Cirillo di Alessandria, vescovo e dottore della Chiesa', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 27 giugno, è soppressa dalla SOLENNITÀ 'Sacratissimo Cuore di Gesù' nell'anno 2025.",
-        "La memoria facoltativa 'Santa Maria Goretti, vergine e martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 6 luglio, è soppressa dalla Domenica 'XIV Domenica del Tempo Ordinario' nell'anno 2025.",
-        "La memoria facoltativa 'Sant'Enrico', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 13 luglio, è soppressa dalla Domenica 'XV Domenica del Tempo Ordinario' nell'anno 2025.",
-        "La memoria facoltativa 'San Venceslao, martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 28 settembre, è soppressa dalla Domenica 'XXVI Domenica del Tempo Ordinario' nell'anno 2025.",
-        "La memoria facoltativa 'Santi Giovanni Brebeuf e Isacco Jogues, sacerdoti e compagni martiri', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 19 ottobre, è soppressa dalla Domenica 'XXIX Domenica del Tempo Ordinario' nell'anno 2025.",
-        "La memoria facoltativa 'San Paolo della Croce, presbitero', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 19 ottobre, è soppressa dalla Domenica 'XXIX Domenica del Tempo Ordinario' nell'anno 2025.",
-        "La memoria facoltativa 'Santa Margherita di Scozia', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 16 novembre, è soppressa dalla Domenica 'XXXIII Domenica del Tempo Ordinario' nell'anno 2025.",
-        "La memoria facoltativa 'Santa Gertrude, vergine', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 16 novembre, è soppressa dalla Domenica 'XXXIII Domenica del Tempo Ordinario' nell'anno 2025.",
-        "La memoria facoltativa 'San Clemente I, papa e martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 23 novembre, è soppressa dalla SOLENNITÀ 'Nostro Signore Gesù Cristo Re dell'Universo' nell'anno 2025.",
-        "La memoria facoltativa 'San Colombano, abate', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 23 novembre, è soppressa dalla SOLENNITÀ 'Nostro Signore Gesù Cristo Re dell'Universo' nell'anno 2025.",
+        "La memoria facoltativa 'Santa Maria Goretti, vergine e martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 6 luglio, è soppressa dalla Domenica 'XIV domenica del Tempo Ordinario' nell'anno 2025.",
+        "La memoria facoltativa 'Sant'Enrico', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 13 luglio, è soppressa dalla Domenica 'XV domenica del Tempo Ordinario' nell'anno 2025.",
+        "La memoria facoltativa 'San Venceslao, martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 28 settembre, è soppressa dalla Domenica 'XXVI domenica del Tempo Ordinario' nell'anno 2025.",
+        "La memoria facoltativa 'Santi Giovanni de Brébeuf e Isacco Jogues, presbiteri e compagni, martiri', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 19 ottobre, è soppressa dalla Domenica 'XXIX domenica del Tempo Ordinario' nell'anno 2025.",
+        "La memoria facoltativa 'San Paolo della Croce, presbitero', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 19 ottobre, è soppressa dalla Domenica 'XXIX domenica del Tempo Ordinario' nell'anno 2025.",
+        "La memoria facoltativa 'Santa Margherita di Scozia', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 16 novembre, è soppressa dalla Domenica 'XXXIII domenica del Tempo Ordinario' nell'anno 2025.",
+        "La memoria facoltativa 'Santa Gertrude, vergine', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 16 novembre, è soppressa dalla Domenica 'XXXIII domenica del Tempo Ordinario' nell'anno 2025.",
+        "La memoria facoltativa 'San Clemente I, papa e martire', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 23 novembre, è soppressa dalla SOLENNITÀ 'Nostro Signore Gesù Cristo Re dell'universo' nell'anno 2025.",
+        "La memoria facoltativa 'San Colombano, abate', aggiunta nella Editio Typica 1970 del Messale Romano dall'anno 1970 (<a href=\"https://www.vatican.va/content/paul-vi/it/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Costituzione Apostolica Missale Romanum</a>) e celebrata solitamente il giorno 23 novembre, è soppressa dalla SOLENNITÀ 'Nostro Signore Gesù Cristo Re dell'universo' nell'anno 2025.",
         "La memoria facoltativa 'Santissimo Nome di Gesù' è stata inserita il giorno 3 gennaio a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
         "La memoria facoltativa 'Santa Giuseppina Bakhita, vergine' è stata inserita il giorno 8 febbraio a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
         "La memoria facoltativa 'Sant'Adalberto, vescovo e martire', aggiunta nella Editio Typica Tertia 2002 del Messale Romano dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>) e celebrata solitamente il giorno 23 aprile, è soppressa dalla <i>celebrazione con precedenza sulle solennità</i> 'Mercoledì fra l'Ottava di Pasqua' nell'anno 2025.",
@@ -18781,20 +18781,20 @@
         "La memoria facoltativa 'Beata Vergine Maria di Fatima' è stata inserita il giorno 13 maggio a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
         "La memoria facoltativa 'Santi Cristoforo Magallanes, presbitero, e compagni, martiri' è stata inserita il giorno 21 maggio a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
         "La memoria facoltativa 'Santa Rita da Cascia, religiosa' è stata inserita il giorno 22 maggio a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
-        "La memoria facoltativa 'Santi Agostino Zhao Rong, presbitero e compagni, martiri' è stata inserita il giorno 9 luglio a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
-        "La memoria facoltativa 'Sant'Apollinare, vescovo e martire', aggiunta nella Editio Typica Tertia 2002 del Messale Romano dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>) e celebrata solitamente il giorno 20 luglio, è soppressa dalla Domenica 'XVI Domenica del Tempo Ordinario' nell'anno 2025.",
+        "La memoria facoltativa 'Santi Agostino Zhao Rong, presbitero, e compagni, martiri' è stata inserita il giorno 9 luglio a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
+        "La memoria facoltativa 'Sant'Apollinare, vescovo e martire', aggiunta nella Editio Typica Tertia 2002 del Messale Romano dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>) e celebrata solitamente il giorno 20 luglio, è soppressa dalla Domenica 'XVI domenica del Tempo Ordinario' nell'anno 2025.",
         "La memoria facoltativa 'San Charbel Makhlūf, presbitero' è stata inserita il giorno 24 luglio a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
-        "La memoria facoltativa 'San Pier Giuliano Eymard, presbitero' è stata inserita il giorno 2 agosto a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
+        "La memoria facoltativa 'San Pietro Giuliano Eymard, presbitero' è stata inserita il giorno 2 agosto a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
         "La memoria facoltativa 'Santa Teresa Benedetta della Croce, vergine e martire' è stata inserita il giorno 9 agosto a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
         "La memoria facoltativa 'San Pietro Claver, presbitero' è stata inserita il giorno 9 settembre a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
         "La memoria facoltativa 'Santissimo Nome di Maria' è stata inserita il giorno 12 settembre a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
-        "La memoria facoltativa 'Santi Lorenzo Ruiz e compagni, martiri', aggiunta nella Editio Typica Tertia 2002 del Messale Romano dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>) e celebrata solitamente il giorno 28 settembre, è soppressa dalla Domenica 'XXVI Domenica del Tempo Ordinario' nell'anno 2025.",
+        "La memoria facoltativa 'Santi Lorenzo Ruiz e compagni, martiri', aggiunta nella Editio Typica Tertia 2002 del Messale Romano dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>) e celebrata solitamente il giorno 28 settembre, è soppressa dalla Domenica 'XXVI domenica del Tempo Ordinario' nell'anno 2025.",
         "La memoria facoltativa 'Santa Caterina di Alessandria, vergine e martire' è stata inserita il giorno 25 novembre a partire dall'anno 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conferenza Stampa Vaticana: Presentazione della Editio Typica Tertia del Messale Romano</a>), applicabile pertanto all'anno 2025.",
         "La memoria facoltativa 'Santa Giovanna Francesca de Chantal, religiosa' è stata trasferita dal 12 Dic. al 12 Agosto sin dal 2002 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_lt.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), applicabile pertanto all'anno 2025.",
         "La memoria facoltativa 'San Giovanni XXIII, papa' è stata inserita il giorno 11 ottobre a partire dall'anno 2014 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20140529_decreto-calendario-generale-gxxiii-gpii_it.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), applicabile pertanto all'anno 2025.",
         "La memoria facoltativa 'San Giovanni Paolo II, papa' è stata inserita il giorno 22 ottobre a partire dall'anno 2014 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20140529_decreto-calendario-generale-gxxiii-gpii_it.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), applicabile pertanto all'anno 2025.",
         "La memoria facoltativa 'San Paolo VI, papa' è stata inserita il giorno 29 maggio a partire dall'anno 2019 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20190125_decreto-celebrazione-paolovi_it.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), applicabile pertanto all'anno 2025.",
-        "La memoria facoltativa 'Santa Faustina Kowalska', aggiunta nel giorno 5 ottobre sin dal 2020 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20200518_decreto-celebrazione-santafaustina_it.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), è tuttavia superata dalla Domenica 'XXVII Domenica del Tempo Ordinario' nell'anno 2025.",
+        "La memoria facoltativa 'Santa Faustina Kowalska', aggiunta nel giorno 5 ottobre sin dal 2020 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20200518_decreto-celebrazione-santafaustina_it.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), è tuttavia superata dalla Domenica 'XXVII domenica del Tempo Ordinario' nell'anno 2025.",
         "La memoria facoltativa 'San Gregorio di Narek, abate e dottore della Chiesa' è stata inserita il giorno 27 febbraio a partire dall'anno 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_it.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), applicabile pertanto all'anno 2025.",
         "La memoria facoltativa 'San Giovanni de Avila, presbitero e dottore della Chiesa' è stata inserita il giorno 10 maggio a partire dall'anno 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_it.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), applicabile pertanto all'anno 2025.",
         "La memoria facoltativa 'Santa Ildegarda di Bingen, vergine e dottore della Chiesa' è stata inserita il giorno 17 settembre a partire dall'anno 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_it.html\" target=\"_blank\">Decreto del Dicastero per il Culto Divino e la Disciplina dei Sacramenti</a>), applicabile pertanto all'anno 2025.",
@@ -18807,7 +18807,7 @@
         "Non è stato trovato un file con i dati del santorale di: Messale Romano ed. 2020 pubblicata dalla CEI",
         "La feria '<i>Mercoledì della Sedicesima settimana del Tempo Ordinario</i>' è soppiantata dalla FESTA '<i>Santa Brigida, religiosa, patrona d'Europa</i>' nell'anno 2025.",
         "La feria '<i>Sabato della Diciottesima settimana del Tempo Ordinario</i>' è soppiantata dalla FESTA '<i>Santa Teresa Benedetta della Croce, vergine e martire, patrona d'Europa</i>' nell'anno 2025.",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> La Messa nella vigilia di 'Epifania del Signore' (<i>celebrazione con precedenza sulle solennità</i>) coincide con 'II Domenica dopo Natale' (Domenica) nell'anno 2025. La prima celebrazione ha la precedenza: avrà i Primi Vespri e la Messa nella vigilia, mentre 'II Domenica dopo Natale' non avrà né i Secondi Vespri né la Messa serale. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;\">DA DECIDERE DA PARTE DELL'ORDINARIO</span> 'II Domenica dopo Natale' e 'Epifania del Signore', il giorno dopo, sono entrambi giorni di precetto nell'anno 2025. Nessuna norma universale stabilisce quale Messa si celebri quella sera: questo calendario segue le indicazioni generali fornite sopra, e l'Ordinario del luogo indica la prassi da seguire nella diocesi all'inizio dell'anno, discostandosene se ragioni pastorali lo richiedono. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf\" target=\"_blank\">Notitiae 10 (1974) 222-223, n. 4</a>)"
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> La Messa nella vigilia di 'Epifania del Signore' (<i>celebrazione con precedenza sulle solennità</i>) coincide con 'II domenica dopo Natale' (Domenica) nell'anno 2025. La prima celebrazione ha la precedenza: avrà i Primi Vespri e la Messa nella vigilia, mentre 'II domenica dopo Natale' non avrà né i Secondi Vespri né la Messa serale. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;\">DA DECIDERE DA PARTE DELL'ORDINARIO</span> 'II domenica dopo Natale' e 'Epifania del Signore', il giorno dopo, sono entrambi giorni di precetto nell'anno 2025. Nessuna norma universale stabilisce quale Messa si celebri quella sera: questo calendario segue le indicazioni generali fornite sopra, e l'Ordinario del luogo indica la prassi da seguire nella diocesi all'inizio dell'anno, discostandosene se ragioni pastorali lo richiedono. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf\" target=\"_blank\">Notitiae 10 (1974) 222-223, n. 4</a>)"
     ]
 }
