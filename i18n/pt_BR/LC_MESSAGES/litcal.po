@@ -7,8 +7,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
-"POT-Creation-Date: 2026-12-22 23:08+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 00:24+0000\n"
 "PO-Revision-Date: 2026-12-22 23:32+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Portuguese (Brazil) <https://translate.johnromanodorazio.com/"
@@ -923,7 +923,7 @@ msgstr "o sábado que precede o Domingo de Ramos"
 #: src/Handlers/CalendarHandler.php:3423 src/Handlers/CalendarHandler.php:3771
 #: src/Handlers/CalendarHandler.php:4312 src/Handlers/CalendarHandler.php:4328
 #: src/Handlers/CalendarHandler.php:4346 src/Handlers/CalendarHandler.php:4385
-#: src/Models/Calendar/LiturgicalEventCollection.php:2251
+#: src/Models/Calendar/LiturgicalEventCollection.php:2274
 #: src/Models/Decrees/DecreeEventMetadata.php:75
 #: src/Models/RegionalData/NationalData/LitCalItemMakePatronMetadata.php:54
 msgid ""
@@ -1797,7 +1797,7 @@ msgstr "ANO"
 msgid "Vigil Mass"
 msgstr "Missa da Vigília"
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2176
+#: src/Models/Calendar/LiturgicalEventCollection.php:2199
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1805,7 +1805,7 @@ msgid ""
 msgstr ""
 "A Missa da Vigília para o %1$s '%2$s' coincide com o %3$s '%4$s' no ano %5$d."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2186
+#: src/Models/Calendar/LiturgicalEventCollection.php:2209
 #, php-format
 msgid ""
 "The first has precedence: it will have Vespers I and a Vigil Mass, whereas "
@@ -1814,7 +1814,7 @@ msgstr ""
 "A primeira tem precedência: terá as I Vésperas e a Missa da Vigília, "
 "enquanto '%s' não terá nem as II Vésperas nem a Missa vespertina."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2191
+#: src/Models/Calendar/LiturgicalEventCollection.php:2214
 #, php-format
 msgid ""
 "The last has precedence: it will keep Vespers II and the evening Mass, "
@@ -1823,7 +1823,7 @@ msgstr ""
 "A última tem precedência: manterá as II Vésperas e a Missa vespertina, "
 "enquanto '%s' não terá nem a Missa da Vigília nem as I Vésperas."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2196
+#: src/Models/Calendar/LiturgicalEventCollection.php:2219
 #, php-format
 msgid ""
 "The evening Mass is the Vigil Mass of '%1$s', the day of precept, whereas "
@@ -1832,7 +1832,7 @@ msgstr ""
 "A Missa vespertina é a Missa da Vigília de '%1$s', dia de preceito, enquanto "
 "as Vésperas são as II Vésperas de '%2$s', de grau superior."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2202
+#: src/Models/Calendar/LiturgicalEventCollection.php:2225
 #, php-format
 msgid ""
 "Vespers are Vespers I of '%1$s', which ranks higher, whereas the evening "
@@ -1841,12 +1841,12 @@ msgstr ""
 "As Vésperas são as I Vésperas de '%1$s', de grau superior, enquanto a Missa "
 "vespertina é a de '%2$s', dia de preceito."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2216
+#: src/Models/Calendar/LiturgicalEventCollection.php:2239
 msgid "TO BE DECIDED BY THE ORDINARY"
 msgstr "A DECIDIR PELO ORDINÁRIO"
 
 #. translators: 1: name of the celebration whose evening it is, 2: name of the celebration of the following day, 3: year
-#: src/Models/Calendar/LiturgicalEventCollection.php:2218
+#: src/Models/Calendar/LiturgicalEventCollection.php:2241
 #, php-format
 msgid ""
 "'%1$s' and '%2$s', the day after, are both of precept in the year %3$d. No "
@@ -1861,7 +1861,7 @@ msgstr ""
 "início do ano, a prática a seguir na diocese, podendo afastar-se delas se "
 "razões pastorais o exigirem."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2245
+#: src/Models/Calendar/LiturgicalEventCollection.php:2268
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1872,7 +1872,7 @@ msgstr ""
 "%5$d. De acordo com %6$s, o primeiro tem precedência, portanto a Missa da "
 "Vigília está confirmada, assim como I Vésperas."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2427
+#: src/Models/Calendar/LiturgicalEventCollection.php:2450
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "

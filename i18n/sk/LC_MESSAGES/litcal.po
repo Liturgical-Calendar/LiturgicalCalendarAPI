@@ -7,8 +7,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
-"POT-Creation-Date: 2026-12-22 23:08+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 00:24+0000\n"
 "PO-Revision-Date: 2026-12-22 23:32+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Slovak <https://translate.johnromanodorazio.com/projects/"
@@ -919,7 +919,7 @@ msgstr "sobota pred Kvetnou nedeľou"
 #: src/Handlers/CalendarHandler.php:3423 src/Handlers/CalendarHandler.php:3771
 #: src/Handlers/CalendarHandler.php:4312 src/Handlers/CalendarHandler.php:4328
 #: src/Handlers/CalendarHandler.php:4346 src/Handlers/CalendarHandler.php:4385
-#: src/Models/Calendar/LiturgicalEventCollection.php:2251
+#: src/Models/Calendar/LiturgicalEventCollection.php:2274
 #: src/Models/Decrees/DecreeEventMetadata.php:75
 #: src/Models/RegionalData/NationalData/LitCalItemMakePatronMetadata.php:54
 msgid ""
@@ -1786,14 +1786,14 @@ msgstr "ROK"
 msgid "Vigil Mass"
 msgstr "Omšová vigília"
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2176
+#: src/Models/Calendar/LiturgicalEventCollection.php:2199
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
 "year %5$d."
 msgstr "Vigilná omša pre %1$s '%2$s' sa zhoduje s %3$s '%4$s' v roku %5$d."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2186
+#: src/Models/Calendar/LiturgicalEventCollection.php:2209
 #, php-format
 msgid ""
 "The first has precedence: it will have Vespers I and a Vigil Mass, whereas "
@@ -1802,7 +1802,7 @@ msgstr ""
 "Prvá má prednosť: bude mať Vešpery I a vigilnú omšu, kým '%s' nebude mať ani "
 "Vešpery II, ani večernú omšu."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2191
+#: src/Models/Calendar/LiturgicalEventCollection.php:2214
 #, php-format
 msgid ""
 "The last has precedence: it will keep Vespers II and the evening Mass, "
@@ -1811,7 +1811,7 @@ msgstr ""
 "Posledná má prednosť: zachová Vešpery II a večernú omšu, kým '%s' nebude mať "
 "ani vigilnú omšu, ani Vešpery I."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2196
+#: src/Models/Calendar/LiturgicalEventCollection.php:2219
 #, php-format
 msgid ""
 "The evening Mass is the Vigil Mass of '%1$s', the day of precept, whereas "
@@ -1820,7 +1820,7 @@ msgstr ""
 "Večerná omša je vigilná omša '%1$s', prikázaného sviatku, kým vešpery sú "
 "Vešpery II '%2$s', ktorý má vyšší stupeň."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2202
+#: src/Models/Calendar/LiturgicalEventCollection.php:2225
 #, php-format
 msgid ""
 "Vespers are Vespers I of '%1$s', which ranks higher, whereas the evening "
@@ -1829,12 +1829,12 @@ msgstr ""
 "Vešpery sú Vešpery I '%1$s', ktorý má vyšší stupeň, kým večerná omša je omša "
 "'%2$s', prikázaného sviatku."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2216
+#: src/Models/Calendar/LiturgicalEventCollection.php:2239
 msgid "TO BE DECIDED BY THE ORDINARY"
 msgstr "ROZHODNE ORDINÁR"
 
 #. translators: 1: name of the celebration whose evening it is, 2: name of the celebration of the following day, 3: year
-#: src/Models/Calendar/LiturgicalEventCollection.php:2218
+#: src/Models/Calendar/LiturgicalEventCollection.php:2241
 #, php-format
 msgid ""
 "'%1$s' and '%2$s', the day after, are both of precept in the year %3$d. No "
@@ -1849,7 +1849,7 @@ msgstr ""
 "začiatku roka určí prax, ktorú treba v diecéze dodržiavať, pričom sa od "
 "týchto pokynov môže odchýliť, ak si to vyžadujú pastoračné dôvody."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2245
+#: src/Models/Calendar/LiturgicalEventCollection.php:2268
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1860,7 +1860,7 @@ msgstr ""
 "%6$s má prvá prednosť, preto je Vigília omša potvrdená rovnako ako I. "
 "vešpery."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2427
+#: src/Models/Calendar/LiturgicalEventCollection.php:2450
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
