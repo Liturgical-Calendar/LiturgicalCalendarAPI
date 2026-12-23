@@ -9,9 +9,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-23 00:24+0000\n"
-"PO-Revision-Date: 2026-12-22 23:32+0000\n"
+"PO-Revision-Date: 2026-12-23 00:50+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Latin <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/la/>\n"
@@ -656,7 +656,7 @@ msgstr "Tempus post Pentecosten"
 #: src/FerialEventNameGenerator.php:265
 #, php-format
 msgid "December %s"
-msgstr "December %s"
+msgstr "Die %s Decembris"
 
 #. translators: %s is an ordinal number (1st, 2nd, 3rd)
 #. translators: %s is an ordinal number (first, second...)
@@ -677,7 +677,7 @@ msgstr "Dies %s infra octavam Nativitatis Domini"
 #: src/FerialEventNameGenerator.php:311 src/FerialEventNameGenerator.php:341
 #, php-format
 msgid "January %s"
-msgstr "Ianuarius %s"
+msgstr "Die %s Ianuarii"
 
 #. translators: %s is a day of the week - for days after Epiphany
 #: src/FerialEventNameGenerator.php:324
@@ -754,8 +754,8 @@ msgid ""
 "The calendar of the diocese %1$s has no translation in the locale %2$s: it "
 "is left out of the calendar of the group %3$s."
 msgstr ""
-"Calendarium dioecesis %1$s translationem non habet in locali %2$s: e "
-"calendario coetus omittitur %3$s."
+"Calendarium dioecesis %1$s translationem in locali %2$s non habet: e "
+"calendario coetus %3$s excluditur."
 
 #. translators: 1: Name of the diocese, 2: comma separated keys of the holy days of obligation
 #: src/Handlers/CalendarHandler.php:953
@@ -764,7 +764,7 @@ msgid ""
 "In the %1$s the holy days of obligation differ from those of the national "
 "calendar: %2$s."
 msgstr ""
-"In %1$s dies sancti de obligatione a iis calendarii nationalis variant: %2$s."
+"In %1$s dies festi de praecepto ab iis calendarii nationalis differunt: %2$s."
 
 #. translators: %s: id of a diocese
 #: src/Handlers/CalendarHandler.php:1036
@@ -773,8 +773,9 @@ msgid ""
 "The calendar of the diocese %s could not be calculated with its own "
 "settings, so the celebrations they move are not shown for it."
 msgstr ""
-"Calendarium dioecesis %s cum suis propriis configurationibus computari non "
-"potuit, ideo celebrationes, quas movent, pro ea non ostenduntur."
+"Calendarium dioecesis %s suis propriis configurationibus computari non "
+"potuit; ideo celebrationes, quas hae configurationes transferunt, pro ea non "
+"ostenduntur."
 
 #: src/Handlers/CalendarHandler.php:1434
 #, php-format
@@ -828,11 +829,11 @@ msgid ""
 "(`grade`, `name`, or `common`) instead of re-declaring it with `createNew`. "
 "The declaration was skipped."
 msgstr ""
-"Calendarium dioecesanum de %1$s conatus est declarare novum eventum "
-"liturgicum `%2$s` ad annum %3$d, sed eventus cum illa clave iam exstat in "
-"calendario. Ad verterem celebrationem superari, utere `setProperty` versum "
-"(`gradus`, `nomen`, vel `communis`) pro rebusque `createNew`. Declaratio "
-"omissa est."
+"Calendarium dioecesis %1$s novum eventum liturgicum `%2$s` pro anno %3$d "
+"declarare conatum est, sed eventus cum hac clave iam in calendario exstat. "
+"Ad celebrationem exstantem mutandam, adhibe versum `setProperty` (`grade`, "
+"`name` vel `common`) potius quam eam iterum per `createNew` declarare. "
+"Declaratio omissa est."
 
 #. translators: 1. Diocese name, 2. Event key, 3. Requested calendar year
 #: src/Handlers/CalendarHandler.php:1873
@@ -842,9 +843,8 @@ msgid ""
 "but no such event exists in the calendar for the year %3$d. The modification "
 "was skipped."
 msgstr ""
-"Calendarium dioecesanum de %1$s conatus est eventum liturgicum `%2$s` "
-"mutare, sed nullus talis eventus exstat in calendario ad annum %3$d. Mutatio "
-"omissa est."
+"Calendarium dioecesis %1$s eventum liturgicum `%2$s` mutare conatum est, sed "
+"nullus talis eventus in calendario anni %3$d exstat. Mutatio omissa est."
 
 #. translators: 1. Diocese name, 2. Event key, 3. Requested calendar year
 #: src/Handlers/CalendarHandler.php:1926
@@ -854,9 +854,9 @@ msgid ""
 "the liturgical event `%2$s` for the year %3$d, but the grade was already set "
 "to that value. The override had no effect."
 msgstr ""
-"Calendarium dioecesanum de %1$s declaravit `setProperty:grade` praevertere "
-"eventum liturgicum `%2$s` ad annum %3$d, sed gradus iam ad illam valorem "
-"dispositus est. Praevertere effectum nullum habuit."
+"Calendarium dioecesis %1$s mutationem `setProperty:grade` pro eventu "
+"liturgico `%2$s` anno %3$d declaravit, sed gradus iam eundem valorem "
+"habebat. Mutatio nullum effectum habuit."
 
 #. translators: 1. Diocese name, 2. Event key, 3. Requested calendar year
 #: src/Handlers/CalendarHandler.php:1959
@@ -866,9 +866,9 @@ msgid ""
 "the liturgical event `%2$s` for the year %3$d, but the Common was already "
 "set to that value. The override had no effect."
 msgstr ""
-"Calendarium dioecesanum de %1$s declaravit `setProperty:common` praevertere "
-"eventum liturgicum `%2$s` ad annum %3$d, sed Communis iam ad illam valorem "
-"dispositus est. Praevertere effectum nullum habuit."
+"Calendarium dioecesis %1$s mutationem `setProperty:common` pro eventu "
+"liturgico `%2$s` anno %3$d declaravit, sed Commune iam eundem valorem "
+"habebat. Mutatio nullum effectum habuit."
 
 #. translators: 1. Diocese name, 2. Event key, 3. Requested calendar year
 #: src/Handlers/CalendarHandler.php:1986
@@ -878,9 +878,9 @@ msgid ""
 "liturgical event `%2$s` for the year %3$d, but the name was already set to "
 "that value. The override had no effect."
 msgstr ""
-"Diocesanus calendarium %1$s declaravit `setProperty:name` superiiciendum pro "
-"eventu liturgico `%2$s` pro anno %3$d, sed nomen iam ad illud valorem "
-"statutum erat. Superiiciendum nullum effectum habuit."
+"Calendarium dioecesis %1$s mutationem `setProperty:name` pro eventu "
+"liturgico `%2$s` anno %3$d declaravit, sed nomen iam eundem valorem habebat. "
+"Mutatio nullum effectum habuit."
 
 #. translators: 1: Name of the celebration, 2: Its usual date, 3: The date to which it is transferred, 4: Requested calendar year
 #: src/Handlers/CalendarHandler.php:2404
@@ -889,8 +889,8 @@ msgid ""
 "'%1$s' is transferred from %2$s to %3$s in the year %4$d, according to the "
 "settings of the calendar."
 msgstr ""
-"'%1$s' ab %2$s ad %3$s anno %4$d transfertur, secundum ordinationes "
-"calendarii."
+"'%1$s' anno %4$d a die %2$s ad diem %3$s transfertur, secundum "
+"configurationes calendarii."
 
 #. translators: 1: Solemnity name, 2: Coinciding Solemnity name, 3: Requested calendar year, 4: Description of the reason for the transferral (ex. the Saturday preceding Palm Sunday), 5: actual date for the transferral, 6: Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments
 #. translators: 1: Solemnity name, 2: Coinciding Solemnity name, 3: Requested calendar year, 4: Explicatory string for the transferral (ex. the Saturday preceding Palm Sunday), 5: actual date for the transferral, 6: Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments
@@ -941,11 +941,11 @@ msgstr "Feriam II sequentem"
 
 #: src/Handlers/CalendarHandler.php:2632
 msgid "the following day"
-msgstr "sequenti die"
+msgstr "diem sequentem"
 
 #: src/Handlers/CalendarHandler.php:2634 src/Handlers/CalendarHandler.php:5037
 msgid "General Norms for the Liturgical Year and the Calendar"
-msgstr "Normae Generales de Anno Liturgico et Calendario"
+msgstr "Normas universales de Anno liturgico et de Calendario"
 
 #. translators: 1: Solemnity name, 2: Coinciding Solemnity name, 3: Requested calendar year
 #: src/Handlers/CalendarHandler.php:2639 src/Handlers/CalendarHandler.php:2654
@@ -1158,8 +1158,8 @@ msgid ""
 "Cannot create mobile liturgical event '%1$s': can only be relative to "
 "liturgical event with key '%2$s' using keywords %3$s"
 msgstr ""
-"Non potest creare mobilem eventum liturgicum '%1$s': tantum potest referri "
-"ad eventum liturgicum cum clavem '%2$s' per verba clavis %3$s"
+"Eventus liturgicus mobilis '%1$s' creari non potest: referri tantum potest "
+"ad eventum liturgicum cum clave '%2$s', adhibitis verbis clavibus %3$s"
 
 #. translators: 1. Name of the mobile liturgical event being created, 2. Name of the liturgical event that it is relative to
 #: src/Handlers/CalendarHandler.php:3829
@@ -1168,8 +1168,8 @@ msgid ""
 "Cannot create mobile liturgical event '%1$s' relative to liturgical event "
 "with key '%2$s'"
 msgstr ""
-"Non potest creare mobilem eventum liturgicum '%1$s' ad eventum liturgicum "
-"cum clavem '%2$s'"
+"Eventus liturgicus mobilis '%1$s' creari non potest respectu eventus "
+"liturgici cum clave '%2$s'"
 
 #. translators:
 #.  1. Grade or rank of the liturgical event
@@ -1436,7 +1436,7 @@ msgid ""
 "liturgical event is greater than the number of days (%3$d) in the month "
 "(%4$d) of the liturgical event year (%5$d)."
 msgstr ""
-"Non potest creare eventum liturgicum cum clave \"%1$s\": dies (%2$d) eventus "
+"Eventus liturgicus cum clave \"%1$s\" creari non potest: dies (%2$d) eventus "
 "liturgici maior est quam numerus dierum (%3$d) in mense (%4$d) anni eventus "
 "liturgici (%5$d)."
 
@@ -1726,8 +1726,8 @@ msgid ""
 "Cannot create mobile liturgical event '%1$s': the 'strtotime' property with "
 "value '%2$s' is not a valid date expression."
 msgstr ""
-"Can not create mobile liturgical event '%1$s': the 'strtotime' property with "
-"value '%2$s' is not a valid date expression."
+"Eventus liturgicus mobilis '%1$s' creari non potest: proprietas 'strtotime' "
+"cum valore '%2$s' non est valida expressio diei."
 
 #. translators: Do not translate 'strtotime'! 1. Name of the mobile liturgical event being created
 #: src/Handlers/CalendarHandler.php:6570
@@ -1774,7 +1774,7 @@ msgstr "Error convertendi Calendarium Liturgicum ad XML."
 #: src/LocaleDateFormatter.php:169
 #, php-format
 msgid "%s - Christmas Weekday"
-msgstr "%s - Feria Hebdomadae Nativitatis"
+msgstr "%s - Feria temporis Nativitatis"
 
 #. translators: between two alternative Commons, before "or from the Common of …"; a comma in the Roman Missal
 #: src/Models/Calendar/LitCommons.php:202
@@ -1885,8 +1885,8 @@ msgid ""
 "The Solemnity of the Lord '%1$s' is impeded by the higher-ranking Sunday "
 "'%2$s' on %3$s and is transferred to the following Monday, %4$s."
 msgstr ""
-"Sollemnitas Domini '%1$s' impeditur a die dominica superioris gradus '%2$s' "
-"die %3$s atque in sequens feria secunda transfertur, %4$s."
+"Sollemnitas Domini '%1$s' die %3$s impeditur a dominica '%2$s', quae gradu "
+"praestat, ideoque in feriam secundam sequentem transfertur, %4$s."
 
 #. translators: 1: name of a Feast of the Lord, 2: name of the Sunday, 3: date
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:435
@@ -1895,8 +1895,8 @@ msgid ""
 "The Feast of the Lord '%1$s' is impeded by the higher-ranking Sunday '%2$s' "
 "on %3$s and is omitted this year (not transferred)."
 msgstr ""
-"Festum Domini '%1$s' impeditur a die dominica superioris gradus '%2$s' die "
-"%3$s atque hoc anno omittitur (non transfertur)."
+"Festum Domini '%1$s' die %3$s impeditur a dominica '%2$s', quae gradu "
+"praestat, ideoque hoc anno omittitur (non transfertur)."
 
 #. translators: 1: name of a Solemnity, 2: name of the Sunday, 3: date, 4: date of the following Monday, 5: date of the preceding Saturday
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:469
@@ -1906,9 +1906,9 @@ msgid ""
 "the following Monday, %4$s, is already occupied by another solemnity, so it "
 "is anticipated to the preceding Saturday, %5$s."
 msgstr ""
-"Sollemnitas '%1$s' impeditur a die dominica superioris gradus '%2$s' die "
-"%3$s; feria secunda subsequens, %4$s, iam occupata est ab alia sollemnitate, "
-"ideo praeceditur ad Sabbatum praecedens, %5$s."
+"Sollemnitas '%1$s' die %3$s impeditur a dominica '%2$s', quae gradu "
+"praestat; cum feria secunda sequens, %4$s, iam ab alia sollemnitate "
+"occupetur, anticipatur in sabbatum praecedens, %5$s."
 
 #. translators: 1: name of a Solemnity, 2: name of the Sunday, 3: date, 4: date of the following Monday
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:483
@@ -1917,8 +1917,8 @@ msgid ""
 "The Solemnity '%1$s' is impeded by the higher-ranking Sunday '%2$s' on %3$s "
 "and is transferred to the following Monday, %4$s."
 msgstr ""
-"Sollemnitas '%1$s' impeditur a die dominica superioris gradus '%2$s' die "
-"%3$s atque in sequens feria secunda transfertur, %4$s."
+"Sollemnitas '%1$s' die %3$s impeditur a dominica '%2$s', quae gradu "
+"praestat, ideoque in feriam secundam sequentem transfertur, %4$s."
 
 #. translators: 1: name of a celebration, 2: name of a Lenten feria, 3: date, 4: a number of days
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:524
@@ -1929,11 +1929,11 @@ msgid ""
 "no day free of ranks 1-10 was found within %4$d days to transfer it to, so "
 "it is suppressed as a guard (this should not happen for a real calendar)."
 msgstr ""
-"'%1$s' impedit feriam quadragesimalem '%2$s' die %3$s, sed secundum normam 4 "
-"feria quadragesimalis solummodo cedit Nuntiationi vel Sancto Ioseph, ideo "
-"'%1$s' ipsa impeditur; nullus dies liber a gradibus 1-10 inventus est intra "
-"%4$d diebus ad eam transferendam, ideo suppressa est ut cautio (hoc in "
-"calendario vero non debet accidere)."
+"'%1$s' die %3$s feriam Quadragesimae '%2$s' impedit, sed iuxta normam 4 "
+"feria Quadragesimae nonnisi Annuntiationi Domini vel sancto Ioseph cedit: "
+"ideo '%1$s' et ipsa impeditur; cum intra %4$d dies nullus dies a gradibus 1-"
+"10 liber inventus sit, in quem transferatur, cautionis causa supprimitur "
+"(quod in vero calendario accidere non debet)."
 
 #. translators: 1: name of a celebration, 2: name of a Lenten feria, 3: date, 4: date the celebration is transferred to
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:543
@@ -1944,10 +1944,10 @@ msgid ""
 "and '%1$s' is instead transferred, by n. 56, to the first following day free "
 "of ranks 1-10, %4$s."
 msgstr ""
-"'%1$s' impedit feriam quadragesimalem '%2$s' die %3$s; sed secundum normam 4 "
-"feria quadragesimalis solummodo cedit Nuntiationi vel Sancto Ioseph; feria "
-"suam praecedentiam servat et '%1$s' potius transfertur, iuxta n. 56, ad "
-"primum diem sequentem liberum a gradibus 1-10, %4$s."
+"'%1$s' die %3$s feriam Quadragesimae '%2$s' impedit; sed iuxta normam 4 "
+"feria Quadragesimae nonnisi Annuntiationi Domini vel sancto Ioseph cedit: "
+"ideo feria praecedentiam suam servat, et '%1$s' potius, iuxta n. 56, in "
+"primum diem sequentem a gradibus 1-10 liberum transfertur, %4$s."
 
 #. translators: 1: name of St Joseph, 2: name of the celebration that impedes it, 3: date, 4: date of the Tuesday after the Easter octave
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:581
@@ -1957,9 +1957,9 @@ msgid ""
 "in traditione symboli and the end of the Settimana autentica; by norm 4 it "
 "is transferred to the Tuesday after the Easter octave, %4$s."
 msgstr ""
-"'%1$s' impeditur a die dominica superioris gradus '%2$s' die %3$s, inter "
-"Sabbatum in traditione symboli et finem Settimana autentica; secundum normam "
-"4 transfertur ad Martis diem post octavam Paschae, %4$s."
+"'%1$s' die %3$s, inter Sabbatum in traditione symboli et finem Hebdomadae "
+"authenticae, impeditur a '%2$s', quae gradu praestat; iuxta normam 4 "
+"transfertur in feriam tertiam post octavam Paschae, %4$s."
 
 #. translators: 1: name of the Annunciation, 2: name of the celebration that impedes it, 3: date, 4: date of the Monday after the Easter octave
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:583
@@ -1969,9 +1969,9 @@ msgid ""
 "in traditione symboli and the end of the Settimana autentica; by norm 4 it "
 "is transferred to the Monday after the Easter octave, %4$s."
 msgstr ""
-"'%1$s' impeditur a die dominica superioris gradus '%2$s' die %3$s, inter "
-"Sabbatum in traditione symboli et finem Settimana autentica; secundum normam "
-"4 transfertur ad feriam secundam post octavam Paschae, %4$s."
+"'%1$s' die %3$s, inter Sabbatum in traditione symboli et finem Hebdomadae "
+"authenticae, impeditur a '%2$s', quae gradu praestat; iuxta normam 4 "
+"transfertur in feriam secundam post octavam Paschae, %4$s."
 
 #. translators: 1: name of a celebration, 2: name of the celebration that impedes it, 3: date, 4: a number of days
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:616
@@ -1981,9 +1981,9 @@ msgid ""
 "ranks 1-10 was found within %4$d days; it is suppressed as a guard (this "
 "should not happen for a real calendar)."
 msgstr ""
-"'%1$s' impeditur a die dominica superioris gradus '%2$s' die %3$s et nullus "
-"dies liber a gradibus 1-10 inventus est intra %4$d dies; ideo suppressa est "
-"ut cautio (hoc in calendario vero non debet accidere)."
+"'%1$s' die %3$s impeditur a '%2$s', quae gradu praestat, nec intra %4$d dies "
+"ullus dies a gradibus 1-10 liber inventus est; ideo cautionis causa "
+"supprimitur (quod in vero calendario accidere non debet)."
 
 #. translators: 1: name of a celebration, 2: name of the celebration that impedes it, 3: date, 4: date the celebration is transferred to
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:634
@@ -1992,15 +1992,14 @@ msgid ""
 "'%1$s' is impeded by the higher-ranking '%2$s' on %3$s and, by n. 56, is "
 "transferred to the first following day free of ranks 1-10, %4$s."
 msgstr ""
-"'%1$s' impeditur a die dominica superioris gradus '%2$s' die %3$s atque, "
-"iuxta n. 56, transfertur ad primum diem sequentem liberum a gradibus 1-10, "
-"%4$s."
+"'%1$s' die %3$s impeditur a '%2$s', quae gradu praestat, et iuxta n. 56 in "
+"primum diem sequentem a gradibus 1-10 liberum transfertur, %4$s."
 
 #. translators: 1: name of a celebration, 2: name of the celebration that takes precedence over it, 3: date
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:708
 #, php-format
 msgid "'%1$s' is suppressed by the higher-precedence '%2$s' on %3$s."
-msgstr "'%1$s' suppressum est a dignitate-priori '%2$s' die %3$s."
+msgstr "'%1$s' die %3$s supprimitur: praevalet '%2$s'."
 
 #. translators: %s is the name of the Second Sunday of Easter; Divine Mercy Sunday as instituted on the day of the canonization of St Faustina Kowalska by Pope John Paul II in the year 2000
 #: src/Models/Calendar/Temporale/RomanTemporale.php:195
