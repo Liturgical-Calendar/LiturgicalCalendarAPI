@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-23 00:24+0000\n"
-"PO-Revision-Date: 2026-12-23 00:50+0000\n"
+"PO-Revision-Date: 2026-12-23 01:12+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Spanish <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/es/>\n"
@@ -920,7 +920,7 @@ msgid ""
 "been transferred to %4$s (%5$s) as per the %6$s."
 msgstr ""
 "La Solemnidad '%1$s' coincide con %2$s en el año %3$d, por tanto, la "
-"celebración ha sido trasladada a %4$s (%5$s) según el %6$s."
+"celebración ha sido trasladada al %4$s (%5$s) según el %6$s."
 
 #: src/Handlers/CalendarHandler.php:2509
 msgid "the Saturday preceding Palm Sunday"
@@ -943,7 +943,7 @@ msgstr ""
 
 #: src/Handlers/CalendarHandler.php:2529
 msgid "the Monday following the Second Sunday of Easter"
-msgstr "el lunes siguiente al Segundo Domingo de Pascua"
+msgstr "lunes siguiente al segundo domingo de Pascua"
 
 #: src/Handlers/CalendarHandler.php:2580 src/Handlers/CalendarHandler.php:5035
 msgid "the following Monday"
