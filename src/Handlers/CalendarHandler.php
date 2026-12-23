@@ -264,13 +264,13 @@ final class CalendarHandler extends AbstractHandler
     private array $postponedRows = [];
 
     /**
-     * For each postponed row, by the id of its celebration object, the day the calendar had that celebration on when the
-     * row was refused, or null if it had none. A row still refused when applied again leaves out only that day, not one a
-     * row written in between created it on.
+     * For each postponed row, by the id of its celebration object, the celebration of the same key the calendar had when
+     * the row was refused, or null if it had none. A row still refused when applied again leaves out only that one, not
+     * one a row written in between created since, on another day or the same one.
      *
-     * @var array<int,?DateTime>
+     * @var array<int,?LiturgicalEvent>
      */
-    private array $postponedEarlierDays = [];
+    private array $postponedEarlierEvents = [];
 
     /**
      * The messages about one day, in any layer, by their index in the messages: the day, and for a message that says a
@@ -5471,7 +5471,10 @@ final class CalendarHandler extends AbstractHandler
             if ($this->unblocksRefusedRow($laterRow, $blockingKeys, $liturgicalEvent)) {
                 $unblockingIndex = $index;
                 $blockingKeys    = array_values(array_diff($blockingKeys, [$laterKey]));
-                $clearedKeys[]   = $laterKey;
+                // A celebration moved to another day is no longer on the refused day, whatever its grade becomes
+                if (false === $laterRow->liturgical_event instanceof LitCalItemMoveEvent) {
+                    $clearedKeys[] = $laterKey;
+                }
             } elseif (in_array($laterKey, $clearedKeys, true) && $this->reblocksRefusedRow($laterRow, $liturgicalEvent)) {
                 $blockingKeys[] = $laterKey;
                 $clearedKeys    = array_values(array_diff($clearedKeys, [$laterKey]));
@@ -5484,8 +5487,8 @@ final class CalendarHandler extends AbstractHandler
 
         $this->postponedRows[$unblockingIndex][] = $litEvent;
         $earlier                                 = $this->Cal->getLiturgicalEvent($liturgicalEvent->event_key);
-        if (false === array_key_exists(spl_object_id($liturgicalEvent), $this->postponedEarlierDays)) {
-            $this->postponedEarlierDays[spl_object_id($liturgicalEvent)] = null === $earlier ? null : clone $earlier->date;
+        if (false === array_key_exists(spl_object_id($liturgicalEvent), $this->postponedEarlierEvents)) {
+            $this->postponedEarlierEvents[spl_object_id($liturgicalEvent)] = $earlier;
         }
         $this->Messages      = array_slice($this->Messages, 0, $messageMark);
         $this->datedMessages = array_filter(
@@ -5599,7 +5602,7 @@ final class CalendarHandler extends AbstractHandler
         // A postponed row still refused leaves out only the day the celebration had when the row was refused: a row written
         // in between may have created it on another day since (#1202)
         $id = spl_object_id($liturgicalEvent);
-        if (array_key_exists($id, $this->postponedEarlierDays) && ( null === $this->postponedEarlierDays[$id] || $this->postponedEarlierDays[$id] != $earlier->date )) {
+        if (array_key_exists($id, $this->postponedEarlierEvents) && $this->postponedEarlierEvents[$id] !== $earlier) {
             return;
         }
         $this->addDatedMessage($earlier->date, null, sprintf(
@@ -5650,9 +5653,9 @@ final class CalendarHandler extends AbstractHandler
         }
 
         // A refused row that a later row unblocks is applied again right after it, and may be postponed again (#1202)
-        $this->layerRows            = $rows;
-        $this->postponedRows        = [];
-        $this->postponedEarlierDays = [];
+        $this->layerRows              = $rows;
+        $this->postponedRows          = [];
+        $this->postponedEarlierEvents = [];
         foreach ($rows as $index => $litEventItem) {
             $this->layerRowIndex = $index;
             $this->applyNationalRow($litEventItem);
@@ -5660,9 +5663,9 @@ final class CalendarHandler extends AbstractHandler
                 $this->createNewRegionalOrNationalLiturgicalEvent(array_shift($this->postponedRows[$index]));
             }
         }
-        $this->layerRows            = null;
-        $this->postponedRows        = [];
-        $this->postponedEarlierDays = [];
+        $this->layerRows              = null;
+        $this->postponedRows          = [];
+        $this->postponedEarlierEvents = [];
     }
 
     /**
