@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-23 00:24+0000\n"
-"PO-Revision-Date: 2026-12-23 01:12+0000\n"
+"PO-Revision-Date: 2026-12-23 03:01+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Hungarian <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/hu/>\n"
@@ -1954,8 +1954,8 @@ msgstr ""
 "'%1$s' %3$s napján akadályozná a(z) '%2$s' nagyböjti köznapot, a 4. szabály "
 "szerint azonban a nagyböjti köznap csak Urunk születése hírüladásának vagy "
 "Szent József ünnepének enged; a köznap megtartja elsőbbségét, '%1$s' pedig "
-"az 56. pont szerint átkerül a legközelebbi, 1–10. rangú ünneplésektől mentes "
-"napra: %4$s."
+"az 56. pont szerint átkerül az első következő, 1–10. rangú ünneplésektől "
+"mentes napra: %4$s."
 
 #. translators: 1: name of St Joseph, 2: name of the celebration that impedes it, 3: date, 4: date of the Tuesday after the Easter octave
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:581
@@ -2001,7 +2001,7 @@ msgid ""
 "transferred to the first following day free of ranks 1-10, %4$s."
 msgstr ""
 "'%1$s' ünneplését %3$s napján akadályozza a magasabb rangú '%2$s', ezért az "
-"56. pont szerint átkerül a legközelebbi, 1–10. rangú ünneplésektől mentes "
+"56. pont szerint átkerül az első következő, 1–10. rangú ünneplésektől mentes "
 "napra: %4$s."
 
 #. translators: 1: name of a celebration, 2: name of the celebration that takes precedence over it, 3: date
