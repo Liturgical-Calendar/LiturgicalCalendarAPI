@@ -9,9 +9,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-23 00:24+0000\n"
-"PO-Revision-Date: 2026-12-22 23:32+0000\n"
+"PO-Revision-Date: 2026-12-23 00:50+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Dutch <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/nl/>\n"
@@ -276,12 +276,12 @@ msgstr "w"
 #. translators: liturgical rank. Keep lowercase
 #: src/Enum/LitGrade.php:145
 msgid "commemoration"
-msgstr "gedachtenis"
+msgstr "commemoratie"
 
 #. translators: liturgical rank 'COMMEMORATION' in abbreviated form
 #: src/Enum/LitGrade.php:147
 msgid "m*"
-msgstr "m*"
+msgstr "c*"
 
 #. translators: liturgical rank. Keep lowercase
 #: src/Enum/LitGrade.php:152
@@ -291,7 +291,7 @@ msgstr "vrije gedachtenis"
 #. translators: liturgical rank 'OPTIONAL MEMORIAL' in abbreviated form
 #: src/Enum/LitGrade.php:154
 msgid "m"
-msgstr "m"
+msgstr "g"
 
 #. translators: liturgical rank. Keep Capitalized
 #: src/Enum/LitGrade.php:159
@@ -301,7 +301,7 @@ msgstr "Gedachtenis"
 #. translators: liturgical rank 'MEMORIAL' in abbreviated form
 #: src/Enum/LitGrade.php:161
 msgid "M"
-msgstr "M"
+msgstr "G"
 
 #. translators: liturgical rank. Keep UPPERCASE
 #: src/Enum/LitGrade.php:166
@@ -331,7 +331,7 @@ msgstr "HOOGFEEST"
 #. translators: liturgical rank 'SOLEMNITY' in abbreviated form
 #: src/Enum/LitGrade.php:182
 msgid "S"
-msgstr "S"
+msgstr "H"
 
 #. translators: liturgical rank. Keep lowercase
 #: src/Enum/LitGrade.php:187
@@ -341,7 +341,7 @@ msgstr "viering met voorrang op hoogfeesten"
 #. translators: liturgical rank 'HIGHER SOLEMNITY' in abbreviated form
 #: src/Enum/LitGrade.php:189
 msgid "S✝"
-msgstr "S✝"
+msgstr "H✝"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:144
@@ -657,7 +657,7 @@ msgstr "Na Pinksteren"
 #: src/FerialEventNameGenerator.php:265
 #, php-format
 msgid "December %s"
-msgstr "december %s"
+msgstr "%s december"
 
 #. translators: %s is an ordinal number (1st, 2nd, 3rd)
 #. translators: %s is an ordinal number (first, second...)
@@ -678,7 +678,7 @@ msgstr "%s dag onder het octaaf van Kerstmis"
 #: src/FerialEventNameGenerator.php:311 src/FerialEventNameGenerator.php:341
 #, php-format
 msgid "January %s"
-msgstr "januari %s"
+msgstr "%s januari"
 
 #. translators: %s is a day of the week - for days after Epiphany
 #: src/FerialEventNameGenerator.php:324
@@ -737,7 +737,7 @@ msgid ""
 "The diocesan group %1$s does not agree with the calendars of its members: "
 "%2$s."
 msgstr ""
-"De diocesane groep %1$s is het niet eens met de kalenders van haar leden: "
+"De diocesane groep %1$s komt niet overeen met de kalenders van haar leden: "
 "%2$s."
 
 #. translators: 1: id of a diocese, 2: id of a group of dioceses
@@ -767,8 +767,8 @@ msgid ""
 "In the %1$s the holy days of obligation differ from those of the national "
 "calendar: %2$s."
 msgstr ""
-"In de %1$s verschillen de dagen van gebod uit de kalender van de nationale "
-"kalender: %2$s."
+"In %1$s wijken de geboden feestdagen af van die van de nationale kalender: "
+"%2$s."
 
 #. translators: %s: id of a diocese
 #: src/Handlers/CalendarHandler.php:1036
@@ -777,9 +777,9 @@ msgid ""
 "The calendar of the diocese %s could not be calculated with its own "
 "settings, so the celebrations they move are not shown for it."
 msgstr ""
-"De kalender van het bisdom %s kon niet worden berekend met zijn eigen "
-"instellingen, dus de vieringen die ze verplaatsen worden niet voor dat "
-"bisdom weergegeven."
+"De kalender van het bisdom %s kon niet met zijn eigen instellingen worden "
+"berekend; de vieringen die daardoor verplaatst worden, worden daarom voor "
+"dit bisdom niet weergegeven."
 
 #: src/Handlers/CalendarHandler.php:1434
 #, php-format
@@ -823,9 +823,9 @@ msgid ""
 "because a liturgical event with the same key was already defined by the "
 "Proprium de Tempore, which takes precedence."
 msgstr ""
-"Het Ambrosiaanse comune sanctorale-gebeurtenis `%1$s` van de %2$s werd "
-"overgeslagen omdat een liturgisch evenement met dezelfde sleutel al was "
-"gedefinieerd door de Proprium de Tempore, die voorrang heeft."
+"Het evenement `%1$s` uit het Ambrosiaanse comune sanctorale van de %2$s werd "
+"overgeslagen, omdat een liturgisch evenement met dezelfde sleutel al in het "
+"Proprium de Tempore was gedefinieerd, dat voorrang heeft."
 
 #. translators: 1. Diocese name, 2. Event key, 3. Requested calendar year
 #: src/Handlers/CalendarHandler.php:1823
@@ -863,10 +863,9 @@ msgid ""
 "the liturgical event `%2$s` for the year %3$d, but the grade was already set "
 "to that value. The override had no effect."
 msgstr ""
-"De diocesane kalender van %1$s verklaarde een `setProperty:grade` "
-"overschrijving voor het liturgische evenement `%2$s` voor het jaar %3$d, "
-"maar de graad was al ingesteld op die waarde. De overschrijving had geen "
-"effect."
+"De diocesane kalender van %1$s bevat voor het jaar %3$d een "
+"`setProperty:grade`-overschrijving voor het liturgische evenement `%2$s`, "
+"maar de rang had al die waarde. De overschrijving had geen effect."
 
 #. translators: 1. Diocese name, 2. Event key, 3. Requested calendar year
 #: src/Handlers/CalendarHandler.php:1959
@@ -876,10 +875,10 @@ msgid ""
 "the liturgical event `%2$s` for the year %3$d, but the Common was already "
 "set to that value. The override had no effect."
 msgstr ""
-"De diocesane kalender van %1$s verklaarde een `setProperty:common` "
-"overschrijving voor het liturgische evenement `%2$s` voor het jaar %3$d, "
-"maar de Commune was al ingesteld op die waarde. De overschrijving had geen "
-"effect."
+"De diocesane kalender van %1$s bevat voor het jaar %3$d een "
+"`setProperty:common`-overschrijving voor het liturgische evenement `%2$s`, "
+"maar de gemeenschappelijke teksten hadden al die waarde. De overschrijving "
+"had geen effect."
 
 #. translators: 1. Diocese name, 2. Event key, 3. Requested calendar year
 #: src/Handlers/CalendarHandler.php:1986
@@ -889,10 +888,9 @@ msgid ""
 "liturgical event `%2$s` for the year %3$d, but the name was already set to "
 "that value. The override had no effect."
 msgstr ""
-"De diocesane kalender van %1$s verklaarde een `setProperty:name` "
-"overschrijving voor het liturgische evenement `%2$s` voor het jaar %3$d, "
-"maar de naam was al ingesteld op die waarde. De overschrijving had geen "
-"effect."
+"De diocesane kalender van %1$s bevat voor het jaar %3$d een "
+"`setProperty:name`-overschrijving voor het liturgische evenement `%2$s`, "
+"maar de naam had al die waarde. De overschrijving had geen effect."
 
 #. translators: 1: Name of the celebration, 2: Its usual date, 3: The date to which it is transferred, 4: Requested calendar year
 #: src/Handlers/CalendarHandler.php:2404
@@ -901,8 +899,8 @@ msgid ""
 "'%1$s' is transferred from %2$s to %3$s in the year %4$d, according to the "
 "settings of the calendar."
 msgstr ""
-"'%1$s' wordt overgezet van %2$s naar %3$s in het jaar %4$d, volgens de "
-"instellingen van de kalender."
+"'%1$s' wordt in het jaar %4$d volgens de instellingen van de kalender "
+"verplaatst van %2$s naar %3$s."
 
 #. translators: 1: Solemnity name, 2: Coinciding Solemnity name, 3: Requested calendar year, 4: Description of the reason for the transferral (ex. the Saturday preceding Palm Sunday), 5: actual date for the transferral, 6: Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments
 #. translators: 1: Solemnity name, 2: Coinciding Solemnity name, 3: Requested calendar year, 4: Explicatory string for the transferral (ex. the Saturday preceding Palm Sunday), 5: actual date for the transferral, 6: Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments
@@ -959,7 +957,7 @@ msgstr "de volgende dag"
 
 #: src/Handlers/CalendarHandler.php:2634 src/Handlers/CalendarHandler.php:5037
 msgid "General Norms for the Liturgical Year and the Calendar"
-msgstr "Algemene Normen voor het Liturgisch Jaar en de Kalender"
+msgstr "Algemene normen voor het liturgisch jaar en de kalender"
 
 #. translators: 1: Solemnity name, 2: Coinciding Solemnity name, 3: Requested calendar year
 #: src/Handlers/CalendarHandler.php:2639 src/Handlers/CalendarHandler.php:2654
@@ -1433,11 +1431,11 @@ msgid ""
 "the Table of Liturgical Days (%4$s or %5$s); the Bishops' Conference or the "
 "diocesan Bishop determines which."
 msgstr ""
-"Het hoogfeest '%1$s' valt op '%2$s' in het jaar %3$d. Volgens de Algemene "
-"normen voor het liturgisch jaar en de kalender, nr. 60, wordt een belemmerd "
-"hoogfeest overgebracht naar de dichtstbijzijnde dag die vrij is van de "
-"vieringen die in nn. 1–8 van de tabel met liturgische dagen staan (%4$s of "
-"%5$s); de Bisschoppenconferentie of de dioceesbisschop bepaalt welke."
+"Het hoogfeest '%1$s' valt in het jaar %3$d op '%2$s'. Volgens de Algemene "
+"normen voor het liturgisch jaar en de kalender, nr. 60, wordt een verhinderd "
+"hoogfeest verplaatst naar de dichtstbijzijnde dag die vrij is van de "
+"vieringen genoemd in nrs. 1–8 van de Tabel van de liturgische dagen (%4$s of "
+"%5$s); de bisschoppenconferentie of de diocesane bisschop bepaalt welke."
 
 #: src/Handlers/CalendarHandler.php:5035
 msgid "the preceding Saturday"
@@ -1823,8 +1821,8 @@ msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
 "year %5$d."
 msgstr ""
-"De vigiliemis voor de %1$s '%2$s' valt samen met de %3$s '%4$s' in het jaar "
-"%5$d."
+"De vigiliemis van '%2$s' (%1$s) valt in het jaar %5$d samen met '%4$s' (%3$s)"
+"."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2209
 #, php-format
@@ -1832,8 +1830,8 @@ msgid ""
 "The first has precedence: it will have Vespers I and a Vigil Mass, whereas "
 "'%s' will have neither Vespers II nor an evening Mass."
 msgstr ""
-"De eerste heeft voorrang: die heeft het avondgebed I en een vigiliemis, "
-"terwijl '%s' noch het avondgebed II noch een avondmis heeft."
+"De eerstgenoemde viering heeft voorrang: zij heeft het avondgebed I en een "
+"vigiliemis, terwijl '%s' noch het avondgebed II, noch een avondmis heeft."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2214
 #, php-format
@@ -1841,8 +1839,8 @@ msgid ""
 "The last has precedence: it will keep Vespers II and the evening Mass, "
 "whereas '%s' will have neither a Vigil Mass nor Vespers I."
 msgstr ""
-"De laatste heeft voorrang: die houdt het avondgebed II en de avondmis, "
-"terwijl '%s' noch een vigiliemis noch het avondgebed I heeft."
+"De laatstgenoemde viering heeft voorrang: zij behoudt het avondgebed II en "
+"de avondmis, terwijl '%s' noch een vigiliemis, noch het avondgebed I heeft."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2219
 #, php-format
@@ -1850,8 +1848,8 @@ msgid ""
 "The evening Mass is the Vigil Mass of '%1$s', the day of precept, whereas "
 "Vespers are Vespers II of '%2$s', which ranks higher."
 msgstr ""
-"De avondmis is de vigiliemis van '%1$s', de dag van het kerkelijk gebod, "
-"terwijl het avondgebed het avondgebed II is van '%2$s', dat hoger in rang is."
+"De avondmis is de vigiliemis van '%1$s', de geboden feestdag, terwijl het "
+"avondgebed het avondgebed II van '%2$s' is, dat hoger in rang is."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2225
 #, php-format
@@ -1860,7 +1858,7 @@ msgid ""
 "Mass is that of '%2$s', the day of precept."
 msgstr ""
 "Het avondgebed is het avondgebed I van '%1$s', dat hoger in rang is, terwijl "
-"de avondmis die is van '%2$s', de dag van het kerkelijk gebod."
+"de avondmis die van '%2$s' is, de geboden feestdag."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2239
 msgid "TO BE DECIDED BY THE ORDINARY"
@@ -1876,12 +1874,12 @@ msgid ""
 "indicates the practice to follow in the diocese at the beginning of the "
 "year, departing from them if pastoral reasons call for it."
 msgstr ""
-"'%1$s' en '%2$s', de dag erna, zijn allebei dagen van het kerkelijk gebod in "
-"het jaar %3$d. Er bestaat geen universele regel die vastlegt welke mis op "
-"die avond wordt gevierd: deze kalender volgt de algemene richtlijnen die "
-"hierboven zijn gegeven, en de plaatselijke Ordinarius geeft aan welke "
-"praktijk in het bisdom moet worden gevolgd aan het begin van het jaar, met "
-"afwijkingen daarvan als pastorale redenen daartoe nopen."
+"'%1$s' en '%2$s', de dag erna, zijn in het jaar %3$d allebei geboden "
+"feestdagen. Geen enkele universele norm bepaalt welke mis op die avond wordt "
+"gevierd: deze kalender volgt de hierboven gegeven algemene aanwijzingen, en "
+"de plaatselijke ordinarius geeft aan het begin van het jaar aan welke "
+"praktijk in het bisdom moet worden gevolgd, waarbij hij daarvan kan afwijken "
+"als pastorale redenen dat vragen."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2268
 #, php-format
@@ -1914,9 +1912,9 @@ msgid ""
 "The Solemnity of the Lord '%1$s' is impeded by the higher-ranking Sunday "
 "'%2$s' on %3$s and is transferred to the following Monday, %4$s."
 msgstr ""
-"De plechtigheid van de Heer '%1$s' wordt tegengehouden door de zondag met "
-"een hogere rang '%2$s' op %3$s en wordt overgebracht naar de volgende "
-"maandag, %4$s."
+"Het hoogfeest van de Heer '%1$s' wordt op %3$s verhinderd door de hoger "
+"gerangschikte zondag '%2$s' en wordt verplaatst naar de volgende maandag "
+"(%4$s)."
 
 #. translators: 1: name of a Feast of the Lord, 2: name of the Sunday, 3: date
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:435
@@ -1925,8 +1923,8 @@ msgid ""
 "The Feast of the Lord '%1$s' is impeded by the higher-ranking Sunday '%2$s' "
 "on %3$s and is omitted this year (not transferred)."
 msgstr ""
-"Het feest van de Heer '%1$s' wordt tegengehouden door de zondag met een "
-"hogere rang '%2$s' op %3$s en dit jaar weggelaten (niet overgebracht)."
+"Het feest van de Heer '%1$s' wordt op %3$s verhinderd door de hoger "
+"gerangschikte zondag '%2$s' en vervalt dit jaar (het wordt niet verplaatst)."
 
 #. translators: 1: name of a Solemnity, 2: name of the Sunday, 3: date, 4: date of the following Monday, 5: date of the preceding Saturday
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:469
@@ -1936,9 +1934,9 @@ msgid ""
 "the following Monday, %4$s, is already occupied by another solemnity, so it "
 "is anticipated to the preceding Saturday, %5$s."
 msgstr ""
-"De plechtigheid '%1$s' wordt tegengehouden door de zondag met een hogere "
-"rang '%2$s' op %3$s; de volgende maandag, %4$s, is al bezet door een andere "
-"plechtigheid, dus wordt ze vervroegd naar de voorafgaande zaterdag, %5$s."
+"Het hoogfeest '%1$s' wordt op %3$s verhinderd door de hoger gerangschikte "
+"zondag '%2$s'; de volgende maandag (%4$s) is al bezet door een ander "
+"hoogfeest, daarom wordt het vervroegd naar de voorafgaande zaterdag (%5$s)."
 
 #. translators: 1: name of a Solemnity, 2: name of the Sunday, 3: date, 4: date of the following Monday
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:483
@@ -1947,8 +1945,8 @@ msgid ""
 "The Solemnity '%1$s' is impeded by the higher-ranking Sunday '%2$s' on %3$s "
 "and is transferred to the following Monday, %4$s."
 msgstr ""
-"De plechtigheid '%1$s' wordt tegengehouden door de zondag met een hogere "
-"rang '%2$s' op %3$s en wordt overgebracht naar de volgende maandag, %4$s."
+"Het hoogfeest '%1$s' wordt op %3$s verhinderd door de hoger gerangschikte "
+"zondag '%2$s' en wordt verplaatst naar de volgende maandag (%4$s)."
 
 #. translators: 1: name of a celebration, 2: name of a Lenten feria, 3: date, 4: a number of days
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:524
@@ -1959,12 +1957,12 @@ msgid ""
 "no day free of ranks 1-10 was found within %4$d days to transfer it to, so "
 "it is suppressed as a guard (this should not happen for a real calendar)."
 msgstr ""
-"'%1$s' houdt het vastenferie '%2$s' op %3$s tegen, maar volgens regel 4 "
-"geldt dat een vastenferie alleen wijkt voor de Aankondiging of voor Sint "
-"Jozef; dus wordt '%1$s' zelf tegengehouden; er werd geen dag gevonden die "
-"vrij was van rang 1-10 binnen %4$d dagen om het over te brengen, dus wordt "
-"het onderdrukt als beveiliging (dit zou niet mogen gebeuren bij een echte "
-"kalender)."
+"'%1$s' verhindert op %3$s de weekdag van de veertigdagentijd '%2$s', maar "
+"volgens norm 4 wijkt een weekdag van de veertigdagentijd alleen voor de "
+"Aankondiging van de Heer of de heilige Jozef, zodat '%1$s' zelf verhinderd "
+"is; binnen %4$d dagen werd geen dag gevonden die vrij is van de rangen 1-10 "
+"om de viering naartoe te verplaatsen, daarom vervalt zij als beveiliging "
+"(dit zou bij een echte kalender niet mogen voorkomen)."
 
 #. translators: 1: name of a celebration, 2: name of a Lenten feria, 3: date, 4: date the celebration is transferred to
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:543
@@ -1975,11 +1973,11 @@ msgid ""
 "and '%1$s' is instead transferred, by n. 56, to the first following day free "
 "of ranks 1-10, %4$s."
 msgstr ""
-"'%1$s' houdt het vastenferie '%2$s' op %3$s tegen, maar volgens regel 4 "
-"geldt dat een vastenferie alleen wijkt voor de Aankondiging of voor Sint "
-"Jozef; het vastenferie behoudt zijn voorrang en '%1$s' wordt in plaats "
-"daarvan overgebracht, krachtens nr. 56, naar de eerste volgende dag die vrij "
-"is van rang 1-10, %4$s."
+"'%1$s' verhindert op %3$s de weekdag van de veertigdagentijd '%2$s', maar "
+"volgens norm 4 wijkt een weekdag van de veertigdagentijd alleen voor de "
+"Aankondiging van de Heer of de heilige Jozef; de weekdag behoudt zijn "
+"voorrang en '%1$s' wordt in plaats daarvan, krachtens nr. 56, verplaatst "
+"naar de eerstvolgende dag die vrij is van de rangen 1-10 (%4$s)."
 
 #. translators: 1: name of St Joseph, 2: name of the celebration that impedes it, 3: date, 4: date of the Tuesday after the Easter octave
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:581
@@ -1989,9 +1987,10 @@ msgid ""
 "in traditione symboli and the end of the Settimana autentica; by norm 4 it "
 "is transferred to the Tuesday after the Easter octave, %4$s."
 msgstr ""
-"'%1$s' wordt tegengehouden door de hogere rang '%2$s' op %3$s, tussen de "
-"Sabato in traditione symboli en het einde van de Settimana autentica; "
-"volgens regel 4 wordt ze overgebracht naar de dinsdag na de Paasoktave, %4$s."
+"'%1$s' wordt op %3$s verhinderd door de hoger gerangschikte viering '%2$s', "
+"tussen de Sabato in traditione symboli en het einde van de Settimana "
+"autentica; volgens norm 4 wordt de viering verplaatst naar de dinsdag na het "
+"paasoctaaf (%4$s)."
 
 #. translators: 1: name of the Annunciation, 2: name of the celebration that impedes it, 3: date, 4: date of the Monday after the Easter octave
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:583
@@ -2001,9 +2000,10 @@ msgid ""
 "in traditione symboli and the end of the Settimana autentica; by norm 4 it "
 "is transferred to the Monday after the Easter octave, %4$s."
 msgstr ""
-"'%1$s' wordt tegengehouden door de hogere rang '%2$s' op %3$s, tussen de "
-"Sabato in traditione symboli en het einde van de Settimana autentica; "
-"volgens regel 4 wordt ze overgebracht naar de maandag na de Paasoktave, %4$s."
+"'%1$s' wordt op %3$s verhinderd door de hoger gerangschikte viering '%2$s', "
+"tussen de Sabato in traditione symboli en het einde van de Settimana "
+"autentica; volgens norm 4 wordt de viering verplaatst naar de maandag na het "
+"paasoctaaf (%4$s)."
 
 #. translators: 1: name of a celebration, 2: name of the celebration that impedes it, 3: date, 4: a number of days
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:616
@@ -2013,10 +2013,10 @@ msgid ""
 "ranks 1-10 was found within %4$d days; it is suppressed as a guard (this "
 "should not happen for a real calendar)."
 msgstr ""
-"'%1$s' wordt tegengehouden door de hogere rang '%2$s' op %3$s en er werd "
-"geen dag gevonden die vrij was van rang 1-10 binnen %4$d dagen; het wordt "
-"onderdrukt als beveiliging (dit zou niet mogen gebeuren bij een echte "
-"kalender)."
+"'%1$s' wordt op %3$s verhinderd door de hoger gerangschikte viering '%2$s' "
+"en binnen %4$d dagen werd geen dag gevonden die vrij is van de rangen 1-10; "
+"de viering vervalt daarom als beveiliging (dit zou bij een echte kalender "
+"niet mogen voorkomen)."
 
 #. translators: 1: name of a celebration, 2: name of the celebration that impedes it, 3: date, 4: date the celebration is transferred to
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:634
@@ -2025,15 +2025,15 @@ msgid ""
 "'%1$s' is impeded by the higher-ranking '%2$s' on %3$s and, by n. 56, is "
 "transferred to the first following day free of ranks 1-10, %4$s."
 msgstr ""
-"'%1$s' wordt tegengehouden door de hogere rang '%2$s' op %3$s en wordt, "
-"krachtens nr. 56, overgebracht naar de eerste volgende dag die vrij is van "
-"rang 1-10, %4$s."
+"'%1$s' wordt op %3$s verhinderd door de hoger gerangschikte viering '%2$s' "
+"en wordt, krachtens nr. 56, verplaatst naar de eerstvolgende dag die vrij is "
+"van de rangen 1-10 (%4$s)."
 
 #. translators: 1: name of a celebration, 2: name of the celebration that takes precedence over it, 3: date
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:708
 #, php-format
 msgid "'%1$s' is suppressed by the higher-precedence '%2$s' on %3$s."
-msgstr "'%1$s' wordt onderdrukt door de hogere rang '%2$s' op %3$s."
+msgstr "'%1$s' vervalt op %3$s ten gunste van '%2$s', dat voorrang heeft."
 
 #. translators: %s is the name of the Second Sunday of Easter; Divine Mercy Sunday as instituted on the day of the canonization of St Faustina Kowalska by Pope John Paul II in the year 2000
 #: src/Models/Calendar/Temporale/RomanTemporale.php:195
