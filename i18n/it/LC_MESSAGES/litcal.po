@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-23 00:24+0000\n"
-"PO-Revision-Date: 2026-12-23 00:50+0000\n"
+"PO-Revision-Date: 2026-12-23 03:01+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Italian <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/it/>\n"
@@ -664,14 +664,14 @@ msgstr "%s Dicembre"
 #: src/FerialEventNameGenerator.php:277 src/Handlers/CalendarHandler.php:3095
 #, php-format
 msgid "of the %s Week of Advent"
-msgstr "della %s Settimana dell'Avvento"
+msgstr "della %s settimana di Avvento"
 
 #. translators: %s is an ordinal number (2nd, 3rd, etc.) - Day of Christmas Octave
 #. translators: %s is an ordinal number (first, second...)
 #: src/FerialEventNameGenerator.php:294 src/Handlers/CalendarHandler.php:3166
 #, php-format
 msgid "%s Day of the Octave of Christmas"
-msgstr "%s Giorno dell'Ottava di Natale"
+msgstr "%s giorno fra l'Ottava di Natale"
 
 #. translators: %s is a day number (2, 3, etc.) - for Christmas weekdays Jan 2-6
 #. translators: %s is a day number (7, 8, etc.) - for days after Epiphany
@@ -689,33 +689,33 @@ msgstr "%s dopo l'Epifania"
 #. translators: Day after Ash Wednesday pattern
 #: src/FerialEventNameGenerator.php:352 src/Handlers/CalendarHandler.php:3326
 msgid "after Ash Wednesday"
-msgstr "dopo il Mercoledì delle Ceneri"
+msgstr "dopo le Ceneri"
 
 #. translators: %s is an ordinal number (1st, 2nd, 3rd)
 #. translators: %s is an ordinal number (first, second...)
 #: src/FerialEventNameGenerator.php:365 src/Handlers/CalendarHandler.php:3305
 #, php-format
 msgid "of the %s Week of Lent"
-msgstr "della %s Settimana di Quaresima"
+msgstr "della %s settimana di Quaresima"
 
 #. translators: %s is a day of the week - Easter Octave pattern
 #: src/FerialEventNameGenerator.php:378
 #, php-format
 msgid "%s within the Octave of Easter"
-msgstr "%s dell'Ottava di Pasqua"
+msgstr "%s fra l'Ottava di Pasqua"
 
 #. translators: %s is an ordinal number (2nd, 3rd, etc.)
 #: src/FerialEventNameGenerator.php:390 src/Handlers/CalendarHandler.php:4435
 #, php-format
 msgid "of the %s Week of Easter"
-msgstr "della %s Settimana di Pasqua"
+msgstr "della %s settimana di Pasqua"
 
 #. translators: %s is an ordinal number (1st, 2nd, etc.)
 #: src/FerialEventNameGenerator.php:403 src/Handlers/CalendarHandler.php:4509
 #: src/Handlers/CalendarHandler.php:4555
 #, php-format
 msgid "of the %s Week of Ordinary Time"
-msgstr "della %s Settimana del Tempo Ordinario"
+msgstr "della %s settimana del Tempo Ordinario"
 
 #. translators: %s is a day of the week - Holy Week pattern
 #: src/FerialEventNameGenerator.php:416
@@ -951,7 +951,7 @@ msgstr "lunedì seguente"
 
 #: src/Handlers/CalendarHandler.php:2632
 msgid "the following day"
-msgstr "il giorno seguente"
+msgstr "giorno seguente"
 
 #: src/Handlers/CalendarHandler.php:2634 src/Handlers/CalendarHandler.php:5037
 msgid "General Norms for the Liturgical Year and the Calendar"
@@ -1808,7 +1808,7 @@ msgstr "ANNO"
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:201
 msgid "Vigil Mass"
-msgstr "Messa della vigilia"
+msgstr "Messa vespertina nella vigilia"
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2199
 #, php-format
@@ -2035,7 +2035,7 @@ msgstr ""
 #: src/Models/Calendar/Temporale/RomanTemporale.php:195
 #, php-format
 msgid "%s or Divine Mercy Sunday"
-msgstr "%s oppure Domenica della Divina Misericordia"
+msgstr "%s o della Divina Misericordia"
 
 #. translators: when there are multiple possible commons, this will be the glue "[; or] From the Common of..."
 #: src/Models/DerivesLiturgicalFieldsTrait.php:171 src/Utilities.php:442
