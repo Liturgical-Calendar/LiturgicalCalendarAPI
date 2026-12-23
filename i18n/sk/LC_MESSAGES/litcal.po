@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-23 00:24+0000\n"
-"PO-Revision-Date: 2026-12-23 01:12+0000\n"
+"PO-Revision-Date: 2026-12-23 03:01+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Slovak <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/sk/>\n"
@@ -912,7 +912,7 @@ msgstr ""
 
 #: src/Handlers/CalendarHandler.php:2509
 msgid "the Saturday preceding Palm Sunday"
-msgstr "sobota pred Kvetnou nedeľou"
+msgstr "sobotu pred Kvetnou nedeľou"
 
 #: src/Handlers/CalendarHandler.php:2512 src/Handlers/CalendarHandler.php:2532
 #: src/Handlers/CalendarHandler.php:2582 src/Handlers/CalendarHandler.php:2680
@@ -1054,7 +1054,7 @@ msgid ""
 msgstr ""
 "%1$s '%2$s' buď spadá medzi 17. decembra a 24. decembra, alebo počas Oktávy "
 "Vianoc, alebo v pracovných dňoch pôstneho obdobia v roku %3$d, hodnosť "
-"znížená na Spomienku."
+"znížená na pripomienku."
 
 #. translators:
 #.  1. Grade or rank of the liturgical event that has been superseded

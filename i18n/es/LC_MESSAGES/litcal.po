@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-23 00:24+0000\n"
-"PO-Revision-Date: 2026-12-23 01:12+0000\n"
+"PO-Revision-Date: 2026-12-23 03:01+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Spanish <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/es/>\n"
@@ -924,7 +924,7 @@ msgstr ""
 
 #: src/Handlers/CalendarHandler.php:2509
 msgid "the Saturday preceding Palm Sunday"
-msgstr "Sábado anterior al Domingo de Ramos"
+msgstr "sábado anterior al Domingo de Ramos"
 
 #: src/Handlers/CalendarHandler.php:2512 src/Handlers/CalendarHandler.php:2532
 #: src/Handlers/CalendarHandler.php:2582 src/Handlers/CalendarHandler.php:2680
@@ -947,11 +947,11 @@ msgstr "lunes siguiente al segundo domingo de Pascua"
 
 #: src/Handlers/CalendarHandler.php:2580 src/Handlers/CalendarHandler.php:5035
 msgid "the following Monday"
-msgstr "el lunes siguiente"
+msgstr "lunes siguiente"
 
 #: src/Handlers/CalendarHandler.php:2632
 msgid "the following day"
-msgstr "el día siguiente"
+msgstr "día siguiente"
 
 #: src/Handlers/CalendarHandler.php:2634 src/Handlers/CalendarHandler.php:5037
 msgid "General Norms for the Liturgical Year and the Calendar"
@@ -1435,7 +1435,7 @@ msgstr ""
 
 #: src/Handlers/CalendarHandler.php:5035
 msgid "the preceding Saturday"
-msgstr "el sábado anterior"
+msgstr "sábado anterior"
 
 #: src/Handlers/CalendarHandler.php:5180
 msgid ""
