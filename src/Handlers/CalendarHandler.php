@@ -5446,8 +5446,7 @@ final class CalendarHandler extends AbstractHandler
         }
         /** @var LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent */
         $liturgicalEvent = $litEvent->liturgical_event;
-        $impedingGrade   = $this->impedingGrade($liturgicalEvent);
-        $blockingKeys    = $this->blockingKeys($liturgicalEvent, $impedingGrade);
+        $blockingKeys    = $this->blockingKeys($liturgicalEvent);
         if ($blockingKeys === []) {
             return false;
         }
@@ -5457,12 +5456,13 @@ final class CalendarHandler extends AbstractHandler
         // Each blocker counts once: a row on a celebration already lowered or moved away does not delay the row again
         for ($index = $this->layerRowIndex + 1; $index < $rowCount && $blockingKeys !== []; $index++) {
             $laterRow = $this->layerRows[$index];
-            if ($this->unblocksRefusedRow($laterRow, $blockingKeys, $impedingGrade, $liturgicalEvent->date)) {
+            if ($this->unblocksRefusedRow($laterRow, $blockingKeys, $liturgicalEvent)) {
                 $unblockingIndex = $index;
                 $blockingKeys    = array_values(array_diff($blockingKeys, [$laterRow->liturgical_event->event_key]));
             }
         }
-        if (null === $unblockingIndex) {
+        // A row still refused once applied again would only undo what the rows written in between did
+        if (null === $unblockingIndex || $blockingKeys !== []) {
             return false;
         }
 
@@ -5477,19 +5477,18 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
-     * The celebrations that keep a new one off its day: those of the impeding grade or higher that take part in
+     * The celebrations that keep a new one off its day, by {@see self::gradeImpedes()}, of those that take part in
      * precedence. A Memorial kept beside a Solemnity until its day is settled does not, nor does a celebration kept only
      * where it applies.
      *
      * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent the new celebration
-     * @param LitGrade $impedingGrade the grade from {@see self::impedingGrade()}
      * @return list<string> the keys of the celebrations
      */
-    private function blockingKeys(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent, LitGrade $impedingGrade): array
+    private function blockingKeys(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent): array
     {
         $blockingKeys = [];
         foreach ($this->Cal->getCalEventsFromDate($liturgicalEvent->date) as $key => $event) {
-            if ($key !== $liturgicalEvent->event_key && false === $event->takesNoPartInPrecedence() && $event->grade->value >= $impedingGrade->value) {
+            if ($key !== $liturgicalEvent->event_key && false === $event->takesNoPartInPrecedence() && $this->gradeImpedes($liturgicalEvent, $event->grade)) {
                 $blockingKeys[] = $key;
             }
         }
@@ -5498,43 +5497,46 @@ final class CalendarHandler extends AbstractHandler
 
     /**
      * Whether a later row of the layer takes a blocking celebration out of the way: a grade row or a patron row that puts
-     * it below the impeding grade, or a move to another day.
+     * it at a grade that no longer impedes the refused row, or a move to another day.
      *
      * @param LitCalItem $laterRow the later row
      * @param list<string> $blockingKeys the keys from {@see self::blockingKeys()}
-     * @param LitGrade $impedingGrade the grade from {@see self::impedingGrade()}
-     * @param DateTime $date the day the refused row asks for
+     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent the celebration of the refused row
      */
-    private function unblocksRefusedRow(LitCalItem $laterRow, array $blockingKeys, LitGrade $impedingGrade, DateTime $date): bool
+    private function unblocksRefusedRow(LitCalItem $laterRow, array $blockingKeys, LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent): bool
     {
         $later = $laterRow->liturgical_event;
         if (false === in_array($later->event_key, $blockingKeys, true)) {
             return false;
         }
         if ($later instanceof LitCalItemSetPropertyGrade || $later instanceof LitCalItemMakePatron) {
-            return $later->grade->value < $impedingGrade->value;
+            return false === $this->gradeImpedes($liturgicalEvent, $later->grade);
         }
         if ($later instanceof LitCalItemMoveEvent) {
-            return $later->day !== (int) $date->format('j') || $later->month !== (int) $date->format('n');
+            return $later->day !== (int) $liturgicalEvent->date->format('j') || $later->month !== (int) $liturgicalEvent->date->format('n');
         }
         return false;
     }
 
     /**
-     * The lowest grade of a celebration that keeps a new one off its day, by {@see self::liturgicalEventCanBeCreated()}
-     * and {@see self::liturgicalEventDoesNotCoincide()}: a Memorial or higher for an Optional Memorial (a Feast or higher
-     * on a privileged weekday), a Feast or higher for a Memorial or a Feast, a Feast of the Lord or higher for a Feast of
-     * the Lord, and a Solemnity or higher for a Solemnity.
+     * Whether a celebration of the given grade keeps a new one off its day, by {@see self::liturgicalEventCanBeCreated()}
+     * and {@see self::liturgicalEventDoesNotCoincide()}: an Optional Memorial meets a Memorial or higher (a Feast or
+     * higher on a privileged weekday), a Memorial a Feast or higher, a Feast another Feast or a Solemnity, a Feast of the
+     * Lord another Feast of the Lord or a Solemnity, and a Solemnity another Solemnity.
      *
      * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent the new celebration
+     * @param LitGrade $grade the grade of the celebration it meets
      */
-    private function impedingGrade(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent): LitGrade
+    private function gradeImpedes(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent, LitGrade $grade): bool
     {
+        if ($grade->value >= LitGrade::SOLEMNITY->value) {
+            return true;
+        }
         return match ($liturgicalEvent->grade) {
-            LitGrade::MEMORIAL_OPT => $this->isPrivilegedWeekdayDate($liturgicalEvent->date) ? LitGrade::FEAST : LitGrade::MEMORIAL,
-            LitGrade::MEMORIAL, LitGrade::FEAST => LitGrade::FEAST,
-            LitGrade::FEAST_LORD => LitGrade::FEAST_LORD,
-            default => LitGrade::SOLEMNITY
+            LitGrade::MEMORIAL_OPT => $grade->value >= ( $this->isPrivilegedWeekdayDate($liturgicalEvent->date) ? LitGrade::FEAST : LitGrade::MEMORIAL )->value,
+            LitGrade::MEMORIAL => $grade->value >= LitGrade::FEAST->value,
+            LitGrade::FEAST, LitGrade::FEAST_LORD => $grade === $liturgicalEvent->grade,
+            default => false
         };
     }
 
