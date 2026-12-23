@@ -8,9 +8,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-23 00:24+0000\n"
-"PO-Revision-Date: 2026-12-22 23:32+0000\n"
+"PO-Revision-Date: 2026-12-23 00:50+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Indonesian <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/id/>\n"
@@ -94,7 +94,7 @@ msgstr "Untuk Seorang Martir Perawan"
 #. translators: after "From the Common of Martyrs: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
 #: src/Enum/LitCommon.php:144
 msgid "For a Holy Woman Martyr"
-msgstr "Bagi Wanita Kudus Martir"
+msgstr "Untuk Seorang Martir Wanita"
 
 #. translators: after "From the Common of Pastors: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
 #: src/Enum/LitCommon.php:146
@@ -180,17 +180,17 @@ msgstr "Bagi Religius"
 #. translators: after "From the Common of Holy Men and Women: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
 #: src/Enum/LitCommon.php:178
 msgid "For Those Who Practiced Works of Mercy"
-msgstr "Bagi Mereka yang Melakukan Karya Belas Kasihan"
+msgstr "Untuk Mereka yang Melakukan Karya Belas Kasih"
 
 #. translators: after "From the Common of Holy Men and Women: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
 #: src/Enum/LitCommon.php:180
 msgid "For Educators"
-msgstr "Bagi Pendidik"
+msgstr "Untuk Para Pendidik"
 
 #. translators: after "From the Common of Holy Men and Women: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
 #: src/Enum/LitCommon.php:182
 msgid "For Holy Women"
-msgstr "Bagi Wanita Kudus"
+msgstr "Untuk Para Wanita Kudus"
 
 #. translators: introduces the texts of a Mass: copy the wording of the Roman Missal in your language
 #: src/Enum/LitCommon.php:199
@@ -275,7 +275,7 @@ msgstr "w"
 #. translators: liturgical rank. Keep lowercase
 #: src/Enum/LitGrade.php:145
 msgid "commemoration"
-msgstr "peringatan"
+msgstr "komemorasi"
 
 #. translators: liturgical rank 'COMMEMORATION' in abbreviated form
 #: src/Enum/LitGrade.php:147
@@ -285,62 +285,62 @@ msgstr "m*"
 #. translators: liturgical rank. Keep lowercase
 #: src/Enum/LitGrade.php:152
 msgid "optional memorial"
-msgstr "peringatan opsional"
+msgstr "peringatan fakultatif"
 
 #. translators: liturgical rank 'OPTIONAL MEMORIAL' in abbreviated form
 #: src/Enum/LitGrade.php:154
 msgid "m"
-msgstr "m"
+msgstr "pf"
 
 #. translators: liturgical rank. Keep Capitalized
 #: src/Enum/LitGrade.php:159
 msgid "Memorial"
-msgstr "Peringatan"
+msgstr "Peringatan Wajib"
 
 #. translators: liturgical rank 'MEMORIAL' in abbreviated form
 #: src/Enum/LitGrade.php:161
 msgid "M"
-msgstr "M"
+msgstr "PW"
 
 #. translators: liturgical rank. Keep UPPERCASE
 #: src/Enum/LitGrade.php:166
 msgid "FEAST"
-msgstr "Pesta"
+msgstr "PESTA"
 
 #. translators: liturgical rank 'FEAST' in abbreviated form
 #: src/Enum/LitGrade.php:168
 msgid "F"
-msgstr "F"
+msgstr "P"
 
 #. translators: liturgical rank. Keep UPPERCASE
 #: src/Enum/LitGrade.php:173
 msgid "FEAST OF THE LORD"
-msgstr "Pesta Tuhan"
+msgstr "PESTA TUHAN"
 
 #. translators: liturgical rank 'FEAST OF THE LORD' in abbreviated form
 #: src/Enum/LitGrade.php:175
 msgid "F✝"
-msgstr "F✝"
+msgstr "P✝"
 
 #. translators: liturgical rank. Keep UPPERCASE
 #: src/Enum/LitGrade.php:180
 msgid "SOLEMNITY"
-msgstr "Hari Raya"
+msgstr "HARI RAYA"
 
 #. translators: liturgical rank 'SOLEMNITY' in abbreviated form
 #: src/Enum/LitGrade.php:182
 msgid "S"
-msgstr "S"
+msgstr "HR"
 
 #. translators: liturgical rank. Keep lowercase
 #: src/Enum/LitGrade.php:187
 msgid "celebration with precedence over solemnities"
-msgstr "perayaan dengan prioritas di atas hari raya"
+msgstr "perayaan yang lebih didahulukan daripada hari raya"
 
 #. translators: liturgical rank 'HIGHER SOLEMNITY' in abbreviated form
 #: src/Enum/LitGrade.php:189
 msgid "S✝"
-msgstr "S✝"
+msgstr "HR✝"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:144
@@ -421,7 +421,7 @@ msgstr "Untuk Keluarga"
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:174
 msgid "For Religious"
-msgstr "Bagi Religius"
+msgstr "Untuk Para Religius"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:176
@@ -640,7 +640,7 @@ msgstr "Paskah"
 #. translators: context = liturgical season
 #: src/Enum/LitSeason.php:171
 msgid "Ordinary Time"
-msgstr "Waktu Biasa"
+msgstr "Masa Biasa"
 
 #. translators: context = liturgical season (Ambrosian rite)
 #: src/Enum/LitSeason.php:173
@@ -656,7 +656,7 @@ msgstr "Setelah Pentakosta"
 #: src/FerialEventNameGenerator.php:265
 #, php-format
 msgid "December %s"
-msgstr "Desember %s"
+msgstr "%s Desember"
 
 #. translators: %s is an ordinal number (1st, 2nd, 3rd)
 #. translators: %s is an ordinal number (first, second...)
@@ -677,7 +677,7 @@ msgstr "Hari %s pada Oktaf Natal"
 #: src/FerialEventNameGenerator.php:311 src/FerialEventNameGenerator.php:341
 #, php-format
 msgid "January %s"
-msgstr "Januari %s"
+msgstr "%s Januari"
 
 #. translators: %s is a day of the week - for days after Epiphany
 #: src/FerialEventNameGenerator.php:324
@@ -720,7 +720,7 @@ msgstr "Pekan Biasa %s"
 #: src/FerialEventNameGenerator.php:416
 #, php-format
 msgid "%s of Holy Week"
-msgstr "%s Pekan Suci"
+msgstr "%s dalam Pekan Suci"
 
 #: src/Handlers/CalendarHandler.php:722
 #, php-format
@@ -735,7 +735,7 @@ msgid ""
 "The diocesan group %1$s does not agree with the calendars of its members: "
 "%2$s."
 msgstr ""
-"Kelompok keuskupan %1$s tidak setuju dengan kalender para anggotanya: %2$s."
+"Kelompok keuskupan %1$s tidak sesuai dengan kalender para anggotanya: %2$s."
 
 #. translators: 1: id of a diocese, 2: id of a group of dioceses
 #: src/Handlers/CalendarHandler.php:851
@@ -754,8 +754,8 @@ msgid ""
 "The calendar of the diocese %1$s has no translation in the locale %2$s: it "
 "is left out of the calendar of the group %3$s."
 msgstr ""
-"Kalender keuskupan %1$s tidak punya terjemahan di lokal %2$s: jadi "
-"dikeluarkan dari kalender kelompok %3$s."
+"Kalender keuskupan %1$s tidak memiliki terjemahan untuk lokal %2$s: "
+"keuskupan itu dikeluarkan dari kalender kelompok %3$s."
 
 #. translators: 1: Name of the diocese, 2: comma separated keys of the holy days of obligation
 #: src/Handlers/CalendarHandler.php:953
@@ -764,7 +764,7 @@ msgid ""
 "In the %1$s the holy days of obligation differ from those of the national "
 "calendar: %2$s."
 msgstr ""
-"Pada %1$s perayaan hari-hari wajib berbeda dari yang ada di kalender "
+"Di %1$s, hari raya wajib berbeda dari hari raya wajib dalam kalender "
 "nasional: %2$s."
 
 #. translators: %s: id of a diocese
@@ -774,8 +774,9 @@ msgid ""
 "The calendar of the diocese %s could not be calculated with its own "
 "settings, so the celebrations they move are not shown for it."
 msgstr ""
-"Kalender keuskupan %s tidak bisa dihitung dengan pengaturannya sendiri, jadi "
-"perayaan yang mereka pindahkan tidak ditampilkan untuknya."
+"Kalender keuskupan %s tidak dapat dihitung dengan pengaturannya sendiri, "
+"sehingga perayaan yang dipindahkan oleh pengaturan itu tidak ditampilkan "
+"untuk keuskupan ini."
 
 #: src/Handlers/CalendarHandler.php:1434
 #, php-format
@@ -816,9 +817,9 @@ msgid ""
 "because a liturgical event with the same key was already defined by the "
 "Proprium de Tempore, which takes precedence."
 msgstr ""
-"Acara Ambrosian comune sanctorale `%1$s` dari %2$s dilewati karena acara "
-"liturgi dengan kunci yang sama sudah ditentukan oleh Proprium de Tempore, "
-"yang memiliki prioritas."
+"Acara comune sanctorale ritus Ambrosian `%1$s` dari %2$s dilewati karena "
+"acara liturgi dengan kunci yang sama sudah ditetapkan oleh Proprium de "
+"Tempore, yang lebih didahulukan."
 
 #. translators: 1. Diocese name, 2. Event key, 3. Requested calendar year
 #: src/Handlers/CalendarHandler.php:1823
@@ -870,7 +871,8 @@ msgid ""
 msgstr ""
 "Kalender keuskupan dari %1$s mendeklarasikan penggantian "
 "`setProperty:common` untuk acara liturgi `%2$s` untuk tahun %3$d, tetapi "
-"Common sudah ditetapkan pada nilai tersebut. Penggantian tidak berpengaruh."
+"Bagian Umum sudah ditetapkan pada nilai tersebut. Penggantian tidak "
+"berpengaruh."
 
 #. translators: 1. Diocese name, 2. Event key, 3. Requested calendar year
 #: src/Handlers/CalendarHandler.php:1986
@@ -973,8 +975,8 @@ msgid ""
 "Seeing that the Solemnity '%1$s' coincides with the Solemnity '%2$s' in the "
 "year %3$d, it has been anticipated by one day as per %4$s."
 msgstr ""
-"Melihat bahwa Hari Raya '%1$s' bertepatan dengan Hari Raya '%2$s' di tahun "
-"%3$d, telah dimajukan satu hari sesuai %4$s."
+"Karena Hari Raya '%1$s' bertepatan dengan Hari Raya '%2$s' pada tahun %3$d, "
+"perayaan ini dimajukan satu hari sesuai %4$s."
 
 #. translators: 1: LiturgicalEvent name (Christmas), 2: Requested calendar year, 3: LiturgicalEvent name (Holy Family), 4: New date for Holy Family
 #: src/Handlers/CalendarHandler.php:2776
@@ -983,8 +985,8 @@ msgid ""
 "'%1$s' falls on a Sunday in the year %2$d, therefore the Feast '%3$s' is "
 "celebrated on %4$s rather than on the Sunday after Christmas."
 msgstr ""
-"'%1$s' jatuh pada hari Minggu di tahun %2$d, oleh karena itu Pesta '%3$s' "
-"dirayakan pada %4$s daripada pada hari Minggu setelah Natal."
+"'%1$s' jatuh pada hari Minggu pada tahun %2$d, oleh karena itu Pesta '%3$s' "
+"dirayakan pada %4$s, bukan pada hari Minggu setelah Natal."
 
 #. translators: You can ignore this translation if the Feast has not been inserted by the Episcopal Conference
 #: src/Handlers/CalendarHandler.php:2799
@@ -1001,9 +1003,9 @@ msgid ""
 "calendar '%1$s' in the year '%2$d' (%3$s)."
 msgstr ""
 "Pada tahun 2012, Paus Benediktus XVI memberikan wewenang kepada Konferensi "
-"Episkopal untuk memasukkan Pesta Tuhan Kita Yesus Kristus Imam Agung Kekal "
-"dalam kalender liturgi mereka masing-masing pada hari Kamis setelah "
-"Pentakosta: berlaku untuk kalender '%1$s' di tahun '%2$d' (%3$s)."
+"Waligereja untuk memasukkan Pesta Tuhan Kita Yesus Kristus, Imam Agung "
+"Abadi, ke dalam kalender liturgi mereka pada hari Kamis setelah Pentakosta: "
+"berlaku untuk kalender '%1$s' pada tahun %2$d (%3$s)."
 
 #. translators: 1: LiturgicalEvent name, 2: Superseding LiturgicalEvent grade, 3: Superseding LiturgicalEvent name, 4: Requested calendar year
 #: src/Handlers/CalendarHandler.php:2885 src/Handlers/CalendarHandler.php:2936
@@ -1059,9 +1061,9 @@ msgid ""
 "Octave of Christmas, or on the weekdays of the Lenten season in the year "
 "%3$d, rank reduced to Commemoration."
 msgstr ""
-"%1$s '%2$s' baik jatuh antara 17 Des. dan 24 Des., atau selama Oktaf Natal, "
-"atau pada hari kerja musim Prapaskah di tahun %3$d, peringkatnya diturunkan "
-"menjadi Peringatan."
+"%1$s '%2$s' jatuh antara 17 dan 24 Desember, dalam Oktaf Natal, atau pada "
+"hari biasa Masa Prapaskah pada tahun %3$d, sehingga peringkatnya diturunkan "
+"menjadi komemorasi."
 
 #. translators:
 #.  1. Grade or rank of the liturgical event that has been superseded
@@ -1106,8 +1108,8 @@ msgid ""
 "(%5$s) and usually celebrated on %6$s, is suppressed by the %7$s '%8$s' in "
 "the year %9$d."
 msgstr ""
-"%1$s '%2$s', ditambahkan dalam %3$s dari Misale Romawi sejak tahun %4$d "
-"(%5$s) dan biasanya dirayakan pada %6$s, dihapus oleh %7$s '%8$s' di tahun "
+"%1$s '%2$s', yang ditambahkan dalam %3$s Misale Romawi sejak tahun %4$d "
+"(%5$s) dan biasanya dirayakan pada %6$s, digeser oleh %7$s '%8$s' pada tahun "
 "%9$d."
 
 #. translators:
@@ -1136,8 +1138,8 @@ msgid ""
 "The %1$s '%2$s', added on %3$s since the year %4$d (%5$s), is however "
 "superseded by the %6$s '%7$s' in the year %8$d."
 msgstr ""
-"%1$s '%2$s', yang ditambahkan pada %3$s sejak tahun %4$d (%5$s), namun telah "
-"digantikan oleh %6$s '%7$s' pada tahun %8$d."
+"%1$s '%2$s', yang ditambahkan pada %3$s sejak tahun %4$d (%5$s), digantikan "
+"oleh %6$s '%7$s' pada tahun %8$d."
 
 #. translators:
 #.  1. Name of the first coinciding Memorial
@@ -1151,8 +1153,8 @@ msgid ""
 "The Memorial '%1$s' coincides with another Memorial '%2$s' in the year %3$d. "
 "They are both reduced in rank to optional memorials (%4$s)."
 msgstr ""
-"Peringatan '%1$s' bertepatan dengan Peringatan lainnya '%2$s' di tahun %3$d. "
-"Keduanya diturunkan dalam peringkat menjadi peringatan opsional (%4$s)."
+"Peringatan Wajib '%1$s' bertepatan dengan Peringatan Wajib lain, '%2$s', "
+"pada tahun %3$d. Keduanya diturunkan menjadi peringatan fakultatif (%4$s)."
 
 #. translators: 1. Name of the mobile liturgical event being created, 2. Name of the liturgical event that it is relative to
 #: src/Handlers/CalendarHandler.php:3815
@@ -1272,8 +1274,8 @@ msgid ""
 "In the year %1$d, the %2$s '%3$s' has been suppressed by the %4$s '%5$s', "
 "added on %6$s since the year %7$d (%8$s)."
 msgstr ""
-"Pada tahun %1$d, %2$s '%3$s' telah dihapus oleh %4$s '%5$s', ditambahkan "
-"pada %6$s sejak tahun %7$d (%8$s)."
+"Pada tahun %1$d, %2$s '%3$s' digeser oleh %4$s '%5$s', yang ditambahkan pada "
+"%6$s sejak tahun %7$d (%8$s)."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year
 #: src/Handlers/CalendarHandler.php:4309
@@ -1282,8 +1284,8 @@ msgid ""
 "The optional memorial '%1$s' has been transferred from Dec. 12 to Aug. 12 "
 "since the year 2002 (%2$s), applicable to the year %3$d."
 msgstr ""
-"Peringatan opsional '%1$s' telah dipindahkan dari 12 Desember ke 12 Agustus "
-"sejak tahun 2002 (%2$s), berlaku untuk tahun %3$d."
+"Peringatan fakultatif '%1$s' telah dipindahkan dari 12 Desember ke 12 "
+"Agustus sejak tahun 2002 (%2$s), berlaku untuk tahun %3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year
 #: src/Handlers/CalendarHandler.php:4325
@@ -1293,9 +1295,9 @@ msgid ""
 "a Sunday or Solemnity were it on Dec. 12, has however been transferred to "
 "Aug. 12 since the year 2002 (%2$s), applicable to the year %3$d."
 msgstr ""
-"Peringatan opsional '%1$s', yang seharusnya akan digantikan tahun ini oleh "
-"hari Minggu atau Hari Raya jika jatuh pada 12 Desember, namun telah "
-"dipindahkan ke 12 Agustus sejak tahun 2002 (%2$s), berlaku untuk tahun %3$d."
+"Peringatan fakultatif '%1$s', yang tahun ini akan digeser oleh hari Minggu "
+"atau Hari Raya seandainya tetap pada 12 Desember, sejak tahun 2002 telah "
+"dipindahkan ke 12 Agustus (%2$s), berlaku untuk tahun %3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year, 4: Coinciding LiturgicalEvent grade, 5: Coinciding LiturgicalEvent name
 #: src/Handlers/CalendarHandler.php:4343
@@ -1318,14 +1320,14 @@ msgid ""
 "%2$s it has been reinstated so that local churches can optionally celebrate "
 "the memorial."
 msgstr ""
-"Pesta '%1$s' seharusnya dihapus tahun ini (2009) karena jatuh pada hari "
-"Minggu, namun karena merupakan Tahun Rasul Paulus, seperti yang dinyatakan "
-"oleh %2$s telah dipulihkan sehingga gereja-gereja lokal bisa secara opsional "
-"merayakan peringatan."
+"Pesta '%1$s' seharusnya ditiadakan tahun ini (2009) karena jatuh pada hari "
+"Minggu, tetapi karena bertepatan dengan Tahun Rasul Paulus, sesuai %2$s "
+"perayaan ini dipulihkan agar Gereja-Gereja lokal dapat merayakan "
+"peringatannya secara fakultatif."
 
 #: src/Handlers/CalendarHandler.php:4595
 msgid "Saturday Memorial of the Blessed Virgin Mary"
-msgstr "Peringatan Sabtu Santa Perawan Maria"
+msgstr "Peringatan Santa Perawan Maria pada Hari Sabtu"
 
 #. translators: 1: Event key, 2: Original date, 3: New date, 4: Requested calendar year
 #: src/Handlers/CalendarHandler.php:4667
@@ -1353,9 +1355,9 @@ msgid ""
 "'%5$s' in the year %6$d, however being elevated to a Patronal festivity for "
 "the Calendar %7$s, it has been reinstated."
 msgstr ""
-"%1$s '%2$s', biasanya dirayakan pada %3$s, dihapus oleh %4$s '%5$s' pada "
-"tahun %6$d, namun telah diangkat menjadi perayaan Pelindung untuk Kalender "
-"%7$s, maka telah dipulihkan."
+"%1$s '%2$s', yang biasanya dirayakan pada %3$s, digeser oleh %4$s '%5$s' "
+"pada tahun %6$d, tetapi karena diangkat menjadi perayaan pelindung untuk "
+"Kalender %7$s, perayaan ini dipulihkan."
 
 #. translators:
 #.  1. Grade of the liturgical event
@@ -1373,9 +1375,9 @@ msgid ""
 "'%5$s' in the year %6$d, and though it would be elevated to a Patronal "
 "festivity for the Calendar %7$s, it has not been reinstated."
 msgstr ""
-"%1$s '%2$s', biasanya dirayakan pada %3$s, dihapuskan oleh %4$s '%5$s' pada "
-"tahun %6$d, dan meskipun akan diangkat menjadi perayaan Pelindung untuk "
-"Kalender %7$s, tidak dipulihkan kembali."
+"%1$s '%2$s', yang biasanya dirayakan pada %3$s, digeser oleh %4$s '%5$s' "
+"pada tahun %6$d, dan meskipun akan diangkat menjadi perayaan pelindung untuk "
+"Kalender %7$s, perayaan ini tidak dipulihkan."
 
 #. translators:
 #.  1. Name of the first coinciding Memorial
@@ -1389,8 +1391,8 @@ msgid ""
 "The Memorial '%1$s' coincides with another Memorial '%2$s' in the year %3$d. "
 "They are both reduced in rank to optional memorials."
 msgstr ""
-"Peringatan '%1$s' bertepatan dengan Peringatan lain '%2$s' pada tahun %3$d. "
-"Keduanya diturunkan peringkatnya menjadi peringatan opsional."
+"Peringatan Wajib '%1$s' bertepatan dengan Peringatan Wajib lain, '%2$s', "
+"pada tahun %3$d. Keduanya diturunkan menjadi peringatan fakultatif."
 
 #. translators: 1. LiturgicalEvent name, 2. LiturgicalEvent date, 3. Coinciding liturgical event name, 4. Requested calendar year
 #: src/Handlers/CalendarHandler.php:4923
@@ -1399,8 +1401,8 @@ msgid ""
 "The Feast '%1$s', usually celebrated on %2$s, coincides with another Feast "
 "'%3$s' in the year %4$d! Does something need to be done about this?"
 msgstr ""
-"Pesta '%1$s', biasanya dirayakan pada %2$s, bertepatan dengan Pesta lain "
-"'%3$s' pada tahun %4$d! Apakah ada yang perlu dilakukan tentang ini?"
+"Pesta '%1$s', yang biasanya dirayakan pada %2$s, bertepatan dengan Pesta "
+"lain, '%3$s', pada tahun %4$d! Apakah ada yang perlu dilakukan tentang ini?"
 
 #. translators:
 #.  1. Name of the impeded Solemnity
@@ -1418,11 +1420,11 @@ msgid ""
 "the Table of Liturgical Days (%4$s or %5$s); the Bishops' Conference or the "
 "diocesan Bishop determines which."
 msgstr ""
-"Hari Raya '%1$s' jatuh pada '%2$s' pada tahun %3$d. Menurut Ketentuan Umum "
-"Tahun Liturgi dan Kalender, no. 60, perayaan Hari Raya yang terhalang "
-"dipindahkan ke hari terdekat yang bebas dari perayaan-perayaan yang "
-"tercantum dalam nn. 1–8 pada Tabel Hari-Hari Liturgi (%4$s atau %5$s); "
-"Konferensi Para Uskup atau Uskup diosesan menentukan yang mana."
+"Hari Raya '%1$s' jatuh pada '%2$s' pada tahun %3$d. Menurut Norma Umum untuk "
+"Tahun Liturgi dan Kalender, no. 60, hari raya yang terhalang dipindahkan ke "
+"hari terdekat yang bebas dari perayaan-perayaan yang tercantum dalam no. 1–8 "
+"Tabel Hari-Hari Liturgi (%4$s atau %5$s); Konferensi Waligereja atau Uskup "
+"diosesan menentukan yang mana."
 
 #: src/Handlers/CalendarHandler.php:5035
 msgid "the preceding Saturday"
@@ -1583,7 +1585,7 @@ msgid ""
 msgstr ""
 "Acara liturgi '%1$s' telah dipindahkan ke %2$s sejak tahun %3$d dalam "
 "kalender nasional '%4$s', tetapi tidak dapat diterapkan pada tahun %5$d "
-"karena kami tidak dapat menemukan data untuk itu dari acara Missale Romanum."
+"karena kami tidak menemukan datanya di antara acara-acara Misale Romawi."
 
 #. translators:
 #.  1. event_key of the liturgical event
@@ -1702,8 +1704,8 @@ msgid ""
 "in the year %9$d."
 msgstr ""
 "%1$s '%2$s' seharusnya dipindahkan dari %3$s ke %4$s sesuai dengan %5$s, "
-"untuk memberi ruang bagi '%6$s', namun dihapus oleh %7$s '%8$s' pada tahun "
-"%9$d."
+"untuk memberi tempat bagi '%6$s', tetapi pada tahun %9$d perayaan ini "
+"digeser oleh %7$s '%8$s'."
 
 #. translators: 1. Name of the mobile liturgical event being created, 2. Name of the liturgical event that it is relative to
 #: src/Handlers/CalendarHandler.php:6466
@@ -1734,8 +1736,8 @@ msgid ""
 "Cannot create mobile liturgical event '%1$s': the 'strtotime' property with "
 "value '%2$s' is not a valid date expression."
 msgstr ""
-"Tidak bisa membuat acara liturgi seluler '%1$s': properti 'strtotime' dengan "
-"nilai '%2$s' bukan ekspresi tanggal yang valid."
+"Tidak dapat membuat acara liturgi bergerak '%1$s': properti 'strtotime' "
+"dengan nilai '%2$s' bukan ekspresi tanggal yang valid."
 
 #. translators: Do not translate 'strtotime'! 1. Name of the mobile liturgical event being created
 #: src/Handlers/CalendarHandler.php:6570
@@ -1744,8 +1746,8 @@ msgid ""
 "Cannot create mobile liturgical event '%1$s': 'strtotime' property must be "
 "either an object or a string, instead it is of type '%2$s'."
 msgstr ""
-"Tidak dapat membuat acara liturgi mobile '%1$s': properti 'strtotime' harus "
-"berupa objek atau string, namun saat ini bertipe '%2$s'."
+"Tidak dapat membuat acara liturgi bergerak '%1$s': properti 'strtotime' "
+"harus berupa objek atau string, tetapi bertipe '%2$s'."
 
 #. translators: 1: LiturgicalEvent grade, 2: LiturgicalEvent name, 3: Name of the diocese, 4: LiturgicalEvent date, 5: Grade of the coinciding liturgical event, 6: Coinciding liturgical event name, 7: Requested calendar year
 #: src/Handlers/CalendarHandler.php:6724 src/Handlers/CalendarHandler.php:6799
@@ -1755,8 +1757,8 @@ msgid ""
 "The %1$s '%2$s', proper to the calendar of the %3$s and usually celebrated "
 "on %4$s, is suppressed by the %5$s %6$s in the year %7$d."
 msgstr ""
-"%1$s '%2$s', yang sesuai dengan kalender %3$s dan biasanya dirayakan pada "
-"%4$s, dibatalkan oleh %5$s %6$s pada tahun %7$d."
+"%1$s '%2$s', yang khas untuk kalender %3$s dan biasanya dirayakan pada %4$s, "
+"digeser oleh %5$s %6$s pada tahun %7$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Name of the diocese, 3: LiturgicalEvent date, 4: Coinciding liturgical event name, 5: Requested calendar year
 #: src/Handlers/CalendarHandler.php:6943
@@ -1782,7 +1784,7 @@ msgstr "Kesalahan mengonversi Kalender Liturgi ke XML."
 #: src/LocaleDateFormatter.php:169
 #, php-format
 msgid "%s - Christmas Weekday"
-msgstr "%s - Hari Biasa Natal"
+msgstr "%s - Hari Biasa Masa Natal"
 
 #. translators: between two alternative Commons, before "or from the Common of …"; a comma in the Roman Missal
 #: src/Models/Calendar/LitCommons.php:202
@@ -1813,8 +1815,8 @@ msgid ""
 "The first has precedence: it will have Vespers I and a Vigil Mass, whereas "
 "'%s' will have neither Vespers II nor an evening Mass."
 msgstr ""
-"Yang pertama memiliki prioritas: ia akan memiliki Vesper I dan Misa Vigili, "
-"sedangkan '%s' tidak akan memiliki Vesper II maupun Misa malam."
+"Yang pertama didahulukan: perayaan ini akan memiliki Ibadat Sore I dan Misa "
+"Vigili, sedangkan '%s' tidak akan memiliki Ibadat Sore II maupun Misa sore."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2214
 #, php-format
@@ -1822,8 +1824,8 @@ msgid ""
 "The last has precedence: it will keep Vespers II and the evening Mass, "
 "whereas '%s' will have neither a Vigil Mass nor Vespers I."
 msgstr ""
-"Yang terakhir memiliki prioritas: ia akan mempertahankan Vesper II dan Misa "
-"malam, sedangkan '%s' tidak akan memiliki Misa Vigili maupun Vesper I."
+"Yang kedua didahulukan: perayaan ini tetap memiliki Ibadat Sore II dan Misa "
+"sore, sedangkan '%s' tidak akan memiliki Misa Vigili maupun Ibadat Sore I."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2219
 #, php-format
@@ -1831,8 +1833,8 @@ msgid ""
 "The evening Mass is the Vigil Mass of '%1$s', the day of precept, whereas "
 "Vespers are Vespers II of '%2$s', which ranks higher."
 msgstr ""
-"Misa malam adalah Misa Vigili dari '%1$s', hari wajib, sedangkan Vesper "
-"adalah Vesper II dari '%2$s', yang lebih tinggi peringkatnya."
+"Misa sore adalah Misa Vigili dari '%1$s', hari raya wajib, sedangkan Ibadat "
+"Sore adalah Ibadat Sore II dari '%2$s', yang lebih tinggi peringkatnya."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2225
 #, php-format
@@ -1840,8 +1842,8 @@ msgid ""
 "Vespers are Vespers I of '%1$s', which ranks higher, whereas the evening "
 "Mass is that of '%2$s', the day of precept."
 msgstr ""
-"Vesper adalah Vesper I dari '%1$s', yang lebih tinggi peringkatnya, "
-"sedangkan Misa malam adalah Misa dari '%2$s', hari wajib."
+"Ibadat Sore adalah Ibadat Sore I dari '%1$s', yang lebih tinggi "
+"peringkatnya, sedangkan Misa sore adalah Misa dari '%2$s', hari raya wajib."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2239
 msgid "TO BE DECIDED BY THE ORDINARY"
@@ -1872,8 +1874,8 @@ msgid ""
 "is confirmed as are I Vespers."
 msgstr ""
 "Misa Vigili untuk %1$s '%2$s' bertepatan dengan %3$s '%4$s' pada tahun %5$d. "
-"Sesuai dengan %6$s, yang pertama memiliki prioritas, oleh karena itu Misa "
-"Vigili dikonfirmasi demikian juga Vesper I."
+"Menurut %6$s, yang pertama didahulukan, sehingga Misa Vigili dan Ibadat Sore "
+"I tetap dipertahankan."
 
 #: src/Models/Calendar/LiturgicalEventCollection.php:2450
 #, php-format
@@ -1884,9 +1886,9 @@ msgid ""
 "Vigil Mass or Vespers I."
 msgstr ""
 "Misa Vigili untuk %1$s '%2$s' bertepatan dengan %3$s '%4$s' pada tahun %5$d. "
-"Hari Raya terakhir ini memiliki prioritas, oleh karena itu akan "
-"mempertahankan Vesper II dan Misa malam, sementara Hari Raya pertama tidak "
-"akan memiliki Misa Vigili atau Vesper I."
+"Hari Raya yang kedua ini didahulukan, sehingga tetap memiliki Ibadat Sore II "
+"dan Misa sore, sedangkan Hari Raya yang pertama tidak memiliki Misa Vigili "
+"maupun Ibadat Sore I."
 
 #. translators: 1: name of a Solemnity of the Lord, 2: name of the Sunday, 3: date, 4: date of the following Monday
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:407
@@ -1895,8 +1897,8 @@ msgid ""
 "The Solemnity of the Lord '%1$s' is impeded by the higher-ranking Sunday "
 "'%2$s' on %3$s and is transferred to the following Monday, %4$s."
 msgstr ""
-"Hari Raya Tuhan '%1$s' terhalang oleh hari Minggu yang lebih utama '%2$s' "
-"pada %3$s dan dipindahkan ke Senin berikutnya, %4$s."
+"Hari Raya Tuhan '%1$s' terhalang oleh hari Minggu '%2$s' yang lebih tinggi "
+"peringkatnya pada %3$s dan dipindahkan ke hari Senin berikutnya, %4$s."
 
 #. translators: 1: name of a Feast of the Lord, 2: name of the Sunday, 3: date
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:435
@@ -1905,8 +1907,8 @@ msgid ""
 "The Feast of the Lord '%1$s' is impeded by the higher-ranking Sunday '%2$s' "
 "on %3$s and is omitted this year (not transferred)."
 msgstr ""
-"Pesta Tuhan '%1$s' terhalang oleh hari Minggu yang lebih utama '%2$s' pada "
-"%3$s dan tahun ini dihilangkan (tidak dipindahkan)."
+"Pesta Tuhan '%1$s' terhalang oleh hari Minggu '%2$s' yang lebih tinggi "
+"peringkatnya pada %3$s dan tahun ini ditiadakan (tidak dipindahkan)."
 
 #. translators: 1: name of a Solemnity, 2: name of the Sunday, 3: date, 4: date of the following Monday, 5: date of the preceding Saturday
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:469
@@ -1916,9 +1918,9 @@ msgid ""
 "the following Monday, %4$s, is already occupied by another solemnity, so it "
 "is anticipated to the preceding Saturday, %5$s."
 msgstr ""
-"Hari Raya '%1$s' terhalang oleh hari Minggu yang lebih utama '%2$s' pada "
-"%3$s; Senin berikutnya, %4$s, sudah ditempati oleh hari raya lain, jadi "
-"dipercepat ke Sabtu sebelumnya, %5$s."
+"Hari Raya '%1$s' terhalang oleh hari Minggu '%2$s' yang lebih tinggi "
+"peringkatnya pada %3$s; hari Senin berikutnya, %4$s, sudah ditempati hari "
+"raya lain, sehingga perayaan ini dimajukan ke hari Sabtu sebelumnya, %5$s."
 
 #. translators: 1: name of a Solemnity, 2: name of the Sunday, 3: date, 4: date of the following Monday
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:483
@@ -1927,8 +1929,8 @@ msgid ""
 "The Solemnity '%1$s' is impeded by the higher-ranking Sunday '%2$s' on %3$s "
 "and is transferred to the following Monday, %4$s."
 msgstr ""
-"Hari Raya '%1$s' terhalang oleh hari Minggu yang lebih utama '%2$s' pada "
-"%3$s dan dipindahkan ke Senin berikutnya, %4$s."
+"Hari Raya '%1$s' terhalang oleh hari Minggu '%2$s' yang lebih tinggi "
+"peringkatnya pada %3$s dan dipindahkan ke hari Senin berikutnya, %4$s."
 
 #. translators: 1: name of a celebration, 2: name of a Lenten feria, 3: date, 4: a number of days
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:524
@@ -1939,11 +1941,12 @@ msgid ""
 "no day free of ranks 1-10 was found within %4$d days to transfer it to, so "
 "it is suppressed as a guard (this should not happen for a real calendar)."
 msgstr ""
-"'%1$s' menghalangi feria masa Prapaskah '%2$s' pada %3$s, tapi sesuai norma "
-"4, feria masa Prapaskah hanya kalah kepada Kabar Sukacita atau Santo Yosef; "
-"jadi '%1$s' sendiri terhalang; tidak ditemukan hari yang bebas dari "
-"peringkat 1-10 dalam %4$d hari untuk memindahkannya, jadi dihilangkan "
-"sebagai penjaga (ini seharusnya tidak terjadi untuk kalender yang benar)."
+"'%1$s' menghalangi hari biasa Masa Prapaskah '%2$s' pada %3$s, tetapi "
+"menurut norma 4, hari biasa Masa Prapaskah hanya memberi tempat kepada Hari "
+"Raya Kabar Sukacita atau Santo Yusuf, sehingga '%1$s' sendiri terhalang; "
+"tidak ditemukan hari yang bebas dari peringkat 1-10 dalam %4$d hari untuk "
+"memindahkannya, maka perayaan ini ditiadakan sebagai pengaman (hal ini "
+"seharusnya tidak terjadi pada kalender yang sesungguhnya)."
 
 #. translators: 1: name of a celebration, 2: name of a Lenten feria, 3: date, 4: date the celebration is transferred to
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:543
@@ -1954,10 +1957,11 @@ msgid ""
 "and '%1$s' is instead transferred, by n. 56, to the first following day free "
 "of ranks 1-10, %4$s."
 msgstr ""
-"'%1$s' menghalangi feria masa Prapaskah '%2$s' pada %3$s; tapi sesuai norma "
-"4, feria masa Prapaskah hanya kalah kepada Kabar Sukacita atau Santo Yosef; "
-"feria tetap memegang prioritas dan '%1$s' justru dipindahkan, menurut no. "
-"56, ke hari pertama berikutnya yang bebas dari peringkat 1-10, %4$s."
+"'%1$s' menghalangi hari biasa Masa Prapaskah '%2$s' pada %3$s, tetapi "
+"menurut norma 4, hari biasa Masa Prapaskah hanya memberi tempat kepada Hari "
+"Raya Kabar Sukacita atau Santo Yusuf; hari biasa itu tetap didahulukan dan "
+"'%1$s' justru dipindahkan, menurut no. 56, ke hari pertama berikutnya yang "
+"bebas dari peringkat 1-10, %4$s."
 
 #. translators: 1: name of St Joseph, 2: name of the celebration that impedes it, 3: date, 4: date of the Tuesday after the Easter octave
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:581
@@ -1967,9 +1971,9 @@ msgid ""
 "in traditione symboli and the end of the Settimana autentica; by norm 4 it "
 "is transferred to the Tuesday after the Easter octave, %4$s."
 msgstr ""
-"'%1$s' terhalang oleh yang lebih utama '%2$s' pada %3$s, di antara Sabato "
-"dalam traditione symboli dan akhir Settimana autentica; sesuai norma 4, "
-"dipindahkan ke Selasa setelah oktaf Paskah, %4$s."
+"'%1$s' terhalang oleh '%2$s' yang lebih tinggi peringkatnya pada %3$s, di "
+"antara Sabato in traditione symboli dan akhir Settimana autentica; menurut "
+"norma 4, perayaan ini dipindahkan ke hari Selasa setelah Oktaf Paskah, %4$s."
 
 #. translators: 1: name of the Annunciation, 2: name of the celebration that impedes it, 3: date, 4: date of the Monday after the Easter octave
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:583
@@ -1979,9 +1983,9 @@ msgid ""
 "in traditione symboli and the end of the Settimana autentica; by norm 4 it "
 "is transferred to the Monday after the Easter octave, %4$s."
 msgstr ""
-"'%1$s' terhalang oleh yang lebih utama '%2$s' pada %3$s, di antara Sabato "
-"dalam traditione symboli dan akhir Settimana autentica; sesuai norma 4, "
-"dipindahkan ke Senin setelah oktaf Paskah, %4$s."
+"'%1$s' terhalang oleh '%2$s' yang lebih tinggi peringkatnya pada %3$s, di "
+"antara Sabato in traditione symboli dan akhir Settimana autentica; menurut "
+"norma 4, perayaan ini dipindahkan ke hari Senin setelah Oktaf Paskah, %4$s."
 
 #. translators: 1: name of a celebration, 2: name of the celebration that impedes it, 3: date, 4: a number of days
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:616
@@ -1991,9 +1995,10 @@ msgid ""
 "ranks 1-10 was found within %4$d days; it is suppressed as a guard (this "
 "should not happen for a real calendar)."
 msgstr ""
-"'%1$s' terhalang oleh yang lebih utama '%2$s' pada %3$s dan tidak ditemukan "
-"hari yang bebas dari peringkat 1-10 dalam %4$d hari; maka dihilangkan "
-"sebagai penjaga (ini seharusnya tidak terjadi untuk kalender yang benar)."
+"'%1$s' terhalang oleh '%2$s' yang lebih tinggi peringkatnya pada %3$s dan "
+"tidak ditemukan hari yang bebas dari peringkat 1-10 dalam %4$d hari; maka "
+"perayaan ini ditiadakan sebagai pengaman (hal ini seharusnya tidak terjadi "
+"pada kalender yang sesungguhnya)."
 
 #. translators: 1: name of a celebration, 2: name of the celebration that impedes it, 3: date, 4: date the celebration is transferred to
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:634
@@ -2002,15 +2007,15 @@ msgid ""
 "'%1$s' is impeded by the higher-ranking '%2$s' on %3$s and, by n. 56, is "
 "transferred to the first following day free of ranks 1-10, %4$s."
 msgstr ""
-"'%1$s' terhalang oleh yang lebih utama '%2$s' pada %3$s dan, menurut no. 56, "
-"dipindahkan ke hari pertama berikutnya yang bebas dari peringkat 1-10, %4$s."
+"'%1$s' terhalang oleh '%2$s' yang lebih tinggi peringkatnya pada %3$s dan, "
+"menurut no. 56, dipindahkan ke hari pertama berikutnya yang bebas dari "
+"peringkat 1-10, %4$s."
 
 #. translators: 1: name of a celebration, 2: name of the celebration that takes precedence over it, 3: date
 #: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:708
 #, php-format
 msgid "'%1$s' is suppressed by the higher-precedence '%2$s' on %3$s."
-msgstr ""
-"'%1$s' dihilangkan oleh yang berprioritas lebih tinggi '%2$s' pada %3$s."
+msgstr "'%1$s' ditiadakan pada %3$s karena '%2$s' lebih didahulukan."
 
 #. translators: %s is the name of the Second Sunday of Easter; Divine Mercy Sunday as instituted on the day of the canonization of St Faustina Kowalska by Pope John Paul II in the year 2000
 #: src/Models/Calendar/Temporale/RomanTemporale.php:195
