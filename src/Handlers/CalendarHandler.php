@@ -266,9 +266,9 @@ final class CalendarHandler extends AbstractHandler
     /**
      * For each postponed row, by the id of its celebration object, the celebration of the same key the calendar had when
      * the row was refused, or null if it had none. A row still refused when applied again leaves out only that one, not
-     * one a row written in between created since, on another day or the same one.
+     * one a row written in between created since, on another day or the same one, nor one a row moved since.
      *
-     * @var array<int,?LiturgicalEvent>
+     * @var array<int,?array{event:LiturgicalEvent,date:DateTime}>
      */
     private array $postponedEarlierEvents = [];
 
@@ -5488,7 +5488,7 @@ final class CalendarHandler extends AbstractHandler
         $this->postponedRows[$unblockingIndex][] = $litEvent;
         $earlier                                 = $this->Cal->getLiturgicalEvent($liturgicalEvent->event_key);
         if (false === array_key_exists(spl_object_id($liturgicalEvent), $this->postponedEarlierEvents)) {
-            $this->postponedEarlierEvents[spl_object_id($liturgicalEvent)] = $earlier;
+            $this->postponedEarlierEvents[spl_object_id($liturgicalEvent)] = null === $earlier ? null : ['event' => $earlier, 'date' => clone $earlier->date];
         }
         $this->Messages      = array_slice($this->Messages, 0, $messageMark);
         $this->datedMessages = array_filter(
@@ -5601,8 +5601,10 @@ final class CalendarHandler extends AbstractHandler
         }
         // A postponed row still refused leaves out only the day the celebration had when the row was refused: a row written
         // in between may have created it on another day since (#1202)
-        $id = spl_object_id($liturgicalEvent);
-        if (array_key_exists($id, $this->postponedEarlierEvents) && $this->postponedEarlierEvents[$id] !== $earlier) {
+        $id       = spl_object_id($liturgicalEvent);
+        $recorded = $this->postponedEarlierEvents[$id] ?? null;
+        // DateTime objects cannot use strict comparison
+        if (array_key_exists($id, $this->postponedEarlierEvents) && ( null === $recorded || $recorded['event'] !== $earlier || $recorded['date'] != $earlier->date )) {
             return;
         }
         $this->addDatedMessage($earlier->date, null, sprintf(

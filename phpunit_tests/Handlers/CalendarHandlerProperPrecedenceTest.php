@@ -298,7 +298,7 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
     }
 
     /**
-     * Rows for 2049–2062, each year a Feast refused on 20 July (a weekday) beside a Solemnity, then later rows that do not
+     * Rows for 2049–2063, each year a Feast refused on 20 July (a weekday) beside a Solemnity, then later rows that do not
      * unblock it, or no longer need to (#1202):
      * - 2049: an obligatory memorial on the same day until it is settled, then a row that lowers only the memorial;
      * - 2050: a row that gives the Solemnity the grade it already has;
@@ -315,7 +315,8 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
      * - 2061: as 2055, but the other Feast of the Lord is moved to 21 July, then given a grade, before the Solemnity is
      *   lowered: the refused row is added once the Solemnity is lowered;
      * - 2062: a Memorial refused on 20 July beside a Feast while it is on Monday 24 July, created again on 24 July, then a
-     *   Solemnity on 20 July and a row that lowers the Feast: the Memorial created again stays on 24 July.
+     *   Solemnity on 20 July and a row that lowers the Feast: the Memorial created again stays on 24 July;
+     * - 2063: as 2062, but the Memorial is moved from 24 to Friday 27 July instead: it stays on 27 July.
      *
      * @return list<array<string,array<string,mixed>>>
      */
@@ -383,6 +384,15 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             $create(2062, 'TestMemorialK', LitGrade::MEMORIAL, 24),
             $create(2062, 'TestSolemnityN', LitGrade::SOLEMNITY),
             $grade(2062, 'TestFeastF', LitGrade::MEMORIAL_OPT),
+            $create(2063, 'TestMemorialK', LitGrade::MEMORIAL, 24),
+            $create(2063, 'TestFeastF', LitGrade::FEAST),
+            $create(2063, 'TestMemorialK', LitGrade::MEMORIAL),
+            [
+                'liturgical_event' => ['event_key' => 'TestMemorialK', 'day' => 27, 'month' => 7],
+                'metadata'         => ['action' => 'moveEvent', 'since_year' => 2063, 'until_year' => 2064, 'missal' => 'NL_1978', 'reason' => 'test'],
+            ],
+            $create(2063, 'TestSolemnityN', LitGrade::SOLEMNITY),
+            $grade(2063, 'TestFeastF', LitGrade::MEMORIAL_OPT),
         ];
     }
 
@@ -595,6 +605,11 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
     public function testAPostponedRowStillRefusedKeepsTheCelebrationCreatedAgainOnItsDay(): void
     {
         self::assertContains('TestMemorialK', $this->calendar('NL', 2062)['days']['2062-07-24'] ?? []);
+    }
+
+    public function testAPostponedRowStillRefusedKeepsTheCelebrationMovedSince(): void
+    {
+        self::assertContains('TestMemorialK', $this->calendar('NL', 2063)['days']['2063-07-27'] ?? []);
     }
 
     public function testAPatronRowAtTheSameGradeDoesNotUndoALaterCreation(): void
