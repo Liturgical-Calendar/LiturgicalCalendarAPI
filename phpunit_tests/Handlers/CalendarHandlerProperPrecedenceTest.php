@@ -12,6 +12,7 @@ use LiturgicalCalendar\Api\Http\Logs\LoggerFactory;
 use LiturgicalCalendar\Api\Router;
 use LiturgicalCalendar\Tests\Support\ShadowProjectRootTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * The celebrations of a wider region or of a nation obey the Table of Liturgical Days once all their rows are applied:
@@ -182,6 +183,23 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             'liturgical_event' => ['event_key' => 'StCamillusDeLellis', 'day' => 9, 'month' => 7],
             'metadata'         => ['action' => 'moveEvent', 'since_year' => 2048, 'until_year' => 2049, 'missal' => 'NL_1978', 'reason' => 'test'],
         ];
+        // In 2049 a Feast refused on Tuesday 20 July beside a Solemnity, where an obligatory memorial also is until the day
+        // is settled, and a later row that lowers only the memorial, which never kept the Feast off its day (#1202)
+        // and in 2050 the same Feast with a later row that gives the Solemnity the grade it already has
+        foreach ([2049 => ['TestMemorialM' => LitGrade::MEMORIAL, 'TestSolemnityN' => LitGrade::SOLEMNITY, 'TestFeastO' => LitGrade::FEAST], 2050 => ['TestSolemnityN' => LitGrade::SOLEMNITY, 'TestFeastO' => LitGrade::FEAST]] as $year => $rows) {
+            foreach ($rows as $eventKey => $grade) {
+                $calendar['litcal'][] = [
+                    'liturgical_event' => ['event_key' => $eventKey, 'color' => ['white'], 'grade' => $grade->value, 'day' => 20, 'month' => 7, 'common' => ['Proper']],
+                    'metadata'         => ['action' => 'createNew', 'since_year' => $year, 'until_year' => $year + 1],
+                ];
+            }
+        }
+        foreach ([2049 => ['TestMemorialM', LitGrade::MEMORIAL_OPT], 2050 => ['TestSolemnityN', LitGrade::SOLEMNITY]] as $year => [$eventKey, $grade]) {
+            $calendar['litcal'][] = [
+                'liturgical_event' => ['event_key' => $eventKey, 'grade' => $grade->value],
+                'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => $year, 'until_year' => $year + 1],
+            ];
+        }
         // From 2031 St Francis Xavier (3 December, in Advent) and St John (27 December, in the Octave of Christmas) are
         // national Solemnities on 29 June too, and so cannot be added either (#1199)
         // and from 2030 Sts Basil and Gregory (2 January, a weekday of Christmas time) are as well
@@ -264,7 +282,10 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             'TestFeastI'                => 'Testfeest I',
             'TestSolemnityJ'            => 'Testhoogfeest J',
             'TestFeastK'                => 'Testfeest K',
-            'TestSolemnityL'            => 'Testhoogfeest L'
+            'TestSolemnityL'            => 'Testhoogfeest L',
+            'TestMemorialM'             => 'Testgedachtenis M',
+            'TestSolemnityN'            => 'Testhoogfeest N',
+            'TestFeastO'                => 'Testfeest O'
         ];
         $i18nFile = strtr(JsonData::NATIONAL_CALENDAR_I18N_FILE->path(), ['{nation}' => 'NL', '{locale}' => 'nl_NL']);
         $i18n     = json_decode((string) file_get_contents($i18nFile), true, 512, JSON_THROW_ON_ERROR);
@@ -281,7 +302,7 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         $readings    = ['first_reading' => '', 'responsorial_psalm' => '', 'second_reading' => '', 'gospel_acclamation' => '', 'gospel' => ''];
         $lectionary += ['TestFeastAug6' => $readings, 'TestAdventMemorial' => $readings, 'StStanislaus' => $readings, 'StFrancisXavier' => $readings, 'StJohnEvangelist' => $readings, 'StsBasilGreg' => $readings, 'NativityJohnBaptist' => $readings, 'TestFeastJun24' => $readings, 'HolyFamily' => $readings, 'TestMemorialDec30' => $readings, 'TestOptionalMemorialDec30' => $readings];
         $lectionary += ['TestSolemnityA' => $readings, 'TestSolemnityB' => $readings];
-        foreach (['TestSolemnityC', 'TestFeastMoved', 'TestSolemnityD', 'TestFeastD', 'TestMemorialE', 'TestFeastY', 'TestSolemnityF', 'TestFeastH', 'TestSolemnityG', 'TestFeastI', 'TestSolemnityJ', 'TestFeastK', 'TestSolemnityL'] as $eventKey) {
+        foreach (['TestSolemnityC', 'TestFeastMoved', 'TestSolemnityD', 'TestFeastD', 'TestMemorialE', 'TestFeastY', 'TestSolemnityF', 'TestFeastH', 'TestSolemnityG', 'TestFeastI', 'TestSolemnityJ', 'TestFeastK', 'TestSolemnityL', 'TestMemorialM', 'TestSolemnityN', 'TestFeastO'] as $eventKey) {
             $lectionary += [$eventKey => $readings];
         }
         file_put_contents($lectionaryFile, json_encode($lectionary, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
@@ -423,6 +444,30 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
     }
 
     /** #1202: a refused row that no later row unblocks is refused at once, so a later row on its celebration stands. */
+    /**
+     * A refused row is reported where it is written, unless a later row unblocks it.
+     *
+     * @return array<string,array{int,string}>
+     */
+    public static function rowsThatDoNotUnblockProvider(): array
+    {
+        return [
+            'a later row lowers a memorial that never impeded the Feast' => [2049, "'Testgedachtenis M'"],
+            'a later row gives the Solemnity the grade it already has'   => [2050, "'Testhoogfeest N'"],
+        ];
+    }
+
+    #[DataProvider('rowsThatDoNotUnblockProvider')]
+    public function testARefusedRowIsNotPostponedForARowThatDoesNotUnblockIt(int $year, string $laterRow): void
+    {
+        $messages = array_values($this->calendar('NL', $year)['messages']);
+        $refusal  = array_find_key($messages, static fn (string $m): bool => str_contains($m, "'Testfeest O'"));
+        $later    = array_find_key($messages, static fn (string $m): bool => str_contains($m, $laterRow) && str_contains($m, "'NL'"));
+        self::assertIsInt($refusal, implode(' | ', $messages));
+        self::assertIsInt($later, implode(' | ', $messages));
+        self::assertLessThan($later, $refusal, 'The Feast is refused before the later row: ' . implode(' | ', $messages));
+    }
+
     public function testALaterRowOnTheSameCelebrationStandsAfterARefusedRow(): void
     {
         $calendar = $this->calendar('NL', 2042);

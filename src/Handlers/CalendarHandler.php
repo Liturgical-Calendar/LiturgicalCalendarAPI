@@ -5446,7 +5446,14 @@ final class CalendarHandler extends AbstractHandler
         }
         /** @var LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent */
         $liturgicalEvent = $litEvent->liturgical_event;
-        $blockingKeys    = array_diff(array_keys($this->Cal->getCalEventsFromDate($liturgicalEvent->date)), [$liturgicalEvent->event_key]);
+        // Only what can impede the row blocks it: a Memorial kept beside a Solemnity until its day is settled does not
+        $impedingGrade = $this->impedingGrade($liturgicalEvent);
+        $blockingKeys  = [];
+        foreach ($this->Cal->getCalEventsFromDate($liturgicalEvent->date) as $key => $event) {
+            if ($key !== $liturgicalEvent->event_key && $event->grade->value >= $impedingGrade->value) {
+                $blockingKeys[] = $key;
+            }
+        }
         if ($blockingKeys === []) {
             return false;
         }
@@ -5457,9 +5464,11 @@ final class CalendarHandler extends AbstractHandler
             $laterRow = $this->layerRows[$index];
             /** @var LitCalItemCreateNewMetadata|LitCalItemMakePatronMetadata|LitCalItemSetPropertyGradeMetadata|LitCalItemSetPropertyNameMetadata|LitCalItemMoveEventMetadata $laterMetadata */
             $laterMetadata = $laterRow->metadata;
-            $changesGrade  = $laterMetadata instanceof LitCalItemSetPropertyGradeMetadata
-                || $laterMetadata->action === CalEventAction::MoveEvent
-                || $laterMetadata->action === CalEventAction::MakePatron;
+            // A grade row unblocks the row only if it lowers the celebration below the grade that impedes the row
+            $changesGrade = $laterMetadata instanceof LitCalItemSetPropertyGradeMetadata
+                ? $laterRow->liturgical_event instanceof LitCalItemSetPropertyGrade
+                    && $laterRow->liturgical_event->grade->value < $impedingGrade->value
+                : $laterMetadata->action === CalEventAction::MoveEvent || $laterMetadata->action === CalEventAction::MakePatron;
             if ($changesGrade && in_array($laterRow->liturgical_event->event_key, $blockingKeys, true)) {
                 $unblockingIndex = $index;
             }
@@ -5476,6 +5485,24 @@ final class CalendarHandler extends AbstractHandler
             ARRAY_FILTER_USE_KEY
         );
         return true;
+    }
+
+    /**
+     * The lowest grade of a celebration that keeps a new one off its day, by {@see self::liturgicalEventCanBeCreated()}
+     * and {@see self::liturgicalEventDoesNotCoincide()}: a Memorial or higher for an Optional Memorial (a Feast or higher
+     * on a privileged weekday), a Feast or higher for a Memorial or a Feast, a Feast of the Lord or higher for a Feast of
+     * the Lord, and a Solemnity or higher for a Solemnity.
+     *
+     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent the new celebration
+     */
+    private function impedingGrade(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent): LitGrade
+    {
+        return match ($liturgicalEvent->grade) {
+            LitGrade::MEMORIAL_OPT => $this->isPrivilegedWeekdayDate($liturgicalEvent->date) ? LitGrade::FEAST : LitGrade::MEMORIAL,
+            LitGrade::MEMORIAL, LitGrade::FEAST => LitGrade::FEAST,
+            LitGrade::FEAST_LORD => LitGrade::FEAST_LORD,
+            default => LitGrade::SOLEMNITY
+        };
     }
 
     /**
