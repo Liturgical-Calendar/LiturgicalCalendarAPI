@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-23 00:24+0000\n"
-"PO-Revision-Date: 2026-12-23 00:50+0000\n"
+"PO-Revision-Date: 2026-12-23 03:01+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Croatian <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/hr/>\n"
@@ -915,7 +915,7 @@ msgstr ""
 
 #: src/Handlers/CalendarHandler.php:2509
 msgid "the Saturday preceding Palm Sunday"
-msgstr "subota prije Cvjetnice"
+msgstr "subotu prije Cvjetnice"
 
 #: src/Handlers/CalendarHandler.php:2512 src/Handlers/CalendarHandler.php:2532
 #: src/Handlers/CalendarHandler.php:2582 src/Handlers/CalendarHandler.php:2680
