@@ -141,6 +141,23 @@
         },
         {
             "liturgical_event": {
+                "event_key": "JesusChristEternalHighPriest",
+                "strtotime": {
+                    "day_of_the_week": "Thursday",
+                    "relative_time": "before",
+                    "event_key": "CorpusChristi"
+                },
+                "color": [ "white" ],
+                "grade": 5,
+                "common": [ "Proper" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2013
+            }
+        },
+        {
+            "liturgical_event": {
                 "event_key": "BlJosephGerard",
                 "color": [ "white" ],
                 "grade": 2,

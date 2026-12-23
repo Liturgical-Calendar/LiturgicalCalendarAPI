@@ -12,7 +12,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * Pins the national calendar of Southern Africa against the Order of the Celebration of the Mass and the Liturgy of Hours
  * for the 2026-2027 Liturgical Year, published by the Southern African Catholic Bishops' Conference (SACBC): the movable
- * feasts on p. 4, the proper calendar on pp. 29-30, and the transferred solemnities and holy days on pp. 33-34.
+ * feasts on p. 4, the proper calendar on pp. 29-30, the transferred solemnities and holy days on pp. 33-34, and
+ * the feast of the Eternal High Priest on p. 180.
  *
  * The Ascension and the Assumption are on a Sunday by the indult of 12 November 2015 (Prot. 291/15, Notitiae 2015 p. 334).
  */
@@ -166,6 +167,45 @@ final class CalendarNationSouthAfricaTest extends AbstractHandlerTestCase
             'The Assumption of the Blessed Virgin Mary, Patronal Feast of Southern Africa',
             $events['Assumption']['name'] ?? null
         );
+    }
+
+    /**
+     * @return array<string,array{int,string}>
+     */
+    public static function eternalHighPriest(): array
+    {
+        return [
+            'the first year after the circular letter of 2012' => [2013, '2013-05-30'],
+            'meets the Visitation'                             => [2018, '2018-05-31'],
+            'the Ordo, p. 180'                                 => [2027, '2027-05-27'],
+        ];
+    }
+
+    #[DataProvider('eternalHighPriest')]
+    public function testEternalHighPriestIsOnTheThursdayBeforeCorpusChristi(int $year, string $date): void
+    {
+        $events = $this->eventsOf($year);
+        self::assertArrayHasKey('JesusChristEternalHighPriest', $events);
+        self::assertSame($date, self::dateOf($events['JesusChristEternalHighPriest']));
+        self::assertSame(LitGrade::FEAST_LORD->value, $events['JesusChristEternalHighPriest']['grade']);
+    }
+
+    /**
+     * Ordo p. 180: "The memorial of St Augustine of Canterbury, Bishop, is not celebrated this year."
+     */
+    public function testEternalHighPriestOfTheOrdoFor2027(): void
+    {
+        $events = $this->eventsOf(2027);
+        self::assertArrayNotHasKey('StAugustineCanterbury', $events);
+        $readings = $events['JesusChristEternalHighPriest']['readings'] ?? null;
+        self::assertIsArray($readings);
+        self::assertSame('Jeremiah 31:31-34', $readings['first_reading'] ?? null);
+        self::assertSame('Mark 14:22-25', $readings['gospel'] ?? null);
+    }
+
+    public function testEternalHighPriestIsNotCelebratedBeforeTheCircularLetter(): void
+    {
+        self::assertArrayNotHasKey('JesusChristEternalHighPriest', $this->eventsOf(2012));
     }
 
     public function testChristmasIsTheOnlyHolyDayBesidesSundays(): void
