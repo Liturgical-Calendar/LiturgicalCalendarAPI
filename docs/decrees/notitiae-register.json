@@ -2263,7 +2263,7 @@
     "summary_en": "The national calendar of France is confirmed 'ad interim'.",
     "excerpt": "Gallia, 29 sept. 1970 (Prot. n. 3106/70): confirmatur « ad interim » Calendarium nationale Galliae.",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -3586,7 +3586,7 @@
     "summary_en": "Grants that in Poland the celebrations of the Immaculate Heart of the Blessed Virgin Mary and of Our Lady of Mount Carmel, optional memorials in the universal Church, may be kept as obligatory memorials; two celebrations in one decree, so no single celebration is filled.",
     "excerpt": "Polonia, 7 iulii 1971 (Prot. n. 1181/71): conceditur ut celebratio Immaculati Cordis B.M.V. et celebratio B. Mariae de Monte Carmelo, quae uti « memoriae ad libitum » in universa Ecclesiae peraguntur, in Polonia fieri possint « memoriae obligatoriae ».",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -3629,7 +3629,7 @@
     "summary_en": "Second act under the same protocol: grants that in Poland the Visitation of the Blessed Virgin Mary may still be celebrated on 2 July, but only in churches bearing the title of the Visitation that keep a tradition of popular pilgrimages; applies to certain churches only, flagged for review.",
     "excerpt": "Conceditur insuper ut celebratio Visitationis B.M.V. die 2 iulii celebrari adhuc possit sed tantum illis in ecclesiis, quae titulo « Visitationis » ornantur et traditionem popularium peregrinationum repetunt.",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -4411,7 +4411,7 @@
     "summary_en": "Grants that in the national calendar of Poland the celebrations of St Adalbert (Wojciech) and of St Stanislaus, martyr, be inscribed as solemnities; two celebrations in one decree, so no single celebration is filled.",
     "excerpt": "Polonia, 25 nov. 1971 (Prot. n. 944/71): conceditur ut celebratio S. Vojtechi Adalberti et S. Stanislai Martyris in Calendario nationali uti sollemnitas inscribatur.",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -11162,7 +11162,7 @@
     "summary_en": "The proper calendar of Poland is confirmed.",
     "excerpt": "Polonia, 16 oct. 1974 (Prot. n. 2141/74).",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -24479,7 +24479,7 @@
     "summary_en": "Concession that the celebration of Blessed Hedwig (Jadwiga), queen, be inserted in the proper calendar of the dioceses of Poland, to be kept every year on 17 July as an obligatory memorial, using the Mass and Liturgy of the Hours texts already approved for the archdiocese of Kraków.",
     "excerpt": "Poloniae dioeceses, 26 octobris 1979 (Prot. CD 1051/79): conceditur ut celebratio Beatae Hedvigis Reginae in Calendarium proprium dioecesium Poloniae inseri valeat, quotannis die 17 iulii gradu memoriae obligatoriae peragenda, textibus adhibitis Missae et Liturgiae Horarum pro archidioecesi Cracoviensi iam approbatis.",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -34541,7 +34541,7 @@
     "summary_en": "Three celebrations may be inserted into the calendar of the dioceses of Poland, all as obligatory memorials: Blessed Ursula Ledóchowska, virgin, on 29 May; Blessed Albert Chmielowski, religious, on 17 June; Blessed Raphael Kalinowski, priest, on 20 November.",
     "excerpt": "Poloniae dioeceses, 17 octobris 1983 (Prot. CD 1589/83): conceditur ut in Calendarium dioecesium Poloniae inseri valeant celebrationes quae sequuntur:\n— Die 29 maii, B. Ursulae Ledóchowska, virginis, memoria obligatoria;\n— Die 17 iunii, B. Alberti Chmielowski, religiosi, memoria obligatoria;\n— Die 20 novembris, B. Raphaelis Kalinowski, presbyteri, memoria obligatoria.",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -49238,7 +49238,7 @@
     "summary_en": "In Poland the celebration of Saints Lawrence Ruiz and companions, martyrs, may be transferred from 28 September to 26 September; the same protocol on p. 876 confirms the Polish texts for the celebration (not recorded).",
     "excerpt": "Polonia, 18 octobris 1988 (Prot. 1279/88): conceditur ut celebratio Sanctorum Laurentii Ruiz et sociorum, martyrum, a die 28 ad diem 26 septembris transferri valeat.",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -50188,7 +50188,7 @@
     "summary_en": "Four celebrations may be inserted into the calendar of the dioceses of Poland, each as a memorial: Blessed George Matulewicz, bishop (27 January); Blessed Michael Kozal, bishop and martyr (14 June); Blessed Teresa Benedicta of the Cross (Edith Stein), martyr (9 August); Blessed Karolina Kózka, virgin and martyr (18 November).",
     "excerpt": "Poloniae dioeceses, 28 decembris 1988 (Prot. 1280/88): conceditur ut in Calendarium dioecesium inseri valeant celebrationes quae sequuntur:\n— Die 27 ianuarii, B. Georgii Matulewicz, episcopi, memoria;\n— Die 14 iunii, B. Michaëlis Kozal, episcopi et martyris, memoria;\n— Die 9 augusti, B. Teresiae Benedictae a Cruce (Edith Stein), martyris, memoria;\n— Die 18 novembris, B. Carolinae Kózka, virginis et martyris, memoria.",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -51184,7 +51184,7 @@
     "summary_en": "Blessed Honorat Koźmiński, priest, may be inserted into the proper calendar of the dioceses of Poland, on 13 October each year as a memorial.",
     "excerpt": "Poloniae dioeceses, 16 martii 1989 (Prot. 355/89): conceditur ut celebratio Beati Honorati Kozminski, presbyteri, in calendarium proprium dioecesium Poloniae inseri valeat, quotannis die 13 octobris gradu memoriae peragenda.",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -54921,7 +54921,7 @@
     "summary_en": "For Poland, Blessed Mary of the Lord Jesus the Good Shepherd (Frances Siedliska), religious, on 25 November as an obligatory memorial.",
     "excerpt": "Polonia: 25 novembris, Beatae Mariae a Domino Iesu Bono Pastore (Franciscae Siedliska), religiosae, memoria (22 iunii 1990, Prot. CD 212/90).",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -58524,7 +58524,7 @@
     "summary_en": "For the proper calendar of the dioceses of Poland four Blesseds are inserted: Joseph Sebastian Pelczar, bishop, 19 January (memorial in the diocese of Przemyśl of the Latins, optional memorial elsewhere); Boleslawa Lament, virgin, 29 January (memorial in Białystok, optional memorial elsewhere); Angela Salawa, virgin, 9 September (memorial in Kraków, optional memorial elsewhere); Raphael Chyliński, priest, 2 December (memorial in Łódź, optional memorial elsewhere).",
     "excerpt": "Polonia: conceditur ut in Calendarium proprium dioecesium Poloniae celebrationes quae sequuntur inseri valeant:\n– 19 ianuarii: B. Iosephi Sebastiani Pelczar, episcopi. In dioecesi Premislensi Latinorum: memoria. In aliis dioecesibus: memoria ad libitum.\n(5 februarii 1992, Prot. CD 5/92).",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -67246,7 +67246,7 @@
     "summary_en": "For the dioceses of Poland, the title of the Second Sunday of Easter receives the added denomination «seu Misericordiae Dei» (Divine Mercy Sunday); the liturgical texts remain those of the Missale Romanum and Liturgia Horarum for that day (decree of the Congregation by mandate of John Paul II; the covering letter to Card. Glemp is dated 24 January 1995).",
     "excerpt": "Summus Pontifex Ioannes Paulus II benigne indulget ut in dioecesibus Poloniae posthac titulo «Dominicae II Paschae» addatur haec denominatio «seu Misericordiae Dei», praescribens etiam ut ad celebrationem liturgicam eiusdem Dominicae, quod attinet, adhibendi semper sint textus qui in Missali Romano et in Liturgia Horarum pro illa die inveniuntur.",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -67403,7 +67403,7 @@
     "summary_en": "For Poland, three celebrations are inserted in the proper calendar: Blessed Stanislaus Kazimierczyk, priest, on 5 May (optional memorial); Blessed Faustina Kowalska, virgin, on 5 October (optional memorial); Blessed Mary Angela Truszkowska, virgin, on 10 October (optional memorial).",
     "excerpt": "Polonia: [...] Insuper conceditur ut in Calendarium proprium celebrationes quae sequuntur inseri valeant:\n– 5 maii, Beati Stanislai Kazimierczyk, presbyteri, memoria ad libitum;\n– 5 octobris, Beatae Faustinae Kowalska, virginis, memoria ad libitum;\n– 10 octobris, Beatae Mariae Angelae Truszkowska, virginis, memoria ad libitum (25 ian. 1995, Prot. 2295/93/L).",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -72994,7 +72994,7 @@
     "summary_en": "For Poland, Blessed Vincent Lewoniuk and companions, martyrs, on 23 January as an optional memorial.",
     "excerpt": "Polonia: 23 ianuarii, Beatorum Vincentii Lewoniuk et sociorum, martyrum, memoria ad libitum (28 feb. 1997, Prot. 127/97/L).",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -80698,7 +80698,7 @@
     "summary_en": "For Poland, St John of Dukla, priest, on 3 October as an obligatory memorial.",
     "excerpt": "Polonia: 3 octobris, Sancti Ioannis de Dukla, presbyteri, memoria (16 feb. 1999, Prot. 1044/97/L).",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -82469,7 +82469,7 @@
     "summary_en": "For Poland, the liturgical celebrations of Blessed Julian (Nowowiejski), bishop, and companions, martyrs, are granted (the same protocol also approves their Latin and Polish collect and second reading, pp. 313 and 316, not recorded).",
     "excerpt": "Polonia: liturgicae celebrationes conceduntur in honorem Beatorum martyrum Iuliani, episcopi, et sociorum (10 iun. 1999, Prot. 1201/99/L).",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -83237,7 +83237,7 @@
     "summary_en": "The proper calendar of Poland is approved.",
     "excerpt": "Polonia: Calendarium proprium (29 iul. 1999, Prot. 284/98/L).",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -84947,7 +84947,7 @@
     "summary_en": "For Poland, Blessed Julian, bishop, and companions, martyrs, on 12 June as an optional memorial.",
     "excerpt": "Polonia: 12 iunii, Beatorum martyrum Iuliani, episcopi, eiusque sociorum, memoria ad libitum (9 dec. 1999, Prot. 2674/99/L).",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -85242,7 +85242,7 @@
     "summary_en": "For Poland, Blessed Edmund Bojanowski on 7 August as an optional memorial.",
     "excerpt": "Polonia: 7 augusti, Beati Edmundi Bojanowski, memoria ad libitum (7 ian. 2000, Prot. 2835/99/L).",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -87358,7 +87358,7 @@
     "summary_en": "St Vincent Pallotti, priest, is granted to the national calendar of Poland on 22 January as an optional memorial.",
     "excerpt": "Polonia: 22 ianuarii, Sancti Vincentii Pallotti, presbyteri, memoria ad libitum (4 iul. 2000, Prot. 1002/98/L).",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -88729,7 +88729,7 @@
     "summary_en": "St Andrew Bobola, priest and martyr, is confirmed as patron of Poland.",
     "excerpt": "Sanctus Andreas Bobola, presbyter et martyr: Patronus Poloniae (17 ian. 2001, Prot. 497/99/L).",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -94137,7 +94137,7 @@
     "summary_en": "St Andrew Bobola, priest and martyr, is confirmed as secondary patron of Poland.",
     "excerpt": "Sanctus Andreas Bobola, presbyter et martyr: Patronus secundarius Poloniae, Polonia (13 mar. 2002, Prot. 450/02/L).",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -94894,7 +94894,7 @@
     "summary_en": "Blessed Mary Stella and companions, virgins and martyrs (the martyrs of Nowogródek), are granted to the national calendar of Poland on 4 September as an optional memorial.",
     "excerpt": "– 4 septembris, Beatarum Mariae Stellae et sociarum, virginum et martyrum, memoria ad libitum (3 maii 2002, Prot. 795/02/L);",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -95866,7 +95866,7 @@
     "summary_en": "Liturgical celebrations in honour of Blessed Zygmunt Szczęsny Feliński, bishop, are granted to Poland.",
     "excerpt": "Polonia: Liturgicae celebrationes conceduntur in honorem Beati Sigismundi Felicis Feliński, episcopi (5 aug. 2002, Prot. 1382/02/L).",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -96487,7 +96487,7 @@
     "summary_en": "For Poland the celebration of St Apollinaris, bishop and martyr, may be transferred from 20 to 21 July, and that of St Sharbel Makhluf, priest, from 24 to 28 July (one protocol, two celebrations).",
     "excerpt": "– conceditur ut celebrationes Sancti Apollinaris, episcopi et martyris, a die 20 ad diem 21 mensis iulii, et Sancti Sarbelii Makhluf, presbyteri, a die 24 ad diem 28 eiusdem mensis transferri valeant (18 sep. 2002, Prot. 1173/02/L).",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -97194,7 +97194,7 @@
     "summary_en": "St Zdislava of Lemberk is granted to the national calendar of Poland on 30 May as an optional memorial.",
     "excerpt": "Polonia: 30 maii, Sanctae Zdislavae de Lambert memoria ad libitum (24 oct. 2002, Prot. 1119/02/L);",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -98713,7 +98713,7 @@
     "summary_en": "For Poland the celebration of the solemnity of the Ascension of the Lord is assigned to the following Sunday, the Seventh Sunday of Easter (first act under this protocol; the removal of three holy days of obligation is the second).",
     "excerpt": "Polonia: conceditur ut celebratio Sollemnitatis Ascensionis Domini assignetur sequenti Dominicae VII Paschae",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -98750,7 +98750,7 @@
     "summary_en": "For Poland the solemnities of St Joseph, Spouse of the Blessed Virgin Mary (19 March), of Saints Peter and Paul, Apostles (29 June) and of the Immaculate Conception of the Blessed Virgin Mary (8 December) are no longer to be observed as holy days of obligation (precept change; second act under the same protocol as the transfer of the Ascension).",
     "excerpt": "et celebrationes Sollemnitatum Sancti Ioseph, Sponsi B. Mariae Virginis (19 martii), Sancti Petri et Pauli, Apostolorum (29 iunii) et Conceptionis Immaculatae B. Mariae Virginis (8 decembris) non sint deinceps de praecepto servandae (4 mar. 2003, Prot. 1784/01/L).",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -101431,7 +101431,7 @@
     "summary_en": "Two celebrations are granted to the national calendar of Poland: St Faustina Kowalska, virgin, on 5 October as a memorial, and Blessed Mary of the Lord Jesus the Good Shepherd (Frances Siedliska), religious, on 25 November as an optional memorial (one protocol, two celebrations).",
     "excerpt": "Polonia: 5 octobris, Sanctae Faustinae Kowalska, virginis, memoria;\n– 25 novembris, Beatae Mariae a Domino Iesu Bono Pastore (Franciscae Siedliska), religiosae, memoria ad libitum (18 nov. 2003, Prot. 1615/03/L).",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -105541,7 +105541,7 @@
     "summary_en": "For Poland the celebration of St Joseph Sebastian Pelczar, bishop, is to be kept with the rank of memorial (no date printed).",
     "excerpt": "Polonia: Conceditur ut celebratio Sancti Iosephi Sebastiani Pelczar, episcopi, gradu memoriae peragatur (25 feb. 2005, Prot. 68/05/L);",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -105584,7 +105584,7 @@
     "summary_en": "Blessed Jan Beyzym, priest, is granted to the national calendar of Poland on 12 October as an optional memorial.",
     "excerpt": "12 octobris, Beati Ioannis Beyzym, presbyteri, memoria ad libitum (28 feb. 2005, Prot. 213/05/L);",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -115741,7 +115741,7 @@
     "summary_en": "St Zygmunt Gorazdowski, priest, is granted to the national calendar of Poland on 26 June as an optional memorial.",
     "excerpt": "Poloniae: [...] 26 iunii, Sancti Sigismundi Gorazdowski, presbyteri, memoria ad libitum (29 maii 2008, Prot. 15/08/L).",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -115801,7 +115801,7 @@
     "summary_en": "St Józef Bilczewski, bishop, is granted to the national calendar of Poland on 23 October as an optional memorial.",
     "excerpt": "Poloniae: 23 octobris, Sancti Iosephi Bilczewski, episcopi, memoria ad libitum (20 iun. 2008, Prot. 16/08/L);",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -121485,7 +121485,7 @@
     "summary_en": "St Zygmunt Szczęsny Feliński, bishop, is granted to the national calendar of Poland on 17 September as an optional memorial (the page prints 'Feli ski' with the 'ń' glyph missing).",
     "excerpt": "Poloniae: 17 septembris, Sancti Sigismundi Felicis Feli ski, episcopi, memoria ad libitum (11 nov. 2010; Prot. 795/10/L).",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -122435,7 +122435,7 @@
     "summary_en": "By the same decree on the liturgical cult of Blessed John Paul II, pope, his celebration is inscribed on 22 October as a memorial in the proper calendar of all the dioceses of Poland (the Polish national calendar is separately granted the memorial under Prot. 300/11/L, see N2011-300-11-L).",
     "excerpt": "Disponitur, insuper, ut celebratio Beati Ioannis Pauli II, papae, in Calendario proprio Dioecesis Romanae seu Almae Urbis atque omnium Dioecesium Poloniae die 22 octobris gradu memoriae quotannis peragenda inscribatur.",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -122575,7 +122575,7 @@
     "summary_en": "Blessed John Paul II, pope, is granted to the national calendar of Poland on 22 October as a memorial (cf. the decree Prot. N. 119/11/L, N2011-119-11-L-2).",
     "excerpt": "Poloniae: 22 octobris, Beati Ioannis Pauli II, papae, memoria (11 apr. 2011; Prot. 300/11/L).",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -130165,7 +130165,7 @@
     "summary_en": "For the Episcopal Conference of Poland the feast of Our Lord Jesus Christ, Eternal High Priest, is granted on the Thursday after Pentecost.",
     "excerpt": "Poloniae: Feria V post Pentecosten, Domini Nostri Iesu Christi, Summi et Aeterni Sacerdotis, festum (13 feb. 2013; Prot. 45/13/L).",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -130466,7 +130466,7 @@
     "summary_en": "For the Episcopal Conference of Poland it is granted that on 8 December, when it coincides with the Second Sunday of Advent, the proper liturgical texts of the Immaculate Conception may be used in Masses with the people, by a decree issued by the Conference each year concerned (Decreta varia); the protocol is printed \"39/123/L\", probably a misprint for 39/13/L.",
     "excerpt": "Poloniae: Conceditur ut die 8 decembris, concurrente Dominica II Adventus, in Missis cum populo textus liturgici proprii de Immaculata Conceptione Beatae Mariae Virginis adhiberi possint, per decretum a Conferentia Episcoporum singulis annis proditum (9 apr. 2013; Prot. 39/123/L).",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -136206,7 +136206,7 @@
     "summary_en": "One-year ruling for 2015: the solemnity of the Blessed Virgin Mary Queen of Poland is transferred from 3 May to 2 May, and on 3 May (Fifth Sunday of Easter) one Mass of the same solemnity may be celebrated in parish churches.",
     "excerpt": "Poloniae: Concessio translationis, anno 2015, sollemnitatis Beatae Mariae Virginis, Reginae Poloniae, a die 3 maii ad diem 2 maii; necnon concessio celebrandi die 3 maii, concurrente V Dominica Paschae, in ecclesiis paroecialibus unam Missam in honorem eiusdem Beatae Mariae Virginis, Reginae Poloniae (6 nov. 2014; Prot. 368/14).",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -141597,7 +141597,7 @@
     "summary_en": "For the Episcopal Conference of France the optional memorial of the Blessed Virgin Mary under the title of La Salette is granted on 19 September.",
     "excerpt": "Galliae: 19 septembris, beatae Mariae Virginis sub titulo v.d. de La Salette, memoria ad libitum (18 mar. 2016; Prot. 66/16).",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -144862,7 +144862,7 @@
     "summary_en": "For the Episcopal Conference of Poland variations in the Calendar of the dioceses of Poland are approved.",
     "excerpt": "Poloniae: variationes in Calendario dioecesium Poloniae (14 mar. 2017; Prot. 510/16).",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -151830,7 +151830,7 @@
     "summary_en": "One-year ruling for the year 2020: for Poland the solemnity of the Blessed Virgin Mary, Queen of Poland, customarily celebrated on 3 May, is celebrated on 2 May in the coming year 2020.",
     "excerpt": "Poloniae: Concessio ut sollemnitas Beatae Mariae Virginis, Reginae Poloniae, ex consuetudine die 3 maii celebrata, venturo anno, scilicet 2020, die 2 maii celebretur (3 iul. 2019; Prot. 211/19).",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -153641,7 +153641,7 @@
     "summary_en": "For the Episcopal Conference of Poland the optional memorial of Saint Paul VI, pope, already inscribed in the General Roman Calendar on 29 May, is transferred to 27 May.",
     "excerpt": "Poloniae: translatio memoriae ad libitum sancti Pauli VI, papae, iam inscriptae in Calendario Romano Generali, a die 29 ad diem 27 maii (27 feb. 2020; Prot. 118/20).",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
@@ -158550,7 +158550,7 @@
     "summary_en": "For Poland Blessed Stefan Wyszyński, bishop, is inscribed in the proper calendar on 28 May as an optional memorial.",
     "excerpt": "Poloniae: 28 maii, beati Stephani Wyszyński, episcopi, in Calendario proprio, memoria ad libitum (2 dec. 2021; Prot. 619/21).",
     "api": {
-      "calendar_implemented": false,
+      "calendar_implemented": true,
       "status": "recorded",
       "applied_in": null
     },
