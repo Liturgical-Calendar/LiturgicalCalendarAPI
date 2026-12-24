@@ -16,6 +16,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * the feast of the Eternal High Priest on p. 180.
  *
  * The Ascension and the Assumption are on a Sunday by the indult of 12 November 2015 (Prot. 291/15, Notitiae 2015 p. 334).
+ * Bl Benedict Daswa was granted as an optional memorial on 3 December 2015 (Prot. 681/15, Notitiae 2015 p. 334).
+ * 15 August replaced 1 January as a holy day of obligation on 22 September 2006 (Prot. 275/06/L, Notitiae 2007 p. 40).
  */
 final class CalendarNationSouthAfricaTest extends AbstractHandlerTestCase
 {
@@ -208,15 +210,61 @@ final class CalendarNationSouthAfricaTest extends AbstractHandlerTestCase
         self::assertArrayNotHasKey('JesusChristEternalHighPriest', $this->eventsOf(2012));
     }
 
-    public function testChristmasIsTheOnlyHolyDayBesidesSundays(): void
+    public function testBenedictDaswaIsNotCelebratedBeforeTheGrantOf2015(): void
     {
-        $events = $this->eventsOf(2027);
-        $days   = [];
-        foreach ($events as $key => $event) {
+        self::assertArrayNotHasKey('BlBenedictDaswa', $this->eventsOf(2015));
+    }
+
+    /**
+     * @return array<string,array{int,LitGrade}>
+     */
+    public static function benedictDaswa(): array
+    {
+        return [
+            'the first year after the grant of 3 December 2015' => [2016, LitGrade::MEMORIAL_OPT],
+            'the first year as a memorial'                      => [2017, LitGrade::MEMORIAL],
+        ];
+    }
+
+    #[DataProvider('benedictDaswa')]
+    public function testBenedictDaswaIsAnOptionalMemorialAndThenAMemorial(int $year, LitGrade $grade): void
+    {
+        $events = $this->eventsOf($year);
+        self::assertArrayHasKey('BlBenedictDaswa', $events);
+        self::assertSame("{$year}-02-01", self::dateOf($events['BlBenedictDaswa']));
+        self::assertSame($grade->value, $events['BlBenedictDaswa']['grade']);
+        self::assertSame('Blessed Benedict Daswa, Martyr', $events['BlBenedictDaswa']['name'] ?? null);
+    }
+
+    /**
+     * The holy days of obligation that are not on a Sunday, by liturgical year: Christmas is the one of the civil year before.
+     *
+     * @return array<string,array{int,string[]}>
+     */
+    public static function holyDaysOnWeekdays(): array
+    {
+        return [
+            'before the grant of 22 September 2006'          => [2003, ['Christmas', 'MaryMotherOfGod']],
+            '15 August 2006, five weeks before the grant'    => [2006, []],
+            'the first liturgical year after the grant'      => [2007, ['Christmas', 'Assumption']],
+            'the last year with the Assumption on 15 August' => [2015, ['Christmas', 'Assumption']],
+            'the first year with the Assumption on a Sunday' => [2016, ['Christmas']],
+            'the Ordo, p. 34'                                => [2027, ['Christmas']],
+        ];
+    }
+
+    /**
+     * @param string[] $expected
+     */
+    #[DataProvider('holyDaysOnWeekdays')]
+    public function testHolyDaysOfObligationBesidesSundays(int $year, array $expected): void
+    {
+        $days = [];
+        foreach ($this->eventsOf($year) as $key => $event) {
             if (( $event['holy_day_of_obligation'] ?? false ) === true && ( new \DateTimeImmutable(self::dateOf($event)) )->format('N') !== '7') {
                 $days[] = $key;
             }
         }
-        self::assertSame(['Christmas'], array_values(array_filter($days, static fn (string $key): bool => !str_ends_with($key, '_vigil'))));
+        self::assertSame($expected, array_values(array_filter($days, static fn (string $key): bool => !str_ends_with($key, '_vigil'))));
     }
 }

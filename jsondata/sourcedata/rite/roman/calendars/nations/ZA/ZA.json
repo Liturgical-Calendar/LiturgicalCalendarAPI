@@ -32,6 +32,21 @@
             "liturgical_event": {
                 "event_key": "BlBenedictDaswa",
                 "color": [ "red" ],
+                "grade": 2,
+                "day": 1,
+                "month": 2,
+                "common": [ "Martyrs:For One Martyr" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2016,
+                "until_year": 2017
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlBenedictDaswa",
+                "color": [ "red" ],
                 "grade": 3,
                 "day": 1,
                 "month": 2,
@@ -346,7 +361,17 @@
         {
             "until_year": 2016,
             "ascension": "THURSDAY",
-            "assumption": "FIXED_DATE"
+            "assumption": "FIXED_DATE",
+            "holydays_of_obligation": {
+                "Assumption": true
+            }
+        },
+        {
+            "until_year": 2007,
+            "holydays_of_obligation": {
+                "MaryMotherOfGod": true,
+                "Assumption": false
+            }
         }
     ],
     "metadata": {
