@@ -85,6 +85,11 @@ class RenderTest(unittest.TestCase):
                 self.assertNotIn("update the register and re-render", text)
                 self.assertIn("notitiae-review.json", text)
 
+    def test_the_wiki_note_has_the_register_corrected_before_the_merge_checks_it(self):
+        from notitiae import wiki
+        note = wiki.GENERATED_NOTE
+        self.assertLess(note.index("in the register"), note.index("notitiae.merge"))
+
     def test_the_intro_sends_decisions_to_the_review_file_not_the_register(self):
         from notitiae.issues import IMPL_INTRO
         self.assertIn("docs/decrees/notitiae-review.json", IMPL_INTRO)
