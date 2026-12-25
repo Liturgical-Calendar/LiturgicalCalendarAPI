@@ -72,7 +72,10 @@ Three things a future merge must repeat or keep in mind:
   the fragments, so a fragment re-transcribed after a merge does not replace the entry it produced the
   first time — the earlier version wins and the new one is folded into its `also_in`. To re-import a
   volume, delete its entries from the register (or the whole register) first, and remove the fragments
-  once they are folded so they are not merged again.
+  once they are folded so they are not merged again. Before deleting a volume's entries, note which of them
+  have a decision in `notitiae-review.json`: if the re-import gives an act a new id, move its decision to the
+  new id, or the merge stops on the old one. If a re-import is interrupted, `git checkout` the register and
+  the review file and start again.
 - **`calendar_implemented` is stored.** `merge.py` recomputes the flag from the calendars present under
   `jsondata/sourcedata/rite/roman/calendars/`; `issues.py` only reads the stored value. After adding a
   calendar, run `python3 -m notitiae.merge` and then `python3 -m notitiae.issues`, or the new calendar's
@@ -80,5 +83,6 @@ Three things a future merge must repeat or keep in mind:
 - **Review decisions are an input too.** `docs/decrees/notitiae-review.json` maps an act id to its decision:
   `{"status": "applied", "applied_in": "<path>", "note": "…"}` or `{"status": "not_applicable", "note": "<reason>"}`.
   `merge.py` applies it after folding, refuses an id the register does not hold, and requires `applied_in` for
-  `applied` and `note` for `not_applicable`. It is the only source of a status: an act with no decision is `recorded`.
+  `applied` and `note` for `not_applicable`. It is the only source of a status: an act with no decision is `recorded`. The file must exist; write `{}`
+  to it to reset every decision.
   Change a decision there, never in the register, then run the merge.

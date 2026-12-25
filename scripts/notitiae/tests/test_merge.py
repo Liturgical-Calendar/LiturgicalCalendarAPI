@@ -1,3 +1,4 @@
+from pathlib import Path
 import unittest
 
 from notitiae.merge import is_implemented, merge, normalise_id
@@ -125,6 +126,24 @@ class NormaliseIdTest(unittest.TestCase):
         e["id"] = once
         self.assertEqual(once, normalise_id(e))
 
+
+
+class LoadReviewTest(unittest.TestCase):
+    def test_a_missing_review_file_is_an_error_not_an_empty_review(self):
+        import tempfile
+        from notitiae.merge import load_review
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(SystemExit) as ctx:
+                load_review(Path(d) / "notitiae-review.json")
+        self.assertIn("notitiae-review.json", str(ctx.exception))
+
+    def test_an_empty_review_file_is_an_intended_reset(self):
+        import tempfile
+        from notitiae.merge import load_review
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "notitiae-review.json"
+            f.write_text("{}\n", encoding="utf-8")
+            self.assertEqual({}, load_review(f))
 
 if __name__ == "__main__":
     unittest.main()

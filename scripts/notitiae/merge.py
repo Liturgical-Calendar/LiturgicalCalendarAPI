@@ -142,9 +142,17 @@ def _cite(kept: dict, source: dict) -> None:
     kept.setdefault("also_in", []).append(source)
 
 
+def load_review(path: Path = REVIEW) -> dict:
+    """The review decisions. A missing file is an error, never an empty review: rebuilding without it would
+    turn every decided act back to `recorded`. To reset every decision on purpose, write `{}` to the file."""
+    if not path.exists():
+        raise SystemExit(f"{path} is missing; restore it (or write {{}} to it to reset every decision) and run the merge again")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def main() -> None:
     existing = json.loads(REGISTER.read_text(encoding="utf-8")) if REGISTER.exists() else []
-    review = json.loads(REVIEW.read_text(encoding="utf-8")) if REVIEW.exists() else {}
+    review = load_review()
     fragments = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(FRAGMENTS.glob("*.json"))] if FRAGMENTS.exists() else []
     out = merge([existing, *fragments], implemented_calendars(), review)
     REGISTER.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
