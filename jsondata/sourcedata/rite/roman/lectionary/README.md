@@ -418,6 +418,11 @@ What `it` does not change although the two books look different:
 - **Celebrations the 1981 OLM does not have**, such as the Holy Name of Mary, and memorials it only refers to a Common: `it`
   keeps the CEI book's choice, as `en` and `hr` do.
 - **Shorter forms** the OLM allows in some memorials' readings are not recorded.
+- **Memorials the CEI book refers to a Common** name the page of each reading they choose there. The Commons print each
+  gospel with its own acclamation, right before it, so such a memorial takes the acclamation printed with its gospel
+  (St Rita: Lc 6, 27-38, p. 1064, with Gv 13, 34). That acclamation is the CEI book's choice, so it goes in `it_IT`:
+  `it` keeps the OLM's acclamations, and the OLM has none for these memorials (`LectionaryOlmAcclamationsTest`).
+  `LectionaryItalianCommonAcclamationsTest` pins them.
 
 `LectionaryItalianCitationFormTest` pins the written form of every citation in both files, and
 `LectionaryItalianOverridesTest` pins an example of each kind of difference.
