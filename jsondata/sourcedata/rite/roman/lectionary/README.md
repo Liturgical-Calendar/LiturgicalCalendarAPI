@@ -388,7 +388,7 @@ data violation, if any of them is relaxed.
 ## Italian: the OLM in `it`, the CEI lectionaries in `it_IT`
 
 Plain `it` follows the *Ordo lectionum Missae* (editio typica altera, 1981), the book every conference's lectionary
-translates. `overrides/it_IT.json` holds the 295 citations that the printed CEI lectionaries give differently, so Italy and
+translates. `overrides/it_IT.json` holds the citations that the printed CEI lectionaries give differently, so Italy and
 its dioceses read exactly what the CEI books print (#1126).
 
 | section                        | printed CEI book                                                 |
