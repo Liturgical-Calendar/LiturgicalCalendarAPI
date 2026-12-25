@@ -623,15 +623,7 @@ final class RegionalDataHandlerTest extends AbstractHandlerTestCase
     }
 
     /**
-     * A successful PATCH on an existing national calendar must report the
-     * update with the nation's English name alongside the ISO code — the same
-     * format createNationalCalendar uses.
-     *
-     * Creates MT via PUT first (no OpenFGA env forced, so no outbox/DB needed),
-     * then updates it via PATCH, both inside the shadow root.
-     */
-    /**
-     * A patron row must say why it exists (#1256): the payload is refused with a 422 whose cause names `reason`.
+     * A patron row must say why it exists (#1256): the payload is refused with a 422 whose response body names `reason`.
      */
     public function testAPatronRowWithoutAReasonIsUnprocessable(): void
     {
@@ -645,12 +637,23 @@ final class RegionalDataHandlerTest extends AbstractHandlerTestCase
                 ->handle($this->requestFor('PUT', '/data/nation/MT', [], $payload));
             self::fail('A patron row without a reason was accepted');
         } catch (UnprocessableContentException $e) {
-            $previous = $e->getPrevious();
-            self::assertNotNull($previous);
-            self::assertStringContainsString('reason', $previous->getMessage());
+            // toArray() is the response body the error middleware sends to the client.
+            $body = $e->toArray();
+            self::assertSame(422, $body['status']);
+            self::assertStringStartsWith('Schema validation error: National Calendar not created / updated', $body['detail']);
+            self::assertStringContainsString('Required property missing: reason', $body['detail']);
+            self::assertStringNotContainsString(Router::$apiFilePath, $body['detail']);
         }
     }
 
+    /**
+     * A successful PATCH on an existing national calendar must report the
+     * update with the nation's English name alongside the ISO code — the same
+     * format createNationalCalendar uses.
+     *
+     * Creates MT via PUT first (no OpenFGA env forced, so no outbox/DB needed),
+     * then updates it via PATCH, both inside the shadow root.
+     */
     public function testUpdateNationalCalendarSucceeds(): void
     {
         $this->requireMtNationAbsent();
