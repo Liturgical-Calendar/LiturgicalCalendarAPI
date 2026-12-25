@@ -23,7 +23,8 @@ LINT_HEADER = "<!-- markdownlint-disable MD013 MD026 -->"
 GENERATED_NOTE = (
     "*This page is generated from the register of acts, "
     "[`docs/decrees/notitiae-register.json`](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/blob/development/docs/decrees/notitiae-register.json), "
-    "by `python3 -m notitiae.wiki`. Do not edit it here: change the register and render it again.*"
+    "by `python3 -m notitiae.wiki`. Do not edit it here: record a decision in `docs/decrees/notitiae-review.json` and "
+    "apply it with `python3 -m notitiae.merge`, correct anything else in the register, then render it again.*"
 )
 MAIN_INTRO = (
     "Every decree, concession and *responsum ad dubium* of the Dicastery for Divine Worship, and of the Congregations "

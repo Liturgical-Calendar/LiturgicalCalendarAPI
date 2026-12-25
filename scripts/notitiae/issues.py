@@ -56,7 +56,8 @@ NOTIMPL_INTRO = (
 )
 
 CHECKLIST_FOOTER_NOTE = (
-    "Do not edit checkboxes by hand — update the register and re-render with `python3 -m notitiae.issues`."
+    "Do not edit checkboxes by hand: record the decision in `docs/decrees/notitiae-review.json`, apply it with "
+    "`python3 -m notitiae.merge`, then re-render with `python3 -m notitiae.issues`."
 )
 
 

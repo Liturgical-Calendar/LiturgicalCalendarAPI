@@ -71,6 +71,20 @@ class RenderTest(unittest.TestCase):
         e["api"].pop("note")
         self.assertNotIn("not applicable", compact_checkbox_line(e))
 
+    def test_every_instruction_sends_decisions_to_the_review_file(self):
+        from pathlib import Path
+        from notitiae import issues, wiki
+        root = Path(__file__).resolve().parents[3]
+        texts = {
+            "issues.py checklist header": issues.CHECKLIST_FOOTER_NOTE,
+            "wiki.py generated note": wiki.GENERATED_NOTE,
+            "docs/decrees/README.md": (root / "docs/decrees/README.md").read_text(encoding="utf-8"),
+        }
+        for name, text in texts.items():
+            with self.subTest(name):
+                self.assertNotIn("update the register and re-render", text)
+                self.assertIn("notitiae-review.json", text)
+
     def test_the_intro_sends_decisions_to_the_review_file_not_the_register(self):
         from notitiae.issues import IMPL_INTRO
         self.assertIn("docs/decrees/notitiae-review.json", IMPL_INTRO)
