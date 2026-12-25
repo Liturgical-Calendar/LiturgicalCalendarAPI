@@ -44,6 +44,9 @@ final class LitCalItemCreateNewMetadataTest extends TestCase
             'javascript' => ['javascript:alert(1)'],
             'data'       => ['data:text/html,x'],
             'http'       => ['http://example.test/doc.html'],
+            'no host'    => ['https://'],
+            'a space'    => ['https:// '],
+            'a query'    => ['https://?x'],
         ];
     }
 

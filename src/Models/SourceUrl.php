@@ -11,7 +11,7 @@ namespace LiturgicalCalendar\Api\Models;
 final class SourceUrl
 {
     /**
-     * Sanitizes a URL, refuses any scheme but https, and escapes it for HTML.
+     * Sanitizes a URL, refuses any scheme but https and a URL with no host, and escapes it for HTML.
      *
      * @param string $url The URL the row gives.
      * @param string $field The name of the field, for the error message.
@@ -25,6 +25,10 @@ final class SourceUrl
         }
         if (false === str_starts_with(strtolower($sanitized), 'https://')) {
             throw new \ValueError("`metadata.$field` parameter must be an absolute https:// URL");
+        }
+        $host = parse_url($sanitized, PHP_URL_HOST);
+        if (!is_string($host) || $host === '') {
+            throw new \ValueError("`metadata.$field` parameter must name a host");
         }
         return htmlspecialchars($sanitized, ENT_QUOTES);
     }
