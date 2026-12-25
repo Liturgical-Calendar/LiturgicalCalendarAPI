@@ -54,6 +54,47 @@ class RenderTest(unittest.TestCase):
         self.assertIn("- [x] `N1976-1-76`", out.notimpl_checklist)
         self.assertIn("- [ ] `N1976-2-76`", out.notimpl_checklist)
 
+    def test_a_not_applicable_act_is_closed_and_says_why(self):
+        e = entry("N1966-1-66", "SCR 1/66", "1966-05-13")
+        e["api"].update(calendar_implemented=True, status="not_applicable", note="before 1970")
+        out = render([e])
+        row = next(r for r in out.impl_checklist.splitlines() if "N1966-1-66" in r)
+        self.assertTrue(row.startswith("- [x] `N1966-1-66`"))
+        self.assertIn(" — not applicable: before 1970", row)
+
+    def test_the_compact_checklist_labels_a_not_applicable_act(self):
+        from notitiae.issues import compact_checkbox_line
+        e = entry("N1966-1-66", "SCR 1/66", "1966-05-13")
+        e["api"].update(calendar_implemented=True, status="not_applicable", note="before 1970")
+        self.assertTrue(compact_checkbox_line(e).endswith(" · not applicable"))
+        e["api"].update(status="applied", applied_in="a.json")
+        e["api"].pop("note")
+        self.assertNotIn("not applicable", compact_checkbox_line(e))
+
+    def test_every_instruction_sends_decisions_to_the_review_file(self):
+        from pathlib import Path
+        from notitiae import issues, wiki
+        root = Path(__file__).resolve().parents[3]
+        texts = {
+            "issues.py checklist header": issues.CHECKLIST_FOOTER_NOTE,
+            "wiki.py generated note": wiki.GENERATED_NOTE,
+            "docs/decrees/README.md": (root / "docs/decrees/README.md").read_text(encoding="utf-8"),
+        }
+        for name, text in texts.items():
+            with self.subTest(name):
+                self.assertNotIn("update the register and re-render", text)
+                self.assertIn("notitiae-review.json", text)
+
+    def test_the_wiki_note_has_the_register_corrected_before_the_merge_checks_it(self):
+        from notitiae import wiki
+        note = wiki.GENERATED_NOTE
+        self.assertLess(note.index("in the register"), note.index("notitiae.merge"))
+
+    def test_the_intro_sends_decisions_to_the_review_file_not_the_register(self):
+        from notitiae.issues import IMPL_INTRO
+        self.assertIn("docs/decrees/notitiae-review.json", IMPL_INTRO)
+        self.assertNotIn("to `applied` in the register", IMPL_INTRO)
+
     def test_implemented_table_counts(self):
         a = entry("N1976-1-76", "CD 1/76", "1976-01-01", level="general", nation=None)
         a["api"].update(calendar_implemented=True, status="applied")

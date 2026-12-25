@@ -23,7 +23,10 @@ LINT_HEADER = "<!-- markdownlint-disable MD013 MD026 -->"
 GENERATED_NOTE = (
     "*This page is generated from the register of acts, "
     "[`docs/decrees/notitiae-register.json`](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/blob/development/docs/decrees/notitiae-register.json), "
-    "by `python3 -m notitiae.wiki`. Do not edit it here: change the register and render it again.*"
+    "by `python3 -m notitiae.wiki`. Do not edit it here: correct an act or its calendar in the register, record or "
+    "re-read its decision in `docs/decrees/notitiae-review.json` (the merge does not check a status or note against "
+    "the act), then run `python3 -m notitiae.merge`, which checks that each decision's calendar and opening quote "
+    "still match the register, and render it again.*"
 )
 MAIN_INTRO = (
     "Every decree, concession and *responsum ad dubium* of the Dicastery for Divine Worship, and of the Congregations "
@@ -38,13 +41,16 @@ DIOCESE_NOTE = (
 LEGEND = (
     "- ✅ the API follows the act\n"
     "- ⬜ the API has the calendar the act concerns, but the act is still to be considered\n"
-    "- ➖ the calendar the act concerns is not in the API yet"
+    "- ➖ the calendar the act concerns is not in the API yet\n"
+    "- ⚪ the act cannot be followed by a calendar API; the line says why"
 )
 
 
 def mark(e: dict) -> str:
     if e["api"]["status"] == "applied":
         return "✅"
+    if e["api"]["status"] == "not_applicable":
+        return "⚪"
     return "⬜" if e["api"]["calendar_implemented"] else "➖"
 
 
@@ -55,8 +61,13 @@ def line(e: dict) -> str:
         f"- {mark(e)} {e['date'] or '????-??-??'} · {e['protocol'] or 'no protocol'} · {e['summary_en']} "
         f"([Notitiae {s['year']} p. {page}]({s['url']}#page={s['pdf_pages'][0]}))"
     )
-    if e["api"]["applied_in"]:
-        text += f" — followed in {e['api']['applied_in']}"
+    api = e["api"]
+    if api["status"] == "not_applicable":
+        text += f" — not applicable: {api['note']}"
+    elif api["applied_in"]:
+        text += f" — followed in {api['applied_in']}"
+        if api.get("note"):
+            text += f" ({api['note']})"
     if e["needs_review"]:
         text += " ⚠ summary not yet checked against the source"
     return text
@@ -190,7 +201,10 @@ def _main_page_markdown(
     entries: list[dict], in_api: list[dict], index: list[str], diocese_names: dict[str, str], country_names: dict[str, str]
 ) -> str:
     counts = Counter(mark(e) for e in entries)
-    totals = f"Followed: {counts['✅']} · still to consider: {counts['⬜']} · calendar not in the API yet: {counts['➖']}."
+    totals = (
+        f"Followed: {counts['✅']} · still to consider: {counts['⬜']} · calendar not in the API yet: {counts['➖']} · "
+        f"not applicable: {counts['⚪']}."
+    )
     groups: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for e in in_api:
         groups[_main_heading(e, diocese_names, country_names)].append(e)
