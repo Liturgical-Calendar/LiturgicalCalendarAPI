@@ -38,8 +38,9 @@
     "excerpt": "Eadem insuper Sacra Rituum Congregatio, firmo manente S. Benedicti Abbatis festo gradu III classis die 21 mensis martii, servatis rubricis, recolendo, indulget ut, quotannis die 11 mensis iulii, in omnibus et singulis Europae ecclesiis et oratoriis, Missa de praefato patrocinio S. Benedicti celebrari possit tamquam votiva II classis.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "not_applicable",
+      "applied_in": null,
+      "note": "a 1965 grant of a votive Mass under the 1960 rubrics, replaced by the 1969 calendar before the API's first year, 1970"
     },
     "needs_review": false
   },
@@ -75,8 +76,9 @@
     "excerpt": "... velit in relativo Rescripto mentionem facere de adhibendis, talibus in casibus, de mandato Sacrae huius Congregationis, textibus liturgicis sive dominicae sive festi sequentis, atque de non omittendis homilia et oratione fidelium, ad mentem Instructionis S. R. C. diei 26 septembris 1964, nn. 53-56.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "src/Handlers/CalendarHandler.php",
+      "note": "the vigil Mass of a Sunday or solemnity uses the texts of the following day"
     },
     "needs_review": true
   },
@@ -118,8 +120,9 @@
     "excerpt": "Sanctissimus porro Dominus noster Paulus Papa VI, referente infrascripto S. R. C. Cardinali Praefecto, in Audientia die 9 maii anni huius eidem concessa, relatis precibus benigne annuit statuitque ut proximo anno 1967 Officium et Missa de S. Ioseph, Sponso B. M. V., Conf. et Ecclesiae universae Patrono, celebrentur die 18 martii: servatis de cetero rubricis.\nEx Secretaria S. Rituum Congregationis, die 13 maii 1966.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "not_applicable",
+      "applied_in": null,
+      "note": "a ruling for 1967, before the API's first year, 1970"
     },
     "needs_review": true
   },
@@ -155,8 +158,9 @@
     "excerpt": "Cum Dominica IV Adventus, hoc anno 1967, incidat in Vigiliam Nativitatis D. N. I. C., Missa dicitur de Vigilia. Ubi vero ex apostolico indulto horis post-meridianis Sabbati diei 23 decembris 1967 celebratur Missa ad satisfaciendum praeceptum pro dominica sequenti, Sacra Rituum Congregatio declarat Missam vespertinam, in praedicto Sabbato, dicendam esse, non de Vigilia Nativitatis, sed de Dominica IV Adventus.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "not_applicable",
+      "applied_in": null,
+      "note": "a ruling for 1967, before the API's first year, 1970"
     },
     "needs_review": true
   },
@@ -192,8 +196,9 @@
     "excerpt": "haec Sacra Congregatio Rituum declarat, in locis ubi supradicta festa iam non sunt de praecepto, adveniente anno 1969 servandum esse Calendarium quod sequitur: Die 5 ianuarii, Dominica: IN EPIPHANIA DOMINI, I cl. Die 6 ianuarii, feria II: SS. Nominis Iesu, II cl. [...] Die 18 maii, Dominica: IN ASCENSIONE DOMINI, I cl. [...] Die 8 iunii, Dominica: SS.MI CORPORIS CHRISTI, I cl.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "not_applicable",
+      "applied_in": null,
+      "note": "a ruling for 1969, before the API's first year, 1970"
     },
     "needs_review": true
   },
@@ -229,8 +234,9 @@
     "excerpt": "Huiusmodi ergo causis diligentissime coram Domino perpensis, novum Calendarium Romanum generale a Consilio ad exsequendam Constitutionem de Sacra Liturgia compositum, itemque normas universales ad ordinationem anni liturgici spectantes, Apostolica Nostra auctoritate approbamus, ut a die I mensis Ianuarii proximi anni MCMLXX vigere incipiant",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_1970/propriumdesanctis_1970.json",
+      "note": "from 1970, with the Proper of Time and the engine"
     },
     "needs_review": false
   },
@@ -266,8 +272,9 @@
     "excerpt": "Anni liturgici ordinatione atque generali Calendario Romano a Summo Pontifice PAULO PP. VI approbatis, per Litteras Apostolicas Mysterii paschalis celebrationem die 14 februarii 1969 motu proprio datas, Sacra haec Congregatio, de speciali mandato eiusdem Summi Pontificis ea promulgat, statuens ut a die 1 ianuarii proximi anni 1970 vigere incipiant.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_1970/propriumdesanctis_1970.json",
+      "note": "from 1970, with the Proper of Time and the engine"
     },
     "needs_review": false
   },
@@ -340,8 +347,9 @@
     "excerpt": "Interim, pro anno 1970 et donec editio typica librorum liturgicorum completa sit, haec serventur: 1. Celebrationes, quae etiam in Calendario generali inscribuntur, eadem ratione, qua in eo recensentur, peragantur. 2. Celebrationes propriae usque adhuc in Calendariis particularibus inscriptae, retineantur, et recolantur eadem ratione ac celebrationes in Calendario generali retentae",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "not_applicable",
+      "applied_in": null,
+      "note": "an interim instruction on adapting particular calendars for 1970; it sets no celebration of its own"
     },
     "needs_review": true
   },
@@ -2067,8 +2075,9 @@
     "excerpt": "Cum autem praevideatur fore impossibile ut intra finem huius anni editiones Missalis Romani linguis vernaculis appareant, statuitur ut Calendarium generale necnon Calendaria particularia « ad interim » in usu retineantur etiam durante anno 1971.\nRomae, die 17 maii 1970.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "not_applicable",
+      "applied_in": null,
+      "note": "keeps the interim particular calendars in use during 1971; it sets no celebration of its own"
     },
     "needs_review": true
   },
@@ -2147,8 +2156,9 @@
     "excerpt": "INSTRUCTIO DE CALENDARIIS PARTICULARIBUS ATQUE OFFICIORUM ET MISSARUM PROPRIIS RECOGNOSCENDIS\n[...] Summus vero Pontifex PAULUS VI, die 23 iunii 1970, hanc Instructionem in omnibus et singulis approbare dignatus est, atque sanxit ut eam omnes ad quos spectavisset diligenter exsequerentur.\nRomae, ex Aedibus Sacrae Congregationis pro Cultu Divino, die 24 iunii 1970.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "not_applicable",
+      "applied_in": null,
+      "note": "an instruction on how to draw up or revise particular calendars; it sets no celebration of its own"
     },
     "needs_review": true
   },
@@ -2264,8 +2274,9 @@
     "excerpt": "Gallia, 29 sept. 1970 (Prot. n. 3106/70): confirmatur « ad interim » Calendarium nationale Galliae.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/FR/FR.json",
+      "note": "the proper calendar of France from 1971"
     },
     "needs_review": false
   },
@@ -3587,8 +3598,9 @@
     "excerpt": "Polonia, 7 iulii 1971 (Prot. n. 1181/71): conceditur ut celebratio Immaculati Cordis B.M.V. et celebratio B. Mariae de Monte Carmelo, quae uti « memoriae ad libitum » in universa Ecclesiae peraguntur, in Polonia fieri possint « memoriae obligatoriae ».",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "from 1972; the Immaculate Heart until 1996, when it became an obligatory memorial everywhere"
     },
     "needs_review": false
   },
@@ -4412,8 +4424,9 @@
     "excerpt": "Polonia, 25 nov. 1971 (Prot. n. 944/71): conceditur ut celebratio S. Vojtechi Adalberti et S. Stanislai Martyris in Calendario nationali uti sollemnitas inscribatur.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "solemnities from 1972"
     },
     "needs_review": false
   },
@@ -6368,8 +6381,9 @@
     "excerpt": "Roma, 28 oct. 1972 (Prot. n. 928/72): confirmatur Calendarium proprium.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/IT/romamo_it/Diocesi di Roma.json",
+      "note": "the proper calendar of Rome from 1973"
     },
     "needs_review": false,
     "also_in": [
@@ -11163,8 +11177,9 @@
     "excerpt": "Polonia, 16 oct. 1974 (Prot. n. 2141/74).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "the revised calendar of Poland from 1975"
     },
     "needs_review": false
   },
@@ -12781,8 +12796,9 @@
     "excerpt": "p. 544 « S. Catharinae Senensis, virginis et Ecclesiae doctoris ». Ita pro S. Teresia de Avila (p. 624).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#StCatherineSiena_Doctor",
+      "note": "from 1971; also StTeresaJesus_Doctor"
     },
     "needs_review": true,
     "also_in": [
@@ -20691,8 +20707,9 @@
     "excerpt": "In locis ubi sollemnitas Epiphaniae in dominicam est transferenda et haec die 7 vel 8 ianuarii incidit, ita ut festum Baptismatis Domini, eadem die occurrens, esset omittendum, idem festum Baptismatis Domini ad feriam II immediate sequentem transferatur.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "src/Handlers/CalendarHandler.php",
+      "note": "the engine applies it in every year, also before 1977"
     },
     "needs_review": false
   },
@@ -22402,8 +22419,9 @@
     "excerpt": "Hollandiae dioeceses, 13 sept. 1978 (Prot. CD 939/78): conceditur ut Calendarium proprium neerlandicum, a Sacra Congregatione pro Cultu Divino die 1° novembri 1974 confirmatum (Prot. n. 722/77), ita mutetur ut sollemnitas Omnium Sanctorum et Commemoratio omnium fidelium defunctorum quotannis diebus 1 et 2 novembris denuo celebrentur, iuxta Calendarium Romanum generale.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_1970/propriumdesanctis_1970.json",
+      "note": "the Netherlands keeps 1 and 2 November from the General Roman Calendar"
     },
     "needs_review": false
   },
@@ -23380,8 +23398,9 @@
     "excerpt": "Ruraemundensis, 18 aprilis 1979 (Prot. CD 464/79): conceditur ut celebratio Beati Arnoldi Janssen die 15 ianuarii, gradu memoriae, quotannis celebrari valeat.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/NL/roermo_nl/Roermond.json",
+      "note": "memorial on 15 January from 1979; as a saint from 2004"
     },
     "needs_review": false
   },
@@ -24480,8 +24499,9 @@
     "excerpt": "Poloniae dioeceses, 26 octobris 1979 (Prot. CD 1051/79): conceditur ut celebratio Beatae Hedvigis Reginae in Calendarium proprium dioecesium Poloniae inseri valeat, quotannis die 17 iulii gradu memoriae obligatoriae peragenda, textibus adhibitis Missae et Liturgiae Horarum pro archidioecesi Cracoviensi iam approbatis.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "17 July from 1980; from 2000 on 8 June"
     },
     "needs_review": false
   },
@@ -27576,8 +27596,9 @@
     "excerpt": "Itaque certa scientia ac matura deliberatione Nostra deque apostolicae potestatis plenitudine harum Litterarum vi perpetuumque in modum Sanctos Cyrillum et Methodium totius Europae apud Deum caelestes Compatronos constituimus ac declaramus, omnibus adiectis honoribus ac privilegiis Liturgicis, quae praecipuis locorum Patronis rite competunt.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/wider_regions/europe/europe.json",
+      "note": "from 1980"
     },
     "needs_review": false
   },
@@ -27717,8 +27738,9 @@
     "excerpt": "1. Celebratio Ss. Cyrilli, monachi, et Methodii, episcopi, a vertente anno 1981, peragenda erit gradu Festi. Namque Sancti Cyrillus et Methodius, uti Sanctus Benedictus, posthac Europae Patroni coluntur. [...] 2. Novus celebrationis gradus nullam secumfert variationem circa diem, quo ipsa celebratio peragitur, prout in Calendario Romano invenitur, nempe 14 februarii.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/wider_regions/europe/europe.json",
+      "note": "feast on 14 February; the data start in 1980, the letter says from 1981"
     },
     "needs_review": false
   },
@@ -32257,8 +32279,9 @@
     "excerpt": "Buscoducensis, 25 octobris 1982 (Prot. CD 908/82): conceditur ut celebratio liturgica Beati Petri Donders in Calendarium dioecesis inseri valeat quotannis die 14 ianuarii gradu memoriae obligatoriae peragenda.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/NL/sherto_nl/’s-Hertogenbosch.json",
+      "note": "memorial on 14 January; the calendar carries it from 1979"
     },
     "needs_review": false
   },
@@ -33713,8 +33736,9 @@
     "excerpt": "Consilium Episcoporum Americae Latinae (C.E.L.A.M.), 10 maii 1983 (Prot. CD 696/83): confirmatur electio Sancti Turibii de Mogrovejo, episcopi, Patroni apud Deum Episcoporum omnium Americae Latinae.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "not_applicable",
+      "applied_in": null,
+      "note": "names a patron of the bishops of Latin America, a body of persons; it sets no celebration, date or grade"
     },
     "needs_review": true
   },
@@ -34542,8 +34566,9 @@
     "excerpt": "Poloniae dioeceses, 17 octobris 1983 (Prot. CD 1589/83): conceditur ut in Calendarium dioecesium Poloniae inseri valeant celebrationes quae sequuntur:\n— Die 29 maii, B. Ursulae Ledóchowska, virginis, memoria obligatoria;\n— Die 17 iunii, B. Alberti Chmielowski, religiosi, memoria obligatoria;\n— Die 20 novembris, B. Raphaelis Kalinowski, presbyteri, memoria obligatoria.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "from 1984"
     },
     "needs_review": false
   },
@@ -35560,8 +35585,9 @@
     "excerpt": "Prot. CD 600/84. Romae, die 17 februarii 1984. … certiorem Te reddo Secretariam Status, litteris die 15 februarii 1984 datis (Prot. N. 120.136), in notitiam huius Dicasterii pertulisse deliberationem Summi Pontificis Ioannis Pauli II, statuentis Sanctam Teresiam de Avila, virginem et Ecclesiae doctorem, « in textibus liturgicis indicandam esse nomine ac titulo “Sancta Teresia a Iesu” ».",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_1970/i18n/la.json",
+      "note": "the name is used from 1970"
     },
     "needs_review": false
   },
@@ -42970,8 +42996,9 @@
     "excerpt": "Secondo quanto stabilito nel Decreto della Congregazione per i Vescovi, i Patroni delle diocesi precedenti diventano Patroni della nuova diocesi. [...] Le altre celebrazioni proprie continueranno ad aver luogo nei territori delle precedenti diocesi, con lo stesso grado che avevano nel rispettivo calendario particolare.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "not_applicable",
+      "applied_in": null,
+      "note": "general norms for the calendars of Italian dioceses united in 1986; they set no particular celebration"
     },
     "needs_review": true
   },
@@ -44555,8 +44582,9 @@
     "excerpt": "Canadiae dioeceses, 25 aprilis 1987 (Prot. 662/87): conceditur ut in dioecesibus Canadiae celebratio Sanctae Margaritae Bourgeoys quotannis die 12 ianuarii gradu memoriae obligatoriae peragi valeat.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/CA/CA.json",
+      "note": "memorial on 12 January; the data give it from 1983"
     },
     "needs_review": true
   },
@@ -48515,8 +48543,9 @@
     "excerpt": "Roterodamensis, 19 augusti 1988 (Prot. 998/88): conceditur ut celebratio Beati Ieronis, presbyteri et martyris, in Calendarium proprium dioecesis inseri valeat, quotannis die 17 augusti gradu memoriae ad libitum in dioecesi, gradu vero memoriae obligatoriae in ecclesia paroeciali loci v.d. « Noordwijk », ubi exuviae eiusdem Beati religiose asservantur, peragenda.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/NL/rotter_nl/Rotterdam.json",
+      "note": "optional memorial on 17 August; the calendar carries it from 1979; the Noordwijk memorial is not shown"
     },
     "needs_review": false
   },
@@ -50189,8 +50218,9 @@
     "excerpt": "Poloniae dioeceses, 28 decembris 1988 (Prot. 1280/88): conceditur ut in Calendarium dioecesium inseri valeant celebrationes quae sequuntur:\n— Die 27 ianuarii, B. Georgii Matulewicz, episcopi, memoria;\n— Die 14 iunii, B. Michaëlis Kozal, episcopi et martyris, memoria;\n— Die 9 augusti, B. Teresiae Benedictae a Cruce (Edith Stein), martyris, memoria;\n— Die 18 novembris, B. Carolinae Kózka, virginis et martyris, memoria.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "from 1989"
     },
     "needs_review": false
   },
@@ -51185,8 +51215,9 @@
     "excerpt": "Poloniae dioeceses, 16 martii 1989 (Prot. 355/89): conceditur ut celebratio Beati Honorati Kozminski, presbyteri, in calendarium proprium dioecesium Poloniae inseri valeat, quotannis die 13 octobris gradu memoriae peragenda.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "from 1989"
     },
     "needs_review": false
   },
@@ -54203,8 +54234,9 @@
     "excerpt": "« Propter suum peculiare momentum, dominica suam cedit celebrationem solummodo sollemnitatibus necnon festis Domini; dominicæ vero Adventus, Quadragesimæ et Paschæ super omnia festa Domini et super omnes sollemnitates præcedentiam habent. Sollemnitates autem in his dominicis occurrentes ad feriam secundam sequentem transferuntur, nisi agatur de occurrentia in Dominica in Palmis aut in Dominica Resurrectionis Domini ».\nEx ædibus Congregationis de Cultu Divino et Disciplina Sacramentorum, die 22 aprilis 1990, Dominica II Paschæ « in albis ».",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "src/Handlers/CalendarHandler.php",
+      "note": "the engine applies it in every year, also before 1990"
     },
     "needs_review": false
   },
@@ -54922,8 +54954,9 @@
     "excerpt": "Polonia: 25 novembris, Beatae Mariae a Domino Iesu Bono Pastore (Franciscae Siedliska), religiosae, memoria (22 iunii 1990, Prot. CD 212/90).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "memorial 1990-2003; optional memorial from 2004"
     },
     "needs_review": false
   },
@@ -56029,8 +56062,9 @@
     "excerpt": "Canada: 16 octobris, Sanctae Mariae Margaritae d'Youville, memoria (29 dec. 1990, Prot. CD 879/90).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/CA/CA.json",
+      "note": "from 1991"
     },
     "needs_review": false
   },
@@ -58525,8 +58559,9 @@
     "excerpt": "Polonia: conceditur ut in Calendarium proprium dioecesium Poloniae celebrationes quae sequuntur inseri valeant:\n– 19 ianuarii: B. Iosephi Sebastiani Pelczar, episcopi. In dioecesi Premislensi Latinorum: memoria. In aliis dioecesibus: memoria ad libitum.\n(5 februarii 1992, Prot. CD 5/92).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "national optional memorials from 1992-1993; the diocesan memorials are not in the API"
     },
     "needs_review": false
   },
@@ -67404,8 +67439,9 @@
     "excerpt": "Polonia: [...] Insuper conceditur ut in Calendarium proprium celebrationes quae sequuntur inseri valeant:\n– 5 maii, Beati Stanislai Kazimierczyk, presbyteri, memoria ad libitum;\n– 5 octobris, Beatae Faustinae Kowalska, virginis, memoria ad libitum;\n– 10 octobris, Beatae Mariae Angelae Truszkowska, virginis, memoria ad libitum (25 ian. 1995, Prot. 2295/93/L).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "from 1995"
     },
     "needs_review": false
   },
@@ -68917,8 +68953,9 @@
     "excerpt": "Qua de re praedicta celebratio in Calendario Romano generali die iam statuto posthac inscribenda erit gradu memoriae obligatoriae, loco memoriae ad libitum, sicut nunc habetur.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "src/Handlers/CalendarHandler.php",
+      "note": "obligatory memorial from 1996"
     },
     "needs_review": false,
     "also_in": [
@@ -72995,8 +73032,9 @@
     "excerpt": "Polonia: 23 ianuarii, Beatorum Vincentii Lewoniuk et sociorum, martyrum, memoria ad libitum (28 feb. 1997, Prot. 127/97/L).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "from 1998"
     },
     "needs_review": false
   },
@@ -75141,8 +75179,9 @@
     "excerpt": "NOTIFICAZIONE SU ALCUNI ASPETTI DEI CALENDARI E DEI TESTI LITURGICI PROPRI\n12. Per il futuro, quindi, la Congregazione intende insistere di più sulla necessità di mantenere le celebrazioni del Calendario Generale al giorno loro assegnato, e di non concedere il trasferimento ad altro giorno delle celebrazioni impedienti, se non per motivi pastorali eccezionali, che interessino un considerevole numero di fedeli.\nMemoria dei SS. Andrea Kim Taegon e Compagni, martiri, 20 settembre 1997. Jorge Medina Estévez, Arcivescovo Pro-Prefetto",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "not_applicable",
+      "applied_in": null,
+      "note": "an instruction on how to draw up or revise particular calendars; it sets no celebration of its own"
     },
     "needs_review": true
   },
@@ -75596,8 +75635,9 @@
     "excerpt": "PROCLAMATIO DOCTORIS ECCLESIAE\nDie 19 octobris, in area quae respicit Basilicam Vaticanam sacrum celebrans, Summus Pontifex Sanctam Teresiam a Iesu Infante, virginem, Doctorem Ecclesiae sollemniter renuntiavit.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#StThereseChildJesus_Doctor",
+      "note": "from 1998"
     },
     "needs_review": true
   },
@@ -79702,8 +79742,9 @@
     "excerpt": "1. Cum liturgicus Beatorum cultus tantum in locis et modis finitis conceditur, ut patet ex ipsa formula Beatificationis, Episcopo dioecesano competit, pro sua dioecesi, Apostolicam Sedem rogare ut in Calendario particulari quidam inscriptus sit Beatus qui in ipsa dioecesi habuit originem, longiorem commorationem, apostolicam actuositatem, obitum vel sepulturam.\n2. In huiusmodi dioecesibus, ubi in Calendario particulari celebratio alicuius Beati legitime inscribitur, Episcopus dioecesanus ecclesiam, aedificatam vel aedificandam intra fines suae dioecesis, Deo dicare vel benedicere valet in honorem eiusdem Beati, sine Apostolicae Sedis indulto.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "not_applicable",
+      "applied_in": null,
+      "note": "concerns the dedication of churches to Blesseds; it sets no celebration"
     },
     "needs_review": true
   },
@@ -79745,8 +79786,9 @@
     "excerpt": "In casu quo praedicta memoria, cuius dies celebrationis mobilis est ac dependens a die celebrationis Paschatis, eodem die occurrat una cum altera memoria obligatoria, illo anno hae duae memoriae tamquam ad libitum retineri debent, iuxta indicationes quae in Instructione Calendaria particularia diei 24 iunii 1970 relate ad calendaria particularia (n. 23c) inveniuntur.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "src/Handlers/CalendarHandler.php",
+      "note": "from 1996; e.g. 28 June 2003"
     },
     "needs_review": false
   },
@@ -80508,8 +80550,9 @@
     "excerpt": "9. Patronus eligendus est a clero et a fidelibus, quae electio approbanda est a competenti auctoritate ecclesiastica. Ut effectum liturgicum habeantur, electio et approbatio indigent confirmatione Congregationis de Culto Divino et Disciplina Sacramentorum, quae decreto eiusdem Dicasterii conceditur.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "not_applicable",
+      "applied_in": null,
+      "note": "concerns the titles of churches and the choice of patrons; it sets no celebration"
     },
     "needs_review": true
   },
@@ -80699,8 +80742,9 @@
     "excerpt": "Polonia: 3 octobris, Sancti Ioannis de Dukla, presbyteri, memoria (16 feb. 1999, Prot. 1044/97/L).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "3 October up to 1999; from 2000 on 8 July"
     },
     "needs_review": false
   },
@@ -82095,8 +82139,9 @@
     "excerpt": "6. Celebratio cuiuslibet Beati in Calendario particulari dioecesis vel familiae religiosae vel in amplioris territorii legitime inscripti gradu memoriae ad libitum fit et gradu memoriae obligatoriae in ecclesia, in qua exuviae eius asservantur; gradus vero festi plerumque reservatur in Calendario Instituti religiosi Beato, qui illius Instituti fundator fuit.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "not_applicable",
+      "applied_in": null,
+      "note": "an instruction on how to draw up or revise particular calendars; it sets no celebration of its own"
     },
     "needs_review": false
   },
@@ -82470,8 +82515,9 @@
     "excerpt": "Polonia: liturgicae celebrationes conceduntur in honorem Beatorum martyrum Iuliani, episcopi, et sociorum (10 iun. 1999, Prot. 1201/99/L).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "from 2000, on 12 June (Prot. 2674/99/L)"
     },
     "needs_review": false
   },
@@ -83238,8 +83284,9 @@
     "excerpt": "Polonia: Calendarium proprium (29 iul. 1999, Prot. 284/98/L).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "the revised calendar of Poland from 2000"
     },
     "needs_review": false
   },
@@ -83866,8 +83913,9 @@
     "excerpt": "Omnibus itaque mature ponderatis rationibus, Nostra utentes Apostolica potestate, creamus ac caelestes ante Deum universae Europae compatronas pronuntiamus sanctam Birgittam de Suetia, sanctam Catharinam Senensem, sanctam Teresiam Benedictam a Cruce, tributis nimirum honoribus simul cunctis et privilegiis liturgicis quae principalibus locorum conveniunt iure patronis.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/wider_regions/europe/europe.json",
+      "note": "from 1999"
     },
     "needs_review": false,
     "also_in": [
@@ -84308,8 +84356,9 @@
     "excerpt": "1. A vertente anno 2000 celebrationes – S. Birgittae, religiosae, die 23 iulii; – S. Catharinae Senensis, virginis et Ecclesiae Doctoris, die 29 aprilis; – S. Benedictae a Cruce, virginis et martyris, die 9 augusti quotannis gradu Festi peragendae erunt.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/wider_regions/europe/europe.json",
+      "note": "feasts; the data start in 1999, the letter says from 2000"
     },
     "needs_review": false
   },
@@ -84948,8 +84997,9 @@
     "excerpt": "Polonia: 12 iunii, Beatorum martyrum Iuliani, episcopi, eiusque sociorum, memoria ad libitum (9 dec. 1999, Prot. 2674/99/L).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "from 2000"
     },
     "needs_review": false
   },
@@ -85243,8 +85293,9 @@
     "excerpt": "Polonia: 7 augusti, Beati Edmundi Bojanowski, memoria ad libitum (7 ian. 2000, Prot. 2835/99/L).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "2000-2016"
     },
     "needs_review": false
   },
@@ -86627,8 +86678,9 @@
     "excerpt": "Aliæ formulæ adduntur pro celebrationibus in Calendarium Romanum Generalem nuper insertis. [...] Hanc editionem tertiam Missalis Romani Summus Pontifex IOANNES PAULUS II die 10 mensis aprilis 2000 auctoritate sua approbavit et Congregatio de Cultu Divino et Disciplina Sacramentorum nunc edit et typicam declarat.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_2002/propriumdesanctis_2002.json",
+      "note": "the API uses the third edition from 2002"
     },
     "needs_review": true
   },
@@ -87359,8 +87411,9 @@
     "excerpt": "Polonia: 22 ianuarii, Sancti Vincentii Pallotti, presbyteri, memoria ad libitum (4 iul. 2000, Prot. 1002/98/L).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "from 2001"
     },
     "needs_review": false
   },
@@ -90197,8 +90250,9 @@
     "excerpt": "Prot. N. 551/00/L\nDECRETUM\n[...] Proinde hanc editionem Martyrologii Romani Summus Pontifex IOANNES PAULUS PP. II auctoritate sua apostolica approbavit et Congregatio de Cultu Divino et Disciplina Sacramentorum nunc promulgat atque typicam esse declarat. Ipsa editio, lingua latina exarata, statim ac prodierit vigere incipiet. [...] die 29 mensis iunii anni 2001, in sollemnitate Ss. Petri et Pauli, Apostolorum.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "not_applicable",
+      "applied_in": null,
+      "note": "concerns the Martyrology, which the API does not publish"
     },
     "needs_review": false
   },
@@ -93019,8 +93073,9 @@
     "excerpt": "Cum gradu memoriae ad libitum erunt ideo peragenda: die 3 ianuarii, Ss. Nominis Iesu; die 8 februarii, S. Iosephinae Bakhita, virginis; die 13 maii, Beatae Mariae Virginis de Fatima; die 21 maii, Ss. Christophori Magallanes, presbyteri, et sociorum, martyrum; die 22 maii, S. Ritae de Cascia, religiosae; die 9 iulii, Ss. Augustini Zhao Rong, presbyteri, et sociorum, martyrum; die 20 iulii, S. Apollinaris, episcopi et martyris; die 24 iulii, S. Sarbelii Makhūf, presbyteri; die 9 augusti, S. Teresiae Benedictae a Cruce, virginis et martyris; die 12 septembris, Ss. Nominis Beatae Virginis Mariae; die 25 novembris, S. Catharinae Alexandrinae, virginis et martyris.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_2002/propriumdesanctis_2002.json",
+      "note": "from 2002"
     },
     "needs_review": false
   },
@@ -93062,8 +93117,9 @@
     "excerpt": "Ob concursum insuper cum Festo Beatae Mariae Virginis de Guadalupe, Patronae totius Americae, a Summo Pontifice die 25 martii 1999 promulgato, transferenda erit memoria ad libitum S. Ioannae Franciscae de Chantal, religiosae, a die 12 decembris ad diem 12 augusti.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "src/Handlers/CalendarHandler.php",
+      "note": "12 August from 2002"
     },
     "needs_review": false
   },
@@ -94138,8 +94194,9 @@
     "excerpt": "Sanctus Andreas Bobola, presbyter et martyr: Patronus secundarius Poloniae, Polonia (13 mar. 2002, Prot. 450/02/L).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "feast from 2002"
     },
     "needs_review": false
   },
@@ -94895,8 +94952,9 @@
     "excerpt": "– 4 septembris, Beatarum Mariae Stellae et sociarum, virginum et martyrum, memoria ad libitum (3 maii 2002, Prot. 795/02/L);",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "from 2002"
     },
     "needs_review": false
   },
@@ -96488,8 +96546,9 @@
     "excerpt": "– conceditur ut celebrationes Sancti Apollinaris, episcopi et martyris, a die 20 ad diem 21 mensis iulii, et Sancti Sarbelii Makhluf, presbyteri, a die 24 ad diem 28 eiusdem mensis transferri valeant (18 sep. 2002, Prot. 1173/02/L).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "from 2003"
     },
     "needs_review": false
   },
@@ -97195,8 +97254,9 @@
     "excerpt": "Polonia: 30 maii, Sanctae Zdislavae de Lambert memoria ad libitum (24 oct. 2002, Prot. 1119/02/L);",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "from 2003"
     },
     "needs_review": false
   },
@@ -98714,8 +98774,9 @@
     "excerpt": "Polonia: conceditur ut celebratio Sollemnitatis Ascensionis Domini assignetur sequenti Dominicae VII Paschae",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "settings_history: Ascension on Sunday from 2004"
     },
     "needs_review": false
   },
@@ -98751,8 +98812,9 @@
     "excerpt": "et celebrationes Sollemnitatum Sancti Ioseph, Sponsi B. Mariae Virginis (19 martii), Sancti Petri et Pauli, Apostolorum (29 iunii) et Conceptionis Immaculatae B. Mariae Virginis (8 decembris) non sint deinceps de praecepto servandae (4 mar. 2003, Prot. 1784/01/L).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "settings_history: not of obligation from 2004"
     },
     "needs_review": true
   },
@@ -101432,8 +101494,9 @@
     "excerpt": "Polonia: 5 octobris, Sanctae Faustinae Kowalska, virginis, memoria;\n– 25 novembris, Beatae Mariae a Domino Iesu Bono Pastore (Franciscae Siedliska), religiosae, memoria ad libitum (18 nov. 2003, Prot. 1615/03/L).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "from 2004"
     },
     "needs_review": false
   },
@@ -103690,8 +103753,9 @@
     "excerpt": "Prot. N. 1140/04/L\nDECRETUM\n[…] Proinde Congregatio de Cultu Divino et Disciplina Sacramentorum editionem hanc alteram Martyrologii Romani vigore facultatum specialium a Summo Pontifice IOANNE PAULO PP. II ipsi tributarum nunc promulgat et « typicam » esse declarat. […] die 29 mensis iunii anni 2004, in sollemnitate Ss. Petri et Pauli, Apostolorum.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "not_applicable",
+      "applied_in": null,
+      "note": "concerns the Martyrology, which the API does not publish"
     },
     "needs_review": true
   },
@@ -105542,8 +105606,9 @@
     "excerpt": "Polonia: Conceditur ut celebratio Sancti Iosephi Sebastiani Pelczar, episcopi, gradu memoriae peragatur (25 feb. 2005, Prot. 68/05/L);",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "memorial from 2006"
     },
     "needs_review": false
   },
@@ -105585,8 +105650,9 @@
     "excerpt": "12 octobris, Beati Ioannis Beyzym, presbyteri, memoria ad libitum (28 feb. 2005, Prot. 213/05/L);",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "from 2005"
     },
     "needs_review": false
   },
@@ -105751,8 +105817,9 @@
     "excerpt": "‘s-Hertogenbosch, Paesi Bassi: 7 iulii, Beatae Mariae Virginis sub titulo « Maria dulcis Mater Buscoducensis » memoria, festum autem in ecclesia cathedrali et toto oppido Buscoducensi (15 mar. 2005, Prot. 2025/03/L).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/NL/sherto_nl/’s-Hertogenbosch.json",
+      "note": "memorial on 7 July; the feast in the cathedral and city is not shown"
     },
     "needs_review": false
   },
@@ -111788,8 +111855,9 @@
     "excerpt": "NOTIFICAZIONE\nL'INSERIMENTO DI SANTI NEL CALENDARIO ROMANO GENERALE\n1. Compete al Sommo Pontefice la decisione concernente l'inserimento di Santi nel Calendario Romano Generale. [...] 8. Spetta alla Congregazione di proporre il grado di celebrazione. [...] Dalla Sede della Congregazione per il Culto Divino e la Disciplina dei Sacramenti, il 25 dicembre 2006, Solennità del Natale del Signore.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "not_applicable",
+      "applied_in": null,
+      "note": "criteria for inserting saints into the General Calendar; it sets no celebration"
     },
     "needs_review": true
   },
@@ -114475,8 +114543,9 @@
     "excerpt": "Prot. N. 268/08/L — DECRETUM quo facultas peculiaris de celebratione Conversionis Sancti Pauli apostoli in anno iubilare, quo bismillesimum anniversarium ortus eius recolitur, datur. [...] conceditur, ut, indole extraordinaria occasionis perpensa, venturo die 25 ianuarii anno 2009, quae Dominica III « per annum » occurret, in singulis ecclesiis una tantum Missa iuxta formularium In conversione Sancti Pauli, apostoli, ut in Missali Romano exstat, celebrari possit.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "src/Handlers/CalendarHandler.php",
+      "note": "25 January 2009 only"
     },
     "needs_review": true
   },
@@ -115742,8 +115811,9 @@
     "excerpt": "Poloniae: [...] 26 iunii, Sancti Sigismundi Gorazdowski, presbyteri, memoria ad libitum (29 maii 2008, Prot. 15/08/L).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "from 2008"
     },
     "needs_review": false,
     "also_in": [
@@ -115802,8 +115872,9 @@
     "excerpt": "Poloniae: 23 octobris, Sancti Iosephi Bilczewski, episcopi, memoria ad libitum (20 iun. 2008, Prot. 16/08/L);",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "from 2008"
     },
     "needs_review": false,
     "also_in": [
@@ -121486,8 +121557,9 @@
     "excerpt": "Poloniae: 17 septembris, Sancti Sigismundi Felicis Feli ski, episcopi, memoria ad libitum (11 nov. 2010; Prot. 795/10/L).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "from 2011"
     },
     "needs_review": false
   },
@@ -122436,8 +122508,9 @@
     "excerpt": "Disponitur, insuper, ut celebratio Beati Ioannis Pauli II, papae, in Calendario proprio Dioecesis Romanae seu Almae Urbis atque omnium Dioecesium Poloniae die 22 octobris gradu memoriae quotannis peragenda inscribatur.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "memorial from 2011"
     },
     "needs_review": false,
     "also_in": [
@@ -122576,8 +122649,9 @@
     "excerpt": "Poloniae: 22 octobris, Beati Ioannis Pauli II, papae, memoria (11 apr. 2011; Prot. 300/11/L).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "memorial from 2011"
     },
     "needs_review": false
   },
@@ -128607,8 +128681,9 @@
     "excerpt": "mi è gradito comunicarLe che in data 14 giugno 2012 il Signor Cardinale Segretario di Stato (Prot. N. 194.519) mi ha trasmesso la decisione del Santo Padre di concedere alle Conferenze Episcopali, che ne faranno richiesta a questa Congregazione per il Culto Divino e la Disciplina dei Sacramenti, l’iscrizione nei rispettivi Calendari Propri della celebrazione di NOSTRO SIGNORE GESÙ CRISTO SOMMO ED ETERNO SACERDOTE con il grado di festa, il giovedì seguente la solennità di Pentecoste",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "src/Handlers/CalendarHandler.php",
+      "note": "from 2012, in the national calendars that took it up (PL, NL)"
     },
     "needs_review": true
   },
@@ -128650,8 +128725,9 @@
     "excerpt": "Haec porro Congregatio de Cultu Divino et Disciplina Sacramentorum, vigore peculiarium facultatum ab eodem Summo Pontifice ad hoc tributarum, textum latinum Missae, Liturgiae Horarum et Martyrologii Romani de DOMINO NOSTRO IESU CHRISTO SUMMO ET AETERNO SACERDOTE, prout in adiecto exstat exemplari, libenter probat et typicum esse declarat.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "not_applicable",
+      "applied_in": null,
+      "note": "approves the Latin texts and the Martyrology entry of the feast; outside the calendar"
     },
     "needs_review": true,
     "also_in": [
@@ -130166,8 +130242,9 @@
     "excerpt": "Poloniae: Feria V post Pentecosten, Domini Nostri Iesu Christi, Summi et Aeterni Sacerdotis, festum (13 feb. 2013; Prot. 45/13/L).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "src/Handlers/CalendarHandler.php",
+      "note": "Thursday after Pentecost, enabled by eternal_high_priest in PL.json; the engine gives it from 2012"
     },
     "needs_review": false
   },
@@ -131494,8 +131571,9 @@
     "excerpt": "22 octobris, Beati Ioannis Pauli II, papae, memoria ad libitum (12 oct. 2013; Prot. 646/12/L).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#StJohnPaulII_Create",
+      "note": "through the General Roman Calendar from 2014"
     },
     "needs_review": false
   },
@@ -134659,8 +134737,9 @@
     "excerpt": "Summus Pontifex Franciscus, communia populi Dei excipiens vota, mandavit, ut celebrationes S. Ioannis XXIII, papae, et S. Ioannis Pauli II, papae, in Calendarium Romanum generale insererentur, quarum prior die 11 octobris, altera die 22 octobris, gradu memoriae ad libitum quotannis peragenda.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#StJohnXXIII_Create",
+      "note": "with StJohnPaulII_Create, from 2014"
     },
     "needs_review": false,
     "also_in": [
@@ -136207,8 +136286,9 @@
     "excerpt": "Poloniae: Concessio translationis, anno 2015, sollemnitatis Beatae Mariae Virginis, Reginae Poloniae, a die 3 maii ad diem 2 maii; necnon concessio celebrandi die 3 maii, concurrente V Dominica Paschae, in ecclesiis paroecialibus unam Missam in honorem eiusdem Beatae Mariae Virginis, Reginae Poloniae (6 nov. 2014; Prot. 368/14).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "2 May 2015; the extra Mass on 3 May is not shown"
     },
     "needs_review": true
   },
@@ -138856,8 +138936,8 @@
     "excerpt": "Sanctus Ioseph, sponsus Beatae Mariae Virginis: Patronus caelestis nationis croatae; Croatia (7 aug. 2015; Prot. 153/15).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/HR/HR.json"
     },
     "needs_review": false
   },
@@ -140737,8 +140817,9 @@
     "excerpt": "Canadiae: variationes quaedam in Calendario proprio (27 ian. 2016; Prot. 32/16).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/CA/CA.json",
+      "note": "the revised calendar of Canada from 2016"
     },
     "needs_review": false
   },
@@ -140774,8 +140855,9 @@
     "excerpt": "Prot. N. 717/15\nNOTIFICATIO DE CULTUS CONCESSIONE QUANDO INSIGNES BEATORUM RELIQUIAE PEREGRINANTUR\nQuando insignes Beati reliquiae peregrinantur (id est corpus, maior corporis pars, cor), facultas ritus liturgicos celebrandi in eius honore conceditur a Congregatione de Cultu Divino et Disciplina Sacramentorum pro singulis ecclesiis ubi illae reliquiae ad fidelium venerationem exponentur, et pro diebus in quibus eaedem ibi aderunt.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "not_applicable",
+      "applied_in": null,
+      "note": "concerns temporary cult while relics of a Blessed travel; it sets no celebration of the calendar"
     },
     "needs_review": true
   },
@@ -142398,8 +142480,9 @@
     "excerpt": "Ideo Summus Pontifex Franciscus statuit celebrationem Sanctae Mariae Magdalenae Calendario Romano generali posthac inscribendam esse gradu festi loco memoriae, sicut nunc habetur.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#StMaryMagdalene_Upgrade",
+      "note": "feast from 2016"
     },
     "needs_review": false
   },
@@ -143953,8 +144036,9 @@
     "excerpt": "Italiae: 6 decembris, sancti Nicolai, episcopi, memoria (4 nov. 2016; Prot. 531/16);",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/IT/IT.json",
+      "note": "from 2017"
     },
     "needs_review": false
   },
@@ -144863,8 +144947,9 @@
     "excerpt": "Poloniae: variationes in Calendario dioecesium Poloniae (14 mar. 2017; Prot. 510/16).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "the revised calendar of Poland from 2017"
     },
     "needs_review": false
   },
@@ -147383,8 +147468,9 @@
     "excerpt": "Summus autem Pontifex Franciscus, cum perpendisset quantum hæc fovenda devotio ad Pastorum, religiosorum, christifidelium Ecclesiæ sensum maternum ac genuinam marialem pietatem, adhuc proficere possit, decrevit memoriam B. Mariæ Virginis, Ecclesiæ Matris, in Calendarium Romanum inscribendam esse Feria II post Pentecosten et quotannis celebrandam.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#MaryMotherChurch_Create",
+      "note": "from 2018"
     },
     "needs_review": false,
     "also_in": [
@@ -148230,8 +148316,9 @@
     "excerpt": "Cum autem memoria B.M.V. Ecclesiæ Matris sit Pentecoste coniuncta, sicut pariter memoria Immaculati Cordis B.M.V. celebrationi Sacratissimi Cordis Iesu coniuncta est, in casu occurrentiæ cum alia memoria alicuius Sancti vel Beati, iuxta liturgicam traditionem præstantiæ inter personas, memoria B.M.V. prævalere debet.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "src/Handlers/CalendarHandler.php",
+      "note": "the memorial prevails over another memorial, e.g. St Justin on 1 June 2020"
     },
     "needs_review": true
   },
@@ -150259,8 +150346,9 @@
     "excerpt": "Summus Pontifex FRANCISCUS, postulationes et desideria populi Dei annuens, celebrationem sancti Pauli VI, papæ, die 29 maii, gradu memoriæ ad libitum, in Calendarium Romanum inseri decrevit.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#StPaulVI_Create",
+      "note": "from 2019"
     },
     "needs_review": false,
     "also_in": [
@@ -150435,8 +150523,9 @@
     "excerpt": "Ruremundensis, Nederlandiae: 8 maii, beatae Clarae a Paupere Infante Iesu, virginis, memoria ad libitum (5 feb. 2019; Prot. 25/19).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/NL/roermo_nl/Roermond.json",
+      "note": "from 2020"
     },
     "needs_review": false
   },
@@ -151831,8 +151920,9 @@
     "excerpt": "Poloniae: Concessio ut sollemnitas Beatae Mariae Virginis, Reginae Poloniae, ex consuetudine die 3 maii celebrata, venturo anno, scilicet 2020, die 2 maii celebretur (3 iul. 2019; Prot. 211/19).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "2 May 2020"
     },
     "needs_review": true
   },
@@ -152618,8 +152708,9 @@
     "excerpt": "Summus Pontifex FRANCISCUS decrevit memoriam ad libitum Beatæ Mariæ Virginis de Loreto in Calendarium Romanum inscribendam esse die 10 decembris, die etenim quo Laureti festum agitur, et quotannis celebrandam.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#OurLadyOfLoreto_Create",
+      "note": "from 2019"
     },
     "needs_review": false,
     "also_in": [
@@ -153642,8 +153733,9 @@
     "excerpt": "Poloniae: translatio memoriae ad libitum sancti Pauli VI, papae, iam inscriptae in Calendario Romano Generali, a die 29 ad diem 27 maii (27 feb. 2020; Prot. 118/20).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "from 2020"
     },
     "needs_review": false
   },
@@ -153722,8 +153814,9 @@
     "excerpt": "Groningensis-Leovardiensis, Nederlandia: translatio festi dedicationis ecclesiae cathedralis, a die 19 septembris ad diem 25 maii;",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/NL/grolee_nl/Groningen–Leeuwarden.json",
+      "note": "feast on 25 May from 2020, 19 September before"
     },
     "needs_review": false
   },
@@ -153925,8 +154018,9 @@
     "excerpt": "decrevit, ut nomen sanctæ Mariæ Faustinæ (Helenæ) Kowalska, virginis, in Calendario Romano generali inscriberetur et eius memoria ad libitum quotannis die 5 mensis Octobris ab omnibus celebraretur.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#StFaustinaKowalska_Create",
+      "note": "from 2020"
     },
     "needs_review": false,
     "also_in": [
@@ -156200,8 +156294,9 @@
     "excerpt": "Summus Pontifex FRANCISCUS in Calendarium Romanum generale inseri decrevit subsequentes celebrationes, gradu memoriæ ad libitum: sancti Gregorii Narecensis, abbatis et Ecclesiæ doctoris, die 27 mensis Februarii, sancti Ioannis De Avila, presbyteri et Ecclesiæ doctoris, die 10 mensis Maii, sanctæ Hildegardis Bingensis, virginis et Ecclesiæ doctoris, die 17 mensis Septembris.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#StGregoryNarek_Create",
+      "note": "with StJohnAvila_Create and StHildegardBingen_Create, from 2021"
     },
     "needs_review": false,
     "also_in": [
@@ -158257,8 +158352,9 @@
     "excerpt": "51. Celebrationes propriae in Calendarium Romanum generale congruenter inseruntur. Calendarium liturgicum dioecesanum prae oculis Calendarium nationale et regionale habere oportet. Omnia Calendaria particularia, a competenti auctoritate confecta, ab Apostolica Sede approbari debent.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "not_applicable",
+      "applied_in": null,
+      "note": "a procedural norm on the approval of particular calendars; it sets no celebration"
     },
     "needs_review": true,
     "also_in": [
@@ -158551,8 +158647,9 @@
     "excerpt": "Poloniae: 28 maii, beati Stephani Wyszyński, episcopi, in Calendario proprio, memoria ad libitum (2 dec. 2021; Prot. 619/21).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+      "note": "from 2022"
     },
     "needs_review": false
   },
@@ -161417,8 +161514,9 @@
     "excerpt": "In volumine Calendarium Romanum (Typis Polyglottis Vaticanis 1969), quaedam menda irrepserunt, quae corrigenda sunt uti sequitur: p. 12, n. 7: loco Ss.mae Eucharistiae: SS.mi Corporis Christi p. 24, 41, 164: post nomen S. Pauli Miki, tollatur appositio presbyteri. p. 24, 45, 170: item post nomen S. Hieronymi Emiliani, tollatur appositio presbyteri.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_1970/i18n/la.json",
+      "note": "the names of St Paul Miki and St Jerome Emiliani; the other corrections concern the commentary"
     },
     "needs_review": true,
     "also_in": [
@@ -161471,8 +161569,9 @@
     "excerpt": "16. Utrum anniversarium Dedicationis ecclesiae et sollemnitas patroni aut tituli ecclesiae in dominicam transferri possint? Resp.: Affirmative, si agitur de dominica per annum vel temporis Nativitatis et de anniversario Dedicationis ecclesiae propriae vel de patrono principali loci aut de titulo ecclesiae propriae, quae celebrantur tanquam sollemnitates.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "not_applicable",
+      "applied_in": null,
+      "note": "unofficial answers on a church's own dedication and title, and on the Office; they set no celebration of the calendar"
     },
     "needs_review": true
   },
@@ -161551,8 +161650,9 @@
     "excerpt": "II. CALENDARIUM ROMANUM GENERALE\nNulla immutatio sed tantummodo addita sunt verba « et Sanguinis » titulo sollemnitatis « SS.mi Corporis Christi »",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdetempore/i18n/la.json",
+      "note": "the name of Corpus Christi"
     },
     "needs_review": true,
     "also_in": [
@@ -161605,8 +161705,9 @@
     "excerpt": "et levis translatio facta est in festis S. Caietani et S. Dominici, conventione facta inter familias religiosas Dominicanorum et Clericorum Regularium, et a Sancta Sede accepta ob rationes pastorales.\nAugustus: 4 S. Ioannis Mariae Vianney, presbyteri Memoria / 5 In Dedicatione basilicae S. Mariae / 6 IN TRANSFIGURATIONE DOMINI Festum / 7 Ss. Xysti II, papae, et sociorum, martyrum / S. Caietani, presbyteri / 8 S. Dominici, presbyteri Memoria",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_1970/propriumdesanctis_1970.json",
+      "note": "St Cajetan on 7 August, St Dominic on 8 August"
     },
     "needs_review": true,
     "also_in": [
@@ -161696,8 +161797,9 @@
     "excerpt": "Celebratio anniversaria Dedicationis ecclesiae cathedralis peragenda est, gradu sollemnitatis, in ipsa ecclesia cathedrali, gradu autem festi, aliis in ecclesiis dioecesis, recurrenti die, quo consecrata est ecclesia. Quando haec dies perpetuo impeditur, tunc celebratio assignatur proximiori diei, qui sit liber.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "not_applicable",
+      "applied_in": null,
+      "note": "norms for keeping the anniversary of a dedication in a diocese; it sets no celebration of its own"
     },
     "needs_review": true
   },
@@ -161776,8 +161878,9 @@
     "excerpt": "Utrum religiosi, qui calendarium proprium habent, Missam et Liturgiam Horarum celebrare possint iuxta calendarium ecclesiae localis, dioecesis, regionis vel nationis in quibus degunt? Resp.: Normas a diversis libris liturgicis datas hac de re in mentem revocare oportet.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "not_applicable",
+      "applied_in": null,
+      "note": "concerns which calendar religious follow; the API publishes no calendars of religious institutes"
     },
     "needs_review": true
   },
@@ -161813,8 +161916,9 @@
     "excerpt": "An celebrandum sit in tota dioecesi anniversarium dedicationis Ecclesiae concathedralis. Resp.: Negative. ... Quando autem in dioecesi concathedralia habentur anniversarium earum Dedicationis peragitur tantum in ipsa ecclesia dedicata, minime vero in dioecesi.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "not_applicable",
+      "applied_in": null,
+      "note": "concerns where a concathedral's dedication is kept; it sets no celebration of its own"
     },
     "needs_review": true
   },
@@ -161893,8 +161997,9 @@
     "excerpt": "DE CALENDARIO LITURGICO ANNI 1975. 1. Quando celebranda erit sollemnitas Annuntiationis Domini? R. Cum anno 1975, die 25 martii incidat feria III Hebdomadae Sanctae, iuxta tabulam dierum liturgicorum secundum ordinem praecedentiae dispositam et n. 60 Normarum de anno liturgico et de calendario, sollemnitas Annuntiationis Domini celebrabitur die 7 aprilis, feria II post dominicam in Albis.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "src/Handlers/CalendarHandler.php",
+      "note": "1975: Annunciation on 7 April, All Souls, Holy Cross and Lateran on their Sundays"
     },
     "needs_review": true
   },
@@ -161930,8 +162035,9 @@
     "excerpt": "Calendaria et Propria Missarum atque Officiorum, ad normam n. 4 praedictae Instructionis, « intra quinquennium a novo Missali novoque Breviario evulgatis » apparanda sunt. Cum Missale Romanum et Liturgia Horarum iuxta editionem typicam die 16 aprilis 1971 publici iuris facta sint, Calendaria et Propria exarari debent intra diem 16 aprilis 1976.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "not_applicable",
+      "applied_in": null,
+      "note": "an instruction on how to draw up or revise particular calendars; it sets no celebration of its own"
     },
     "needs_review": true
   },
@@ -162004,8 +162110,9 @@
     "excerpt": "Utrum anniversarium Dedicationis ecclesiae cathedralis celebrari possit in dominica temporis « per annum ». R. Negative. Nam agitur de festo Domini particulari in tota dioecesi celebrando (cf. Normae de Calendario, n. 52 a, c).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "src/Handlers/CalendarHandler.php",
+      "note": "a cathedral dedication gives way to a Sunday in Ordinary Time, e.g. Charlottetown, 26 June 2022"
     },
     "needs_review": true
   },
@@ -162041,8 +162148,9 @@
     "excerpt": "Da varie parti si domanda quale Messa debba essere celebrata la sera del 1º novembre. ... Perciò in questo caso, la Messa celebrata il 1° novembre sera sarà della solennità di Tutti i Santi (cf. « Tabula dierum liturgicorum », 1, 3: « Missale Romanum », p. 110).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "src/Handlers/CalendarHandler.php",
+      "note": "1975: no vigil Mass for 2 November"
     },
     "needs_review": true
   },
@@ -162245,8 +162353,9 @@
     "excerpt": "Il est exact que, selon la Tabula dierum liturgicorum citée ci-dessus, le patron d'une nation, ou même celui d'un territoire plus vaste comme une confédération ou un ensemble de nations, est célébré avec le degré liturgique de festum. Cette norme doit s'appliquer à S. Benoît, depuis que Paul VI, en proclamant celui-ci Patron de l'Europe, le 24 octobre 1964, a déclaré formellement (A.A.S. 56/1964, pp. 966-967)",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/wider_regions/europe/europe.json",
+      "note": "feast on 11 July throughout Europe"
     },
     "needs_review": true
   },
@@ -162282,8 +162391,9 @@
     "excerpt": "Acting on a number of requests sent to the Committee, the members decided to recommend the addition of Blessed André Bessette and Blessed Marie-Rose Durocher to the Proper Calendar for the Dioceses of the USA; and the transfer of the memorial of Blessed Kateri Tekakwitha from April 17 to another more suitable date.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "not_applicable",
+      "applied_in": null,
+      "note": "a recommendation of the US bishops' liturgy committee, not an act; the decree that followed is Prot. CD 1208/82"
     },
     "needs_review": true
   },
@@ -162400,8 +162510,9 @@
     "excerpt": "Publici iuris hic facimus novum textum, lingua latina exaratum, Missae Sanctorum Patronorum, in omnibus Europae dioecesibus quotannis die 14 februarii gradu festi celebrandae.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "not_applicable",
+      "applied_in": null,
+      "note": "publishes a Mass text; the feast's grade comes from the letter of 18 January 1981 (Prot. CD 199/81)"
     },
     "needs_review": true
   },
@@ -162443,8 +162554,9 @@
     "excerpt": "Anno 1989 habebitur occurrentia sollemnitatis S. Ioseph (die 19 martii) cum Dominica in Palmis de Passione Domini et sollemnitatis Annuntiationis Domini (die 25 martii) cum Sabbato Sancto. [...] Iuxta n. 60 Normarum universalium de anno liturgico et de calendario, sollemnitas S. Ioseph anticipatur sabbato die 18 martii.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "src/Handlers/CalendarHandler.php",
+      "note": "18 March 1989"
     },
     "needs_review": true
   },
@@ -162486,8 +162598,9 @@
     "excerpt": "Sollemnitas Annuntiationis Domini celebranda erit die 3 aprilis, feria II post Dominicam II Paschae. Ab illa vice ac deinceps ipsa sollemnitas, quotiescumque occurrit aliquo die Maioris Hebdomadae, semper ad feriam II post Dominicam II Paschae erit transferenda.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "src/Handlers/CalendarHandler.php",
+      "note": "3 April 1989 and every later year"
     },
     "needs_review": true
   },
@@ -162597,8 +162710,9 @@
     "excerpt": "Cependant, pour permettre une célébration complète de la solennité de Saint Joseph et de celle de l'Annonciation, et pour éviter toute incertitude sur la messe à célébrer le samedi soir, la Congrégation pour le Culte Divin et la Discipline des Sacrements estime préférable de renvoyer ces deux solennités au lendemain lundi, pourvu que ce ne soit pas pendant la Semaine Sainte.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "src/Handlers/CalendarHandler.php",
+      "note": "the following Monday"
     },
     "needs_review": true
   },
@@ -162671,8 +162785,9 @@
     "excerpt": "Similes difficultates reperiuntur etiam quando desideratur unire in unam celebrationem sollemnitatem Tituli et illam Anniversarii Dedicationis cuiusdam Ecclesiae: secundum normas liturgicas et singulari quidem modo ad normam Tabulae dierum liturgicorum secundum ordinem praecedentiae praevalet semper sollemnitas diei Anniversarii Dedicationis super illam Tituli.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "not_applicable",
+      "applied_in": null,
+      "note": "concerns the choice of the day for dedicating a church; it sets no celebration"
     },
     "needs_review": true
   },
@@ -162708,8 +162823,9 @@
     "excerpt": "Successivamente, nel corso dei lavori preparativi del nuovo Missale Romanum, l'Autorità Superiore ha disposto l'aggiunta di 11 celebrazioni: 3 ianuarii: SS.mi Nominis Iesu; 8 februarii: S. Iosephinae Bakhita, virginis; 13 maii: Beatae Mariae Virginis de Fatima; 21 maii: Ss. Christophori Magallanes, presbyteri, et sociorum, martyrum; 22 maii: S. Ritae de Cascia, religiosae; 9 iulii: Ss. Augustini Zhao Rong, presbyteri et sociorum, martyrum; 20 iulii: S. Apollinaris, episcopi et martyris; 24 iulii: S. Sarbelii Makhluf, presbyteri; 9 augusti: S. Teresiae Benedictae a Cruce, virginis et martyris; 12 septembris: SS.mi Nominis Mariae; 25 novembris: S. Catharinae Alexandrinae, virginis et martyris.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_2002/propriumdesanctis_2002.json",
+      "note": "the eleven additions, from 2002"
     },
     "needs_review": true
   },
@@ -162745,8 +162861,9 @@
     "excerpt": "Pertanto, è stabilito che nell'anno 2008 la solennità di San Giuseppe sarà celebrata il 15 marzo, ovvero il sabato precedente la Domenica delle Palme, mentre la solennità dell'Annunciazione del Signore sarà celebrata il 31 marzo, ovvero il lunedì dopo la II Domenica di Pasqua.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "src/Handlers/CalendarHandler.php",
+      "note": "15 and 31 March 2008"
     },
     "needs_review": true
   },
@@ -162788,8 +162905,9 @@
     "excerpt": "Calendarium Romanum Generale — p. 113: Ad diem 23: additur: « S. Pii de Pietrelcina, presbyteri – Memoria ».",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_2008/propriumdesanctis_2008.json",
+      "note": "from 2008"
     },
     "needs_review": true,
     "also_in": [
@@ -162863,8 +162981,9 @@
     "excerpt": "Calendarium Romanum Generale — p. 112: Ad diem 29: tollitur « martyris ».",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_1970/i18n/la.json",
+      "note": "the API never carries 'martyris'"
     },
     "needs_review": true
   },
@@ -162906,8 +163025,9 @@
     "excerpt": "Calendarium Romanum Generale — p. 116: Ad diem 9: additur: « S. Ioannis Didaci Cuauhtlatoatzin ».",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_2008/propriumdesanctis_2008.json",
+      "note": "from 2008"
     },
     "needs_review": true,
     "also_in": [
@@ -162981,8 +163101,9 @@
     "excerpt": "Calendarium Romanum Generale — p. 116: Ad diem 12: additur: « B. Mariae Virginis de Guadalupe ».",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_2008/propriumdesanctis_2008.json",
+      "note": "from 2008"
     },
     "needs_review": true,
     "also_in": [
@@ -163099,8 +163220,9 @@
     "excerpt": "Calendarium Romanum Generale / p. 112: Ad diem 29: tollitur « martyris ».",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_1970/i18n/la.json",
+      "note": "the API never carries 'martyris'"
     },
     "needs_review": true
   },
@@ -163142,8 +163264,9 @@
     "excerpt": "p. 113: Ad diem 23: additur: « S. Pii de Pietrelcina, presbyteri – Memoria ».",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_2008/propriumdesanctis_2008.json",
+      "note": "from 2008"
     },
     "needs_review": true,
     "also_in": [
@@ -163217,8 +163340,9 @@
     "excerpt": "p. 116: Ad diem 9: additur: « S. Ioannis Didaci Cuauhtlatoatzin ».",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_2008/propriumdesanctis_2008.json",
+      "note": "from 2008"
     },
     "needs_review": true,
     "also_in": [
@@ -163292,8 +163416,9 @@
     "excerpt": "p. 116: Ad diem12: additur: « B. Mariae Virginis de Guadalupe ».",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_2008/propriumdesanctis_2008.json",
+      "note": "from 2008"
     },
     "needs_review": true,
     "also_in": [
@@ -163404,8 +163529,9 @@
     "excerpt": "An liceat duos vel plures Sanctos in Patronos caelestes constituere vel alium, tamquam secundarium addere? R. Negative ad utrumque. ... Qui Patronus gradu festi de more est celebrandus, etiamsi, rationibus pastoralibus suadentibus, Apostolica Sedes gradum sollemnitatis concedere potest. ... Quo in casu Patronus secundarius gradu memoriae celebratur.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "not_applicable",
+      "applied_in": null,
+      "note": "a reply on how patrons are chosen; it sets no celebration of its own"
     },
     "needs_review": true
   },
@@ -163447,8 +163573,9 @@
     "excerpt": "Cum anno 2013, die 25 martii incidat feria II Hebdomadae Sanctae, iuxta Tabulam dierum liturgicorum secundum ordinem praecedentiae dispositam et secundum n. 60 Normarum de Anno liturgico et de Calendario, sollemnitas Annuntiationis Domini celebrabitur die 8 aprilis, scilicet feria II post Dominicam II Paschae, sicut ex editione typica tertia Missalis Romani patet.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "src/Handlers/CalendarHandler.php",
+      "note": "8 April 2013"
     },
     "needs_review": true
   },
@@ -163490,8 +163617,9 @@
     "excerpt": "Cum anno 2013, die 8 decembris incidat Dominica II Adventus, iuxta Tabulam dierum liturgicorum secundum ordinem praecedentiae dispositam et secundum nn. 5 et 60 Normarum de Anno liturgico et de Calendario, sollemnitas Immaculatae Conceptionis Beatae Mariae Virginis celebrabitur die 9 decembris, feria II post Dominica II Adventus.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "src/Handlers/CalendarHandler.php",
+      "note": "9 December 2013"
     },
     "needs_review": true
   },
@@ -163613,8 +163741,9 @@
     "excerpt": "Le Norme generali per l’Anno liturgico e il Calendario stabiliscono che le domeniche di Pasqua hanno la precedenza su tutte le solennità liturgiche (cf. n. 5). Nel caso, si tratta di “un titolo mariano non liturgico” e, dunque, neppure celebrabile con grado e con testi liturgici.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "not_applicable",
+      "applied_in": null,
+      "note": "a reply on popular festivals and processions; it sets no celebration"
     },
     "needs_review": true
   }

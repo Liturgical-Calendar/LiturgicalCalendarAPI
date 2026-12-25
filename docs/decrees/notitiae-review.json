@@ -1,0 +1,622 @@
+{
+  "N1965-006-p15-1": {
+    "status": "not_applicable",
+    "note": "a 1965 grant of a votive Mass under the 1960 rubrics, replaced by the 1969 calendar before the API's first year, 1970"
+  },
+  "N1965-NR-50-965": {
+    "status": "applied",
+    "applied_in": "src/Handlers/CalendarHandler.php",
+    "note": "the vigil Mass of a Sunday or solemnity uses the texts of the following day"
+  },
+  "N1966-018-p32-1": {
+    "status": "not_applicable",
+    "note": "a ruling for 1967, before the API's first year, 1970"
+  },
+  "N1967-036-p27-1": {
+    "status": "not_applicable",
+    "note": "a ruling for 1967, before the API's first year, 1970"
+  },
+  "N1968-042-p17-1": {
+    "status": "not_applicable",
+    "note": "a ruling for 1969, before the API's first year, 1970"
+  },
+  "N1969-046-p45-1": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_1970/propriumdesanctis_1970.json",
+    "note": "from 1970, with the Proper of Time and the engine"
+  },
+  "N1969-047-p89-1": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_1970/i18n/la.json",
+    "note": "the names of St Paul Miki and St Jerome Emiliani; the other corrections concern the commentary"
+  },
+  "N1969-048-p78-1": {
+    "status": "not_applicable",
+    "note": "unofficial answers on a church's own dedication and title, and on the Office; they set no celebration of the calendar"
+  },
+  "N1969-532-69": {
+    "status": "not_applicable",
+    "note": "an interim instruction on adapting particular calendars for 1970; it sets no celebration of its own"
+  },
+  "N1969-R-21-969": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_1970/propriumdesanctis_1970.json",
+    "note": "from 1970, with the Proper of Time and the engine"
+  },
+  "N1970-054-p48-1": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdetempore/i18n/la.json",
+    "note": "the name of Corpus Christi"
+  },
+  "N1970-054-p48-2": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_1970/propriumdesanctis_1970.json",
+    "note": "St Cajetan on 7 August, St Dominic on 8 August"
+  },
+  "N1970-054-p49-1": {
+    "status": "not_applicable",
+    "note": "keeps the interim particular calendars in use during 1971; it sets no celebration of its own"
+  },
+  "N1970-058-p10-1": {
+    "status": "not_applicable",
+    "note": "an instruction on how to draw up or revise particular calendars; it sets no celebration of its own"
+  },
+  "N1970-3106-70": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/FR/FR.json",
+    "note": "the proper calendar of France from 1971"
+  },
+  "N1971-1181-71": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "from 1972; the Immaculate Heart until 1996, when it became an obligatory memorial everywhere"
+  },
+  "N1971-944-71": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "solemnities from 1972"
+  },
+  "N1972-071-p45-1": {
+    "status": "not_applicable",
+    "note": "norms for keeping the anniversary of a dedication in a diocese; it sets no celebration of its own"
+  },
+  "N1972-928-72": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/IT/romamo_it/Diocesi di Roma.json",
+    "note": "the proper calendar of Rome from 1973"
+  },
+  "N1973-082-p37-1": {
+    "status": "not_applicable",
+    "note": "concerns which calendar religious follow; the API publishes no calendars of religious institutes"
+  },
+  "N1973-082-p38-1": {
+    "status": "not_applicable",
+    "note": "concerns where a concathedral's dedication is kept; it sets no celebration of its own"
+  },
+  "N1974-089-p46-1": {
+    "status": "applied",
+    "applied_in": "src/Handlers/CalendarHandler.php",
+    "note": "1975: Annunciation on 7 April, All Souls, Holy Cross and Lateran on their Sundays"
+  },
+  "N1974-091-p13-1": {
+    "status": "not_applicable",
+    "note": "an instruction on how to draw up or revise particular calendars; it sets no celebration of its own"
+  },
+  "N1974-2141-74": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "the revised calendar of Poland from 1975"
+  },
+  "N1975-102-p35-1": {
+    "status": "applied",
+    "applied_in": "src/Handlers/CalendarHandler.php",
+    "note": "a cathedral dedication gives way to a Sunday in Ordinary Time, e.g. Charlottetown, 26 June 2022"
+  },
+  "N1975-111-112-p67-1": {
+    "status": "applied",
+    "applied_in": "src/Handlers/CalendarHandler.php",
+    "note": "1975: no vigil Mass for 2 November"
+  },
+  "N1975-1970-74-2": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#StCatherineSiena_Doctor",
+    "note": "from 1971; also StTeresaJesus_Doctor"
+  },
+  "N1977-CD-1400-77": {
+    "status": "applied",
+    "applied_in": "src/Handlers/CalendarHandler.php",
+    "note": "the engine applies it in every year, also before 1977"
+  },
+  "N1978-CD-939-78": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_1970/propriumdesanctis_1970.json",
+    "note": "the Netherlands keeps 1 and 2 November from the General Roman Calendar"
+  },
+  "N1979-CD-1051-79": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "17 July from 1980; from 2000 on 8 June"
+  },
+  "N1979-CD-464-79": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/NL/roermo_nl/Roermond.json",
+    "note": "memorial on 15 January from 1979; as a saint from 2004"
+  },
+  "N1980-163-p56-1": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/wider_regions/europe/europe.json",
+    "note": "feast on 11 July throughout Europe"
+  },
+  "N1980-175-p7-1": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/wider_regions/europe/europe.json",
+    "note": "from 1980"
+  },
+  "N1981-CD-199-81": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/wider_regions/europe/europe.json",
+    "note": "feast on 14 February; the data start in 1980, the letter says from 1981"
+  },
+  "N1982-197-p71-1": {
+    "status": "not_applicable",
+    "note": "a recommendation of the US bishops' liturgy committee, not an act; the decree that followed is Prot. CD 1208/82"
+  },
+  "N1982-CD-908-82": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/NL/sherto_nl/’s-Hertogenbosch.json",
+    "note": "memorial on 14 January; the calendar carries it from 1979"
+  },
+  "N1983-CD-1589-83": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "from 1984"
+  },
+  "N1983-CD-696-83": {
+    "status": "not_applicable",
+    "note": "names a patron of the bishops of Latin America, a body of persons; it sets no celebration, date or grade"
+  },
+  "N1984-CD-600-84": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_1970/i18n/la.json",
+    "note": "the name is used from 1970"
+  },
+  "N1985-225-p36-1": {
+    "status": "not_applicable",
+    "note": "publishes a Mass text; the feast's grade comes from the letter of 18 January 1981 (Prot. CD 199/81)"
+  },
+  "N1986-245-p58-1": {
+    "status": "not_applicable",
+    "note": "general norms for the calendars of Italian dioceses united in 1986; they set no particular celebration"
+  },
+  "N1987-251-p67-1": {
+    "status": "applied",
+    "applied_in": "src/Handlers/CalendarHandler.php",
+    "note": "18 March 1989"
+  },
+  "N1987-251-p67-2": {
+    "status": "applied",
+    "applied_in": "src/Handlers/CalendarHandler.php",
+    "note": "3 April 1989 and every later year"
+  },
+  "N1987-662-87": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/CA/CA.json",
+    "note": "memorial on 12 January; the data give it from 1983"
+  },
+  "N1988-1280-88": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "from 1989"
+  },
+  "N1988-998-88": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/NL/rotter_nl/Rotterdam.json",
+    "note": "optional memorial on 17 August; the calendar carries it from 1979; the Noordwijk memorial is not shown"
+  },
+  "N1989-275-p17-1": {
+    "status": "applied",
+    "applied_in": "src/Handlers/CalendarHandler.php",
+    "note": "the following Monday"
+  },
+  "N1989-355-89": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "from 1989"
+  },
+  "N1990-CD-212-90": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "memorial 1990-2003; optional memorial from 2004"
+  },
+  "N1990-CD-500-89": {
+    "status": "applied",
+    "applied_in": "src/Handlers/CalendarHandler.php",
+    "note": "the engine applies it in every year, also before 1990"
+  },
+  "N1990-CD-879-90": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/CA/CA.json",
+    "note": "from 1991"
+  },
+  "N1992-CD-5-92": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "national optional memorials from 1992-1993; the diocesan memorials are not in the API"
+  },
+  "N1995-2295-93-L": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "from 1995"
+  },
+  "N1996-2376-95-L": {
+    "status": "applied",
+    "applied_in": "src/Handlers/CalendarHandler.php",
+    "note": "obligatory memorial from 1996"
+  },
+  "N1997-127-97-L": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "from 1998"
+  },
+  "N1997-372-374-p14-1": {
+    "status": "not_applicable",
+    "note": "an instruction on how to draw up or revise particular calendars; it sets no celebration of its own"
+  },
+  "N1997-375-377-p4-1": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#StThereseChildJesus_Doctor",
+    "note": "from 1998"
+  },
+  "N1998-2515-98-L": {
+    "status": "not_applicable",
+    "note": "concerns the dedication of churches to Blesseds; it sets no celebration"
+  },
+  "N1998-2671-98-L": {
+    "status": "applied",
+    "applied_in": "src/Handlers/CalendarHandler.php",
+    "note": "from 1996; e.g. 28 June 2003"
+  },
+  "N1999-1044-97-L": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "3 October up to 1999; from 2000 on 8 July"
+  },
+  "N1999-1172-99-L": {
+    "status": "not_applicable",
+    "note": "an instruction on how to draw up or revise particular calendars; it sets no celebration of its own"
+  },
+  "N1999-1201-99-L": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "from 2000, on 12 June (Prot. 2674/99/L)"
+  },
+  "N1999-2350-99-L": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/wider_regions/europe/europe.json",
+    "note": "feasts; the data start in 1999, the letter says from 2000"
+  },
+  "N1999-2674-99-L": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "from 2000"
+  },
+  "N1999-284-98-L": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "the revised calendar of Poland from 2000"
+  },
+  "N1999-329-99-L": {
+    "status": "not_applicable",
+    "note": "concerns the titles of churches and the choice of patrons; it sets no celebration"
+  },
+  "N1999-398-399-p3-1": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/wider_regions/europe/europe.json",
+    "note": "from 1999"
+  },
+  "N2000-1002-98-L": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "from 2001"
+  },
+  "N2000-143-00-L": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_2002/propriumdesanctis_2002.json",
+    "note": "the API uses the third edition from 2002"
+  },
+  "N2000-2835-99-L": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "2000-2016"
+  },
+  "N2000-410-411-p9-1": {
+    "status": "not_applicable",
+    "note": "concerns the choice of the day for dedicating a church; it sets no celebration"
+  },
+  "N2001-2492-01-L": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_2002/propriumdesanctis_2002.json",
+    "note": "from 2002"
+  },
+  "N2001-2492-01-L-2": {
+    "status": "applied",
+    "applied_in": "src/Handlers/CalendarHandler.php",
+    "note": "12 August from 2002"
+  },
+  "N2001-423-p13-1": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_2002/propriumdesanctis_2002.json",
+    "note": "the eleven additions, from 2002"
+  },
+  "N2001-551-00-L": {
+    "status": "not_applicable",
+    "note": "concerns the Martyrology, which the API does not publish"
+  },
+  "N2002-1119-02-L": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "from 2003"
+  },
+  "N2002-1173-02-L": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "from 2003"
+  },
+  "N2002-450-02-L": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "feast from 2002"
+  },
+  "N2002-795-02-L": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "from 2002"
+  },
+  "N2003-1615-03-L": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "from 2004"
+  },
+  "N2003-1784-01-L": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "settings_history: Ascension on Sunday from 2004"
+  },
+  "N2003-1784-01-L-2": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "settings_history: not of obligation from 2004"
+  },
+  "N2004-1140-04-L": {
+    "status": "not_applicable",
+    "note": "concerns the Martyrology, which the API does not publish"
+  },
+  "N2005-2025-03-L": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/NL/sherto_nl/’s-Hertogenbosch.json",
+    "note": "memorial on 7 July; the feast in the cathedral and city is not shown"
+  },
+  "N2005-213-05-L": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "from 2005"
+  },
+  "N2005-68-05-L": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "memorial from 2006"
+  },
+  "N2006-475-476-p34-1": {
+    "status": "applied",
+    "applied_in": "src/Handlers/CalendarHandler.php",
+    "note": "15 and 31 March 2008"
+  },
+  "N2006-483-484-p108-1": {
+    "status": "not_applicable",
+    "note": "criteria for inserting saints into the General Calendar; it sets no celebration"
+  },
+  "N2008-15-08-L": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "from 2008"
+  },
+  "N2008-16-08-L": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "from 2008"
+  },
+  "N2008-268-08-L": {
+    "status": "applied",
+    "applied_in": "src/Handlers/CalendarHandler.php",
+    "note": "25 January 2009 only"
+  },
+  "N2008-503-504-p51-1": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_2008/propriumdesanctis_2008.json",
+    "note": "from 2008"
+  },
+  "N2008-503-504-p51-2": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_1970/i18n/la.json",
+    "note": "the API never carries 'martyris'"
+  },
+  "N2008-503-504-p51-3": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_2008/propriumdesanctis_2008.json",
+    "note": "from 2008"
+  },
+  "N2008-503-504-p51-4": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_2008/propriumdesanctis_2008.json",
+    "note": "from 2008"
+  },
+  "N2008-515-516-p51-1": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_1970/i18n/la.json",
+    "note": "the API never carries 'martyris'"
+  },
+  "N2008-515-516-p51-2": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_2008/propriumdesanctis_2008.json",
+    "note": "from 2008"
+  },
+  "N2008-515-516-p51-3": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_2008/propriumdesanctis_2008.json",
+    "note": "from 2008"
+  },
+  "N2008-515-516-p51-4": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_2008/propriumdesanctis_2008.json",
+    "note": "from 2008"
+  },
+  "N2009-513-514-p54-1": {
+    "status": "not_applicable",
+    "note": "a reply on how patrons are chosen; it sets no celebration of its own"
+  },
+  "N2010-795-10-L": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "from 2011"
+  },
+  "N2011-119-11-L-2": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "memorial from 2011"
+  },
+  "N2011-300-11-L": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "memorial from 2011"
+  },
+  "N2012-1040-11-L": {
+    "status": "not_applicable",
+    "note": "approves the Latin texts and the Martyrology entry of the feast; outside the calendar"
+  },
+  "N2012-452-12-L": {
+    "status": "applied",
+    "applied_in": "src/Handlers/CalendarHandler.php",
+    "note": "from 2012, in the national calendars that took it up (PL, NL)"
+  },
+  "N2012-549-550-p80-1": {
+    "status": "applied",
+    "applied_in": "src/Handlers/CalendarHandler.php",
+    "note": "8 April 2013"
+  },
+  "N2012-549-550-p80-2": {
+    "status": "applied",
+    "applied_in": "src/Handlers/CalendarHandler.php",
+    "note": "9 December 2013"
+  },
+  "N2013-45-13-L": {
+    "status": "applied",
+    "applied_in": "src/Handlers/CalendarHandler.php",
+    "note": "Thursday after Pentecost, enabled by eternal_high_priest in PL.json; the engine gives it from 2012"
+  },
+  "N2013-646-12-L": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#StJohnPaulII_Create",
+    "note": "through the General Roman Calendar from 2014"
+  },
+  "N2014-309-14": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#StJohnXXIII_Create",
+    "note": "with StJohnPaulII_Create, from 2014"
+  },
+  "N2014-368-14": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "2 May 2015; the extra Mass on 3 May is not shown"
+  },
+  "N2015-153-15": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/HR/HR.json"
+  },
+  "N2016-257-16": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#StMaryMagdalene_Upgrade",
+    "note": "feast from 2016"
+  },
+  "N2016-32-16": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/CA/CA.json",
+    "note": "the revised calendar of Canada from 2016"
+  },
+  "N2016-531-16": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/IT/IT.json",
+    "note": "from 2017"
+  },
+  "N2016-717-15": {
+    "status": "not_applicable",
+    "note": "concerns temporary cult while relics of a Blessed travel; it sets no celebration of the calendar"
+  },
+  "N2017-201-17": {
+    "status": "not_applicable",
+    "note": "a reply on popular festivals and processions; it sets no celebration"
+  },
+  "N2017-510-16": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "the revised calendar of Poland from 2017"
+  },
+  "N2018-10-18": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#MaryMotherChurch_Create",
+    "note": "from 2018"
+  },
+  "N2018-138-18": {
+    "status": "applied",
+    "applied_in": "src/Handlers/CalendarHandler.php",
+    "note": "the memorial prevails over another memorial, e.g. St Justin on 1 June 2020"
+  },
+  "N2019-211-19": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "2 May 2020"
+  },
+  "N2019-25-19": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/NL/roermo_nl/Roermond.json",
+    "note": "from 2020"
+  },
+  "N2019-29-19": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#StPaulVI_Create",
+    "note": "from 2019"
+  },
+  "N2019-404-19": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#OurLadyOfLoreto_Create",
+    "note": "from 2019"
+  },
+  "N2020-116-20": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/NL/grolee_nl/Groningen–Leeuwarden.json",
+    "note": "feast on 25 May from 2020, 19 September before"
+  },
+  "N2020-118-20": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "from 2020"
+  },
+  "N2020-229-20": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#StFaustinaKowalska_Create",
+    "note": "from 2020"
+  },
+  "N2021-394-21": {
+    "status": "not_applicable",
+    "note": "a procedural norm on the approval of particular calendars; it sets no celebration"
+  },
+  "N2021-40-21": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#StGregoryNarek_Create",
+    "note": "with StJohnAvila_Create and StHildegardBingen_Create, from 2021"
+  },
+  "N2021-619-21": {
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
+    "note": "from 2022"
+  }
+}
