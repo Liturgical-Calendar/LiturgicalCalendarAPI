@@ -386,8 +386,11 @@
                     "required": [
                         "action",
                         "since_year",
-                        "missal",
                         "reason"
+                    ],
+                    "anyOf": [
+                        { "required": ["missal"] },
+                        { "required": ["decree"] }
                     ]
                 }
             },

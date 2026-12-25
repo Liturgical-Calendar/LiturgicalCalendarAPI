@@ -278,6 +278,18 @@ class RowDecreeSchemaTest extends TestCase
         $this->addToAssertionCount(1);
     }
 
+    public function testAMoveNeedsAMissalOrADecree(): void
+    {
+        $event = ['event_key' => 'StJoseph', 'month' => 4, 'day' => 28];
+        $base  = ['action' => 'moveEvent', 'since_year' => 2000, 'reason' => 'Impeded.'];
+
+        self::validate(LitSchema::NATIONAL, $event, $base, ['decree' => self::DECREE]);
+        self::validate(LitSchema::NATIONAL, $event, $base, ['missal' => 'EDITIO_TYPICA_2008']);
+
+        $this->expectException(InvalidValue::class);
+        self::validate(LitSchema::NATIONAL, $event, $base, []);
+    }
+
     public function testAWiderRegionRowStillNeedsItsUrl(): void
     {
         $this->expectException(InvalidValue::class);
