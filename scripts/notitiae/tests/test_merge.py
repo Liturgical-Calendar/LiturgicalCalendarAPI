@@ -164,3 +164,19 @@ class ReviewTest(unittest.TestCase):
         e["api"].update(status="applied", applied_in="decrees.json", note="n")
         out = merge([[e]], IMPL, {"N1976-1-76": {"status": "recorded"}})
         self.assertEqual({"calendar_implemented": True, "status": "recorded", "applied_in": None}, out[0]["api"])
+
+    def test_fields_of_the_wrong_type_are_refused(self):
+        bad = [
+            {"status": "applied", "applied_in": 123},
+            {"status": "applied", "applied_in": "a.json", "note": True},
+            {"status": "not_applicable", "note": True},
+            {"status": "not_applicable", "note": "x", "applied_in": 5},
+            {"status": "recorded", "note": ""},
+        ]
+        for decision in bad:
+            with self.subTest(decision=decision), self.assertRaises(ValueError):
+                merge([[entry("N1976-1-76", "CD 1/76", "1976-01-01")]], IMPL, {"N1976-1-76": decision})
+
+    def test_a_decision_that_is_not_an_object_is_refused(self):
+        with self.assertRaises(ValueError):
+            merge([[entry("N1976-1-76", "CD 1/76", "1976-01-01")]], IMPL, {"N1976-1-76": "applied"})

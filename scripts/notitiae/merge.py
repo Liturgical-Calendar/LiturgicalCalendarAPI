@@ -107,6 +107,12 @@ def apply_review(by_id: dict[str, dict], review: dict[str, dict]) -> None:
     if unknown:
         raise ValueError(f"the review decides acts the register does not hold: {', '.join(unknown)}")
     for id_, decision in review.items():
+        if not isinstance(decision, dict):
+            raise ValueError(f"{id_}: a decision must be an object, not {decision!r}")
+        for field in ("applied_in", "note"):
+            value = decision.get(field)
+            if value is not None and not (isinstance(value, str) and value.strip()):
+                raise ValueError(f"{id_}: {field} must be a non-empty string, not {value!r}")
         status = decision.get("status")
         if status not in STATUSES:
             raise ValueError(f"{id_}: unknown status {status!r}")
