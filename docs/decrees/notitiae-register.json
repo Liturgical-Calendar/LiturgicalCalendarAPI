@@ -140051,7 +140051,7 @@
     "kind": "transfer",
     "target": {
       "level": "national",
-      "nation": null,
+      "nation": "ZA",
       "diocese": null,
       "diocese_id": null,
       "institute": null
@@ -140346,7 +140346,7 @@
     "kind": "new_celebration",
     "target": {
       "level": "national",
-      "nation": null,
+      "nation": "ZA",
       "diocese": null,
       "diocese_id": null,
       "institute": null
