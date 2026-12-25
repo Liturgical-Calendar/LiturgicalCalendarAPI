@@ -81595,7 +81595,7 @@
       "calendar_implemented": true,
       "status": "applied",
       "applied_in": "jsondata/sourcedata/rite/roman/calendars/wider_regions/americas/americas.json",
-      "note": "Our Lady of Guadalupe is a feast on 12 December in every calendar of the Americas from 1999"
+      "note": "Our Lady of Guadalupe is a feast on 12 December in every calendar of the Americas from 1999: the region creates the feast until 2007, and raises the General Roman Calendar's memorial to a feast from 2008, when the Missal brings it in"
     },
     "needs_review": false,
     "also_in": [
@@ -122451,7 +122451,7 @@
       "calendar_implemented": true,
       "status": "applied",
       "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/IT/romamo_it/Diocesi di Roma.json",
-      "note": "Rome keeps the memorial on 22 October: as Blessed John Paul II from 2011 to 2013, as Saint from his canonization in 2014; the Polish dioceses keep it through the national calendar"
+      "note": "Rome keeps the obligatory memorial on 22 October from 2011 to 2023: as Blessed John Paul II until 2013, as Saint from his canonization in 2014. From 2024, the year Rome's calendar was revised, the API gives the optional memorial of the General Roman Calendar. The Polish dioceses keep the memorial through the national calendar"
     },
     "needs_review": false,
     "also_in": [

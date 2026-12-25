@@ -3,11 +3,33 @@
         {
             "liturgical_event": {
                 "event_key": "OurLadyOfGuadalupe",
+                "color": [ "white" ],
+                "grade": 4,
+                "day": 12,
+                "month": 12,
+                "common": [ "Blessed Virgin Mary" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1999,
+                "until_year": 2008,
+                "reason": "Inscribed on 12 December as a feast in the calendar of every nation of America by the Congregation's decree of 25 March 1999, until the 2008 Missal brings the celebration into the General Roman Calendar.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "803\/99\/L",
+                    "date": "1999-03-25",
+                    "register_id": "N1999-803-99-L"
+                }
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "OurLadyOfGuadalupe",
                 "grade": 4
             },
             "metadata": {
                 "action": "makePatron",
-                "since_year": 1999,
+                "since_year": 2008,
                 "url": "https:\/\/www.vatican.va\/content\/john-paul-ii\/%s\/homilies\/1999\/documents\/hf_jp-ii_hom_19990123_mexico-guadalupe.html",
                 "url_lang_map": {
                     "de": "de",
