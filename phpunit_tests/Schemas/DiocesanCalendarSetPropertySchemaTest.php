@@ -132,6 +132,7 @@ final class DiocesanCalendarSetPropertySchemaTest extends TestCase
                     'property'    => 'grade',
                     'since_year'  => 2024,
                     'form_rownum' => 1,
+                    'reason'      => 'Patrons of the diocese.',
                 ],
             ],
         ]));

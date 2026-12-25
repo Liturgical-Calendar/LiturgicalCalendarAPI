@@ -52,25 +52,38 @@ final class CalendarHandlerMoveByDecreeTest extends AbstractHandlerTestCase
         self::$root          = self::createShadowProjectRoot(Router::$apiFilePath, 'litcal-move-by-decree');
         Router::$apiFilePath = self::$root . DIRECTORY_SEPARATOR;
 
-        $file     = strtr(JsonData::NATIONAL_CALENDAR_FILE->path(), ['{nation}' => 'CA']);
+        self::citeADecreeInsteadOfTheMissal('CA', 'StRayPenyafort', ['authority' => 'bishops_conference', 'protocol' => '1/16']);
+        self::citeADecreeInsteadOfTheMissal('US', 'StVincentDeacon', ['authority' => 'bishops_conference', 'protocol' => '2/16']);
+    }
+
+    /**
+     * Replaces the `missal` of a nation's `moveEvent` row with a decree, in the shadow copy.
+     *
+     * @param array<string,string> $decree
+     */
+    private static function citeADecreeInsteadOfTheMissal(string $nation, string $eventKey, array $decree): void
+    {
+        $file     = strtr(JsonData::NATIONAL_CALENDAR_FILE->path(), ['{nation}' => $nation]);
         $calendar = json_decode((string) file_get_contents($file), true, 512, JSON_THROW_ON_ERROR);
         if (!is_array($calendar) || !is_array($calendar['litcal'] ?? null)) {
             throw new \RuntimeException("No litcal in {$file}");
         }
         $changed = false;
         foreach ($calendar['litcal'] as $i => $row) {
-            if (is_array($row) && is_array($row['metadata'] ?? null) && ( $row['metadata']['action'] ?? null ) === 'moveEvent') {
-                if (( $row['liturgical_event']['event_key'] ?? null ) !== 'StRayPenyafort') {
-                    throw new \RuntimeException('The first moveEvent row of the Canadian calendar is no longer StRayPenyafort');
-                }
+            if (
+                is_array($row)
+                && is_array($row['metadata'] ?? null)
+                && ( $row['metadata']['action'] ?? null ) === 'moveEvent'
+                && ( $row['liturgical_event']['event_key'] ?? null ) === $eventKey
+            ) {
                 unset($calendar['litcal'][$i]['metadata']['missal']);
-                $calendar['litcal'][$i]['metadata']['decree'] = ['authority' => 'bishops_conference', 'protocol' => '1/16'];
+                $calendar['litcal'][$i]['metadata']['decree'] = $decree;
                 $changed                                      = true;
                 break;
             }
         }
         if (!$changed) {
-            throw new \RuntimeException('No moveEvent row in the Canadian calendar');
+            throw new \RuntimeException("No moveEvent row for {$eventKey} in the calendar of {$nation}");
         }
         file_put_contents($file, json_encode($calendar, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
     }
@@ -100,13 +113,14 @@ final class CalendarHandlerMoveByDecreeTest extends AbstractHandlerTestCase
 
     /**
      * @param int $year
+     * @param string $nation
      * @return list<string>
      */
-    private function messagesFor(int $year): array
+    private function messagesFor(int $year, string $nation = 'CA'): array
     {
-        $handler = new CalendarHandler(['nation', 'CA', (string) $year]);
+        $handler = new CalendarHandler(['nation', $nation, (string) $year]);
         $handler->setAllowedReturnTypes([ReturnTypeParam::JSON]);
-        $response = $handler->handle($this->requestFor('GET', "/calendar/nation/CA/$year", ['Accept' => 'application/json', 'Accept-Language' => 'en']));
+        $response = $handler->handle($this->requestFor('GET', "/calendar/nation/$nation/$year", ['Accept' => 'application/json', 'Accept-Language' => 'en']));
         self::assertSame(200, $response->getStatusCode());
         $body = $this->decodeJsonBody($response);
         self::assertIsArray($body['messages'] ?? null);
@@ -133,6 +147,22 @@ final class CalendarHandlerMoveByDecreeTest extends AbstractHandlerTestCase
      * The suppressed branch of moveLiturgicalEventDate() is guarded by the same test as its only caller, so no calendar
      * request reaches it; it is driven here on a small collection, where 8 January holds a Memorial.
      */
+    public function testTheMessageForAnOccupiedNewDateCitesTheDecree(): void
+    {
+        // 2023: 8 January is a Sunday, so St Raymond cannot be moved there and is removed.
+        $messages = array_values(array_filter($this->messagesFor(2023), static fn (string $m): bool => str_contains($m, 'could not take place')));
+        self::assertCount(1, $messages);
+        self::assertStringContainsString('as per a decree of the Bishops\' Conference (Prot. N. 1/16)', $messages[0]);
+    }
+
+    public function testTheMessageForAReinstatedCelebrationCitesTheDecree(): void
+    {
+        // 2023: 22 January is a Sunday, which suppresses St Vincent; he is brought back on Monday 23 January.
+        $messages = array_values(array_filter($this->messagesFor(2023, 'US'), static fn (string $m): bool => str_contains($m, 'Saint Vincent') && str_contains($m, 'has been moved from')));
+        self::assertCount(1, $messages);
+        self::assertStringContainsString('as per a decree of the Bishops\' Conference (Prot. N. 2/16)', $messages[0]);
+    }
+
     public function testTheSuppressedMessageCitesTheDecree(): void
     {
         $params = ( new \ReflectionClass(CalendarParams::class) )->newInstanceWithoutConstructor();
