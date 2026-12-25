@@ -44,8 +44,9 @@ IMPL_INTRO = (
     "This epic tracks decrees and concessions recorded in the Notitiae survey "
     "(`docs/decrees/notitiae-register.json`) that target calendars the API already implements: the "
     "General Roman Calendar, wider regions, nations and dioceses. Each row below counts survey entries "
-    "for that calendar; a decree becomes \"Applied\" once a PR lands it in `jsondata/` and sets "
-    "`api.status` to `applied` in the register."
+    "for that calendar; a decree becomes \"Applied\" once a PR lands it in `jsondata/` and records the "
+    "decision in `docs/decrees/notitiae-review.json`, from which `python3 -m notitiae.merge` sets the "
+    "register's status (never edit the status in the register itself: the merge overwrites it)."
 )
 NOTIMPL_INTRO = (
     "This epic tracks decrees and concessions recorded in the Notitiae survey for calendars the API "

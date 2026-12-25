@@ -71,6 +71,11 @@ class RenderTest(unittest.TestCase):
         e["api"].pop("note")
         self.assertNotIn("not applicable", compact_checkbox_line(e))
 
+    def test_the_intro_sends_decisions_to_the_review_file_not_the_register(self):
+        from notitiae.issues import IMPL_INTRO
+        self.assertIn("docs/decrees/notitiae-review.json", IMPL_INTRO)
+        self.assertNotIn("to `applied` in the register", IMPL_INTRO)
+
     def test_implemented_table_counts(self):
         a = entry("N1976-1-76", "CD 1/76", "1976-01-01", level="general", nation=None)
         a["api"].update(calendar_implemented=True, status="applied")
