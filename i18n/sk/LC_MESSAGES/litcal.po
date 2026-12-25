@@ -7,10 +7,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-25 11:32+0000\n"
-"PO-Revision-Date: 2026-12-23 03:01+0000\n"
-"Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
+"PO-Revision-Date: 2026-12-26 00:51+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Slovak <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/sk/>\n"
 "Language: sk\n"
@@ -1573,8 +1573,8 @@ msgid ""
 "The %1$s '%2$s' has been moved from %3$s to %4$s since the year %5$d in the "
 "national calendar '%6$s' as per %8$s, applicable to the year %7$d."
 msgstr ""
-"%1$s '%2$s' bol presunutý z %3$s do %4$s od roku %5$d v národnom kalendári "
-"'%6$s', platnom pre rok %7$d."
+"Toto \"%1$s\" \"%2$s\" bolo presunuté z %3$s do %4$s od roku %5$d v národnom "
+"kalendári \"%6$s\" podľa %8$s, platné pre rok %7$d."
 
 #. translators:
 #.  1. Name of the liturgical event
@@ -1630,10 +1630,10 @@ msgid ""
 "the year %5$d since the new date %2$s seems to be a Sunday or a liturgical "
 "event of greater rank."
 msgstr ""
-"Liturgická udalosť '%1$s' bola v národnom kalendári '%4$s' od roku %3$d "
-"presunutá na %2$s, ale v roku %5$d sa to nemohlo uskutočniť, pretože nový "
-"dátum %2$s pripadá zrejme na nedeľu alebo na liturgickú udalosť vyššieho "
-"stupňa."
+"Liturgická udalosť \"%1$s\" bola presunutá na %2$s od roku %3$d v národnom "
+"kalendári \"%4$s\" podľa %6$s, ale toto sa nemohlo uskutočniť v roku %5$d od "
+"nového termínu %2$s sa zdá, že ide o nedeľu alebo o liturgickú udalosť "
+"vyššieho stupňa."
 
 #. translators: 1. Country name, 2. List of missals
 #: src/Handlers/CalendarHandler.php:6031
@@ -1730,8 +1730,8 @@ msgid ""
 "The %1$s '%2$s' is transferred from %5$s to %6$s as per %7$s, to make room "
 "for '%3$s': applicable to the year %4$d."
 msgstr ""
-"%1$s '%2$s' je presunutý z %5$s do %6$s podľa %7$s, aby sa uvoľnilo miesto "
-"pre '%3$s': platné pre rok %4$d."
+"Toto \"%1$s\" \"%2$s\" bolo presunuté z %5$s do %6$s podľa %7$s, aby sa "
+"uvoľnilo miesto pre \"%3$s\": platné pre rok %4$d."
 
 #. translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. Old date, 4. New date, 5. Roman Missal edition, 6. New liturgical event name, 7. Superseding liturgical event grade, 8. Superseding liturgical event name, 9: Requested calendar year
 #: src/Handlers/CalendarHandler.php:6557
@@ -1752,8 +1752,9 @@ msgid ""
 "to make room for '%6$s', however it is suppressed by the %7$s '%8$s' in the "
 "year %9$d."
 msgstr ""
-"%1$s '%2$s' by bol presunutý z %3$s do %4$s podľa %5$s, aby sa uvoľnilo "
-"miesto pre '%6$s', avšak je potlačený %7$s '%8$s' v roku %9$d."
+"Toto \"%1$s\" \"%2$s\" by bolo presunuté z %3$s na %4$s podľa %5$s, aby sa "
+"uvoľnilo miesto pre \"%6$s\", no je potlačené nariadením \"%7$s\" \"%8$s\" v "
+"roku %9$d."
 
 #. translators: 1. Name of the mobile liturgical event being created, 2. Name of the liturgical event that it is relative to
 #: src/Handlers/CalendarHandler.php:6748
@@ -2073,24 +2074,27 @@ msgstr "alebo"
 
 #. translators: follows "as per" in the message that a celebration was moved
 #: src/Models/RegionalData/RowDecree.php:74
+#, fuzzy
 msgid "a decree of the Apostolic See"
-msgstr ""
+msgstr "dekrét Apoštolského stolca"
 
 #. translators: follows "as per" in the message that a celebration was moved
 #: src/Models/RegionalData/RowDecree.php:76
+#, fuzzy
 msgid "a decree of the Bishops' Conference"
-msgstr ""
+msgstr "dekrét biskupskej konferencie"
 
 #. translators: follows "as per" in the message that a celebration was moved; also stands for a diocesan liturgical office
 #: src/Models/RegionalData/RowDecree.php:78
+#, fuzzy
 msgid "a decree of the diocesan Bishop"
-msgstr ""
+msgstr "dekrét diecézneho biskupa"
 
 #. translators: 1. A decree of an authority, 2. The protocol number of the decree, without "Prot. N."
 #: src/Models/RegionalData/RowDecree.php:87
-#, php-format
+#, fuzzy, php-format
 msgid "%1$s (Prot. N. %2$s)"
-msgstr ""
+msgstr "%1$s (Prot. N. %2$s)"
 
 #~ msgid "Divine Mercy Sunday"
 #~ msgstr "Nedeľa Božieho milosrdenstva"
