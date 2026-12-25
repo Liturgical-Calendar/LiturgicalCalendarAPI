@@ -128,3 +128,39 @@ class NormaliseIdTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReviewTest(unittest.TestCase):
+    def test_a_decision_sets_status_applied_in_and_note(self):
+        review = {
+            "N1976-1-76": {"status": "applied", "applied_in": "nations/IT/IT.json", "note": "since 1977"},
+            "N1976-2-76": {"status": "not_applicable", "note": "before 1970"},
+        }
+        out = merge([[entry("N1976-1-76", "CD 1/76", "1976-01-01"), entry("N1976-2-76", "CD 2/76", "1976-02-01")]], IMPL, review)
+        self.assertEqual({"calendar_implemented": True, "status": "applied", "applied_in": "nations/IT/IT.json", "note": "since 1977"}, out[0]["api"])
+        self.assertEqual({"calendar_implemented": True, "status": "not_applicable", "applied_in": None, "note": "before 1970"}, out[1]["api"])
+
+    def test_an_act_without_a_decision_keeps_its_status(self):
+        e = entry("N1976-1-76", "CD 1/76", "1976-01-01")
+        e["api"].update(status="applied", applied_in="decrees.json")
+        out = merge([[e]], IMPL, {})
+        self.assertEqual(("applied", "decrees.json"), (out[0]["api"]["status"], out[0]["api"]["applied_in"]))
+
+    def test_a_decision_for_an_unknown_id_is_refused(self):
+        with self.assertRaises(ValueError) as cm:
+            merge([[entry("N1976-1-76", "CD 1/76", "1976-01-01")]], IMPL, {"N1976-9-76": {"status": "not_applicable", "note": "x"}})
+        self.assertIn("N1976-9-76", str(cm.exception))
+
+    def test_an_applied_decision_must_say_where(self):
+        with self.assertRaises(ValueError):
+            merge([[entry("N1976-1-76", "CD 1/76", "1976-01-01")]], IMPL, {"N1976-1-76": {"status": "applied"}})
+
+    def test_a_not_applicable_decision_must_say_why(self):
+        with self.assertRaises(ValueError):
+            merge([[entry("N1976-1-76", "CD 1/76", "1976-01-01")]], IMPL, {"N1976-1-76": {"status": "not_applicable"}})
+
+    def test_a_decision_back_to_recorded_clears_applied_in_and_note(self):
+        e = entry("N1976-1-76", "CD 1/76", "1976-01-01")
+        e["api"].update(status="applied", applied_in="decrees.json", note="n")
+        out = merge([[e]], IMPL, {"N1976-1-76": {"status": "recorded"}})
+        self.assertEqual({"calendar_implemented": True, "status": "recorded", "applied_in": None}, out[0]["api"])

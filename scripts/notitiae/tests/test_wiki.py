@@ -49,6 +49,31 @@ class RenderWikiTest(unittest.TestCase):
             " — followed in decrees.json ⚠ summary not yet checked against the source",
         )
 
+    def test_a_not_applicable_act_is_marked_and_says_why(self):
+        e = implemented(entry("N1966-1-66", "SCR 1/66", "1966-05-13"))
+        e["api"].update(status="not_applicable", note="a ruling for 1967, before the API's first year")
+        self.assertEqual(mark(e), "⚪")
+        outside = entry("N1966-2-66", "SCR 2/66", "1966-05-14")
+        outside["api"].update(status="not_applicable", note="procedural")
+        self.assertEqual(mark(outside), "⚪")
+        self.assertEqual(
+            line(e),
+            "- ⚪ 1966-05-13 · SCR 1/66 · s ([Notitiae 1976 p. ?](https://x/y.pdf#page=5))"
+            " — not applicable: a ruling for 1967, before the API's first year",
+        )
+
+    def test_an_applied_act_shows_its_note(self):
+        e = implemented(entry("N1976-1-76", "CD 1/76", "1976-01-01"))
+        e["api"].update(status="applied", applied_in="nations/IT/IT.json", note="from 1977")
+        self.assertTrue(line(e).endswith(" — followed in nations/IT/IT.json (from 1977)"))
+
+    def test_main_page_counts_and_explains_the_not_applicable_mark(self):
+        e = implemented(entry("N1966-1-66", "SCR 1/66", "1966-05-13", level="general", nation=None))
+        e["api"].update(status="not_applicable", note="procedural")
+        main = render_wiki([e], {}, {})[MAIN_PAGE]
+        self.assertIn("- ⚪ the act cannot be followed by a calendar API; the line says why", main)
+        self.assertIn("not applicable: 1.", main)
+
     def test_main_page_holds_implemented_and_index(self):
         g = implemented(entry("N-GEN", "P 1", "1970-01-01", level="general", nation=None))
         it = entry("N-IT", "P 2", "1971-01-01", nation="IT")

@@ -8,6 +8,8 @@ from notitiae.corpus import REPO_ROOT
 
 REGISTER = REPO_ROOT / "docs/decrees/notitiae-register.json"
 FRAGMENTS = REPO_ROOT / "docs/decrees/register"
+REVIEW = REPO_ROOT / "docs/decrees/notitiae-review.json"
+STATUSES = ("recorded", "applied", "not_applicable", "rejected")
 
 
 def implemented_calendars(repo_root: Path = REPO_ROOT) -> dict:
@@ -67,7 +69,7 @@ def _unsafe_to_fold(kept: dict, new: dict) -> bool:
     return a is None or b is None or a != b
 
 
-def merge(fragments: list[list[dict]], impl: dict) -> list[dict]:
+def merge(fragments: list[list[dict]], impl: dict, review: dict[str, dict] | None = None) -> list[dict]:
     by_id: dict[str, dict] = {}
     for frag in fragments:
         for e in frag:
@@ -91,7 +93,33 @@ def merge(fragments: list[list[dict]], impl: dict) -> list[dict]:
                 by_id[e["id"]] = e
                 for source in extra:
                     _cite(e, source)
+    apply_review(by_id, review or {})
     return sorted(by_id.values(), key=sort_key)
+
+
+def apply_review(by_id: dict[str, dict], review: dict[str, dict]) -> None:
+    """Set each reviewed act's `api.status`, `applied_in` and `note` from its decision in the review file.
+
+    A decision names where the API follows the act (`applied_in`, required for `applied`) or why a calendar API cannot
+    follow it (`note`, required for `not_applicable`). An act with no decision keeps the status it has.
+    """
+    unknown = sorted(set(review) - set(by_id))
+    if unknown:
+        raise ValueError(f"the review decides acts the register does not hold: {', '.join(unknown)}")
+    for id_, decision in review.items():
+        status = decision.get("status")
+        if status not in STATUSES:
+            raise ValueError(f"{id_}: unknown status {status!r}")
+        if status == "applied" and not decision.get("applied_in"):
+            raise ValueError(f"{id_}: an applied act must say where the API follows it (applied_in)")
+        if status == "not_applicable" and not decision.get("note"):
+            raise ValueError(f"{id_}: a not-applicable act must say why (note)")
+        api = by_id[id_]["api"]
+        api["status"] = status
+        api["applied_in"] = decision.get("applied_in")
+        api.pop("note", None)
+        if decision.get("note"):
+            api["note"] = decision["note"]
 
 
 def _cite(kept: dict, source: dict) -> None:
@@ -103,11 +131,14 @@ def _cite(kept: dict, source: dict) -> None:
 
 def main() -> None:
     existing = json.loads(REGISTER.read_text(encoding="utf-8")) if REGISTER.exists() else []
+    review = json.loads(REVIEW.read_text(encoding="utf-8")) if REVIEW.exists() else {}
     fragments = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(FRAGMENTS.glob("*.json"))] if FRAGMENTS.exists() else []
-    out = merge([existing, *fragments], implemented_calendars())
+    out = merge([existing, *fragments], implemented_calendars(), review)
     REGISTER.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{len(out)} entries; {sum(e['api']['calendar_implemented'] for e in out)} on implemented calendars; "
-          f"{sum(e['needs_review'] for e in out)} need review")
+          f"{sum(e['needs_review'] for e in out)} need review; "
+          f"{sum(e['api']['status'] == 'applied' for e in out)} applied, "
+          f"{sum(e['api']['status'] == 'not_applicable' for e in out)} not applicable")
 
 
 if __name__ == "__main__":

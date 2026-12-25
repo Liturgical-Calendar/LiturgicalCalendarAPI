@@ -54,6 +54,14 @@ class RenderTest(unittest.TestCase):
         self.assertIn("- [x] `N1976-1-76`", out.notimpl_checklist)
         self.assertIn("- [ ] `N1976-2-76`", out.notimpl_checklist)
 
+    def test_a_not_applicable_act_is_closed_and_says_why(self):
+        e = entry("N1966-1-66", "SCR 1/66", "1966-05-13")
+        e["api"].update(calendar_implemented=True, status="not_applicable", note="before 1970")
+        out = render([e])
+        row = next(r for r in out.impl_checklist.splitlines() if "N1966-1-66" in r)
+        self.assertTrue(row.startswith("- [x] `N1966-1-66`"))
+        self.assertIn(" — not applicable: before 1970", row)
+
     def test_implemented_table_counts(self):
         a = entry("N1976-1-76", "CD 1/76", "1976-01-01", level="general", nation=None)
         a["api"].update(calendar_implemented=True, status="applied")

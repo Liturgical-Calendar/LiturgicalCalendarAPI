@@ -137,9 +137,11 @@ def table_group_key_notimpl(e: dict) -> tuple[str, str]:
 
 
 def checkbox_line(e: dict) -> str:
-    box = "x" if e["api"]["status"] == "applied" else " "
+    box = "x" if e["api"]["status"] in ("applied", "not_applicable") else " "
     s = e["source"]
     applied = f" — applied in {e['api']['applied_in']}" if e["api"]["applied_in"] else ""
+    if e["api"]["status"] == "not_applicable":
+        applied = f" — not applicable: {e['api']['note']}"
     review = " ⚠ needs review" if e["needs_review"] else ""
     return (
         f"- [{box}] `{e['id']}` {e['date'] or '????-??-??'} · {e['protocol'] or 'no protocol'} · {e['summary_en']} "
@@ -148,7 +150,7 @@ def checkbox_line(e: dict) -> str:
 
 
 def compact_checkbox_line(e: dict) -> str:
-    box = "x" if e["api"]["status"] == "applied" else " "
+    box = "x" if e["api"]["status"] in ("applied", "not_applicable") else " "
     s = e["source"]
     summary = e["summary_en"]
     if len(summary) > 100:

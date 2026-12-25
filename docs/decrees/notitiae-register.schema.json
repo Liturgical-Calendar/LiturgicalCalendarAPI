@@ -54,8 +54,19 @@
           "properties": {
             "calendar_implemented": { "type": "boolean" },
             "status": { "type": "string", "enum": ["recorded", "applied", "not_applicable", "rejected"] },
-            "applied_in": { "type": ["string", "null"] }
-          }
+            "applied_in": { "type": ["string", "null"] },
+            "note": { "type": "string", "minLength": 1 }
+          },
+          "allOf": [
+            {
+              "if": { "properties": { "status": { "const": "applied" } } },
+              "then": { "properties": { "applied_in": { "type": "string", "minLength": 1 } } }
+            },
+            {
+              "if": { "properties": { "status": { "const": "not_applicable" } } },
+              "then": { "required": ["note"] }
+            }
+          ]
         },
         "needs_review": { "type": "boolean" }
       }
