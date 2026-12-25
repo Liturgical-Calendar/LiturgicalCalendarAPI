@@ -4,15 +4,14 @@ namespace LiturgicalCalendar\Api\Models\RegionalData\NationalData;
 
 use LiturgicalCalendar\Api\Enum\CalEventAction;
 use LiturgicalCalendar\Api\Models\LiturgicalEventMetadata;
+use LiturgicalCalendar\Api\Models\RegionalData\LinksToSourceDocument;
 use LiturgicalCalendar\Api\Models\RegionalData\UrlLangMap;
 
 final class LitCalItemMakePatronMetadata extends LiturgicalEventMetadata
 {
+    use LinksToSourceDocument;
+
     public readonly CalEventAction $action;
-
-    public readonly ?string $url;
-
-    public readonly ?UrlLangMap $url_lang_map;
 
     private function __construct(int $since_year, ?int $until_year, ?string $url, ?UrlLangMap $url_lang_map)
     {
@@ -21,37 +20,6 @@ final class LitCalItemMakePatronMetadata extends LiturgicalEventMetadata
         $this->action       = CalEventAction::MakePatron;
         $this->url          = $url;
         $this->url_lang_map = $url_lang_map;
-    }
-
-    /**
-     * Returns an HTML string representing the decree source,
-     * with a link to the original decree document.
-     *
-     * If the decree URL contains a language placeholder, it is replaced with the
-     * best language code available from the language map.
-     *
-     * @param string $lang The ISO 639-1 language code
-     *
-     * @return string The HTML string representing the decree source
-     */
-    public function getUrl(string $lang): string
-    {
-        if (
-            null !== $this->url_lang_map
-            && null !== $this->url
-            && str_contains($this->url, '%s')
-        ) {
-            $vaticanLangCode = $this->url_lang_map->getBestLangFromMap($lang);
-            $url             = sprintf($this->url, $vaticanLangCode);
-        } else {
-            $url = $this->url;
-        }
-
-        // Escape the final value (i.e. after any sprintf interpolation) at the point where it becomes markup.
-        // `double_encode: false` keeps this idempotent with the escaping already applied when the model was hydrated.
-        $url = htmlspecialchars($url ?? '', ENT_QUOTES, 'UTF-8', false);
-
-        return '<a href="' . $url . '" target="_blank">' . _('Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments') . '</a>';
     }
 
     /**
@@ -69,17 +37,7 @@ final class LitCalItemMakePatronMetadata extends LiturgicalEventMetadata
             throw new \ValueError('`metadata.since_year` parameter is required');
         }
 
-        $url = null;
-        if (property_exists($data, 'url')) {
-            if (false === is_string($data->url)) {
-                throw new \ValueError('`metadata.url` parameter must be a string');
-            }
-            $url = filter_var($data->url, FILTER_SANITIZE_URL);
-            if (false === $url) {
-                throw new \ValueError('`metadata.url` parameter is not a valid URL');
-            }
-            $url = htmlspecialchars($url, ENT_QUOTES);
-        }
+        $url = self::urlFrom(property_exists($data, 'url'), $data->url ?? null);
 
         $url_lang_map = null;
         if (isset($data->url_lang_map)) {
@@ -112,17 +70,7 @@ final class LitCalItemMakePatronMetadata extends LiturgicalEventMetadata
             throw new \ValueError('`metadata.since_year` parameter is required');
         }
 
-        $url = null;
-        if (array_key_exists('url', $data)) {
-            if (false === is_string($data['url'])) {
-                throw new \ValueError('`metadata.url` parameter must be a string');
-            }
-            $url = filter_var($data['url'], FILTER_SANITIZE_URL);
-            if (false === $url) {
-                throw new \ValueError('`metadata.url` parameter is not a valid URL');
-            }
-            $url = htmlspecialchars($url, ENT_QUOTES);
-        }
+        $url = self::urlFrom(array_key_exists('url', $data), $data['url'] ?? null);
 
         $url_lang_map = null;
         if (array_key_exists('url_lang_map', $data)) {
