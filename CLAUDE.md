@@ -360,11 +360,13 @@ text instead — which is how a stale `locales` declaration surfaces.
 - `calendars/`: Regional calendar definitions. Every row's `metadata`, whatever the level or action, may carry a
   `decree` object (`CommonDef.json#/definitions/RowDecree`): `authority` (required: `dicastery`, meaning the Dicastery or
   the Congregations before it, `bishops_conference`, or `local_ordinary`, the bishop or diocesan liturgical office) plus
-  at least one of `protocol`, `date` (`YYYY`, `YYYY-MM` or `YYYY-MM-DD`), `url` (https), `register_id` (an entry in
+  at least one of `protocol` (the number alone, as `291/15`: the citation adds "Prot. N."), `date` (`YYYY`, `YYYY-MM` or `YYYY-MM-DD`), `url` (https), `register_id` (an entry in
   `docs/decrees/notitiae-register.json`) or `decree_id` (an entry in the Roman `decrees/decrees.json`). The row's `url`
   and `url_lang_map` stay beside it. `reason`, one plain English sentence, is required on every `makePatron` row and
   every `setProperty` row with `property: grade`, in every rite and at every level, and optional elsewhere; where no
-  source is known it ends "(source not yet traced)", and `docs/decrees/row-sources.md` holds the evidence for each. A
+  source is known it ends "(source not yet traced)", and `docs/decrees/row-sources.md` holds the evidence for each. On a
+  `moveEvent` row `reason` means something else and is required: the name of the celebration the move makes room for,
+  which the transfer message quotes ("to make room for '…'"), never a sentence. A
   national `moveEvent` row needs a `missal` or a `decree`; without a missal the transfer message cites the decree (e.g.
   "a decree of the Apostolic See (Prot. N. …)"). `/data` writes are validated against the same schemas, so a PUT or
   PATCH lacking a required `reason` gets a 422 whose detail names the field.

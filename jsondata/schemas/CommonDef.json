@@ -8777,7 +8777,8 @@
                 "protocol": {
                     "type": "string",
                     "minLength": 1,
-                    "description": "The protocol number of the decree, as printed on it, for example 291/15."
+                    "pattern": "^(?![Pp]rot\\b)",
+                    "description": "The protocol number of the decree, as printed on it but without the \"Prot. N.\" before it, for example 291/15 or CD 199/81: the citation adds it."
                 },
                 "date": {
                     "type": "string",

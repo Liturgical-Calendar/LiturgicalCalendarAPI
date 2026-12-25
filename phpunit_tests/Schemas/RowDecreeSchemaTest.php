@@ -258,12 +258,14 @@ class RowDecreeSchemaTest extends TestCase
     public static function badDecreeProvider(): array
     {
         return [
-            'an authority alone'      => [['authority' => 'dicastery']],
-            'an unknown authority'    => [['authority' => 'pope', 'protocol' => '1/15']],
-            'an unknown field'        => [['authority' => 'dicastery', 'prot' => '1/15']],
-            'a day-first date'        => [['authority' => 'dicastery', 'date' => '19-03-1975']],
-            'a malformed register id' => [['authority' => 'dicastery', 'register_id' => '2015-291']],
-            'no authority'            => [['protocol' => '1/15']],
+            'an authority alone'                  => [['authority' => 'dicastery']],
+            'an unknown authority'                => [['authority' => 'pope', 'protocol' => '1/15']],
+            'an unknown field'                    => [['authority' => 'dicastery', 'prot' => '1/15']],
+            'a day-first date'                    => [['authority' => 'dicastery', 'date' => '19-03-1975']],
+            'a malformed register id'             => [['authority' => 'dicastery', 'register_id' => '2015-291']],
+            'no authority'                        => [['protocol' => '1/15']],
+            'a protocol with its Prot. N. prefix' => [['authority' => 'dicastery', 'protocol' => 'Prot. N. 291/15']],
+            'a protocol with its prot. prefix'    => [['authority' => 'dicastery', 'protocol' => 'prot. 291/15']],
         ];
     }
 

@@ -70,8 +70,11 @@ final class RowDecree
     public function citation(): string
     {
         $phrase = match ($this->authority) {
+            /**translators: follows "as per" in the message that a celebration was moved */
             'dicastery'          => _('a decree of the Apostolic See'),
+            /**translators: follows "as per" in the message that a celebration was moved */
             'bishops_conference' => _('a decree of the Bishops\' Conference'),
+            /**translators: follows "as per" in the message that a celebration was moved; also stands for a diocesan liturgical office */
             default              => _('a decree of the diocesan Bishop'),
         };
 
@@ -79,7 +82,11 @@ final class RowDecree
             return $phrase;
         }
 
-        /**translators: 1. A decree of an authority, 2. The protocol number of the decree */
-        return sprintf(_('%1$s (Prot. N. %2$s)'), $phrase, $this->protocol);
+        return sprintf(
+            /**translators: 1. A decree of an authority, 2. The protocol number of the decree, without "Prot. N." */
+            _('%1$s (Prot. N. %2$s)'),
+            $phrase,
+            $this->protocol
+        );
     }
 }
