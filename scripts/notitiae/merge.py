@@ -99,9 +99,12 @@ def merge(fragments: list[list[dict]], impl: dict, review: dict[str, dict] | Non
 
 
 def calendar_of(target: dict) -> str:
-    """The calendar an act is for, as a path: `general`, `national/PL`, `diocesan/IT/romamo_it`, `religious/OSB`."""
-    parts = [target["level"], target.get("nation"), target.get("diocese_id") or target.get("diocese"), target.get("institute")]
-    return "/".join(p for p in parts if p)
+    """The calendar an act is for, as a path of every non-empty field of its target: `general`, `national/PL`,
+    `wider_region/Europe`, `diocesan/IT/romamo_it/Roma`. Fields the register adds later join the path after the known
+    ones, so that no part of a target can change unseen."""
+    known = ["nation", "wider_region", "diocese_id", "diocese", "institute"]
+    keys = known + sorted(k for k in target if k not in known and k != "level")
+    return "/".join([target["level"], *(str(target[k]) for k in keys if target.get(k))])
 
 
 def _words(text: str) -> str:

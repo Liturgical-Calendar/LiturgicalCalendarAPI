@@ -149,6 +149,16 @@ class ReviewIdentityTest(unittest.TestCase):
             merge([[self.e]], IMPL, {"N1976-1-76": d})
         self.assertIn("national/IT", str(ctx.exception))
 
+    def test_the_calendar_names_every_field_of_the_target(self):
+        from notitiae.merge import calendar_of
+        europe = {"level": "wider_region", "nation": None, "wider_region": "Europe", "diocese": None, "diocese_id": None, "institute": None}
+        americas = dict(europe, wider_region="Americas")
+        self.assertEqual("wider_region/Europe", calendar_of(europe))
+        self.assertNotEqual(calendar_of(europe), calendar_of(americas))
+        rome = {"level": "diocesan", "nation": "IT", "diocese": "Roma", "diocese_id": "romamo_it", "institute": None}
+        self.assertEqual("diocesan/IT/romamo_it/Roma", calendar_of(rome))
+        self.assertEqual("religious/X/new", calendar_of({"level": "religious", "institute": "X", "future_field": "new"}))
+
     def test_a_corrected_excerpt_says_to_update_the_quote(self):
         d = {"act": "Prot. CD 1/67.", "calendar": "national/IT", "status": "applied", "applied_in": "a.json"}
         with self.assertRaises(ValueError) as ctx:

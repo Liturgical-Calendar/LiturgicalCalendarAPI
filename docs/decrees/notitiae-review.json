@@ -1,7 +1,7 @@
 {
   "N1965-006-p15-1": {
     "act": "Eadem insuper Sacra Rituum Congregatio, firmo manente S. Benedicti Abbatis",
-    "calendar": "wider_region",
+    "calendar": "wider_region/Europe",
     "status": "not_applicable",
     "note": "a 1965 grant of a votive Mass under the 1960 rubrics, replaced by the 1969 calendar before the API's first year, 1970"
   },
@@ -118,7 +118,7 @@
   },
   "N1972-928-72": {
     "act": "Roma, 28 oct. 1972 (Prot. n. 928/72): confirmatur Calendarium proprium.",
-    "calendar": "diocesan/IT/romamo_it",
+    "calendar": "diocesan/IT/romamo_it/Roma",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/IT/romamo_it/Diocesi di Roma.json",
     "note": "the proper calendar of Rome from 1973"
@@ -199,28 +199,28 @@
   },
   "N1979-CD-464-79": {
     "act": "Ruraemundensis, 18 aprilis 1979 (Prot. CD 464/79): conceditur ut celebratio",
-    "calendar": "diocesan/NL/roermo_nl",
+    "calendar": "diocesan/NL/roermo_nl/Ruraemundensis",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/NL/roermo_nl/Roermond.json",
     "note": "memorial on 15 January from 1979; as a saint from 2004"
   },
   "N1980-163-p56-1": {
     "act": "Il est exact que, selon la Tabula dierum liturgicorum citée ci-dessus, le",
-    "calendar": "wider_region",
+    "calendar": "wider_region/Europe",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/wider_regions/europe/europe.json",
     "note": "feast on 11 July throughout Europe"
   },
   "N1980-175-p7-1": {
     "act": "Itaque certa scientia ac matura deliberatione Nostra deque apostolicae",
-    "calendar": "wider_region",
+    "calendar": "wider_region/Europe",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/wider_regions/europe/europe.json",
     "note": "from 1980"
   },
   "N1981-CD-199-81": {
     "act": "1. Celebratio Ss. Cyrilli, monachi, et Methodii, episcopi, a vertente anno",
-    "calendar": "wider_region",
+    "calendar": "wider_region/Europe",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/wider_regions/europe/europe.json",
     "note": "feast on 14 February; the data start in 1980, the letter says from 1981"
@@ -233,7 +233,7 @@
   },
   "N1982-CD-908-82": {
     "act": "Buscoducensis, 25 octobris 1982 (Prot. CD 908/82): conceditur ut celebratio",
-    "calendar": "diocesan/NL/sherto_nl",
+    "calendar": "diocesan/NL/sherto_nl/Buscoducensis",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/NL/sherto_nl/’s-Hertogenbosch.json",
     "note": "memorial on 14 January; the calendar carries it from 1979"
@@ -247,7 +247,7 @@
   },
   "N1983-CD-696-83": {
     "act": "Consilium Episcoporum Americae Latinae (C.E.L.A.M.), 10 maii 1983 (Prot. CD",
-    "calendar": "wider_region",
+    "calendar": "wider_region/Americas",
     "status": "not_applicable",
     "note": "names a patron of the bishops of Latin America, a body of persons; it sets no celebration, date or grade"
   },
@@ -260,7 +260,7 @@
   },
   "N1985-225-p36-1": {
     "act": "Publici iuris hic facimus novum textum, lingua latina exaratum, Missae",
-    "calendar": "wider_region",
+    "calendar": "wider_region/Europe",
     "status": "not_applicable",
     "note": "publishes a Mass text; the feast's grade comes from the letter of 18 January 1981 (Prot. CD 199/81)"
   },
@@ -300,7 +300,7 @@
   },
   "N1988-998-88": {
     "act": "Roterodamensis, 19 augusti 1988 (Prot. 998/88): conceditur ut celebratio Beati",
-    "calendar": "diocesan/NL/rotter_nl",
+    "calendar": "diocesan/NL/rotter_nl/Roterodamensis",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/NL/rotter_nl/Rotterdam.json",
     "note": "optional memorial on 17 August; the calendar carries it from 1979; the Noordwijk memorial is not shown"
@@ -416,7 +416,7 @@
   },
   "N1999-2350-99-L": {
     "act": "1. A vertente anno 2000 celebrationes – S. Birgittae, religiosae, die 23 iulii;",
-    "calendar": "wider_region",
+    "calendar": "wider_region/Europe",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/wider_regions/europe/europe.json",
     "note": "feasts; the data start in 1999, the letter says from 2000"
@@ -443,7 +443,7 @@
   },
   "N1999-398-399-p3-1": {
     "act": "Omnibus itaque mature ponderatis rationibus, Nostra utentes Apostolica",
-    "calendar": "wider_region",
+    "calendar": "wider_region/Europe",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/wider_regions/europe/europe.json",
     "note": "from 1999"
@@ -559,7 +559,7 @@
   },
   "N2005-2025-03-L": {
     "act": "‘s-Hertogenbosch, Paesi Bassi: 7 iulii, Beatae Mariae Virginis sub titulo «",
-    "calendar": "diocesan/NL/sherto_nl",
+    "calendar": "diocesan/NL/sherto_nl/‘s-Hertogenbosch",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/NL/sherto_nl/’s-Hertogenbosch.json",
     "note": "memorial on 7 July; the feast in the cathedral and city is not shown"
@@ -812,7 +812,7 @@
   },
   "N2019-25-19": {
     "act": "Ruremundensis, Nederlandiae: 8 maii, beatae Clarae a Paupere Infante Iesu,",
-    "calendar": "diocesan/NL/roermo_nl",
+    "calendar": "diocesan/NL/roermo_nl/Ruremundensis",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/NL/roermo_nl/Roermond.json",
     "note": "from 2020"
@@ -833,7 +833,7 @@
   },
   "N2020-116-20": {
     "act": "Groningensis-Leovardiensis, Nederlandia: translatio festi dedicationis",
-    "calendar": "diocesan/NL/grolee_nl",
+    "calendar": "diocesan/NL/grolee_nl/Groningensis-Leovardiensis",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/NL/grolee_nl/Groningen–Leeuwarden.json",
     "note": "feast on 25 May from 2020, 19 September before"

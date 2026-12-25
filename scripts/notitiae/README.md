@@ -83,7 +83,7 @@ Three things a future merge must repeat or keep in mind:
 - **Review decisions are an input too.** `docs/decrees/notitiae-review.json` maps an act id to its decision:
   `{"act": "<opening words>", "calendar": "<level/…>", "status": "applied", "applied_in": "<path>", "note": "…"}` or
   `{"act": "<opening words>", "calendar": "<level/…>", "status": "not_applicable", "note": "<reason>"}`. `act` quotes the
-  opening words of the act's excerpt and `calendar` names its target (`general`, `national/PL`, `diocesan/IT/romamo_it`),
+  opening words of the act's excerpt and `calendar` names its whole target (`general`, `national/PL`, `wider_region/Europe`, `diocesan/IT/romamo_it/Roma`),
   since one act can be recorded for several calendars with the same text. The merge stops if the register's entry under
   that id no longer matches both: an id given by position on a page can pass to another act after a re-import, and its
   decision must not pass with it. If the excerpt was only corrected, check the act against the source and update `act`.
