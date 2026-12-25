@@ -138,13 +138,25 @@ class ReviewIdentityTest(unittest.TestCase):
             merge([[self.e]], IMPL, {"N1976-1-76": {"status": "applied", "applied_in": "a.json"}})
 
     def test_a_decision_for_another_act_under_the_same_id_stops_the_merge(self):
-        d = {"status": "applied", "applied_in": "a.json", "act": "Decretum de alio festo"}
+        d = {"status": "applied", "applied_in": "a.json", "act": "Decretum de alio festo", "calendar": "national/IT"}
         with self.assertRaises(ValueError) as ctx:
             merge([[self.e]], IMPL, {"N1976-1-76": d})
         self.assertIn("N1976-1-76", str(ctx.exception))
 
+    def test_a_decision_for_the_same_act_on_another_calendar_stops_the_merge(self):
+        d = {"act": "Prot. CD 1/76.", "calendar": "national/PL", "status": "applied", "applied_in": "a.json"}
+        with self.assertRaises(ValueError) as ctx:
+            merge([[self.e]], IMPL, {"N1976-1-76": d})
+        self.assertIn("national/IT", str(ctx.exception))
+
+    def test_a_corrected_excerpt_says_to_update_the_quote(self):
+        d = {"act": "Prot. CD 1/67.", "calendar": "national/IT", "status": "applied", "applied_in": "a.json"}
+        with self.assertRaises(ValueError) as ctx:
+            merge([[self.e]], IMPL, {"N1976-1-76": d})
+        self.assertIn("update its act quote", str(ctx.exception))
+
     def test_the_act_is_matched_by_its_opening_words_whitespace_aside(self):
-        d = {"status": "applied", "applied_in": "a.json", "act": "Prot. CD 1/76. Decretum"}
+        d = {"status": "applied", "applied_in": "a.json", "act": "Prot. CD 1/76. Decretum", "calendar": "national/IT"}
         out = merge([[self.e]], IMPL, {"N1976-1-76": d})
         self.assertEqual("applied", out[0]["api"]["status"])
 
@@ -183,8 +195,8 @@ if __name__ == "__main__":
 class ReviewTest(unittest.TestCase):
     def test_a_decision_sets_status_applied_in_and_note(self):
         review = {
-            "N1976-1-76": {"act": "e", "status": "applied", "applied_in": "nations/IT/IT.json", "note": "since 1977"},
-            "N1976-2-76": {"act": "e", "status": "not_applicable", "note": "before 1970"},
+            "N1976-1-76": {"act": "e", "calendar": "national/IT", "status": "applied", "applied_in": "nations/IT/IT.json", "note": "since 1977"},
+            "N1976-2-76": {"act": "e", "calendar": "national/IT", "status": "not_applicable", "note": "before 1970"},
         }
         out = merge([[entry("N1976-1-76", "CD 1/76", "1976-01-01"), entry("N1976-2-76", "CD 2/76", "1976-02-01")]], IMPL, review)
         self.assertEqual({"calendar_implemented": True, "status": "applied", "applied_in": "nations/IT/IT.json", "note": "since 1977"}, out[0]["api"])
@@ -204,30 +216,30 @@ class ReviewTest(unittest.TestCase):
 
     def test_a_decision_for_an_unknown_id_is_refused(self):
         with self.assertRaises(ValueError) as cm:
-            merge([[entry("N1976-1-76", "CD 1/76", "1976-01-01")]], IMPL, {"N1976-9-76": {"act": "e", "status": "not_applicable", "note": "x"}})
+            merge([[entry("N1976-1-76", "CD 1/76", "1976-01-01")]], IMPL, {"N1976-9-76": {"act": "e", "calendar": "national/IT", "status": "not_applicable", "note": "x"}})
         self.assertIn("N1976-9-76", str(cm.exception))
 
     def test_an_applied_decision_must_say_where(self):
         with self.assertRaises(ValueError):
-            merge([[entry("N1976-1-76", "CD 1/76", "1976-01-01")]], IMPL, {"N1976-1-76": {"act": "e", "status": "applied"}})
+            merge([[entry("N1976-1-76", "CD 1/76", "1976-01-01")]], IMPL, {"N1976-1-76": {"act": "e", "calendar": "national/IT", "status": "applied"}})
 
     def test_a_not_applicable_decision_must_say_why(self):
         with self.assertRaises(ValueError):
-            merge([[entry("N1976-1-76", "CD 1/76", "1976-01-01")]], IMPL, {"N1976-1-76": {"act": "e", "status": "not_applicable"}})
+            merge([[entry("N1976-1-76", "CD 1/76", "1976-01-01")]], IMPL, {"N1976-1-76": {"act": "e", "calendar": "national/IT", "status": "not_applicable"}})
 
     def test_a_decision_back_to_recorded_clears_applied_in_and_note(self):
         e = entry("N1976-1-76", "CD 1/76", "1976-01-01")
         e["api"].update(status="applied", applied_in="decrees.json", note="n")
-        out = merge([[e]], IMPL, {"N1976-1-76": {"act": "e", "status": "recorded"}})
+        out = merge([[e]], IMPL, {"N1976-1-76": {"act": "e", "calendar": "national/IT", "status": "recorded"}})
         self.assertEqual({"calendar_implemented": True, "status": "recorded", "applied_in": None}, out[0]["api"])
 
     def test_fields_of_the_wrong_type_are_refused(self):
         bad = [
-            {"act": "e", "status": "applied", "applied_in": 123},
-            {"act": "e", "status": "applied", "applied_in": "a.json", "note": True},
-            {"act": "e", "status": "not_applicable", "note": True},
-            {"act": "e", "status": "not_applicable", "note": "x", "applied_in": 5},
-            {"act": "e", "status": "recorded", "note": ""},
+            {"act": "e", "calendar": "national/IT", "status": "applied", "applied_in": 123},
+            {"act": "e", "calendar": "national/IT", "status": "applied", "applied_in": "a.json", "note": True},
+            {"act": "e", "calendar": "national/IT", "status": "not_applicable", "note": True},
+            {"act": "e", "calendar": "national/IT", "status": "not_applicable", "note": "x", "applied_in": 5},
+            {"act": "e", "calendar": "national/IT", "status": "recorded", "note": ""},
         ]
         for decision in bad:
             with self.subTest(decision=decision), self.assertRaises(ValueError):

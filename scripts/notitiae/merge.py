@@ -98,6 +98,12 @@ def merge(fragments: list[list[dict]], impl: dict, review: dict[str, dict] | Non
     return sorted(by_id.values(), key=sort_key)
 
 
+def calendar_of(target: dict) -> str:
+    """The calendar an act is for, as a path: `general`, `national/PL`, `diocesan/IT/romamo_it`, `religious/OSB`."""
+    parts = [target["level"], target.get("nation"), target.get("diocese_id") or target.get("diocese"), target.get("institute")]
+    return "/".join(p for p in parts if p)
+
+
 def _words(text: str) -> str:
     return " ".join(text.split())
 
@@ -105,7 +111,7 @@ def _words(text: str) -> str:
 def apply_review(by_id: dict[str, dict], review: dict[str, dict]) -> None:
     """Set each reviewed act's `api.status`, `applied_in` and `note` from its decision in the review file.
 
-    A decision quotes the opening words of its act (`act`), so that a decision cannot pass to another act that takes
+    A decision quotes the opening words of its act (`act`) and names its calendar (`calendar`), so that a decision cannot pass to another act that takes
     over its id when a volume is re-imported. It names where the API follows the act (`applied_in`, required for `applied`) or why a calendar API cannot
     follow it (`note`, required for `not_applicable`). The review file is the only source of a status: an act with no
     decision is `recorded`, so removing a decision undoes it.
@@ -116,17 +122,24 @@ def apply_review(by_id: dict[str, dict], review: dict[str, dict]) -> None:
     for id_, decision in review.items():
         if not isinstance(decision, dict):
             raise ValueError(f"{id_}: a decision must be an object, not {decision!r}")
-        for field in ("applied_in", "note", "act"):
+        for field in ("applied_in", "note", "act", "calendar"):
             value = decision.get(field)
             if value is not None and not (isinstance(value, str) and value.strip()):
                 raise ValueError(f"{id_}: {field} must be a non-empty string, not {value!r}")
-        act = decision.get("act")
-        if not act:
-            raise ValueError(f"{id_}: a decision must quote the opening words of its act (act)")
-        if not _words(by_id[id_].get("excerpt") or "").startswith(_words(act)):
+        act, calendar = decision.get("act"), decision.get("calendar")
+        if not act or not calendar:
+            raise ValueError(f"{id_}: a decision must quote the opening words of its act (act) and name its calendar (calendar)")
+        entry = by_id[id_]
+        if calendar != calendar_of(entry["target"]):
+            raise ValueError(
+                f"{id_}: the decision is for the calendar {calendar!r}, but the register's {id_} is for "
+                f"{calendar_of(entry['target'])!r}; move the decision to the id of its act"
+            )
+        if not _words(entry.get("excerpt") or "").startswith(_words(act)):
             raise ValueError(
                 f"{id_}: the decision is for an act beginning {act!r}, but the register's {id_} begins "
-                f"{(by_id[id_].get('excerpt') or '')[:60]!r}; move the decision to the act's new id"
+                f"{(entry.get('excerpt') or '')[:60]!r}. If the act now has another id, move the decision there; if its "
+                "excerpt was only corrected, check the act against the source and update its act quote"
             )
         status = decision.get("status")
         if status not in STATUSES:
