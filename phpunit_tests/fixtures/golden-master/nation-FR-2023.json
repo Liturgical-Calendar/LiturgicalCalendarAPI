@@ -382,7 +382,7 @@
             "common": [
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque",
             "type": "fixed",
             "date": "2022-12-06T00:00:00+00:00",
             "year": 2022,
@@ -540,7 +540,7 @@
             "common": [
                 "Holy Men and Women:For One Saint"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour un saint",
+            "common_lcl": "Du Commun des saints et des saintes: Pour un saint",
             "type": "fixed",
             "date": "2022-12-09T00:00:00+00:00",
             "year": 2022,
@@ -600,7 +600,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "fixed",
             "date": "2022-12-10T00:00:00+00:00",
             "year": 2022,
@@ -729,7 +729,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "fixed",
             "date": "2022-12-12T00:00:00+00:00",
             "year": 2022,
@@ -763,7 +763,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour une vierge martyre; ou Du Commun des vierges: Pour une vierge",
+            "common_lcl": "Du Commun des martyrs: Pour une vierge martyre; ou du Commun des vierges: Pour une vierge",
             "type": "fixed",
             "date": "2022-12-13T00:00:00+00:00",
             "year": 2022,
@@ -1065,7 +1065,7 @@
                 "Pastors:For One Pastor",
                 "Doctors"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des docteurs de l'Église",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des docteurs de l'Église",
             "type": "fixed",
             "date": "2022-12-21T00:00:00+00:00",
             "year": 2022,
@@ -1155,7 +1155,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des saints et saintes: Pour les saints ayant exercé une activité caritative",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des saints et des saintes: Pour les saints ayant exercé une activité caritative",
             "type": "fixed",
             "date": "2022-12-23T00:00:00+00:00",
             "year": 2022,
@@ -1405,7 +1405,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou Du Commun des pasteurs: Pour un Évêque",
+            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou du Commun des pasteurs: Pour un évêque",
             "type": "fixed",
             "date": "2022-12-29T00:00:00+00:00",
             "year": 2022,
@@ -1495,7 +1495,7 @@
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pape",
+            "common_lcl": "Du Commun des pasteurs: Pour un pape",
             "type": "fixed",
             "date": "2022-12-31T00:00:00+00:00",
             "year": 2022,
@@ -1825,7 +1825,7 @@
             "common": [
                 "Pastors:For One Pastor"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur",
             "type": "fixed",
             "date": "2023-01-07T00:00:00+00:00",
             "year": 2023,
@@ -1935,7 +1935,7 @@
         },
         {
             "event_key": "OrdWeekday1Tuesday",
-            "name": "Mardi de la Première Semaine du Temps Ordinaire",
+            "name": "Mardi de la Première semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -1965,7 +1965,7 @@
         },
         {
             "event_key": "OrdWeekday1Wednesday",
-            "name": "Mercredi de la Première Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Première semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -1995,7 +1995,7 @@
         },
         {
             "event_key": "OrdWeekday1Thursday",
-            "name": "Jeudi de la Première Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Première semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2025,7 +2025,7 @@
         },
         {
             "event_key": "OrdWeekday1Friday",
-            "name": "Vendredi de la Première Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Première semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2070,7 +2070,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque; ou Du Commun des docteurs de l'Église",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque; ou du Commun des docteurs de l'Église",
             "type": "fixed",
             "date": "2023-01-13T00:00:00+00:00",
             "year": 2023,
@@ -2087,7 +2087,7 @@
         },
         {
             "event_key": "OrdWeekday1Saturday",
-            "name": "Samedi de la Première Semaine du Temps Ordinaire",
+            "name": "Samedi de la Première semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2131,7 +2131,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2023-01-14T00:00:00+00:00",
             "year": 2023,
@@ -2213,7 +2213,7 @@
         },
         {
             "event_key": "OrdWeekday2Monday",
-            "name": "Lundi de la Deuxième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2274,7 +2274,7 @@
         },
         {
             "event_key": "OrdWeekday2Wednesday",
-            "name": "Mercredi de la Deuxième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2304,7 +2304,7 @@
         },
         {
             "event_key": "OrdWeekday2Thursday",
-            "name": "Jeudi de la Deuxième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2334,7 +2334,7 @@
         },
         {
             "event_key": "OrdWeekday2Friday",
-            "name": "Vendredi de la Deuxième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2381,7 +2381,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou Du Commun des pasteurs: Pour un Pape",
+            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou du Commun des pasteurs: Pour un pape",
             "type": "fixed",
             "date": "2023-01-20T00:00:00+00:00",
             "year": 2023,
@@ -2446,7 +2446,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour une vierge martyre; ou Du Commun des vierges: Pour une vierge",
+            "common_lcl": "Du Commun des martyrs: Pour une vierge martyre; ou du Commun des vierges: Pour une vierge",
             "type": "fixed",
             "date": "2023-01-21T00:00:00+00:00",
             "year": 2023,
@@ -2528,7 +2528,7 @@
         },
         {
             "event_key": "OrdWeekday3Monday",
-            "name": "Lundi de la Troisième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2573,7 +2573,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque; ou Du Commun des docteurs de l'Église",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque; ou du Commun des docteurs de l'Église",
             "type": "fixed",
             "date": "2023-01-24T00:00:00+00:00",
             "year": 2023,
@@ -2652,7 +2652,7 @@
         },
         {
             "event_key": "OrdWeekday3Friday",
-            "name": "Vendredi de la Troisième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2697,7 +2697,7 @@
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "Du Commun des vierges: Pour une vierge; ou Du Commun des saints et saintes: Pour les éducateurs",
+            "common_lcl": "Du Commun des vierges: Pour une vierge; ou du Commun des saints et des saintes: Pour les éducateurs",
             "type": "fixed",
             "date": "2023-01-27T00:00:00+00:00",
             "year": 2023,
@@ -2729,7 +2729,7 @@
                 "Pastors:For One Pastor",
                 "Doctors"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des docteurs de l'Église",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des docteurs de l'Église",
             "type": "fixed",
             "date": "2023-01-28T00:00:00+00:00",
             "year": 2023,
@@ -2811,7 +2811,7 @@
         },
         {
             "event_key": "OrdWeekday4Monday",
-            "name": "Lundi de la Quatrième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2856,7 +2856,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des saints et saintes: Pour les éducateurs",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des saints et des saintes: Pour les éducateurs",
             "type": "fixed",
             "date": "2023-01-31T00:00:00+00:00",
             "year": 2023,
@@ -2873,7 +2873,7 @@
         },
         {
             "event_key": "OrdWeekday4Wednesday",
-            "name": "Mercredi de la Quatrième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2934,7 +2934,7 @@
         },
         {
             "event_key": "OrdWeekday4Friday",
-            "name": "Vendredi de la Quatrième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2981,7 +2981,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou Du Commun des pasteurs: Pour un Évêque",
+            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou du Commun des pasteurs: Pour un évêque",
             "type": "fixed",
             "date": "2023-02-03T00:00:00+00:00",
             "year": 2023,
@@ -3013,7 +3013,7 @@
                 "Pastors:For a Bishop",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque; ou Du Commun des pasteurs: Pour des missionnaires",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque; ou du Commun des pasteurs: Pour des missionnaires",
             "type": "fixed",
             "date": "2023-02-03T00:00:00+00:00",
             "year": 2023,
@@ -3030,7 +3030,7 @@
         },
         {
             "event_key": "OrdWeekday4Saturday",
-            "name": "Samedi de la Quatrième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3074,7 +3074,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2023-02-04T00:00:00+00:00",
             "year": 2023,
@@ -3187,7 +3187,7 @@
         },
         {
             "event_key": "OrdWeekday5Tuesday",
-            "name": "Mardi de la Cinquième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Cinquième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3217,7 +3217,7 @@
         },
         {
             "event_key": "OrdWeekday5Wednesday",
-            "name": "Mercredi de la Cinquième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Cinquième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3261,7 +3261,7 @@
             "common": [
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour les éducateurs",
+            "common_lcl": "Du Commun des saints et des saintes: Pour les éducateurs",
             "type": "fixed",
             "date": "2023-02-08T00:00:00+00:00",
             "year": 2023,
@@ -3309,7 +3309,7 @@
         },
         {
             "event_key": "OrdWeekday5Thursday",
-            "name": "Jeudi de la Cinquième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Cinquième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3354,7 +3354,7 @@
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For a Nun"
             ],
-            "common_lcl": "Du Commun des vierges: Pour une vierge; ou Du Commun des saints et saintes: Pour une moniale",
+            "common_lcl": "Du Commun des vierges: Pour une vierge; ou du Commun des saints et des saintes: Pour une moniale",
             "type": "fixed",
             "date": "2023-02-10T00:00:00+00:00",
             "year": 2023,
@@ -3371,7 +3371,7 @@
         },
         {
             "event_key": "OrdWeekday5Saturday",
-            "name": "Samedi de la Cinquième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Cinquième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3415,7 +3415,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "fixed",
             "date": "2023-02-11T00:00:00+00:00",
             "year": 2023,
@@ -3446,7 +3446,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2023-02-11T00:00:00+00:00",
             "year": 2023,
@@ -3528,7 +3528,7 @@
         },
         {
             "event_key": "OrdWeekday6Monday",
-            "name": "Lundi de la Sixième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Sixième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3589,7 +3589,7 @@
         },
         {
             "event_key": "OrdWeekday6Wednesday",
-            "name": "Mercredi de la Sixième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Sixième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3619,7 +3619,7 @@
         },
         {
             "event_key": "OrdWeekday6Thursday",
-            "name": "Jeudi de la Sixième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Sixième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3649,7 +3649,7 @@
         },
         {
             "event_key": "OrdWeekday6Friday",
-            "name": "Vendredi de la Sixième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Sixième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3693,7 +3693,7 @@
             "common": [
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour les religieux et les religieuses",
+            "common_lcl": "Du Commun des saints et des saintes: Pour les religieux et les religieuses",
             "type": "fixed",
             "date": "2023-02-17T00:00:00+00:00",
             "year": 2023,
@@ -3710,7 +3710,7 @@
         },
         {
             "event_key": "OrdWeekday6Saturday",
-            "name": "Samedi de la Sixième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Sixième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3783,7 +3783,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2023-02-18T00:00:00+00:00",
             "year": 2023,
@@ -3865,7 +3865,7 @@
         },
         {
             "event_key": "OrdWeekday7Monday",
-            "name": "Lundi de la Septième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3895,7 +3895,7 @@
         },
         {
             "event_key": "OrdWeekday7Tuesday",
-            "name": "Mardi de la Septième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3940,7 +3940,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque; ou Du Commun des docteurs de l'Église",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque; ou du Commun des docteurs de l'Église",
             "type": "fixed",
             "date": "2023-02-21T00:00:00+00:00",
             "year": 2023,
@@ -4032,7 +4032,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou Du Commun des pasteurs: Pour un Évêque",
+            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou du Commun des pasteurs: Pour un évêque",
             "type": "fixed",
             "date": "2023-02-23T00:00:00+00:00",
             "year": 2023,
@@ -4216,7 +4216,7 @@
                 "Holy Men and Women:For an Abbot",
                 "Doctors"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour un abbé; ou Du Commun des docteurs de l'Église",
+            "common_lcl": "Du Commun des saints et des saintes: Pour un abbé; ou du Commun des docteurs de l'Église",
             "type": "fixed",
             "date": "2023-02-27T00:00:00+00:00",
             "year": 2023,
@@ -4392,7 +4392,7 @@
             "common": [
                 "Holy Men and Women:For One Saint"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour un saint",
+            "common_lcl": "Du Commun des saints et des saintes: Pour un saint",
             "type": "fixed",
             "date": "2023-03-04T00:00:00+00:00",
             "year": 2023,
@@ -4607,7 +4607,7 @@
                 "Holy Men and Women:For Religious",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour les religieux et les religieuses; ou Du Commun des saints et saintes: Pour les saints ayant exercé une activité caritative",
+            "common_lcl": "Du Commun des saints et des saintes: Pour les religieux et les religieuses; ou du Commun des saints et des saintes: Pour les saints ayant exercé une activité caritative",
             "type": "fixed",
             "date": "2023-03-08T00:00:00+00:00",
             "year": 2023,
@@ -4668,7 +4668,7 @@
                 "Holy Men and Women:For Religious",
                 "Holy Men and Women:For Holy Women"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour les religieux et les religieuses; ou Du Commun des saints et saintes: Pour les saintes femmes",
+            "common_lcl": "Du Commun des saints et des saintes: Pour les religieux et les religieuses; ou du Commun des saints et des saintes: Pour les saintes femmes",
             "type": "fixed",
             "date": "2023-03-09T00:00:00+00:00",
             "year": 2023,
@@ -4968,7 +4968,7 @@
                 "Pastors:For a Bishop",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque; ou Du Commun des pasteurs: Pour des missionnaires",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque; ou du Commun des pasteurs: Pour des missionnaires",
             "type": "fixed",
             "date": "2023-03-17T00:00:00+00:00",
             "year": 2023,
@@ -5029,7 +5029,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque; ou Du Commun des docteurs de l'Église",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque; ou du Commun des docteurs de l'Église",
             "type": "fixed",
             "date": "2023-03-18T00:00:00+00:00",
             "year": 2023,
@@ -5250,7 +5250,7 @@
             "common": [
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque",
             "type": "fixed",
             "date": "2023-03-23T00:00:00+00:00",
             "year": 2023,
@@ -6307,7 +6307,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque; ou Du Commun des docteurs de l'Église",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque; ou du Commun des docteurs de l'Église",
             "type": "fixed",
             "date": "2023-04-21T00:00:00+00:00",
             "year": 2023,
@@ -6464,7 +6464,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For One Pastor"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou Du Commun des pasteurs: Pour un Pasteur",
+            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou du Commun des pasteurs: Pour un pasteur",
             "type": "fixed",
             "date": "2023-04-24T00:00:00+00:00",
             "year": 2023,
@@ -6616,7 +6616,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou Du Commun des pasteurs: Pour des missionnaires",
+            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou du Commun des pasteurs: Pour des missionnaires",
             "type": "fixed",
             "date": "2023-04-28T00:00:00+00:00",
             "year": 2023,
@@ -6647,7 +6647,7 @@
             "common": [
                 "Pastors:For One Pastor"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur",
             "type": "fixed",
             "date": "2023-04-28T00:00:00+00:00",
             "year": 2023,
@@ -7165,7 +7165,7 @@
                 "Pastors:For One Pastor",
                 "Doctors"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des docteurs de l'Église",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des docteurs de l'Église",
             "type": "fixed",
             "date": "2023-05-10T00:00:00+00:00",
             "year": 2023,
@@ -7345,7 +7345,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "fixed",
             "date": "2023-05-13T00:00:00+00:00",
             "year": 2023,
@@ -7683,7 +7683,7 @@
                 "Pastors:For Missionaries",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour des missionnaires; ou Du Commun des saints et saintes: Pour les religieux et les religieuses",
+            "common_lcl": "Du Commun des pasteurs: Pour des missionnaires; ou du Commun des saints et des saintes: Pour les religieux et les religieuses",
             "type": "fixed",
             "date": "2023-05-20T00:00:00+00:00",
             "year": 2023,
@@ -7808,7 +7808,7 @@
             "common": [
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour les religieux et les religieuses",
+            "common_lcl": "Du Commun des saints et des saintes: Pour les religieux et les religieuses",
             "type": "fixed",
             "date": "2023-05-22T00:00:00+00:00",
             "year": 2023,
@@ -7927,7 +7927,7 @@
                 "Doctors",
                 "Holy Men and Women:For a Monk"
             ],
-            "common_lcl": "Du Commun des docteurs de l'Église; ou Du Commun des saints et saintes: Pour un moine",
+            "common_lcl": "Du Commun des docteurs de l'Église; ou du Commun des saints et des saintes: Pour un moine",
             "type": "fixed",
             "date": "2023-05-25T00:00:00+00:00",
             "year": 2023,
@@ -7958,7 +7958,7 @@
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pape",
+            "common_lcl": "Du Commun des pasteurs: Pour un pape",
             "type": "fixed",
             "date": "2023-05-25T00:00:00+00:00",
             "year": 2023,
@@ -7990,7 +7990,7 @@
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Du Commun des vierges: Pour une vierge; ou Du Commun des saints et saintes: Pour les religieux et les religieuses",
+            "common_lcl": "Du Commun des vierges: Pour une vierge; ou du Commun des saints et des saintes: Pour les religieux et les religieuses",
             "type": "fixed",
             "date": "2023-05-25T00:00:00+00:00",
             "year": 2023,
@@ -8082,7 +8082,7 @@
                 "Pastors:For a Bishop",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque; ou Du Commun des pasteurs: Pour des missionnaires",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque; ou du Commun des pasteurs: Pour des missionnaires",
             "type": "fixed",
             "date": "2023-05-27T00:00:00+00:00",
             "year": 2023,
@@ -8286,7 +8286,7 @@
         },
         {
             "event_key": "OrdWeekday8Friday",
-            "name": "Vendredi de la Huitième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Huitième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -8489,7 +8489,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou Du Commun des pasteurs: Pour des missionnaires",
+            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou du Commun des pasteurs: Pour des missionnaires",
             "type": "fixed",
             "date": "2023-06-05T00:00:00+00:00",
             "year": 2023,
@@ -8506,7 +8506,7 @@
         },
         {
             "event_key": "OrdWeekday9Tuesday",
-            "name": "Mardi de la Neuvième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -8551,7 +8551,7 @@
                 "Pastors:For a Bishop",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque; ou Du Commun des saints et saintes: Pour les religieux et les religieuses",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque; ou du Commun des saints et des saintes: Pour les religieux et les religieuses",
             "type": "fixed",
             "date": "2023-06-06T00:00:00+00:00",
             "year": 2023,
@@ -8568,7 +8568,7 @@
         },
         {
             "event_key": "OrdWeekday9Wednesday",
-            "name": "Mercredi de la Neuvième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -8598,7 +8598,7 @@
         },
         {
             "event_key": "OrdWeekday9Thursday",
-            "name": "Jeudi de la Neuvième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -8628,7 +8628,7 @@
         },
         {
             "event_key": "OrdWeekday9Friday",
-            "name": "Vendredi de la Neuvième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -8689,7 +8689,7 @@
         },
         {
             "event_key": "OrdWeekday9Saturday",
-            "name": "Samedi de la Neuvième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -8733,7 +8733,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2023-06-10T00:00:00+00:00",
             "year": 2023,
@@ -8815,7 +8815,7 @@
         },
         {
             "event_key": "OrdWeekday10Monday",
-            "name": "Lundi de la Dixième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Dixième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -8861,7 +8861,7 @@
                 "Doctors",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des docteurs de l'Église; ou Du Commun des saints et saintes: Pour les religieux et les religieuses",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des docteurs de l'Église; ou du Commun des saints et des saintes: Pour les religieux et les religieuses",
             "type": "fixed",
             "date": "2023-06-13T00:00:00+00:00",
             "year": 2023,
@@ -8878,7 +8878,7 @@
         },
         {
             "event_key": "OrdWeekday10Wednesday",
-            "name": "Mercredi de la Dixième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Dixième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -8908,7 +8908,7 @@
         },
         {
             "event_key": "OrdWeekday10Thursday",
-            "name": "Jeudi de la Dixième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Dixième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9097,7 +9097,7 @@
         },
         {
             "event_key": "OrdWeekday11Monday",
-            "name": "Lundi de la Onzième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Onzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9141,7 +9141,7 @@
             "common": [
                 "Holy Men and Women:For an Abbot"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour un abbé",
+            "common_lcl": "Du Commun des saints et des saintes: Pour un abbé",
             "type": "fixed",
             "date": "2023-06-19T00:00:00+00:00",
             "year": 2023,
@@ -9158,7 +9158,7 @@
         },
         {
             "event_key": "OrdWeekday11Tuesday",
-            "name": "Mardi de la Onzième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Onzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9219,7 +9219,7 @@
         },
         {
             "event_key": "OrdWeekday11Thursday",
-            "name": "Jeudi de la Onzième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Onzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9263,7 +9263,7 @@
             "common": [
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque",
             "type": "fixed",
             "date": "2023-06-22T00:00:00+00:00",
             "year": 2023,
@@ -9311,7 +9311,7 @@
         },
         {
             "event_key": "OrdWeekday11Friday",
-            "name": "Vendredi de la Onzième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Onzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9473,7 +9473,7 @@
         },
         {
             "event_key": "OrdWeekday12Monday",
-            "name": "Lundi de la Douzième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Douzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9503,7 +9503,7 @@
         },
         {
             "event_key": "OrdWeekday12Tuesday",
-            "name": "Mardi de la Douzième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Douzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9548,7 +9548,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque; ou Du Commun des docteurs de l'Église",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque; ou du Commun des docteurs de l'Église",
             "type": "fixed",
             "date": "2023-06-27T00:00:00+00:00",
             "year": 2023,
@@ -9665,7 +9665,7 @@
         },
         {
             "event_key": "OrdWeekday12Friday",
-            "name": "Vendredi de la Douzième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Douzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9726,7 +9726,7 @@
         },
         {
             "event_key": "OrdWeekday12Saturday",
-            "name": "Samedi de la Douzième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Douzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9770,7 +9770,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2023-07-01T00:00:00+00:00",
             "year": 2023,
@@ -9883,7 +9883,7 @@
         },
         {
             "event_key": "OrdWeekday13Tuesday",
-            "name": "Mardi de la Treizième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Treizième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9927,7 +9927,7 @@
             "common": [
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour les saints ayant exercé une activité caritative",
+            "common_lcl": "Du Commun des saints et des saintes: Pour les saints ayant exercé une activité caritative",
             "type": "fixed",
             "date": "2023-07-04T00:00:00+00:00",
             "year": 2023,
@@ -9944,7 +9944,7 @@
         },
         {
             "event_key": "OrdWeekday13Wednesday",
-            "name": "Mercredi de la Treizième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Treizième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9990,7 +9990,7 @@
                 "Holy Men and Women:For Religious",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des saints et saintes: Pour les religieux et les religieuses; ou Du Commun des saints et saintes: Pour les éducateurs",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des saints et des saintes: Pour les religieux et les religieuses; ou du Commun des saints et des saintes: Pour les éducateurs",
             "type": "fixed",
             "date": "2023-07-05T00:00:00+00:00",
             "year": 2023,
@@ -10007,7 +10007,7 @@
         },
         {
             "event_key": "OrdWeekday13Thursday",
-            "name": "Jeudi de la Treizième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Treizième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10054,7 +10054,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour une vierge martyre; ou Du Commun des vierges: Pour une vierge",
+            "common_lcl": "Du Commun des martyrs: Pour une vierge martyre; ou du Commun des vierges: Pour une vierge",
             "type": "fixed",
             "date": "2023-07-06T00:00:00+00:00",
             "year": 2023,
@@ -10071,7 +10071,7 @@
         },
         {
             "event_key": "OrdWeekday13Friday",
-            "name": "Vendredi de la Treizième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Treizième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10101,7 +10101,7 @@
         },
         {
             "event_key": "OrdWeekday13Saturday",
-            "name": "Samedi de la Treizième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Treizième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10145,7 +10145,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2023-07-08T00:00:00+00:00",
             "year": 2023,
@@ -10227,7 +10227,7 @@
         },
         {
             "event_key": "OrdWeekday14Monday",
-            "name": "Lundi de la Quatorzième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Quatorzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10288,7 +10288,7 @@
         },
         {
             "event_key": "OrdWeekday14Wednesday",
-            "name": "Mercredi de la Quatorzième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Quatorzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10318,7 +10318,7 @@
         },
         {
             "event_key": "OrdWeekday14Thursday",
-            "name": "Jeudi de la Quatorzième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Quatorzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10362,7 +10362,7 @@
             "common": [
                 "Holy Men and Women:For One Saint"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour un saint",
+            "common_lcl": "Du Commun des saints et des saintes: Pour un saint",
             "type": "fixed",
             "date": "2023-07-13T00:00:00+00:00",
             "year": 2023,
@@ -10379,7 +10379,7 @@
         },
         {
             "event_key": "OrdWeekday14Friday",
-            "name": "Vendredi de la Quatorzième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Quatorzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10423,7 +10423,7 @@
             "common": [
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour les saints ayant exercé une activité caritative",
+            "common_lcl": "Du Commun des saints et des saintes: Pour les saints ayant exercé une activité caritative",
             "type": "fixed",
             "date": "2023-07-14T00:00:00+00:00",
             "year": 2023,
@@ -10455,7 +10455,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque; ou Du Commun des docteurs de l'Église",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque; ou du Commun des docteurs de l'Église",
             "type": "fixed",
             "date": "2023-07-15T00:00:00+00:00",
             "year": 2023,
@@ -10537,7 +10537,7 @@
         },
         {
             "event_key": "OrdWeekday15Monday",
-            "name": "Lundi de la Quinzième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Quinzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10567,7 +10567,7 @@
         },
         {
             "event_key": "OrdWeekday15Tuesday",
-            "name": "Mardi de la Quinzième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Quinzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10597,7 +10597,7 @@
         },
         {
             "event_key": "OrdWeekday15Wednesday",
-            "name": "Mercredi de la Quinzième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Quinzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10627,7 +10627,7 @@
         },
         {
             "event_key": "OrdWeekday15Thursday",
-            "name": "Jeudi de la Quinzième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Quinzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10674,7 +10674,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou Du Commun des pasteurs: Pour un Évêque",
+            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou du Commun des pasteurs: Pour un évêque",
             "type": "fixed",
             "date": "2023-07-20T00:00:00+00:00",
             "year": 2023,
@@ -10691,7 +10691,7 @@
         },
         {
             "event_key": "OrdWeekday15Friday",
-            "name": "Vendredi de la Quinzième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Quinzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10737,7 +10737,7 @@
                 "Doctors",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des docteurs de l'Église; ou Du Commun des saints et saintes: Pour les religieux et les religieuses",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des docteurs de l'Église; ou du Commun des saints et des saintes: Pour les religieux et les religieuses",
             "type": "fixed",
             "date": "2023-07-21T00:00:00+00:00",
             "year": 2023,
@@ -10850,7 +10850,7 @@
         },
         {
             "event_key": "OrdWeekday16Monday",
-            "name": "Lundi de la Seizième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Seizième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10895,7 +10895,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For a Monk"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des saints et saintes: Pour un moine",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des saints et des saintes: Pour un moine",
             "type": "fixed",
             "date": "2023-07-24T00:00:00+00:00",
             "year": 2023,
@@ -10974,7 +10974,7 @@
         },
         {
             "event_key": "OrdWeekday16Thursday",
-            "name": "Jeudi de la Seizième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Seizième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -11004,7 +11004,7 @@
         },
         {
             "event_key": "OrdWeekday16Friday",
-            "name": "Vendredi de la Seizième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Seizième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -11176,7 +11176,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque; ou Du Commun des docteurs de l'Église",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque; ou du Commun des docteurs de l'Église",
             "type": "fixed",
             "date": "2023-08-01T00:00:00+00:00",
             "year": 2023,
@@ -11193,7 +11193,7 @@
         },
         {
             "event_key": "OrdWeekday17Wednesday",
-            "name": "Mercredi de la Dix-septième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Dix-septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -11237,7 +11237,7 @@
             "common": [
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque",
             "type": "fixed",
             "date": "2023-08-02T00:00:00+00:00",
             "year": 2023,
@@ -11269,7 +11269,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des saints et saintes: Pour les religieux et les religieuses",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des saints et des saintes: Pour les religieux et les religieuses",
             "type": "fixed",
             "date": "2023-08-02T00:00:00+00:00",
             "year": 2023,
@@ -11286,7 +11286,7 @@
         },
         {
             "event_key": "OrdWeekday17Thursday",
-            "name": "Jeudi de la Dix-septième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Dix-septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -11330,7 +11330,7 @@
             "common": [
                 "Pastors:For One Pastor"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur",
             "type": "fixed",
             "date": "2023-08-04T00:00:00+00:00",
             "year": 2023,
@@ -11347,7 +11347,7 @@
         },
         {
             "event_key": "OrdWeekday17Saturday",
-            "name": "Samedi de la Dix-septième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Dix-septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -11391,7 +11391,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "fixed",
             "date": "2023-08-05T00:00:00+00:00",
             "year": 2023,
@@ -11422,7 +11422,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2023-08-05T00:00:00+00:00",
             "year": 2023,
@@ -11506,7 +11506,7 @@
         },
         {
             "event_key": "OrdWeekday18Monday",
-            "name": "Lundi de la Dix-huitième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Dix-huitième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -11582,7 +11582,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des saints et saintes: Pour les religieux et les religieuses",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des saints et des saintes: Pour les religieux et les religieuses",
             "type": "fixed",
             "date": "2023-08-07T00:00:00+00:00",
             "year": 2023,
@@ -11647,7 +11647,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour une vierge martyre; ou Du Commun des vierges: Pour une vierge",
+            "common_lcl": "Du Commun des martyrs: Pour une vierge martyre; ou du Commun des vierges: Pour une vierge",
             "type": "fixed",
             "date": "2023-08-09T00:00:00+00:00",
             "year": 2023,
@@ -11712,7 +11712,7 @@
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For a Nun"
             ],
-            "common_lcl": "Du Commun des vierges: Pour une vierge; ou Du Commun des saints et saintes: Pour une moniale",
+            "common_lcl": "Du Commun des vierges: Pour une vierge; ou du Commun des saints et des saintes: Pour une moniale",
             "type": "fixed",
             "date": "2023-08-11T00:00:00+00:00",
             "year": 2023,
@@ -11729,7 +11729,7 @@
         },
         {
             "event_key": "OrdWeekday18Saturday",
-            "name": "Samedi de la Dix-huitième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Dix-huitième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -11773,7 +11773,7 @@
             "common": [
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour les religieux et les religieuses",
+            "common_lcl": "Du Commun des saints et des saintes: Pour les religieux et les religieuses",
             "type": "fixed",
             "date": "2023-08-12T00:00:00+00:00",
             "year": 2023,
@@ -11804,7 +11804,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2023-08-12T00:00:00+00:00",
             "year": 2023,
@@ -11988,7 +11988,7 @@
         },
         {
             "event_key": "OrdWeekday19Wednesday",
-            "name": "Mercredi de la Dix-neuvième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Dix-neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12032,7 +12032,7 @@
             "common": [
                 "Holy Men and Women:For One Saint"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour un saint",
+            "common_lcl": "Du Commun des saints et des saintes: Pour un saint",
             "type": "fixed",
             "date": "2023-08-16T00:00:00+00:00",
             "year": 2023,
@@ -12049,7 +12049,7 @@
         },
         {
             "event_key": "OrdWeekday19Thursday",
-            "name": "Jeudi de la Dix-neuvième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Dix-neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12079,7 +12079,7 @@
         },
         {
             "event_key": "OrdWeekday19Friday",
-            "name": "Vendredi de la Dix-neuvième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Dix-neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12109,7 +12109,7 @@
         },
         {
             "event_key": "OrdWeekday19Saturday",
-            "name": "Samedi de la Dix-neuvième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Dix-neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12154,7 +12154,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des saints et saintes: Pour les religieux et les religieuses",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des saints et des saintes: Pour les religieux et les religieuses",
             "type": "fixed",
             "date": "2023-08-19T00:00:00+00:00",
             "year": 2023,
@@ -12185,7 +12185,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2023-08-19T00:00:00+00:00",
             "year": 2023,
@@ -12281,7 +12281,7 @@
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pape",
+            "common_lcl": "Du Commun des pasteurs: Pour un pape",
             "type": "fixed",
             "date": "2023-08-21T00:00:00+00:00",
             "year": 2023,
@@ -12329,7 +12329,7 @@
         },
         {
             "event_key": "OrdWeekday20Wednesday",
-            "name": "Mercredi de la Vingtième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Vingtième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12435,7 +12435,7 @@
             "common": [
                 "Holy Men and Women:For One Saint"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour un saint",
+            "common_lcl": "Du Commun des saints et des saintes: Pour un saint",
             "type": "fixed",
             "date": "2023-08-25T00:00:00+00:00",
             "year": 2023,
@@ -12452,7 +12452,7 @@
         },
         {
             "event_key": "OrdWeekday20Saturday",
-            "name": "Samedi de la Vingtième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Vingtième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12497,7 +12497,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Educators"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des saints et saintes: Pour les éducateurs",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des saints et des saintes: Pour les éducateurs",
             "type": "fixed",
             "date": "2023-08-26T00:00:00+00:00",
             "year": 2023,
@@ -12557,7 +12557,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2023-08-26T00:00:00+00:00",
             "year": 2023,
@@ -12701,7 +12701,7 @@
         },
         {
             "event_key": "OrdWeekday21Wednesday",
-            "name": "Mercredi de la Vingt-et-unième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Vingt-et-unième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12731,7 +12731,7 @@
         },
         {
             "event_key": "OrdWeekday21Thursday",
-            "name": "Jeudi de la Vingt-et-unième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Vingt-et-unième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12761,7 +12761,7 @@
         },
         {
             "event_key": "OrdWeekday21Friday",
-            "name": "Vendredi de la Vingt-et-unième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Vingt-et-unième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12791,7 +12791,7 @@
         },
         {
             "event_key": "OrdWeekday21Saturday",
-            "name": "Samedi de la Vingt-et-unième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Vingt-et-unième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12835,7 +12835,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2023-09-02T00:00:00+00:00",
             "year": 2023,
@@ -12917,7 +12917,7 @@
         },
         {
             "event_key": "OrdWeekday22Monday",
-            "name": "Lundi de la Vingt-deuxième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Vingt-deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12947,7 +12947,7 @@
         },
         {
             "event_key": "OrdWeekday22Tuesday",
-            "name": "Mardi de la Vingt-deuxième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Vingt-deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12977,7 +12977,7 @@
         },
         {
             "event_key": "OrdWeekday22Wednesday",
-            "name": "Mercredi de la Vingt-deuxième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Vingt-deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13007,7 +13007,7 @@
         },
         {
             "event_key": "OrdWeekday22Thursday",
-            "name": "Jeudi de la Vingt-deuxième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Vingt-deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13068,7 +13068,7 @@
         },
         {
             "event_key": "OrdWeekday22Saturday",
-            "name": "Samedi de la Vingt-deuxième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Vingt-deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13113,7 +13113,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des saints et saintes: Pour les saints ayant exercé une activité caritative",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des saints et des saintes: Pour les saints ayant exercé une activité caritative",
             "type": "fixed",
             "date": "2023-09-09T00:00:00+00:00",
             "year": 2023,
@@ -13144,7 +13144,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2023-09-09T00:00:00+00:00",
             "year": 2023,
@@ -13226,7 +13226,7 @@
         },
         {
             "event_key": "OrdWeekday23Monday",
-            "name": "Lundi de la Vingt-troisième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Vingt-troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13256,7 +13256,7 @@
         },
         {
             "event_key": "OrdWeekday23Tuesday",
-            "name": "Mardi de la Vingt-troisième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Vingt-troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13427,7 +13427,7 @@
                 "Martyrs:For Several Martyrs",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour plusieurs martyrs; ou Du Commun des pasteurs: Pour un Évêque",
+            "common_lcl": "Du Commun des martyrs: Pour plusieurs martyrs; ou du Commun des pasteurs: Pour un évêque",
             "type": "fixed",
             "date": "2023-09-16T00:00:00+00:00",
             "year": 2023,
@@ -13509,7 +13509,7 @@
         },
         {
             "event_key": "OrdWeekday24Monday",
-            "name": "Lundi de la Vingt-quatrième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Vingt-quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13539,7 +13539,7 @@
         },
         {
             "event_key": "OrdWeekday24Tuesday",
-            "name": "Mardi de la Vingt-quatrième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Vingt-quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13586,7 +13586,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou Du Commun des pasteurs: Pour un Évêque",
+            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou du Commun des pasteurs: Pour un évêque",
             "type": "fixed",
             "date": "2023-09-19T00:00:00+00:00",
             "year": 2023,
@@ -13694,7 +13694,7 @@
         },
         {
             "event_key": "OrdWeekday24Friday",
-            "name": "Vendredi de la Vingt-quatrième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Vingt-quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13739,7 +13739,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des saints et saintes: Pour les religieux et les religieuses",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des saints et des saintes: Pour les religieux et les religieuses",
             "type": "fixed",
             "date": "2023-09-23T00:00:00+00:00",
             "year": 2023,
@@ -13821,7 +13821,7 @@
         },
         {
             "event_key": "OrdWeekday25Monday",
-            "name": "Lundi de la Vingt-cinquième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Vingt-cinquième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13851,7 +13851,7 @@
         },
         {
             "event_key": "OrdWeekday25Tuesday",
-            "name": "Mardi de la Vingt-cinquième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Vingt-cinquième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13943,7 +13943,7 @@
         },
         {
             "event_key": "OrdWeekday25Thursday",
-            "name": "Jeudi de la Vingt-cinquième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Vingt-cinquième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14193,7 +14193,7 @@
         },
         {
             "event_key": "OrdWeekday26Tuesday",
-            "name": "Mardi de la Vingt-sixième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Vingt-sixième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14254,7 +14254,7 @@
         },
         {
             "event_key": "OrdWeekday26Thursday",
-            "name": "Jeudi de la Vingt-sixième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Vingt-sixième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14298,7 +14298,7 @@
             "common": [
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour les religieux et les religieuses",
+            "common_lcl": "Du Commun des saints et des saintes: Pour les religieux et les religieuses",
             "type": "fixed",
             "date": "2023-10-05T00:00:00+00:00",
             "year": 2023,
@@ -14315,7 +14315,7 @@
         },
         {
             "event_key": "OrdWeekday26Friday",
-            "name": "Vendredi de la Vingt-sixième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Vingt-sixième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14360,7 +14360,7 @@
                 "Pastors:For One Pastor",
                 "Holy Men and Women:For a Monk"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pasteur; ou Du Commun des saints et saintes: Pour un moine",
+            "common_lcl": "Du Commun des pasteurs: Pour un pasteur; ou du Commun des saints et des saintes: Pour un moine",
             "type": "fixed",
             "date": "2023-10-06T00:00:00+00:00",
             "year": 2023,
@@ -14473,7 +14473,7 @@
         },
         {
             "event_key": "OrdWeekday27Monday",
-            "name": "Lundi de la Vingt-septième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Vingt-septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14549,7 +14549,7 @@
                 "Pastors:For Missionaries",
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour des missionnaires; ou Du Commun des saints et saintes: Pour les saints ayant exercé une activité caritative",
+            "common_lcl": "Du Commun des pasteurs: Pour des missionnaires; ou du Commun des saints et des saintes: Pour les saints ayant exercé une activité caritative",
             "type": "fixed",
             "date": "2023-10-09T00:00:00+00:00",
             "year": 2023,
@@ -14566,7 +14566,7 @@
         },
         {
             "event_key": "OrdWeekday27Tuesday",
-            "name": "Mardi de la Vingt-septième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Vingt-septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14596,7 +14596,7 @@
         },
         {
             "event_key": "OrdWeekday27Wednesday",
-            "name": "Mercredi de la Vingt-septième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Vingt-septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14640,7 +14640,7 @@
             "common": [
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Pape",
+            "common_lcl": "Du Commun des pasteurs: Pour un pape",
             "type": "fixed",
             "date": "2023-10-11T00:00:00+00:00",
             "year": 2023,
@@ -14657,7 +14657,7 @@
         },
         {
             "event_key": "OrdWeekday27Thursday",
-            "name": "Jeudi de la Vingt-septième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Vingt-septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14687,7 +14687,7 @@
         },
         {
             "event_key": "OrdWeekday27Friday",
-            "name": "Vendredi de la Vingt-septième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Vingt-septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14717,7 +14717,7 @@
         },
         {
             "event_key": "OrdWeekday27Saturday",
-            "name": "Samedi de la Vingt-septième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Vingt-septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14764,7 +14764,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou Du Commun des pasteurs: Pour un Pape",
+            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou du Commun des pasteurs: Pour un pape",
             "type": "fixed",
             "date": "2023-10-14T00:00:00+00:00",
             "year": 2023,
@@ -14795,7 +14795,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2023-10-14T00:00:00+00:00",
             "year": 2023,
@@ -14877,7 +14877,7 @@
         },
         {
             "event_key": "OrdWeekday28Monday",
-            "name": "Lundi de la Vingt-huitième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Vingt-huitième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14922,7 +14922,7 @@
                 "Holy Men and Women:For Religious",
                 "Holy Men and Women:For Holy Women"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour les religieux et les religieuses; ou Du Commun des saints et saintes: Pour les saintes femmes",
+            "common_lcl": "Du Commun des saints et des saintes: Pour les religieux et les religieuses; ou du Commun des saints et des saintes: Pour les saintes femmes",
             "type": "fixed",
             "date": "2023-10-16T00:00:00+00:00",
             "year": 2023,
@@ -15034,7 +15034,7 @@
         },
         {
             "event_key": "OrdWeekday28Thursday",
-            "name": "Jeudi de la Vingt-huitième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Vingt-huitième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15126,7 +15126,7 @@
         },
         {
             "event_key": "OrdWeekday28Friday",
-            "name": "Vendredi de la Vingt-huitième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Vingt-huitième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15156,7 +15156,7 @@
         },
         {
             "event_key": "OrdWeekday28Saturday",
-            "name": "Samedi de la Vingt-huitième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Vingt-huitième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15200,7 +15200,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2023-10-21T00:00:00+00:00",
             "year": 2023,
@@ -15282,7 +15282,7 @@
         },
         {
             "event_key": "OrdWeekday29Monday",
-            "name": "Lundi de la Vingt-neuvième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Vingt-neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15327,7 +15327,7 @@
                 "Pastors:For Missionaries",
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour des missionnaires; ou Du Commun des saints et saintes: Pour les religieux et les religieuses",
+            "common_lcl": "Du Commun des pasteurs: Pour des missionnaires; ou du Commun des saints et des saintes: Pour les religieux et les religieuses",
             "type": "fixed",
             "date": "2023-10-23T00:00:00+00:00",
             "year": 2023,
@@ -15344,7 +15344,7 @@
         },
         {
             "event_key": "OrdWeekday29Tuesday",
-            "name": "Mardi de la Vingt-neuvième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Vingt-neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15389,7 +15389,7 @@
                 "Pastors:For a Bishop",
                 "Pastors:For Missionaries"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque; ou Du Commun des pasteurs: Pour des missionnaires",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque; ou du Commun des pasteurs: Pour des missionnaires",
             "type": "fixed",
             "date": "2023-10-24T00:00:00+00:00",
             "year": 2023,
@@ -15406,7 +15406,7 @@
         },
         {
             "event_key": "OrdWeekday29Wednesday",
-            "name": "Mercredi de la Vingt-neuvième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Vingt-neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15436,7 +15436,7 @@
         },
         {
             "event_key": "OrdWeekday29Thursday",
-            "name": "Jeudi de la Vingt-neuvième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Vingt-neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15466,7 +15466,7 @@
         },
         {
             "event_key": "OrdWeekday29Friday",
-            "name": "Vendredi de la Vingt-neuvième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Vingt-neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15541,7 +15541,7 @@
             "common": [
                 "Dedication of a Church"
             ],
-            "common_lcl": "Du Commun de la Dédicace d'une église",
+            "common_lcl": "Du Commun de la dédicace d'une église",
             "type": "mobile",
             "date": "2023-10-28T00:00:00+00:00",
             "year": 2023,
@@ -15640,7 +15640,7 @@
             "common": [
                 "Dedication of a Church"
             ],
-            "common_lcl": "Du Commun de la Dédicace d'une église",
+            "common_lcl": "Du Commun de la dédicace d'une église",
             "type": "mobile",
             "date": "2023-10-29T00:00:00+00:00",
             "year": 2023,
@@ -15661,7 +15661,7 @@
         },
         {
             "event_key": "OrdWeekday30Monday",
-            "name": "Lundi de la Trentième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Trentième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15691,7 +15691,7 @@
         },
         {
             "event_key": "OrdWeekday30Tuesday",
-            "name": "Mardi de la Trentième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Trentième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15823,7 +15823,7 @@
         },
         {
             "event_key": "OrdWeekday30Friday",
-            "name": "Vendredi de la Trentième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Trentième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15867,7 +15867,7 @@
             "common": [
                 "Holy Men and Women:For Religious"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour les religieux et les religieuses",
+            "common_lcl": "Du Commun des saints et des saintes: Pour les religieux et les religieuses",
             "type": "fixed",
             "date": "2023-11-03T00:00:00+00:00",
             "year": 2023,
@@ -15898,7 +15898,7 @@
             "common": [
                 "Pastors:For a Bishop"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque",
             "type": "fixed",
             "date": "2023-11-04T00:00:00+00:00",
             "year": 2023,
@@ -15980,7 +15980,7 @@
         },
         {
             "event_key": "OrdWeekday31Monday",
-            "name": "Lundi de la Trente-et-unième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Trente-et-unième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16010,7 +16010,7 @@
         },
         {
             "event_key": "OrdWeekday31Tuesday",
-            "name": "Mardi de la Trente-et-unième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Trente-et-unième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16040,7 +16040,7 @@
         },
         {
             "event_key": "OrdWeekday31Wednesday",
-            "name": "Mercredi de la Trente-et-unième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Trente-et-unième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16228,7 +16228,7 @@
         },
         {
             "event_key": "OrdWeekday32Monday",
-            "name": "Lundi de la Trente-deuxième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Trente-deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16258,7 +16258,7 @@
         },
         {
             "event_key": "OrdWeekday32Tuesday",
-            "name": "Mardi de la Trente-deuxième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Trente-deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16288,7 +16288,7 @@
         },
         {
             "event_key": "OrdWeekday32Wednesday",
-            "name": "Mercredi de la Trente-deuxième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Trente-deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16333,7 +16333,7 @@
                 "Pastors:For a Bishop",
                 "Doctors"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour un Évêque; ou Du Commun des docteurs de l'Église",
+            "common_lcl": "Du Commun des pasteurs: Pour un évêque; ou du Commun des docteurs de l'Église",
             "type": "fixed",
             "date": "2023-11-15T00:00:00+00:00",
             "year": 2023,
@@ -16350,7 +16350,7 @@
         },
         {
             "event_key": "OrdWeekday32Thursday",
-            "name": "Jeudi de la Trente-deuxième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Trente-deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16394,7 +16394,7 @@
             "common": [
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour les saints ayant exercé une activité caritative",
+            "common_lcl": "Du Commun des saints et des saintes: Pour les saints ayant exercé une activité caritative",
             "type": "fixed",
             "date": "2023-11-16T00:00:00+00:00",
             "year": 2023,
@@ -16426,7 +16426,7 @@
                 "Virgins:For One Virgin",
                 "Holy Men and Women:For a Nun"
             ],
-            "common_lcl": "Du Commun des vierges: Pour une vierge; ou Du Commun des saints et saintes: Pour une moniale",
+            "common_lcl": "Du Commun des vierges: Pour une vierge; ou du Commun des saints et des saintes: Pour une moniale",
             "type": "fixed",
             "date": "2023-11-16T00:00:00+00:00",
             "year": 2023,
@@ -16457,7 +16457,7 @@
             "common": [
                 "Holy Men and Women:For Those Who Practiced Works of Mercy"
             ],
-            "common_lcl": "Du Commun des saints et saintes: Pour les saints ayant exercé une activité caritative",
+            "common_lcl": "Du Commun des saints et des saintes: Pour les saints ayant exercé une activité caritative",
             "type": "fixed",
             "date": "2023-11-17T00:00:00+00:00",
             "year": 2023,
@@ -16474,7 +16474,7 @@
         },
         {
             "event_key": "OrdWeekday32Saturday",
-            "name": "Samedi de la Trente-deuxième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Trente-deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16549,7 +16549,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2023-11-18T00:00:00+00:00",
             "year": 2023,
@@ -16631,7 +16631,7 @@
         },
         {
             "event_key": "OrdWeekday33Monday",
-            "name": "Lundi de la Trente-troisième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Trente-troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16709,7 +16709,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour une vierge martyre; ou Du Commun des vierges: Pour une vierge",
+            "common_lcl": "Du Commun des martyrs: Pour une vierge martyre; ou du Commun des vierges: Pour une vierge",
             "type": "fixed",
             "date": "2023-11-22T00:00:00+00:00",
             "year": 2023,
@@ -16726,7 +16726,7 @@
         },
         {
             "event_key": "OrdWeekday33Thursday",
-            "name": "Jeudi de la Trente-troisième Semaine du Temps Ordinaire",
+            "name": "Jeudi de la Trente-troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16773,7 +16773,7 @@
                 "Martyrs:For One Martyr",
                 "Pastors:For a Pope"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou Du Commun des pasteurs: Pour un Pape",
+            "common_lcl": "Du Commun des martyrs: Pour un martyr; ou du Commun des pasteurs: Pour un pape",
             "type": "fixed",
             "date": "2023-11-23T00:00:00+00:00",
             "year": 2023,
@@ -16805,7 +16805,7 @@
                 "Pastors:For Missionaries",
                 "Holy Men and Women:For an Abbot"
             ],
-            "common_lcl": "Du Commun des pasteurs: Pour des missionnaires; ou Du Commun des saints et saintes: Pour un abbé",
+            "common_lcl": "Du Commun des pasteurs: Pour des missionnaires; ou du Commun des saints et des saintes: Pour un abbé",
             "type": "fixed",
             "date": "2023-11-23T00:00:00+00:00",
             "year": 2023,
@@ -16853,7 +16853,7 @@
         },
         {
             "event_key": "OrdWeekday33Saturday",
-            "name": "Samedi de la Trente-troisième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Trente-troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16900,7 +16900,7 @@
                 "Martyrs:For a Virgin Martyr",
                 "Virgins:For One Virgin"
             ],
-            "common_lcl": "Du Commun des martyrs: Pour une vierge martyre; ou Du Commun des vierges: Pour une vierge",
+            "common_lcl": "Du Commun des martyrs: Pour une vierge martyre; ou du Commun des vierges: Pour une vierge",
             "type": "fixed",
             "date": "2023-11-25T00:00:00+00:00",
             "year": 2023,
@@ -16931,7 +16931,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2023-11-25T00:00:00+00:00",
             "year": 2023,
@@ -17013,7 +17013,7 @@
         },
         {
             "event_key": "OrdWeekday34Monday",
-            "name": "Lundi de la Trente-quatrième Semaine du Temps Ordinaire",
+            "name": "Lundi de la Trente-quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -17043,7 +17043,7 @@
         },
         {
             "event_key": "OrdWeekday34Tuesday",
-            "name": "Mardi de la Trente-quatrième Semaine du Temps Ordinaire",
+            "name": "Mardi de la Trente-quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -17073,7 +17073,7 @@
         },
         {
             "event_key": "OrdWeekday34Wednesday",
-            "name": "Mercredi de la Trente-quatrième Semaine du Temps Ordinaire",
+            "name": "Mercredi de la Trente-quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -17134,7 +17134,7 @@
         },
         {
             "event_key": "OrdWeekday34Friday",
-            "name": "Vendredi de la Trente-quatrième Semaine du Temps Ordinaire",
+            "name": "Vendredi de la Trente-quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -17164,7 +17164,7 @@
         },
         {
             "event_key": "OrdWeekday34Saturday",
-            "name": "Samedi de la Trente-quatrième Semaine du Temps Ordinaire",
+            "name": "Samedi de la Trente-quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -17208,7 +17208,7 @@
             "common": [
                 "Blessed Virgin Mary"
             ],
-            "common_lcl": "Du Commun de la Bienheureuse Vierge Marie",
+            "common_lcl": "Du Commun de la bienheureuse Vierge Marie",
             "type": "mobile",
             "date": "2023-12-02T00:00:00+00:00",
             "year": 2023,
@@ -18752,115 +18752,5 @@
         ],
         "reinstated_events": [],
         "reinstated_events_keys": []
-    },
-    "messages": [
-        "'Nativité du Seigneur' tombe un dimanche l'année 2022, donc la fête 'La Sainte Famille de Jésus, Marie et Joseph' est célébrée le 30 décembre plutôt que le dimanche après Noël.",
-        "Le <I>jour de la semaine</I> 'Samedi de la Première semaine de l'Avent' est supplanté par le Mémoire 'Saint François-Xavier, prêtre' en l'année 2022.",
-        "Le <I>jour de la semaine</I> 'Mercredi de la Deuxième semaine de l'Avent' est supplanté par le Mémoire 'Saint Ambroise, évêque et docteur de l'Église' en l'année 2022.",
-        "Le <I>jour de la semaine</I> 'Mardi de la Troisième semaine de l'Avent' est supplanté par le Mémoire 'Sainte Lucie, vierge et martyre' en l'année 2022.",
-        "Le <I>jour de la semaine</I> 'Mercredi de la Troisième semaine de l'Avent' est supplanté par le Mémoire 'Saint Jean de La Croix, prêtre et docteur de l'Église' en l'année 2022.",
-        "Le mémoire facultative 'Saint Jean Damascène, prêtre et docteur de l'Église', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 4 décembre, est supprimé par le <i>célébration qui prime sur les solennités</i> '2ème Dimanche de l'Avent' en l'année 2022.",
-        "Le mémoire facultative 'Saint Damase 1er, pape', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 11 décembre, est supprimé par le <i>célébration qui prime sur les solennités</i> '3ème Dimanche de l'Avent (Gaudete)' en l'année 2022.",
-        "Le mémoire facultative 'Saint Pierre Canisius, prêtre et docteur de l'Église' tombe soit entre le 17 déc. et le 24 déc., soit pendant l'Octave de Noël, soit pendant les jours de semaine de la saison de Carême en l'année 2022, rang réduit à Commémoration.",
-        "Le mémoire facultative 'Saint Jean de Kenty, prêtre' tombe soit entre le 17 déc. et le 24 déc., soit pendant l'Octave de Noël, soit pendant les jours de semaine de la saison de Carême en l'année 2022, rang réduit à Commémoration.",
-        "Le mémoire facultative 'Saint Thomas Becket, évêque et martyr' tombe soit entre le 17 déc. et le 24 déc., soit pendant l'Octave de Noël, soit pendant les jours de semaine de la saison de Carême en l'année 2022, rang réduit à Commémoration.",
-        "Le mémoire facultative 'Saint Sylvestre 1er, pape' tombe soit entre le 17 déc. et le 24 déc., soit pendant l'Octave de Noël, soit pendant les jours de semaine de la saison de Carême en l'année 2022, rang réduit à Commémoration.",
-        "Le mémoire facultative 'Bienheureuse Vierge Marie de Guadaloupé' a été ajouté le 12 décembre depuis l'année 2008 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_lt.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2022.",
-        "Le mémoire facultative 'Saint Juan Diego Cuauhtlatoatzin' a été ajouté le 9 décembre depuis l'année 2008 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_lt.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2022.",
-        "Le mémoire facultative 'Bienheureuse Vierge Marie de Lorette' a été ajouté le 10 décembre depuis l'année 2019 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20191007_decreto-celebrazione-verginediloreto_fr.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2022.",
-        "Missels trouvés pour la région France : FR_2021.",
-        "Impossible de trouver un fichier de données sanctorale pour Missel romain éd. 2021 approuvé par la Conférence des évêques de France",
-        "La Solennité 'Saint Joseph, époux de la Bienheureuse Vierge Marie' tombe le 4ème Dimanche de Carême en l'année 2023, la célébration a été transférée au lundi suivant (20 mars) selon le <a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1990/notitiae-26-(1990)/Notitiae-284-285-1990.pdf\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>.",
-        "'18ème dimanche du temps ordinaire' est supplanté par le FÊTE DU SEIGNEUR 'La Transfiguration du Seigneur' en l'année 2023.",
-        "'10ème dimanche du temps ordinaire' est supplanté par le <i>célébration qui prime sur les solennités</i> 'Le Saint-Sacrement du Corps et du Sang du Christ' en l'année 2023.",
-        "Le FÊTE 'La Chaire de Saint-Pierre, Apôtre', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 22 février, est supprimé par le <i>célébration qui prime sur les solennités</i> 'Mercredi des Cendres' en l'année 2023.",
-        "Le FÊTE 'Saint Matthias, Apôtre', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 14 mai, est supprimé par le <i>célébration qui prime sur les solennités</i> '6ème Dimanche de Pâques' en l'année 2023.",
-        "Le Mémoire 'Sainte Agathe, vierge et martyre', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 5 février, est supprimé par le Dimanche '5ème dimanche du temps ordinaire' en l'année 2023.",
-        "Le Mémoire 'Saint Polycarpe, évêque et martyr' tombe soit entre le 17 déc. et le 24 déc., soit pendant l'Octave de Noël, soit pendant les jours de semaine de la saison de Carême en l'année 2023, rang réduit à Commémoration.",
-        "Le Mémoire 'Saintes Perpétue et Félicité, martyres' tombe soit entre le 17 déc. et le 24 déc., soit pendant l'Octave de Noël, soit pendant les jours de semaine de la saison de Carême en l'année 2023, rang réduit à Commémoration.",
-        "Le Mémoire 'Saint Jean-Baptiste de la Salle, prêtre', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 7 avril, est supprimé par le <i>célébration qui prime sur les solennités</i> 'Vendredi Saint' en l'année 2023.",
-        "Le Mémoire 'Saint Stanislas, évêque et martyr', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 11 avril, est supprimé par le <i>célébration qui prime sur les solennités</i> 'Mardi dans l'Octave de Pâques' en l'année 2023.",
-        "Le Mémoire 'Saint Barnabé, apôtre', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 11 juin, est supprimé par le <i>célébration qui prime sur les solennités</i> 'Le Saint-Sacrement du Corps et du Sang du Christ' en l'année 2023.",
-        "Le Mémoire 'Saint Bernard, abbé et docteur de l'Église', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 20 août, est supprimé par le Dimanche '20ème dimanche du temps ordinaire' en l'année 2023.",
-        "Le Mémoire 'Sainte Monique', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 27 août, est supprimé par le Dimanche '21ème dimanche du temps ordinaire' en l'année 2023.",
-        "Le Mémoire 'Saint Grégoire le Grand, pape et docteur de l'Église', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 3 septembre, est supprimé par le Dimanche '22ème dimanche du temps ordinaire' en l'année 2023.",
-        "Le Mémoire 'Sainte Thérèse de l'Enfant-Jésus, vierge', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 1 octobre, est supprimé par le Dimanche '26ème dimanche du temps ordinaire' en l'année 2023.",
-        "Le Mémoire 'Sainte Thérèse d'Avila, vierge', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 15 octobre, est supprimé par le Dimanche '28ème dimanche du temps ordinaire' en l'année 2023.",
-        "Le Mémoire 'Saint Josaphat, évêque et martyr', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 12 novembre, est supprimé par le Dimanche '32ème dimanche du temps ordinaire' en l'année 2023.",
-        "Le Mémoire 'Saint Maximilien-Marie Kolbe, prêtre et martyr' a été ajouté le 14 août depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2023.",
-        "Le Mémoire 'Saint André Kim Tae-gon, prêtre, et saint Paul Chong Ha-sang et leurs compagnons, martyrs' a été ajouté le 20 septembre depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2023.",
-        "Le Mémoire 'Saint André Dung-Lac, prêtre, et ses compagnons, martyrs' a été ajouté le 24 novembre depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2023.",
-        "Le Mémoire 'Saint Pio de Pietrelcina, prêtre' a été ajouté le 23 septembre depuis l'année 2008 (Editio Typica Tertia Emendata 2008), applicable à l'année 2023.",
-        "Le Mémoire 'Sainte Marie Mère de Dieu' a été ajouté le Monday after Pentecost depuis l'année 2018 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2018/03/03/0168/00350.html#francD\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2023.",
-        "Le Mémoire 'Sainte Marie-Madeleine' a été élevé au rang de FÊTE depuis l'année 2016, applicable à l'année 2023 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/articolo-roche-maddalena_fr.pdf\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>).",
-        "Le mémoire facultative 'Saint Vincent, diacre et martyr', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 22 janvier, est supprimé par le Dimanche '3ème dimanche «du Temps Ordinaire»' en l'année 2023.",
-        "Le mémoire facultative 'Saint Casimir' tombe soit entre le 17 déc. et le 24 déc., soit pendant l'Octave de Noël, soit pendant les jours de semaine de la saison de Carême en l'année 2023, rang réduit à Commémoration.",
-        "Le mémoire facultative 'Saint Jean de Dieu, religieux' tombe soit entre le 17 déc. et le 24 déc., soit pendant l'Octave de Noël, soit pendant les jours de semaine de la saison de Carême en l'année 2023, rang réduit à Commémoration.",
-        "Le mémoire facultative 'Sainte Françoise Romaine, religieuse' tombe soit entre le 17 déc. et le 24 déc., soit pendant l'Octave de Noël, soit pendant les jours de semaine de la saison de Carême en l'année 2023, rang réduit à Commémoration.",
-        "Le mémoire facultative 'Saint Patrick, évêque' tombe soit entre le 17 déc. et le 24 déc., soit pendant l'Octave de Noël, soit pendant les jours de semaine de la saison de Carême en l'année 2023, rang réduit à Commémoration.",
-        "Le mémoire facultative 'Saint Cyrille de Jérusalem, évêque et docteur de l'Église' tombe soit entre le 17 déc. et le 24 déc., soit pendant l'Octave de Noël, soit pendant les jours de semaine de la saison de Carême en l'année 2023, rang réduit à Commémoration.",
-        "Le mémoire facultative 'Saint Turibio de Mogrovejo, évêque' tombe soit entre le 17 déc. et le 24 déc., soit pendant l'Octave de Noël, soit pendant les jours de semaine de la saison de Carême en l'année 2023, rang réduit à Commémoration.",
-        "Le mémoire facultative 'Saint François de Paule, ermite', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 2 avril, est supprimé par le <i>célébration qui prime sur les solennités</i> 'Dimanche des Rameaux et de la Passion du Seigneur' en l'année 2023.",
-        "Le mémoire facultative 'Saint Isidore, évêque et docteur de l'Église', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 4 avril, est supprimé par le <i>célébration qui prime sur les solennités</i> 'Mardi de la Semaine Sainte' en l'année 2023.",
-        "Le mémoire facultative 'Saint Vincent Ferrier, prêtre', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 5 avril, est supprimé par le <i>célébration qui prime sur les solennités</i> 'Mercredi de la Semaine Sainte' en l'année 2023.",
-        "Le mémoire facultative 'Saint Martin 1er, pape et martyr', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 13 avril, est supprimé par le <i>célébration qui prime sur les solennités</i> 'Jeudi dans l'Octave de Pâques' en l'année 2023.",
-        "Le mémoire facultative 'Saint Georges, martyr', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 23 avril, est supprimé par le <i>célébration qui prime sur les solennités</i> '3ème Dimanche de Pâques' en l'année 2023.",
-        "Le mémoire facultative 'Saint Pie V, pape', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 30 avril, est supprimé par le <i>célébration qui prime sur les solennités</i> '4ème Dimanche de Pâques' en l'année 2023.",
-        "Le mémoire facultative 'Saint Jean 1er, pape et martyr', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 18 mai, est supprimé par le <i>célébration qui prime sur les solennités</i> 'Ascension du Seigeur' en l'année 2023.",
-        "Le mémoire facultative 'Bienheureuse Vierge Marie du Mont Carmel', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 16 juillet, est supprimé par le Dimanche '15ème dimanche du temps ordinaire' en l'année 2023.",
-        "Le mémoire facultative 'Sainte Brigitte, religieuse', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 23 juillet, est supprimé par le Dimanche '16ème dimanche du temps ordinaire' en l'année 2023.",
-        "Le mémoire facultative 'Saint Pierre Chrysologue, évêque et docteur de l'Église', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 30 juillet, est supprimé par le Dimanche '17ème dimanche du temps ordinaire' en l'année 2023.",
-        "Le mémoire facultative 'Saints Pontien, pape, et Hippolyte , prêtres, martyrs', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 13 août, est supprimé par le Dimanche '19ème dimanche du temps ordinaire' en l'année 2023.",
-        "Le mémoire facultative 'Saint Robert Bellarmin, évêque et docteur de l'Église', ajouté dans le Editio Typica 1970 du Missel Romain depuis l'année 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Constitution apostolique Missale Romanum</a>) et habituellement célébré le 17 septembre, est supprimé par le Dimanche '24ème dimanche du temps ordinaire' en l'année 2023.",
-        "Le mémoire facultative 'Le Saint Nom de Jésus' a été ajouté le 3 janvier depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2023.",
-        "Le mémoire facultative 'Sainte Joséphine Bakhita, vierge' a été ajouté le 8 février depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2023.",
-        "Le mémoire facultative 'Saint Adalbert, évêque et martyr', ajouté dans le Editio Typica Tertia 2002 du Missel Romain depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>) et habituellement célébré le 23 avril, est supprimé par le <i>célébration qui prime sur les solennités</i> '3ème Dimanche de Pâques' en l'année 2023.",
-        "Le mémoire facultative 'Saint Louis-Marie Grignion de Montfort, prêtre' a été ajouté le 28 avril depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2023.",
-        "Le mémoire facultative 'Bienheureuse Vierge Marie de Fatima' a été ajouté le 13 mai depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2023.",
-        "Le mémoire facultative 'Saint Christophe Magallanès, prêtre, et ses compagnons, martyrs', ajouté dans le Editio Typica Tertia 2002 du Missel Romain depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>) et habituellement célébré le 21 mai, est supprimé par le <i>célébration qui prime sur les solennités</i> '7ème dimanche de Pâques' en l'année 2023.",
-        "Le mémoire facultative 'Sainte Rita de Cascia, religieuse' a été ajouté le 22 mai depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2023.",
-        "Le mémoire facultative 'Saints Augustin Zhao Rong, prêtre, et ses compagnons, martyrs', ajouté dans le Editio Typica Tertia 2002 du Missel Romain depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>) et habituellement célébré le 9 juillet, est supprimé par le Dimanche '14ème dimanche du temps ordinaire' en l'année 2023.",
-        "Le mémoire facultative 'Saint Apollinaire, évêque et martyr' a été ajouté le 20 juillet depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2023.",
-        "Le mémoire facultative 'Saint Charbel Makhlouf, prêtre' a été ajouté le 24 juillet depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2023.",
-        "Le mémoire facultative 'Saint Pierre-Julien Eymard, prêtre' a été ajouté le 2 août depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2023.",
-        "Le mémoire facultative 'Sainte Thérèse-Bénédicte de la Croix, vierge et martyre' a été ajouté le 9 août depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2023.",
-        "Le mémoire facultative 'Saint Pierre Claver, prêtre' a été ajouté le 9 septembre depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2023.",
-        "Le mémoire facultative 'Le Saint Nom de Marie' a été ajouté le 12 septembre depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2023.",
-        "Le mémoire facultative 'Saint Laurent Ruiz et ses compagnons, martyrs' a été ajouté le 28 septembre depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2023.",
-        "Le mémoire facultative 'Sainte Catherine d'Alexandrie, vierge et martyre' a été ajouté le 25 novembre depuis l'année 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Conférence de presse du Vatican : Présentation de l'Editio Typica Tertia du Missel Romain</a>), applicable à l'année 2023.",
-        "La mémoire facultative 'Sainte Jeanne-Françoise de Chantal, religieuse' a été transférée du 12 déc. au 12 août depuis l'année 2002 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_lt.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2023.",
-        "Le mémoire facultative 'Saint Jean XXIII, pape' a été ajouté le 11 octobre depuis l'année 2014 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20140529_decreto-calendario-generale-gxxiii-gpii_fr.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2023.",
-        "Le mémoire facultative 'Saint Jean-Paul II, pape', ajouté le 22 octobre depuis l'année 2014 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20140529_decreto-calendario-generale-gxxiii-gpii_fr.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), est cependant remplacé par le Dimanche '29ème dimanche du temps ordinaire' en l'année 2023.",
-        "Le mémoire facultative 'Saint Paul VI, pape', ajouté le 29 mai depuis l'année 2019 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20190125_decreto-celebrazione-paolovi_fr.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), est cependant remplacé par le Mémoire 'Sainte Marie Mère de Dieu' en l'année 2023.",
-        "Le mémoire facultative 'Sainte Faustine Kowalska' a été ajouté le 5 octobre depuis l'année 2020 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20200518_decreto-celebrazione-santafaustina_fr.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2023.",
-        "Le mémoire facultative 'Saint Grégoire de Narek, abbé et docteur de l'Église' a été ajouté le 27 février depuis l'année 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_fr.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2023.",
-        "Le mémoire facultative 'Saint Grégoire de Narek, abbé et docteur de l'Église' tombe soit entre le 17 déc. et le 24 déc., soit pendant l'Octave de Noël, soit pendant les jours de semaine de la saison de Carême en l'année 2023, rang réduit à Commémoration.",
-        "Le mémoire facultative 'Saint Jean d'Avila, prêtre et docteur de l'Église' a été ajouté le 10 mai depuis l'année 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_fr.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), applicable à l'année 2023.",
-        "Le mémoire facultative 'Sainte Hildegarde de Bingen, vierge et docteur de l'Église', ajouté le 17 septembre depuis l'année 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_fr.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>), est cependant remplacé par le Dimanche '24ème dimanche du temps ordinaire' en l'année 2023.",
-        "'<i>Sainte Catherine de Sienne, vierge</i>' a été déclarée Docteur de l'Église depuis l'année 1971, applicable à l'année 2023 ( <a href=\"https://www.vatican.va/content/paul-vi/la/apost_letters/documents/hf_p-vi_apl_19701004_mirabilis-in-ecclesia.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a> ).",
-        "'<i>Saint Irénée, évêque et martyr</i>' a été déclaré Docteur de l'Église depuis l'année 2022, applicable à l'année 2023 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2022/01/21/0048/00099.html\" target=\"_blank\">Décret du Dicastère pour le Culte Divin et la Discipline des Sacrements</a>).",
-        "Missels trouvés pour la région France : FR_2021.",
-        "Impossible de trouver un fichier de données sanctorale pour Missel romain éd. 2021 approuvé par la Conférence des évêques de France",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> La FÊTE 'Sainte Brigitte, religieuse, patronne de l'Europe', habituellement célébrée le 23 juillet, a été supprimée par le Dimanche '16ème dimanche du temps ordinaire' en l'année 2023, et bien qu'elle ait été élevée à une fête patronale pour le calendrier FR, elle n'a pas été rétablie.",
-        "Le mémoire facultative 'Sainte Geneviève, vierge' a été ajouté le 3 janvier depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2023.",
-        "L'mémoire facultative 'Saint Remi, évêque' n'a pas été ajouté au calendrier le 15 janvier car il est en conflit avec un événement liturgique existant dans l'année 2023.",
-        "Le mémoire facultative 'Sainte Bernadette Soubirous, vierge' a été ajouté le 18 février depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2023.",
-        "Le mémoire facultative 'Sainte Louise de Marillac' a été ajouté le 9 mai depuis l'année 2022 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2023.",
-        "Le mémoire facultative 'Saint Yves, prêtre' a été ajouté le 19 mai depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2023.",
-        "Le Mémoire 'Sainte Jeanne d'Arc, vierge, patronne secondaire de la France' a été ajouté le 30 mai depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2023.",
-        "Le mémoire facultative 'Saints Pothin, évêque, Blandine, vierge, et leurs compagnons, martyrs' a été ajouté le 2 juin depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2023.",
-        "L'mémoire facultative 'Sainte Clotilde' n'a pas été ajouté au calendrier le 4 juin car il est en conflit avec un événement liturgique existant dans l'année 2023.",
-        "Le grade de la mémoire facultative 'Saint Louis' a été changé en 'Mémoire' dans le calendrier national 'FR' depuis l'année 2022 (source unknown #handleNationalCalendarEvents), applicable à l'année 2023.",
-        "Le mémoire facultative '<i>Saint Joseph de Calasanz, prêtre</i>' est transféré de 25 août à 26 août selon le Missel romain éd. 2021 approuvé par la Conférence des évêques de France, pour faire de la place à '<i>make way for Saint Louis, an obligatory memorial on August 25</i>' : applicable à l'année 2023.",
-        "Le mémoire facultative 'Saint Césaire d'Arles, évêque' a été ajouté le 26 août depuis l'année 1971 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2023.",
-        "Le mémoire facultative 'Bienheureuse Vierge Marie de La Salette' a été ajouté le 19 septembre depuis l'année 2022 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2023.",
-        "Le nom de la célébration 'StThereseChildJesus' a été changé en 'Sainte Thérèse de l'Enfant-Jésus, vierge et docteur de l'Église, patronne secondaire de la France' dans le calendrier national 'FR' depuis l'année 1998, mais n'a pas pu être appliqué à l'année 2023 car la célébration n'a pas été trouvée.",
-        "Le SOLENNITÉ 'Dédicace des églises consacrées dont on ne connaît pas la date de consécration' a été ajouté le <i>last sunday of october</i> depuis l'année 1972 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable à l'année 2023.",
-        "Le jour de la semaine '<i>Mardi de la Huitième Semaine du Temps Ordinaire</i>' est supplanté par le Mémoire '<i>Sainte Jeanne d'Arc, vierge, patronne secondaire de la France</i>' en l'année 2023.",
-        "Le jour de la semaine '<i>Mercredi de la Dix-huitième Semaine du Temps Ordinaire</i>' est supplanté par le FÊTE '<i>Sainte Thérèse-Bénédicte de la Croix, vierge et martyre, patronne de l'Europe</i>' en l'année 2023.",
-        "Le jour de la semaine '<i>Vendredi de la Vingtième Semaine du Temps Ordinaire</i>' est supplanté par le Mémoire '<i>Saint Louis</i>' en l'année 2023.",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> La Messe de la Veillée pour le <i>célébration qui prime sur les solennités</i> '5ème Dimanche de Carême' coïncide avec la SOLENNITÉ 'L'Annonciation du Seigneur' dans l'année 2023. Le premier a la priorité : il aura les Vêpres I et une Messe de la Veillée, tandis que 'L'Annonciation du Seigneur' n'aura ni les Vêpres II ni une messe du soir. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> La Messe de la Veillée pour le SOLENNITÉ 'Saint Joseph, époux de la Bienheureuse Vierge Marie' coïncide avec la <i>célébration qui prime sur les solennités</i> '4ème Dimanche de Carême' dans l'année 2023. Le dernier a la priorité : il gardera les Vêpres II et la messe du soir, tandis que 'Saint Joseph, époux de la Bienheureuse Vierge Marie' n'aura ni une Messe de la Veillée ni les Vêpres I. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> La Messe de la Veillée pour le Dimanche '12ème dimanche du temps ordinaire' coïncide avec la SOLENNITÉ 'La Nativité de Saint Jean-Baptiste' dans l'année 2023. La messe du soir est la Messe de la Veillée de '12ème dimanche du temps ordinaire', le jour de précepte, tandis que les Vêpres sont les Vêpres II de 'La Nativité de Saint Jean-Baptiste', qui est de rang supérieur. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)"
-    ]
+    }
 }

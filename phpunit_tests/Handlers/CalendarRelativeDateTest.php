@@ -162,7 +162,8 @@ final class CalendarRelativeDateTest extends AbstractHandlerTestCase
 
         self::assertSame('2029-05-31T00:00:00+00:00', $calendar['events']['JesusChristEternalHighPriest']['date']);
         self::assertArrayNotHasKey('Visitation', $calendar['events']);
-        self::assertNotEmpty(preg_grep('/JesusChristEternalHighPriest<\/i>.* 2029/', $calendar['messages']));
+        // The translation may put the year before or after the name.
+        self::assertNotEmpty(preg_grep('/JesusChristEternalHighPriest<\/i>.* 2029|2029.*JesusChristEternalHighPriest<\/i>/', $calendar['messages']));
         self::assertSame('2027-05-31T00:00:00+00:00', $this->calendar('HR', 2027)['events']['Visitation']['date']);
     }
 
@@ -176,7 +177,8 @@ final class CalendarRelativeDateTest extends AbstractHandlerTestCase
         $messages = array_values(preg_grep('/SecondFeastOfTheLord/', $calendar['messages']) ?: []);
         self::assertCount(2, $messages);
         self::assertStringContainsString('JesusChristEternalHighPriest', $messages[0]);
-        self::assertStringContainsString('nije dodan u kalendar', $messages[1]);
+        // "nije dodan" or "nije dodano", agreeing with the noun the translation uses.
+        self::assertStringContainsString('nije dodan', $messages[1]);
     }
 
     public function testAMissingReferenceIsReportedAndSkipped(): void

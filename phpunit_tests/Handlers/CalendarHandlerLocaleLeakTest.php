@@ -75,6 +75,17 @@ final class CalendarHandlerLocaleLeakTest extends AbstractHandlerTestCase
     {
         $returnTypes = [ReturnTypeParam::JSON, ReturnTypeParam::YAML, ReturnTypeParam::XML, ReturnTypeParam::ICS];
 
+        // 0) The General (Latin) calendar on its own, for its messages: the golden
+        //    master leaves `messages` out of every non-English calendar, so the
+        //    comparison in step 3 cannot see a leak by itself.
+        $baselineHandler = new CalendarHandler(['2024']);
+        $baselineHandler->setAllowedReturnTypes($returnTypes);
+        $baselineResponse = $baselineHandler->handle($this->requestFor('GET', '/calendar/2024', ['Accept' => 'application/json']));
+        self::assertSame(200, $baselineResponse->getStatusCode());
+        $baselineMessages = $this->decodeJsonBody($baselineResponse)['messages'] ?? null;
+        self::assertIsArray($baselineMessages);
+        self::assertNotEmpty($baselineMessages);
+
         // 1) A translated (Italian) request first — prepareL10N sets setlocale(it_IT)
         //    and putenv(LANGUAGE=it_IT:...).
         $itHandler = new CalendarHandler(['nation', 'IT', '2024']);
@@ -88,10 +99,13 @@ final class CalendarHandlerLocaleLeakTest extends AbstractHandlerTestCase
         $latinResponse = $latinHandler->handle($this->requestFor('GET', '/calendar/2024', ['Accept' => 'application/json']));
         self::assertSame(200, $latinResponse->getStatusCode());
 
-        // Strongest possible check: the Latin calendar must be byte-identical to its
-        // frozen golden master. If LANGUAGE leaked from the Italian request, the
-        // gettext-translated message templates come back Italian and this diverges.
-        $actual   = GoldenMaster::normalize($this->decodeJsonBody($latinResponse));
+        // 3) The messages must equal those of the Latin calendar requested alone: if
+        // LANGUAGE leaked from the Italian request, the gettext-translated message
+        // templates come back Italian. The rest must match its golden master.
+        $latinBody = $this->decodeJsonBody($latinResponse);
+        self::assertSame($baselineMessages, $latinBody['messages'] ?? null, 'Latin calendar messages leaked the previous request language (#739).');
+
+        $actual   = GoldenMaster::normalize($latinBody);
         $expected = json_decode((string) file_get_contents(GoldenMaster::fixturePath('general-2024')), true, 512, JSON_THROW_ON_ERROR);
         self::assertEquals($expected, $actual, 'Latin calendar leaked the previous request language (#739).');
     }

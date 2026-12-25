@@ -246,6 +246,33 @@ final class CalendarHandler extends AbstractHandler
     private array $properOrigins = [];
 
     /**
+     * While the rows of one wider region or of the nation are applied, those rows in order and the position of the one
+     * being applied; null otherwise. A `createNew` row refused for a celebration that a later row of the same layer
+     * lowers, moves or makes patron is applied again right after the last such row, instead of being refused (#1202).
+     *
+     * @var ?list<LitCalItem>
+     */
+    private ?array $layerRows = null;
+
+    private int $layerRowIndex = 0;
+
+    /**
+     * The refused `createNew` rows to apply again right after a later row of the layer, by that row's position.
+     *
+     * @var array<int,list<LitCalItem>>
+     */
+    private array $postponedRows = [];
+
+    /**
+     * For each postponed row, by the id of its celebration object, the celebration of the same key the calendar had when
+     * the row was refused, or null if it had none. A row still refused when applied again leaves out only that one, not
+     * one a row written in between created since, on another day or the same one, nor one a row moved since.
+     *
+     * @var array<int,?array{event:LiturgicalEvent,date:DateTime}>
+     */
+    private array $postponedEarlierEvents = [];
+
+    /**
      * The messages about one day, in any layer, by their index in the messages: the day, and for a message that says a
      * celebration of a wider region, national or diocesan row has been added, the key of the celebration. They are the
      * messages that a celebration has been added, moved, reduced or was not added, and the notices of settling a day
@@ -259,6 +286,14 @@ final class CalendarHandler extends AbstractHandler
      * @var array<int,array{date:DateTime,key:?string}>
      */
     private array $datedMessages = [];
+
+    /**
+     * The messages that say a Sunday or a weekday is superseded or replaced, by the key of that Sunday or weekday: if it
+     * is kept after all, because a row left out the celebration that superseded it (#1199), they are withdrawn.
+     *
+     * @var array<string,list<string>>
+     */
+    private array $supersededMessages = [];
 
     /**
      * The year from which the Immaculate Heart of Mary is an obligatory memorial.
@@ -2268,6 +2303,30 @@ final class CalendarHandler extends AbstractHandler
      * III. 13. ***Weekdays of Christmas season from 2 Jan. until the Saturday after Epiphany***
      * @return void
      */
+    /**
+     * Adds a weekday to the calendar, unless its key is already there.
+     *
+     * The weekday builders run again once the rows of the wider regions and of the nation are applied, to give back the
+     * weekday of a day whose celebration a row lowered, moved away or left out (#1199). A weekday that a celebration had
+     * suppressed is then reinstated, so it is not reported as suppressed as well.
+     *
+     * @param string $eventKey The key of the weekday.
+     * @param LiturgicalEvent $litEvent The weekday.
+     * @return bool Whether the weekday was added.
+     */
+    private function addWeekday(string $eventKey, LiturgicalEvent $litEvent): bool
+    {
+        if (null !== $this->Cal->getLiturgicalEvent($eventKey)) {
+            return false;
+        }
+        $this->Cal->addLiturgicalEvent($eventKey, $litEvent);
+        if ($this->Cal->isSuppressed($eventKey)) {
+            $this->Cal->reinstateEvent($eventKey);
+        }
+        $this->withdrawSupersededDayMessages($eventKey);
+        return true;
+    }
+
     private function calculateChristmasWeekdaysThroughEpiphany(): void
     {
         $Epiphany = $this->Cal->getLiturgicalEvent('Epiphany');
@@ -2292,7 +2351,7 @@ final class CalendarHandler extends AbstractHandler
                     LitCommon::NONE,
                     null
                 );
-                $this->Cal->addLiturgicalEvent($event_key, $litEvent);
+                $this->addWeekday($event_key, $litEvent);
             }
         }
     }
@@ -2308,14 +2367,16 @@ final class CalendarHandler extends AbstractHandler
      */
     private function calculateChristmasWeekdaysAfterEpiphany(): void
     {
-        $Epiphany    = $this->Cal->getLiturgicalEvent('Epiphany');
-        $BaptismLord = $this->Cal->getLiturgicalEvent('BaptismLord');
-        if (null === $Epiphany || null === $BaptismLord) {
+        $Epiphany = $this->Cal->getLiturgicalEvent('Epiphany');
+        // A national Solemnity may have replaced the Baptism of the Lord by the time this runs again after the rows:
+        // Christmas time still ends on its day
+        $BaptismLordDate = $this->Cal->getBaptismLordDate();
+        if (null === $Epiphany || null === $BaptismLordDate) {
             throw new ServiceUnavailableException('The liturgical events "Epiphany" and/or the liturgical event "Baptism of the Lord" is/are missing');
         }
 
         $DayOfEpiphany    = (int) $Epiphany->date->format('j');
-        $DayOfBaptismLord = (int) $BaptismLord->date->format('j');
+        $DayOfBaptismLord = (int) $BaptismLordDate->format('j');
         for ($i = $DayOfEpiphany + 1; $i < $DayOfBaptismLord; $i++) {
             $dateTime = DateTime::fromFormat($i . '-1-' . $this->CalendarParams->Year);
             if (!$this->Cal->hasRankAtLeast($dateTime, LitGrade::MEMORIAL)) {
@@ -2333,7 +2394,7 @@ final class CalendarHandler extends AbstractHandler
                     LitCommon::NONE,
                     null
                 );
-                $this->Cal->addLiturgicalEvent($event_key, $litEvent);
+                $this->addWeekday($event_key, $litEvent);
             }
         }
     }
@@ -2792,10 +2853,17 @@ final class CalendarHandler extends AbstractHandler
      * Sundays of Ordinary Time in the Latter part of the year are numbered backwards from Christ the King ( 34th ) to Pentecost
      *
      * II. 6. ***Sundays of Christmas Time and Sundays of Ordinary Time***
-     * @return void
+     *
+     * Called again once the rows of the wider regions and of the nation are applied, with $onlyMissing, it creates only
+     * the Sundays that are missing, and says nothing of those still superseded: the Sunday of a day whose Solemnity a
+     * row left out (#1199).
+     *
+     * @param bool $onlyMissing Whether to create only the Sundays that are not in the calendar, without messages.
+     * @return list<DateTime> The days whose Sunday was created.
      */
-    private function calculateSundaysChristmasOrdinaryTime(): void
+    private function calculateSundaysChristmasOrdinaryTime(bool $onlyMissing = false): array
     {
+        $created = [];
         // If a fixed date Solemnity occurs on a Sunday of Ordinary Time or on a Sunday of Christmas,
         //  the Solemnity is celebrated in place of the Sunday. ( e.g., Birth of John the Baptist, 1990 )
         // If a fixed date Feast of the Lord occurs on a Sunday in Ordinary Time, the feast is celebrated in place of the Sunday
@@ -2807,15 +2875,20 @@ final class CalendarHandler extends AbstractHandler
         // Here is ( Ash Wednesday - 7 ) since one more cycle will complete...
         $firstOrdinaryLimit = Utilities::calcGregEaster($this->CalendarParams->Year)->sub(new \DateInterval('P53D'));
         $ordSun             = 1;
-        $BaptismLord        = $this->Cal->getLiturgicalEvent('BaptismLord');
-        if (null === $BaptismLord) {
+        // Run again after the rows, a national Solemnity may have replaced the Baptism of the Lord: Christmas time still ends
+        // on its day
+        $BaptismLordDate = $this->Cal->getBaptismLordDate();
+        if (null === $BaptismLordDate) {
             throw new ServiceUnavailableException('Baptism of the Lord was not found among the LiturgicalEvents');
         }
 
-        while ($firstOrdinaryDate >= $BaptismLord->date && $firstOrdinaryDate < $firstOrdinaryLimit) {
+        while ($firstOrdinaryDate >= $BaptismLordDate && $firstOrdinaryDate < $firstOrdinaryLimit) {
             $firstOrdinaryDate = DateTime::fromFormat($this->BaptismLordFmt)->modify($this->BaptismLordMod)->modify('next Sunday')->add(new \DateInterval('P' . ( ( $ordSun - 1 ) * 7 ) . 'D'));
             $ordSun++;
             if (!$this->Cal->hasRankAtLeast($firstOrdinaryDate, LitGrade::FEAST_LORD)) {
+                if ($onlyMissing && !$this->keepSundayAgain('OrdSunday' . $ordSun)) {
+                    continue;
+                }
                 $this->Cal->addLiturgicalEvent('OrdSunday' . $ordSun, new LiturgicalEvent(
                     $this->PropriumDeTempore['OrdSunday' . $ordSun]->name,
                     $firstOrdinaryDate,
@@ -2825,7 +2898,8 @@ final class CalendarHandler extends AbstractHandler
                     LitCommon::NONE,
                     ''
                 ));
-            } else {
+                $created[] = clone $firstOrdinaryDate;
+            } elseif (!$onlyMissing) {
                 $litEvent = $this->Cal->solemnityFromDate($firstOrdinaryDate) ?? $this->Cal->feastLordFromDate($firstOrdinaryDate);
                 if (null === $litEvent) {
                     throw new ServiceUnavailableException(
@@ -2833,7 +2907,7 @@ final class CalendarHandler extends AbstractHandler
                     );
                 }
 
-                $this->addDatedMessage($firstOrdinaryDate, null, sprintf(
+                $message = sprintf(
                     /**translators: 1: LiturgicalEvent name, 2: Superseding LiturgicalEvent grade, 3: Superseding LiturgicalEvent name, 4: Requested calendar year */
                     _('\'%1$s\' is superseded by the %2$s \'%3$s\' in the year %4$d.'),
                     $this->PropriumDeTempore['OrdSunday' . $ordSun]->name,
@@ -2842,7 +2916,8 @@ final class CalendarHandler extends AbstractHandler
                         : $litEvent->grade->i18n($this->CalendarParams->Locale, false),
                     $litEvent->name,
                     $this->CalendarParams->Year
-                ));
+                );
+                $this->addSupersededDayMessage('OrdSunday' . $ordSun, $firstOrdinaryDate, $message);
             }
         }
 
@@ -2862,6 +2937,9 @@ final class CalendarHandler extends AbstractHandler
             $lastOrdinaryDate = DateTime::fromFormat('25-12-' . $this->CalendarParams->Year)->modify('last Sunday')->sub(new \DateInterval('P' . ( ++$ordSunCycle * 7 ) . 'D'));
             $ordSun--;
             if (!$this->Cal->hasRankAtLeast($lastOrdinaryDate, LitGrade::FEAST_LORD)) {
+                if ($onlyMissing && !$this->keepSundayAgain('OrdSunday' . $ordSun)) {
+                    continue;
+                }
                 $this->Cal->addLiturgicalEvent('OrdSunday' . $ordSun, new LiturgicalEvent(
                     $this->PropriumDeTempore['OrdSunday' . $ordSun]->name,
                     $lastOrdinaryDate,
@@ -2871,7 +2949,8 @@ final class CalendarHandler extends AbstractHandler
                     LitCommon::NONE,
                     ''
                 ));
-            } else {
+                $created[] = clone $lastOrdinaryDate;
+            } elseif (!$onlyMissing) {
                 $litEvent = $this->Cal->solemnityFromDate($lastOrdinaryDate) ?? $this->Cal->feastLordFromDate($lastOrdinaryDate);
                 if (null === $litEvent) {
                     throw new ServiceUnavailableException(
@@ -2879,7 +2958,7 @@ final class CalendarHandler extends AbstractHandler
                     );
                 }
 
-                $this->addDatedMessage($lastOrdinaryDate, null, sprintf(
+                $message = sprintf(
                     /**translators: 1: LiturgicalEvent name, 2: Superseding LiturgicalEvent grade, 3: Superseding LiturgicalEvent name, 4: Requested calendar year */
                     _('\'%1$s\' is superseded by the %2$s \'%3$s\' in the year %4$d.'),
                     $this->PropriumDeTempore['OrdSunday' . $ordSun]->name,
@@ -2888,9 +2967,58 @@ final class CalendarHandler extends AbstractHandler
                         : $litEvent->grade->i18n($this->CalendarParams->Locale, false),
                     $litEvent->name,
                     $this->CalendarParams->Year
-                ));
+                );
+                $this->addSupersededDayMessage('OrdSunday' . $ordSun, $lastOrdinaryDate, $message);
             }
         }
+        return $created;
+    }
+
+    /**
+     * Whether a Sunday of Ordinary Time missing from the calendar is to be created again; if so the message that said it
+     * was superseded is withdrawn. Its place is kept, empty, so that the dated messages keep their positions, and the
+     * empty messages are dropped from the response.
+     *
+     * @param string $eventKey The key of the Sunday.
+     */
+    private function keepSundayAgain(string $eventKey): bool
+    {
+        if (null !== $this->Cal->getLiturgicalEvent($eventKey)) {
+            return false;
+        }
+        $this->withdrawSupersededDayMessages($eventKey);
+        return true;
+    }
+
+    /**
+     * Adds a message, dated on its day, that a Sunday or a weekday is superseded or replaced, and remembers it under the
+     * key of that Sunday or weekday, so that it can be withdrawn if the day is given back (#1199).
+     *
+     * @param string $eventKey The key of the superseded Sunday or weekday.
+     * @param DateTime $date The day.
+     * @param string $message The message.
+     */
+    private function addSupersededDayMessage(string $eventKey, DateTime $date, string $message): void
+    {
+        $this->supersededMessages[$eventKey][] = $message;
+        $this->addDatedMessage($date, null, $message);
+    }
+
+    /**
+     * Withdraws the messages that said a Sunday or a weekday was superseded or replaced, now that it is kept. A message is
+     * blanked, not removed, so that the positions the dated messages are recorded at stay valid.
+     *
+     * @param string $eventKey The key of the Sunday or the weekday.
+     */
+    private function withdrawSupersededDayMessages(string $eventKey): void
+    {
+        foreach ($this->supersededMessages[$eventKey] ?? [] as $message) {
+            $index = array_search($message, $this->Messages, true);
+            if (false !== $index) {
+                $this->Messages[$index] = '';
+            }
+        }
+        unset($this->supersededMessages[$eventKey]);
     }
 
     /**
@@ -2943,9 +3071,15 @@ final class CalendarHandler extends AbstractHandler
      * on which days obligatory memorials can only be celebrated in partial form
      *
      * II. 9. ***Weekdays of Advent from 17 December to 24 December inclusive***
+     *
+     * Called again once the rows of the wider regions and of the nation are applied, it creates only the weekdays that
+     * are missing: the weekday of a day whose celebration a row lowered, moved away or left out.
+     *
+     * @return list<DateTime> The days whose weekday of Advent was created.
      */
-    private function calculateWeekdaysAdvent(): void
+    private function calculateWeekdaysAdvent(): array
     {
+        $created = [];
         // We start calculating the weekdays of Advent from the First Sunday of Advent
         $Advent1   = $this->Cal->getLiturgicalEvent('Advent1');
         $Christmas = $this->Cal->getLiturgicalEvent('Christmas');
@@ -2969,7 +3103,10 @@ final class CalendarHandler extends AbstractHandler
             }
 
             //if we're not dealing with a sunday or a solemnity or an obligatory memorial, then create the weekday
-            if (!$this->Cal->hasRankAtLeast($weekdayAdvent, LitGrade::MEMORIAL) && self::dateIsNotSunday($weekdayAdvent)) {
+            // Only a feast precedes a weekday of Advent from 17 December (Table of Liturgical Days, n. 9): a memorial on it
+            // is then reduced to a Commemoration
+            $privileged = (int) $weekdayAdvent->format('n') === 12 && (int) $weekdayAdvent->format('j') >= 17;
+            if (!$this->Cal->hasRankAtLeast($weekdayAdvent, $privileged ? LitGrade::FEAST : LitGrade::MEMORIAL) && self::dateIsNotSunday($weekdayAdvent)) {
                 $upper          = (int) $weekdayAdvent->format('z');
                 $diff           = $upper - (int) $Advent1->date->format('z'); //day count between current day and First Sunday of Advent
                 $currentAdvWeek = ( ( $diff - $diff % 7 ) / 7 ) + 1; //week count between current day and First Sunday of Advent
@@ -3006,11 +3143,14 @@ final class CalendarHandler extends AbstractHandler
                         . ' Month = ' . $dayOfTheMonth . ', Day of the week = ' . $weekdayAdvent->format('j')
                     );
                 }
-                $this->Cal->addLiturgicalEvent($event_key, $litEvent);
+                if ($this->addWeekday($event_key, $litEvent)) {
+                    $created[] = clone $weekdayAdvent;
+                }
             }
 
             ++$weekdayAdventCnt;
         }
+        return $created;
     }
 
 
@@ -3020,10 +3160,15 @@ final class CalendarHandler extends AbstractHandler
      * The same will be true of the Octave of Easter and weekdays of Advent.
      *
      * II. 9. ***Weekdays of the Octave of Christmas***
-     * @return void
+     *
+     * Called again once the rows of the wider regions and of the nation are applied, it creates only the weekdays that
+     * are missing: the weekday of a day whose celebration a row lowered, moved away or left out.
+     *
+     * @return list<DateTime> The days whose weekday of the Octave of Christmas was created.
      */
-    private function calculateWeekdaysChristmasOctave(): void
+    private function calculateWeekdaysChristmasOctave(): array
     {
+        $created             = [];
         $weekdayChristmas    = DateTime::fromFormat('25-12-' . $this->CalendarParams->Year);
         $weekdayChristmasCnt = 1;
         $Christmas           = $this->Cal->getLiturgicalEvent('Christmas');
@@ -3036,7 +3181,12 @@ final class CalendarHandler extends AbstractHandler
             && $weekdayChristmas < DateTime::fromFormat('31-12-' . $this->CalendarParams->Year)
         ) {
             $weekdayChristmas = DateTime::fromFormat('25-12-' . $this->CalendarParams->Year)->add(new \DateInterval('P' . $weekdayChristmasCnt . 'D'));
-            if (!$this->Cal->hasRankAtLeast($weekdayChristmas, LitGrade::MEMORIAL) && self::dateIsNotSunday($weekdayChristmas)) {
+            if (
+                !self::hasNoWeekdayOfTheOctaveOfChristmas($weekdayChristmas)
+                // Only a feast precedes a weekday of the Octave (Table of Liturgical Days, n. 9)
+                && !$this->Cal->hasRankAtLeast($weekdayChristmas, LitGrade::FEAST)
+                && self::dateIsNotSunday($weekdayChristmas)
+            ) {
                 $ordinal = ucfirst(Utilities::getOrdinal(( $weekdayChristmasCnt + 1 ), $this->CalendarParams->Locale, $this->formatter, LatinUtils::LATIN_ORDINAL));
                 $name    = sprintf(
                     /**translators: %s is an ordinal number (first, second...) */
@@ -3054,10 +3204,63 @@ final class CalendarHandler extends AbstractHandler
                     LitCommon::NONE,
                     null
                 );
-                $this->Cal->addLiturgicalEvent($event_key, $litEvent);
+                if ($this->addWeekday($event_key, $litEvent)) {
+                    $created[] = clone $weekdayChristmas;
+                }
             }
             $weekdayChristmasCnt++;
         }
+        return $created;
+    }
+
+    /**
+     * Whether the day is 26, 27 or 28 December, which the Missal and the Lectionary give no weekday of the Octave of
+     * Christmas: they always keep the Feasts of St Stephen, St John and the Holy Innocents.
+     *
+     * @param DateTime $date The day.
+     */
+    private static function hasNoWeekdayOfTheOctaveOfChristmas(DateTime $date): bool
+    {
+        return (int) $date->format('n') === 12 && in_array((int) $date->format('j'), [26, 27, 28], true);
+    }
+
+    /**
+     * Whether the day is a privileged weekday by its place in the year, whether or not its weekday is in the calendar: a
+     * weekday of Advent from 17 December, of the Octave of Christmas from 29 December, or of Lent before Palm Sunday
+     * (Table of Liturgical Days, n. 9).
+     *
+     * @param DateTime $date The day.
+     */
+    private function isPrivilegedWeekdayDate(DateTime $date): bool
+    {
+        if (!self::dateIsNotSunday($date)) {
+            return false;
+        }
+        if ((int) $date->format('n') === 12) {
+            $day = (int) $date->format('j');
+            return ( $day >= 17 && $day <= 24 ) || $day >= 29;
+        }
+        $ashWednesday = $this->Cal->getLiturgicalEvent('AshWednesday');
+        $palmSunday   = $this->Cal->getLiturgicalEvent('PalmSun');
+        return null !== $ashWednesday && null !== $palmSunday && $date > $ashWednesday->date && $date < $palmSunday->date;
+    }
+
+    /**
+     * Whether the day is a Sunday of Christmas time, from Christmas to the Baptism of the Lord: the Holy Family, the
+     * Second Sunday after Christmas, the Epiphany or the Baptism, none of which the weekday builders give back.
+     *
+     * @param DateTime $date The day.
+     */
+    private function isSundayOfChristmasTime(DateTime $date): bool
+    {
+        if (self::dateIsNotSunday($date)) {
+            return false;
+        }
+        if ((int) $date->format('n') === 12) {
+            return (int) $date->format('j') >= 25;
+        }
+        $baptism = $this->Cal->getBaptismLordDate();
+        return null !== $baptism && $date <= $baptism;
     }
 
     /**
@@ -3096,8 +3299,9 @@ final class CalendarHandler extends AbstractHandler
                 && false === $this->Cal->inWeekdaysLent($weekdayLent)
             ) {
                 [$event_key, $litEvent] = $this->createLentWeekday($weekdayLent, $Lent1);
-                $this->Cal->addLiturgicalEvent($event_key, $litEvent);
-                $created[] = clone $weekdayLent;
+                if ($this->addWeekday($event_key, $litEvent)) {
+                    $created[] = clone $weekdayLent;
+                }
             }
             $weekdayLentCnt++;
         }
@@ -3377,7 +3581,7 @@ final class CalendarHandler extends AbstractHandler
                  * 5. Requested calendar year
                  */
                 $message = _('The %1$s \'%2$s\' is superseded by the %3$s \'%4$s\' in the year %5$d.');
-                $this->addDatedMessage($weekdayEpiphany->date, null, sprintf(
+                $this->addSupersededDayMessage($key, $weekdayEpiphany->date, sprintf(
                     $message,
                     $weekdayEpiphany->grade->i18n($this->CalendarParams->Locale),
                     $weekdayEpiphany->name,
@@ -3425,7 +3629,7 @@ final class CalendarHandler extends AbstractHandler
                  * 5. Requested calendar year
                  */
                 $message = _('The %1$s \'%2$s\' is superseded by the %3$s \'%4$s\' in the year %5$d.');
-                $this->addDatedMessage($weekdayAdvent->date, null, sprintf(
+                $this->addSupersededDayMessage($key, $weekdayAdvent->date, sprintf(
                     $message,
                     $weekdayAdvent->grade->i18n($this->CalendarParams->Locale),
                     $weekdayAdvent->name,
@@ -4269,9 +4473,7 @@ final class CalendarHandler extends AbstractHandler
                     null
                 );
                 $litEvent->psalter_week = $this->Cal::psalterWeek($currentEasterWeek);
-                if (null === $this->Cal->getLiturgicalEvent($event_key)) {
-                    $this->Cal->addLiturgicalEvent($event_key, $litEvent);
-                }
+                $this->addWeekday($event_key, $litEvent);
             }
             $weekdayEasterCnt++;
         }
@@ -4345,9 +4547,7 @@ final class CalendarHandler extends AbstractHandler
                     null
                 );
                 $litEvent->psalter_week = $this->Cal::psalterWeek($currentOrdWeek);
-                if (null === $this->Cal->getLiturgicalEvent($event_key)) {
-                    $this->Cal->addLiturgicalEvent($event_key, $litEvent);
-                }
+                $this->addWeekday($event_key, $litEvent);
             }
             $ordWeekday++;
         }
@@ -4394,9 +4594,7 @@ final class CalendarHandler extends AbstractHandler
                 );
 
                 $litEvent->psalter_week = $this->Cal::psalterWeek($currentOrdWeek);
-                if (null === $this->Cal->getLiturgicalEvent($event_key)) {
-                    $this->Cal->addLiturgicalEvent($event_key, $litEvent);
-                }
+                $this->addWeekday($event_key, $litEvent);
             }
             $ordWeekday++;
         }
@@ -4650,7 +4848,12 @@ final class CalendarHandler extends AbstractHandler
         }
         switch ($liturgicalEvent->grade) {
             case LitGrade::MEMORIAL_OPT:
-                return !$this->Cal->hasRankAtLeast($liturgicalEvent->date, LitGrade::MEMORIAL);
+                // On a privileged weekday every memorial is only a Commemoration, so an obligatory one does not exclude
+                // it, whether or not the weekday is already there: a row may give it back only later (#1199)
+                return !$this->Cal->hasRankAtLeast(
+                    $liturgicalEvent->date,
+                    $this->isPrivilegedWeekdayDate($liturgicalEvent->date) ? LitGrade::FEAST : LitGrade::MEMORIAL
+                );
             case LitGrade::MEMORIAL:
                 return !$this->Cal->hasRankAtLeast($liturgicalEvent->date, LitGrade::FEAST);
                 //however we still have to handle possible coincidences with another memorial
@@ -4696,7 +4899,7 @@ final class CalendarHandler extends AbstractHandler
      * Handles a liturgical event that coincides with another liturgical event of equal or higher rank in the calendar.
      * If the coinciding liturgical event is a Memorial, both are reduced in rank to optional memorials.
      * If the coinciding liturgical event is a Feast, a message is added to the Messages array.
-     * A Solemnity is handled by {@see self::transferImpededProperSolemnity()}.
+     * A Solemnity is handled by {@see self::transferProperSolemnityFromASunday()} and {@see self::reportImpededProperSolemnity()}.
      * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewFixed|DiocesanLitCalItemCreateNewMobile $liturgicalEvent the row of data from the JSON file containing the information about the liturgical event
      * @param ?string $calendarId The calendar the row belongs to, for the message about two Feasts: the national calendar when null.
      * @return void
@@ -4756,8 +4959,8 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
-     * Decides what becomes of a proper Solemnity of a wider region or a nation whose day already ranks as a Solemnity
-     * or higher.
+     * Reports a proper Solemnity of a wider region or a nation whose day already ranks as a Solemnity or higher, and
+     * that cannot be transferred off a Sunday ({@see self::transferProperSolemnityFromASunday()}).
      *
      * On a Sunday of Advent, Lent or Easter, other than Palm Sunday and Easter Sunday, it is transferred to the Monday
      * after, or where the national calendar says so to the Saturday before (General Norms for the Liturgical Year and
@@ -4767,16 +4970,11 @@ final class CalendarHandler extends AbstractHandler
      * added. The same Solemnity meeting itself is not a conflict, and is handled by the `makePatron` action.
      *
      * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $solemnity The Solemnity, on the day it would have.
-     * @return bool true if the Solemnity has been transferred, and its date changed: it can then be added there.
      */
-    private function transferImpededProperSolemnity(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $solemnity): bool
+    private function reportImpededProperSolemnity(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $solemnity): void
     {
         $impededOn     = $solemnity->date;
         $impedingEvent = $this->impedingSolemnity($impededOn);
-
-        if ($this->transferProperSolemnityFromASunday($solemnity)) {
-            return true;
-        }
 
         $dayBefore = $this->nearestDayFreeOfTableNn1To8($impededOn, false);
         $dayAfter  = $this->nearestDayFreeOfTableNn1To8($impededOn, true);
@@ -4797,7 +4995,6 @@ final class CalendarHandler extends AbstractHandler
                 null === $dayBefore ? '—' : '<b>' . $this->localeDateFormatter->formatLocalizedDate($dayBefore) . '</b>',
                 null === $dayAfter ? '—' : '<b>' . $this->localeDateFormatter->formatLocalizedDate($dayAfter) . '</b>'
             ));
-        return false;
     }
 
     /**
@@ -4969,41 +5166,17 @@ final class CalendarHandler extends AbstractHandler
     {
         /** @var LitCalItemCreateNewFixed|LitCalItemCreateNewMobile|LitCalItemMakePatron $liturgicalEvent */
         $liturgicalEvent = $litEvent->liturgical_event;
+        // What the row says before it is postponed, such as a conditional move, is said again when it is applied again
+        $messageMark = count($this->Messages);
 
         // The celebration is proper to the layer whether or not it is added; the day it may already have is touched too
         $this->properKeys[$liturgicalEvent->event_key] = true;
         $this->touchDayOf($liturgicalEvent->event_key);
 
-        if (
-            property_exists($liturgicalEvent, 'strtotime')
-            && $liturgicalEvent->strtotime !== ''
-        ) {
-            /** @var LitCalItemCreateNewMobile $liturgicalEvent */
-            $mobileEventDate = $this->interpretStrtotime($liturgicalEvent);
-            if (false === $mobileEventDate) {
-                // interpretStrtotime() has already added a message that explains why.
-                return;
-            }
-            $liturgicalEvent->setDate($mobileEventDate);
-        } elseif (
-            property_exists($liturgicalEvent, 'month')
-            && property_exists($liturgicalEvent, 'day')
-        ) {
-            /** @var LitCalItemCreateNewMetadata */
-            $liturgicalEventMetadata = $litEvent->metadata;
-
-            /** @var LitCalItemCreateNewFixed $liturgicalEvent */
-            if (false === $this->setFixedDateOfNewCelebration($liturgicalEvent, $liturgicalEventMetadata)) {
-                return;
-            }
-        } else {
-            ob_start();
-            var_dump($litEvent);
-            $a = ob_get_contents();
-            ob_end_clean();
-            $this->Messages[] = _('We should be creating a new liturgical event, however we do not seem to have the correct date information in order to proceed') . ' :: ' . $a;
+        if (false === $this->setDateOfNewCelebration($litEvent)) {
             return;
         }
+        /** @var LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent */
 
         $this->touchDay($liturgicalEvent->date);
 
@@ -5013,8 +5186,8 @@ final class CalendarHandler extends AbstractHandler
             $doesNotCoincide = $this->liturgicalEventDoesNotCoincide($liturgicalEvent);
             if (false === $doesNotCoincide && $liturgicalEvent->grade === LitGrade::SOLEMNITY) {
                 // A Solemnity that meets a Sunday or a Solemnity is either transferred to a free day, or not added
-                if (false === $this->transferImpededProperSolemnity($liturgicalEvent)) {
-                    $this->reportLiturgicalEventNotAdded($liturgicalEvent, $dateStr);
+                if (false === $this->transferProperSolemnityFromASunday($liturgicalEvent)) {
+                    $this->refuseNewCelebration($litEvent, $messageMark, $dateStr, true);
                     return;
                 }
                 // The day it is transferred to is settled like any other day a row touches, and named in its messages
@@ -5032,11 +5205,15 @@ final class CalendarHandler extends AbstractHandler
                 $this->Cal->addLiturgicalEvent($liturgicalEvent->event_key, $newLitEvent);
             } else {
                 $grade = $liturgicalEvent->grade;
+                // Two coinciding memorials are both kept: only a Feast that meets another one is refused
+                if ($grade !== LitGrade::MEMORIAL && $this->postponeRefusedRow($litEvent, $messageMark)) {
+                    return;
+                }
                 $this->handleLiturgicalEventCreationWithCoincidence($liturgicalEvent);
                 // Only two coinciding memorials are both kept, as optional memorials: a Feast that meets another one is
                 // not added, and the message about the coincidence does not say which of the two was left out
                 if ($grade !== LitGrade::MEMORIAL) {
-                    $this->reportLiturgicalEventNotAdded($liturgicalEvent, $dateStr);
+                    $this->reportNewCelebrationNotAdded($liturgicalEvent, $dateStr);
                     return;
                 }
             }
@@ -5077,14 +5254,88 @@ final class CalendarHandler extends AbstractHandler
             // Once the liturgical event has been created, a memorial that falls on a privileged weekday is reduced to a commemoration
             $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($liturgicalEvent->event_key);
         } else {
-            $this->reportLiturgicalEventNotAdded($liturgicalEvent, $dateStr);
-            // The same celebration may already be in the calendar on another day, from which the national calendar moves it:
-            // St Paul VI is on 29 May in the General Roman Calendar, and on 27 May in Poland
-            $existingLitEvent = $this->Cal->getLiturgicalEvent($liturgicalEvent->event_key);
-            if (null !== $existingLitEvent && $existingLitEvent->date != $liturgicalEvent->date) {
-                $this->Cal->removeLiturgicalEvent($liturgicalEvent->event_key);
-            }
+            $this->refuseNewCelebration($litEvent, $messageMark, $dateStr);
         }
+    }
+
+    /**
+     * Sets the date of the celebration a wider region or national `createNew` row creates: from its `strtotime` for a
+     * mobile celebration, or from its month and day, and its conditional rules, for a fixed one.
+     *
+     * @param LitCalItem $litEvent the row
+     * @return bool false if the date cannot be set: a message says why
+     */
+    private function setDateOfNewCelebration(LitCalItem $litEvent): bool
+    {
+        /** @var LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent */
+        $liturgicalEvent = $litEvent->liturgical_event;
+        if (
+            property_exists($liturgicalEvent, 'strtotime')
+            && $liturgicalEvent->strtotime !== ''
+        ) {
+            /** @var LitCalItemCreateNewMobile $liturgicalEvent */
+            $mobileEventDate = $this->interpretStrtotime($liturgicalEvent);
+            if (false === $mobileEventDate) {
+                // interpretStrtotime() has already added a message that explains why.
+                return false;
+            }
+            $liturgicalEvent->setDate($mobileEventDate);
+        } elseif (
+            property_exists($liturgicalEvent, 'month')
+            && property_exists($liturgicalEvent, 'day')
+        ) {
+            /** @var LitCalItemCreateNewMetadata */
+            $liturgicalEventMetadata = $litEvent->metadata;
+
+            /** @var LitCalItemCreateNewFixed $liturgicalEvent */
+            return $this->setFixedDateOfNewCelebration($liturgicalEvent, $liturgicalEventMetadata);
+        } else {
+            ob_start();
+            var_dump($litEvent);
+            $a = ob_get_contents();
+            ob_end_clean();
+            $this->Messages[] = _('We should be creating a new liturgical event, however we do not seem to have the correct date information in order to proceed') . ' :: ' . $a;
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * Refuses a `createNew` row, unless a later row of the layer may unblock it ({@see self::postponeRefusedRow()}): it is
+     * reported, and the day the celebration may already have is left out ({@see self::reportNewCelebrationNotAdded()}).
+     *
+     * @param LitCalItem $litEvent the row
+     * @param int $messageMark the number of messages before the row was applied
+     * @param string $dateStr the date, as it is shown in the messages about the celebration
+     * @param bool $impededSolemnity whether the row is a Solemnity that cannot be transferred (GNLY n. 60)
+     * @return void
+     */
+    private function refuseNewCelebration(LitCalItem $litEvent, int $messageMark, string $dateStr, bool $impededSolemnity = false): void
+    {
+        if ($this->postponeRefusedRow($litEvent, $messageMark)) {
+            return;
+        }
+        /** @var LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent */
+        $liturgicalEvent = $litEvent->liturgical_event;
+        if ($impededSolemnity) {
+            $this->reportImpededProperSolemnity($liturgicalEvent);
+        }
+        $this->reportNewCelebrationNotAdded($liturgicalEvent, $dateStr);
+    }
+
+    /**
+     * Reports that a celebration was not added, and leaves out the day it may already have.
+     *
+     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent
+     * @param string $dateStr the date, as it is shown in the messages about the celebration
+     * @return void
+     */
+    private function reportNewCelebrationNotAdded(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent, string $dateStr): void
+    {
+        $this->reportLiturgicalEventNotAdded($liturgicalEvent, $dateStr);
+        // St Paul VI is on 29 May in the General Roman Calendar, and on 27 May in Poland
+        $this->leaveOutTheEarlierDay($liturgicalEvent, $dateStr);
     }
 
     /**
@@ -5189,6 +5440,192 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
+     * Postpones a refused `createNew` row when a later row of the same layer lowers, moves or makes patron a celebration
+     * on the day the row asks for: the row is applied again right after the last of those rows ({@see self::$layerRows}).
+     * The messages the row added since it began to be applied are taken back, since it says them again then.
+     *
+     * @param LitCalItem $litEvent the row
+     * @param int $messageMark the number of messages before the row was applied
+     * @return bool true if the row is postponed; false if it is refused now
+     */
+    private function postponeRefusedRow(LitCalItem $litEvent, int $messageMark): bool
+    {
+        if (null === $this->layerRows) {
+            return false;
+        }
+        /** @var LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent */
+        $liturgicalEvent = $litEvent->liturgical_event;
+        $blockingKeys    = $this->blockingKeys($liturgicalEvent);
+        // A Higher Solemnity is never added by a national row, whatever the later rows do
+        if ($blockingKeys === [] || $liturgicalEvent->grade === LitGrade::HIGHER_SOLEMNITY) {
+            return false;
+        }
+
+        $unblockingIndex = null;
+        $rowCount        = count($this->layerRows);
+        $clearedKeys     = [];
+        // A row on a celebration already lowered or moved away does not delay the row again, unless it raises it back
+        for ($index = $this->layerRowIndex + 1; $index < $rowCount && $blockingKeys !== []; $index++) {
+            $laterRow = $this->layerRows[$index];
+            $laterKey = $laterRow->liturgical_event->event_key;
+            if ($this->unblocksRefusedRow($laterRow, $blockingKeys, $liturgicalEvent)) {
+                $unblockingIndex = $index;
+                $blockingKeys    = array_values(array_diff($blockingKeys, [$laterKey]));
+                // A celebration moved to another day is no longer on the refused day, whatever its grade becomes
+                if (false === $laterRow->liturgical_event instanceof LitCalItemMoveEvent) {
+                    $clearedKeys[] = $laterKey;
+                }
+            } elseif (in_array($laterKey, $clearedKeys, true) && $this->reblocksRefusedRow($laterRow, $liturgicalEvent)) {
+                $blockingKeys[] = $laterKey;
+                $clearedKeys    = array_values(array_diff($clearedKeys, [$laterKey]));
+            }
+        }
+        // A row still refused once applied again would only undo what the rows written in between did
+        if (null === $unblockingIndex || $blockingKeys !== []) {
+            return false;
+        }
+
+        $this->postponedRows[$unblockingIndex][] = $litEvent;
+        $earlier                                 = $this->Cal->getLiturgicalEvent($liturgicalEvent->event_key);
+        if (false === array_key_exists(spl_object_id($liturgicalEvent), $this->postponedEarlierEvents)) {
+            $this->postponedEarlierEvents[spl_object_id($liturgicalEvent)] = null === $earlier ? null : ['event' => $earlier, 'date' => clone $earlier->date];
+        }
+        $this->Messages      = array_slice($this->Messages, 0, $messageMark);
+        $this->datedMessages = array_filter(
+            $this->datedMessages,
+            static fn (int $index): bool => $index < $messageMark,
+            ARRAY_FILTER_USE_KEY
+        );
+        return true;
+    }
+
+    /**
+     * The celebrations that keep a new one off its day, by {@see self::gradeImpedes()}, of those that take part in
+     * precedence. A Memorial kept beside a Solemnity until its day is settled does not, nor does a celebration kept only
+     * where it applies.
+     *
+     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent the new celebration
+     * @return list<string> the keys of the celebrations
+     */
+    private function blockingKeys(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent): array
+    {
+        $blockingKeys = [];
+        foreach ($this->Cal->getCalEventsFromDate($liturgicalEvent->date) as $key => $event) {
+            if ($key !== $liturgicalEvent->event_key && false === $event->takesNoPartInPrecedence() && $this->gradeImpedes($liturgicalEvent, $event->grade)) {
+                $blockingKeys[] = $key;
+            }
+        }
+        return $blockingKeys;
+    }
+
+    /**
+     * Whether a later row of the layer takes a blocking celebration out of the way: a grade row or a patron row that puts
+     * it at a grade that no longer impedes the refused row, or a move to another day.
+     *
+     * @param LitCalItem $laterRow the later row
+     * @param list<string> $blockingKeys the keys from {@see self::blockingKeys()}
+     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent the celebration of the refused row
+     */
+    private function unblocksRefusedRow(LitCalItem $laterRow, array $blockingKeys, LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent): bool
+    {
+        $later = $laterRow->liturgical_event;
+        if (false === in_array($later->event_key, $blockingKeys, true)) {
+            return false;
+        }
+        if ($later instanceof LitCalItemSetPropertyGrade || $later instanceof LitCalItemMakePatron) {
+            return false === $this->gradeImpedes($liturgicalEvent, $later->grade);
+        }
+        if ($later instanceof LitCalItemMoveEvent) {
+            return $later->day !== (int) $liturgicalEvent->date->format('j') || $later->month !== (int) $liturgicalEvent->date->format('n');
+        }
+        return false;
+    }
+
+    /**
+     * Whether a later row raises a celebration already out of the way of a refused row back to a grade that impedes it.
+     *
+     * @param LitCalItem $laterRow the later row
+     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent the celebration of the refused row
+     */
+    private function reblocksRefusedRow(LitCalItem $laterRow, LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent): bool
+    {
+        $later = $laterRow->liturgical_event;
+        return ( $later instanceof LitCalItemSetPropertyGrade || $later instanceof LitCalItemMakePatron )
+            && $this->gradeImpedes($liturgicalEvent, $later->grade);
+    }
+
+    /**
+     * Whether a celebration of the given grade keeps a new one off its day, by {@see self::liturgicalEventCanBeCreated()}
+     * and {@see self::liturgicalEventDoesNotCoincide()}: an Optional Memorial meets a Memorial or higher (a Feast or
+     * higher on a privileged weekday), a Memorial a Feast or higher, a Feast another Feast or a Solemnity, a Feast of the
+     * Lord another Feast of the Lord or a Solemnity, and a Solemnity another Solemnity.
+     *
+     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent the new celebration
+     * @param LitGrade $grade the grade of the celebration it meets
+     */
+    private function gradeImpedes(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent, LitGrade $grade): bool
+    {
+        if ($grade->value >= LitGrade::SOLEMNITY->value) {
+            return true;
+        }
+        return match ($liturgicalEvent->grade) {
+            LitGrade::MEMORIAL_OPT => $grade->value >= ( $this->isPrivilegedWeekdayDate($liturgicalEvent->date) ? LitGrade::FEAST : LitGrade::MEMORIAL )->value,
+            LitGrade::MEMORIAL => $grade->value >= LitGrade::FEAST->value,
+            LitGrade::FEAST, LitGrade::FEAST_LORD => $grade === $liturgicalEvent->grade,
+            default => false
+        };
+    }
+
+    /**
+     * When a row's celebration cannot be added, the celebration of the same saint that the calendar already has on another
+     * day is left out too (#1199). The row moved the saint to its own day: St Stanislaus is a Memorial on 11 April in the
+     * General Roman Calendar and a Solemnity on 8 May in Poland, so a year in which Poland cannot keep 8 May does not
+     * bring back 11 April. The day is named in a message, dated on that day. A Feast on 26, 27 or 28 December stays,
+     * as those days have no weekday of the Octave of Christmas to take its place, and so does a celebration on a Sunday
+     * of Christmas time.
+     *
+     * @param LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent the celebration that was not added
+     * @param string $dateStr the day of the row, as it is shown in the messages about it
+     */
+    private function leaveOutTheEarlierDay(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent, string $dateStr): void
+    {
+        $earlier = $this->Cal->getLiturgicalEvent($liturgicalEvent->event_key);
+        // DateTime objects cannot use strict comparison
+        if (null === $earlier || $earlier->date == $liturgicalEvent->date) {
+            return;
+        }
+        // A day of the Octave of Christmas with no weekday of its own, or a Sunday of Christmas time, which no builder
+        // gives back, would be left with no celebration at all
+        if (self::hasNoWeekdayOfTheOctaveOfChristmas($earlier->date) || $this->isSundayOfChristmasTime($earlier->date)) {
+            return;
+        }
+        // A postponed row still refused leaves out only the day the celebration had when the row was refused: a row written
+        // in between may have created it on another day since (#1202)
+        $id       = spl_object_id($liturgicalEvent);
+        $recorded = $this->postponedEarlierEvents[$id] ?? null;
+        // DateTime objects cannot use strict comparison
+        if (array_key_exists($id, $this->postponedEarlierEvents) && ( null === $recorded || $recorded['event'] !== $earlier || $recorded['date'] != $earlier->date )) {
+            return;
+        }
+        $this->addDatedMessage($earlier->date, null, sprintf(
+            /**translators:
+             * 1. Grade or rank of the liturgical event where it was
+             * 2. Name of the liturgical event
+             * 3. The day it was on
+             * 4. Requested calendar year
+             * 5. The day this calendar celebrates it on, where it could not be added that year
+             */
+            _('The %1$s \'%2$s\' is not kept on %3$s in the year %4$d either, because this calendar celebrates it on %5$s.'),
+            $earlier->grade->i18n($this->CalendarParams->Locale, false),
+            $earlier->name,
+            $this->localeDateFormatter->formatLocalizedDate($earlier->date),
+            $this->CalendarParams->Year,
+            $dateStr
+        ));
+        $this->Cal->removeLiturgicalEvent($liturgicalEvent->event_key);
+    }
+
+    /**
      * Handles an array of rows from the national calendar JSON file that
      * describe changes to the calendar that should be applied.
      *
@@ -5206,31 +5643,59 @@ final class CalendarHandler extends AbstractHandler
      */
     private function handleNationalCalendarEvents(LitCalItemCollection $litItemCollection): void
     {
+        $rows = [];
         foreach ($litItemCollection as $litEventItem) {
-            if ($this->CalendarParams->Year >= $litEventItem->metadata->since_year) {
-                // Until year is exclusive with this logic
-                if ($litEventItem->metadata->until_year !== null && $this->CalendarParams->Year >= $litEventItem->metadata->until_year) {
-                    continue;
-                }
-                /** @var LitCalItemCreateNewMetadata|LitCalItemMakePatronMetadata|LitCalItemSetPropertyGradeMetadata|LitCalItemSetPropertyNameMetadata|LitCalItemMoveEventMetadata $litEventItemMetadata */
-                $litEventItemMetadata = $litEventItem->metadata;
-                switch ($litEventItemMetadata->action) {
-                    case CalEventAction::MakePatron:
-                        $this->applyNationalMakePatron($litEventItem);
-                        break;
-                    case CalEventAction::CreateNew:
-                        $this->createNewRegionalOrNationalLiturgicalEvent($litEventItem);
-                        break;
-                    case CalEventAction::SetProperty:
-                        $this->applyNationalSetProperty($litEventItem);
-                        break;
-                    case CalEventAction::MoveEvent:
-                        $this->applyNationalMoveEvent($litEventItem);
-                        break;
-                }
+            // Until year is exclusive with this logic
+            if (
+                $this->CalendarParams->Year >= $litEventItem->metadata->since_year
+                && ( $litEventItem->metadata->until_year === null || $this->CalendarParams->Year < $litEventItem->metadata->until_year )
+            ) {
+                $rows[] = $litEventItem;
             }
         }
+
+        // A refused row that a later row unblocks is applied again right after it, and may be postponed again (#1202)
+        $this->layerRows              = $rows;
+        $this->postponedRows          = [];
+        $this->postponedEarlierEvents = [];
+        foreach ($rows as $index => $litEventItem) {
+            $this->layerRowIndex = $index;
+            $this->applyNationalRow($litEventItem);
+            while (( $this->postponedRows[$index] ?? [] ) !== []) {
+                $this->createNewRegionalOrNationalLiturgicalEvent(array_shift($this->postponedRows[$index]));
+            }
+        }
+        $this->layerRows              = null;
+        $this->postponedRows          = [];
+        $this->postponedEarlierEvents = [];
     }
+
+    /**
+     * Applies one row of a wider region or of the nation.
+     *
+     * @param LitCalItem $litEventItem the row
+     * @return void
+     */
+    private function applyNationalRow(LitCalItem $litEventItem): void
+    {
+        /** @var LitCalItemCreateNewMetadata|LitCalItemMakePatronMetadata|LitCalItemSetPropertyGradeMetadata|LitCalItemSetPropertyNameMetadata|LitCalItemMoveEventMetadata $litEventItemMetadata */
+        $litEventItemMetadata = $litEventItem->metadata;
+        switch ($litEventItemMetadata->action) {
+            case CalEventAction::MakePatron:
+                $this->applyNationalMakePatron($litEventItem);
+                break;
+            case CalEventAction::CreateNew:
+                $this->createNewRegionalOrNationalLiturgicalEvent($litEventItem);
+                break;
+            case CalEventAction::SetProperty:
+                $this->applyNationalSetProperty($litEventItem);
+                break;
+            case CalEventAction::MoveEvent:
+                $this->applyNationalMoveEvent($litEventItem);
+                break;
+        }
+    }
+
 
     /**
      * Applies a wider region or national `makePatron` row: the celebration takes the patron's grade and name where it
@@ -5508,7 +5973,9 @@ final class CalendarHandler extends AbstractHandler
             $this->handleNationalCalendarEvents($this->NationalData->litcal);
         }
 
-        // Once every row is applied, each day they touched follows the Table of Liturgical Days (#1155, #1168, #1174)
+        // Once every row is applied, each day they touched follows the Table of Liturgical Days (#1155, #1168, #1174), a
+        // privileged weekday that a row gave back taking precedence over the memorials on it
+        $this->restorePrivilegedWeekdays();
         $this->settleTouchedDays();
         $this->recalculateWeekdaysAfterSettling();
     }
@@ -5642,12 +6109,37 @@ final class CalendarHandler extends AbstractHandler
      */
     private function recalculateWeekdaysAfterSettling(): void
     {
+        // First the Sunday of Ordinary Time of a day whose Solemnity a row left out (#1199), so that no weekday is built on
+        // it; its day is settled again, as a proper Feast created on it gives way to the Sunday
+        $sundays = $this->calculateSundaysChristmasOrdinaryTime(onlyMissing: true);
+        if ([] !== $sundays) {
+            $this->touchedDays = [];
+            foreach ($sundays as $date) {
+                $this->touchDay($date);
+            }
+            $this->settleTouchedDays();
+        }
+
+        // The weekdays of Christmas time in January are not privileged: nothing on them is reduced
+        $this->calculateChristmasWeekdaysThroughEpiphany();
+        $this->calculateChristmasWeekdaysAfterEpiphany();
         $this->calculateWeekdaysEaster();
         $this->calculateWeekdaysOrdinaryTime();
 
-        // So is a day of Lent whose feast was moved away or lowered in rank: a memorial on it is then reduced to a
-        // Commemoration, as it would have been had it been a memorial when the rows were applied
-        foreach ($this->calculateWeekdaysLent() as $date) {
+        // A privileged weekday the settlement itself gave back, if any
+        $this->restorePrivilegedWeekdays();
+    }
+
+    /**
+     * Gives back a weekday of Advent, of the Octave of Christmas or of Lent whose feast a row moved away, lowered in rank
+     * or left out (#1199). It runs before the touched days are settled, so that the weekday takes precedence over the
+     * memorials on its day: each is reduced to a Commemoration, as it would have been had the weekday been there when
+     * the rows were applied, and none is then suppressed by another.
+     */
+    private function restorePrivilegedWeekdays(): void
+    {
+        $restored = [...$this->calculateWeekdaysAdvent(), ...$this->calculateWeekdaysChristmasOctave(), ...$this->calculateWeekdaysLent()];
+        foreach ($restored as $date) {
             foreach (array_keys($this->Cal->getCalEventsFromDate($date)) as $key) {
                 $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration((string) $key);
             }
@@ -5702,7 +6194,7 @@ final class CalendarHandler extends AbstractHandler
                     throw new ServiceUnavailableException('The celebrations of ' . $date->format('Y-m-d') . ' changed while their day was being settled.');
                 }
 
-                $this->reportSettledAction($action->outcome, $litEvent, $byEvent, $action->byEventKey, $date);
+                $this->reportSettledAction($action->outcome, $action->eventKey, $litEvent, $byEvent, $action->byEventKey, $date);
 
                 $this->Cal->removeLiturgicalEvent($action->eventKey);
             }
@@ -5718,20 +6210,21 @@ final class CalendarHandler extends AbstractHandler
      * week. The caller then removes the celebration acted on.
      *
      * @param SettleOutcome $outcome What the settler decided.
+     * @param string $eventKey The key of the celebration acted on.
      * @param LiturgicalEvent $litEvent The celebration acted on.
      * @param LiturgicalEvent $byEvent The celebration that causes it.
      * @param string $byEventKey The key of the celebration that causes it.
      * @param DateTime $date The day being settled.
      * @return void
      */
-    private function reportSettledAction(SettleOutcome $outcome, LiturgicalEvent $litEvent, LiturgicalEvent $byEvent, string $byEventKey, DateTime $date): void
+    private function reportSettledAction(SettleOutcome $outcome, string $eventKey, LiturgicalEvent $litEvent, LiturgicalEvent $byEvent, string $byEventKey, DateTime $date): void
     {
         switch ($outcome) {
             case SettleOutcome::OMITTED_BY_SUNDAY_OR_FEAST_OF_THE_LORD:
                 $this->addOmittedMessage($litEvent, $byEvent, $date);
                 break;
             case SettleOutcome::SUNDAY_REPLACED_BY_SOLEMNITY:
-                $this->addDatedMessage($date, null, sprintf(
+                $this->addSupersededDayMessage($eventKey, $date, sprintf(
                     /**translators:
                      * 1. Name of the Sunday
                      * 2. Grade or rank of the liturgical event that replaces it
@@ -5758,7 +6251,7 @@ final class CalendarHandler extends AbstractHandler
                 ) {
                     $this->Cal->setProperty($byEventKey, 'psalter_week', $litEvent->psalter_week);
                 }
-                $this->addSupersededMessage($litEvent, $byEvent, $date);
+                $this->addSupersededDayMessage($eventKey, $date, $this->supersededMessage($litEvent, $byEvent));
                 break;
             case SettleOutcome::FEAST_OF_THE_LORD_REPLACED_BY_SOLEMNITY:
                 $this->addSupersededMessage($litEvent, $byEvent, $date);
@@ -5930,7 +6423,18 @@ final class CalendarHandler extends AbstractHandler
      */
     private function addSupersededMessage(LiturgicalEvent $litEvent, LiturgicalEvent $byEvent, DateTime $date): void
     {
-        $this->addDatedMessage($date, null, sprintf(
+        $this->addDatedMessage($date, null, $this->supersededMessage($litEvent, $byEvent));
+    }
+
+    /**
+     * The message that a liturgical event is superseded by another one in the requested year.
+     *
+     * @param LiturgicalEvent $litEvent The superseded liturgical event.
+     * @param LiturgicalEvent $byEvent  The superseding liturgical event.
+     */
+    private function supersededMessage(LiturgicalEvent $litEvent, LiturgicalEvent $byEvent): string
+    {
+        return sprintf(
             /**translators:
              * 1. Grade or rank of the liturgical event that has been superseded
              * 2. Name of the liturgical event that has been superseded
@@ -5944,7 +6448,7 @@ final class CalendarHandler extends AbstractHandler
             $byEvent->grade->i18n($this->CalendarParams->Locale, false),
             '<i>' . $byEvent->name . '</i>',
             $this->CalendarParams->Year
-        ));
+        );
     }
 
     /**
@@ -6426,6 +6930,7 @@ final class CalendarHandler extends AbstractHandler
 
         if ($mode === DiocesanLayerMode::SETTLED) {
             // Once every row is applied, each day they touched follows the Table of Liturgical Days, as for a nation
+            $this->restorePrivilegedWeekdays();
             $this->settleTouchedDays();
             $this->recalculateWeekdaysAfterSettling();
         }
@@ -7084,7 +7589,8 @@ final class CalendarHandler extends AbstractHandler
         $SerializeableLitCal->litcal   = $this->Cal->getLiturgicalEventsCollection();
         $SerializeableLitCal->settings = $this->serializableSettings();
         $SerializeableLitCal->metadata = $this->serializableMetadata();
-        $SerializeableLitCal->messages = $this->Messages;
+        // A withdrawn message is left empty in its place ({@see self::keepSundayAgain()})
+        $SerializeableLitCal->messages = array_values(array_filter($this->Messages, static fn (string $message): bool => '' !== $message));
 
         // Ensure cache folder exists, except for localhost
         if (false === Router::isLocalhost() && false === $this->engineCacheBypassed) {

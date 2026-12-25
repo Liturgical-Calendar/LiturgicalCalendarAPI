@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 00:21+0000\n"
-"PO-Revision-Date: 2026-12-20 14:53+0000\n"
+"POT-Creation-Date: 2026-12-23 10:44+0000\n"
+"PO-Revision-Date: 2026-12-23 03:01+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Croatian <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/hr/>\n"
@@ -660,14 +660,14 @@ msgstr "%s. prosinca"
 
 #. translators: %s is an ordinal number (1st, 2nd, 3rd)
 #. translators: %s is an ordinal number (first, second...)
-#: src/FerialEventNameGenerator.php:277 src/Handlers/CalendarHandler.php:2980
+#: src/FerialEventNameGenerator.php:277 src/Handlers/CalendarHandler.php:3122
 #, php-format
 msgid "of the %s Week of Advent"
 msgstr "%s tjedna došašća"
 
 #. translators: %s is an ordinal number (2nd, 3rd, etc.) - Day of Christmas Octave
 #. translators: %s is an ordinal number (first, second...)
-#: src/FerialEventNameGenerator.php:294 src/Handlers/CalendarHandler.php:3038
+#: src/FerialEventNameGenerator.php:294 src/Handlers/CalendarHandler.php:3193
 #, php-format
 msgid "%s Day of the Octave of Christmas"
 msgstr "%s dan u osmini Božića"
@@ -686,13 +686,13 @@ msgid "%s after Epiphany"
 msgstr "%s poslije Bogojavljenja"
 
 #. translators: Day after Ash Wednesday pattern
-#: src/FerialEventNameGenerator.php:352 src/Handlers/CalendarHandler.php:3144
+#: src/FerialEventNameGenerator.php:352 src/Handlers/CalendarHandler.php:3353
 msgid "after Ash Wednesday"
 msgstr "nakon Pepelnice"
 
 #. translators: %s is an ordinal number (1st, 2nd, 3rd)
 #. translators: %s is an ordinal number (first, second...)
-#: src/FerialEventNameGenerator.php:365 src/Handlers/CalendarHandler.php:3123
+#: src/FerialEventNameGenerator.php:365 src/Handlers/CalendarHandler.php:3332
 #, php-format
 msgid "of the %s Week of Lent"
 msgstr "%s tjedna korizme"
@@ -704,14 +704,14 @@ msgid "%s within the Octave of Easter"
 msgstr "%s u osmini Uskrsa"
 
 #. translators: %s is an ordinal number (2nd, 3rd, etc.)
-#: src/FerialEventNameGenerator.php:390 src/Handlers/CalendarHandler.php:4253
+#: src/FerialEventNameGenerator.php:390 src/Handlers/CalendarHandler.php:4462
 #, php-format
 msgid "of the %s Week of Easter"
 msgstr "%s vazmenog tjedna"
 
 #. translators: %s is an ordinal number (1st, 2nd, etc.)
-#: src/FerialEventNameGenerator.php:403 src/Handlers/CalendarHandler.php:4329
-#: src/Handlers/CalendarHandler.php:4377
+#: src/FerialEventNameGenerator.php:403 src/Handlers/CalendarHandler.php:4536
+#: src/Handlers/CalendarHandler.php:4582
 #, php-format
 msgid "of the %s Week of Ordinary Time"
 msgstr "%s tjedna kroz godinu"
@@ -722,71 +722,69 @@ msgstr "%s tjedna kroz godinu"
 msgid "%s of Holy Week"
 msgstr "%s Velikog tjedna"
 
-#: src/Handlers/CalendarHandler.php:712
+#: src/Handlers/CalendarHandler.php:749
 #, php-format
 msgid ""
 "The name of the diocese could not be derived from the diocese ID \"%s\"."
 msgstr "Ime biskupije nije pronađeno koristeći ID biskupije \"%s\"."
 
 #. translators: 1: id of a group of dioceses, 2: what does not agree (in English)
-#: src/Handlers/CalendarHandler.php:808
+#: src/Handlers/CalendarHandler.php:845
 #, php-format
 msgid ""
 "The diocesan group %1$s does not agree with the calendars of its members: "
 "%2$s."
 msgstr ""
-"Gradska biskupijska skupina %1$s ne slaže se s kalendarima svojih članova: "
-"%2$s."
+"Skupina biskupija %1$s ne podudara se s kalendarima svojih članica: %2$s."
 
 #. translators: 1: id of a diocese, 2: id of a group of dioceses
-#: src/Handlers/CalendarHandler.php:841
+#: src/Handlers/CalendarHandler.php:878
 #, php-format
 msgid ""
 "The diocese %1$s is listed in the diocesan group %2$s, but has no calendar: "
 "it is left out of the calendar of the group."
 msgstr ""
-"Dijeceza %1$s navedena je u gradskoj biskupijskoj skupini %2$s, ali nema "
-"kalendar: izostavljena je iz kalendara te skupine."
+"Biskupija %1$s navedena je u skupini biskupija %2$s, ali nema kalendar: "
+"izostavljena je iz kalendara te skupine."
 
 #. translators: 1: id of a diocese, 2: a locale, 3: id of a group of dioceses
-#: src/Handlers/CalendarHandler.php:856
+#: src/Handlers/CalendarHandler.php:893
 #, php-format
 msgid ""
 "The calendar of the diocese %1$s has no translation in the locale %2$s: it "
 "is left out of the calendar of the group %3$s."
 msgstr ""
-"Kalendar dijeceze %1$s nema prijevod u lokalizaciji %2$s: izostavljen je iz "
-"kalendara skupine %3$s."
+"Kalendar biskupije %1$s nema prijevod za lokalizaciju %2$s: izostavljen je "
+"iz kalendara skupine %3$s."
 
 #. translators: 1: Name of the diocese, 2: comma separated keys of the holy days of obligation
-#: src/Handlers/CalendarHandler.php:943
+#: src/Handlers/CalendarHandler.php:980
 #, php-format
 msgid ""
 "In the %1$s the holy days of obligation differ from those of the national "
 "calendar: %2$s."
 msgstr ""
-"U %1$s se sveti dani zapovijedi razlikuju od onih iz nacionalnog kalendara: "
+"U %1$s zapovjedni blagdani razlikuju se od onih u nacionalnom kalendaru: "
 "%2$s."
 
 #. translators: %s: id of a diocese
-#: src/Handlers/CalendarHandler.php:1026
+#: src/Handlers/CalendarHandler.php:1063
 #, php-format
 msgid ""
 "The calendar of the diocese %s could not be calculated with its own "
 "settings, so the celebrations they move are not shown for it."
 msgstr ""
-"Kalendar dijeceze %s nije se mogao izračunati na temelju vlastitih postavki, "
-"pa se proslave koje premještaju za nju ne prikazuju."
+"Kalendar biskupije %s nije se mogao izračunati s njezinim vlastitim "
+"postavkama, pa se za nju ne prikazuju slavlja koja te postavke premještaju."
 
-#: src/Handlers/CalendarHandler.php:1424
+#: src/Handlers/CalendarHandler.php:1461
 #, php-format
 msgid ""
 "Only years from 1970 and after are supported. You tried requesting the year "
 "%d."
-msgstr ""
-"Podržane su samo godine od 1970. nadalje. Pokušali ste zahtijevati godinu %d."
+msgstr "Podržane su samo godine od 1970. nadalje. Zatražena je godina %d."
 
-#: src/Handlers/CalendarHandler.php:1431
+#: src/Handlers/CalendarHandler.php:1468
 #, php-format
 msgid "Only years until 9999 are supported. You tried requesting the year %d."
 msgstr "Podržane su samo godine do 9999. Pokušali ste zatražiti godinu %d."
@@ -796,7 +794,7 @@ msgstr "Podržane su samo godine do 9999. Pokušali ste zatražiti godinu %d."
 #.  2. Name of the Ambrosian Missal edition in force for that year
 #.  3. Name of the Ambrosian Missal edition the sanctorale was actually read from
 #.
-#: src/Handlers/CalendarHandler.php:1585
+#: src/Handlers/CalendarHandler.php:1622
 #, php-format
 msgid ""
 "The sanctorale for the year %1$d was taken from the %3$s: this API does not "
@@ -809,19 +807,19 @@ msgstr ""
 #.  1. Event key of the Ambrosian comune sanctorale event that was skipped
 #.  2. Name of the Ambrosian Missal edition the sanctorale event was read from
 #.
-#: src/Handlers/CalendarHandler.php:1606
+#: src/Handlers/CalendarHandler.php:1643
 #, php-format
 msgid ""
 "The Ambrosian comune sanctorale event `%1$s` from the %2$s was skipped "
 "because a liturgical event with the same key was already defined by the "
 "Proprium de Tempore, which takes precedence."
 msgstr ""
-"Ambrozijanski opći kalendar događanja `%1$s` iz %2$s je preskočen jer je "
-"liturgijski događaj s istim ključem već definiran od strane Proprium de "
-"Tempore, koji ima prednost."
+"Događaj `%1$s` ambrozijanskog zajedničkog sanktorala (comune sanctorale) iz "
+"%2$s preskočen je jer je liturgijski događaj s istim ključem već definiran u "
+"Proprium de Tempore, koji ima prednost."
 
 #. translators: 1. Diocese name, 2. Event key, 3. Requested calendar year
-#: src/Handlers/CalendarHandler.php:1813
+#: src/Handlers/CalendarHandler.php:1850
 #, php-format
 msgid ""
 "The diocesan calendar of %1$s tried to declare a new liturgical event `%2$s` "
@@ -830,14 +828,14 @@ msgid ""
 "(`grade`, `name`, or `common`) instead of re-declaring it with `createNew`. "
 "The declaration was skipped."
 msgstr ""
-"Biskupijski kalendar %1$s pokušao je proglasiti novi liturgijski događaj "
-"`%2$s` za godinu %3$d, ali događaj s tim ključem već postoji u kalendaru. Da "
-"biste nadjačali postojeću proslavu, koristite redak `setProperty` (`grade`, "
-"`name` ili `common`) umjesto ponovnog proglašenja s `createNew`. Deklaracija "
-"je preskočena."
+"Biskupijski kalendar %1$s pokušao je za godinu %3$d navesti novi liturgijski "
+"događaj `%2$s`, ali događaj s tim ključem već postoji u kalendaru. Da biste "
+"izmijenili postojeće slavlje, umjesto ponovnog navođenja s `createNew` "
+"upotrijebite redak `setProperty` (`grade`, `name` ili `common`). Navođenje "
+"je preskočeno."
 
 #. translators: 1. Diocese name, 2. Event key, 3. Requested calendar year
-#: src/Handlers/CalendarHandler.php:1863
+#: src/Handlers/CalendarHandler.php:1900
 #, php-format
 msgid ""
 "The diocesan calendar of %1$s tried to modify the liturgical event `%2$s`, "
@@ -849,43 +847,43 @@ msgstr ""
 "preskočena."
 
 #. translators: 1. Diocese name, 2. Event key, 3. Requested calendar year
-#: src/Handlers/CalendarHandler.php:1916
+#: src/Handlers/CalendarHandler.php:1953
 #, php-format
 msgid ""
 "The diocesan calendar of %1$s declared a `setProperty:grade` override for "
 "the liturgical event `%2$s` for the year %3$d, but the grade was already set "
 "to that value. The override had no effect."
 msgstr ""
-"Biskupijski kalendar %1$s proglasio je nadjačavanje `setProperty:grade` za "
-"liturgijski događaj `%2$s` za godinu %3$d, ali rang je već postavljen na tu "
-"vrijednost. Nadjačavanje nije imalo učinka."
+"Biskupijski kalendar %1$s naveo je za liturgijski događaj `%2$s` u godini "
+"%3$d izmjenu `setProperty:grade`, ali stupanj slavlja već je imao tu "
+"vrijednost. Izmjena nije imala učinka."
 
 #. translators: 1. Diocese name, 2. Event key, 3. Requested calendar year
-#: src/Handlers/CalendarHandler.php:1949
+#: src/Handlers/CalendarHandler.php:1986
 #, php-format
 msgid ""
 "The diocesan calendar of %1$s declared a `setProperty:common` override for "
 "the liturgical event `%2$s` for the year %3$d, but the Common was already "
 "set to that value. The override had no effect."
 msgstr ""
-"Biskupijski kalendar %1$s proglasio je nadjačavanje `setProperty:common` za "
-"liturgijski događaj `%2$s` za godinu %3$d, ali Zajednički je već postavljen "
-"na tu vrijednost. Nadjačavanje nije imalo učinka."
+"Biskupijski kalendar %1$s naveo je za liturgijski događaj `%2$s` u godini "
+"%3$d izmjenu `setProperty:common`, ali zajednički obrasci već su imali tu "
+"vrijednost. Izmjena nije imala učinka."
 
 #. translators: 1. Diocese name, 2. Event key, 3. Requested calendar year
-#: src/Handlers/CalendarHandler.php:1976
+#: src/Handlers/CalendarHandler.php:2013
 #, php-format
 msgid ""
 "The diocesan calendar of %1$s declared a `setProperty:name` override for the "
 "liturgical event `%2$s` for the year %3$d, but the name was already set to "
 "that value. The override had no effect."
 msgstr ""
-"Biskupijski kalendar %1$s proglasio je nadjačavanje `setProperty:name` za "
-"liturgijski događaj `%2$s` za godinu %3$d, ali ime je već postavljeno na tu "
-"vrijednost. Nadjačavanje nije imalo učinka."
+"Biskupijski kalendar %1$s naveo je za liturgijski događaj `%2$s` u godini "
+"%3$d izmjenu `setProperty:name`, ali naziv je već imao tu vrijednost. "
+"Izmjena nije imala učinka."
 
 #. translators: 1: Name of the celebration, 2: Its usual date, 3: The date to which it is transferred, 4: Requested calendar year
-#: src/Handlers/CalendarHandler.php:2368
+#: src/Handlers/CalendarHandler.php:2431
 #, php-format
 msgid ""
 "'%1$s' is transferred from %2$s to %3$s in the year %4$d, according to the "
@@ -904,61 +902,60 @@ msgstr ""
 #.  6: Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments
 #.
 #. translators: 1: Solemnity name, 2: Coinciding Solemnity name, 3: Requested calendar year, 4: Explicatory string for the transferral, 5: actual date for the transferral, 6: Reference to the norm that governs the transferral
-#: src/Handlers/CalendarHandler.php:2469 src/Handlers/CalendarHandler.php:2489
-#: src/Handlers/CalendarHandler.php:2540 src/Handlers/CalendarHandler.php:2592
-#: src/Handlers/CalendarHandler.php:4858
+#: src/Handlers/CalendarHandler.php:2532 src/Handlers/CalendarHandler.php:2552
+#: src/Handlers/CalendarHandler.php:2603 src/Handlers/CalendarHandler.php:2655
+#: src/Handlers/CalendarHandler.php:5052
 #, php-format
 msgid ""
 "The Solemnity '%1$s' falls on %2$s in the year %3$d, the celebration has "
 "been transferred to %4$s (%5$s) as per the %6$s."
 msgstr ""
-"Svetkovina '%1$s' pada na %2$s u godini %3$d, slavlje je premješteno na %4$s "
-"(%5$s) prema %6$s."
+"Svetkovina '%1$s' u godini %3$d pada na %2$s, pa je prema %6$s premještena "
+"na %4$s (%5$s)."
 
-#: src/Handlers/CalendarHandler.php:2473
+#: src/Handlers/CalendarHandler.php:2536
 msgid "the Saturday preceding Palm Sunday"
-msgstr "subota prije Cvjetnice"
+msgstr "subotu prije Cvjetnice"
 
-#: src/Handlers/CalendarHandler.php:2476 src/Handlers/CalendarHandler.php:2496
-#: src/Handlers/CalendarHandler.php:2546 src/Handlers/CalendarHandler.php:2644
-#: src/Handlers/CalendarHandler.php:3241 src/Handlers/CalendarHandler.php:3589
-#: src/Handlers/CalendarHandler.php:4130 src/Handlers/CalendarHandler.php:4146
-#: src/Handlers/CalendarHandler.php:4164 src/Handlers/CalendarHandler.php:4203
-#: src/Models/Calendar/LiturgicalEventCollection.php:2251
+#: src/Handlers/CalendarHandler.php:2539 src/Handlers/CalendarHandler.php:2559
+#: src/Handlers/CalendarHandler.php:2609 src/Handlers/CalendarHandler.php:2707
+#: src/Handlers/CalendarHandler.php:3450 src/Handlers/CalendarHandler.php:3798
+#: src/Handlers/CalendarHandler.php:4339 src/Handlers/CalendarHandler.php:4355
+#: src/Handlers/CalendarHandler.php:4373 src/Handlers/CalendarHandler.php:4412
+#: src/Models/Calendar/LiturgicalEventCollection.php:2274
 #: src/Models/Decrees/DecreeEventMetadata.php:75
 #: src/Models/RegionalData/NationalData/LitCalItemMakePatronMetadata.php:54
 msgid ""
 "Decree of the Dicastery for Divine Worship and the Discipline of the "
 "Sacraments"
-msgstr "Dekret Dikasterija za bogoštovlje i disciplinu sakramenata"
+msgstr "Dekret Dikasterija za bogoštovlje i sakramentalnu stegu"
 
-#: src/Handlers/CalendarHandler.php:2493
+#: src/Handlers/CalendarHandler.php:2556
 msgid "the Monday following the Second Sunday of Easter"
 msgstr "ponedjeljak nakon Druge vazmene nedjelje"
 
-#: src/Handlers/CalendarHandler.php:2544 src/Handlers/CalendarHandler.php:4862
+#: src/Handlers/CalendarHandler.php:2607 src/Handlers/CalendarHandler.php:5056
 msgid "the following Monday"
 msgstr "sljedeći ponedjeljak"
 
-#: src/Handlers/CalendarHandler.php:2596
+#: src/Handlers/CalendarHandler.php:2659
 msgid "the following day"
 msgstr "sljedeći dan"
 
-#: src/Handlers/CalendarHandler.php:2598 src/Handlers/CalendarHandler.php:4864
+#: src/Handlers/CalendarHandler.php:2661 src/Handlers/CalendarHandler.php:5058
 msgid "General Norms for the Liturgical Year and the Calendar"
 msgstr "Opće norme za liturgijsku godinu i kalendar"
 
 #. translators: 1: Solemnity name, 2: Coinciding Solemnity name, 3: Requested calendar year
-#: src/Handlers/CalendarHandler.php:2603 src/Handlers/CalendarHandler.php:2618
+#: src/Handlers/CalendarHandler.php:2666 src/Handlers/CalendarHandler.php:2681
 #, php-format
 msgid ""
 "The Solemnity '%1$s' coincides with the Solemnity '%2$s' in the year %3$d. "
 "We should ask the Dicastery for Divine Worship and the Discipline of the "
 "Sacraments what to do about this!"
 msgstr ""
-"Svetkovina '%1$s' podudara se sa svetkovinom '%2$s' u godini %3$d. Trebali "
-"bismo pitati Dikasterij za bogoštovlje i disciplinu sakramenata što učiniti "
-"s tim!"
+"Svetkovina '%1$s' u godini %3$d podudara se sa svetkovinom '%2$s'. Trebalo "
+"bi pitati Dikasterij za bogoštovlje i sakramentalnu stegu što učiniti!"
 
 #. translators:
 #.  1: LiturgicalEvent name,
@@ -966,17 +963,17 @@ msgstr ""
 #.  3: Requested calendar year,
 #.  4: Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments
 #.
-#: src/Handlers/CalendarHandler.php:2656
+#: src/Handlers/CalendarHandler.php:2721
 #, php-format
 msgid ""
 "Seeing that the Solemnity '%1$s' coincides with the Solemnity '%2$s' in the "
 "year %3$d, it has been anticipated by one day as per %4$s."
 msgstr ""
-"S obzirom na to da svetkovina '%1$s' pada na isti dan kao i svetkovina "
-"'%2$s' u godini %3$d, pomaknuta je za jedan dan prema %4$s."
+"Budući da se svetkovina '%1$s' u godini %3$d podudara sa svetkovinom '%2$s', "
+"prema %4$s premještena je jedan dan ranije."
 
 #. translators: 1: LiturgicalEvent name (Christmas), 2: Requested calendar year, 3: LiturgicalEvent name (Holy Family), 4: New date for Holy Family
-#: src/Handlers/CalendarHandler.php:2737
+#: src/Handlers/CalendarHandler.php:2803
 #, php-format
 msgid ""
 "'%1$s' falls on a Sunday in the year %2$d, therefore the Feast '%3$s' is "
@@ -986,12 +983,12 @@ msgstr ""
 "%4$s umjesto na nedjelju nakon Božića."
 
 #. translators: You can ignore this translation if the Feast has not been inserted by the Episcopal Conference
-#: src/Handlers/CalendarHandler.php:2760
+#: src/Handlers/CalendarHandler.php:2826
 msgid "Our Lord Jesus Christ, The Eternal High Priest"
 msgstr "Gospodin naš Isus Krist, Vječni Veliki Svećenik"
 
 #. translators: 1: National Calendar, 2: Requested calendar year, 3: source of the rule
-#: src/Handlers/CalendarHandler.php:2772
+#: src/Handlers/CalendarHandler.php:2838
 #, php-format
 msgid ""
 "In 2012, Pope Benedict XVI gave faculty to the Episcopal Conferences to "
@@ -999,16 +996,16 @@ msgid ""
 "own liturgical calendars on the Thursday after Pentecost: applicable to the "
 "calendar '%1$s' in the year '%2$d' (%3$s)."
 msgstr ""
-"Godine 2012. papa Benedikt XVI. dao je ovlast Biskupskim konferencijama da "
-"unesu blagdan Gospodina našega Isusa Krista, vječnog Velikog svećenika, u "
-"svoje liturgijske kalendare na četvrtak nakon Duhova: primjenjivo na "
+"Godine 2012. papa Benedikt XVI. ovlastio je biskupske konferencije da u "
+"svoje liturgijske kalendare unesu blagdan Gospodina našega Isusa Krista, "
+"vječnoga velikog svećenika, na četvrtak nakon Duhova: primjenjuje se na "
 "kalendar '%1$s' u godini '%2$d' (%3$s)."
 
 #. translators: 1: LiturgicalEvent name, 2: Superseding LiturgicalEvent grade, 3: Superseding LiturgicalEvent name, 4: Requested calendar year
-#: src/Handlers/CalendarHandler.php:2833 src/Handlers/CalendarHandler.php:2879
+#: src/Handlers/CalendarHandler.php:2912 src/Handlers/CalendarHandler.php:2963
 #, php-format
 msgid "'%1$s' is superseded by the %2$s '%3$s' in the year %4$d."
-msgstr "'%1$s' je zamijenjen s %2$s '%3$s' u godini %4$d."
+msgstr "U godini %4$d prednost pred '%1$s' ima '%3$s' (%2$s)."
 
 #. translators:
 #.  1. Grade or rank of the liturgical event
@@ -1034,33 +1031,33 @@ msgstr "'%1$s' je zamijenjen s %2$s '%3$s' u godini %4$d."
 #.  5. Source of the information
 #.  6. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:3176 src/Handlers/CalendarHandler.php:3696
-#: src/Handlers/CalendarHandler.php:3952 src/Handlers/CalendarHandler.php:5071
+#: src/Handlers/CalendarHandler.php:3385 src/Handlers/CalendarHandler.php:3905
+#: src/Handlers/CalendarHandler.php:4161 src/Handlers/CalendarHandler.php:5245
 #, php-format
 msgid ""
 "The %1$s '%2$s' has been added on %3$s since the year %4$d (%5$s), "
 "applicable to the year %6$d."
 msgstr ""
-"%1$s '%2$s' dodan je %3$s od godine %4$d (%5$s), primjenjivo na godinu %6$d."
+"Slavlje '%2$s' (%1$s) od godine %4$d dodano je na dan %3$s (%5$s), što "
+"vrijedi i za godinu %6$d."
 
-#: src/Handlers/CalendarHandler.php:3223 src/Handlers/CalendarHandler.php:3461
+#: src/Handlers/CalendarHandler.php:3432 src/Handlers/CalendarHandler.php:3670
 msgid ""
 "Vatican Press conference: Presentation of the Editio Typica Tertia of the "
 "Roman Missal"
 msgstr ""
-"Vatikanska konferencija za novinare: Predstavljanje Editio Typica Tertia "
-"Rimskog misala"
+"Vatikanska konferencija za tisak: predstavljanje trećega tipskog izdanja "
+"(Editio Typica Tertia) Rimskog misala"
 
-#: src/Handlers/CalendarHandler.php:3288 src/Handlers/CalendarHandler.php:3336
+#: src/Handlers/CalendarHandler.php:3497 src/Handlers/CalendarHandler.php:3545
 #, php-format
 msgid ""
 "The %1$s '%2$s' either falls between 17 Dec. and 24 Dec., or during the "
 "Octave of Christmas, or on the weekdays of the Lenten season in the year "
 "%3$d, rank reduced to Commemoration."
 msgstr ""
-"%1$s '%2$s' ili pada između 17. prosinca i 24. prosinca, ili tijekom božićne "
-"osmine, ili na radnim danima korizmenog vremena u godini %3$d, rang smanjen "
-"na Spomen."
+"'%2$s' (%1$s) u godini %3$d pada između 17. i 24. prosinca, u božićnu osminu "
+"ili na korizmeni svagdan, pa se snižava na rang spomena."
 
 #. translators:
 #.  1. Grade or rank of the liturgical event that has been superseded
@@ -1077,13 +1074,13 @@ msgstr ""
 #.  4. Name of the liturgical event that is superseding
 #.  5. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:3374 src/Handlers/CalendarHandler.php:3422
-#: src/Handlers/CalendarHandler.php:4953 src/Handlers/CalendarHandler.php:5944
+#: src/Handlers/CalendarHandler.php:3583 src/Handlers/CalendarHandler.php:3631
+#: src/Handlers/CalendarHandler.php:5147 src/Handlers/CalendarHandler.php:6445
 #, php-format
 msgid "The %1$s '%2$s' is superseded by the %3$s '%4$s' in the year %5$d."
-msgstr "%1$s '%2$s' je zamijenjen s %3$s '%4$s' u godini %5$d."
+msgstr "U godini %5$d prednost pred slavljem '%2$s' (%1$s) ima '%4$s' (%3$s)."
 
-#: src/Handlers/CalendarHandler.php:3455
+#: src/Handlers/CalendarHandler.php:3664
 msgid "Apostolic Constitution Missale Romanum"
 msgstr "Apostolska konstitucija Missale Romanum"
 
@@ -1098,15 +1095,16 @@ msgstr "Apostolska konstitucija Missale Romanum"
 #.  8. Name of the liturgical event that is superseding
 #.  9. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:3484
+#: src/Handlers/CalendarHandler.php:3693
 #, php-format
 msgid ""
 "The %1$s '%2$s', added in the %3$s of the Roman Missal since the year %4$d "
 "(%5$s) and usually celebrated on %6$s, is suppressed by the %7$s '%8$s' in "
 "the year %9$d."
 msgstr ""
-"%1$s '%2$s', dodan u %3$s Rimskog misala od godine %4$d (%5$s) i obično "
-"slavljen %6$s, ukida se %7$s '%8$s' u godini %9$d."
+"Slavlje '%2$s' (%1$s), dodano u %3$s Rimskog misala od godine %4$d (%5$s), "
+"koje se obično slavi %6$s, u godini %9$d izostavlja se jer prednost ima "
+"'%8$s' (%7$s)."
 
 #. translators:
 #.  1. Grade or rank of the liturgical event
@@ -1128,14 +1126,14 @@ msgstr ""
 #.  7. Name of superseding liturgical event
 #.  8. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:3530 src/Handlers/CalendarHandler.php:4007
+#: src/Handlers/CalendarHandler.php:3739 src/Handlers/CalendarHandler.php:4216
 #, php-format
 msgid ""
 "The %1$s '%2$s', added on %3$s since the year %4$d (%5$s), is however "
 "superseded by the %6$s '%7$s' in the year %8$d."
 msgstr ""
-"%1$s '%2$s', dodan %3$s godine %4$d (%5$s), međutim, nadmašen je od strane "
-"%6$s '%7$s' godine %8$d."
+"Slavlje '%2$s' (%1$s), dodano %3$s od godine %4$d (%5$s), u godini %8$d ipak "
+"ustupa mjesto slavlju '%7$s' (%6$s)."
 
 #. translators:
 #.  1. Name of the first coinciding Memorial
@@ -1143,33 +1141,34 @@ msgstr ""
 #.  3. Requested calendar year
 #.  4. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:3584
+#: src/Handlers/CalendarHandler.php:3793
 #, php-format
 msgid ""
 "The Memorial '%1$s' coincides with another Memorial '%2$s' in the year %3$d. "
 "They are both reduced in rank to optional memorials (%4$s)."
 msgstr ""
-"Spomen '%1$s' podudara se s drugim spomenom '%2$s' u godini %3$d. Oba su "
-"snižena u rangu na neobavezne spomene (%4$s)."
+"Spomendan '%1$s' u godini %3$d podudara se s drugim spomendanom '%2$s'. Oba "
+"se snižavaju na neobvezatne spomendane (%4$s)."
 
 #. translators: 1. Name of the mobile liturgical event being created, 2. Name of the liturgical event that it is relative to
-#: src/Handlers/CalendarHandler.php:3633
+#: src/Handlers/CalendarHandler.php:3842
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s': can only be relative to "
 "liturgical event with key '%2$s' using keywords %3$s"
 msgstr ""
-"Nije moguće stvoriti mobilni liturgijski događaj '%1$s': može biti samo u "
-"odnosu na liturgijski događaj s ključem '%2$s' koristeći ključne riječi %3$s"
+"Nije moguće stvoriti pomični liturgijski događaj '%1$s': može se odrediti "
+"samo u odnosu na liturgijski događaj s ključem '%2$s' pomoću ključnih riječi "
+"%3$s"
 
 #. translators: 1. Name of the mobile liturgical event being created, 2. Name of the liturgical event that it is relative to
-#: src/Handlers/CalendarHandler.php:3647
+#: src/Handlers/CalendarHandler.php:3856
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s' relative to liturgical event "
 "with key '%2$s'"
 msgstr ""
-"Nije moguće stvoriti mobilni liturgijski događaj '%1$s' u odnosu na "
+"Nije moguće stvoriti pomični liturgijski događaj '%1$s' u odnosu na "
 "liturgijski događaj s ključem '%2$s'"
 
 #. translators:
@@ -1180,14 +1179,14 @@ msgstr ""
 #.  5. Requested calendar year
 #.  6. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:3753
+#: src/Handlers/CalendarHandler.php:3962
 #, php-format
 msgid ""
 "The name of the %1$s '%2$s' has been changed to %3$s since the year %4$d, "
 "applicable to the year %5$d (%6$s)."
 msgstr ""
-"Naziv %1$s '%2$s' promijenjen je u %3$s od godine %4$d, primjenjivo na "
-"godinu %5$d (%6$s)."
+"Naziv slavlja '%2$s' (%1$s) od godine %4$d promijenjen je u %3$s, što "
+"vrijedi i za godinu %5$d (%6$s)."
 
 #. translators:
 #.  1. Grade or rank of the liturgical event
@@ -1197,14 +1196,14 @@ msgstr ""
 #.  5. Requested calendar year
 #.  6. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:3775
+#: src/Handlers/CalendarHandler.php:3984
 #, php-format
 msgid ""
 "The %1$s '%2$s' has been raised to the rank of %3$s since the year %4$d, "
 "applicable to the year %5$d (%6$s)."
 msgstr ""
-"%1$s '%2$s' podignut je na rang %3$s od godine %4$d, primjenjivo na godinu "
-"%5$d (%6$s)."
+"Slavlje '%2$s' (%1$s) od godine %4$d uzdignuto je na viši rang (%3$s), što "
+"vrijedi i za godinu %5$d (%6$s)."
 
 #. translators:
 #.  1. Grade or rank of the liturgical event
@@ -1214,14 +1213,14 @@ msgstr ""
 #.  5. Requested calendar year
 #.  6. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:3785
+#: src/Handlers/CalendarHandler.php:3994
 #, php-format
 msgid ""
 "The %1$s '%2$s' has been lowered to the rank of %3$s since the year %4$d, "
 "applicable to the year %5$d (%6$s)."
 msgstr ""
-"%1$s '%2$s' snižen je na rang %3$s od godine %4$d, primjenjivo na godinu "
-"%5$d (%6$s)."
+"Slavlje '%2$s' (%1$s) od godine %4$d sniženo je na niži rang (%3$s), što "
+"vrijedi i za godinu %5$d (%6$s)."
 
 #. translators:
 #.  1. Name of the liturgical event (a man)
@@ -1229,7 +1228,7 @@ msgstr ""
 #.  3. Requested calendar year
 #.  4. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:3820
+#: src/Handlers/CalendarHandler.php:4029
 #, php-format
 msgid ""
 "'%1$s' has been declared a Doctor of the Church since the year %2$d, "
@@ -1244,7 +1243,7 @@ msgstr ""
 #.  3. Requested calendar year
 #.  4. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:3832
+#: src/Handlers/CalendarHandler.php:4041
 #, php-format
 msgctxt "(SING_FEMM)"
 msgid ""
@@ -1264,51 +1263,51 @@ msgstr ""
 #.  7. Year from which the liturgical event has been added
 #.  8. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:4034 src/Handlers/CalendarHandler.php:5841
+#: src/Handlers/CalendarHandler.php:4243 src/Handlers/CalendarHandler.php:6330
 #, php-format
 msgid ""
 "In the year %1$d, the %2$s '%3$s' has been suppressed by the %4$s '%5$s', "
 "added on %6$s since the year %7$d (%8$s)."
 msgstr ""
-"Godine %1$d, %2$s '%3$s' je ukinut od strane %4$s '%5$s', dodan %6$s godine "
-"%7$d (%8$s)."
+"U godini %1$d izostavljeno je slavlje '%3$s' (%2$s) jer prednost ima slavlje "
+"'%5$s' (%4$s), dodano %6$s od godine %7$d (%8$s)."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year
-#: src/Handlers/CalendarHandler.php:4127
+#: src/Handlers/CalendarHandler.php:4336
 #, php-format
 msgid ""
 "The optional memorial '%1$s' has been transferred from Dec. 12 to Aug. 12 "
 "since the year 2002 (%2$s), applicable to the year %3$d."
 msgstr ""
-"Neobvezni spomendan '%1$s' premješten je s 12. prosinca na 12. kolovoz od "
-"2002. (%2$s), što vrijedi za godinu %3$d."
+"Neobvezatni spomendan '%1$s' od 2002. premješten je s 12. prosinca na 12. "
+"kolovoza (%2$s), što vrijedi i za godinu %3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year
-#: src/Handlers/CalendarHandler.php:4143
+#: src/Handlers/CalendarHandler.php:4352
 #, php-format
 msgid ""
 "The optional memorial '%1$s', which would have been superseded this year by "
 "a Sunday or Solemnity were it on Dec. 12, has however been transferred to "
 "Aug. 12 since the year 2002 (%2$s), applicable to the year %3$d."
 msgstr ""
-"Neobvezni spomendan '%1$s', koji bi ove godine bio nadmašen nedjeljom ili "
-"svetkovinom da je bio 12. prosinca, ipak je premješten na 12. kolovoz od "
-"2002. (%2$s), što vrijedi za godinu %3$d."
+"Neobvezatni spomendan '%1$s', kojemu bi ove godine prednost imala nedjelja "
+"ili svetkovina da pada 12. prosinca, od 2002. ipak je premješten na 12. "
+"kolovoza (%2$s), što vrijedi i za godinu %3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year, 4: Coinciding LiturgicalEvent grade, 5: Coinciding LiturgicalEvent name
-#: src/Handlers/CalendarHandler.php:4161
+#: src/Handlers/CalendarHandler.php:4370
 #, php-format
 msgid ""
 "The optional memorial '%1$s' has been transferred from Dec. 12 to Aug. 12 "
 "since the year 2002 (%2$s), applicable to the year %3$d. However, it is "
 "superseded by the %4$s '%5$s' in the year %3$d."
 msgstr ""
-"Izborni spomendan '%1$s' premješten je s 12. prosinca na 12. kolovoza od "
-"godine 2002 (%2$s), primjenjivo na godinu %3$d. Međutim, potisnut je od "
-"strane %4$s '%5$s' u godini %3$d."
+"Neobvezatni spomendan '%1$s' od godine 2002. premješten je s 12. prosinca na "
+"12. kolovoza (%2$s), što vrijedi i za godinu %3$d. Međutim, u godini %3$d "
+"prednost ima '%5$s' (%4$s)."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information
-#: src/Handlers/CalendarHandler.php:4200
+#: src/Handlers/CalendarHandler.php:4409
 #, php-format
 msgid ""
 "The Feast '%1$s' would have been suppressed this year ( 2009 ) since it "
@@ -1316,16 +1315,16 @@ msgid ""
 "%2$s it has been reinstated so that local churches can optionally celebrate "
 "the memorial."
 msgstr ""
-"Blagdan '%1$s' bi bio ukinut ove godine (2009.) budući da pada na nedjelju, "
-"no kao što je navedeno u %2$s, budući da je Godina apostola Pavla, ponovno "
-"je uspostavljen kako bi mjesne crkve mogle po izboru slaviti spomendan."
+"Blagdan '%1$s' ove bi godine (2009.) bio izostavljen jer pada u nedjelju, no "
+"budući da je Godina apostola Pavla, prema %2$s ponovno je uspostavljen kako "
+"bi mjesne Crkve mogle po izboru slaviti spomendan."
 
-#: src/Handlers/CalendarHandler.php:4419
+#: src/Handlers/CalendarHandler.php:4622
 msgid "Saturday Memorial of the Blessed Virgin Mary"
 msgstr "Subotnji spomendan Blažene Djevice Marije"
 
 #. translators: 1: Event key, 2: Original date, 3: New date, 4: Requested calendar year
-#: src/Handlers/CalendarHandler.php:4491
+#: src/Handlers/CalendarHandler.php:4694
 #, php-format
 msgid ""
 "The liturgical event '%1$s' has been moved from %2$s to %3$s due to "
@@ -1343,16 +1342,16 @@ msgstr ""
 #.  6. Requested calendar year
 #.  7. National or wider region calendar, or name of the diocese
 #.
-#: src/Handlers/CalendarHandler.php:4604
+#: src/Handlers/CalendarHandler.php:4803
 #, php-format
 msgid ""
 "The %1$s '%2$s', usually celebrated on %3$s, was suppressed by the %4$s "
 "'%5$s' in the year %6$d, however being elevated to a Patronal festivity for "
 "the Calendar %7$s, it has been reinstated."
 msgstr ""
-"%1$s '%2$s', obično slavljen %3$s, ukinut je od %4$s '%5$s' godine %6$d, no "
-"budući da je uzdignut na razinu zaštitničke proslave za kalendar %7$s, "
-"ponovno je uspostavljen."
+"Slavlje '%2$s' (%1$s), koje se obično slavi %3$s, u godini %6$d izostavljeno "
+"je jer prednost ima '%5$s' (%4$s); no budući da je u kalendaru %7$s "
+"uzdignuto na zaštitničko slavlje, ponovno je uspostavljeno."
 
 #. translators:
 #.  1. Grade of the liturgical event
@@ -1363,16 +1362,16 @@ msgstr ""
 #.  6. Requested calendar year
 #.  7. National or wider region calendar, or name of the diocese
 #.
-#: src/Handlers/CalendarHandler.php:4624
+#: src/Handlers/CalendarHandler.php:4823
 #, php-format
 msgid ""
 "The %1$s '%2$s', usually celebrated on %3$s, was suppressed by the %4$s "
 "'%5$s' in the year %6$d, and though it would be elevated to a Patronal "
 "festivity for the Calendar %7$s, it has not been reinstated."
 msgstr ""
-"%1$s '%2$s', obično slavljen %3$s, ukinut je od %4$s '%5$s' godine %6$d, "
-"iako bi bio uzdignut na razinu zaštitničke proslave za kalendar %7$s, nije "
-"ponovno uspostavljen."
+"Slavlje '%2$s' (%1$s), koje se obično slavi %3$s, u godini %6$d izostavljeno "
+"je jer prednost ima '%5$s' (%4$s); iako bi u kalendaru %7$s bilo uzdignuto "
+"na zaštitničko slavlje, nije ponovno uspostavljeno."
 
 #. translators:
 #.  1. Name of the first coinciding Memorial
@@ -1380,24 +1379,24 @@ msgstr ""
 #.  3. Requested calendar year
 #.  4. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:4726
+#: src/Handlers/CalendarHandler.php:4926
 #, php-format
 msgid ""
 "The Memorial '%1$s' coincides with another Memorial '%2$s' in the year %3$d. "
 "They are both reduced in rank to optional memorials."
 msgstr ""
-"Spomendan '%1$s' poklapa se s drugim spomendanom '%2$s' godine %3$d. Oba su "
-"spuštena u rang neobaveznih spomendana."
+"Spomendan '%1$s' u godini %3$d podudara se s drugim spomendanom '%2$s'. Oba "
+"se snižavaju na neobvezatne spomendane."
 
 #. translators: 1. LiturgicalEvent name, 2. LiturgicalEvent date, 3. Coinciding liturgical event name, 4. Requested calendar year
-#: src/Handlers/CalendarHandler.php:4750
+#: src/Handlers/CalendarHandler.php:4950
 #, php-format
 msgid ""
 "The Feast '%1$s', usually celebrated on %2$s, coincides with another Feast "
 "'%3$s' in the year %4$d! Does something need to be done about this?"
 msgstr ""
-"Blagdan '%1$s', obično slavljen %2$s, poklapa se s drugim blagdanom '%3$s' "
-"godine %4$d! Treba li nešto poduzeti u vezi s tim?"
+"Blagdan '%1$s', koji se obično slavi %2$s, u godini %4$d podudara se s "
+"drugim blagdanom '%3$s'! Treba li nešto poduzeti?"
 
 #. translators:
 #.  1. Name of the impeded Solemnity
@@ -1406,7 +1405,7 @@ msgstr ""
 #.  4. The nearest free day before (localized date)
 #.  5. The nearest free day after (localized date)
 #.
-#: src/Handlers/CalendarHandler.php:4796
+#: src/Handlers/CalendarHandler.php:4991
 #, php-format
 msgid ""
 "The Solemnity '%1$s' falls on '%2$s' in the year %3$d. By the General Norms "
@@ -1421,19 +1420,19 @@ msgstr ""
 "Tablice liturgijskih dana (%4$s ili %5$s); o tome koji, odlučuje biskupska "
 "konferencija ili dijecezanski biskup."
 
-#: src/Handlers/CalendarHandler.php:4862
+#: src/Handlers/CalendarHandler.php:5056
 msgid "the preceding Saturday"
 msgstr "prethodnu subotu"
 
-#: src/Handlers/CalendarHandler.php:5007
+#: src/Handlers/CalendarHandler.php:5297
 msgid ""
 "We should be creating a new liturgical event, however we do not seem to have "
 "the correct date information in order to proceed"
 msgstr ""
-"Trebali bismo stvoriti novi liturgijski događaj, međutim nemamo točnih "
-"podataka o datumu kako bismo nastavili"
+"Trebalo bi stvoriti novi liturgijski događaj, ali čini se da nema točnih "
+"podataka o datumu potrebnih za nastavak"
 
-#: src/Handlers/CalendarHandler.php:5106
+#: src/Handlers/CalendarHandler.php:5354
 #, php-format
 msgid ""
 "Cannot create liturgical event with key \"%1$s\": the day (%2$d) of the "
@@ -1441,8 +1440,8 @@ msgid ""
 "(%4$d) of the liturgical event year (%5$d)."
 msgstr ""
 "Nije moguće stvoriti liturgijski događaj s ključem \"%1$s\": dan (%2$d) "
-"liturgijskog događaja veći je od broja dana (%3$d) u mjesecu (%4$d) "
-"liturgijske godine (%5$d)."
+"liturgijskog događaja veći je od broja dana (%3$d) u mjesecu (%4$d) godine "
+"(%5$d) liturgijskog događaja."
 
 #. translators:
 #.  1. Grade or rank of the liturgical event
@@ -1450,14 +1449,30 @@ msgstr ""
 #.  3. Date of the liturgical event (localized date for fixed events, or mobile date expression for some mobile events)
 #.  4. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5186
+#: src/Handlers/CalendarHandler.php:5434
 #, php-format
 msgid ""
 "The %1$s '%2$s' was not added to the calendar on %3$s because it conflicts "
 "with an existing liturgical event in the year %4$d."
 msgstr ""
-"%1$s '%2$s' nije dodan u kalendar na %3$s jer se sukobljava s postojećim "
-"liturgijskim događajem u godini %4$d."
+"Slavlje '%2$s' (%1$s) nije dodano u kalendar na dan %3$s jer se u godini "
+"%4$d sukobljava s postojećim liturgijskim događajem."
+
+#. translators:
+#.  1. Grade or rank of the liturgical event where it was
+#.  2. Name of the liturgical event
+#.  3. The day it was on
+#.  4. Requested calendar year
+#.  5. The day this calendar celebrates it on, where it could not be added that year
+#.
+#: src/Handlers/CalendarHandler.php:5618
+#, php-format
+msgid ""
+"The %1$s '%2$s' is not kept on %3$s in the year %4$d either, because this "
+"calendar celebrates it on %5$s."
+msgstr ""
+"U godini %4$d slavlje '%2$s' (%1$s) ne održava se ni %3$s, jer ga ovaj "
+"kalendar slavi %5$s."
 
 #. translators:
 #.  1. Liturgical grade
@@ -1467,14 +1482,14 @@ msgstr ""
 #.  5. Year from which the name has been changed
 #.  6. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5300
+#: src/Handlers/CalendarHandler.php:5762
 #, php-format
 msgid ""
 "The name of the %1$s '%2$s' has been changed to '%3$s' in the national "
 "calendar '%4$s' since the year %5$d, applicable to the year %6$d."
 msgstr ""
-"Ime %1$s '%2$s' promijenjeno je u '%3$s' u nacionalnom kalendaru '%4$s' od "
-"godine %5$d, što vrijedi za godinu %6$d."
+"Naziv slavlja '%2$s' (%1$s) u nacionalnom kalendaru '%4$s' od godine %5$d "
+"promijenjen je u '%3$s', što vrijedi i za godinu %6$d."
 
 #. translators:
 #.  1. Event key of the liturgical event
@@ -1483,7 +1498,7 @@ msgstr ""
 #.  4. Year from which the name has been changed
 #.  5. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5318
+#: src/Handlers/CalendarHandler.php:5780
 #, php-format
 msgid ""
 "The name of the celebration '%1$s' has been changed to '%2$s' in the "
@@ -1503,14 +1518,14 @@ msgstr ""
 #.  6. Source of the information
 #.  7. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5348
+#: src/Handlers/CalendarHandler.php:5810
 #, php-format
 msgid ""
 "The grade of the %1$s '%2$s' has been changed to '%3$s' in the national "
 "calendar '%4$s' since the year %5$d (%6$s), applicable to the year %7$d."
 msgstr ""
-"Stupanj %1$s '%2$s' promijenjen je u '%3$s' u nacionalnom kalendaru '%4$s' "
-"od godine %5$d (%6$s), primjenjivo na godinu %7$d."
+"Stupanj slavlja '%2$s' (%1$s) u nacionalnom kalendaru '%4$s' od godine %5$d "
+"promijenjen je u '%3$s' (%6$s), što vrijedi i za godinu %7$d."
 
 #. translators:
 #.  1. Event key of the liturgical event
@@ -1519,7 +1534,7 @@ msgstr ""
 #.  4. Year from which the name has been changed
 #.  5. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5370
+#: src/Handlers/CalendarHandler.php:5832
 #, php-format
 msgid ""
 "The grade of the celebration '%1$s' has been changed to '%2$s' in the "
@@ -1539,14 +1554,14 @@ msgstr ""
 #.  6. ID of the national calendar
 #.  7. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5418
+#: src/Handlers/CalendarHandler.php:5880
 #, php-format
 msgid ""
 "The %1$s '%2$s' has been moved from %3$s to %4$s since the year %5$d in the "
 "national calendar '%6$s', applicable to the year %7$d."
 msgstr ""
-"%1$s '%2$s' premješten je s %3$s na %4$s od godine %5$d u nacionalnom "
-"kalendaru '%6$s', što vrijedi za godinu %7$d."
+"Slavlje '%2$s' (%1$s) u nacionalnom kalendaru '%6$s' od godine %5$d "
+"premješteno je s %3$s na %4$s, što vrijedi i za godinu %7$d."
 
 #. translators:
 #.  1. Name of the liturgical event
@@ -1555,16 +1570,16 @@ msgstr ""
 #.  4. ID of the national calendar
 #.  5. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5437
+#: src/Handlers/CalendarHandler.php:5899
 #, php-format
 msgid ""
 "The liturgical event '%1$s' has been moved to %2$s since the year %3$d in "
 "the national calendar '%4$s', but cannot be applied in the year %5$d simply "
 "because we could not find the data for it from the Roman Missal events."
 msgstr ""
-"Liturgijski događaj '%1$s' premješten je na %2$s od godine %3$d u "
-"nacionalnom kalendaru '%4$s', ali se ne može primijeniti u godini %5$d jer "
-"jednostavno ne možemo pronaći podatke za to iz događaja u Rimskom misalu."
+"Liturgijski događaj '%1$s' u nacionalnom kalendaru '%4$s' od godine %3$d "
+"premješten je na %2$s, ali u godini %5$d to se ne može primijeniti jer među "
+"događajima Rimskog misala nisu pronađeni njegovi podaci."
 
 #. translators:
 #.  1. event_key of the liturgical event
@@ -1573,7 +1588,7 @@ msgstr ""
 #.  4. ID of the national calendar
 #.  5. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5468
+#: src/Handlers/CalendarHandler.php:5930
 #, php-format
 msgid ""
 "The liturgical event '%1$s' has been moved to %2$s since the year %3$d in "
@@ -1581,25 +1596,25 @@ msgid ""
 "since the new date %2$s seems to be a Sunday or a liturgical event of "
 "greater rank."
 msgstr ""
-"Liturgijski događaj '%1$s' premješten je na %2$s od godine %3$d u "
-"nacionalnom kalendaru '%4$s', ali to se nije moglo dogoditi u godini %5$d "
-"jer se čini da je novi datum %2$s nedjelja ili liturgijski događaj višeg "
+"Liturgijski događaj '%1$s' u nacionalnom kalendaru '%4$s' od godine %3$d "
+"premješten je na %2$s, ali u godini %5$d to se nije moglo provesti jer se "
+"čini da na novi datum %2$s pada nedjelja ili liturgijski događaj višega "
 "ranga."
 
 #. translators: 1. Country name, 2. List of missals
-#: src/Handlers/CalendarHandler.php:5543
+#: src/Handlers/CalendarHandler.php:6006
 #, php-format
 msgid "Found Missals for region %1$s: %2$s."
 msgstr "Pronađeni misali za regiju %1$s: %2$s."
 
 #. translators: Name of the Roman Missal
-#: src/Handlers/CalendarHandler.php:5569
+#: src/Handlers/CalendarHandler.php:6032
 #, php-format
 msgid "Could not find a sanctorale data file for %s"
 msgstr "Nije pronađena datoteka podataka o sanktoralu za %s"
 
 #. translators: Name of the Roman Missal
-#: src/Handlers/CalendarHandler.php:5591
+#: src/Handlers/CalendarHandler.php:6054
 #, php-format
 msgid "Found a sanctorale data file for %s"
 msgstr "Pronađena je datoteka podataka o sanktoralu za %s"
@@ -1613,14 +1628,14 @@ msgstr "Pronađena je datoteka podataka o sanktoralu za %s"
 #.  6. Superseding liturgical event name
 #.  7. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5630
+#: src/Handlers/CalendarHandler.php:6093
 #, php-format
 msgid ""
 "The %1$s '%2$s' (%3$s), added to the national calendar in the %4$s, is "
 "superseded by the %5$s '%6$s' in the year %7$d"
 msgstr ""
-"%1$s '%2$s' (%3$s), dodan u nacionalni kalendar u %4$s, nadmašen je od %5$s "
-"'%6$s' u godini %7$d"
+"Slavlje '%2$s' (%1$s, %3$s), dodano u nacionalni kalendar u %4$s, u godini "
+"%7$d ustupa mjesto slavlju '%6$s' (%5$s)"
 
 #. translators:
 #.  1. Name of the Sunday
@@ -1628,7 +1643,7 @@ msgstr ""
 #.  3. Name of the liturgical event that replaces it
 #.  4. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5745
+#: src/Handlers/CalendarHandler.php:6234
 #, php-format
 msgid "The Sunday '%1$s' is replaced by the %2$s '%3$s' in the year %4$d."
 msgstr "U godini %4$d nedjelju '%1$s' zamjenjuje '%3$s' (%2$s)."
@@ -1639,7 +1654,7 @@ msgstr "U godini %4$d nedjelju '%1$s' zamjenjuje '%3$s' (%2$s)."
 #.  3. Requested calendar year
 #.  4. Name of the Sunday
 #.
-#: src/Handlers/CalendarHandler.php:5791
+#: src/Handlers/CalendarHandler.php:6280
 #, php-format
 msgid ""
 "The %1$s '%2$s' is omitted in the year %3$d, because it falls on the Sunday "
@@ -1654,7 +1669,7 @@ msgstr ""
 #.  4. Grade or rank of the Feast of the Lord
 #.  5. Name of the Feast of the Lord
 #.
-#: src/Handlers/CalendarHandler.php:5806
+#: src/Handlers/CalendarHandler.php:6295
 #, php-format
 msgid ""
 "The %1$s '%2$s' is omitted in the year %3$d, because it falls on the %4$s "
@@ -1664,71 +1679,72 @@ msgstr ""
 "(%4$s)."
 
 #. translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. New liturgical event name, 4: Requested calendar year, 5. Old date, 6. New date
-#: src/Handlers/CalendarHandler.php:6008
+#: src/Handlers/CalendarHandler.php:6509
 #, php-format
 msgid ""
 "The %1$s '%2$s' is transferred from %5$s to %6$s as per the %7$s, to make "
 "room for '%3$s': applicable to the year %4$d."
 msgstr ""
-"%1$s '%2$s' premješten je s %5$s na %6$s prema %7$s, kako bi se napravilo "
-"mjesta za '%3$s': vrijedi za godinu %4$d."
+"Slavlje '%2$s' (%1$s) premješta se s %5$s na %6$s prema %7$s kako bi se "
+"napravilo mjesta za '%3$s': vrijedi za godinu %4$d."
 
 #. translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. Old date, 4. New date, 5. Source of the information, 6. New liturgical event name, 7. Superseding liturgical event grade, 8. Superseding liturgical event name, 9: Requested calendar year
-#: src/Handlers/CalendarHandler.php:6026
+#: src/Handlers/CalendarHandler.php:6527
 #, php-format
 msgid ""
 "The %1$s '%2$s' would have been transferred from %3$s to %4$s as per the "
 "%5$s, to make room for '%6$s', however it is suppressed by the %7$s '%8$s' "
 "in the year %9$d."
 msgstr ""
-"%1$s '%2$s' bi bio premješten iz %3$s u %4$s prema %5$s, kako bi se "
-"napravilo mjesta za '%6$s', no %7$s '%8$s' ga potiskuje u godini %9$d."
+"Slavlje '%2$s' (%1$s) bilo bi prema %5$s premješteno s %3$s na %4$s kako bi "
+"se napravilo mjesta za '%6$s', ali u godini %9$d izostavlja se jer prednost "
+"ima '%8$s' (%7$s)."
 
 #. translators: 1. Name of the mobile liturgical event being created, 2. Name of the liturgical event that it is relative to
-#: src/Handlers/CalendarHandler.php:6215
+#: src/Handlers/CalendarHandler.php:6716
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s' relative to liturgical event "
 "with key '%2$s', liturgical event does not exist."
 msgstr ""
-"Ne može se stvoriti mobilni liturgijski događaj '%1$s' u odnosu na "
-"liturgijski događaj s ključem '%2$s', liturgijski događaj ne postoji."
+"Nije moguće stvoriti pomični liturgijski događaj '%1$s' u odnosu na "
+"liturgijski događaj s ključem '%2$s' jer taj liturgijski događaj ne postoji."
 
 #. translators: 1. Name of the mobile liturgical event being created, 2. event_key of the liturgical event that it is relative to, 3. List of valid keywords
-#: src/Handlers/CalendarHandler.php:6231
+#: src/Handlers/CalendarHandler.php:6732
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s': the `strtotime.relative_time` "
 "property can only express relativity to the liturgical event with key '%2$s' "
 "using keywords %3$s."
 msgstr ""
-"Nije moguće stvoriti mobilni liturgijski događaj '%1$s': svojstvo "
-"`strtotime.relative_time` može izraziti samo relativnost prema liturgijskom "
-"događaju s ključem '%2$s' koristeći ključne riječi %3$s."
+"Nije moguće stvoriti pomični liturgijski događaj '%1$s': svojstvo "
+"`strtotime.relative_time` može izraziti položaj samo u odnosu na liturgijski "
+"događaj s ključem '%2$s' pomoću ključnih riječi %3$s."
 
 #. translators: Do not translate 'strtotime'! 1. Name of the mobile liturgical event being created, 2. Value of the 'strtotime' property
-#: src/Handlers/CalendarHandler.php:6310
+#: src/Handlers/CalendarHandler.php:6811
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s': the 'strtotime' property with "
 "value '%2$s' is not a valid date expression."
 msgstr ""
-"Ne mogu stvoriti mobilni liturgijski događaj '%1$s': svojstvo 'strtotime' s "
-"vrijednošću '%2$s' nije valjana izjava datuma."
+"Nije moguće stvoriti pomični liturgijski događaj '%1$s': svojstvo "
+"'strtotime' s vrijednošću '%2$s' nije valjan izraz datuma."
 
 #. translators: Do not translate 'strtotime'! 1. Name of the mobile liturgical event being created
-#: src/Handlers/CalendarHandler.php:6319
+#: src/Handlers/CalendarHandler.php:6820
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s': 'strtotime' property must be "
 "either an object or a string, instead it is of type '%2$s'."
 msgstr ""
-"Nije moguće stvoriti mobilni liturgijski događaj '%1$s': svojstvo "
-"'strtotime' mora biti ili objekt ili string, umjesto toga je tipa '%2$s'."
+"Nije moguće stvoriti pomični liturgijski događaj '%1$s': svojstvo "
+"'strtotime' mora biti objekt ili znakovni niz, a tipa je '%2$s'."
 
 #. translators: 1: LiturgicalEvent grade, 2: LiturgicalEvent name, 3: Name of the diocese, 4: LiturgicalEvent date, 5: Grade of the coinciding liturgical event, 6: Coinciding liturgical event name, 7: Requested calendar year
-#: src/Handlers/CalendarHandler.php:6472 src/Handlers/CalendarHandler.php:6547
-#: src/Handlers/CalendarHandler.php:6633
+#: src/Handlers/CalendarHandler.php:6974 src/Handlers/CalendarHandler.php:7049
+#: src/Handlers/CalendarHandler.php:7135
 #, php-format
 msgid ""
 "The %1$s '%2$s', proper to the calendar of the %3$s and usually celebrated "
@@ -1738,22 +1754,22 @@ msgstr ""
 "%5$s %6$s u godini %7$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Name of the diocese, 3: LiturgicalEvent date, 4: Coinciding liturgical event name, 5: Requested calendar year
-#: src/Handlers/CalendarHandler.php:6691
+#: src/Handlers/CalendarHandler.php:7193
 #, php-format
 msgid ""
 "The Solemnity '%1$s', proper to the calendar of the %2$s and usually "
 "celebrated on %3$s, coincides with the Sunday or Solemnity '%4$s' in the "
 "year %5$d! Does something need to be done about this?"
 msgstr ""
-"Svetkovina '%1$s', prilagođena kalendaru %2$s i inače se slavi %3$s, "
-"podudara se s nedjeljom ili svetkovinom '%4$s' u godini %5$d! Treba li nešto "
-"poduzeti oko toga?"
+"Svetkovina '%1$s', vlastita kalendaru %2$s, koja se obično slavi %3$s, u "
+"godini %5$d podudara se s nedjeljom ili svetkovinom '%4$s'! Treba li nešto "
+"poduzeti?"
 
-#: src/Handlers/CalendarHandler.php:7101
+#: src/Handlers/CalendarHandler.php:7604
 msgid "Error serializing Liturgical Calendar."
 msgstr "Pogreška pri serijalizaciji liturgijskog kalendara."
 
-#: src/Handlers/CalendarHandler.php:7274
+#: src/Handlers/CalendarHandler.php:7783
 msgid "Error converting Liturgical Calendar to XML."
 msgstr "Greška pri pretvaranju liturgijskog kalendara u XML."
 
@@ -1778,14 +1794,14 @@ msgstr "GODINA"
 msgid "Vigil Mass"
 msgstr "Misa bdijenja"
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2176
+#: src/Models/Calendar/LiturgicalEventCollection.php:2199
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
 "year %5$d."
 msgstr "Misa bdijenja za %1$s '%2$s' podudara se s %3$s '%4$s' u godini %5$d."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2186
+#: src/Models/Calendar/LiturgicalEventCollection.php:2209
 #, php-format
 msgid ""
 "The first has precedence: it will have Vespers I and a Vigil Mass, whereas "
@@ -1794,7 +1810,7 @@ msgstr ""
 "Prva ima prednost: imat će I. večernju i misu bdijenja, dok „%s” neće imati "
 "ni II. večernju ni večernju misu."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2191
+#: src/Models/Calendar/LiturgicalEventCollection.php:2214
 #, php-format
 msgid ""
 "The last has precedence: it will keep Vespers II and the evening Mass, "
@@ -1803,7 +1819,7 @@ msgstr ""
 "Posljednja ima prednost: zadržat će II. večernju i večernju misu, dok „%s” "
 "neće imati ni misu bdijenja ni I. večernju."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2196
+#: src/Models/Calendar/LiturgicalEventCollection.php:2219
 #, php-format
 msgid ""
 "The evening Mass is the Vigil Mass of '%1$s', the day of precept, whereas "
@@ -1812,7 +1828,7 @@ msgstr ""
 "Večernja misa je misa bdijenja za „%1$s”, zapovjedni blagdan, dok je "
 "večernja II. večernja za „%2$s”, koja je višeg ranga."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2202
+#: src/Models/Calendar/LiturgicalEventCollection.php:2225
 #, php-format
 msgid ""
 "Vespers are Vespers I of '%1$s', which ranks higher, whereas the evening "
@@ -1821,12 +1837,12 @@ msgstr ""
 "Večernja je I. večernja za „%1$s”, koja je višeg ranga, dok je večernja misa "
 "ona za „%2$s”, zapovjedni blagdan."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2216
+#: src/Models/Calendar/LiturgicalEventCollection.php:2239
 msgid "TO BE DECIDED BY THE ORDINARY"
 msgstr "ODLUČUJE ORDINARIJ"
 
 #. translators: 1: name of the celebration whose evening it is, 2: name of the celebration of the following day, 3: year
-#: src/Models/Calendar/LiturgicalEventCollection.php:2218
+#: src/Models/Calendar/LiturgicalEventCollection.php:2241
 #, php-format
 msgid ""
 "'%1$s' and '%2$s', the day after, are both of precept in the year %3$d. No "
@@ -1841,7 +1857,7 @@ msgstr ""
 "određuje praksu koju treba slijediti u biskupiji, te od tih uputa može "
 "odstupiti ako to traže pastoralni razlozi."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2245
+#: src/Models/Calendar/LiturgicalEventCollection.php:2268
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1851,7 +1867,7 @@ msgstr ""
 "Bdijenje mise za %1$s '%2$s' podudara se s %3$s '%4$s' u godini %5$d. Prema "
 "%6$s, prvo ima prednost, stoga su bdijenje mise i I. večernje potvrđeni."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2427
+#: src/Models/Calendar/LiturgicalEventCollection.php:2450
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1863,6 +1879,129 @@ msgstr ""
 "posljednja svetkovina ima prednost, stoga će se održati Večernje II i "
 "večernja misa, dok prva svetkovina neće imati Vigilijsku misu niti Večernje "
 "I."
+
+#. translators: 1: name of a Solemnity of the Lord, 2: name of the Sunday, 3: date, 4: date of the following Monday
+#: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:407
+#, php-format
+msgid ""
+"The Solemnity of the Lord '%1$s' is impeded by the higher-ranking Sunday "
+"'%2$s' on %3$s and is transferred to the following Monday, %4$s."
+msgstr ""
+"Gospodnja svetkovina '%1$s' dana %3$s spriječena je nedjeljom višega ranga "
+"'%2$s' te se prenosi na sljedeći ponedjeljak, %4$s."
+
+#. translators: 1: name of a Feast of the Lord, 2: name of the Sunday, 3: date
+#: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:435
+#, php-format
+msgid ""
+"The Feast of the Lord '%1$s' is impeded by the higher-ranking Sunday '%2$s' "
+"on %3$s and is omitted this year (not transferred)."
+msgstr ""
+"Blagdan Gospodnji '%1$s' dana %3$s spriječen je nedjeljom višega ranga "
+"'%2$s' te se ove godine izostavlja (ne prenosi se)."
+
+#. translators: 1: name of a Solemnity, 2: name of the Sunday, 3: date, 4: date of the following Monday, 5: date of the preceding Saturday
+#: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:469
+#, php-format
+msgid ""
+"The Solemnity '%1$s' is impeded by the higher-ranking Sunday '%2$s' on %3$s; "
+"the following Monday, %4$s, is already occupied by another solemnity, so it "
+"is anticipated to the preceding Saturday, %5$s."
+msgstr ""
+"Svetkovina '%1$s' dana %3$s spriječena je nedjeljom višega ranga '%2$s'; "
+"sljedeći ponedjeljak, %4$s, već je zauzet drugom svetkovinom, pa se "
+"svetkovina premješta ranije, na prethodnu subotu, %5$s."
+
+#. translators: 1: name of a Solemnity, 2: name of the Sunday, 3: date, 4: date of the following Monday
+#: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:483
+#, php-format
+msgid ""
+"The Solemnity '%1$s' is impeded by the higher-ranking Sunday '%2$s' on %3$s "
+"and is transferred to the following Monday, %4$s."
+msgstr ""
+"Svetkovina '%1$s' dana %3$s spriječena je nedjeljom višega ranga '%2$s' te "
+"se prenosi na sljedeći ponedjeljak, %4$s."
+
+#. translators: 1: name of a celebration, 2: name of a Lenten feria, 3: date, 4: a number of days
+#: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:524
+#, php-format
+msgid ""
+"'%1$s' impedes the Lenten feria '%2$s' on %3$s, but by norm 4 a Lenten feria "
+"yields only to the Annunciation or St Joseph, so '%1$s' is itself impeded; "
+"no day free of ranks 1-10 was found within %4$d days to transfer it to, so "
+"it is suppressed as a guard (this should not happen for a real calendar)."
+msgstr ""
+"'%1$s' dana %3$s priječi korizmeni svagdan '%2$s', ali prema normi 4 "
+"korizmeni svagdan ustupa samo Navještenju ili sv. Josipu, pa je spriječeno "
+"samo slavlje '%1$s'; unutar %4$d dana nije pronađen nijedan dan slobodan od "
+"rangova 1–10 na koji bi se moglo prenijeti, pa se iz opreza izostavlja (u "
+"stvarnom kalendaru to se ne bi smjelo dogoditi)."
+
+#. translators: 1: name of a celebration, 2: name of a Lenten feria, 3: date, 4: date the celebration is transferred to
+#: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:543
+#, php-format
+msgid ""
+"'%1$s' impedes the Lenten feria '%2$s' on %3$s, but by norm 4 a Lenten feria "
+"yields only to the Annunciation or St Joseph; the feria keeps its precedence "
+"and '%1$s' is instead transferred, by n. 56, to the first following day free "
+"of ranks 1-10, %4$s."
+msgstr ""
+"'%1$s' dana %3$s priječi korizmeni svagdan '%2$s', ali prema normi 4 "
+"korizmeni svagdan ustupa samo Navještenju ili sv. Josipu; svagdan zadržava "
+"prednost, a slavlje '%1$s' prenosi se, prema br. 56, na prvi sljedeći dan "
+"slobodan od rangova 1–10, %4$s."
+
+#. translators: 1: name of St Joseph, 2: name of the celebration that impedes it, 3: date, 4: date of the Tuesday after the Easter octave
+#: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:581
+#, php-format
+msgid ""
+"'%1$s' is impeded by the higher-ranking '%2$s' on %3$s, between the Sabato "
+"in traditione symboli and the end of the Settimana autentica; by norm 4 it "
+"is transferred to the Tuesday after the Easter octave, %4$s."
+msgstr ""
+"Svetkovina '%1$s' dana %3$s, između Sabato in traditione symboli i kraja "
+"Settimana autentica, spriječena je slavljem višega ranga '%2$s'; prema normi "
+"4 prenosi se na utorak nakon vazmene osmine, %4$s."
+
+#. translators: 1: name of the Annunciation, 2: name of the celebration that impedes it, 3: date, 4: date of the Monday after the Easter octave
+#: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:583
+#, php-format
+msgid ""
+"'%1$s' is impeded by the higher-ranking '%2$s' on %3$s, between the Sabato "
+"in traditione symboli and the end of the Settimana autentica; by norm 4 it "
+"is transferred to the Monday after the Easter octave, %4$s."
+msgstr ""
+"Svetkovina '%1$s' dana %3$s, između Sabato in traditione symboli i kraja "
+"Settimana autentica, spriječena je slavljem višega ranga '%2$s'; prema normi "
+"4 prenosi se na ponedjeljak nakon vazmene osmine, %4$s."
+
+#. translators: 1: name of a celebration, 2: name of the celebration that impedes it, 3: date, 4: a number of days
+#: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:616
+#, php-format
+msgid ""
+"'%1$s' is impeded by the higher-ranking '%2$s' on %3$s and no day free of "
+"ranks 1-10 was found within %4$d days; it is suppressed as a guard (this "
+"should not happen for a real calendar)."
+msgstr ""
+"Slavlje '%1$s' dana %3$s spriječeno je slavljem višega ranga '%2$s', a "
+"unutar %4$d dana nije pronađen nijedan dan slobodan od rangova 1–10; iz "
+"opreza se izostavlja (u stvarnom kalendaru to se ne bi smjelo dogoditi)."
+
+#. translators: 1: name of a celebration, 2: name of the celebration that impedes it, 3: date, 4: date the celebration is transferred to
+#: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:634
+#, php-format
+msgid ""
+"'%1$s' is impeded by the higher-ranking '%2$s' on %3$s and, by n. 56, is "
+"transferred to the first following day free of ranks 1-10, %4$s."
+msgstr ""
+"Slavlje '%1$s' dana %3$s spriječeno je slavljem višega ranga '%2$s' te se, "
+"prema br. 56, prenosi na prvi sljedeći dan slobodan od rangova 1–10, %4$s."
+
+#. translators: 1: name of a celebration, 2: name of the celebration that takes precedence over it, 3: date
+#: src/Models/Calendar/Precedence/AmbrosianPrecedenceResolver.php:708
+#, php-format
+msgid "'%1$s' is suppressed by the higher-precedence '%2$s' on %3$s."
+msgstr "Slavlje '%1$s' dana %3$s izostavlja se jer prednost ima '%2$s'."
 
 #. translators: %s is the name of the Second Sunday of Easter; Divine Mercy Sunday as instituted on the day of the canonization of St Faustina Kowalska by Pope John Paul II in the year 2000
 #: src/Models/Calendar/Temporale/RomanTemporale.php:195
