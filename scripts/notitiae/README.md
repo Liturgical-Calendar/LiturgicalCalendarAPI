@@ -14,6 +14,7 @@ points elsewhere.
 | `patron_grades.py` | fragments if present, else the register   | the same files, with unprinted patron grades nulled (B4) |
 | `patron_dates.py`  | fragments if present, else the register   | the same files, with unprinted patron month/day nulled   |
 | `issue_tokens.py`  | fragments if present, else the register   | the same files, with `source.issue` set from the pdf     |
+| `wiki.py`          | the register, calendars, `country_names`  | `scripts/notitiae/out/wiki/*.md`, the wiki checklist     |
 
 Run from `scripts/`, as a module (a bare `python3 notitiae/locate.py` fails on the
 package-relative imports): `python3 -m notitiae.locate`, `python3 -m notitiae.gate`,
@@ -21,6 +22,23 @@ package-relative imports): `python3 -m notitiae.locate`, `python3 -m notitiae.ga
 `python3 -m unittest discover -s notitiae/tests -t .`.
 
 `worklist.json` and `out/` are build products and are gitignored.
+
+`wiki.py` renders the register as the wiki's *Decrees and responsa ad dubia* checklist: `Decrees-and-responsa.md` holds
+the acts on calendars the API has, marked ✅ (`api.status` is `applied`) or ⬜, and one sub-page per country
+(`Decrees-and-responsa-<ISO>.md`), one for religious institutes and one for acts that name no country hold the rest,
+marked ➖. A page left over from an earlier run is removed. Country names come from `country_names.json`, generated once
+from ICU's English region names; add a nation there when the register gains one. The pages are published by copying them
+into the wiki repository: they are never edited there.
+
+`wiki.py` reads `calendar_implemented` as the register stores it, so run `python3 -m notitiae.merge` first: an act on a
+calendar added since the last merge is otherwise placed on a sub-page and marked ➖. To publish:
+
+1. Publish only after the review pass has set `api.status` to `applied` on the acts the API follows; until then every act
+   on an implemented calendar shows ⬜, and the checklist understates what the API does.
+2. Run `python3 -m notitiae.merge`, then `python3 -m notitiae.wiki`, and read the rendered pages in `out/wiki/` before
+   copying them.
+3. In the wiki repository, delete every `Decrees-and-responsa*.md`, copy in the rendered pages, and review the deletions
+   in the commit: a country page the render no longer produces must go from the wiki too, and no other page is touched.
 
 `merge.py` canonicalises every id before folding (`normalise_id`: protocol-less ids gain the issue
 token, a bare `N.` token is dropped) and refuses — with both citations named — to fold two entries that
