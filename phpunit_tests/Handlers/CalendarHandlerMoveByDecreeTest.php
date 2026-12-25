@@ -60,7 +60,9 @@ final class CalendarHandlerMoveByDecreeTest extends AbstractHandlerTestCase
         $changed = false;
         foreach ($calendar['litcal'] as $i => $row) {
             if (is_array($row) && is_array($row['metadata'] ?? null) && ( $row['metadata']['action'] ?? null ) === 'moveEvent') {
-                self::assertSame('StRayPenyafort', $row['liturgical_event']['event_key']);
+                if (( $row['liturgical_event']['event_key'] ?? null ) !== 'StRayPenyafort') {
+                    throw new \RuntimeException('The first moveEvent row of the Canadian calendar is no longer StRayPenyafort');
+                }
                 unset($calendar['litcal'][$i]['metadata']['missal']);
                 $calendar['litcal'][$i]['metadata']['decree'] = ['authority' => 'bishops_conference', 'protocol' => '1/16'];
                 $changed                                      = true;
