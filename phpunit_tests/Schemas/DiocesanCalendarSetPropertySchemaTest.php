@@ -51,6 +51,7 @@ final class DiocesanCalendarSetPropertySchemaTest extends TestCase
                     'property'    => 'grade',
                     'since_year'  => 2024,
                     'form_rownum' => 1,
+                    'reason'      => 'Kept as an obligatory memorial in the diocese.',
                 ],
             ],
         ]));

@@ -45,7 +45,7 @@ final class DiocesanCalendarMakePatronSchemaTest extends TestCase
 
         $schema->in($this->document(
             ['event_key' => 'ImmaculateConception', 'grade' => 6],
-            ['action' => 'makePatron', 'since_year' => 1979, 'form_rownum' => 0]
+            ['action' => 'makePatron', 'since_year' => 1979, 'form_rownum' => 0, 'reason' => 'Principal patron of the diocese.']
         ));
 
         self::assertTrue(true, 'A makePatron row must validate.');

@@ -374,7 +374,7 @@ final class RegionalDataHandlerTest extends AbstractHandlerTestCase
             'litcal'   => [
                 [
                     'liturgical_event' => ['event_key' => 'StGeorgeMartyr', 'grade' => 4],
-                    'metadata'         => ['action' => 'makePatron', 'since_year' => 1868, 'url' => 'https://www.vatican.va/'],
+                    'metadata'         => ['action' => 'makePatron', 'since_year' => 1868, 'url' => 'https://www.vatican.va/', 'reason' => 'Recorded as a patron of the nation.'],
                 ],
             ],
             'settings' => [
@@ -429,7 +429,7 @@ final class RegionalDataHandlerTest extends AbstractHandlerTestCase
             'litcal'   => [
                 [
                     'liturgical_event' => ['event_key' => 'StGeorgeMartyr', 'grade' => 4],
-                    'metadata'         => ['action' => 'makePatron', 'since_year' => 1868, 'url' => 'https://www.vatican.va/'],
+                    'metadata'         => ['action' => 'makePatron', 'since_year' => 1868, 'url' => 'https://www.vatican.va/', 'reason' => 'Recorded as a patron of the nation.'],
                 ],
             ],
             'settings' => [
@@ -588,6 +588,7 @@ final class RegionalDataHandlerTest extends AbstractHandlerTestCase
                         'action'     => 'makePatron',
                         'since_year' => 1868,
                         'url'        => 'https://www.vatican.va/',
+                        'reason'     => 'Recorded as a patron of the nation.',
                     ],
                 ],
             ],
@@ -629,6 +630,27 @@ final class RegionalDataHandlerTest extends AbstractHandlerTestCase
      * Creates MT via PUT first (no OpenFGA env forced, so no outbox/DB needed),
      * then updates it via PATCH, both inside the shadow root.
      */
+    /**
+     * A patron row must say why it exists (#1256): the payload is refused with a 422 whose cause names `reason`.
+     */
+    public function testAPatronRowWithoutAReasonIsUnprocessable(): void
+    {
+        $this->requireMtNationAbsent();
+
+        $payload = self::mtNationalCalendarPayload();
+        unset($payload['litcal'][0]['metadata']['reason']);
+
+        try {
+            ( new RegionalDataHandler(['nation', 'MT']) )
+                ->handle($this->requestFor('PUT', '/data/nation/MT', [], $payload));
+            self::fail('A patron row without a reason was accepted');
+        } catch (UnprocessableContentException $e) {
+            $previous = $e->getPrevious();
+            self::assertNotNull($previous);
+            self::assertStringContainsString('reason', $previous->getMessage());
+        }
+    }
+
     public function testUpdateNationalCalendarSucceeds(): void
     {
         $this->requireMtNationAbsent();
@@ -1865,6 +1887,7 @@ final class RegionalDataHandlerTest extends AbstractHandlerTestCase
                         'url'          => 'https://www.vatican.va/',
                         // Required alongside `url` for makePatron, per MetadataMakePatron.
                         'url_lang_map' => ['it' => 'it', 'la' => 'la'],
+                        'reason'       => 'Recorded as a patron of Europe.',
                     ],
                 ],
             ],

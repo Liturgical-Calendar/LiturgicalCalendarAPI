@@ -338,7 +338,8 @@
                     "required": [
                         "action",
                         "since_year",
-                        "form_rownum"
+                        "form_rownum",
+                        "reason"
                     ]
                 }
             },
@@ -414,7 +415,8 @@
                         "action",
                         "property",
                         "since_year",
-                        "form_rownum"
+                        "form_rownum",
+                        "reason"
                     ]
                 }
             },

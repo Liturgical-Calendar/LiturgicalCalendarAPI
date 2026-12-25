@@ -248,7 +248,8 @@
                 "action",
                 "since_year",
                 "url",
-                "url_lang_map"
+                "url_lang_map",
+                "reason"
             ],
             "title": "MetadataMakePatron"
         },

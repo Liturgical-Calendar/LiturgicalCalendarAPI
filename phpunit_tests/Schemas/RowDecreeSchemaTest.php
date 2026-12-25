@@ -165,15 +165,33 @@ class RowDecreeSchemaTest extends TestCase
         };
     }
 
+    /** A grade row or a patron row must say why; every other row may. @param array<string,mixed> $metadata */
+    private static function needsAReason(array $metadata): bool
+    {
+        return $metadata['action'] === 'makePatron' || ( $metadata['action'] === 'setProperty' && ( $metadata['property'] ?? null ) === 'grade' );
+    }
+
     /**
      * @param array<string,mixed> $liturgicalEvent
      * @param array<string,mixed> $metadata
      * @param array<string,mixed> $extra
      */
-    private static function validate(LitSchema $schema, array $liturgicalEvent, array $metadata, array $extra, bool $dropUrl = false): void
-    {
+    private static function validate(
+        LitSchema $schema,
+        array $liturgicalEvent,
+        array $metadata,
+        array $extra,
+        bool $dropUrl = false,
+        bool $dropReason = false
+    ): void {
         $calendar = self::baseFixture($schema);
         $metadata = $extra + $metadata;
+        if (self::needsAReason($metadata) && !$dropReason) {
+            $metadata += ['reason' => 'Principal patron of the diocese.'];
+        }
+        if ($dropReason && self::needsAReason($metadata)) {
+            unset($metadata['reason']);
+        }
         if ($dropUrl) {
             unset($metadata['url']);
         }
@@ -212,6 +230,28 @@ class RowDecreeSchemaTest extends TestCase
     {
         self::validate($schema, $liturgicalEvent, $metadata, []);
         $this->addToAssertionCount(1);
+    }
+
+    /**
+     * @param array<string,mixed> $liturgicalEvent
+     * @param array<string,mixed> $metadata
+     */
+    #[DataProvider('rowProvider')]
+    public function testGradeAndPatronRowsNeedAReason(LitSchema $schema, string $key, array $liturgicalEvent, array $metadata): void
+    {
+        if (!self::needsAReason($metadata)) {
+            // Every other action keeps `reason` optional.
+            self::validate($schema, $liturgicalEvent, $metadata, [], false, true);
+            $this->addToAssertionCount(1);
+            return;
+        }
+
+        try {
+            self::validate($schema, $liturgicalEvent, $metadata, [], false, true);
+            $this->fail("The row '$key' validated without a reason");
+        } catch (InvalidValue $e) {
+            $this->assertStringContainsString('reason', $e->getMessage());
+        }
     }
 
     /** @return array<string,array{0:array<string,mixed>}> */

@@ -255,7 +255,8 @@
                     "required": [
                         "action",
                         "since_year",
-                        "property"
+                        "property",
+                        "reason"
                     ]
                 }
             },
@@ -458,7 +459,8 @@
                     },
                     "required": [
                         "action",
-                        "since_year"
+                        "since_year",
+                        "reason"
                     ]
                 }
             },
