@@ -81593,8 +81593,9 @@
     "excerpt": "Istud igitur Dicasterium hoc festum declarat in calendariis cuiusque nationis vel territorii Americae ad diem 12 decembris inscribendum, ut in singulis Continentis dioecesibus eo die quotannis celebretur, salvis semper concessionibus gradus sollemnitatis ab Apostolica Sede in favorem quarundam circumscriptionum et ecclesiarum decreto vel norma iam peractis.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/wider_regions/americas/americas.json",
+      "note": "Our Lady of Guadalupe is a feast on 12 December in every calendar of the Americas from 1999"
     },
     "needs_review": false,
     "also_in": [
@@ -122448,8 +122449,9 @@
     "excerpt": "Disponitur, insuper, ut celebratio Beati Ioannis Pauli II, papae, in Calendario proprio Dioecesis Romanae seu Almae Urbis atque omnium Dioecesium Poloniae die 22 octobris gradu memoriae quotannis peragenda inscribatur.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/IT/romamo_it/Diocesi di Roma.json",
+      "note": "Rome keeps the memorial on 22 October: as Blessed John Paul II from 2011 to 2013, as Saint from his canonization in 2014; the Polish dioceses keep it through the national calendar"
     },
     "needs_review": false,
     "also_in": [

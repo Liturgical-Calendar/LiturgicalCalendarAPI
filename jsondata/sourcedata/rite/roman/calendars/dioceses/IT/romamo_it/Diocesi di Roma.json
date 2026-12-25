@@ -380,6 +380,28 @@
         {
             "liturgical_event": {
                 "color": [ "white" ],
+                "grade": 3,
+                "common": [ "Pastors:For a Pope" ],
+                "day": 22,
+                "month": 10,
+                "event_key": "BeatoGiovanniPaoloII"
+            },
+            "metadata": {
+                "form_rownum": 21,
+                "since_year": 2011,
+                "until_year": 2014,
+                "reason": "Inscribed in the calendar of the diocese of Rome as an obligatory memorial by the decree on the cult of Blessed John Paul II, until his canonization in 2014.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "119\/11\/L",
+                    "date": "2011-04-02",
+                    "register_id": "N2011-119-11-L"
+                }
+            }
+        },
+        {
+            "liturgical_event": {
+                "color": [ "white" ],
                 "grade": 2,
                 "common": [ "Pastors:For a Pope" ],
                 "day": 28,
