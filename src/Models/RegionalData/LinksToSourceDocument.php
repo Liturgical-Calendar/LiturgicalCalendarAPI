@@ -2,6 +2,8 @@
 
 namespace LiturgicalCalendar\Api\Models\RegionalData;
 
+use LiturgicalCalendar\Api\Models\SourceUrl;
+
 /**
  * The `url` and `url_lang_map` of a calendar row's metadata: the document a row rests on, linked from the
  * messages that report what the row did.
@@ -31,12 +33,12 @@ trait LinksToSourceDocument
             && str_contains($this->url, '%s')
         ) {
             $vaticanLangCode = $this->url_lang_map->getBestLangFromMap($lang);
-            $url             = sprintf($this->url, $vaticanLangCode);
+            $url             = SourceUrl::withLanguage($this->url, $vaticanLangCode);
         } else {
             $url = $this->url;
         }
 
-        // Escape the final value (i.e. after any sprintf interpolation) at the point where it becomes markup.
+        // Escape the final value (i.e. after the language is put in) at the point where it becomes markup.
         // `double_encode: false` keeps this idempotent with the escaping already applied when the model was hydrated.
         $url = htmlspecialchars($url ?? '', ENT_QUOTES, 'UTF-8', false);
 
@@ -44,11 +46,11 @@ trait LinksToSourceDocument
     }
 
     /**
-     * The row's `url`, sanitized and escaped, or null when the row gives none.
+     * The row's `url`, sanitized, refused unless https, and escaped, or null when the row gives none.
      *
      * @param bool $given Whether the row has a `url` at all.
      * @param mixed $value The row's `url`.
-     * @throws \ValueError If the `url` is not a string or is not a valid URL.
+     * @throws \ValueError If the `url` is not a string or is not a valid https:// URL.
      */
     private static function urlFrom(bool $given, mixed $value): ?string
     {
@@ -58,10 +60,6 @@ trait LinksToSourceDocument
         if (false === is_string($value)) {
             throw new \ValueError('`metadata.url` parameter must be a string');
         }
-        $url = filter_var($value, FILTER_SANITIZE_URL);
-        if (false === $url) {
-            throw new \ValueError('`metadata.url` parameter is not a valid URL');
-        }
-        return htmlspecialchars($url, ENT_QUOTES);
+        return SourceUrl::sanitize($value);
     }
 }

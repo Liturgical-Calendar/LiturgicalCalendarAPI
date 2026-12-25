@@ -86,7 +86,7 @@ final class RowDecree
             /**translators: 1. A decree of an authority, 2. The protocol number of the decree, without "Prot. N." */
             _('%1$s (Prot. N. %2$s)'),
             $phrase,
-            $this->protocol
+            htmlspecialchars($this->protocol, ENT_QUOTES, 'UTF-8', false)
         );
     }
 }

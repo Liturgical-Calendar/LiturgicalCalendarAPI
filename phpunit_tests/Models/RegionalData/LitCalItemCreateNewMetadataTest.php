@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace LiturgicalCalendar\Tests\Models\RegionalData;
 
 use LiturgicalCalendar\Api\Models\RegionalData\NationalData\LitCalItemCreateNewMetadata;
+use LiturgicalCalendar\Api\Models\RegionalData\NationalData\LitCalItemMakePatronMetadata;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -13,6 +15,7 @@ use PHPUnit\Framework\TestCase;
  * the message reporting the celebration can name them.
  */
 #[CoversClass(LitCalItemCreateNewMetadata::class)]
+#[CoversClass(LitCalItemMakePatronMetadata::class)]
 final class LitCalItemCreateNewMetadataTest extends TestCase
 {
     private const BASE   = ['since_year' => 1999, 'until_year' => 2008];
@@ -26,6 +29,36 @@ final class LitCalItemCreateNewMetadataTest extends TestCase
         foreach ([$fromObject, $fromArray] as $metadata) {
             self::assertStringContainsString('href="https://www.vatican.va/content/john-paul-ii/es/homilies/test.html"', (string) $metadata->source('es'));
         }
+    }
+
+    public function testAPercentEncodedUrlKeepsItsEscapesBesideTheLanguage(): void
+    {
+        $metadata = LitCalItemCreateNewMetadata::fromArray(self::BASE + ['url' => 'https://example.test/%s/doc%20name.pdf', 'url_lang_map' => ['en' => 'en']]);
+        self::assertStringContainsString('href="https://example.test/en/doc%20name.pdf"', (string) $metadata->source('en'));
+    }
+
+    /** @return array<string, array{string}> */
+    public static function urlsThatAreNotHttps(): array
+    {
+        return [
+            'javascript' => ['javascript:alert(1)'],
+            'data'       => ['data:text/html,x'],
+            'http'       => ['http://example.test/doc.html'],
+        ];
+    }
+
+    #[DataProvider('urlsThatAreNotHttps')]
+    public function testAUrlThatIsNotHttpsIsRefused(string $url): void
+    {
+        $this->expectException(\ValueError::class);
+        LitCalItemCreateNewMetadata::fromObject((object) ( self::BASE + ['url' => $url] ));
+    }
+
+    #[DataProvider('urlsThatAreNotHttps')]
+    public function testAMakePatronUrlThatIsNotHttpsIsRefused(string $url): void
+    {
+        $this->expectException(\ValueError::class);
+        LitCalItemMakePatronMetadata::fromArray(['since_year' => 1999, 'url' => $url]);
     }
 
     public function testWithoutADocumentTheSourceIsTheDecree(): void

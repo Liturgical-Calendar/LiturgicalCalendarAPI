@@ -4,6 +4,7 @@ namespace LiturgicalCalendar\Api\Models\RegionalData\NationalData;
 
 use LiturgicalCalendar\Api\Enum\CalEventAction;
 use LiturgicalCalendar\Api\Models\LiturgicalEventMetadata;
+use LiturgicalCalendar\Api\Models\SourceUrl;
 
 final class LitCalItemSetPropertyGradeMetadata extends LiturgicalEventMetadata
 {
@@ -47,11 +48,7 @@ final class LitCalItemSetPropertyGradeMetadata extends LiturgicalEventMetadata
             if (false === is_string($data->url)) {
                 throw new \ValueError('`url` must be a string');
             }
-            $url = filter_var($data->url, FILTER_SANITIZE_URL);
-            if (false === $url) {
-                throw new \ValueError('`url` must be a valid URL');
-            }
-            $url = htmlspecialchars($url, ENT_QUOTES);
+            $url = SourceUrl::sanitize($data->url);
         }
 
         return new static(
@@ -92,11 +89,7 @@ final class LitCalItemSetPropertyGradeMetadata extends LiturgicalEventMetadata
             if (false === is_string($data['url'])) {
                 throw new \ValueError('`url` must be a string');
             }
-            $url = filter_var($data['url'], FILTER_SANITIZE_URL);
-            if (false === $url) {
-                throw new \ValueError('`url` must be a valid URL');
-            }
-            $url = htmlspecialchars($url, ENT_QUOTES);
+            $url = SourceUrl::sanitize($data['url']);
         }
 
         return new static(
