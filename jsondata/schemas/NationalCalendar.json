@@ -180,6 +180,14 @@
                         "$ref": "./CommonDef.json#/definitions/ConditionalRule"
                     },
                     "description": "An array of conditional rules that apply to this event, for example moving the date if it falls on a Sunday."
+                },
+                "decree": {
+                    "$ref": "./CommonDef.json#/definitions/RowDecree"
+                },
+                "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "A one-sentence statement, in English, of why the row exists, for example why a grade changes or why an event is patron."
                 }
             },
             "required": [
@@ -234,6 +242,14 @@
                             "format": "uri",
                             "pattern": "^https://",
                             "description": "Must be an absolute https:// URL. Other URI schemes (javascript:, data:, ...) are rejected, since this value is interpolated into an href attribute in the calendar messages output. A %s sprintf placeholder may appear later in the URL."
+                        },
+                        "decree": {
+                            "$ref": "./CommonDef.json#/definitions/RowDecree"
+                        },
+                        "reason": {
+                            "type": "string",
+                            "minLength": 1,
+                            "description": "A one-sentence statement, in English, of why the row exists, for example why a grade changes or why an event is patron."
                         }
                     },
                     "required": [
@@ -292,6 +308,14 @@
                             "format": "uri",
                             "pattern": "^https://",
                             "description": "Must be an absolute https:// URL. Other URI schemes (javascript:, data:, ...) are rejected, since this value is interpolated into an href attribute in the calendar messages output. A %s sprintf placeholder may appear later in the URL."
+                        },
+                        "decree": {
+                            "$ref": "./CommonDef.json#/definitions/RowDecree"
+                        },
+                        "reason": {
+                            "type": "string",
+                            "minLength": 1,
+                            "description": "A one-sentence statement, in English, of why the row exists, for example why a grade changes or why an event is patron."
                         }
                     },
                     "required": [
@@ -354,6 +378,9 @@
                         "reason": {
                             "type": "string",
                             "minLength": 1
+                        },
+                        "decree": {
+                            "$ref": "./CommonDef.json#/definitions/RowDecree"
                         }
                     },
                     "required": [
@@ -416,6 +443,14 @@
                             "format": "uri",
                             "pattern": "^https://",
                             "description": "Must be an absolute https:// URL. Other URI schemes (javascript:, data:, ...) are rejected, since this value is interpolated into an href attribute in the calendar messages output. A %s sprintf placeholder may appear later in the URL."
+                        },
+                        "decree": {
+                            "$ref": "./CommonDef.json#/definitions/RowDecree"
+                        },
+                        "reason": {
+                            "type": "string",
+                            "minLength": 1,
+                            "description": "A one-sentence statement, in English, of why the row exists, for example why a grade changes or why an event is patron."
                         }
                     },
                     "required": [

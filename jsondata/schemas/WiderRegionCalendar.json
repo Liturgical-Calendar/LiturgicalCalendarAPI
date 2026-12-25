@@ -190,6 +190,14 @@
                     "type": "integer",
                     "minimum": 1970,
                     "maximum": 9999
+                },
+                "decree": {
+                    "$ref": "./CommonDef.json#/definitions/RowDecree"
+                },
+                "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "A one-sentence statement, in English, of why the row exists, for example why a grade changes or why an event is patron."
                 }
             },
             "required": [
@@ -226,6 +234,14 @@
                     "type": "integer",
                     "minimum": 1970,
                     "maximum": 9999
+                },
+                "decree": {
+                    "$ref": "./CommonDef.json#/definitions/RowDecree"
+                },
+                "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "A one-sentence statement, in English, of why the row exists, for example why a grade changes or why an event is patron."
                 }
             },
             "required": [
