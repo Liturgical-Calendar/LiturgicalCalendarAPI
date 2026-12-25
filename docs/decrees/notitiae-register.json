@@ -131571,9 +131571,8 @@
     "excerpt": "22 octobris, Beati Ioannis Pauli II, papae, memoria ad libitum (12 oct. 2013; Prot. 646/12/L).",
     "api": {
       "calendar_implemented": true,
-      "status": "applied",
-      "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#StJohnPaulII_Create",
-      "note": "through the General Roman Calendar from 2014"
+      "status": "recorded",
+      "applied_in": null
     },
     "needs_review": false
   },

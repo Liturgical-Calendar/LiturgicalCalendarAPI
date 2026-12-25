@@ -80,4 +80,5 @@ Three things a future merge must repeat or keep in mind:
 - **Review decisions are an input too.** `docs/decrees/notitiae-review.json` maps an act id to its decision:
   `{"status": "applied", "applied_in": "<path>", "note": "…"}` or `{"status": "not_applicable", "note": "<reason>"}`.
   `merge.py` applies it after folding, refuses an id the register does not hold, and requires `applied_in` for
-  `applied` and `note` for `not_applicable`. Change a decision there, never in the register, then run the merge.
+  `applied` and `note` for `not_applicable`. It is the only source of a status: an act with no decision is `recorded`.
+  Change a decision there, never in the register, then run the merge.

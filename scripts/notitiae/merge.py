@@ -93,7 +93,8 @@ def merge(fragments: list[list[dict]], impl: dict, review: dict[str, dict] | Non
                 by_id[e["id"]] = e
                 for source in extra:
                     _cite(e, source)
-    apply_review(by_id, review or {})
+    if review is not None:
+        apply_review(by_id, review)
     return sorted(by_id.values(), key=sort_key)
 
 
@@ -101,7 +102,8 @@ def apply_review(by_id: dict[str, dict], review: dict[str, dict]) -> None:
     """Set each reviewed act's `api.status`, `applied_in` and `note` from its decision in the review file.
 
     A decision names where the API follows the act (`applied_in`, required for `applied`) or why a calendar API cannot
-    follow it (`note`, required for `not_applicable`). An act with no decision keeps the status it has.
+    follow it (`note`, required for `not_applicable`). The review file is the only source of a status: an act with no
+    decision is `recorded`, so removing a decision undoes it.
     """
     unknown = sorted(set(review) - set(by_id))
     if unknown:
@@ -126,6 +128,11 @@ def apply_review(by_id: dict[str, dict], review: dict[str, dict]) -> None:
         api.pop("note", None)
         if decision.get("note"):
             api["note"] = decision["note"]
+    for id_ in by_id.keys() - review.keys():
+        api = by_id[id_]["api"]
+        api["status"] = "recorded"
+        api["applied_in"] = None
+        api.pop("note", None)
 
 
 def _cite(kept: dict, source: dict) -> None:

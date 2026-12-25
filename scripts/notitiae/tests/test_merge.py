@@ -140,10 +140,16 @@ class ReviewTest(unittest.TestCase):
         self.assertEqual({"calendar_implemented": True, "status": "applied", "applied_in": "nations/IT/IT.json", "note": "since 1977"}, out[0]["api"])
         self.assertEqual({"calendar_implemented": True, "status": "not_applicable", "applied_in": None, "note": "before 1970"}, out[1]["api"])
 
-    def test_an_act_without_a_decision_keeps_its_status(self):
+    def test_an_act_whose_decision_is_removed_goes_back_to_recorded(self):
+        e = entry("N1976-1-76", "CD 1/76", "1976-01-01")
+        e["api"].update(status="applied", applied_in="decrees.json", note="n")
+        out = merge([[e]], IMPL, {})
+        self.assertEqual({"calendar_implemented": True, "status": "recorded", "applied_in": None}, out[0]["api"])
+
+    def test_without_a_review_the_stored_status_is_kept(self):
         e = entry("N1976-1-76", "CD 1/76", "1976-01-01")
         e["api"].update(status="applied", applied_in="decrees.json")
-        out = merge([[e]], IMPL, {})
+        out = merge([[e]], IMPL)
         self.assertEqual(("applied", "decrees.json"), (out[0]["api"]["status"], out[0]["api"]["applied_in"]))
 
     def test_a_decision_for_an_unknown_id_is_refused(self):
