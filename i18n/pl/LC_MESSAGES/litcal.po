@@ -7,10 +7,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-25 11:32+0000\n"
-"PO-Revision-Date: 2026-12-23 03:01+0000\n"
-"Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
+"PO-Revision-Date: 2026-12-26 00:51+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Polish <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/pl/>\n"
 "Language: pl\n"
@@ -1585,8 +1585,8 @@ msgid ""
 "The %1$s '%2$s' has been moved from %3$s to %4$s since the year %5$d in the "
 "national calendar '%6$s' as per %8$s, applicable to the year %7$d."
 msgstr ""
-"%1$s '%2$s' został przeniesiony z %3$s na %4$s od roku %5$d w kalendarzu "
-"narodowym '%6$s', obowiązujące w roku %7$d."
+"Przeniesiono „%1$s„ %2$s” z %3$s do %4$s od roku %5$d w krajowym kalendarzu "
+"„%6$s” zgodnie z %8$s, obowiązujące w roku %7$d."
 
 #. translators:
 #.  1. Name of the liturgical event
@@ -1642,10 +1642,10 @@ msgid ""
 "the year %5$d since the new date %2$s seems to be a Sunday or a liturgical "
 "event of greater rank."
 msgstr ""
-"Wydarzenie liturgiczne '%1$s' zostało od roku %3$d przeniesione w kalendarzu "
-"narodowym '%4$s' na %2$s, ale w roku %5$d nie mogło to nastąpić, ponieważ w "
-"nowym dniu %2$s przypada, jak się wydaje, niedziela lub wydarzenie "
-"liturgiczne wyższej rangi."
+"Liturgiczne wydarzenie „%1$s” przeniesiono na %2$s od roku %3$d w krajowym "
+"kalendarzu „%4$s” zgodnie z %6$s, ale nie mogło to mieć miejsca w roku %5$d, "
+"ponieważ nowa data %2$s wygląda na niedzielę albo liturgiczne obchody "
+"wyższej rangi."
 
 #. translators: 1. Country name, 2. List of missals
 #: src/Handlers/CalendarHandler.php:6031
@@ -1742,8 +1742,8 @@ msgid ""
 "The %1$s '%2$s' is transferred from %5$s to %6$s as per %7$s, to make room "
 "for '%3$s': applicable to the year %4$d."
 msgstr ""
-"Obchód '%2$s' (%1$s) przenosi się z %5$s na %6$s zgodnie z %7$s, aby zrobić "
-"miejsce dla '%3$s'; dotyczy to roku %4$d."
+"Przeniesiono „%1$s„ %2$s” z %5$s do %6$s zgodnie z %7$s, aby zrobić miejsce "
+"dla „%3$s” , obowiązujące w roku %4$d."
 
 #. translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. Old date, 4. New date, 5. Roman Missal edition, 6. New liturgical event name, 7. Superseding liturgical event grade, 8. Superseding liturgical event name, 9: Requested calendar year
 #: src/Handlers/CalendarHandler.php:6557
@@ -1765,9 +1765,9 @@ msgid ""
 "to make room for '%6$s', however it is suppressed by the %7$s '%8$s' in the "
 "year %9$d."
 msgstr ""
-"Obchód '%2$s' (%1$s) zostałby przeniesiony z %3$s na %4$s zgodnie z %5$s, "
-"aby zrobić miejsce dla '%6$s', jednak w roku %9$d zostaje pominięty, "
-"ponieważ pierwszeństwo ma '%8$s' (%7$s)."
+"„%1$s„ %2$s” miałoby zostać przeniesione z %3$s na %4$s zgodnie z %5$s, aby "
+"zrobić miejsce dla „%6$s”, jednak jest to pominięte przez „%7$s„ %8$s” w "
+"roku %9$d."
 
 #. translators: 1. Name of the mobile liturgical event being created, 2. Name of the liturgical event that it is relative to
 #: src/Handlers/CalendarHandler.php:6748
@@ -2096,24 +2096,27 @@ msgstr "lub"
 
 #. translators: follows "as per" in the message that a celebration was moved
 #: src/Models/RegionalData/RowDecree.php:74
+#, fuzzy
 msgid "a decree of the Apostolic See"
-msgstr ""
+msgstr "dekretem Stolicy Apostolskiej"
 
 #. translators: follows "as per" in the message that a celebration was moved
 #: src/Models/RegionalData/RowDecree.php:76
+#, fuzzy
 msgid "a decree of the Bishops' Conference"
-msgstr ""
+msgstr "dekretem Konferencji Biskupów"
 
 #. translators: follows "as per" in the message that a celebration was moved; also stands for a diocesan liturgical office
 #: src/Models/RegionalData/RowDecree.php:78
+#, fuzzy
 msgid "a decree of the diocesan Bishop"
-msgstr ""
+msgstr "dekretem biskupa diecezjalnego"
 
 #. translators: 1. A decree of an authority, 2. The protocol number of the decree, without "Prot. N."
 #: src/Models/RegionalData/RowDecree.php:87
-#, php-format
+#, fuzzy, php-format
 msgid "%1$s (Prot. N. %2$s)"
-msgstr ""
+msgstr "%1$s (Prot. N. %2$s)"
 
 #~ msgid "Divine Mercy Sunday"
 #~ msgstr "Niedziela Miłosierdzia Bożego"
