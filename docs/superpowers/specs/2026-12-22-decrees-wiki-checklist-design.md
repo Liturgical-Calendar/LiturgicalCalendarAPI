@@ -52,6 +52,22 @@ to take into account, and the public, to see how the API's calendars follow the 
 
 Each of 1, 2 and 4 is its own pull request.
 
+## Review pass rulings
+
+Decided by the user on 2026-12-25, before the review pass:
+
+- **A fourth mark, ⚪ not applicable,** for an act a calendar API cannot follow: a ruling whose effect lies entirely
+  before 1970, the API's first year; a procedural instruction that sets no celebration, date, grade or name; a matter
+  outside the calendar, such as the Martyrology. The line gives the reason (`api.note`), so the ⬜ count holds only
+  work still to do.
+- **A superseded act is ✅ only if the API gives its value for the years it was in force:** its grade, date or name from
+  the year it took effect until the act that replaced it. The API promises historical accuracy, so an act whose own
+  years it does not give stays ⬜.
+
+The decisions live in `docs/decrees/notitiae-review.json`, keyed by act id, and `merge.py` applies them whenever it
+rebuilds the register. `applied_in` is the repository path that follows the act: a calendar or missal file, a
+`decrees.json` entry (`…/decrees.json#<decree_id>`) or the engine (`src/Handlers/CalendarHandler.php`).
+
 ## Left to the builder
 
 Page titles and slugs, the layout of each line (date, protocol, summary, source link, mark), how sub-pages are linked

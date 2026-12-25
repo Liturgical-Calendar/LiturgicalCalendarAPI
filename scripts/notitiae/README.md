@@ -77,3 +77,7 @@ Three things a future merge must repeat or keep in mind:
   `jsondata/sourcedata/rite/roman/calendars/`; `issues.py` only reads the stored value. After adding a
   calendar, run `python3 -m notitiae.merge` and then `python3 -m notitiae.issues`, or the new calendar's
   entries stay in the not-implemented epic.
+- **Review decisions are an input too.** `docs/decrees/notitiae-review.json` maps an act id to its decision:
+  `{"status": "applied", "applied_in": "<path>", "note": "…"}` or `{"status": "not_applicable", "note": "<reason>"}`.
+  `merge.py` applies it after folding, refuses an id the register does not hold, and requires `applied_in` for
+  `applied` and `note` for `not_applicable`. Change a decision there, never in the register, then run the merge.
