@@ -83,7 +83,8 @@
                 "action": "makePatron",
                 "form_rownum": 2,
                 "since_year": 1973,
-                "until_year": 2024
+                "until_year": 2024,
+                "reason": "Recorded as a patron of the diocese of Rome, raising this optional memorial of the General Roman Calendar to an obligatory memorial (source not yet traced)."
             }
         },
         {
@@ -125,7 +126,8 @@
                 "action": "makePatron",
                 "form_rownum": 5,
                 "since_year": 1973,
-                "until_year": 2024
+                "until_year": 2024,
+                "reason": "Recorded as a patron of the diocese of Rome, raising this optional memorial of the General Roman Calendar to an obligatory memorial (source not yet traced)."
             }
         },
         {
@@ -181,7 +183,8 @@
                 "action": "makePatron",
                 "form_rownum": 7,
                 "since_year": 1973,
-                "until_year": 2024
+                "until_year": 2024,
+                "reason": "Recorded as a patron of the diocese of Rome, raising this optional memorial of the General Roman Calendar to an obligatory memorial (source not yet traced)."
             }
         },
         {
@@ -193,7 +196,8 @@
                 "action": "makePatron",
                 "form_rownum": 8,
                 "since_year": 1973,
-                "until_year": 2024
+                "until_year": 2024,
+                "reason": "Recorded as a patron of the diocese of Rome, raising this optional memorial of the General Roman Calendar to an obligatory memorial (source not yet traced)."
             }
         },
         {
@@ -234,7 +238,8 @@
                 "action": "makePatron",
                 "form_rownum": 11,
                 "since_year": 1973,
-                "until_year": 1999
+                "until_year": 1999,
+                "reason": "Recorded as a patron of the diocese of Rome, raising the optional memorial of the 1970 Missal to an obligatory memorial until 1999, when the Europe layer makes her a feast (source not yet traced)."
             }
         },
         {
@@ -321,7 +326,8 @@
                 "action": "makePatron",
                 "form_rownum": 15,
                 "since_year": 1973,
-                "until_year": 2024
+                "until_year": 2024,
+                "reason": "Recorded as a patron of the diocese of Rome, raising this optional memorial of the General Roman Calendar to an obligatory memorial (source not yet traced)."
             }
         },
         {
@@ -348,7 +354,8 @@
                 "action": "makePatron",
                 "form_rownum": 16,
                 "since_year": 1973,
-                "until_year": 2024
+                "until_year": 2024,
+                "reason": "Recorded as a patron of the diocese of Rome, raising this optional memorial of the General Roman Calendar to an obligatory memorial (source not yet traced)."
             }
         },
         {
@@ -360,7 +367,14 @@
                 "action": "makePatron",
                 "form_rownum": 17,
                 "since_year": 2014,
-                "until_year": 2024
+                "until_year": 2024,
+                "reason": "Kept in the diocese of Rome as an obligatory memorial, as the decree on the cult of Blessed John Paul II inscribed him in its calendar in 2011; the decree grants a memorial, not a patronage.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "Prot. N. 119\/11\/L",
+                    "date": "2011-04-02",
+                    "register_id": "N2011-119-11-L"
+                }
             }
         },
         {
@@ -402,7 +416,8 @@
                 "action": "makePatron",
                 "form_rownum": 12,
                 "since_year": 1970,
-                "until_year": 2024
+                "until_year": 2024,
+                "reason": "Recorded as a patron of the diocese of Rome, raising this optional memorial of the General Roman Calendar to an obligatory memorial (source not yet traced)."
             }
         },
         {
@@ -427,7 +442,8 @@
             "metadata": {
                 "action": "makePatron",
                 "form_rownum": 0,
-                "since_year": 1973
+                "since_year": 1973,
+                "reason": "Patrons of the Church of Rome, as the diocese's Italian name for the solemnity states."
             }
         },
         {
@@ -508,7 +524,8 @@
             "metadata": {
                 "action": "makePatron",
                 "form_rownum": 10,
-                "since_year": 1973
+                "since_year": 1973,
+                "reason": "Recorded as a patron of the diocese of Rome, raising this optional memorial of the General Roman Calendar to an obligatory memorial (source not yet traced)."
             }
         },
         {
@@ -562,7 +579,8 @@
             "metadata": {
                 "action": "makePatron",
                 "form_rownum": 1,
-                "since_year": 1973
+                "since_year": 1973,
+                "reason": "Recorded as a patronal celebration of the diocese of Rome, at the grade of a feast of the Lord that it already has in the General Roman Calendar (source not yet traced)."
             }
         },
         {

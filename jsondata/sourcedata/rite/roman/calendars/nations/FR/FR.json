@@ -119,7 +119,8 @@
             },
             "metadata": {
                 "action": "makePatron",
-                "since_year": 1971
+                "since_year": 1971,
+                "reason": "Principal patroness of France, as the calendar's French name for the solemnity states."
             }
         },
         {
@@ -130,7 +131,8 @@
             "metadata": {
                 "action": "setProperty",
                 "property": "grade",
-                "since_year": 2022
+                "since_year": 2022,
+                "reason": "Raised in France from an optional memorial of the General Roman Calendar to an obligatory memorial from 2022 (source not yet traced)."
             }
         },
         {

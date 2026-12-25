@@ -10,7 +10,8 @@
                 "action": "makePatron",
                 "since_year": 1939,
                 "until_year": 1971,
-                "url": "https:\/\/www.vatican.va\/content\/pius-xii\/it\/briefs\/documents\/hf_p-xii_brief_19390618_patroni-italia.html"
+                "url": "https:\/\/www.vatican.va\/content\/pius-xii\/it\/briefs\/documents\/hf_p-xii_brief_19390618_patroni-italia.html",
+                "reason": "Patroness of Italy with St Francis of Assisi, named by the apostolic brief of Pius XII of 18 June 1939 that the row cites."
             }
         },
         {
@@ -22,7 +23,8 @@
                 "action": "makePatron",
                 "since_year": 1971,
                 "until_year": 1999,
-                "url": "https:\/\/www.vatican.va\/content\/pius-xii\/it\/briefs\/documents\/hf_p-xii_brief_19390618_patroni-italia.html"
+                "url": "https:\/\/www.vatican.va\/content\/pius-xii\/it\/briefs\/documents\/hf_p-xii_brief_19390618_patroni-italia.html",
+                "reason": "Patroness of Italy with St Francis of Assisi, named by the apostolic brief of Pius XII of 18 June 1939 that the row cites; from 1999 the Europe layer keeps her feast."
             }
         },
         {
@@ -33,7 +35,8 @@
             "metadata": {
                 "action": "makePatron",
                 "since_year": 1939,
-                "url": "https:\/\/www.vatican.va\/content\/pius-xii\/it\/briefs\/documents\/hf_p-xii_brief_19390618_patroni-italia.html"
+                "url": "https:\/\/www.vatican.va\/content\/pius-xii\/it\/briefs\/documents\/hf_p-xii_brief_19390618_patroni-italia.html",
+                "reason": "Patron of Italy with St Catherine of Siena, named by the apostolic brief of Pius XII of 18 June 1939 that the row cites."
             }
         },
         {
@@ -45,7 +48,14 @@
                 "action": "setProperty",
                 "property": "grade",
                 "since_year": 2017,
-                "url": "https:\/\/liturgico.chiesacattolica.it\/memoria-di-san-nicola\/"
+                "url": "https:\/\/liturgico.chiesacattolica.it\/memoria-di-san-nicola\/",
+                "reason": "Raised in Italy from an optional memorial of the General Roman Calendar to an obligatory memorial, granted to the Italian Episcopal Conference by the Congregation on 4 November 2016.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "Prot. 531\/16",
+                    "date": "2016-11-04",
+                    "register_id": "N2016-531-16"
+                }
             }
         }
     ],

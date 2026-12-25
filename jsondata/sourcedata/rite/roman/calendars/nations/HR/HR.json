@@ -8,7 +8,14 @@
             "metadata": {
                 "action": "makePatron",
                 "since_year": 1970,
-                "url": "https://hfranciskanci.com/sveti-josip-zastitnik-hrvatske/"
+                "url": "https://hfranciskanci.com/sveti-josip-zastitnik-hrvatske/",
+                "reason": "Heavenly patron of the Croatian nation, confirmed by the Congregation on 7 August 2015.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "Prot. 153/15",
+                    "date": "2015-08-07",
+                    "register_id": "N2015-153-15"
+                }
             }
         },
         {
@@ -145,7 +152,8 @@
             "metadata": {
                 "action": "setProperty",
                 "property": "grade",
-                "since_year": 1970
+                "since_year": 1970,
+                "reason": "Keeps St Jerome in Croatia as an obligatory memorial, the grade he already has in the General Roman Calendar, so the row changes no grade (source not yet traced)."
             }
         },
         {
