@@ -270,6 +270,30 @@ class PayloadValidationTest extends TestCase
     }
 
     /**
+     * A national payload with a makePatron row that gives no reason is refused, and the error names `reason`.
+     *
+     * This test validates against the schema only (RegionalDataHandler::validateDataAgainstSchema() runs the same
+     * schema and turns the failure into a 422), since this class does not go through the handler.
+     */
+    public function testANationalPayloadWithAPatronRowWithoutAReasonIsRefused(): void
+    {
+        $payload         = self::loadFixture('valid_national_calendar.json');
+        $payload->litcal = [
+            json_decode((string) json_encode([
+                'liturgical_event' => ['event_key' => 'StJoseph', 'grade' => 6],
+                'metadata'         => ['action' => 'makePatron', 'since_year' => 2000],
+            ], JSON_THROW_ON_ERROR)),
+        ];
+
+        try {
+            Schema::import(LitSchema::NATIONAL->path())->in($payload);
+            $this->fail('A patron row without a reason validated');
+        } catch (InvalidValue $e) {
+            $this->assertStringContainsString('reason', $e->getMessage());
+        }
+    }
+
+    /**
      * Test that the litcal property must be an array, not an object with litcalItems.
      *
      * This specifically tests the serialization bug where LitCalItemCollection

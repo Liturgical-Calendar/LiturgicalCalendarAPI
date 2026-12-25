@@ -7,7 +7,8 @@
             },
             "metadata": {
                 "action": "makePatron",
-                "since_year": 1970
+                "since_year": 1970,
+                "reason": "Patronal feast of the United States of America, as the calendar's English name for the solemnity states."
             }
         },
         {
@@ -44,7 +45,8 @@
             "metadata": {
                 "action": "setProperty",
                 "property": "grade",
-                "since_year": 1970
+                "since_year": 1970,
+                "reason": "Raised in the United States from an optional memorial of the General Roman Calendar to an obligatory memorial (source not yet traced)."
             }
         },
         {

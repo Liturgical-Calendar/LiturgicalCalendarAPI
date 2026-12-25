@@ -23,7 +23,8 @@
                 "action": "setProperty",
                 "property": "grade",
                 "since_year": 2024,
-                "form_rownum": 1
+                "form_rownum": 1,
+                "reason": "Records Sts Gervase and Protase at the grade of obligatory memorial in the Ambrosian calendar of the diocese of Lugano (source not yet traced)."
             }
         },
         {
@@ -47,7 +48,8 @@
                 "action": "setProperty",
                 "property": "grade",
                 "since_year": 2024,
-                "form_rownum": 3
+                "form_rownum": 3,
+                "reason": "Records St Francis of Assisi at the grade of obligatory memorial in the Ambrosian calendar of the diocese of Lugano (source not yet traced)."
             }
         },
         {

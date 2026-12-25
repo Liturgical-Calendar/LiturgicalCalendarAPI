@@ -110,7 +110,8 @@
             "metadata": {
                 "action": "setProperty",
                 "since_year": 1975,
-                "property": "grade"
+                "property": "grade",
+                "reason": "Raised in Poland from an optional memorial of the General Roman Calendar to a feast (source not yet traced)."
             }
         },
         {
@@ -596,7 +597,8 @@
             "metadata": {
                 "action": "setProperty",
                 "since_year": 2018,
-                "property": "grade"
+                "property": "grade",
+                "reason": "Kept in Poland as a feast, above the obligatory memorial with which the General Roman Calendar inscribed it in 2018 (source not yet traced)."
             }
         },
         {
@@ -721,7 +723,14 @@
                 "action": "setProperty",
                 "since_year": 1972,
                 "until_year": 1996,
-                "property": "grade"
+                "property": "grade",
+                "reason": "Kept in Poland as an obligatory memorial while it was optional in the universal Church, granted by the Congregation on 7 July 1971, until it became obligatory everywhere in 1996.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "1181/71",
+                    "date": "1971-07-07",
+                    "register_id": "N1971-1181-71"
+                }
             }
         },
         {
@@ -958,7 +967,14 @@
             "metadata": {
                 "action": "setProperty",
                 "since_year": 1972,
-                "property": "grade"
+                "property": "grade",
+                "reason": "Kept in Poland as an obligatory memorial, though it is optional in the universal Church, granted by the Congregation on 7 July 1971.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "1181/71",
+                    "date": "1971-07-07",
+                    "register_id": "N1971-1181-71"
+                }
             }
         },
         {
@@ -1224,7 +1240,8 @@
             "metadata": {
                 "action": "setProperty",
                 "since_year": 1975,
-                "property": "grade"
+                "property": "grade",
+                "reason": "Raised in Poland from an optional memorial of the General Roman Calendar to an obligatory memorial (source not yet traced)."
             }
         },
         {
@@ -1265,7 +1282,14 @@
             "metadata": {
                 "action": "setProperty",
                 "since_year": 2020,
-                "property": "grade"
+                "property": "grade",
+                "reason": "Kept in Poland as an obligatory memorial, granted to its national calendar on 18 November 2003, now that the General Roman Calendar has her as an optional memorial (2020).",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "1615/03/L",
+                    "date": "2003-11-18",
+                    "register_id": "N2003-1615-03-L"
+                }
             }
         },
         {
@@ -1375,7 +1399,8 @@
             "metadata": {
                 "action": "setProperty",
                 "since_year": 1975,
-                "property": "grade"
+                "property": "grade",
+                "reason": "Raised in Poland from an optional memorial of the General Roman Calendar to an obligatory memorial (source not yet traced)."
             }
         },
         {
@@ -1399,7 +1424,8 @@
             "metadata": {
                 "action": "setProperty",
                 "since_year": 1975,
-                "property": "grade"
+                "property": "grade",
+                "reason": "Raised in Poland from an optional memorial of the General Roman Calendar to an obligatory memorial (source not yet traced)."
             }
         },
         {
@@ -1440,7 +1466,14 @@
             "metadata": {
                 "action": "setProperty",
                 "since_year": 2014,
-                "property": "grade"
+                "property": "grade",
+                "reason": "Kept in Poland as an obligatory memorial, granted to its national calendar on 11 April 2011, now that the General Roman Calendar has him as an optional memorial (2014).",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "300/11/L",
+                    "date": "2011-04-11",
+                    "register_id": "N2011-300-11-L"
+                }
             }
         },
         {

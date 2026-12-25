@@ -1662,8 +1662,8 @@ final class RegionalDataHandler extends AbstractHandler
     /**
      * Reject a diocesan or wider-region payload whose `litcal` is an empty array (#414).
      *
-     * Runs before schema validation, because {@see validateDataAgainstSchema()} replaces the
-     * validator's detail with a generic message and the client would never learn why. A missing
+     * Runs before schema validation, so that the client gets this plain sentence rather than the
+     * validator's report from {@see validateDataAgainstSchema()}. A missing
      * or wrong-typed `litcal` is left to the schema. National calendars are exempt: they are
      * meaningful with settings alone, and their events may come later (#990).
      *
@@ -1694,8 +1694,11 @@ final class RegionalDataHandler extends AbstractHandler
             return true;
         } catch (InvalidValue | \Exception $e) {
             $litSchema = LitSchema::fromURL($schemaUrl);
+            // The validator's message names the failing field. It also names the schema file it read, so the
+            // folder is stripped: the client has no use for a path on this server.
+            $reason = str_replace(dirname($schemaUrl) . '/', '', $e->getMessage());
             throw new UnprocessableContentException(
-                $litSchema->error(),
+                $litSchema->error() . '. ' . $reason,
                 $e
             );
         }

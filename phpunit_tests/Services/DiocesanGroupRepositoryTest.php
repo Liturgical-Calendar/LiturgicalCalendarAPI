@@ -178,7 +178,7 @@ final class DiocesanGroupRepositoryTest extends TestCase
      */
     public function testTheSchemaRefusesMakePatronInAnAmbrosianDiocese(): void
     {
-        $row    = ['liturgical_event' => ['event_key' => 'StsPeterPaulAp', 'grade' => 6], 'metadata' => ['action' => 'makePatron', 'form_rownum' => 99, 'since_year' => 1970]];
+        $row    = ['liturgical_event' => ['event_key' => 'StsPeterPaulAp', 'grade' => 6], 'metadata' => ['action' => 'makePatron', 'form_rownum' => 99, 'since_year' => 1970, 'reason' => 'Patron of the diocese.']];
         $schema = Schema::import(LitSchema::DIOCESAN->path());
 
         $roman = json_decode((string) file_get_contents($this->memberFile('romamo_it')), true, 512, JSON_THROW_ON_ERROR);

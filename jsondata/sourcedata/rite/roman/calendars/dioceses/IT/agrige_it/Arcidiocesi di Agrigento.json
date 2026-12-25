@@ -51,7 +51,8 @@
             "metadata": {
                 "action": "makePatron",
                 "since_year": 1970,
-                "form_rownum": 2
+                "form_rownum": 2,
+                "reason": "Recorded as a patron of the archdiocese of Agrigento and kept there as a feast (source not yet traced)."
             }
         },
         {
@@ -62,7 +63,8 @@
             "metadata": {
                 "action": "makePatron",
                 "since_year": 1970,
-                "form_rownum": 5
+                "form_rownum": 5,
+                "reason": "Recorded as a patron of the archdiocese of Agrigento and kept there as a feast (source not yet traced)."
             }
         },
         {
@@ -73,7 +75,8 @@
             "metadata": {
                 "action": "makePatron",
                 "since_year": 1970,
-                "form_rownum": 0
+                "form_rownum": 0,
+                "reason": "Recorded as a patron of the archdiocese of Agrigento, at the obligatory memorial he already has in the General Roman Calendar (source not yet traced)."
             }
         },
         {
