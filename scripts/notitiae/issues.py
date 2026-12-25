@@ -156,7 +156,8 @@ def compact_checkbox_line(e: dict) -> str:
     if len(summary) > 100:
         summary = summary[:100] + "…"
     page = s["pdf_pages"][0]
-    return f"- [{box}] `{e['id']}` {e['date'] or '????-??-??'} · {e['protocol'] or 'no protocol'} · {summary} · [p. {page}]({s['url']}#page={page})"
+    label = " · not applicable" if e["api"]["status"] == "not_applicable" else ""
+    return f"- [{box}] `{e['id']}` {e['date'] or '????-??-??'} · {e['protocol'] or 'no protocol'} · {summary} · [p. {page}]({s['url']}#page={page}){label}"
 
 
 def _grouped(entries: list[dict], group_fn) -> list[tuple[tuple[str, str], list[dict]]]:

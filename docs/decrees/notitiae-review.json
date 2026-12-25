@@ -1,615 +1,744 @@
 {
   "N1965-006-p15-1": {
+    "act": "Eadem insuper Sacra Rituum Congregatio, firmo manente S. Benedicti Abbatis",
     "status": "not_applicable",
     "note": "a 1965 grant of a votive Mass under the 1960 rubrics, replaced by the 1969 calendar before the API's first year, 1970"
   },
   "N1965-NR-50-965": {
+    "act": "... velit in relativo Rescripto mentionem facere de adhibendis, talibus in",
     "status": "applied",
     "applied_in": "src/Handlers/CalendarHandler.php",
     "note": "the vigil Mass of a Sunday or solemnity uses the texts of the following day"
   },
   "N1966-018-p32-1": {
+    "act": "Sanctissimus porro Dominus noster Paulus Papa VI, referente infrascripto S. R.",
     "status": "not_applicable",
     "note": "a ruling for 1967, before the API's first year, 1970"
   },
   "N1967-036-p27-1": {
+    "act": "Cum Dominica IV Adventus, hoc anno 1967, incidat in Vigiliam Nativitatis D. N.",
     "status": "not_applicable",
     "note": "a ruling for 1967, before the API's first year, 1970"
   },
   "N1968-042-p17-1": {
+    "act": "haec Sacra Congregatio Rituum declarat, in locis ubi supradicta festa iam non",
     "status": "not_applicable",
     "note": "a ruling for 1969, before the API's first year, 1970"
   },
   "N1969-046-p45-1": {
+    "act": "Huiusmodi ergo causis diligentissime coram Domino perpensis, novum Calendarium",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_1970/propriumdesanctis_1970.json",
     "note": "from 1970, with the Proper of Time and the engine"
   },
   "N1969-047-p89-1": {
+    "act": "In volumine Calendarium Romanum (Typis Polyglottis Vaticanis 1969), quaedam",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_1970/i18n/la.json",
     "note": "the names of St Paul Miki and St Jerome Emiliani; the other corrections concern the commentary"
   },
   "N1969-048-p78-1": {
+    "act": "16. Utrum anniversarium Dedicationis ecclesiae et sollemnitas patroni aut",
     "status": "not_applicable",
     "note": "unofficial answers on a church's own dedication and title, and on the Office; they set no celebration of the calendar"
   },
   "N1969-532-69": {
+    "act": "Interim, pro anno 1970 et donec editio typica librorum liturgicorum completa",
     "status": "not_applicable",
     "note": "an interim instruction on adapting particular calendars for 1970; it sets no celebration of its own"
   },
   "N1969-R-21-969": {
+    "act": "Anni liturgici ordinatione atque generali Calendario Romano a Summo Pontifice",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_1970/propriumdesanctis_1970.json",
     "note": "from 1970, with the Proper of Time and the engine"
   },
   "N1970-054-p48-1": {
+    "act": "II. CALENDARIUM ROMANUM GENERALE Nulla immutatio sed tantummodo addita sunt",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdetempore/i18n/la.json",
     "note": "the name of Corpus Christi"
   },
   "N1970-054-p48-2": {
+    "act": "et levis translatio facta est in festis S. Caietani et S. Dominici, conventione",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_1970/propriumdesanctis_1970.json",
     "note": "St Cajetan on 7 August, St Dominic on 8 August"
   },
   "N1970-054-p49-1": {
+    "act": "Cum autem praevideatur fore impossibile ut intra finem huius anni editiones",
     "status": "not_applicable",
     "note": "keeps the interim particular calendars in use during 1971; it sets no celebration of its own"
   },
   "N1970-058-p10-1": {
+    "act": "INSTRUCTIO DE CALENDARIIS PARTICULARIBUS ATQUE OFFICIORUM ET MISSARUM PROPRIIS",
     "status": "not_applicable",
     "note": "an instruction on how to draw up or revise particular calendars; it sets no celebration of its own"
   },
   "N1970-3106-70": {
+    "act": "Gallia, 29 sept. 1970 (Prot. n. 3106/70): confirmatur « ad interim »",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/FR/FR.json",
     "note": "the proper calendar of France from 1971"
   },
   "N1971-1181-71": {
+    "act": "Polonia, 7 iulii 1971 (Prot. n. 1181/71): conceditur ut celebratio Immaculati",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "from 1972; the Immaculate Heart until 1996, when it became an obligatory memorial everywhere"
   },
   "N1971-944-71": {
+    "act": "Polonia, 25 nov. 1971 (Prot. n. 944/71): conceditur ut celebratio S. Vojtechi",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "solemnities from 1972"
   },
   "N1972-071-p45-1": {
+    "act": "Celebratio anniversaria Dedicationis ecclesiae cathedralis peragenda est, gradu",
     "status": "not_applicable",
     "note": "norms for keeping the anniversary of a dedication in a diocese; it sets no celebration of its own"
   },
   "N1972-928-72": {
+    "act": "Roma, 28 oct. 1972 (Prot. n. 928/72): confirmatur Calendarium proprium.",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/IT/romamo_it/Diocesi di Roma.json",
     "note": "the proper calendar of Rome from 1973"
   },
   "N1973-082-p37-1": {
+    "act": "Utrum religiosi, qui calendarium proprium habent, Missam et Liturgiam Horarum",
     "status": "not_applicable",
     "note": "concerns which calendar religious follow; the API publishes no calendars of religious institutes"
   },
   "N1973-082-p38-1": {
+    "act": "An celebrandum sit in tota dioecesi anniversarium dedicationis Ecclesiae",
     "status": "not_applicable",
     "note": "concerns where a concathedral's dedication is kept; it sets no celebration of its own"
   },
   "N1974-089-p46-1": {
+    "act": "DE CALENDARIO LITURGICO ANNI 1975. 1. Quando celebranda erit sollemnitas",
     "status": "applied",
     "applied_in": "src/Handlers/CalendarHandler.php",
     "note": "1975: Annunciation on 7 April, All Souls, Holy Cross and Lateran on their Sundays"
   },
   "N1974-091-p13-1": {
+    "act": "Calendaria et Propria Missarum atque Officiorum, ad normam n. 4 praedictae",
     "status": "not_applicable",
     "note": "an instruction on how to draw up or revise particular calendars; it sets no celebration of its own"
   },
   "N1974-2141-74": {
+    "act": "Polonia, 16 oct. 1974 (Prot. n. 2141/74).",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "the revised calendar of Poland from 1975"
   },
   "N1975-102-p35-1": {
+    "act": "Utrum anniversarium Dedicationis ecclesiae cathedralis celebrari possit in",
     "status": "applied",
     "applied_in": "src/Handlers/CalendarHandler.php",
     "note": "a cathedral dedication gives way to a Sunday in Ordinary Time, e.g. Charlottetown, 26 June 2022"
   },
   "N1975-111-112-p67-1": {
+    "act": "Da varie parti si domanda quale Messa debba essere celebrata la sera del 1º",
     "status": "applied",
     "applied_in": "src/Handlers/CalendarHandler.php",
     "note": "1975: no vigil Mass for 2 November"
   },
   "N1975-1970-74-2": {
+    "act": "p. 544 « S. Catharinae Senensis, virginis et Ecclesiae doctoris ». Ita pro S.",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#StCatherineSiena_Doctor",
     "note": "from 1971; also StTeresaJesus_Doctor"
   },
   "N1977-CD-1400-77": {
+    "act": "In locis ubi sollemnitas Epiphaniae in dominicam est transferenda et haec die 7",
     "status": "applied",
     "applied_in": "src/Handlers/CalendarHandler.php",
     "note": "the engine applies it in every year, also before 1977"
   },
   "N1978-CD-939-78": {
+    "act": "Hollandiae dioeceses, 13 sept. 1978 (Prot. CD 939/78): conceditur ut",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_1970/propriumdesanctis_1970.json",
     "note": "the Netherlands keeps 1 and 2 November from the General Roman Calendar"
   },
   "N1979-CD-1051-79": {
+    "act": "Poloniae dioeceses, 26 octobris 1979 (Prot. CD 1051/79): conceditur ut",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "17 July from 1980; from 2000 on 8 June"
   },
   "N1979-CD-464-79": {
+    "act": "Ruraemundensis, 18 aprilis 1979 (Prot. CD 464/79): conceditur ut celebratio",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/NL/roermo_nl/Roermond.json",
     "note": "memorial on 15 January from 1979; as a saint from 2004"
   },
   "N1980-163-p56-1": {
+    "act": "Il est exact que, selon la Tabula dierum liturgicorum citée ci-dessus, le",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/wider_regions/europe/europe.json",
     "note": "feast on 11 July throughout Europe"
   },
   "N1980-175-p7-1": {
+    "act": "Itaque certa scientia ac matura deliberatione Nostra deque apostolicae",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/wider_regions/europe/europe.json",
     "note": "from 1980"
   },
   "N1981-CD-199-81": {
+    "act": "1. Celebratio Ss. Cyrilli, monachi, et Methodii, episcopi, a vertente anno",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/wider_regions/europe/europe.json",
     "note": "feast on 14 February; the data start in 1980, the letter says from 1981"
   },
   "N1982-197-p71-1": {
+    "act": "Acting on a number of requests sent to the Committee, the members decided to",
     "status": "not_applicable",
     "note": "a recommendation of the US bishops' liturgy committee, not an act; the decree that followed is Prot. CD 1208/82"
   },
   "N1982-CD-908-82": {
+    "act": "Buscoducensis, 25 octobris 1982 (Prot. CD 908/82): conceditur ut celebratio",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/NL/sherto_nl/’s-Hertogenbosch.json",
     "note": "memorial on 14 January; the calendar carries it from 1979"
   },
   "N1983-CD-1589-83": {
+    "act": "Poloniae dioeceses, 17 octobris 1983 (Prot. CD 1589/83): conceditur ut in",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "from 1984"
   },
   "N1983-CD-696-83": {
+    "act": "Consilium Episcoporum Americae Latinae (C.E.L.A.M.), 10 maii 1983 (Prot. CD",
     "status": "not_applicable",
     "note": "names a patron of the bishops of Latin America, a body of persons; it sets no celebration, date or grade"
   },
   "N1984-CD-600-84": {
+    "act": "Prot. CD 600/84. Romae, die 17 februarii 1984. … certiorem Te reddo Secretariam",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_1970/i18n/la.json",
     "note": "the name is used from 1970"
   },
   "N1985-225-p36-1": {
+    "act": "Publici iuris hic facimus novum textum, lingua latina exaratum, Missae",
     "status": "not_applicable",
     "note": "publishes a Mass text; the feast's grade comes from the letter of 18 January 1981 (Prot. CD 199/81)"
   },
   "N1986-245-p58-1": {
+    "act": "Secondo quanto stabilito nel Decreto della Congregazione per i Vescovi, i",
     "status": "not_applicable",
     "note": "general norms for the calendars of Italian dioceses united in 1986; they set no particular celebration"
   },
   "N1987-251-p67-1": {
+    "act": "Anno 1989 habebitur occurrentia sollemnitatis S. Ioseph (die 19 martii) cum",
     "status": "applied",
     "applied_in": "src/Handlers/CalendarHandler.php",
     "note": "18 March 1989"
   },
   "N1987-251-p67-2": {
+    "act": "Sollemnitas Annuntiationis Domini celebranda erit die 3 aprilis, feria II post",
     "status": "applied",
     "applied_in": "src/Handlers/CalendarHandler.php",
     "note": "3 April 1989 and every later year"
   },
   "N1987-662-87": {
+    "act": "Canadiae dioeceses, 25 aprilis 1987 (Prot. 662/87): conceditur ut in",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/CA/CA.json",
     "note": "memorial on 12 January; the data give it from 1983"
   },
   "N1988-1280-88": {
+    "act": "Poloniae dioeceses, 28 decembris 1988 (Prot. 1280/88): conceditur ut in",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "from 1989"
   },
   "N1988-998-88": {
+    "act": "Roterodamensis, 19 augusti 1988 (Prot. 998/88): conceditur ut celebratio Beati",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/NL/rotter_nl/Rotterdam.json",
     "note": "optional memorial on 17 August; the calendar carries it from 1979; the Noordwijk memorial is not shown"
   },
   "N1989-275-p17-1": {
+    "act": "Cependant, pour permettre une célébration complète de la solennité de Saint",
     "status": "applied",
     "applied_in": "src/Handlers/CalendarHandler.php",
     "note": "the following Monday"
   },
   "N1989-355-89": {
+    "act": "Poloniae dioeceses, 16 martii 1989 (Prot. 355/89): conceditur ut celebratio",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "from 1989"
   },
   "N1990-CD-212-90": {
+    "act": "Polonia: 25 novembris, Beatae Mariae a Domino Iesu Bono Pastore (Franciscae",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "memorial 1990-2003; optional memorial from 2004"
   },
   "N1990-CD-500-89": {
+    "act": "« Propter suum peculiare momentum, dominica suam cedit celebrationem solummodo",
     "status": "applied",
     "applied_in": "src/Handlers/CalendarHandler.php",
     "note": "the engine applies it in every year, also before 1990"
   },
   "N1990-CD-879-90": {
+    "act": "Canada: 16 octobris, Sanctae Mariae Margaritae d'Youville, memoria (29 dec.",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/CA/CA.json",
     "note": "from 1991"
   },
   "N1992-CD-5-92": {
+    "act": "Polonia: conceditur ut in Calendarium proprium dioecesium Poloniae",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "national optional memorials from 1992-1993; the diocesan memorials are not in the API"
   },
   "N1995-2295-93-L": {
+    "act": "Polonia: [...] Insuper conceditur ut in Calendarium proprium celebrationes quae",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "from 1995"
   },
   "N1996-2376-95-L": {
+    "act": "Qua de re praedicta celebratio in Calendario Romano generali die iam statuto",
     "status": "applied",
     "applied_in": "src/Handlers/CalendarHandler.php",
     "note": "obligatory memorial from 1996"
   },
   "N1997-127-97-L": {
+    "act": "Polonia: 23 ianuarii, Beatorum Vincentii Lewoniuk et sociorum, martyrum,",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "from 1998"
   },
   "N1997-372-374-p14-1": {
+    "act": "NOTIFICAZIONE SU ALCUNI ASPETTI DEI CALENDARI E DEI TESTI LITURGICI PROPRI 12.",
     "status": "not_applicable",
     "note": "an instruction on how to draw up or revise particular calendars; it sets no celebration of its own"
   },
   "N1997-375-377-p4-1": {
+    "act": "PROCLAMATIO DOCTORIS ECCLESIAE Die 19 octobris, in area quae respicit Basilicam",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#StThereseChildJesus_Doctor",
     "note": "from 1998"
   },
   "N1998-2515-98-L": {
+    "act": "1. Cum liturgicus Beatorum cultus tantum in locis et modis finitis conceditur,",
     "status": "not_applicable",
     "note": "concerns the dedication of churches to Blesseds; it sets no celebration"
   },
   "N1998-2671-98-L": {
+    "act": "In casu quo praedicta memoria, cuius dies celebrationis mobilis est ac",
     "status": "applied",
     "applied_in": "src/Handlers/CalendarHandler.php",
     "note": "from 1996; e.g. 28 June 2003"
   },
   "N1999-1044-97-L": {
+    "act": "Polonia: 3 octobris, Sancti Ioannis de Dukla, presbyteri, memoria (16 feb.",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "3 October up to 1999; from 2000 on 8 July"
   },
   "N1999-1172-99-L": {
+    "act": "6. Celebratio cuiuslibet Beati in Calendario particulari dioecesis vel familiae",
     "status": "not_applicable",
     "note": "an instruction on how to draw up or revise particular calendars; it sets no celebration of its own"
   },
   "N1999-1201-99-L": {
+    "act": "Polonia: liturgicae celebrationes conceduntur in honorem Beatorum martyrum",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "from 2000, on 12 June (Prot. 2674/99/L)"
   },
   "N1999-2350-99-L": {
+    "act": "1. A vertente anno 2000 celebrationes – S. Birgittae, religiosae, die 23 iulii;",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/wider_regions/europe/europe.json",
     "note": "feasts; the data start in 1999, the letter says from 2000"
   },
   "N1999-2674-99-L": {
+    "act": "Polonia: 12 iunii, Beatorum martyrum Iuliani, episcopi, eiusque sociorum,",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "from 2000"
   },
   "N1999-284-98-L": {
+    "act": "Polonia: Calendarium proprium (29 iul. 1999, Prot. 284/98/L).",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "the revised calendar of Poland from 2000"
   },
   "N1999-329-99-L": {
+    "act": "9. Patronus eligendus est a clero et a fidelibus, quae electio approbanda est a",
     "status": "not_applicable",
     "note": "concerns the titles of churches and the choice of patrons; it sets no celebration"
   },
   "N1999-398-399-p3-1": {
+    "act": "Omnibus itaque mature ponderatis rationibus, Nostra utentes Apostolica",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/wider_regions/europe/europe.json",
     "note": "from 1999"
   },
   "N2000-1002-98-L": {
+    "act": "Polonia: 22 ianuarii, Sancti Vincentii Pallotti, presbyteri, memoria ad libitum",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "from 2001"
   },
   "N2000-143-00-L": {
+    "act": "Aliæ formulæ adduntur pro celebrationibus in Calendarium Romanum Generalem",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_2002/propriumdesanctis_2002.json",
     "note": "the API uses the third edition from 2002"
   },
   "N2000-2835-99-L": {
+    "act": "Polonia: 7 augusti, Beati Edmundi Bojanowski, memoria ad libitum (7 ian. 2000,",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "2000-2016"
   },
   "N2000-410-411-p9-1": {
+    "act": "Similes difficultates reperiuntur etiam quando desideratur unire in unam",
     "status": "not_applicable",
     "note": "concerns the choice of the day for dedicating a church; it sets no celebration"
   },
   "N2001-2492-01-L": {
+    "act": "Cum gradu memoriae ad libitum erunt ideo peragenda: die 3 ianuarii, Ss. Nominis",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_2002/propriumdesanctis_2002.json",
     "note": "from 2002"
   },
   "N2001-2492-01-L-2": {
+    "act": "Ob concursum insuper cum Festo Beatae Mariae Virginis de Guadalupe, Patronae",
     "status": "applied",
     "applied_in": "src/Handlers/CalendarHandler.php",
     "note": "12 August from 2002"
   },
   "N2001-423-p13-1": {
+    "act": "Successivamente, nel corso dei lavori preparativi del nuovo Missale Romanum,",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_2002/propriumdesanctis_2002.json",
     "note": "the eleven additions, from 2002"
   },
   "N2001-551-00-L": {
+    "act": "Prot. N. 551/00/L DECRETUM [...] Proinde hanc editionem Martyrologii Romani",
     "status": "not_applicable",
     "note": "concerns the Martyrology, which the API does not publish"
   },
   "N2002-1119-02-L": {
+    "act": "Polonia: 30 maii, Sanctae Zdislavae de Lambert memoria ad libitum (24 oct.",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "from 2003"
   },
   "N2002-1173-02-L": {
+    "act": "– conceditur ut celebrationes Sancti Apollinaris, episcopi et martyris, a die",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "from 2003"
   },
   "N2002-450-02-L": {
+    "act": "Sanctus Andreas Bobola, presbyter et martyr: Patronus secundarius Poloniae,",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "feast from 2002"
   },
   "N2002-795-02-L": {
+    "act": "– 4 septembris, Beatarum Mariae Stellae et sociarum, virginum et martyrum,",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "from 2002"
   },
   "N2003-1615-03-L": {
+    "act": "Polonia: 5 octobris, Sanctae Faustinae Kowalska, virginis, memoria; – 25",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "from 2004"
   },
   "N2003-1784-01-L": {
+    "act": "Polonia: conceditur ut celebratio Sollemnitatis Ascensionis Domini assignetur",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "settings_history: Ascension on Sunday from 2004"
   },
   "N2003-1784-01-L-2": {
+    "act": "et celebrationes Sollemnitatum Sancti Ioseph, Sponsi B. Mariae Virginis (19",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "settings_history: not of obligation from 2004"
   },
   "N2004-1140-04-L": {
+    "act": "Prot. N. 1140/04/L DECRETUM […] Proinde Congregatio de Cultu Divino et",
     "status": "not_applicable",
     "note": "concerns the Martyrology, which the API does not publish"
   },
   "N2005-2025-03-L": {
+    "act": "‘s-Hertogenbosch, Paesi Bassi: 7 iulii, Beatae Mariae Virginis sub titulo «",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/NL/sherto_nl/’s-Hertogenbosch.json",
     "note": "memorial on 7 July; the feast in the cathedral and city is not shown"
   },
   "N2005-213-05-L": {
+    "act": "12 octobris, Beati Ioannis Beyzym, presbyteri, memoria ad libitum (28 feb.",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "from 2005"
   },
   "N2005-68-05-L": {
+    "act": "Polonia: Conceditur ut celebratio Sancti Iosephi Sebastiani Pelczar, episcopi,",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "memorial from 2006"
   },
   "N2006-475-476-p34-1": {
+    "act": "Pertanto, è stabilito che nell'anno 2008 la solennità di San Giuseppe sarà",
     "status": "applied",
     "applied_in": "src/Handlers/CalendarHandler.php",
     "note": "15 and 31 March 2008"
   },
   "N2006-483-484-p108-1": {
+    "act": "NOTIFICAZIONE L'INSERIMENTO DI SANTI NEL CALENDARIO ROMANO GENERALE 1. Compete",
     "status": "not_applicable",
     "note": "criteria for inserting saints into the General Calendar; it sets no celebration"
   },
   "N2008-15-08-L": {
+    "act": "Poloniae: [...] 26 iunii, Sancti Sigismundi Gorazdowski, presbyteri, memoria ad",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "from 2008"
   },
   "N2008-16-08-L": {
+    "act": "Poloniae: 23 octobris, Sancti Iosephi Bilczewski, episcopi, memoria ad libitum",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "from 2008"
   },
   "N2008-268-08-L": {
+    "act": "Prot. N. 268/08/L — DECRETUM quo facultas peculiaris de celebratione",
     "status": "applied",
     "applied_in": "src/Handlers/CalendarHandler.php",
     "note": "25 January 2009 only"
   },
   "N2008-503-504-p51-1": {
+    "act": "Calendarium Romanum Generale — p. 113: Ad diem 23: additur: « S. Pii de",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_2008/propriumdesanctis_2008.json",
     "note": "from 2008"
   },
   "N2008-503-504-p51-2": {
+    "act": "Calendarium Romanum Generale — p. 112: Ad diem 29: tollitur « martyris ».",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_1970/i18n/la.json",
     "note": "the API never carries 'martyris'"
   },
   "N2008-503-504-p51-3": {
+    "act": "Calendarium Romanum Generale — p. 116: Ad diem 9: additur: « S. Ioannis Didaci",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_2008/propriumdesanctis_2008.json",
     "note": "from 2008"
   },
   "N2008-503-504-p51-4": {
+    "act": "Calendarium Romanum Generale — p. 116: Ad diem 12: additur: « B. Mariae",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_2008/propriumdesanctis_2008.json",
     "note": "from 2008"
   },
   "N2008-515-516-p51-1": {
+    "act": "Calendarium Romanum Generale / p. 112: Ad diem 29: tollitur « martyris ».",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_1970/i18n/la.json",
     "note": "the API never carries 'martyris'"
   },
   "N2008-515-516-p51-2": {
+    "act": "p. 113: Ad diem 23: additur: « S. Pii de Pietrelcina, presbyteri – Memoria ».",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_2008/propriumdesanctis_2008.json",
     "note": "from 2008"
   },
   "N2008-515-516-p51-3": {
+    "act": "p. 116: Ad diem 9: additur: « S. Ioannis Didaci Cuauhtlatoatzin ».",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_2008/propriumdesanctis_2008.json",
     "note": "from 2008"
   },
   "N2008-515-516-p51-4": {
+    "act": "p. 116: Ad diem12: additur: « B. Mariae Virginis de Guadalupe ».",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/missals/propriumdesanctis_2008/propriumdesanctis_2008.json",
     "note": "from 2008"
   },
   "N2009-513-514-p54-1": {
+    "act": "An liceat duos vel plures Sanctos in Patronos caelestes constituere vel alium,",
     "status": "not_applicable",
     "note": "a reply on how patrons are chosen; it sets no celebration of its own"
   },
   "N2010-795-10-L": {
+    "act": "Poloniae: 17 septembris, Sancti Sigismundi Felicis Feli ski, episcopi, memoria",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "from 2011"
   },
   "N2011-119-11-L-2": {
+    "act": "Disponitur, insuper, ut celebratio Beati Ioannis Pauli II, papae, in Calendario",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "memorial from 2011"
   },
   "N2011-300-11-L": {
+    "act": "Poloniae: 22 octobris, Beati Ioannis Pauli II, papae, memoria (11 apr. 2011;",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "memorial from 2011"
   },
   "N2012-1040-11-L": {
+    "act": "Haec porro Congregatio de Cultu Divino et Disciplina Sacramentorum, vigore",
     "status": "not_applicable",
     "note": "approves the Latin texts and the Martyrology entry of the feast; outside the calendar"
   },
   "N2012-452-12-L": {
+    "act": "mi è gradito comunicarLe che in data 14 giugno 2012 il Signor Cardinale",
     "status": "applied",
     "applied_in": "src/Handlers/CalendarHandler.php",
     "note": "from 2012, in the national calendars that took it up (PL, NL)"
   },
   "N2012-549-550-p80-1": {
+    "act": "Cum anno 2013, die 25 martii incidat feria II Hebdomadae Sanctae, iuxta Tabulam",
     "status": "applied",
     "applied_in": "src/Handlers/CalendarHandler.php",
     "note": "8 April 2013"
   },
   "N2012-549-550-p80-2": {
+    "act": "Cum anno 2013, die 8 decembris incidat Dominica II Adventus, iuxta Tabulam",
     "status": "applied",
     "applied_in": "src/Handlers/CalendarHandler.php",
     "note": "9 December 2013"
   },
   "N2013-45-13-L": {
+    "act": "Poloniae: Feria V post Pentecosten, Domini Nostri Iesu Christi, Summi et",
     "status": "applied",
     "applied_in": "src/Handlers/CalendarHandler.php",
     "note": "Thursday after Pentecost, enabled by eternal_high_priest in PL.json; the engine gives it from 2012"
   },
   "N2014-309-14": {
+    "act": "Summus Pontifex Franciscus, communia populi Dei excipiens vota, mandavit, ut",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#StJohnXXIII_Create",
     "note": "with StJohnPaulII_Create, from 2014"
   },
   "N2014-368-14": {
+    "act": "Poloniae: Concessio translationis, anno 2015, sollemnitatis Beatae Mariae",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "2 May 2015; the extra Mass on 3 May is not shown"
   },
   "N2015-153-15": {
+    "act": "Sanctus Ioseph, sponsus Beatae Mariae Virginis: Patronus caelestis nationis",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/HR/HR.json"
   },
   "N2016-257-16": {
+    "act": "Ideo Summus Pontifex Franciscus statuit celebrationem Sanctae Mariae Magdalenae",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#StMaryMagdalene_Upgrade",
     "note": "feast from 2016"
   },
   "N2016-32-16": {
+    "act": "Canadiae: variationes quaedam in Calendario proprio (27 ian. 2016; Prot. 32/16).",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/CA/CA.json",
     "note": "the revised calendar of Canada from 2016"
   },
   "N2016-531-16": {
+    "act": "Italiae: 6 decembris, sancti Nicolai, episcopi, memoria (4 nov. 2016; Prot.",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/IT/IT.json",
     "note": "from 2017"
   },
   "N2016-717-15": {
+    "act": "Prot. N. 717/15 NOTIFICATIO DE CULTUS CONCESSIONE QUANDO INSIGNES BEATORUM",
     "status": "not_applicable",
     "note": "concerns temporary cult while relics of a Blessed travel; it sets no celebration of the calendar"
   },
   "N2017-201-17": {
+    "act": "Le Norme generali per l’Anno liturgico e il Calendario stabiliscono che le",
     "status": "not_applicable",
     "note": "a reply on popular festivals and processions; it sets no celebration"
   },
   "N2017-510-16": {
+    "act": "Poloniae: variationes in Calendario dioecesium Poloniae (14 mar. 2017; Prot.",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "the revised calendar of Poland from 2017"
   },
   "N2018-10-18": {
+    "act": "Summus autem Pontifex Franciscus, cum perpendisset quantum hæc fovenda devotio",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#MaryMotherChurch_Create",
     "note": "from 2018"
   },
   "N2018-138-18": {
+    "act": "Cum autem memoria B.M.V. Ecclesiæ Matris sit Pentecoste coniuncta, sicut",
     "status": "applied",
     "applied_in": "src/Handlers/CalendarHandler.php",
     "note": "the memorial prevails over another memorial, e.g. St Justin on 1 June 2020"
   },
   "N2019-211-19": {
+    "act": "Poloniae: Concessio ut sollemnitas Beatae Mariae Virginis, Reginae Poloniae, ex",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "2 May 2020"
   },
   "N2019-25-19": {
+    "act": "Ruremundensis, Nederlandiae: 8 maii, beatae Clarae a Paupere Infante Iesu,",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/NL/roermo_nl/Roermond.json",
     "note": "from 2020"
   },
   "N2019-29-19": {
+    "act": "Summus Pontifex FRANCISCUS, postulationes et desideria populi Dei annuens,",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#StPaulVI_Create",
     "note": "from 2019"
   },
   "N2019-404-19": {
+    "act": "Summus Pontifex FRANCISCUS decrevit memoriam ad libitum Beatæ Mariæ Virginis de",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#OurLadyOfLoreto_Create",
     "note": "from 2019"
   },
   "N2020-116-20": {
+    "act": "Groningensis-Leovardiensis, Nederlandia: translatio festi dedicationis",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/NL/grolee_nl/Groningen–Leeuwarden.json",
     "note": "feast on 25 May from 2020, 19 September before"
   },
   "N2020-118-20": {
+    "act": "Poloniae: translatio memoriae ad libitum sancti Pauli VI, papae, iam inscriptae",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "from 2020"
   },
   "N2020-229-20": {
+    "act": "decrevit, ut nomen sanctæ Mariæ Faustinæ (Helenæ) Kowalska, virginis, in",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#StFaustinaKowalska_Create",
     "note": "from 2020"
   },
   "N2021-394-21": {
+    "act": "51. Celebrationes propriae in Calendarium Romanum generale congruenter",
     "status": "not_applicable",
     "note": "a procedural norm on the approval of particular calendars; it sets no celebration"
   },
   "N2021-40-21": {
+    "act": "Summus Pontifex FRANCISCUS in Calendarium Romanum generale inseri decrevit",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json#StGregoryNarek_Create",
     "note": "with StJohnAvila_Create and StHildegardBingen_Create, from 2021"
   },
   "N2021-619-21": {
+    "act": "Poloniae: 28 maii, beati Stephani Wyszyński, episcopi, in Calendario proprio,",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "from 2022"

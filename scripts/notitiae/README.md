@@ -81,8 +81,11 @@ Three things a future merge must repeat or keep in mind:
   calendar, run `python3 -m notitiae.merge` and then `python3 -m notitiae.issues`, or the new calendar's
   entries stay in the not-implemented epic.
 - **Review decisions are an input too.** `docs/decrees/notitiae-review.json` maps an act id to its decision:
-  `{"status": "applied", "applied_in": "<path>", "note": "…"}` or `{"status": "not_applicable", "note": "<reason>"}`.
+  `{"act": "<opening words>", "status": "applied", "applied_in": "<path>", "note": "…"}` or
+  `{"act": "<opening words>", "status": "not_applicable", "note": "<reason>"}`. `act` quotes the opening words of the
+  act's excerpt, and the merge stops if the register's entry under that id no longer begins with them: an id given by
+  position on a page can pass to another act after a re-import, and its decision must not pass with it.
   `merge.py` applies it after folding, refuses an id the register does not hold, and requires `applied_in` for
-  `applied` and `note` for `not_applicable`. It is the only source of a status: an act with no decision is `recorded`. The file must exist; write `{}`
-  to it to reset every decision.
+  `applied` and `note` for `not_applicable`. It is the only source of a status: an act with no decision is `recorded`. The file must exist and hold an object; write
+  `{}` to it to reset every decision.
   Change a decision there, never in the register, then run the merge.

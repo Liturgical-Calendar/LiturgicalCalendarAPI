@@ -62,6 +62,15 @@ class RenderTest(unittest.TestCase):
         self.assertTrue(row.startswith("- [x] `N1966-1-66`"))
         self.assertIn(" — not applicable: before 1970", row)
 
+    def test_the_compact_checklist_labels_a_not_applicable_act(self):
+        from notitiae.issues import compact_checkbox_line
+        e = entry("N1966-1-66", "SCR 1/66", "1966-05-13")
+        e["api"].update(calendar_implemented=True, status="not_applicable", note="before 1970")
+        self.assertTrue(compact_checkbox_line(e).endswith(" · not applicable"))
+        e["api"].update(status="applied", applied_in="a.json")
+        e["api"].pop("note")
+        self.assertNotIn("not applicable", compact_checkbox_line(e))
+
     def test_implemented_table_counts(self):
         a = entry("N1976-1-76", "CD 1/76", "1976-01-01", level="general", nation=None)
         a["api"].update(calendar_implemented=True, status="applied")
