@@ -10,10 +10,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-25 11:32+0000\n"
-"PO-Revision-Date: 2026-12-23 01:12+0000\n"
-"Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
+"PO-Revision-Date: 2026-12-26 00:51+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: French <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/fr/>\n"
 "Language: fr\n"
@@ -1599,8 +1599,9 @@ msgid ""
 "The %1$s '%2$s' has been moved from %3$s to %4$s since the year %5$d in the "
 "national calendar '%6$s' as per %8$s, applicable to the year %7$d."
 msgstr ""
-"Le %1$s '%2$s' a été déplacé de %3$s à %4$s depuis l'année %5$d dans le "
-"calendrier national '%6$s', applicable à l'année %7$d."
+"Lévénement \"%1$s\" \"%2$s\" a été transféré de %3$s à %4$s depuis l'année "
+"%5$d dans le calendrier national \"%6$s\" conformément à %8$s, applicable à "
+"l'année %7$d."
 
 #. translators:
 #.  1. Name of the liturgical event
@@ -1657,10 +1658,10 @@ msgid ""
 "the year %5$d since the new date %2$s seems to be a Sunday or a liturgical "
 "event of greater rank."
 msgstr ""
-"L'événement liturgique '%1$s' a été déplacé à %2$s depuis l'année %3$d dans "
-"le calendrier national '%4$s', mais cela n'a pas pu avoir lieu en l'année "
-"%5$d car la nouvelle date %2$s semble être un dimanche ou un événement "
-"liturgique de rang supérieur."
+"L'événement liturgique \"%1$s\" a été transféré vers %2$s depuis l'année "
+"%3$d dans le calendrier national \"%4$s\" conformément à %6$s, mais cela n'a "
+"pas pu avoir lieu l'année %5$d puisque la nouvelle date \"%2$s\" semble être "
+"un dimanche ou un événement liturgique d'un rang plus élevé."
 
 #. translators: 1. Country name, 2. List of missals
 #: src/Handlers/CalendarHandler.php:6031
@@ -1757,8 +1758,8 @@ msgid ""
 "The %1$s '%2$s' is transferred from %5$s to %6$s as per %7$s, to make room "
 "for '%3$s': applicable to the year %4$d."
 msgstr ""
-"La célébration '%2$s' (%1$s) est transférée du %5$s au %6$s selon le %7$s, "
-"pour laisser place à '%3$s' : applicable à l'année %4$d."
+"L'événement \"%1$s\" \"%2$s\" est transféré de %5$s à %6$s conformément à "
+"%7$s, afin de faire de la place pour \"%3$s\" : applicable à l'année %4$d."
 
 #. translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. Old date, 4. New date, 5. Roman Missal edition, 6. New liturgical event name, 7. Superseding liturgical event grade, 8. Superseding liturgical event name, 9: Requested calendar year
 #: src/Handlers/CalendarHandler.php:6557
@@ -1780,9 +1781,9 @@ msgid ""
 "to make room for '%6$s', however it is suppressed by the %7$s '%8$s' in the "
 "year %9$d."
 msgstr ""
-"La célébration '%2$s' (%1$s) aurait été transférée du %3$s au %4$s selon le "
-"%5$s, pour laisser place à '%6$s' ; elle est cependant supprimée par '%8$s' "
-"(%7$s) en l'année %9$d."
+"L'événement \"%1$s\" \"%2$s\" aurait été transféré de %3$s à %4$s "
+"conformément à %5$s, afin de faire de la place pour \"%6$s\" ; toutefois, il "
+"est empêché par \"%7$s\" \"%8$s\" au cours de l'année %9$d."
 
 #. translators: 1. Name of the mobile liturgical event being created, 2. Name of the liturgical event that it is relative to
 #: src/Handlers/CalendarHandler.php:6748
@@ -2114,24 +2115,27 @@ msgstr "ou"
 
 #. translators: follows "as per" in the message that a celebration was moved
 #: src/Models/RegionalData/RowDecree.php:74
+#, fuzzy
 msgid "a decree of the Apostolic See"
-msgstr ""
+msgstr "un décret du Siège apostolique"
 
 #. translators: follows "as per" in the message that a celebration was moved
 #: src/Models/RegionalData/RowDecree.php:76
+#, fuzzy
 msgid "a decree of the Bishops' Conference"
-msgstr ""
+msgstr "un décret de la Conférence des évêques"
 
 #. translators: follows "as per" in the message that a celebration was moved; also stands for a diocesan liturgical office
 #: src/Models/RegionalData/RowDecree.php:78
+#, fuzzy
 msgid "a decree of the diocesan Bishop"
-msgstr ""
+msgstr "un décret de l'évêque diocésain"
 
 #. translators: 1. A decree of an authority, 2. The protocol number of the decree, without "Prot. N."
 #: src/Models/RegionalData/RowDecree.php:87
-#, php-format
+#, fuzzy, php-format
 msgid "%1$s (Prot. N. %2$s)"
-msgstr ""
+msgstr "%1$s (Prot. N. %2$s)"
 
 #~ msgid "Divine Mercy Sunday"
 #~ msgstr "Dimanche de la divine Miséricorde"
