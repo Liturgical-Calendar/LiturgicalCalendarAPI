@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Api\Models\Calendar;
 
+use LiturgicalCalendar\Api\Enum\ChrismMass;
 use LiturgicalCalendar\Api\Models\Metadata\MetadataDiocesanCalendarSettings;
 use LiturgicalCalendar\Api\Params\CalendarParams;
 
@@ -11,7 +12,7 @@ use LiturgicalCalendar\Api\Params\CalendarParams;
  * The celebrations of the Proper of Time that a member of a group of dioceses keeps on another day than its nation.
  *
  * A group calendar is calculated with the nation's settings, so that one member's settings never change what the
- * others see. A member whose own `epiphany`, `ascension` or `corpus_christi` differs from the nation's has its calendar
+ * others see. A member whose own `epiphany`, `ascension`, `corpus_christi` or `chrism_mass` differs from the nation's has its calendar
  * calculated on its own, and every celebration of the Proper of Time whose day differs from the national calculation,
  * or which the national calculation does not have, is shown beside the others: keyed `{diocese_id}_{event_key}` and
  * named "[ Diocese ] " + name, as the member's other celebrations are. This catches the celebrations that move with a
@@ -46,7 +47,8 @@ final class GroupMemberSettingsLayer
 
         return ( null !== $member->epiphany && $member->epiphany !== $national->Epiphany )
             || ( null !== $member->ascension && $member->ascension !== $national->Ascension )
-            || ( null !== $member->corpus_christi && $member->corpus_christi !== $national->CorpusChristi );
+            || ( null !== $member->corpus_christi && $member->corpus_christi !== $national->CorpusChristi )
+            || ( null !== $member->chrism_mass && $member->chrism_mass !== ( $national->ChrismMass ?? ChrismMass::HOLY_THURSDAY ) );
     }
 
     /**

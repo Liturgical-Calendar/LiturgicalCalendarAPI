@@ -5,6 +5,7 @@ namespace LiturgicalCalendar\Api\Params;
 use LiturgicalCalendar\Api\Enum\YearType;
 use LiturgicalCalendar\Api\Enum\Epiphany;
 use LiturgicalCalendar\Api\Enum\Ascension;
+use LiturgicalCalendar\Api\Enum\ChrismMass;
 use LiturgicalCalendar\Api\Enum\CorpusChristi;
 use LiturgicalCalendar\Api\Enum\LitLocale;
 use LiturgicalCalendar\Api\Enum\Rite;
@@ -33,6 +34,7 @@ use LiturgicalCalendar\Api\Services\LikelySubtags;
  *     epiphany?: string,
  *     ascension?: string,
  *     corpus_christi?: string,
+ *     chrism_mass?: string,
  *     locale?: string,
  *     return_type?: string,
  *     national_calendar?: string,
@@ -80,6 +82,12 @@ class CalendarParams implements ParamsInterface
      */
     public ?ImpededSolemnityTransfer $ImpededSolemnityTransfer = null;
 
+    /**
+     * The day of Holy Week on which the Chrism Mass is celebrated: set by the `chrism_mass` request parameter for the
+     * General Roman Calendar, by a national calendar for its dioceses, or by a diocesan calendar. null is Holy Thursday.
+     */
+    public ?ChrismMass $ChrismMass = null;
+
 
     /**
      * **1983 Code of Canon Law**
@@ -126,6 +134,7 @@ class CalendarParams implements ParamsInterface
         'epiphany',
         'ascension',
         'corpus_christi',
+        'chrism_mass',
         'eternal_high_priest',
         'holydays_of_obligation',
         'locale',
@@ -196,6 +205,7 @@ class CalendarParams implements ParamsInterface
      * - epiphany: whether Epiphany should be calculated on January 6th or on the Sunday between January 2nd and January 8th
      * - ascension: whether Ascension should be calculated on Thursday or on Sunday
      * - corpus_christi: whether Corpus Christi should be calculated on Thursday or on Sunday
+     * - chrism_mass: the day of Holy Week on which the Chrism Mass is celebrated
      * - locale: the language in which to calculate the calendar
      * - return_type: the format in which to return the calendar, either JSON, XML, ICS, or YML
      * - national_calendar: the national calendar to use for the calculation
@@ -235,6 +245,10 @@ class CalendarParams implements ParamsInterface
                     case 'corpus_christi':
                         /** @var string $value */
                         $this->validateCorpusChristiParam($value);
+                        break;
+                    case 'chrism_mass':
+                        /** @var string $value */
+                        $this->validateChrismMassParam($value);
                         break;
                     case 'locale':
                         /** @var string $value */
@@ -340,6 +354,21 @@ class CalendarParams implements ParamsInterface
             throw new ValidationException("Invalid value `{$value}` for parameter `corpus_christi`, valid values are: " . implode(', ', CorpusChristi::values()));
         }
         $this->CorpusChristi = CorpusChristi::from($value);
+    }
+
+    /**
+     * Validate the chrism_mass parameter.
+     *
+     * @param string $value the day of Holy Week on which the Chrism Mass is celebrated.
+     *
+     * @throws ValidationException if the value is not one of the valid values in {@see \LiturgicalCalendar\Api\Enum\ChrismMass}::values().
+     */
+    private function validateChrismMassParam(string $value): void
+    {
+        if (false === ChrismMass::isValid($value)) {
+            throw new ValidationException("Invalid value `{$value}` for parameter `chrism_mass`, valid values are: " . implode(', ', ChrismMass::values()));
+        }
+        $this->ChrismMass = ChrismMass::from($value);
     }
 
     /**

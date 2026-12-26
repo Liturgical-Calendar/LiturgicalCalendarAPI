@@ -52,7 +52,7 @@ final class OpenApiLitCalXmlTest extends TestCase
         self::assertSame(['name' => 'schemaLocation', 'prefix' => 'xsi', 'namespace' => 'http://www.w3.org/2001/XMLSchema-instance', 'attribute' => true], $properties['schemaLocation']['xml'] ?? null);
         $settings = $properties['Settings']['properties'] ?? null;
         self::assertIsArray($settings);
-        foreach (['Assumption', 'AllSaints', 'ImpededSolemnityTransfer', 'Rite', 'HolydaysOfObligation'] as $name) {
+        foreach (['Assumption', 'AllSaints', 'ImpededSolemnityTransfer', 'ChrismMass', 'Rite', 'HolydaysOfObligation'] as $name) {
             self::assertArrayHasKey($name, $settings);
         }
 

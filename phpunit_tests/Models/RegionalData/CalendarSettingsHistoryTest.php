@@ -89,4 +89,29 @@ final class CalendarSettingsHistoryTest extends TestCase
             CalendarSettingsHistory::DIOCESAN_SETTINGS
         );
     }
+
+    /** @return array<string,array{string[]}> */
+    public static function nationsAndDioceses(): array
+    {
+        return ['a nation' => [CalendarSettingsHistory::NATIONAL_SETTINGS], 'a diocese' => [CalendarSettingsHistory::DIOCESAN_SETTINGS]];
+    }
+
+    /** @param string[] $allowedSettings */
+    #[DataProvider('nationsAndDioceses')]
+    public function testANationOrADioceseCanHaveHadAnotherDayForTheChrismMass(array $allowedSettings): void
+    {
+        $history = CalendarSettingsHistory::fromSource([['until_year' => 2030, 'chrism_mass' => 'HOLY_TUESDAY']], $allowedSettings);
+
+        self::assertSame(['chrism_mass' => 'HOLY_TUESDAY'], $history->settingsIn(2029));
+        self::assertSame([], $history->settingsIn(2030));
+    }
+
+    public function testADayOutsideHolyWeekForTheChrismMassIsRefused(): void
+    {
+        $this->expectException(\ValueError::class);
+        CalendarSettingsHistory::fromSource(
+            [['until_year' => 2030, 'chrism_mass' => 'PALM_SUNDAY']],
+            CalendarSettingsHistory::DIOCESAN_SETTINGS
+        );
+    }
 }
