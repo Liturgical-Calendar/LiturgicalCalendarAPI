@@ -221,21 +221,18 @@
     "MonHolyWeek": {
         "first_reading": "Isaia 42, 1-7",
         "responsorial_psalm": "Salmo 26 (27)",
-        "second_reading": "",
         "gospel_acclamation": "",
         "gospel": "Giovanni 12, 1-11"
     },
     "TueHolyWeek": {
         "first_reading": "Isaia 49, 1-6",
         "responsorial_psalm": "Salmo 70 (71)",
-        "second_reading": "",
         "gospel_acclamation": "",
         "gospel": "Giovanni 13, 21-33.36-38"
     },
     "WedHolyWeek": {
         "first_reading": "Isaia 50, 4-9a",
         "responsorial_psalm": "Salmo 68 (69)",
-        "second_reading": "",
         "gospel_acclamation": "",
         "gospel": "Matteo 26, 14-25"
     }
