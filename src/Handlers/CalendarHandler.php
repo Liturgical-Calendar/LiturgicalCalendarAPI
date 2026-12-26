@@ -2269,7 +2269,9 @@ final class CalendarHandler extends AbstractHandler
         }
 
         if ($newDate != $fixedDate) {
-            $this->message(MessageKind::MOVED, date: $newDate, eventKeys: 'AllSouls' === $eventKey ? [$eventKey, 'AllSaints'] : [$eventKey], text: sprintf(
+            // All Souls moves to make room for All Saints, kept on the Sunday after
+            $eventKeys = 'AllSouls' === $eventKey ? [$eventKey, 'AllSaints'] : [$eventKey];
+            $this->message(MessageKind::MOVED, date: $newDate, eventKeys: $eventKeys, text: sprintf(
                 /**translators: 1: Name of the celebration, 2: Its usual date, 3: The date to which it is transferred, 4: Requested calendar year */
                 _('\'%1$s\' is transferred from %2$s to %3$s in the year %4$d, according to the settings of the calendar.'),
                 $name,
@@ -2677,7 +2679,7 @@ final class CalendarHandler extends AbstractHandler
                 LitCommon::PROPRIO
             );
             $this->Cal->addLiturgicalEvent('JesusChristEternalHighPriest', $litEvent);
-            $this->message(MessageKind::INFO, date: $EternalHighPriestDate, text: sprintf(
+            $this->message(MessageKind::INFO, sprintf(
                 /**translators: 1: National Calendar, 2: Requested calendar year, 3: source of the rule */
                 _('In 2012, Pope Benedict XVI gave faculty to the Episcopal Conferences' .
                    ' to insert the Feast of Our Lord Jesus Christ the Eternal High Priest in their own liturgical calendars' .
@@ -4512,7 +4514,7 @@ final class CalendarHandler extends AbstractHandler
     /**
      * The grade a celebration has as a patron: the grade of the row, unless the celebration already has a higher one,
      * which it keeps, since a patronage never lowers a celebration (*Normae circa Patronos constituendos*, 1973; #1256).
-     * When it keeps its own, a message dated on its day names the row.
+     * When it keeps its own, a message names the row: a data issue, about the calendar as a whole, so it has no date.
      *
      * @param LitGrade $rowGrade The grade the `makePatron` row gives.
      * @param LiturgicalEvent $celebration The celebration the row names, as it is this year.
@@ -4525,7 +4527,7 @@ final class CalendarHandler extends AbstractHandler
         if ($rowGrade->value >= $celebration->grade->value) {
             return $rowGrade;
         }
-        $this->message(MessageKind::DATA_ISSUE, date: $celebration->date, eventKeys: [$eventKey], text: sprintf(
+        $this->message(MessageKind::DATA_ISSUE, eventKeys: [$eventKey], text: sprintf(
             /**translators:
              * 1. Name of the celebration, as a patron
              * 2. The calendar: the id of a national calendar, or the name of a diocese
@@ -7042,7 +7044,7 @@ final class CalendarHandler extends AbstractHandler
         }
 
         if ($existing->grade === $row->grade) {
-            $this->message(MessageKind::DATA_ISSUE, date: $existing->date, eventKeys: [$key], text: sprintf(
+            $this->message(MessageKind::DATA_ISSUE, eventKeys: [$key], text: sprintf(
                 /**translators: 1. Diocese name, 2. Event key, 3. Requested calendar year */
                 _('The diocesan calendar of %1$s declared a `setProperty:grade` override for the liturgical event `%2$s` for the year %3$d, but the grade was already set to that value. The override had no effect.'),
                 $dioceseName,
@@ -8645,7 +8647,8 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
-     * Calculates the Ambrosian calendar (for a liturgical year, from the two civil years it spans) and answers with it.
+     * Calculates the Ambrosian calendar (for a liturgical year, from the two civil years it spans, with the messages
+     * about one day cropped to it) and answers with it.
      *
      * @param ServerRequestInterface $request The request.
      * @param ResponseInterface $response The response so far.
@@ -8678,8 +8681,23 @@ final class CalendarHandler extends AbstractHandler
 
             $this->calculateAmbrosianCalendar();
 
+            // The Ambrosian liturgical year runs from the First Sunday of Ambrosian Advent of the previous civil year
+            // to the day before the First Sunday of Ambrosian Advent of the requested one
+            $firstDay     = $this->Cal->getLiturgicalEvent('Advent1')?->date;
+            $dayAfterLast = $CalBackup->getLiturgicalEvent('Advent1')?->date;
+            if (null === $firstDay || null === $dayAfterLast) {
+                throw new \RuntimeException('Missing liturgical event: Advent1.');
+            }
+            $firstDay     = clone $firstDay;
+            $dayAfterLast = clone $dayAfterLast;
+
             $this->Cal->purgeDataBeforeAdvent();
             $CalBackup->purgeDataAdventChristmas();
+
+            // The messages of either civil year about one day must be about a day of the liturgical year, as in the
+            // Roman rite ({@see self::romanCalendarResponse()})
+            $this->Messages = self::cropDatedMessages($this->Cal, $this->Messages, $firstDay);
+            $Messages       = self::cropDatedMessages($CalBackup, $Messages, null, $dayAfterLast);
 
             // Now we have to combine the two.
             // The backup (which represents the main portion) should be appended to the calendar that was just generated
@@ -8688,9 +8706,9 @@ final class CalendarHandler extends AbstractHandler
             // Reset the year back to the original request before outputting results
             $this->CalendarParams->Year++;
 
-            // Append the messages from the backup calendar (current year) to the current messages (previous year)
-            // Unfortunately, we don't have a way of purging messages that regard events from the civil year calculations
-            //   that fall outside of the range of the current liturgical year.
+            // Append the messages from the backup calendar (current year) to the current messages (previous year).
+            // The messages about one day were cropped to the liturgical year above (cropDatedMessages()); the others,
+            //   about the calendar as a whole, are kept.
             array_push($this->Messages, ...$Messages);
 
             $response = $this->prepareResponseBody($request, $response);

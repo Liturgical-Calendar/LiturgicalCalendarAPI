@@ -45,40 +45,64 @@ final class CalendarMessageEventKeysTest extends AbstractHandlerTestCase
             'events'     => [['diocese', 'romamo_it']]
         ],
         'group-it-lazio-2025' => ['pathParams' => ['group', 'it-lazio', '2025'], 'uri' => '/calendar/group/it-lazio/2025', 'events' => []],
-        // A civil year: the Ambrosian liturgical year still gives the messages of the whole first civil year, uncropped
-        'ambrosian-2025'      => ['pathParams' => ['2025'], 'uri' => '/calendar/ambrosian/2025?year_type=CIVIL', 'rite' => Rite::AMBROSIAN, 'events' => [[]]],
+        'ambrosian-2025'      => [
+            'pathParams' => ['2025'],
+            'uri'        => '/calendar/ambrosian/2025?year_type=LITURGICAL',
+            'rite'       => Rite::AMBROSIAN,
+            'events'     => [[]]
+        ],
     ];
 
     /**
      * The keys of the generated days, which are not in `/events` and leave `litcal` when a celebration supersedes
-     * them; a message about one still names its key (the design's first exception). The Roman patterns are those
-     * `FerialEventNameGenerator::generateName()` recognises; the Ambrosian ones are those the weekday builders of
-     * `AmbrosianTemporale` produce (`AdventWeekday{mmdd}`, `ChristmasWeekday{mmdd}`, and a week number and an English
-     * weekday after `AfterEpiphanyWeekday`, `AfterPentecostWeekday`, `AfterPentecostMartyrdomWeekday`,
-     * `AfterPentecostDedicationWeekday`, `LentWeekday` and `EasterWeekday`). The Ambrosian Sundays numbered after
-     * Epiphany and after Pentecost are generated too (`AmbrosianTemporale::synthesizeSunday()`), are not in `/events`,
-     * and are named by their key when a solemnity supersedes one, as a superseded weekday is; so is the Saturday
-     * memorial of Our Lady (`SatMemBVM{n}`, `CalendarHandler::calculateSaturdayMemorialBVM()`).
+     * them; a message about one still names its key (the design's first exception). Each pattern admits only the
+     * keys the code that builds them can produce: the English weekday names Monday to Saturday (a Sunday is never a
+     * weekday), and the numbers in the ranges the calendar allows.
+     *
+     * Roman (`CalendarHandler`, the shapes `FerialEventNameGenerator::generateName()` recognises): Advent weeks 1-3
+     * before 17 December and the days 17-24 December; the Octave days 29-31 December (26-28 are saints' feasts);
+     * 2-7 January before an Epiphany on 8 January at the latest; 7-12 January after Epiphany, or the weekday when
+     * Epiphany is on the Sunday between 2 and 8 January; the Lenten weeks 1-5; the Easter weeks 2-7 (the Octave has
+     * keys of its own); the weeks of Ordinary Time 1-34; and the Saturday memorial of Our Lady (`SatMemBVM{n}`,
+     * `CalendarHandler::calculateSaturdayMemorialBVM()`), numbered through the Saturdays of a year, 1-53.
+     *
+     * Ambrosian (`AmbrosianTemporale`): Advent ferie as `AdventWeekday{mmdd}`, from the Monday after Advent I (13-19
+     * November) to 24 December; Christmas ferie as `ChristmasWeekday{mmdd}`, 26-31 December and 2 January up to the
+     * Baptism of the Lord (13 January at the latest); the numbered Sundays (`synthesizeSunday()`) and their weeks,
+     * after Epiphany (Sundays 2-9, weeks 2-10), after Pentecost (Sundays 1-16, weeks 1-17), after the Martyrdom (1-7)
+     * and after the Dedication (Sundays 1-3, weeks 1-4); the Lenten weeks 1-6 (the sixth is the Settimana autentica);
+     * and the Easter weeks 2-7.
      *
      * @var list<string>
      */
     private const GENERATED_DAYS = [
-        '/^AdventWeekdayDec(\d+)$/',
-        '/^AdventWeekday(\d)(\w+)$/',
-        '/^ChristmasWeekdayDec(\d+)$/',
-        '/^ChristmasWeekdayJan(\d+)$/',
-        '/^DayAfterEpiphanyJan(\d+)$/',
-        '/^DayAfterEpiphany(\w+)$/',
+        // Roman
+        '/^AdventWeekdayDec(1[7-9]|2[0-4])$/',
+        '/^AdventWeekday[1-3](Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)$/',
+        '/^ChristmasWeekdayDec(29|3[01])$/',
+        '/^ChristmasWeekdayJan[2-7]$/',
+        '/^DayAfterEpiphanyJan([7-9]|1[0-2])$/',
+        '/^DayAfterEpiphany(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)$/',
         '/^(Thursday|Friday|Saturday)AfterAshWednesday$/',
-        '/^LentWeekday(\d)(\w+)$/',
+        '/^LentWeekday[1-5](Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)$/',
         '/^(Mon|Tue|Wed|Thu|Fri|Sat)OctaveEaster$/',
-        '/^EasterWeekday(\d)(\w+)$/',
-        '/^OrdWeekday(\d+)(\w+)$/',
+        '/^EasterWeekday[2-7](Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)$/',
+        '/^OrdWeekday([1-9]|[12]\d|3[0-4])(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)$/',
         '/^(Mon|Tue|Wed)HolyWeek$/',
-        '/^(Advent|Christmas)Weekday\d{4}$/',
-        '/^(AfterEpiphany|AfterPentecost|AfterPentecostMartyrdom|AfterPentecostDedication|Lent|Easter)Weekday\d+(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)$/',
-        '/^(AfterEpiphany|AfterPentecost|AfterPentecostMartyrdom|AfterPentecostDedication)\d+$/',
-        '/^SatMemBVM\d+$/',
+        '/^SatMemBVM([1-9]|[1-4]\d|5[0-3])$/',
+        // Ambrosian
+        '/^AdventWeekday(11(1[3-9]|2\d|30)|12([01]\d|2[0-4]))$/',
+        '/^ChristmasWeekday(122[6-9]|123[01]|010[2-9]|011[0-2])$/',
+        '/^AfterEpiphany[2-9]$/',
+        '/^AfterEpiphanyWeekday([2-9]|10)(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)$/',
+        '/^AfterPentecost([1-9]|1[0-6])$/',
+        '/^AfterPentecostWeekday([1-9]|1[0-7])(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)$/',
+        '/^AfterPentecostMartyrdom[1-7]$/',
+        '/^AfterPentecostMartyrdomWeekday[1-7](Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)$/',
+        '/^AfterPentecostDedication[1-3]$/',
+        '/^AfterPentecostDedicationWeekday[1-4](Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)$/',
+        '/^LentWeekday[1-6](Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)$/',
+        '/^EasterWeekday[2-7](Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)$/',
     ];
 
     /** @var array<string,array<string,mixed>> */
