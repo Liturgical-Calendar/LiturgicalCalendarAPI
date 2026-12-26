@@ -83,7 +83,7 @@ final class WeekdayNameBuilderTest extends TestCase
     {
         self::assertSame('Štvrtok', Utilities::ucfirst('štvrtok'));
         self::assertSame('Środa', Utilities::ucfirst('środa'));
-        // A name whose pattern is not translated yet keeps the old form, with the weekday capitalized the multibyte way
+        // A name that starts with the weekday gets its first letter capitalized the multibyte way
         self::assertStringStartsWith('Štvrtok ', ( new WeekdayNameBuilder('sk_SK') )->afterAshWednesday(4));
     }
 

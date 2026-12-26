@@ -223,10 +223,6 @@ class FerialEventNameGenerator
 
         /**translators: %s is a day number (2, 3, etc.) - for the weekdays of Christmas Time in January, whose weekday changes from year to year (Italian: "Feria propria del %s gennaio") */
         $pattern = _('January %s');
-        // @todo Remove once the Italian catalogue carries "Feria propria del %s gennaio" (#1260): until then the name matches /calendar
-        if ($this->primaryLanguage === 'it' && $pattern === '%s Gennaio') {
-            return sprintf('Feria propria del %s gennaio', $dayOfMonth);
-        }
         return Utilities::ucfirst(sprintf($pattern, $dayOfMonth));
     }
 

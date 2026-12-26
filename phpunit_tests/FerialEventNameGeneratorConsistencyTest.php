@@ -69,7 +69,7 @@ final class FerialEventNameGeneratorConsistencyTest extends TestCase
         $this->useGettextLocale(LitLocale::LATIN);
         $latin = new FerialEventNameGenerator(LitLocale::LATIN_PRIMARY_LANGUAGE);
         new FerialEventNameGenerator('it');
-        self::assertSame('Feria II Hebdomadæ Primæ per annum', $latin->generateName('OrdWeekday1Monday'));
+        self::assertSame('Feria II hebdomadæ primæ per annum', $latin->generateName('OrdWeekday1Monday'));
     }
 
     /**
