@@ -11,9 +11,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-26 00:53+0000\n"
-"PO-Revision-Date: 2026-12-26 00:51+0000\n"
+"PO-Revision-Date: 2026-12-26 01:33+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Spanish <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/es/>\n"
@@ -1592,8 +1592,8 @@ msgid ""
 "The %1$s '%2$s' has been moved from %3$s to %4$s since the year %5$d in the "
 "national calendar '%6$s' as per %8$s, applicable to the year %7$d."
 msgstr ""
-"El %1$s '%2$s' se ha trasladado de %3$s a %4$s desde el año %5$d en el "
-"calendario nacional '%6$s', aplicable al año %7$d."
+"La %1$s '%2$s' se ha movido de %3$s a %4$s desde el año %5$d en el "
+"calendario nacional '%6$s' según %8$s, aplicable al año %7$d."
 
 #. translators:
 #.  1. Name of the liturgical event
@@ -1650,10 +1650,10 @@ msgid ""
 "the year %5$d since the new date %2$s seems to be a Sunday or a liturgical "
 "event of greater rank."
 msgstr ""
-"El evento litúrgico '%1$s' se ha trasladado a %2$s desde el año %3$d en el "
-"calendario nacional '%4$s', pero esto no pudo tener lugar en el año %5$d ya "
-"que la nueva fecha %2$s parece ser un domingo o un evento litúrgico de mayor "
-"rango."
+"El evento litúrgico ' %1$s' se ha movido a %2$s desde el año %3$d en el "
+"calendario nacional ' %4$s', según %6$s, pero esto no pudo realizarse en el "
+"año %5$d porque la nueva fecha %2$s parece ser un domingo o un evento "
+"litúrgico de mayor rango."
 
 #. translators: 1. Country name, 2. List of missals
 #: src/Handlers/CalendarHandler.php:6031
