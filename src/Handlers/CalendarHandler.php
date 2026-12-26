@@ -106,6 +106,8 @@ use LiturgicalCalendar\Api\Params\CalendarParams;
 use LiturgicalCalendar\Api\Services\CalendarMetadataProvider;
 use LiturgicalCalendar\Api\Services\DiocesanGroupRepository;
 use LiturgicalCalendar\Api\Services\EngineCache\EngineCache;
+use LiturgicalCalendar\Api\Services\MissalEditions\MissalEditionData;
+use LiturgicalCalendar\Api\Models\Calendar\EventNote;
 use LiturgicalCalendar\Api\Services\EngineCache\WorkerCatalogue;
 use LiturgicalCalendar\Api\Services\LocaleConfigurator;
 use LiturgicalCalendar\Api\Services\WiderRegionLayer;
@@ -216,6 +218,9 @@ final class CalendarHandler extends AbstractHandler
      */
     private bool $engineCacheBypassed   = false;
     private ?NationalData $NationalData = null;
+
+    /** The national calendar's Missal editions and their name overrides and notes (#1262, #1270), built on first use. */
+    private ?MissalEditionData $missalEditionData = null;
     /** @var list<WiderRegionLayer> In the nation's declared order; built with the locale in applyCalendarI18nData(). */
     private array $WiderRegionLayers = [];
     private PropriumDeTemporeMap $PropriumDeTempore;
@@ -2073,7 +2078,7 @@ final class CalendarHandler extends AbstractHandler
             throw new \Exception('We expected all the values of the array to be strings.');
         }
         /** @var array<string,string> $i18nData */
-        $this->missalsMap[$missal]->setNames($i18nData);
+        $this->missalsMap[$missal]->setNames($this->withMissalEditionNames($missal, $i18nData));
 
         /**
          * If the Roman Missal has lectionary data, we load that too.
@@ -2088,6 +2093,69 @@ final class CalendarHandler extends AbstractHandler
             $lectionary = $propriumdesanctisLectionaryPath . $this->CalendarParams->Locale . '.json';
             if (file_exists($lectionary)) {
                 $this->Cal::$lectionary->addSanctoraleReadingsFromFile($lectionary);
+            }
+        }
+    }
+
+    /**
+     * The national calendar's Missal editions, or null for a calendar without a nation (#1262). Built on first use,
+     * once the calendar's locale is settled.
+     */
+    private function missalEditionData(): ?MissalEditionData
+    {
+        if ($this->NationalData === null) {
+            return null;
+        }
+        return $this->missalEditionData ??= new MissalEditionData(
+            array_values($this->NationalData->metadata->missals),
+            $this->CalendarParams->Locale
+        );
+    }
+
+    /**
+     * The sanctorale names of a Missal, with the names the national edition in use on each celebration's date prints
+     * differently from the current wording (#1262). Decrees and the calendar layers, applied later, still win.
+     *
+     * @param array<string,string> $names
+     * @return array<string,string>
+     */
+    private function withMissalEditionNames(string $missal, array $names): array
+    {
+        $editions = $this->missalEditionData();
+        if ($editions === null) {
+            return $names;
+        }
+        foreach ($this->missalsMap[$missal] as $event) {
+            if (false === checkdate($event->month, $event->day, $this->CalendarParams->Year)) {
+                continue;
+            }
+            $date     = new \DateTimeImmutable(
+                sprintf('%04d-%02d-%02d', $this->CalendarParams->Year, $event->month, $event->day),
+                new \DateTimeZone('UTC')
+            );
+            $override = $editions->overrideName($event->event_key, $date);
+            if ($override !== null) {
+                $names[$event->event_key] = $override;
+            }
+        }
+        return $names;
+    }
+
+    /**
+     * Gives each celebration of the finished calendar the curator notes of the national Missal edition in use on its
+     * date (#1270). Called once every layer is applied, and after both passes of a liturgical year.
+     */
+    private function attachMissalEditionNotes(): void
+    {
+        $editions = $this->missalEditionData();
+        if ($editions === null) {
+            return;
+        }
+        // the collection, not the map: after the two passes of a liturgical year are merged, the map is not iterable
+        foreach ($this->Cal->getLiturgicalEventsCollection() as $event) {
+            $date = new \DateTimeImmutable($event->date->format('Y-m-d'), new \DateTimeZone('UTC'));
+            foreach ($editions->notes($event->event_key, $date) as $note) {
+                $event->addNote($note);
             }
         }
     }
@@ -8263,8 +8331,14 @@ final class CalendarHandler extends AbstractHandler
                     ? Utilities::parseColorToString($liturgicalEvent->color, $this->CalendarParams->Locale, false)
                     : '',
                 $liturgicalEvent->liturgical_year ?? '',
+                // the curator notes (#1270) close the description
+                ...array_map(static fn (EventNote $note): string => $note->text, $liturgicalEvent->notes),
             ], static fn (string $part): bool => $part !== '');
             $description      = implode("\n", $descriptionParts);
+            $notesHTML        = implode('', array_map(
+                static fn (EventNote $note): string => self::icalHtmlNote($note->text),
+                $liturgicalEvent->notes
+            ));
 
             $htmlDescription  = '<P DIR=LTR>' . $liturgicalEvent->getCommonLcl();
             $htmlDescription .=  '<BR>' . $displayGradeHTML;
@@ -8275,8 +8349,8 @@ final class CalendarHandler extends AbstractHandler
                     isset($liturgicalEvent->liturgical_year) // no need to check for null value, isset will fail for a null value
                     && $liturgicalEvent->liturgical_year != ''
                 )
-                ? '<BR>' . $liturgicalEvent->liturgical_year . '</P>'
-                : '</P>';
+                ? '<BR>' . $liturgicalEvent->liturgical_year . $notesHTML . '</P>'
+                : $notesHTML . '</P>';
 
             $ical .= "BEGIN:VEVENT\r\n";
             $ical .= "CLASS:PUBLIC\r\n";
@@ -8786,9 +8860,11 @@ final class CalendarHandler extends AbstractHandler
             //   about the calendar as a whole (its settings, its data, the Missals it applies), are kept (#1207).
             array_push($this->Messages, ...$Messages);
 
+            $this->attachMissalEditionNotes();
             $response = $this->prepareResponseBody($request, $response);
         } else {
             $this->Cal->sortLiturgicalEvents();
+            $this->attachMissalEditionNotes();
             $response = $this->prepareResponseBody($request, $response);
         }
 
@@ -8831,6 +8907,22 @@ final class CalendarHandler extends AbstractHandler
         $this->Cal->calculatePsalterWeek();
 
         $this->addGroupMembersDifferingTemporale();
+    }
+
+    /**
+     * A curator note (#1270) as a line of the ICS `X-ALT-DESC` HTML: HTML-escaped without touching apostrophes, then
+     * with `\\` and `;` escaped and line breaks written `\\n`, as RFC 5545 asks of a TEXT value (the whole value's commas are escaped afterwards).
+     * Exposed for testing.
+     */
+    public static function icalHtmlNote(string $text): string
+    {
+        return '<BR>' . strtr(htmlspecialchars($text, ENT_NOQUOTES | ENT_HTML401), [
+            '\\'   => '\\\\',
+            ';'    => '\;',
+            "\r\n" => '\\n',
+            "\r"   => '\\n',
+            "\n"   => '\\n',
+        ]);
     }
 
     private static function escapeIcal(string $s): string

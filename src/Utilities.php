@@ -50,7 +50,9 @@ class Utilities
         'dawn',
         'day',
         'evening',
-        'holydays_of_obligation'
+        'holydays_of_obligation',
+        'notes',
+        'source'
     ];
 
     // EVENT_KEY_ELS are keys whose value is an array of LitCalEvents, and should become <Key> elements rather than <Option> elements
@@ -273,6 +275,10 @@ class Utilities
                         $new_object->addAttribute('readingsType', $attribute);
                         $new_object->addAttribute('xsi:type', $xsi, 'http://www.w3.org/2001/XMLSchema-instance');
                     }
+                } elseif ($xml->getName() === 'Notes') {
+                    // the items of an event's curator notes (#1270)
+                    $new_object = $xml->addChild('Note');
+                    $new_object->addAttribute('idx', $key . '');
                 } else {
                     $new_object = $xml->addChild('LitCalEvent');
                     if (is_numeric($key)) {

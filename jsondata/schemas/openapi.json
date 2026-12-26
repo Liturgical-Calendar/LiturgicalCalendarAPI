@@ -17801,6 +17801,69 @@
                       "description": "Celebrated only in the churches it concerns, such as the anniversary of the dedication of churches whose date is unknown, or an observance offered beside the celebration of the day, such as the Mass of a civic holiday (Thanksgiving Day, Remembrance Day): in either case shown in the calendar but takes no part in precedence. The property will only exist and will be true for such a celebration, and for its vigil Mass; otherwise the property will be absent.",
                       "type": "boolean"
                     },
+                    "Notes": {
+                      "description": "Where this event's name departs from the national Missal edition in use on its date, what the API follows instead (#1270), in the edition's language. Present only when there is a note.",
+                      "type": "object",
+                      "properties": {
+                        "Note": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "idx": {
+                                "type": "integer",
+                                "xml": {
+                                  "attribute": true
+                                }
+                              },
+                              "Kind": {
+                                "type": "string",
+                                "enum": [
+                                  "name_differs_from_missal"
+                                ]
+                              },
+                              "Text": {
+                                "type": "string"
+                              },
+                              "Source": {
+                                "type": "object",
+                                "properties": {
+                                  "Label": {
+                                    "type": "string"
+                                  },
+                                  "RegisterId": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "Label"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "Missal": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "idx",
+                              "Kind",
+                              "Text",
+                              "Source",
+                              "Missal"
+                            ],
+                            "additionalProperties": false,
+                            "xml": {
+                              "name": "Note"
+                            }
+                          },
+                          "minItems": 1
+                        }
+                      },
+                      "required": [
+                        "Note"
+                      ],
+                      "additionalProperties": false
+                    },
                     "PsalterWeek": {
                       "description": "the psalter week (1 to 4) for the liturgical event, used in the Liturgy of the Hours, if applicable; otherwise 0",
                       "type": "integer",

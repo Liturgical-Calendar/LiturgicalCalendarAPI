@@ -65,6 +65,12 @@ enum JsonData: string
     case MISSALS_FOLDER = JsonDataConstants::MISSALS_FOLDER;
 
     /**
+     * The folder of national Missal edition data: name overrides and curator notes, one folder per edition id.
+     * Evaluates to 'jsondata/sourcedata/rite/roman/missal_editions'.
+     */
+    case MISSAL_EDITIONS_FOLDER = JsonDataConstants::MISSAL_EDITIONS_FOLDER;
+
+    /**
      * The file containing the missal data, with a placeholder for the actual missal folder name.
      * Evaluates to 'jsondata/sourcedata/rite/roman/missals/{missal_folder}/{missal_folder}.json'.
      */

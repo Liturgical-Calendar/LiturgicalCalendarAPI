@@ -94,6 +94,14 @@ final class LiturgicalEvent implements \JsonSerializable
     public bool $only_where_applicable = false;
 
     /**
+     * Curator notes (#1270): where the name departs from the national Missal edition in use, what it follows instead.
+     * Serialized only when there is one; added through {@see self::addNote()}.
+     *
+     * @var list<EventNote>
+     */
+    public private(set) array $notes = [];
+
+    /**
      * Whether the celebration is one member diocese's, in the calendar of a group of dioceses: it is shown beside the
      * national calendar, labelled, and like a celebration kept only where it applies it takes no part in precedence
      * ({@see self::takesNoPartInPrecedence()}), so it neither displaces a national celebration nor a Vigil Mass, nor
@@ -379,7 +387,19 @@ final class LiturgicalEvent implements \JsonSerializable
             $returnArr['only_where_applicable'] = true;
         }
 
+        if ($this->notes !== []) {
+            $returnArr['notes'] = array_map(static fn (EventNote $note): array => $note->jsonSerialize(), $this->notes);
+        }
+
         return $returnArr;
+    }
+
+    /**
+     * Adds a curator note (#1270).
+     */
+    public function addNote(EventNote $note): void
+    {
+        $this->notes[] = $note;
     }
 
     /**

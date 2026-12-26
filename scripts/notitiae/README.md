@@ -29,8 +29,9 @@ the acts on calendars the API has, marked ✅ (`api.status` is `applied`) or ⬜
 marked ➖. A page left over from an earlier run is removed. Country names come from `country_names.json`, generated once
 from ICU's English region names; add a nation there when the register gains one.
 
-The pages are published on GitHub Pages, and never edited there. On every push to `development` that changes the
-register, these scripts or the diocesan calendars, the *Decrees pages* workflow (`.github/workflows/decrees-pages.yml`)
+The pages are published on GitHub Pages, at <https://liturgical-calendar.github.io/LiturgicalCalendarAPI/>, and never
+edited there. On every push to `development` that changes the register,
+these scripts or the diocesan calendars, the *Decrees pages* workflow (`.github/workflows/decrees-pages.yml`)
 runs `pages/build.sh`, which renders them into a folder with the home page again as `index.md` and the Jekyll
 configuration and layout of `pages/`, and deploys the site Jekyll builds from it. A pull request that touches them
 builds the site without deploying it.
