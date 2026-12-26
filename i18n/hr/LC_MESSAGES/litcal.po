@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 11:32+0000\n"
+"POT-Creation-Date: 2026-12-26 00:53+0000\n"
 "PO-Revision-Date: 2026-12-23 03:01+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Croatian <https://translate.johnromanodorazio.com/projects/"
@@ -923,8 +923,8 @@ msgstr "subotu prije Cvjetnice"
 #: src/Handlers/CalendarHandler.php:4339 src/Handlers/CalendarHandler.php:4355
 #: src/Handlers/CalendarHandler.php:4373 src/Handlers/CalendarHandler.php:4412
 #: src/Models/Calendar/LiturgicalEventCollection.php:2274
-#: src/Models/Decrees/DecreeEventMetadata.php:75
-#: src/Models/RegionalData/NationalData/LitCalItemMakePatronMetadata.php:54
+#: src/Models/Decrees/DecreeEventMetadata.php:72
+#: src/Models/RegionalData/LinksToSourceDocument.php:45
 msgid ""
 "Decree of the Dicastery for Divine Worship and the Discipline of the "
 "Sacraments"
@@ -1032,7 +1032,7 @@ msgstr "U godini %4$d prednost pred '%1$s' ima '%3$s' (%2$s)."
 #.  6. Requested calendar year
 #.
 #: src/Handlers/CalendarHandler.php:3385 src/Handlers/CalendarHandler.php:3905
-#: src/Handlers/CalendarHandler.php:4161 src/Handlers/CalendarHandler.php:5245
+#: src/Handlers/CalendarHandler.php:4161 src/Handlers/CalendarHandler.php:5240
 #, php-format
 msgid ""
 "The %1$s '%2$s' has been added on %3$s since the year %4$d (%5$s), "
@@ -1424,7 +1424,7 @@ msgstr ""
 msgid "the preceding Saturday"
 msgstr "prethodnu subotu"
 
-#: src/Handlers/CalendarHandler.php:5297
+#: src/Handlers/CalendarHandler.php:5292
 msgid ""
 "We should be creating a new liturgical event, however we do not seem to have "
 "the correct date information in order to proceed"
@@ -1432,7 +1432,7 @@ msgstr ""
 "Trebalo bi stvoriti novi liturgijski događaj, ali čini se da nema točnih "
 "podataka o datumu potrebnih za nastavak"
 
-#: src/Handlers/CalendarHandler.php:5354
+#: src/Handlers/CalendarHandler.php:5349
 #, php-format
 msgid ""
 "Cannot create liturgical event with key \"%1$s\": the day (%2$d) of the "

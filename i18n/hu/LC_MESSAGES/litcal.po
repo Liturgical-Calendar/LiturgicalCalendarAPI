@@ -7,8 +7,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
-"POT-Creation-Date: 2026-12-25 11:32+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-26 00:53+0000\n"
 "PO-Revision-Date: 2026-12-26 00:51+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Hungarian <https://translate.johnromanodorazio.com/projects/"
@@ -922,8 +922,8 @@ msgstr "a virágvasárnap előtti szombat"
 #: src/Handlers/CalendarHandler.php:4339 src/Handlers/CalendarHandler.php:4355
 #: src/Handlers/CalendarHandler.php:4373 src/Handlers/CalendarHandler.php:4412
 #: src/Models/Calendar/LiturgicalEventCollection.php:2274
-#: src/Models/Decrees/DecreeEventMetadata.php:75
-#: src/Models/RegionalData/NationalData/LitCalItemMakePatronMetadata.php:54
+#: src/Models/Decrees/DecreeEventMetadata.php:72
+#: src/Models/RegionalData/LinksToSourceDocument.php:45
 msgid ""
 "Decree of the Dicastery for Divine Worship and the Discipline of the "
 "Sacraments"
@@ -1032,7 +1032,7 @@ msgstr "A(z) %4$d. évben '%1$s' helyett ezt ünneplik: '%3$s' (%2$s)."
 #.  6. Requested calendar year
 #.
 #: src/Handlers/CalendarHandler.php:3385 src/Handlers/CalendarHandler.php:3905
-#: src/Handlers/CalendarHandler.php:4161 src/Handlers/CalendarHandler.php:5245
+#: src/Handlers/CalendarHandler.php:4161 src/Handlers/CalendarHandler.php:5240
 #, php-format
 msgid ""
 "The %1$s '%2$s' has been added on %3$s since the year %4$d (%5$s), "
@@ -1423,7 +1423,7 @@ msgstr ""
 msgid "the preceding Saturday"
 msgstr "a megelőző szombat"
 
-#: src/Handlers/CalendarHandler.php:5297
+#: src/Handlers/CalendarHandler.php:5292
 msgid ""
 "We should be creating a new liturgical event, however we do not seem to have "
 "the correct date information in order to proceed"
@@ -1431,7 +1431,7 @@ msgstr ""
 "Létre kellene hoznunk egy új liturgikus eseményt, azonban úgy tűnik, "
 "nincsenek meg a megfelelő dátumadataink ahhoz, hogy folytassuk"
 
-#: src/Handlers/CalendarHandler.php:5354
+#: src/Handlers/CalendarHandler.php:5349
 #, php-format
 msgid ""
 "Cannot create liturgical event with key \"%1$s\": the day (%2$d) of the "
@@ -1759,8 +1759,8 @@ msgid ""
 "to make room for '%6$s', however it is suppressed by the %7$s '%8$s' in the "
 "year %9$d."
 msgstr ""
-"A(z) %1$s „%2$s” ünneplés várhatóan átkerült volna innen: %3$s ide: %4$s, a"
-"(z) %5$s szerint, hogy helyet csináljon ennek: „%6$s”, viszont ezt megelőzi/"
+"A(z) %1$s „%2$s” ünneplés várhatóan átkerült volna innen: %3$s ide: %4$s, "
+"a(z) %5$s szerint, hogy helyet csináljon ennek: „%6$s”, viszont ezt megelőzi/"
 "hatályon kívül helyezi a(z) %7$s „%8$s” a(z) %9$d évben."
 
 #. translators: 1. Name of the mobile liturgical event being created, 2. Name of the liturgical event that it is relative to
