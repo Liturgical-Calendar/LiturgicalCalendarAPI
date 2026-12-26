@@ -7342,8 +7342,11 @@ final class CalendarHandler extends AbstractHandler
 
     /**
      * Gives back the memorials that settling a day removed because of a celebration a diocese has now lowered below a
-     * Feast, and withdraws the messages that reported their suppression, so that the day is as it would be had the
-     * celebration had the lower grade from the start. The diocese's own settling of the day then decides about them.
+     * Feast, no longer listed as suppressed, and withdraws the messages that reported their suppression, so that the day
+     * is as it would be had the celebration had the lower grade from the start. As when a memorial is created on the day
+     * of another ({@see self::handleLiturgicalEventCreationWithCoincidence()}), a celebration lowered to a memorial and
+     * a memorial given back beside it are both reduced to optional memorials, with a message. The diocese's own settling
+     * of the day then decides about the rest.
      *
      * @param string $byEventKey The key of the lowered celebration.
      */
@@ -7354,7 +7357,34 @@ final class CalendarHandler extends AbstractHandler
                 continue;
             }
             $this->Cal->addLiturgicalEvent($settled['key'], $settled['event']);
+            if ($this->Cal->isSuppressed($settled['key'])) {
+                $this->Cal->reinstateEvent($settled['key']);
+            }
             $this->withdrawMessages($settled['messages']);
+
+            $lowered = $this->Cal->getLiturgicalEvent($byEventKey);
+            if (
+                null !== $lowered
+                && LitGrade::MEMORIAL === $lowered->grade
+                && LitGrade::MEMORIAL === $settled['event']->grade
+                && false === $lowered->only_where_applicable
+                && false === $settled['event']->only_where_applicable
+            ) {
+                $this->Cal->setProperty($byEventKey, 'grade', LitGrade::MEMORIAL_OPT);
+                $this->Cal->setProperty($settled['key'], 'grade', LitGrade::MEMORIAL_OPT);
+                $this->addDatedMessage($lowered->date, null, sprintf(
+                    /**translators:
+                     * 1. Name of the first coinciding Memorial
+                     * 2. Name of the second coinciding Memorial
+                     * 3. Requested calendar year
+                     * 4. Source of the information
+                     */
+                    _('The Memorial \'%1$s\' coincides with another Memorial \'%2$s\' in the year %3$d. They are both reduced in rank to optional memorials.'),
+                    $lowered->name,
+                    $settled['event']->name,
+                    $this->CalendarParams->Year
+                ));
+            }
         }
         unset($this->settledAwayMemorials[$byEventKey]);
     }

@@ -28,9 +28,10 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * - Canada gains a row making St Andrew (30 November, a Feast) a patron at the grade of a memorial, one making St
  *   Matthew (21 September, a Feast) a patron Solemnity, which takes the place of a Sunday in 2025, and a grade row
  *   raising St Eusebius of Vercelli (2 August, an optional memorial) to a Feast, which suppresses St Peter Julian
- *   Eymard on the same day;
+ *   Eymard on the same day, and a new Feast on 11 August, which suppresses the memorial of St Clare;
  * - Charlottetown gains a row making St Lawrence (10 August, a Feast) a patron at the grade of a memorial, and grade
- *   rows lowering St Matthew back to a Feast, St Eusebius back to an optional memorial, and St Bartholomew
+ *   rows lowering St Matthew back to a Feast, St Eusebius back to an optional memorial, the Feast of 11 August to a
+ *   memorial, and St Bartholomew
  *   (24 August, a Feast, on a Monday in 2026) to an optional memorial, and raising St John Eudes (19 August, an
  *   optional memorial, on a Wednesday in 2026) to a memorial and the Immaculate Heart of Mary, a celebration of the
  *   temporale, to a Feast;
@@ -84,6 +85,10 @@ final class CalendarHandlerPatronGradeTest extends AbstractHandlerTestCase
             [
                 'liturgical_event' => ['event_key' => 'StEusebius', 'grade' => LitGrade::FEAST->value],
                 'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 1970, 'reason' => 'Test row.']
+            ],
+            [
+                'liturgical_event' => ['event_key' => 'TestFeastAug11', 'day' => 11, 'month' => 8, 'color' => ['white'], 'grade' => LitGrade::FEAST->value, 'common' => []],
+                'metadata'         => ['action' => 'createNew', 'since_year' => 1970]
             ]
         ]);
 
@@ -95,6 +100,7 @@ final class CalendarHandlerPatronGradeTest extends AbstractHandlerTestCase
             }
             $i18n['StAndrewAp']          = 'Test patron St Andrew';
             $i18n['StMatthewEvangelist'] = 'Test patron St Matthew';
+            $i18n['TestFeastAug11']      = 'Test feast of 11 August';
             file_put_contents($i18nFile, json_encode($i18n, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
         }
 
@@ -117,6 +123,10 @@ final class CalendarHandlerPatronGradeTest extends AbstractHandlerTestCase
             ],
             [
                 'liturgical_event' => ['event_key' => 'StEusebius', 'grade' => LitGrade::MEMORIAL_OPT->value],
+                'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 1970, 'reason' => 'Test row.']
+            ],
+            [
+                'liturgical_event' => ['event_key' => 'TestFeastAug11', 'grade' => LitGrade::MEMORIAL->value],
                 'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 1970, 'reason' => 'Test row.']
             ],
             [
@@ -315,6 +325,29 @@ final class CalendarHandlerPatronGradeTest extends AbstractHandlerTestCase
         self::assertSame(LitGrade::MEMORIAL_OPT->value, $calendar['events']['StPeterJulianEymard']['grade']);
         self::assertCount(1, array_filter($day, static fn (string $key): bool => str_starts_with($key, 'OrdWeekday')), implode(', ', $day));
         self::assertSame([], self::messagesWith($calendar['messages'], 'Eymard', 'suppressed'));
+        self::assertNotContains('StPeterJulianEymard', $calendar['suppressed']);
+    }
+
+    /**
+     * A Feast of the nation on Wednesday 11 August 2027 suppresses the memorial of St Clare; the diocese lowers it to a
+     * memorial, so, as when a memorial is created on the day of another, both are reduced to optional memorials, with
+     * a message, and the day keeps its weekday.
+     */
+    public function testADiocesanGradeRowLoweringAFeastToAMemorialReducesTheMemorialItGivesBack(): void
+    {
+        $nation = $this->calendar('nation/CA', 2027);
+        self::assertSame(['TestFeastAug11'], $nation['days']['2027-08-11']);
+
+        $calendar = $this->calendar('diocese/charlo_ca', 2027);
+
+        $day = $calendar['days']['2027-08-11'];
+        self::assertContains('StClare', $day);
+        self::assertContains('TestFeastAug11', $day);
+        self::assertSame(LitGrade::MEMORIAL_OPT->value, $calendar['events']['StClare']['grade']);
+        self::assertSame(LitGrade::MEMORIAL_OPT->value, $calendar['events']['TestFeastAug11']['grade']);
+        self::assertCount(1, array_filter($day, static fn (string $key): bool => str_starts_with($key, 'OrdWeekday')), implode(', ', $day));
+        self::assertNotContains('StClare', $calendar['suppressed']);
+        self::assertCount(1, self::messagesWith($calendar['messages'], 'Test feast of 11 August', 'Clare', 'optional memorials'));
     }
 
     /**
