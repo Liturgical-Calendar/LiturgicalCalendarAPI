@@ -9,9 +9,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-26 12:04+0000\n"
-"PO-Revision-Date: 2026-12-26 12:02+0000\n"
+"PO-Revision-Date: 2026-12-26 12:21+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Italian <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/it/>\n"
@@ -2094,7 +2094,7 @@ msgstr "%1$s (Prot. N. %2$s)"
 #: src/WeekdayNameBuilder.php:299
 #, fuzzy, php-format
 msgid "%1$s of the %3$s Week of Advent"
-msgstr "della %s settimana di Avvento"
+msgstr "%1$s della %3$s settimana di Avvento"
 
 #. translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week of Advent"
 #: src/WeekdayNameBuilder.php:301
@@ -2106,7 +2106,7 @@ msgstr "della %s settimana di Avvento"
 #: src/WeekdayNameBuilder.php:312
 #, fuzzy, php-format
 msgid "%1$s of the %3$s Week of Lent"
-msgstr "della %s settimana di Quaresima"
+msgstr "%1$s della %3$s settimana di Quaresima"
 
 #. translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week of Lent"
 #: src/WeekdayNameBuilder.php:314
@@ -2118,7 +2118,7 @@ msgstr "della %s settimana di Quaresima"
 #: src/WeekdayNameBuilder.php:325
 #, fuzzy, php-format
 msgid "%1$s of the %3$s Week of Easter"
-msgstr "della %s settimana di Pasqua"
+msgstr "%1$s della %3$s settimana di Pasqua"
 
 #. translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week of Easter"
 #: src/WeekdayNameBuilder.php:327
@@ -2130,7 +2130,7 @@ msgstr "della %s settimana di Pasqua"
 #: src/WeekdayNameBuilder.php:338
 #, fuzzy, php-format
 msgid "%1$s of the %3$s Week in Ordinary Time"
-msgstr "della %s settimana del Tempo Ordinario"
+msgstr "%1$s della %3$s settimana del Tempo Ordinario"
 
 #. translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week in Ordinary Time"
 #: src/WeekdayNameBuilder.php:340
@@ -2142,7 +2142,7 @@ msgstr "della %s settimana del Tempo Ordinario"
 #: src/WeekdayNameBuilder.php:352
 #, fuzzy, php-format
 msgid "%1$s after Ash Wednesday"
-msgstr "dopo le Ceneri"
+msgstr "%1$s dopo le Ceneri"
 
 #. translators: Being replaced by "%1$s after Ash Wednesday"
 #: src/WeekdayNameBuilder.php:355
@@ -2153,7 +2153,7 @@ msgstr "dopo le Ceneri"
 #: src/WeekdayNameBuilder.php:370
 #, fuzzy, php-format
 msgid "%2$s Day within the Octave of the Nativity of the Lord"
-msgstr "%s fra l'Ottava di Pasqua"
+msgstr "%2$s nel giorno dell'Ottava della Natività del Signore"
 
 #. translators: %s is an ordinal number (second, third...). Being replaced by "%2$s Day within the Octave of the Nativity of the Lord"
 #: src/WeekdayNameBuilder.php:373
@@ -2165,7 +2165,7 @@ msgstr "%s giorno fra l'Ottava di Natale"
 #: src/WeekdayNameBuilder.php:389
 #, fuzzy, php-format
 msgid "%1$s - Christmas Weekday"
-msgstr "%s - Feria del Tempo di Natale"
+msgstr "%1$s - feria natalizia"
 
 #. translators: Christmas weekday name pattern. Being replaced by "%1$s - Christmas Weekday"
 #: src/WeekdayNameBuilder.php:395
