@@ -462,10 +462,12 @@ final class AmbrosianPrecedenceResolver implements PrecedenceResolver
 
         if ($ctx->cal->inSolemnities($monday)) {
             $saturday = ( clone $loser->date )->sub(new \DateInterval('P1D'));
+            // The solemnity that keeps it from the Monday is named too, after the Sunday that impedes it.
+            $mondayKey = $ctx->cal->solemnityKeyFromDate($monday);
 
             $ctx->cal->moveLiturgicalEventDate($loserKey, $saturday);
 
-            $ctx->addMessage(MessageKind::MOVED, date: $saturday, eventKeys: [$loserKey, $winner->event_key], text: sprintf(
+            $ctx->addMessage(MessageKind::MOVED, date: $saturday, eventKeys: array_values(array_filter([$loserKey, $winner->event_key, $mondayKey], static fn (?string $key): bool => null !== $key)), text: sprintf(
                 /**translators: 1: name of a Solemnity, 2: name of the Sunday, 3: date, 4: date of the following Monday, 5: date of the preceding Saturday */
                 _('The Solemnity \'%1$s\' is impeded by the higher-ranking Sunday \'%2$s\' on %3$s; the following Monday, %4$s, is already occupied by another solemnity, so it is anticipated to the preceding Saturday, %5$s.'),
                 $loser->name,

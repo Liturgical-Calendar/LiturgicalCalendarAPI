@@ -335,6 +335,28 @@ final class CalendarMessageEventKeysTest extends AbstractHandlerTestCase
         self::assertSame('2023-08-06T00:00:00+00:00', $message['date']);
     }
 
+    public function testTheHolyFamilyOnDecember30IsDatedThatDay(): void
+    {
+        // Christmas 2022 is a Sunday, so the Holy Family is kept on 30 December
+        $body    = $this->calendar(['2022'], '/calendar/2022?year_type=CIVIL', 'en');
+        $message = self::theMessageWith(self::messages($body), 'rather than on the Sunday after Christmas');
+
+        self::assertSame(MessageKind::MOVED->value, $message['kind']);
+        self::assertSame(['HolyFamily', 'Christmas'], $message['event_keys']);
+        self::assertSame('2022-12-30T00:00:00+00:00', $message['date']);
+    }
+
+    /**
+     * @param array<string,mixed> $body
+     */
+    private static function locale(array $body): string
+    {
+        $settings = $body['settings'] ?? null;
+        self::assertIsArray($settings);
+        self::assertIsString($settings['locale'] ?? null);
+        return $settings['locale'];
+    }
+
     /**
      * The kind, the keys and the date of each message, in order.
      *
@@ -348,11 +370,16 @@ final class CalendarMessageEventKeysTest extends AbstractHandlerTestCase
 
     public function testKindKeysAndDateDoNotDependOnTheLocale(): void
     {
-        $en = self::shape($this->calendar(['nation', 'IT', '2025'], '/calendar/nation/IT/2025', 'en'));
-        $it = self::shape($this->calendar(['nation', 'IT', '2025'], '/calendar/nation/IT/2025', 'it'));
+        // Canada is kept in English and in French, so the two requests really are in two languages
+        $enBody = $this->calendar(['nation', 'CA', '2025'], '/calendar/nation/CA/2025', 'en');
+        $frBody = $this->calendar(['nation', 'CA', '2025'], '/calendar/nation/CA/2025', 'fr');
+        self::assertNotSame(self::locale($enBody), self::locale($frBody), 'The two calendars are in different languages');
+        self::assertNotSame(array_column(self::messages($enBody), 'text'), array_column(self::messages($frBody), 'text'), 'The texts are translated');
+        $en = self::shape($enBody);
+        $fr = self::shape($frBody);
 
         self::assertNotSame([], $en);
-        self::assertSame($en, $it);
+        self::assertSame($en, $fr);
         self::assertNotSame([], array_filter($en, static fn (array $m): bool => [] !== $m[1]), 'Some message names a celebration');
     }
 }

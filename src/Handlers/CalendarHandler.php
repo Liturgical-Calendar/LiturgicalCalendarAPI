@@ -2712,7 +2712,7 @@ final class CalendarHandler extends AbstractHandler
 
         if (LiturgicalEventCollection::dateIsSunday($Christmas->date)) {
             $HolyFamily = $this->createPropriumDeTemporeLiturgicalEventByKey('HolyFamily', DateTime::fromFormat('30-12-' . $this->CalendarParams->Year));
-            $this->message(MessageKind::MOVED, date: $Christmas->date, eventKeys: ['HolyFamily', 'Christmas'], text: sprintf(
+            $this->message(MessageKind::MOVED, date: $HolyFamily->date, eventKeys: ['HolyFamily', 'Christmas'], text: sprintf(
                 /**translators: 1: LiturgicalEvent name (Christmas), 2: Requested calendar year, 3: LiturgicalEvent name (Holy Family), 4: New date for Holy Family */
                 _('\'%1$s\' falls on a Sunday in the year %2$d, therefore the Feast \'%3$s\' is celebrated on %4$s rather than on the Sunday after Christmas.'),
                 $Christmas->name,

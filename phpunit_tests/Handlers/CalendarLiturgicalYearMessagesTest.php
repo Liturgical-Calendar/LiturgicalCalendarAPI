@@ -188,6 +188,13 @@ final class CalendarLiturgicalYearMessagesTest extends AbstractHandlerTestCase
         self::assertSame([], self::anticipationOfStAmbrose($this->ambrosianCalendar(2025, YearType::LITURGICAL)));
     }
 
+    public function testTheAnticipationOfStAmbroseNamesTheSolemnityThatKeepsItFromMonday(): void
+    {
+        $messages = self::anticipationOfStAmbrose($this->ambrosianCalendar(2025, YearType::CIVIL));
+        self::assertCount(1, $messages);
+        self::assertSame(['StAmbrose', 'Advent4', 'ImmaculateConception'], $messages[0]['event_keys']);
+    }
+
     /**
      * The messages that St Ambrose is moved to Saturday 6 December 2025, matched by key and date rather than by text.
      *
