@@ -31,6 +31,14 @@ final class RowDecreeTest extends TestCase
         );
     }
 
+    public function testCitationEscapesTheProtocolForTheHtmlOfAMessage(): void
+    {
+        self::assertSame(
+            'a decree of the Apostolic See (Prot. N. 1/15&lt;b&gt; &amp; &quot;x&quot;)',
+            RowDecree::fromArray(['authority' => 'dicastery', 'protocol' => '1/15<b> & "x"'])->citation()
+        );
+    }
+
     public function testAnAuthorityAloneIsRefused(): void
     {
         $this->expectException(\ValueError::class);
