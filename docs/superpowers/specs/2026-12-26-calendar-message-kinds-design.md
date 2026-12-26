@@ -86,8 +86,8 @@ How the families of today's messages map, as a guide (the builder classifies eac
 kind only where the table above says so more exactly):
 
 - "has been added on … since the year …" → `added`.
-- "is transferred from … to …", "has been moved from … to …", "transferred to the following Monday", "anticipated",
-  "celebrated on … instead of Holy Thursday" → `moved`.
+- "is transferred from … to …", "has been moved from … to …", "transferred to the following Monday", "anticipated"
+  → `moved`.
 - "is suppressed by", "is superseded by", "is omitted in the year", "is not kept on … either", "impeded … omitted this
   year" → `suppressed`.
 - "would have been suppressed … has been reinstated"; a memorial settled back by a grade row → `reinstated`.
@@ -98,7 +98,8 @@ kind only where the table above says so more exactly):
 - "… but could not be applied to the year", "was not added … because it conflicts", "has been moved … but this could
   not take place" → `not_applied`.
 - "would have been transferred … however it is suppressed by" → `suppressed`.
-- "the holy days of obligation differ", "could not be calculated with its own settings" → `settings`.
+- "the holy days of obligation differ", "could not be calculated with its own settings", "celebrated on … instead of
+  Holy Thursday" (the Chrism Mass) → `settings`.
 - "Cannot create mobile liturgical event", "Cannot create liturgical event with key", "tried to declare a new
   liturgical event", "tried to modify … no such event", "override … already set to that value", "skipped because a
   liturgical event with the same key", "Could not find a sanctorale data file", "could not be derived from the diocese
@@ -163,6 +164,15 @@ written, so that the diff of the crop is visible on its own.
 
 Besides the dropped log lines, these croppings are the only change to which messages a calendar gives.
 
+As built:
+
+- A message about one celebration on one day keeps its date even when its kind is `info` or `data_issue` (the Eternal
+  High Priest message, the patron-grade and grade-override rows), as a `settings` message about the Chrism Mass does.
+  Without the date, a liturgical year would show the copies of both civil years it is built from.
+- The Ambrosian liturgical-year golden master was added, but it cannot show messages: `GoldenMaster::normalize()` drops
+  the messages of non-English locales, and the Ambrosian rite has only `it` and `la`. The crop is therefore proven by
+  tests in `CalendarLiturgicalYearMessagesTest`, and the master pins `litcal` only.
+
 ## Event keys
 
 The site names the keys it already has in hand; it never searches the calendar by name.
@@ -178,14 +188,20 @@ The site names the keys it already has in hand; it never searches the calendar b
 
 Keys that a client cannot look up anywhere (raised by the builder check; settled as the designer's call):
 
-- A superseded generated weekday (an Advent weekday before 17 December, a weekday after Epiphany) is removed from
-  `litcal` and is not in `/events`. Its message still names its key: it is the key that weekday has in `litcal` in a
+- A superseded generated day (every day the engine generates and removes: Advent and Christmas weekdays, weekdays
+  after Epiphany, ordinary weekdays, Saturday memorials of the BVM, Ambrosian ferias and numbered Sundays) is removed
+  from `litcal` and is not in `/events`. Its message still names its key: it is the key that day has in `litcal` in a
   year where it is kept, so it is what a client filters on.
 - A message that a celebration will have no vigil names the celebration's key, not a `_vigil` key that is never made.
 - A `data_issue` message names the key the bad row declares, even when no such celebration exists: that is the key the
   calendar's maintainer will search the source data for.
+- A reduction to a Commemoration names only the memorial: its cause, a privileged season or weekday, is found by date
+  and is not held at the site.
+- The "to make room for '…'" message of a `moveEvent` row names only the moved celebration, because the row gives the
+  other celebration only as a name. Naming it would need a key on the `moveEvent` row: a schema change, left for a
+  follow-up.
 - The invariant test therefore checks every key of every message that is not a `data_issue` against `litcal`,
-  `/events` of that calendar, and the keys of the generated weekdays; for a group, against the `/events` of the nation
+  `/events` of that calendar, and the keys of the generated days; for a group, against the `/events` of the nation
   and of each member diocese, with the `{diocese_id}_` prefix removed.
 
 ## Output formats

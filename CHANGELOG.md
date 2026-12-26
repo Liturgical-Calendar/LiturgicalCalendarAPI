@@ -13,6 +13,11 @@
   the answers it would refuse (including a `429` from the rate limit), and `DEVELOPER_DASHBOARD_URL` is quoted in the refusals.
   `GET /health` reports both settings in `api_keys.required` and `api_keys.required_from` (`misconfigured` for a value it
   cannot read). The deploy workflow now checks `/health` instead of `/calendars`, and prints its `api_keys` block
+* **breaking:** each entry of a `/calendar` response's `messages` is now an object `{text, kind, date?, event_keys}` instead of a string (in XML, a
+  `Message` element with `kind` and `date` attributes and `Text` and `EventKeys` children). `kind` is one of `added`, `moved`, `suppressed`,
+  `reinstated`, `coinciding`, `grade_changed`, `renamed`, `not_applied`, `settings`, `data_issue`, `info`; `event_keys` names the celebrations the
+  message is about. Two log messages about found missal and sanctorale files are gone, and an Ambrosian liturgical year now drops the dated messages
+  outside it, as a Roman one does
 * **behaviour change:** `GET /health` now has its own per-IP allowance, `HEALTH_RATE_LIMIT` (default 600 requests an hour), independent of
   `UNAUTHENTICATED_RATE_LIMIT`: monitors can no longer use up the anonymous allowance, nor be refused by it. Before, `/health` shared the
   anonymous allowance (10 an hour by default), which also bounded the database and outbox work each `/health` request does. A deployment that
