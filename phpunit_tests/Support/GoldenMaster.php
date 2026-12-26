@@ -100,6 +100,28 @@ final class GoldenMaster
             'headers'    => ['Accept' => 'application/json'],
             'pathParams' => ['diocese', 'romamo_it', '2023'],
         ],
+        // The 1983 Italian Missal's names before Advent 2020, the current ones from then (#1262)
+        [
+            'label'      => 'nation-IT-2019',
+            'method'     => 'GET',
+            'uri'        => '/calendar/nation/IT/2019',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['nation', 'IT', '2019'],
+        ],
+        [
+            'label'      => 'nation-IT-2021-litur',
+            'method'     => 'GET',
+            'uri'        => '/calendar/nation/IT/2021?year_type=LITURGICAL',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['nation', 'IT', '2021'],
+        ],
+        [
+            'label'      => 'diocese-romamo-2019',
+            'method'     => 'GET',
+            'uri'        => '/calendar/diocese/romamo_it/2019',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['diocese', 'romamo_it', '2019'],
+        ],
         [
             'label'      => 'nation-CA-2025',
             'method'     => 'GET',

@@ -85,6 +85,12 @@ class JsonDataConstants
     public const MISSALS_FOLDER = JsonDataConstants::ROMAN_RITE_FOLDER . '/missals';
 
     /**
+     * Data about national Missal editions, one folder per edition id, kept outside the missals tree because an edition
+     * need not have a sanctorale of its own (#1262, #1270).
+     */
+    public const MISSAL_EDITIONS_FOLDER = JsonDataConstants::ROMAN_RITE_FOLDER . '/missal_editions';
+
+    /**
      * The file containing the missal data, with a placeholder for the actual missal folder name.
      * Evaluates to 'jsondata/sourcedata/rite/roman/missals/{missal_folder}/{missal_folder}.json'.
      */

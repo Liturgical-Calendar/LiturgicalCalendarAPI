@@ -1,0 +1,57 @@
+{
+    "$schema": "https://json-schema.org/draft-07/schema#",
+    "title": "MissalNotes",
+    "description": "SOURCE-DATA shape: the curator notes of one national Missal edition, for one locale (#1270). Each note explains where the API departs from the edition as printed; it is shown on celebrations dated within the edition's period, in the edition's language.",
+    "type": "array",
+    "items": {
+        "$ref": "#/definitions/MissalNote"
+    },
+    "definitions": {
+        "SingleLine": {
+            "type": "string",
+            "description": "one line, without control characters, which XML and iCalendar cannot carry",
+            "pattern": "^[^\u0000-\u001F\u007F]*$"
+        },
+        "MissalNote": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [ "event_key", "kind", "printed", "text", "source" ],
+            "properties": {
+                "event_key": {
+                    "$ref": "./CommonDef.json#/definitions/EventKey"
+                },
+                "kind": {
+                    "type": "string",
+                    "enum": [ "name_differs_from_missal" ]
+                },
+                "printed": {
+                    "allOf": [{ "$ref": "#/definitions/SingleLine" }],
+                    "description": "the name as the edition prints it",
+                    "minLength": 1
+                },
+                "text": {
+                    "type": "string",
+                    "description": "the note, in the edition's language; no control characters but tab and line breaks, which XML and iCalendar cannot carry",
+                    "minLength": 1,
+                    "pattern": "^[^\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]*$"
+                },
+                "source": {
+                    "type": "object",
+                    "description": "what the API follows instead",
+                    "additionalProperties": false,
+                    "required": [ "label" ],
+                    "properties": {
+                        "label": {
+                            "allOf": [{ "$ref": "#/definitions/SingleLine" }],
+                            "minLength": 1
+                        },
+                        "register_id": {
+                            "$ref": "#/definitions/SingleLine",
+                            "description": "the id of the entry in docs/decrees/notitiae-register.json"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
