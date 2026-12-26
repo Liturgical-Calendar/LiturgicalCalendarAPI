@@ -7,6 +7,7 @@ use LiturgicalCalendar\Api\Enum\LitCommon;
 use LiturgicalCalendar\Api\Enum\LitGrade;
 use LiturgicalCalendar\Api\Enum\LitLocale;
 use LiturgicalCalendar\Api\Enum\LitSeason;
+use LiturgicalCalendar\Api\Enum\MessageKind;
 use LiturgicalCalendar\Api\LatinUtils;
 use LiturgicalCalendar\Api\Params\CalendarParams;
 use LiturgicalCalendar\Api\Map\LiturgicalEventsMap;
@@ -112,7 +113,7 @@ final class LiturgicalEventCollection
     /** @var array<string,string> Translation map */
     private readonly array $T;
 
-    /** @var list<array{date:DateTime,message:string}> The messages, each with the day of the celebration it is about. */
+    /** @var list<CalendarMessage> The messages, each with the day of the celebration it is about. */
     private array $Messages;
 
     private \IntlDateFormatter $dayOfTheWeek;
@@ -439,7 +440,7 @@ final class LiturgicalEventCollection
      * celebration whose vigil it is about, so that a liturgical year calculated from two civil years keeps only the
      * messages about its own days.
      *
-     * @return list<array{date:DateTime,message:string}>
+     * @return list<CalendarMessage>
      */
     public function getMessages(): array
     {
@@ -450,12 +451,13 @@ final class LiturgicalEventCollection
      * Adds a message about the vigil of a celebration.
      *
      * @param LiturgicalEvent $litEvent The celebration whose vigil the message is about.
+     * @param MessageKind $kind What the message is about.
      * @param string $message The message.
      * @return void
      */
-    private function addVigilMessage(LiturgicalEvent $litEvent, string $message): void
+    private function addVigilMessage(LiturgicalEvent $litEvent, MessageKind $kind, string $message): void
     {
-        $this->Messages[] = ['date' => clone $litEvent->date, 'message' => $message];
+        $this->Messages[] = new CalendarMessage($kind, $message, $litEvent->date);
     }
 
     /**
@@ -2228,14 +2230,14 @@ final class LiturgicalEventCollection
             );
         }
 
-        $this->addVigilMessage($litEvent, '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> '
+        $this->addVigilMessage($litEvent, MessageKind::COINCIDING, '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> '
             . $intro . ' ' . $outcome . ' (' . sprintf(
                 '<a href="%s" target="_blank">Notitiae 20 (1984) 603-605</a>',
                 'https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf'
             ) . ')');
 
         if ($leftToTheOrdinary) {
-            $this->addVigilMessage($litEvent, '<span style="padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;">'
+            $this->addVigilMessage($litEvent, MessageKind::COINCIDING, '<span style="padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;">'
                 . _('TO BE DECIDED BY THE ORDINARY') . '</span> ' . sprintf(
                     /**translators: 1: name of the celebration whose evening it is, 2: name of the celebration of the following day, 3: year */
                     _('\'%1$s\' and \'%2$s\', the day after, are both of precept in the year %3$d. No universal norm settles which Mass is celebrated on that evening: this calendar follows the general indications given above, and the local Ordinary indicates the practice to follow in the diocese at the beginning of the year, departing from them if pastoral reasons call for it.'),
@@ -2264,7 +2266,7 @@ final class LiturgicalEventCollection
         $litEvent->has_vesper_i                = true;
         $coincidingEvent->event->has_vesper_ii = false;
 
-        $this->addVigilMessage($litEvent, '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> ' . sprintf(
+        $this->addVigilMessage($litEvent, MessageKind::COINCIDING, '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> ' . sprintf(
             _('The Vigil Mass for the %1$s \'%2$s\' coincides with the %3$s \'%4$s\' in the year %5$d. As per %6$s, the first has precedence, therefore the Vigil Mass is confirmed as are I Vespers.'),
             $litEventGradeLcl,
             $litEvent->name,
@@ -2446,7 +2448,7 @@ final class LiturgicalEventCollection
         $this->liturgicalEvents->removeEvent($litEvent->event_key . '_vigil');
         $litEvent->has_vigil_mass = false;
         $litEvent->has_vesper_i   = false;
-        $this->addVigilMessage($litEvent, '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> ' . sprintf(
+        $this->addVigilMessage($litEvent, MessageKind::COINCIDING, '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> ' . sprintf(
             _('The Vigil Mass for the %1$s \'%2$s\' coincides with the %3$s \'%4$s\' in the year %5$d. This last Solemnity takes precedence, therefore it will maintain Vespers II and an evening Mass, while the first Solemnity will not have a Vigil Mass or Vespers I.'),
             $litEventGradeLcl,
             $litEvent->name,

@@ -106,13 +106,4 @@ final class CalendarMessageTest extends TestCase
         $this->assertSame('2', (string) $messages[2]['idx']);
         $this->assertSame('C', (string) $messages[2]->EventKeys->Key[0]);
     }
-
-    public function testXmlStillAcceptsStringMessages(): void
-    {
-        $xml = new \SimpleXMLElement('<LiturgicalCalendar/>');
-        Utilities::convertArray2XML(['messages' => ['a & <b>']], $xml);
-
-        $this->assertSame('a & <b>', (string) $xml->Messages->Message[0]);
-        $this->assertSame('0', (string) $xml->Messages->Message[0]['idx']);
-    }
 }

@@ -211,28 +211,23 @@ class Utilities
 
     /**
      * Adds a <Message> element for each message of the calendar. A message is the array that
-     * {@see \LiturgicalCalendar\Api\Models\Calendar\CalendarMessage::jsonSerialize()} gives, or a plain string.
+     * {@see \LiturgicalCalendar\Api\Models\Calendar\CalendarMessage::jsonSerialize()} gives.
      *
      * @param array<mixed> $messages
      * @param \SimpleXMLElement $xml The <Messages> element.
      * @return void
-     * @throws \UnexpectedValueException When an item is neither a message array nor a string.
+     * @throws \UnexpectedValueException When an item is not a message array.
      */
     private static function addMessageElements(array $messages, \SimpleXMLElement $xml): void
     {
         foreach ($messages as $idx => $message) {
-            if (is_string($message)) {
-                $xml->addChild('Message', htmlspecialchars($message))->addAttribute('idx', $idx . '');
-                continue;
-            }
-
             if (
                 false === is_array($message)
                 || false === is_string($message['text'] ?? null)
                 || false === is_string($message['kind'] ?? null)
                 || false === is_array($message['event_keys'] ?? null)
             ) {
-                throw new \UnexpectedValueException('Value of message ' . $idx . ' must be a calendar message or a string');
+                throw new \UnexpectedValueException('Value of message ' . $idx . ' must be a calendar message');
             }
 
             $el = $xml->addChild('Message');
