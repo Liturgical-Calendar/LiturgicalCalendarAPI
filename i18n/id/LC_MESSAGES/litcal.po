@@ -8,9 +8,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-26 12:04+0000\n"
-"PO-Revision-Date: 2026-12-26 12:02+0000\n"
+"PO-Revision-Date: 2026-12-26 12:21+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Indonesian <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/id/>\n"
@@ -2084,7 +2084,7 @@ msgstr "%1$s (Prot. N. %2$s)"
 #: src/WeekdayNameBuilder.php:299
 #, fuzzy, php-format
 msgid "%1$s of the %3$s Week of Advent"
-msgstr "Pekan %s Adven"
+msgstr "%1$s dalam Pekan ke-%3$s Masa Adven"
 
 #. translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week of Advent"
 #: src/WeekdayNameBuilder.php:301
@@ -2096,7 +2096,7 @@ msgstr "Pekan %s Adven"
 #: src/WeekdayNameBuilder.php:312
 #, fuzzy, php-format
 msgid "%1$s of the %3$s Week of Lent"
-msgstr "Pekan %s Prapaskah"
+msgstr "%1$s dalam Pekan ke-%3$s Masa Prapaskah"
 
 #. translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week of Lent"
 #: src/WeekdayNameBuilder.php:314
@@ -2108,7 +2108,7 @@ msgstr "Pekan %s Prapaskah"
 #: src/WeekdayNameBuilder.php:325
 #, fuzzy, php-format
 msgid "%1$s of the %3$s Week of Easter"
-msgstr "Pekan %s Paskah"
+msgstr "%1$s dalam Pekan ke-%3$s Masa Paskah"
 
 #. translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week of Easter"
 #: src/WeekdayNameBuilder.php:327
@@ -2120,7 +2120,7 @@ msgstr "Pekan %s Paskah"
 #: src/WeekdayNameBuilder.php:338
 #, fuzzy, php-format
 msgid "%1$s of the %3$s Week in Ordinary Time"
-msgstr "Pekan Biasa %s"
+msgstr "%1$s pada Pekan Biasa ke-%3$s"
 
 #. translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week in Ordinary Time"
 #: src/WeekdayNameBuilder.php:340
@@ -2132,7 +2132,7 @@ msgstr "Pekan Biasa %s"
 #: src/WeekdayNameBuilder.php:352
 #, fuzzy, php-format
 msgid "%1$s after Ash Wednesday"
-msgstr "setelah Rabu Abu"
+msgstr "%1$s setelah Rabu Abu"
 
 #. translators: Being replaced by "%1$s after Ash Wednesday"
 #: src/WeekdayNameBuilder.php:355
@@ -2143,7 +2143,7 @@ msgstr "setelah Rabu Abu"
 #: src/WeekdayNameBuilder.php:370
 #, fuzzy, php-format
 msgid "%2$s Day within the Octave of the Nativity of the Lord"
-msgstr "%s dalam Oktaf Paskah"
+msgstr "%2$s Hari dalam Oktaf Kelahiran Tuhan"
 
 #. translators: %s is an ordinal number (second, third...). Being replaced by "%2$s Day within the Octave of the Nativity of the Lord"
 #: src/WeekdayNameBuilder.php:373
@@ -2155,7 +2155,7 @@ msgstr "Hari %s pada Oktaf Natal"
 #: src/WeekdayNameBuilder.php:389
 #, fuzzy, php-format
 msgid "%1$s - Christmas Weekday"
-msgstr "%s - Hari Biasa Masa Natal"
+msgstr "%1$s - Hari Biasa Natal"
 
 #. translators: Christmas weekday name pattern. Being replaced by "%1$s - Christmas Weekday"
 #: src/WeekdayNameBuilder.php:395
