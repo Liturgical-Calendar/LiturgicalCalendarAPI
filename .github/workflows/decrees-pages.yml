@@ -1,0 +1,66 @@
+name: Decrees pages
+
+# Renders the register of decrees and responsa ad dubia (docs/decrees/notitiae-register.json) into pages, and deploys
+# them to GitHub Pages on every push to development that can change them. A pull request, or a manual run on another branch, only builds them.
+
+on:
+  push:
+    branches: [development]
+    paths:
+      - docs/decrees/notitiae-register.json
+      - scripts/notitiae/**
+      - jsondata/sourcedata/rite/roman/calendars/dioceses/**
+      - .github/workflows/decrees-pages.yml
+  pull_request:
+    paths:
+      - docs/decrees/notitiae-register.json
+      - scripts/notitiae/**
+      - jsondata/sourcedata/rite/roman/calendars/dioceses/**
+      - .github/workflows/decrees-pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: decrees-pages-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Render the pages
+        run: scripts/notitiae/pages/build.sh _decrees_site
+
+      - name: Configure Pages
+        if: github.ref == 'refs/heads/development'
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Build the site with Jekyll
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
+        with:
+          source: _decrees_site
+          destination: _site
+
+      - name: Upload the site
+        if: github.ref == 'refs/heads/development'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+
+  deploy:
+    if: github.ref == 'refs/heads/development'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
