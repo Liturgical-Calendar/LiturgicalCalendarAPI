@@ -22980,7 +22980,8 @@
                 "action": "makePatron",
                 "since_year": 1939,
                 "until_year": 1999,
-                "url": "https://www.vatican.va/content/pius-xii/it/briefs/documents/hf_p-xii_brief_19390618_patroni-italia.html"
+                "url": "https://www.vatican.va/content/pius-xii/it/briefs/documents/hf_p-xii_brief_19390618_patroni-italia.html",
+                "reason": "Records St Catherine of Siena as patron of Italy."
               }
             },
             {
@@ -22991,7 +22992,8 @@
               "metadata": {
                 "action": "makePatron",
                 "since_year": 1939,
-                "url": "https://www.vatican.va/content/pius-xii/it/briefs/documents/hf_p-xii_brief_19390618_patroni-italia.html"
+                "url": "https://www.vatican.va/content/pius-xii/it/briefs/documents/hf_p-xii_brief_19390618_patroni-italia.html",
+                "reason": "Records St Francis of Assisi as patron of Italy."
               }
             },
             {
@@ -23003,7 +23005,8 @@
                 "action": "setProperty",
                 "property": "grade",
                 "since_year": 2017,
-                "url": "https://liturgico.chiesacattolica.it/memoria-di-san-nicola/"
+                "url": "https://liturgico.chiesacattolica.it/memoria-di-san-nicola/",
+                "reason": "Records the grade that St Nicholas is given in Italy."
               }
             }
           ],
@@ -23058,7 +23061,8 @@
               },
               "metadata": {
                 "action": "makePatron",
-                "since_year": 1970
+                "since_year": 1970,
+                "reason": "Records the Immaculate Conception as patron of the United States."
               }
             },
             {
@@ -23280,7 +23284,8 @@
                   "it": "it",
                   "es": "es",
                   "la": "la"
-                }
+                },
+                "reason": "Records St Benedict as patron of Europe."
               }
             },
             {
@@ -23297,7 +23302,8 @@
                   "it": "it",
                   "la": "la",
                   "pt": "pt"
-                }
+                },
+                "reason": "Records Sts Cyril and Methodius as patrons of Europe."
               }
             },
             {
@@ -23317,7 +23323,8 @@
                   "it": "it",
                   "la": "la",
                   "pt": "pt"
-                }
+                },
+                "reason": "Records St Bridget as patron of Europe."
               }
             }
           ],
@@ -23378,7 +23385,8 @@
                 "url": "https://www.vatican.va/content/pius-xi/la/encyclicals/documents/hf_p-xi_enc_19271215_rerum-ecclesiae.html",
                 "url_lang_map": {
                   "la": "la"
-                }
+                },
+                "reason": "Records St Francis Xavier as patron of Asia."
               }
             }
           ],

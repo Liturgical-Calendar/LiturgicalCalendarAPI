@@ -27,6 +27,7 @@
             "metadata": {
                 "action": "makePatron",
                 "since_year": 1999,
+                "reason": "Recorded as a patron of the region.",
                 "url": "https://example.com/patron-decree",
                 "url_lang_map": {
                     "en": "en"

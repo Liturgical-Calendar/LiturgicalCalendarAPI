@@ -8,7 +8,8 @@
             "metadata": {
                 "action": "makePatron",
                 "since_year": 1979,
-                "form_rownum": 0
+                "form_rownum": 0,
+                "reason": "Patron of the diocese of Haarlem–Amsterdam, as the diocese's Dutch name for the solemnity states."
             }
         },
         {
@@ -47,7 +48,8 @@
             "metadata": {
                 "action": "makePatron",
                 "since_year": 1979,
-                "form_rownum": 1
+                "form_rownum": 1,
+                "reason": "Secondary patrons of the diocese of Haarlem–Amsterdam, as the diocese's Dutch name for the memorial states."
             }
         },
         {
@@ -98,7 +100,8 @@
             "metadata": {
                 "action": "makePatron",
                 "since_year": 1979,
-                "form_rownum": 2
+                "form_rownum": 2,
+                "reason": "Not a patronage: St Thérèse is lowered to an optional memorial so that St Bavo, kept on the same day, is an equal choice; to be rewritten as a grade row (#1256)."
             }
         },
         {

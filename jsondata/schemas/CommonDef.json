@@ -8764,6 +8764,48 @@
                 "Pacific/Wallis"
             ]
         },
+        "RowDecree": {
+            "type": "object",
+            "title": "Row decree",
+            "description": "The decree, or the missal, on which a calendar row rests. Names the authority and at least one way of finding the document.",
+            "additionalProperties": false,
+            "properties": {
+                "authority": {
+                    "type": "string",
+                    "enum": ["dicastery", "bishops_conference", "local_ordinary"],
+                    "description": "Who issued the decree: the Dicastery for Divine Worship (the Apostolic See), the Bishops' Conference, or the diocesan Bishop."
+                },
+                "protocol": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^(?![Pp][Rr][Oo][Tt]\\b)\\S",
+                    "description": "The protocol number of the decree, as printed on it but without the \"Prot. N.\" before it, for example 291/15 or CD 199/81: the citation adds it."
+                },
+                "date": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$",
+                    "description": "The date of the decree: YYYY, YYYY-MM or YYYY-MM-DD (the source often gives only a month)."
+                },
+                "url": {
+                    "type": "string",
+                    "format": "uri",
+                    "pattern": "^https://",
+                    "description": "Must be an absolute https:// URL of the document."
+                },
+                "register_id": {
+                    "type": "string",
+                    "pattern": "^N[0-9]{4}-[0-9A-Za-z-]+$",
+                    "description": "The id of the entry for this decree in the Notitiae register (docs/decrees/notitiae-register.json)."
+                },
+                "decree_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The id of this decree in the decrees source data (jsondata/sourcedata/rite/roman/decrees/decrees.json)."
+                }
+            },
+            "required": ["authority"],
+            "minProperties": 2
+        },
         "ConditionalRule": {
             "type": "object",
             "title": "Conditional Rule",

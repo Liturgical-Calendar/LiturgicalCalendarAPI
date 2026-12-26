@@ -48,7 +48,8 @@
             },
             "metadata": {
                 "action": "makePatron",
-                "since_year": 1834
+                "since_year": 1834,
+                "reason": "Principal patron of Canada, as the calendar's English and French names for the solemnity state."
             }
         },
         {
@@ -240,7 +241,8 @@
             },
             "metadata": {
                 "action": "makePatron",
-                "since_year": 1876
+                "since_year": 1876,
+                "reason": "St Anne is patron of the province of Quebec, as the calendar's English and French names for the feast state."
             }
         },
         {
@@ -332,7 +334,8 @@
             },
             "metadata": {
                 "action": "makePatron",
-                "since_year": 2016
+                "since_year": 2016,
+                "reason": "Secondary patrons of Canada, as the calendar's English and French names for the feast state."
             }
         },
         {

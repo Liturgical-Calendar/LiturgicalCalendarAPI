@@ -44,8 +44,9 @@ IMPL_INTRO = (
     "This epic tracks decrees and concessions recorded in the Notitiae survey "
     "(`docs/decrees/notitiae-register.json`) that target calendars the API already implements: the "
     "General Roman Calendar, wider regions, nations and dioceses. Each row below counts survey entries "
-    "for that calendar; a decree becomes \"Applied\" once a PR lands it in `jsondata/` and sets "
-    "`api.status` to `applied` in the register."
+    "for that calendar; a decree becomes \"Applied\" once a PR lands it in `jsondata/` and records the "
+    "decision in `docs/decrees/notitiae-review.json`, from which `python3 -m notitiae.merge` sets the "
+    "register's status (never edit the status in the register itself: the merge overwrites it)."
 )
 NOTIMPL_INTRO = (
     "This epic tracks decrees and concessions recorded in the Notitiae survey for calendars the API "
@@ -55,7 +56,8 @@ NOTIMPL_INTRO = (
 )
 
 CHECKLIST_FOOTER_NOTE = (
-    "Do not edit checkboxes by hand — update the register and re-render with `python3 -m notitiae.issues`."
+    "Do not edit checkboxes by hand: record the decision in `docs/decrees/notitiae-review.json`, apply it with "
+    "`python3 -m notitiae.merge`, then re-render with `python3 -m notitiae.issues`."
 )
 
 
@@ -137,9 +139,11 @@ def table_group_key_notimpl(e: dict) -> tuple[str, str]:
 
 
 def checkbox_line(e: dict) -> str:
-    box = "x" if e["api"]["status"] == "applied" else " "
+    box = "x" if e["api"]["status"] in ("applied", "not_applicable") else " "
     s = e["source"]
     applied = f" — applied in {e['api']['applied_in']}" if e["api"]["applied_in"] else ""
+    if e["api"]["status"] == "not_applicable":
+        applied = f" — not applicable: {e['api']['note']}"
     review = " ⚠ needs review" if e["needs_review"] else ""
     return (
         f"- [{box}] `{e['id']}` {e['date'] or '????-??-??'} · {e['protocol'] or 'no protocol'} · {e['summary_en']} "
@@ -148,13 +152,14 @@ def checkbox_line(e: dict) -> str:
 
 
 def compact_checkbox_line(e: dict) -> str:
-    box = "x" if e["api"]["status"] == "applied" else " "
+    box = "x" if e["api"]["status"] in ("applied", "not_applicable") else " "
     s = e["source"]
     summary = e["summary_en"]
     if len(summary) > 100:
         summary = summary[:100] + "…"
     page = s["pdf_pages"][0]
-    return f"- [{box}] `{e['id']}` {e['date'] or '????-??-??'} · {e['protocol'] or 'no protocol'} · {summary} · [p. {page}]({s['url']}#page={page})"
+    label = " · not applicable" if e["api"]["status"] == "not_applicable" else ""
+    return f"- [{box}] `{e['id']}` {e['date'] or '????-??-??'} · {e['protocol'] or 'no protocol'} · {summary} · [p. {page}]({s['url']}#page={page}){label}"
 
 
 def _grouped(entries: list[dict], group_fn) -> list[tuple[tuple[str, str], list[dict]]]:

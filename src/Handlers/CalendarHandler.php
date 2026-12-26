@@ -5218,11 +5218,6 @@ final class CalendarHandler extends AbstractHandler
                 }
             }
 
-            // TODO: if we are only creating new liturgical events here,
-            // will $litEvent->metadata ever be an instance of LitCalItemMakePatronMetadata
-            // or of LitCalItemMoveEventMetadata?
-            // Perhaps we can test this by adding a custom string to mark that the $infoSource was actually elaborated here?
-            // If the custom string is never present, then we can remove this logic entirely.
             $infoSource = $this->newCelebrationInfoSource($litEvent);
 
             // The memorials of its day are settled once all the rows are applied (#1168), see settleTouchedDays()
@@ -5397,8 +5392,8 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
-     * The source a message names for a celebration a wider region or national row creates: the decree of a
-     * `makePatron` row, the Missal of a `moveEvent` row, or none known.
+     * The source a message names for a celebration a wider region or national row creates: the document or decree of a
+     * `createNew` row, the decree of a `makePatron` row, the Missal of a `moveEvent` row, or none known.
      *
      * @param LitCalItem $litEvent The row.
      * @return string
@@ -5406,10 +5401,15 @@ final class CalendarHandler extends AbstractHandler
     private function newCelebrationInfoSource(LitCalItem $litEvent): string
     {
         $infoSource = 'unknown #createNewRegionalOrNationalLiturgicalEvent';
-        if ($litEvent->metadata instanceof LitCalItemMakePatronMetadata) {
+        if ($litEvent->metadata instanceof LitCalItemCreateNewMetadata) {
+            $source = $litEvent->metadata->source($this->CalendarParams->Locale);
+            if ($source !== null) {
+                $infoSource = $source . ' #createNewRegionalOrNationalLiturgicalEvent';
+            }
+        } elseif ($litEvent->metadata instanceof LitCalItemMakePatronMetadata) {
             $infoSource = $litEvent->metadata->getUrl($this->CalendarParams->Locale) . ' #createNewRegionalOrNationalLiturgicalEvent';
         } elseif ($litEvent->metadata instanceof LitCalItemMoveEventMetadata) {
-            $infoSource = RomanMissal::getName($litEvent->metadata->missal) . ' #createNewRegionalOrNationalLiturgicalEvent';
+            $infoSource = $litEvent->metadata->citation() . ' #createNewRegionalOrNationalLiturgicalEvent';
         }
 
         return $infoSource;
@@ -5867,26 +5867,40 @@ final class CalendarHandler extends AbstractHandler
                     if (null === $existingLitEvent) {
                         throw new ServiceUnavailableException('eh daje. Hemo provato a recuperare l\'evento dal calendario, e non c\'era. Hemo provato a recuperarlo dagli eventi soppressi, e non c\'era. Ma \'ndo è andato a fini\'?');
                     }
+                    $decree = $litEventItemMetadata->missal === null ? $litEventItemMetadata->decree : null;
                     $this->addDatedMessage($litEventNewDate, null, sprintf(
-                        /**translators:
-                         * 1. Liturgical grade
-                         * 2. Name of the liturgical event
-                         * 3. Original date of the liturgical event
-                         * 4. New date of the liturgical event
-                         * 5. Year from which the date has been changed
-                         * 6. ID of the national calendar
-                         * 7. Requested calendar year
-                         */
-                        _('The %1$s \'%2$s\' has been moved from %3$s to %4$s since the year %5$d in the national calendar \'%6$s\', applicable to the year %7$d.'),
+                        null === $decree
+                            /**translators:
+                             * 1. Liturgical grade
+                             * 2. Name of the liturgical event
+                             * 3. Original date of the liturgical event
+                             * 4. New date of the liturgical event
+                             * 5. Year from which the date has been changed
+                             * 6. ID of the national calendar
+                             * 7. Requested calendar year
+                             */
+                            ? _('The %1$s \'%2$s\' has been moved from %3$s to %4$s since the year %5$d in the national calendar \'%6$s\', applicable to the year %7$d.')
+                            /**translators:
+                             * 1. Liturgical grade
+                             * 2. Name of the liturgical event
+                             * 3. Original date of the liturgical event
+                             * 4. New date of the liturgical event
+                             * 5. Year from which the date has been changed
+                             * 6. ID of the national calendar
+                             * 7. Requested calendar year
+                             * 8. Decree that authorizes the move, already worded, e.g. "a decree of the Bishops' Conference (Prot. N. 1/16)"
+                             */
+                            : _('The %1$s \'%2$s\' has been moved from %3$s to %4$s since the year %5$d in the national calendar \'%6$s\' as per %8$s, applicable to the year %7$d.'),
                         $existingLitEvent->grade->i18n($this->CalendarParams->Locale, false),
                         $existingLitEvent->name,
                         $this->localeDateFormatter->formatLocalizedDate($existingLitEvent->date),
                         $this->localeDateFormatter->formatLocalizedDate($litEventNewDate),
                         $litEventItemMetadata->since_year,
                         $this->CalendarParams->NationalCalendar,
-                        $this->CalendarParams->Year
+                        $this->CalendarParams->Year,
+                        $decree?->citation() ?? ''
                     ));
-                    $this->moveLiturgicalEventDate($liturgicalEvent->event_key, $litEventNewDate, $litEventItemMetadata->reason, $litEventItemMetadata->missal);
+                    $this->moveLiturgicalEventDate($liturgicalEvent->event_key, $litEventNewDate, $litEventItemMetadata);
                 } else {
                     $this->addDatedMessage($litEventNewDate, null, sprintf(
                         /**translators:
@@ -5913,26 +5927,37 @@ final class CalendarHandler extends AbstractHandler
                 $this->moveLiturgicalEventDate(
                     $liturgicalEvent->event_key,
                     $litEventNewDate,
-                    $litEventItemMetadata->reason,
-                    $litEventItemMetadata->missal
+                    $litEventItemMetadata
                 );
             }
         } else {
             if (null !== $existingLitEvent) {
+                $decree = $litEventItemMetadata->missal === null ? $litEventItemMetadata->decree : null;
                 $this->addDatedMessage($litEventNewDate, null, sprintf(
-                    /**translators:
-                     * 1. event_key of the liturgical event
-                     * 2. New date of the liturgical event
-                     * 3. Year from which the date has been changed
-                     * 4. ID of the national calendar
-                     * 5. Requested calendar year
-                     */
-                    _('The liturgical event \'%1$s\' has been moved to %2$s since the year %3$d in the national calendar \'%4$s\', but this could not take place in the year %5$d since the new date %2$s seems to be a Sunday or a liturgical event of greater rank.'),
+                    null === $decree
+                        /**translators:
+                         * 1. event_key of the liturgical event
+                         * 2. New date of the liturgical event
+                         * 3. Year from which the date has been changed
+                         * 4. ID of the national calendar
+                         * 5. Requested calendar year
+                         */
+                        ? _('The liturgical event \'%1$s\' has been moved to %2$s since the year %3$d in the national calendar \'%4$s\', but this could not take place in the year %5$d since the new date %2$s seems to be a Sunday or a liturgical event of greater rank.')
+                        /**translators:
+                         * 1. event_key of the liturgical event
+                         * 2. New date of the liturgical event
+                         * 3. Year from which the date has been changed
+                         * 4. ID of the national calendar
+                         * 5. Requested calendar year
+                         * 6. Decree that authorizes the move, already worded, e.g. "a decree of the Bishops' Conference (Prot. N. 1/16)"
+                         */
+                        : _('The liturgical event \'%1$s\' has been moved to %2$s since the year %3$d in the national calendar \'%4$s\' as per %6$s, but this could not take place in the year %5$d since the new date %2$s seems to be a Sunday or a liturgical event of greater rank.'),
                     $litEventItem->liturgical_event->event_key,
                     $this->localeDateFormatter->formatLocalizedDate($litEventNewDate),
-                    $litEventItem->metadata->since_year,
+                    $litEventItemMetadata->since_year,
                     $this->CalendarParams->NationalCalendar,
-                    $this->CalendarParams->Year
+                    $this->CalendarParams->Year,
+                    $decree?->citation() ?? ''
                 ));
                 $this->Cal->removeLiturgicalEvent($litEventItem->liturgical_event->event_key);
             }
@@ -6459,11 +6484,12 @@ final class CalendarHandler extends AbstractHandler
      *
      * @param string $event_key The liturgical event key to move
      * @param DateTime $newDate The new date to move the liturgical event to
-     * @param string $inFavorOf The name of the liturgical event that is taking over the original date
-     * @param string $missal The Roman Missal edition to use
+     * @param LitCalItemMoveEventMetadata $metadata The row's metadata: the reason (the liturgical event that is taking over the
+     *                                              original date) and the authority, a Roman Missal edition or else a decree
      */
-    private function moveLiturgicalEventDate(string $event_key, DateTime $newDate, string $inFavorOf, $missal): void
+    private function moveLiturgicalEventDate(string $event_key, DateTime $newDate, LitCalItemMoveEventMetadata $metadata): void
     {
+        $inFavorOf  = $metadata->reason;
         $litEvent   = $this->Cal->getLiturgicalEvent($event_key);
         $newDateStr = $this->localeDateFormatter->formatLocalizedDate($newDate);
 
@@ -6505,15 +6531,18 @@ final class CalendarHandler extends AbstractHandler
             //If the liturgical event has been successfully recreated, let's make a note about that
             if ($litEvent !== null) {
                 $this->addDatedMessage($newDate, null, sprintf(
-                    /**translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. New liturgical event name, 4: Requested calendar year, 5. Old date, 6. New date */
-                    _('The %1$s \'%2$s\' is transferred from %5$s to %6$s as per the %7$s, to make room for \'%3$s\': applicable to the year %4$d.'),
+                    $metadata->missal !== null
+                        ? /**translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. New liturgical event name, 4: Requested calendar year, 5. Old date, 6. New date, 7. Roman Missal edition */
+                          _('The %1$s \'%2$s\' is transferred from %5$s to %6$s as per the %7$s, to make room for \'%3$s\': applicable to the year %4$d.')
+                        : /**translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. New liturgical event name, 4: Requested calendar year, 5. Old date, 6. New date, 7. Decree that authorizes the transfer, already worded, e.g. "a decree of the Bishops' Conference (Prot. N. 1/16)" */
+                          _('The %1$s \'%2$s\' is transferred from %5$s to %6$s as per %7$s, to make room for \'%3$s\': applicable to the year %4$d.'),
                     $litEvent->grade->i18n($this->CalendarParams->Locale),
                     '<i>' . $litEvent->name . '</i>',
                     '<i>' . $inFavorOf . '</i>',
                     $this->CalendarParams->Year,
                     $oldDateStr,
                     $newDateStr,
-                    RomanMissal::getName($missal)
+                    $metadata->citation()
                 ));
                 //$this->Cal->setProperty( $event_key, "name", "[ USA ] " . $litEvent->name );
             }
@@ -6523,13 +6552,16 @@ final class CalendarHandler extends AbstractHandler
                 $coincidingLiturgicalEvent = $this->Cal->determineSundaySolemnityOrFeast($newDate, $event_key);
                 //If the new date is already covered by a Solemnity, Feast or Memorial, then we can't move the celebration, so we simply suppress it
                 $this->addDatedMessage($newDate, null, sprintf(
-                    /**translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. Old date, 4. New date, 5. Source of the information, 6. New liturgical event name, 7. Superseding liturgical event grade, 8. Superseding liturgical event name, 9: Requested calendar year */
-                    _('The %1$s \'%2$s\' would have been transferred from %3$s to %4$s as per the %5$s, to make room for \'%6$s\', however it is suppressed by the %7$s \'%8$s\' in the year %9$d.'),
+                    $metadata->missal !== null
+                        ? /**translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. Old date, 4. New date, 5. Roman Missal edition, 6. New liturgical event name, 7. Superseding liturgical event grade, 8. Superseding liturgical event name, 9: Requested calendar year */
+                          _('The %1$s \'%2$s\' would have been transferred from %3$s to %4$s as per the %5$s, to make room for \'%6$s\', however it is suppressed by the %7$s \'%8$s\' in the year %9$d.')
+                        : /**translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. Old date, 4. New date, 5. Decree that authorizes the transfer, already worded, e.g. "a decree of the Bishops' Conference (Prot. N. 1/16)", 6. New liturgical event name, 7. Superseding liturgical event grade, 8. Superseding liturgical event name, 9: Requested calendar year */
+                          _('The %1$s \'%2$s\' would have been transferred from %3$s to %4$s as per %5$s, to make room for \'%6$s\', however it is suppressed by the %7$s \'%8$s\' in the year %9$d.'),
                     $litEvent->grade->i18n($this->CalendarParams->Locale),
                     '<i>' . $litEvent->name . '</i>',
                     $oldDateStr,
                     $newDateStr,
-                    RomanMissal::getName($missal),
+                    $metadata->citation(),
                     '<i>' . $inFavorOf . '</i>',
                     $coincidingLiturgicalEvent->grade_lcl,
                     $coincidingLiturgicalEvent->event->name,

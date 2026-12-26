@@ -13,7 +13,8 @@
                     "it": "it",
                     "es": "es",
                     "la": "la"
-                }
+                },
+                "reason": "Principal patron of Europe, proclaimed by Paul VI's apostolic letter Pacis nuntius of 24 October 1964, and so kept as a feast in the countries of Europe."
             }
         },
         {
@@ -30,6 +31,13 @@
                     "it": "it",
                     "la": "la",
                     "pt": "pt"
+                },
+                "reason": "Co-patrons of Europe with St Benedict, proclaimed by John Paul II's apostolic letter Egregiae virtutis of 31 December 1980; the Congregation's circular letter of 18 January 1981 has them kept as a feast throughout Europe.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "CD 199\/81",
+                    "date": "1981-01-18",
+                    "register_id": "N1981-CD-199-81"
                 }
             }
         },
@@ -50,6 +58,13 @@
                     "it": "it",
                     "la": "la",
                     "pt": "pt"
+                },
+                "reason": "Co-patroness of Europe, proclaimed by John Paul II's motu proprio Spes aedificandi of 1 October 1999; the Congregation's circular letter of 23 October 1999 has her kept as a feast in every diocese of Europe from 2000.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "2350\/99\/L",
+                    "date": "1999-10-23",
+                    "register_id": "N1999-2350-99-L"
                 }
             }
         },
@@ -70,6 +85,13 @@
                     "it": "it",
                     "la": "la",
                     "pt": "pt"
+                },
+                "reason": "Co-patroness of Europe, proclaimed by John Paul II's motu proprio Spes aedificandi of 1 October 1999; the Congregation's circular letter of 23 October 1999 has her kept as a feast in every diocese of Europe from 2000.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "2350\/99\/L",
+                    "date": "1999-10-23",
+                    "register_id": "N1999-2350-99-L"
                 }
             }
         },
@@ -115,6 +137,13 @@
                     "it": "it",
                     "la": "la",
                     "pt": "pt"
+                },
+                "reason": "Co-patroness of Europe, proclaimed by John Paul II's motu proprio Spes aedificandi of 1 October 1999; the Congregation's circular letter of 23 October 1999 has her kept as a feast in every diocese of Europe from 2000.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "2350\/99\/L",
+                    "date": "1999-10-23",
+                    "register_id": "N1999-2350-99-L"
                 }
             }
         }

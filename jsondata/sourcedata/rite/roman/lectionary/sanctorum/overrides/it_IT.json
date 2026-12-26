@@ -175,6 +175,9 @@
     "StJaneFrancesDeChantal": {
         "gospel_acclamation": ""
     },
+    "StsPontianHippolytus": {
+        "gospel_acclamation": "Matteo 5, 10"
+    },
     "StStephenHungary": {
         "gospel_acclamation": ""
     },
@@ -294,5 +297,32 @@
     },
     "StSylvesterIPope": {
         "gospel_acclamation": ""
+    },
+    "StAdalbert": {
+        "gospel_acclamation": "Giovanni 10, 14"
+    },
+    "StLouisGrignionMontfort": {
+        "gospel_acclamation": "Matteo 28, 19a.20b"
+    },
+    "StChristopherMagallanes": {
+        "gospel_acclamation": "Giacomo 1, 12"
+    },
+    "StRitaCascia": {
+        "gospel_acclamation": "Giovanni 13, 34"
+    },
+    "StAugustineZhaoRong": {
+        "gospel_acclamation": "Giacomo 1, 12"
+    },
+    "StSharbelMakhluf": {
+        "gospel_acclamation": "Matteo 5, 3"
+    },
+    "StPeterClaver": {
+        "gospel_acclamation": "Cf. Giovanni 13, 34"
+    },
+    "HolyNameMary": {
+        "gospel_acclamation": "Cf. Luca 1, 45"
+    },
+    "StsLawrenceRuiz": {
+        "gospel_acclamation": "Matteo 5, 10"
     }
 }

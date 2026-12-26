@@ -3,6 +3,7 @@
 namespace LiturgicalCalendar\Api\Models\Decrees;
 
 use LiturgicalCalendar\Api\Models\AbstractJsonSrcData;
+use LiturgicalCalendar\Api\Models\SourceUrl;
 
 /**
  * Explicit per-language decree URLs, overriding what `url` + `url_lang_map` would produce.
@@ -44,7 +45,7 @@ final class UrlsLangs extends AbstractJsonSrcData
             if (false === $filtered || false === filter_var($filtered, FILTER_VALIDATE_URL)) {
                 throw new \ValueError("`urls_langs.{$lang}` must be a valid URL");
             }
-            $sanitized[$lang] = htmlspecialchars($filtered, ENT_QUOTES);
+            $sanitized[$lang] = SourceUrl::sanitize($filtered, "urls_langs.{$lang}");
         }
 
         $this->urls_langs = $sanitized;
