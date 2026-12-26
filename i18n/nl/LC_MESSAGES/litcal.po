@@ -9,9 +9,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-26 21:00+0000\n"
-"PO-Revision-Date: 2026-12-26 17:40+0000\n"
+"PO-Revision-Date: 2026-12-26 22:21+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Dutch <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/nl/>\n"
@@ -1318,12 +1318,15 @@ msgstr ""
 #.  5. Requested calendar year
 #.
 #: src/Handlers/CalendarHandler.php:4618
-#, php-format
+#, fuzzy, php-format
 msgid ""
 "The row that makes '%1$s' a patron of %2$s gives it the grade of %3$s, lower "
 "than its own grade of %4$s: a patronage does not lower a celebration, which "
 "keeps its grade in the year %5$d."
 msgstr ""
+"De rij die '%1$s' tot patroon van %2$s maakt, geeft het de rang van %3$s, "
+"lager dan de eigen rang van %4$s: een patroonage verlaagt een viering niet, "
+"die haar rang behoudt in het jaar %5$d."
 
 #. translators:
 #.  1. Grade of the liturgical event
@@ -1571,8 +1574,8 @@ msgid ""
 "The %1$s '%2$s' has been moved from %3$s to %4$s since the year %5$d in the "
 "national calendar '%6$s' as per %8$s, applicable to the year %7$d."
 msgstr ""
-"De %1$s '%2$s' is sinds het jaar %5$d in de nationale kalender '%6$s' "
-"verplaatst van %3$s naar %4$s, van toepassing op het jaar %7$d."
+"De %1$s '%2$s' is verplaatst van %3$s naar %4$s sinds het jaar %5$d in de "
+"nationale kalender '%6$s' volgens %8$s, van toepassing op het jaar %7$d."
 
 #. translators:
 #.  1. Name of the liturgical event
@@ -1729,8 +1732,8 @@ msgid ""
 "The %1$s '%2$s' is transferred from %5$s to %6$s as per %7$s, to make room "
 "for '%3$s': applicable to the year %4$d."
 msgstr ""
-"De %1$s '%2$s' wordt verplaatst van %5$s naar %6$s overeenkomstig de %7$s, "
-"om plaats te maken voor '%3$s': van toepassing in het jaar %4$d."
+"De %1$s '%2$s' is overgebracht van %5$s naar %6$s volgens %7$s, om plaats te "
+"maken voor '%3$s': van toepassing op het jaar %4$d."
 
 #. translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. Old date, 4. New date, 5. Roman Missal edition, 6. New liturgical event name, 7. Superseding liturgical event grade, 8. Superseding liturgical event name, 9: Requested calendar year
 #: src/Handlers/CalendarHandler.php:6494
@@ -1752,8 +1755,8 @@ msgid ""
 "to make room for '%6$s', however it is suppressed by the %7$s '%8$s' in the "
 "year %9$d."
 msgstr ""
-"De %1$s '%2$s' zou verplaatst worden van %3$s naar %4$s overeenkomstig de "
-"%5$s, om plaats te maken voor '%6$s', maar wordt vervangen door %7$s '%8$s' "
+"De %1$s '%2$s' zou zijn overgebracht van %3$s naar %4$s volgens %5$s, om "
+"plaats te maken voor '%6$s', maar het wordt onderdrukt door de %7$s '%8$s' "
 "in het jaar %9$d."
 
 #. translators: 1: Name of the Chrism Mass, 2: Name of the weekday of Holy Week on which it is celebrated, 3: Date on which it is celebrated, 4: Requested calendar year
@@ -1835,9 +1838,9 @@ msgid ""
 "calendar of the %3$s since the year %4$d, but the celebration is superseded "
 "on its day in the year %5$d."
 msgstr ""
-"De graad van de viering '%1$s' is veranderd naar '%2$s' in de nationale "
-"kalender '%3$s' sinds het jaar %4$d (%5$s), maar kon niet worden toegepast "
-"op het jaar %6$d omdat de viering niet werd gevonden."
+"De rang van de viering '%1$s' is veranderd in '%2$s' in de kalender van de "
+"%3$s sinds het jaar %4$d, maar de viering wordt op haar dag in het jaar %5$d "
+"vervangen."
 
 #. translators:
 #.  1. Event key of the liturgical event
@@ -1889,8 +1892,8 @@ msgid ""
 "The grade of the %1$s '%2$s' has been changed to '%3$s' in the calendar of "
 "the %4$s since the year %5$d as per %7$s, applicable to the year %6$d."
 msgstr ""
-"De rang van de %1$s '%2$s' is veranderd naar '%3$s' in de nationale kalender "
-"'%4$s' sinds het jaar %5$d (%6$s), van toepassing op het jaar %7$d."
+"De rang van de %1$s '%2$s' is veranderd in '%3$s' in de kalender van de %4$s "
+"sinds het jaar %5$d volgens %7$s, van toepassing op het jaar %6$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Name of the diocese, 3: LiturgicalEvent date, 4: Coinciding liturgical event name, 5: Requested calendar year
 #: src/Handlers/CalendarHandler.php:7458
