@@ -38,4 +38,10 @@ final class CalendarHandlerCacheControlTest extends TestCase
     {
         self::assertSame('private, max-age=0', CalendarHandler::cacheControl(false, 2026, self::at('2027-01-01 00:00:01')));
     }
+
+    public function testAWorkerThatMayHoldOldCataloguesLetsNoBrowserKeepItsAnswer(): void
+    {
+        self::assertSame('private, no-cache', CalendarHandler::cacheControl(true, 2026, self::at('2026-06-15 12:00:00'), true));
+        self::assertSame('private, no-cache', CalendarHandler::cacheControl(false, 2026, self::at('2026-06-15 12:00:00'), true));
+    }
 }
