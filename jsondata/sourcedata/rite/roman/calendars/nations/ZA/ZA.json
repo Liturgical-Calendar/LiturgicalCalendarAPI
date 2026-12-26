@@ -1,0 +1,390 @@
+{
+    "litcal": [
+        {
+            "liturgical_event": {
+                "event_key": "StAdrianOfCanterbury",
+                "color": [ "white" ],
+                "grade": 2,
+                "day": 9,
+                "month": 1,
+                "common": [ "Holy Men and Women:For an Abbot" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1970
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlCyprianMichaelTansi",
+                "color": [ "white" ],
+                "grade": 2,
+                "day": 20,
+                "month": 1,
+                "common": [ "Pastors:For One Pastor" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1999
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlBenedictDaswa",
+                "color": [ "red" ],
+                "grade": 2,
+                "day": 1,
+                "month": 2,
+                "common": [ "Martyrs:For One Martyr" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2016,
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "681/15",
+                    "date": "2015-12-03"
+                }
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlBenedictDaswa",
+                "grade": 3
+            },
+            "metadata": {
+                "action": "setProperty",
+                "property": "grade",
+                "since_year": 2017,
+                "reason": "Kept as a memorial in the Conference's proper calendar, above the optional memorial granted in 2015 (source not yet traced)."
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StAlexanderOfAlexandria",
+                "color": [ "white" ],
+                "grade": 2,
+                "day": 26,
+                "month": 2,
+                "common": [ "Pastors:For a Bishop" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1970
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StBenedictTheAfrican",
+                "color": [ "white" ],
+                "grade": 2,
+                "day": 4,
+                "month": 4,
+                "common": [ "Holy Men and Women:For Religious" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1970
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StZenoOfVerona",
+                "color": [ "white" ],
+                "grade": 2,
+                "day": 12,
+                "month": 4,
+                "common": [ "Pastors:For a Bishop" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1970
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StMarcellinusOfEmbrun",
+                "color": [ "white" ],
+                "grade": 2,
+                "day": 20,
+                "month": 4,
+                "common": [ "Pastors:For a Bishop" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1970
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StPiusV",
+                "day": 28,
+                "month": 4
+            },
+            "metadata": {
+                "action": "moveEvent",
+                "since_year": 1970,
+                "reason": "Our Lady, Mother of Africa",
+                "decree": {
+                    "authority": "bishops_conference",
+                    "url": "https://github.com/jddcef/LiturgicalCalendarAPI/blob/f92bcd03f129345f98ca248907d24f47bb022f7e/p029-proper-calendar-jan-aug.png"
+                }
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "OurLadyMotherOfAfrica",
+                "color": [ "white" ],
+                "grade": 4,
+                "day": 30,
+                "month": 4,
+                "common": [ "Blessed Virgin Mary" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1970
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "MaryHelpOfChristians",
+                "color": [ "white" ],
+                "grade": 3,
+                "day": 24,
+                "month": 5,
+                "common": [ "Blessed Virgin Mary" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1970
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "JesusChristEternalHighPriest",
+                "strtotime": {
+                    "day_of_the_week": "Thursday",
+                    "relative_time": "before",
+                    "event_key": "CorpusChristi"
+                },
+                "color": [ "white" ],
+                "grade": 5,
+                "common": [ "Proper" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2013
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlJosephGerard",
+                "color": [ "white" ],
+                "grade": 2,
+                "day": 29,
+                "month": 5,
+                "common": [ "Pastors:For Missionaries" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1989
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StOnuphrius",
+                "color": [ "white" ],
+                "grade": 2,
+                "day": 12,
+                "month": 6,
+                "common": [ "Holy Men and Women:For a Monk" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1970
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StVictorIPope",
+                "color": [ "red" ],
+                "grade": 2,
+                "day": 28,
+                "month": 7,
+                "common": [ "Martyrs:For One Martyr", "Pastors:For a Pope" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1970
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StJustinDeJacobis",
+                "color": [ "white" ],
+                "grade": 2,
+                "day": 30,
+                "month": 7,
+                "common": [ "Pastors:For a Bishop", "Pastors:For Missionaries" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1976
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlIsidoreBakanja",
+                "color": [ "red" ],
+                "grade": 2,
+                "day": 12,
+                "month": 8,
+                "common": [ "Martyrs:For One Martyr" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1994
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "Assumption",
+                "grade": 6
+            },
+            "metadata": {
+                "action": "makePatron",
+                "since_year": 1970,
+                "reason": "Declared heavenly patroness of the whole Union of South Africa by Pius XII at the request of its bishops, in the letter Suavi quidem of 15 March 1952.",
+                "url": "https://www.vatican.va/archive/aas/documents/AAS-44-1952-ocr.pdf"
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlVictoriaRasoamanarivo",
+                "color": [ "white" ],
+                "grade": 2,
+                "day": 18,
+                "month": 8,
+                "common": [ "Holy Men and Women:For Holy Women" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1989
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StsMauriceCompanions",
+                "color": [ "red" ],
+                "grade": 2,
+                "day": 22,
+                "month": 9,
+                "common": [ "Martyrs:For Several Martyrs" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1970
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StDanielComboni",
+                "color": [ "white" ],
+                "grade": 3,
+                "day": 10,
+                "month": 10,
+                "common": [ "Pastors:For a Bishop", "Pastors:For Missionaries" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2003
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlsDaudiOkeloJildoIrwa",
+                "color": [ "red" ],
+                "grade": 2,
+                "day": 20,
+                "month": 10,
+                "common": [ "Martyrs:For Several Martyrs" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2002
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "AllSaintsOfAfrica",
+                "color": [ "white" ],
+                "grade": 3,
+                "day": 6,
+                "month": 11,
+                "common": [ "Holy Men and Women:For Several Saints" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1970
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "BlClementineAnuarite",
+                "color": [ "red" ],
+                "grade": 2,
+                "day": 1,
+                "month": 12,
+                "common": [ "Martyrs:For a Virgin Martyr" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1985
+            }
+        }
+    ],
+    "settings": {
+        "epiphany": "SUNDAY_JAN2_JAN8",
+        "ascension": "SUNDAY",
+        "corpus_christi": "SUNDAY",
+        "assumption": "SUNDAY_AFTER",
+        "all_saints": "SUNDAY_AFTER",
+        "eternal_high_priest": false,
+        "holydays_of_obligation": {
+            "Christmas": true,
+            "Epiphany": false,
+            "Ascension": false,
+            "CorpusChristi": false,
+            "MaryMotherOfGod": false,
+            "ImmaculateConception": false,
+            "Assumption": false,
+            "StJoseph": false,
+            "StsPeterPaulAp": false,
+            "AllSaints": false
+        }
+    },
+    "settings_history": [
+        {
+            "until_year": 2016,
+            "ascension": "THURSDAY",
+            "assumption": "FIXED_DATE",
+            "holydays_of_obligation": {
+                "Ascension": true,
+                "Assumption": true
+            }
+        },
+        {
+            "until_year": 2007,
+            "holydays_of_obligation": {
+                "MaryMotherOfGod": true,
+                "Assumption": false
+            }
+        }
+    ],
+    "metadata": {
+        "nation": "ZA",
+        "locales": [ "en_ZA" ],
+        "wider_regions": [],
+        "missals": []
+    }
+}
