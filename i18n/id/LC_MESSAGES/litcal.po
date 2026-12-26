@@ -8,9 +8,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-26 10:08+0000\n"
-"PO-Revision-Date: 2026-12-26 01:33+0000\n"
+"PO-Revision-Date: 2026-12-26 12:02+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Indonesian <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/id/>\n"
@@ -1777,8 +1777,8 @@ msgid ""
 "'%1$s' is celebrated on %2$s (%3$s) in the year %4$d, instead of Holy "
 "Thursday, as set by the calendar."
 msgstr ""
-"'%1$s' dipindahkan dari %2$s ke %3$s pada tahun %4$d, sesuai pengaturan "
-"kalender."
+"'%1$s' dirayakan pada %2$s (%3$s) pada tahun %4$d, bukannya Kamis Putih, "
+"sesuai yang ditetapkan kalender."
 
 #. translators: 1. Name of the mobile liturgical event being created, 2. Name of the liturgical event that it is relative to
 #: src/Handlers/CalendarHandler.php:6792
