@@ -69,6 +69,16 @@ final class FerialEventNameGeneratorConsistencyTest extends TestCase
         $this->useGettextLocale(LitLocale::LATIN);
         $latin = new FerialEventNameGenerator(LitLocale::LATIN_PRIMARY_LANGUAGE);
         new FerialEventNameGenerator('it');
-        self::assertSame('Feria II Hebdomadæ Primæ per annum', $latin->generateName('OrdWeekday1Monday'));
+        self::assertSame('Feria II hebdomadæ primæ per annum', $latin->generateName('OrdWeekday1Monday'));
+    }
+
+    /**
+     * A day after Epiphany named by its date is a date name, not "Monday after Epiphany": the date key must be matched
+     * before the weekday one, which would otherwise take "Jan7" for a weekday.
+     */
+    public function testADayAfterEpiphanyKeyedByDateIsNamedByItsDate(): void
+    {
+        $this->useGettextLocale(LitLocale::LATIN);
+        self::assertSame('7 Ianuarii', ( new FerialEventNameGenerator(LitLocale::LATIN_PRIMARY_LANGUAGE) )->generateName('DayAfterEpiphanyJan7'));
     }
 }

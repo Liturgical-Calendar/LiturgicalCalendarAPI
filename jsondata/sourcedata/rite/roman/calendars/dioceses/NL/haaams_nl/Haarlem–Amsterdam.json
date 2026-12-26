@@ -98,10 +98,12 @@
                 "grade": 2
             },
             "metadata": {
-                "action": "makePatron",
+                "action": "setProperty",
+                "property": "grade",
                 "since_year": 1979,
+                "until_year": 2022,
                 "form_rownum": 2,
-                "reason": "Not a patronage: St Thérèse is lowered to an optional memorial so that St Bavo, kept on the same day, is an equal choice; to be rewritten as a grade row (#1256)."
+                "reason": "Lowered to an optional memorial because the diocese keeps 1 October as St Bavo or St Thérèse of the Child Jesus, as the Supplement to the Altaarmissaal (2020, p. 61) gives it, until St Bavo moves to 3 October in 2022."
             }
         },
         {
@@ -115,7 +117,29 @@
             },
             "metadata": {
                 "since_year": 1979,
+                "until_year": 2022,
                 "form_rownum": 1
+            }
+        },
+        {
+            "liturgical_event": {
+                "color": [ "white" ],
+                "grade": 3,
+                "common": [ "Proper" ],
+                "day": 3,
+                "month": 10,
+                "event_key": "HBavo"
+            },
+            "metadata": {
+                "since_year": 2022,
+                "form_rownum": 4,
+                "reason": "Transferred from 1 to 3 October, leaving 1 October to the memorial of St Thérèse of the Child Jesus, from the liturgical year 2021–2022, when the Directorium voor de Nederlandse Kerkprovincie first gives St Bavo on 3 October as an obligatory memorial, although the decree calls it an optional one.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "136/21",
+                    "date": "2021-04-14",
+                    "register_id": "N2021-136-21"
+                }
             }
         },
         {

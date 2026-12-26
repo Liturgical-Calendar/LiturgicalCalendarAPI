@@ -734,12 +734,15 @@ class Utilities
         return $decoded;
     }
 
+    /**
+     * Capitalizes the first letter of a text, including a letter outside ASCII ("štvrtok" → "Štvrtok", #1260).
+     */
     public static function ucfirst(string|false $str): string
     {
         if (false === $str) {
             throw new \InvalidArgumentException('value is false, cannot capitalize the first letter');
         }
-        return \ucfirst($str);
+        return \mb_ucfirst($str);
     }
 
     /**

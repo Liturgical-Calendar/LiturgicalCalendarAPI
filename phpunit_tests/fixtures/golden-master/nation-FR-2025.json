@@ -67,7 +67,7 @@
         },
         {
             "event_key": "AdventWeekday1Monday",
-            "name": "Lundi de la Première semaine de l'Avent",
+            "name": "Lundi de la première semaine de l'Avent",
             "color": [
                 "purple"
             ],
@@ -127,7 +127,7 @@
         },
         {
             "event_key": "AdventWeekday1Wednesday",
-            "name": "Mercredi de la Première semaine de l'Avent",
+            "name": "Mercredi de la première semaine de l'Avent",
             "color": [
                 "purple"
             ],
@@ -188,7 +188,7 @@
         },
         {
             "event_key": "AdventWeekday1Thursday",
-            "name": "Jeudi de la Première semaine de l'Avent",
+            "name": "Jeudi de la première semaine de l'Avent",
             "color": [
                 "purple"
             ],
@@ -217,7 +217,7 @@
         },
         {
             "event_key": "AdventWeekday1Friday",
-            "name": "Vendredi de la Première semaine de l'Avent",
+            "name": "Vendredi de la première semaine de l'Avent",
             "color": [
                 "purple"
             ],
@@ -407,7 +407,7 @@
         },
         {
             "event_key": "AdventWeekday2Tuesday",
-            "name": "Mardi de la Deuxième semaine de l'Avent",
+            "name": "Mardi de la deuxième semaine de l'Avent",
             "color": [
                 "purple"
             ],
@@ -467,7 +467,7 @@
         },
         {
             "event_key": "AdventWeekday2Wednesday",
-            "name": "Mercredi de la Deuxième semaine de l'Avent",
+            "name": "Mercredi de la deuxième semaine de l'Avent",
             "color": [
                 "purple"
             ],
@@ -527,7 +527,7 @@
         },
         {
             "event_key": "AdventWeekday2Thursday",
-            "name": "Jeudi de la Deuxième semaine de l'Avent",
+            "name": "Jeudi de la deuxième semaine de l'Avent",
             "color": [
                 "purple"
             ],
@@ -721,7 +721,7 @@
         },
         {
             "event_key": "AdventWeekday3Monday",
-            "name": "Lundi de la Troisième semaine de l'Avent",
+            "name": "Lundi de la troisième semaine de l'Avent",
             "color": [
                 "purple"
             ],
@@ -750,7 +750,7 @@
         },
         {
             "event_key": "AdventWeekdayDec17",
-            "name": "Mardi de la Troisième semaine de l'Avent",
+            "name": "Mardi de la troisième semaine de l'Avent",
             "color": [
                 "purple"
             ],
@@ -779,7 +779,7 @@
         },
         {
             "event_key": "AdventWeekdayDec18",
-            "name": "Mercredi de la Troisième semaine de l'Avent",
+            "name": "Mercredi de la troisième semaine de l'Avent",
             "color": [
                 "purple"
             ],
@@ -808,7 +808,7 @@
         },
         {
             "event_key": "AdventWeekdayDec19",
-            "name": "Jeudi de la Troisième semaine de l'Avent",
+            "name": "Jeudi de la troisième semaine de l'Avent",
             "color": [
                 "purple"
             ],
@@ -837,7 +837,7 @@
         },
         {
             "event_key": "AdventWeekdayDec20",
-            "name": "Vendredi de la Troisième semaine de l'Avent",
+            "name": "Vendredi de la troisième semaine de l'Avent",
             "color": [
                 "purple"
             ],
@@ -866,7 +866,7 @@
         },
         {
             "event_key": "AdventWeekdayDec21",
-            "name": "Samedi de la Troisième semaine de l'Avent",
+            "name": "Samedi de la troisième semaine de l'Avent",
             "color": [
                 "purple"
             ],
@@ -992,7 +992,7 @@
         },
         {
             "event_key": "AdventWeekdayDec23",
-            "name": "Lundi de la Quatrième semaine de l'Avent",
+            "name": "Lundi de la quatrième semaine de l'Avent",
             "color": [
                 "purple"
             ],
@@ -1053,7 +1053,7 @@
         },
         {
             "event_key": "AdventWeekdayDec24",
-            "name": "Mardi de la Quatrième semaine de l'Avent",
+            "name": "Mardi de la quatrième semaine de l'Avent",
             "color": [
                 "purple"
             ],
@@ -1939,7 +1939,7 @@
         },
         {
             "event_key": "OrdWeekday1Monday",
-            "name": "Lundi de la Première semaine du temps ordinaire",
+            "name": "Lundi de la première semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2001,7 +2001,7 @@
         },
         {
             "event_key": "OrdWeekday1Tuesday",
-            "name": "Mardi de la Première semaine du temps ordinaire",
+            "name": "Mardi de la première semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2031,7 +2031,7 @@
         },
         {
             "event_key": "OrdWeekday1Wednesday",
-            "name": "Mercredi de la Première semaine du temps ordinaire",
+            "name": "Mercredi de la première semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2090,7 +2090,7 @@
         },
         {
             "event_key": "OrdWeekday1Thursday",
-            "name": "Jeudi de la Première semaine du temps ordinaire",
+            "name": "Jeudi de la première semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2151,7 +2151,7 @@
         },
         {
             "event_key": "OrdWeekday1Saturday",
-            "name": "Samedi de la Première semaine du temps ordinaire",
+            "name": "Samedi de la première semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2277,7 +2277,7 @@
         },
         {
             "event_key": "OrdWeekday2Monday",
-            "name": "Lundi de la Deuxième semaine du temps ordinaire",
+            "name": "Lundi de la deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2406,7 +2406,7 @@
         },
         {
             "event_key": "OrdWeekday2Wednesday",
-            "name": "Mercredi de la Deuxième semaine du temps ordinaire",
+            "name": "Mercredi de la deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2467,7 +2467,7 @@
         },
         {
             "event_key": "OrdWeekday2Thursday",
-            "name": "Jeudi de la Deuxième semaine du temps ordinaire",
+            "name": "Jeudi de la deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2625,7 +2625,7 @@
         },
         {
             "event_key": "OrdWeekday3Monday",
-            "name": "Lundi de la Troisième semaine du temps ordinaire",
+            "name": "Lundi de la troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2719,7 +2719,7 @@
         },
         {
             "event_key": "OrdWeekday3Wednesday",
-            "name": "Mercredi de la Troisième semaine du temps ordinaire",
+            "name": "Mercredi de la troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2749,7 +2749,7 @@
         },
         {
             "event_key": "OrdWeekday3Thursday",
-            "name": "Jeudi de la Troisième semaine du temps ordinaire",
+            "name": "Jeudi de la troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2811,7 +2811,7 @@
         },
         {
             "event_key": "OrdWeekday3Saturday",
-            "name": "Samedi de la Troisième semaine du temps ordinaire",
+            "name": "Samedi de la troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -2939,7 +2939,7 @@
         },
         {
             "event_key": "OrdWeekday4Monday",
-            "name": "Lundi de la Quatrième semaine du temps ordinaire",
+            "name": "Lundi de la quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3035,7 +3035,7 @@
         },
         {
             "event_key": "OrdWeekday4Tuesday",
-            "name": "Mardi de la Quatrième semaine du temps ordinaire",
+            "name": "Mardi de la quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3130,7 +3130,7 @@
         },
         {
             "event_key": "OrdWeekday4Friday",
-            "name": "Vendredi de la Quatrième semaine du temps ordinaire",
+            "name": "Vendredi de la quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3160,7 +3160,7 @@
         },
         {
             "event_key": "OrdWeekday4Saturday",
-            "name": "Samedi de la Quatrième semaine du temps ordinaire",
+            "name": "Samedi de la quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3380,7 +3380,7 @@
         },
         {
             "event_key": "OrdWeekday5Tuesday",
-            "name": "Mardi de la Cinquième semaine du temps ordinaire",
+            "name": "Mardi de la cinquième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3441,7 +3441,7 @@
         },
         {
             "event_key": "OrdWeekday5Wednesday",
-            "name": "Mercredi de la Cinquième semaine du temps ordinaire",
+            "name": "Mercredi de la cinquième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3471,7 +3471,7 @@
         },
         {
             "event_key": "OrdWeekday5Thursday",
-            "name": "Jeudi de la Cinquième semaine du temps ordinaire",
+            "name": "Jeudi de la cinquième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3532,7 +3532,7 @@
         },
         {
             "event_key": "OrdWeekday5Saturday",
-            "name": "Samedi de la Cinquième semaine du temps ordinaire",
+            "name": "Samedi de la cinquième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3658,7 +3658,7 @@
         },
         {
             "event_key": "OrdWeekday6Monday",
-            "name": "Lundi de la Sixième semaine du temps ordinaire",
+            "name": "Lundi de la sixième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3719,7 +3719,7 @@
         },
         {
             "event_key": "OrdWeekday6Tuesday",
-            "name": "Mardi de la Sixième semaine du temps ordinaire",
+            "name": "Mardi de la sixième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3778,7 +3778,7 @@
         },
         {
             "event_key": "OrdWeekday6Wednesday",
-            "name": "Mercredi de la Sixième semaine du temps ordinaire",
+            "name": "Mercredi de la sixième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3808,7 +3808,7 @@
         },
         {
             "event_key": "OrdWeekday6Thursday",
-            "name": "Jeudi de la Sixième semaine du temps ordinaire",
+            "name": "Jeudi de la sixième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3838,7 +3838,7 @@
         },
         {
             "event_key": "OrdWeekday6Friday",
-            "name": "Vendredi de la Sixième semaine du temps ordinaire",
+            "name": "Vendredi de la sixième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -3996,7 +3996,7 @@
         },
         {
             "event_key": "OrdWeekday7Monday",
-            "name": "Lundi de la Septième semaine du temps ordinaire",
+            "name": "Lundi de la septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -4026,7 +4026,7 @@
         },
         {
             "event_key": "OrdWeekday7Tuesday",
-            "name": "Mardi de la Septième semaine du temps ordinaire",
+            "name": "Mardi de la septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -4056,7 +4056,7 @@
         },
         {
             "event_key": "OrdWeekday7Wednesday",
-            "name": "Mercredi de la Septième semaine du temps ordinaire",
+            "name": "Mercredi de la septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -4086,7 +4086,7 @@
         },
         {
             "event_key": "OrdWeekday7Thursday",
-            "name": "Jeudi de la Septième semaine du temps ordinaire",
+            "name": "Jeudi de la septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -4148,7 +4148,7 @@
         },
         {
             "event_key": "OrdWeekday7Friday",
-            "name": "Vendredi de la Septième semaine du temps ordinaire",
+            "name": "Vendredi de la septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -4178,7 +4178,7 @@
         },
         {
             "event_key": "OrdWeekday7Saturday",
-            "name": "Samedi de la Septième semaine du temps ordinaire",
+            "name": "Samedi de la septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -4304,7 +4304,7 @@
         },
         {
             "event_key": "OrdWeekday8Monday",
-            "name": "Lundi de la Huitième semaine du temps ordinaire",
+            "name": "Lundi de la huitième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -4334,7 +4334,7 @@
         },
         {
             "event_key": "OrdWeekday8Tuesday",
-            "name": "Mardi de la Huitième semaine du temps ordinaire",
+            "name": "Mardi de la huitième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -4639,7 +4639,7 @@
         },
         {
             "event_key": "LentWeekday1Monday",
-            "name": "Lundi de la Première semaine de Carême",
+            "name": "Lundi de la première semaine de Carême",
             "color": [
                 "purple"
             ],
@@ -4668,7 +4668,7 @@
         },
         {
             "event_key": "LentWeekday1Tuesday",
-            "name": "Mardi de la Première semaine de Carême",
+            "name": "Mardi de la première semaine de Carême",
             "color": [
                 "purple"
             ],
@@ -4697,7 +4697,7 @@
         },
         {
             "event_key": "LentWeekday1Wednesday",
-            "name": "Mercredi de la Première semaine de Carême",
+            "name": "Mercredi de la première semaine de Carême",
             "color": [
                 "purple"
             ],
@@ -4726,7 +4726,7 @@
         },
         {
             "event_key": "LentWeekday1Thursday",
-            "name": "Jeudi de la Première semaine de Carême",
+            "name": "Jeudi de la première semaine de Carême",
             "color": [
                 "purple"
             ],
@@ -4755,7 +4755,7 @@
         },
         {
             "event_key": "LentWeekday1Friday",
-            "name": "Vendredi de la Première semaine de Carême",
+            "name": "Vendredi de la première semaine de Carême",
             "color": [
                 "purple"
             ],
@@ -4784,7 +4784,7 @@
         },
         {
             "event_key": "LentWeekday1Saturday",
-            "name": "Samedi de la Première semaine de Carême",
+            "name": "Samedi de la première semaine de Carême",
             "color": [
                 "purple"
             ],
@@ -4878,7 +4878,7 @@
         },
         {
             "event_key": "LentWeekday2Monday",
-            "name": "Lundi de la Deuxième semaine de Carême",
+            "name": "Lundi de la deuxième semaine de Carême",
             "color": [
                 "purple"
             ],
@@ -4939,7 +4939,7 @@
         },
         {
             "event_key": "LentWeekday2Tuesday",
-            "name": "Mardi de la Deuxième semaine de Carême",
+            "name": "Mardi de la deuxième semaine de Carême",
             "color": [
                 "purple"
             ],
@@ -5067,7 +5067,7 @@
         },
         {
             "event_key": "LentWeekday2Thursday",
-            "name": "Jeudi de la Deuxième semaine de Carême",
+            "name": "Jeudi de la deuxième semaine de Carême",
             "color": [
                 "purple"
             ],
@@ -5096,7 +5096,7 @@
         },
         {
             "event_key": "LentWeekday2Friday",
-            "name": "Vendredi de la Deuxième semaine de Carême",
+            "name": "Vendredi de la deuxième semaine de Carême",
             "color": [
                 "purple"
             ],
@@ -5125,7 +5125,7 @@
         },
         {
             "event_key": "LentWeekday2Saturday",
-            "name": "Samedi de la Deuxième semaine de Carême",
+            "name": "Samedi de la deuxième semaine de Carême",
             "color": [
                 "purple"
             ],
@@ -5219,7 +5219,7 @@
         },
         {
             "event_key": "LentWeekday3Monday",
-            "name": "Lundi de la Troisième semaine de Carême",
+            "name": "Lundi de la troisième semaine de Carême",
             "color": [
                 "purple"
             ],
@@ -5315,7 +5315,7 @@
         },
         {
             "event_key": "LentWeekday3Wednesday",
-            "name": "Mercredi de la Troisième semaine de Carême",
+            "name": "Mercredi de la troisième semaine de Carême",
             "color": [
                 "purple"
             ],
@@ -5344,7 +5344,7 @@
         },
         {
             "event_key": "LentWeekday3Thursday",
-            "name": "Jeudi de la Troisième semaine de Carême",
+            "name": "Jeudi de la troisième semaine de Carême",
             "color": [
                 "purple"
             ],
@@ -5373,7 +5373,7 @@
         },
         {
             "event_key": "LentWeekday3Friday",
-            "name": "Vendredi de la Troisième semaine de Carême",
+            "name": "Vendredi de la troisième semaine de Carême",
             "color": [
                 "purple"
             ],
@@ -5402,7 +5402,7 @@
         },
         {
             "event_key": "LentWeekday3Saturday",
-            "name": "Samedi de la Troisième semaine de Carême",
+            "name": "Samedi de la troisième semaine de Carême",
             "color": [
                 "purple"
             ],
@@ -5500,7 +5500,7 @@
         },
         {
             "event_key": "LentWeekday4Monday",
-            "name": "Lundi de la Quatrième semaine de Carême",
+            "name": "Lundi de la quatrième semaine de Carême",
             "color": [
                 "purple"
             ],
@@ -5529,7 +5529,7 @@
         },
         {
             "event_key": "LentWeekday4Tuesday",
-            "name": "Mardi de la Quatrième semaine de Carême",
+            "name": "Mardi de la quatrième semaine de Carême",
             "color": [
                 "purple"
             ],
@@ -5558,7 +5558,7 @@
         },
         {
             "event_key": "LentWeekday4Wednesday",
-            "name": "Mercredi de la Quatrième semaine de Carême",
+            "name": "Mercredi de la quatrième semaine de Carême",
             "color": [
                 "purple"
             ],
@@ -5618,7 +5618,7 @@
         },
         {
             "event_key": "LentWeekday4Thursday",
-            "name": "Jeudi de la Quatrième semaine de Carême",
+            "name": "Jeudi de la quatrième semaine de Carême",
             "color": [
                 "purple"
             ],
@@ -5647,7 +5647,7 @@
         },
         {
             "event_key": "LentWeekday4Friday",
-            "name": "Vendredi de la Quatrième semaine de Carême",
+            "name": "Vendredi de la quatrième semaine de Carême",
             "color": [
                 "purple"
             ],
@@ -5708,7 +5708,7 @@
         },
         {
             "event_key": "LentWeekday4Saturday",
-            "name": "Samedi de la Quatrième semaine de Carême",
+            "name": "Samedi de la quatrième semaine de Carême",
             "color": [
                 "purple"
             ],
@@ -5833,7 +5833,7 @@
         },
         {
             "event_key": "LentWeekday5Monday",
-            "name": "Lundi de la Cinquième semaine de Carême",
+            "name": "Lundi de la cinquième semaine de Carême",
             "color": [
                 "purple"
             ],
@@ -5894,7 +5894,7 @@
         },
         {
             "event_key": "LentWeekday5Tuesday",
-            "name": "Mardi de la Cinquième semaine de Carême",
+            "name": "Mardi de la cinquième semaine de Carême",
             "color": [
                 "purple"
             ],
@@ -5923,7 +5923,7 @@
         },
         {
             "event_key": "LentWeekday5Wednesday",
-            "name": "Mercredi de la Cinquième semaine de Carême",
+            "name": "Mercredi de la cinquième semaine de Carême",
             "color": [
                 "purple"
             ],
@@ -5952,7 +5952,7 @@
         },
         {
             "event_key": "LentWeekday5Thursday",
-            "name": "Jeudi de la Cinquième semaine de Carême",
+            "name": "Jeudi de la cinquième semaine de Carême",
             "color": [
                 "purple"
             ],
@@ -5981,7 +5981,7 @@
         },
         {
             "event_key": "LentWeekday5Friday",
-            "name": "Vendredi de la Cinquième semaine de Carême",
+            "name": "Vendredi de la cinquième semaine de Carême",
             "color": [
                 "purple"
             ],
@@ -6044,7 +6044,7 @@
         },
         {
             "event_key": "LentWeekday5Saturday",
-            "name": "Samedi de la Cinquième semaine de Carême",
+            "name": "Samedi de la cinquième semaine de Carême",
             "color": [
                 "purple"
             ],
@@ -6618,7 +6618,7 @@
         },
         {
             "event_key": "EasterWeekday2Monday",
-            "name": "Lundi de la Deuxième semaine de Pâques",
+            "name": "Lundi de la deuxième semaine de Pâques",
             "color": [
                 "white"
             ],
@@ -6743,7 +6743,7 @@
         },
         {
             "event_key": "EasterWeekday2Wednesday",
-            "name": "Mercredi de la Deuxième semaine de Pâques",
+            "name": "Mercredi de la deuxième semaine de Pâques",
             "color": [
                 "white"
             ],
@@ -6803,7 +6803,7 @@
         },
         {
             "event_key": "EasterWeekday2Thursday",
-            "name": "Jeudi de la Deuxième semaine de Pâques",
+            "name": "Jeudi de la deuxième semaine de Pâques",
             "color": [
                 "white"
             ],
@@ -6990,7 +6990,7 @@
         },
         {
             "event_key": "EasterWeekday3Monday",
-            "name": "Lundi de la Troisième semaine de Pâques",
+            "name": "Lundi de la troisième semaine de Pâques",
             "color": [
                 "white"
             ],
@@ -7019,7 +7019,7 @@
         },
         {
             "event_key": "EasterWeekday3Tuesday",
-            "name": "Mardi de la Troisième semaine de Pâques",
+            "name": "Mardi de la troisième semaine de Pâques",
             "color": [
                 "white"
             ],
@@ -7048,7 +7048,7 @@
         },
         {
             "event_key": "EasterWeekday3Wednesday",
-            "name": "Mercredi de la Troisième semaine de Pâques",
+            "name": "Mercredi de la troisième semaine de Pâques",
             "color": [
                 "white"
             ],
@@ -7077,7 +7077,7 @@
         },
         {
             "event_key": "EasterWeekday3Thursday",
-            "name": "Jeudi de la Troisième semaine de Pâques",
+            "name": "Jeudi de la troisième semaine de Pâques",
             "color": [
                 "white"
             ],
@@ -7106,7 +7106,7 @@
         },
         {
             "event_key": "EasterWeekday3Friday",
-            "name": "Vendredi de la Troisième semaine de Pâques",
+            "name": "Vendredi de la troisième semaine de Pâques",
             "color": [
                 "white"
             ],
@@ -7164,7 +7164,7 @@
         },
         {
             "event_key": "EasterWeekday3Saturday",
-            "name": "Samedi de la Troisième semaine de Pâques",
+            "name": "Samedi de la troisième semaine de Pâques",
             "color": [
                 "white"
             ],
@@ -7290,7 +7290,7 @@
         },
         {
             "event_key": "EasterWeekday4Monday",
-            "name": "Lundi de la Quatrième semaine de Pâques",
+            "name": "Lundi de la quatrième semaine de Pâques",
             "color": [
                 "white"
             ],
@@ -7381,7 +7381,7 @@
         },
         {
             "event_key": "EasterWeekday4Tuesday",
-            "name": "Mardi de la Quatrième semaine de Pâques",
+            "name": "Mardi de la quatrième semaine de Pâques",
             "color": [
                 "white"
             ],
@@ -7472,7 +7472,7 @@
         },
         {
             "event_key": "EasterWeekday4Thursday",
-            "name": "Jeudi de la Quatrième semaine de Pâques",
+            "name": "Jeudi de la quatrième semaine de Pâques",
             "color": [
                 "white"
             ],
@@ -7501,7 +7501,7 @@
         },
         {
             "event_key": "EasterWeekday4Friday",
-            "name": "Vendredi de la Quatrième semaine de Pâques",
+            "name": "Vendredi de la quatrième semaine de Pâques",
             "color": [
                 "white"
             ],
@@ -7530,7 +7530,7 @@
         },
         {
             "event_key": "EasterWeekday4Saturday",
-            "name": "Samedi de la Quatrième semaine de Pâques",
+            "name": "Samedi de la quatrième semaine de Pâques",
             "color": [
                 "white"
             ],
@@ -7624,7 +7624,7 @@
         },
         {
             "event_key": "EasterWeekday5Monday",
-            "name": "Lundi de la Cinquième semaine de Pâques",
+            "name": "Lundi de la cinquième semaine de Pâques",
             "color": [
                 "white"
             ],
@@ -7682,7 +7682,7 @@
         },
         {
             "event_key": "EasterWeekday5Tuesday",
-            "name": "Mardi de la Cinquième semaine de Pâques",
+            "name": "Mardi de la cinquième semaine de Pâques",
             "color": [
                 "white"
             ],
@@ -7743,7 +7743,7 @@
         },
         {
             "event_key": "EasterWeekday5Wednesday",
-            "name": "Mercredi de la Cinquième semaine de Pâques",
+            "name": "Mercredi de la cinquième semaine de Pâques",
             "color": [
                 "white"
             ],
@@ -7803,7 +7803,7 @@
         },
         {
             "event_key": "EasterWeekday5Thursday",
-            "name": "Jeudi de la Cinquième semaine de Pâques",
+            "name": "Jeudi de la cinquième semaine de Pâques",
             "color": [
                 "white"
             ],
@@ -7863,7 +7863,7 @@
         },
         {
             "event_key": "EasterWeekday5Friday",
-            "name": "Vendredi de la Cinquième semaine de Pâques",
+            "name": "Vendredi de la cinquième semaine de Pâques",
             "color": [
                 "white"
             ],
@@ -7892,7 +7892,7 @@
         },
         {
             "event_key": "EasterWeekday5Saturday",
-            "name": "Samedi de la Cinquième semaine de Pâques",
+            "name": "Samedi de la cinquième semaine de Pâques",
             "color": [
                 "white"
             ],
@@ -8017,7 +8017,7 @@
         },
         {
             "event_key": "EasterWeekday6Tuesday",
-            "name": "Mardi de la Sixième semaine de Pâques",
+            "name": "Mardi de la sixième semaine de Pâques",
             "color": [
                 "white"
             ],
@@ -8078,7 +8078,7 @@
         },
         {
             "event_key": "EasterWeekday6Wednesday",
-            "name": "Mercredi de la Sixième semaine de Pâques",
+            "name": "Mercredi de la sixième semaine de Pâques",
             "color": [
                 "white"
             ],
@@ -8299,7 +8299,7 @@
         },
         {
             "event_key": "EasterWeekday7Monday",
-            "name": "Lundi de la Septième semaine de Pâques",
+            "name": "Lundi de la septième semaine de Pâques",
             "color": [
                 "white"
             ],
@@ -8419,7 +8419,7 @@
         },
         {
             "event_key": "EasterWeekday7Wednesday",
-            "name": "Mercredi de la Septième semaine de Pâques",
+            "name": "Mercredi de la septième semaine de Pâques",
             "color": [
                 "white"
             ],
@@ -8511,7 +8511,7 @@
         },
         {
             "event_key": "EasterWeekday7Friday",
-            "name": "Vendredi de la Septième semaine de Pâques",
+            "name": "Vendredi de la septième semaine de Pâques",
             "color": [
                 "white"
             ],
@@ -8572,7 +8572,7 @@
         },
         {
             "event_key": "EasterWeekday7Saturday",
-            "name": "Samedi de la Septième semaine de Pâques",
+            "name": "Samedi de la septième semaine de Pâques",
             "color": [
                 "white"
             ],
@@ -8697,7 +8697,7 @@
         },
         {
             "event_key": "OrdWeekday10Tuesday",
-            "name": "Mardi de la Dixième semaine du temps ordinaire",
+            "name": "Mardi de la dixième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -8758,7 +8758,7 @@
         },
         {
             "event_key": "OrdWeekday10Thursday",
-            "name": "Jeudi de la Dixième semaine du temps ordinaire",
+            "name": "Jeudi de la dixième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -8821,7 +8821,7 @@
         },
         {
             "event_key": "OrdWeekday10Saturday",
-            "name": "Samedi de la Dixième semaine du temps ordinaire",
+            "name": "Samedi de la dixième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -8947,7 +8947,7 @@
         },
         {
             "event_key": "OrdWeekday11Monday",
-            "name": "Lundi de la Onzième semaine du temps ordinaire",
+            "name": "Lundi de la onzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -8977,7 +8977,7 @@
         },
         {
             "event_key": "OrdWeekday11Tuesday",
-            "name": "Mardi de la Onzième semaine du temps ordinaire",
+            "name": "Mardi de la onzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9007,7 +9007,7 @@
         },
         {
             "event_key": "OrdWeekday11Wednesday",
-            "name": "Mercredi de la Onzième semaine du temps ordinaire",
+            "name": "Mercredi de la onzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9037,7 +9037,7 @@
         },
         {
             "event_key": "OrdWeekday11Thursday",
-            "name": "Jeudi de la Onzième semaine du temps ordinaire",
+            "name": "Jeudi de la onzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9098,7 +9098,7 @@
         },
         {
             "event_key": "OrdWeekday11Friday",
-            "name": "Vendredi de la Onzième semaine du temps ordinaire",
+            "name": "Vendredi de la onzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9224,7 +9224,7 @@
         },
         {
             "event_key": "OrdWeekday12Monday",
-            "name": "Lundi de la Douzième semaine du temps ordinaire",
+            "name": "Lundi de la douzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9321,7 +9321,7 @@
         },
         {
             "event_key": "OrdWeekday12Wednesday",
-            "name": "Mercredi de la Douzième semaine du temps ordinaire",
+            "name": "Mercredi de la douzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9351,7 +9351,7 @@
         },
         {
             "event_key": "OrdWeekday12Thursday",
-            "name": "Jeudi de la Douzième semaine du temps ordinaire",
+            "name": "Jeudi de la douzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9446,7 +9446,7 @@
         },
         {
             "event_key": "OrdWeekday12Saturday",
-            "name": "Samedi de la Douzième semaine du temps ordinaire",
+            "name": "Samedi de la douzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9636,7 +9636,7 @@
         },
         {
             "event_key": "OrdWeekday13Monday",
-            "name": "Lundi de la Treizième semaine du temps ordinaire",
+            "name": "Lundi de la treizième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9697,7 +9697,7 @@
         },
         {
             "event_key": "OrdWeekday13Tuesday",
-            "name": "Mardi de la Treizième semaine du temps ordinaire",
+            "name": "Mardi de la treizième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9727,7 +9727,7 @@
         },
         {
             "event_key": "OrdWeekday13Wednesday",
-            "name": "Mercredi de la Treizième semaine du temps ordinaire",
+            "name": "Mercredi de la treizième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9788,7 +9788,7 @@
         },
         {
             "event_key": "OrdWeekday13Friday",
-            "name": "Vendredi de la Treizième semaine du temps ordinaire",
+            "name": "Vendredi de la treizième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -9849,7 +9849,7 @@
         },
         {
             "event_key": "OrdWeekday13Saturday",
-            "name": "Samedi de la Treizième semaine du temps ordinaire",
+            "name": "Samedi de la treizième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10008,7 +10008,7 @@
         },
         {
             "event_key": "OrdWeekday14Monday",
-            "name": "Lundi de la Quatorzième semaine du temps ordinaire",
+            "name": "Lundi de la quatorzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10038,7 +10038,7 @@
         },
         {
             "event_key": "OrdWeekday14Tuesday",
-            "name": "Mardi de la Quatorzième semaine du temps ordinaire",
+            "name": "Mardi de la quatorzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10068,7 +10068,7 @@
         },
         {
             "event_key": "OrdWeekday14Wednesday",
-            "name": "Mercredi de la Quatorzième semaine du temps ordinaire",
+            "name": "Mercredi de la quatorzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10129,7 +10129,7 @@
         },
         {
             "event_key": "OrdWeekday14Thursday",
-            "name": "Jeudi de la Quatorzième semaine du temps ordinaire",
+            "name": "Jeudi de la quatorzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10190,7 +10190,7 @@
         },
         {
             "event_key": "OrdWeekday14Saturday",
-            "name": "Samedi de la Quatorzième semaine du temps ordinaire",
+            "name": "Samedi de la quatorzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10316,7 +10316,7 @@
         },
         {
             "event_key": "OrdWeekday15Monday",
-            "name": "Lundi de la Quinzième semaine du temps ordinaire",
+            "name": "Lundi de la quinzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10409,7 +10409,7 @@
         },
         {
             "event_key": "OrdWeekday15Wednesday",
-            "name": "Mercredi de la Quinzième semaine du temps ordinaire",
+            "name": "Mercredi de la quinzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10470,7 +10470,7 @@
         },
         {
             "event_key": "OrdWeekday15Thursday",
-            "name": "Jeudi de la Quinzième semaine du temps ordinaire",
+            "name": "Jeudi de la quinzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10500,7 +10500,7 @@
         },
         {
             "event_key": "OrdWeekday15Friday",
-            "name": "Vendredi de la Quinzième semaine du temps ordinaire",
+            "name": "Vendredi de la quinzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10530,7 +10530,7 @@
         },
         {
             "event_key": "OrdWeekday15Saturday",
-            "name": "Samedi de la Quinzième semaine du temps ordinaire",
+            "name": "Samedi de la quinzième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10656,7 +10656,7 @@
         },
         {
             "event_key": "OrdWeekday16Monday",
-            "name": "Lundi de la Seizième semaine du temps ordinaire",
+            "name": "Lundi de la seizième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10782,7 +10782,7 @@
         },
         {
             "event_key": "OrdWeekday16Thursday",
-            "name": "Jeudi de la Seizième semaine du temps ordinaire",
+            "name": "Jeudi de la seizième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -10971,7 +10971,7 @@
         },
         {
             "event_key": "OrdWeekday17Monday",
-            "name": "Lundi de la Dix-septième semaine du temps ordinaire",
+            "name": "Lundi de la dix-septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -11032,7 +11032,7 @@
         },
         {
             "event_key": "OrdWeekday17Wednesday",
-            "name": "Mercredi de la Dix-septième semaine du temps ordinaire",
+            "name": "Mercredi de la dix-septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -11157,7 +11157,7 @@
         },
         {
             "event_key": "OrdWeekday17Saturday",
-            "name": "Samedi de la Dix-septième semaine du temps ordinaire",
+            "name": "Samedi de la dix-septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -11377,7 +11377,7 @@
         },
         {
             "event_key": "OrdWeekday18Tuesday",
-            "name": "Mardi de la Dix-huitième semaine du temps ordinaire",
+            "name": "Mardi de la dix-huitième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -11469,7 +11469,7 @@
         },
         {
             "event_key": "OrdWeekday18Thursday",
-            "name": "Jeudi de la Dix-huitième semaine du temps ordinaire",
+            "name": "Jeudi de la dix-huitième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -11724,7 +11724,7 @@
         },
         {
             "event_key": "OrdWeekday19Tuesday",
-            "name": "Mardi de la Dix-neuvième semaine du temps ordinaire",
+            "name": "Mardi de la dix-neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -11785,7 +11785,7 @@
         },
         {
             "event_key": "OrdWeekday19Wednesday",
-            "name": "Mercredi de la Dix-neuvième semaine du temps ordinaire",
+            "name": "Mercredi de la dix-neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -11951,7 +11951,7 @@
         },
         {
             "event_key": "OrdWeekday19Saturday",
-            "name": "Samedi de la Dix-neuvième semaine du temps ordinaire",
+            "name": "Samedi de la dix-neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12108,7 +12108,7 @@
         },
         {
             "event_key": "OrdWeekday20Monday",
-            "name": "Lundi de la Vingtième semaine du temps ordinaire",
+            "name": "Lundi de la vingtième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12138,7 +12138,7 @@
         },
         {
             "event_key": "OrdWeekday20Tuesday",
-            "name": "Mardi de la Vingtième semaine du temps ordinaire",
+            "name": "Mardi de la vingtième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12293,7 +12293,7 @@
         },
         {
             "event_key": "OrdWeekday20Saturday",
-            "name": "Samedi de la Vingtième semaine du temps ordinaire",
+            "name": "Samedi de la vingtième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12481,7 +12481,7 @@
         },
         {
             "event_key": "OrdWeekday21Tuesday",
-            "name": "Mardi de la Vingt-et-unième semaine du temps ordinaire",
+            "name": "Mardi de la vingt-et-unième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12665,7 +12665,7 @@
         },
         {
             "event_key": "OrdWeekday21Saturday",
-            "name": "Samedi de la Vingt-et-unième semaine du temps ordinaire",
+            "name": "Samedi de la vingt-et-unième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12791,7 +12791,7 @@
         },
         {
             "event_key": "OrdWeekday22Monday",
-            "name": "Lundi de la Vingt-deuxième semaine du temps ordinaire",
+            "name": "Lundi de la vingt-deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12821,7 +12821,7 @@
         },
         {
             "event_key": "OrdWeekday22Tuesday",
-            "name": "Mardi de la Vingt-deuxième semaine du temps ordinaire",
+            "name": "Mardi de la vingt-deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12882,7 +12882,7 @@
         },
         {
             "event_key": "OrdWeekday22Thursday",
-            "name": "Jeudi de la Vingt-deuxième semaine du temps ordinaire",
+            "name": "Jeudi de la vingt-deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12912,7 +12912,7 @@
         },
         {
             "event_key": "OrdWeekday22Friday",
-            "name": "Vendredi de la Vingt-deuxième semaine du temps ordinaire",
+            "name": "Vendredi de la vingt-deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -12974,7 +12974,7 @@
         },
         {
             "event_key": "OrdWeekday22Saturday",
-            "name": "Samedi de la Vingt-deuxième semaine du temps ordinaire",
+            "name": "Samedi de la vingt-deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13131,7 +13131,7 @@
         },
         {
             "event_key": "OrdWeekday23Tuesday",
-            "name": "Mardi de la Vingt-troisième semaine du temps ordinaire",
+            "name": "Mardi de la vingt-troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13193,7 +13193,7 @@
         },
         {
             "event_key": "OrdWeekday23Wednesday",
-            "name": "Mercredi de la Vingt-troisième semaine du temps ordinaire",
+            "name": "Mercredi de la vingt-troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13223,7 +13223,7 @@
         },
         {
             "event_key": "OrdWeekday23Thursday",
-            "name": "Jeudi de la Vingt-troisième semaine du temps ordinaire",
+            "name": "Jeudi de la vingt-troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13253,7 +13253,7 @@
         },
         {
             "event_key": "OrdWeekday23Friday",
-            "name": "Vendredi de la Vingt-troisième semaine du temps ordinaire",
+            "name": "Vendredi de la vingt-troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13477,7 +13477,7 @@
         },
         {
             "event_key": "OrdWeekday24Wednesday",
-            "name": "Mercredi de la Vingt-quatrième semaine du temps ordinaire",
+            "name": "Mercredi de la vingt-quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13571,7 +13571,7 @@
         },
         {
             "event_key": "OrdWeekday24Thursday",
-            "name": "Jeudi de la Vingt-quatrième semaine du temps ordinaire",
+            "name": "Jeudi de la vingt-quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13601,7 +13601,7 @@
         },
         {
             "event_key": "OrdWeekday24Friday",
-            "name": "Vendredi de la Vingt-quatrième semaine du temps ordinaire",
+            "name": "Vendredi de la vingt-quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13790,7 +13790,7 @@
         },
         {
             "event_key": "OrdWeekday25Monday",
-            "name": "Lundi de la Vingt-cinquième semaine du temps ordinaire",
+            "name": "Lundi de la vingt-cinquième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13852,7 +13852,7 @@
         },
         {
             "event_key": "OrdWeekday25Wednesday",
-            "name": "Mercredi de la Vingt-cinquième semaine du temps ordinaire",
+            "name": "Mercredi de la vingt-cinquième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13882,7 +13882,7 @@
         },
         {
             "event_key": "OrdWeekday25Thursday",
-            "name": "Jeudi de la Vingt-cinquième semaine du temps ordinaire",
+            "name": "Jeudi de la vingt-cinquième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -13912,7 +13912,7 @@
         },
         {
             "event_key": "OrdWeekday25Friday",
-            "name": "Vendredi de la Vingt-cinquième semaine du temps ordinaire",
+            "name": "Vendredi de la vingt-cinquième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14193,7 +14193,7 @@
         },
         {
             "event_key": "OrdWeekday26Friday",
-            "name": "Vendredi de la Vingt-sixième semaine du temps ordinaire",
+            "name": "Vendredi de la vingt-sixième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14319,7 +14319,7 @@
         },
         {
             "event_key": "OrdWeekday27Monday",
-            "name": "Lundi de la Vingt-septième semaine du temps ordinaire",
+            "name": "Lundi de la vingt-septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14412,7 +14412,7 @@
         },
         {
             "event_key": "OrdWeekday27Wednesday",
-            "name": "Mercredi de la Vingt-septième semaine du temps ordinaire",
+            "name": "Mercredi de la vingt-septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14442,7 +14442,7 @@
         },
         {
             "event_key": "OrdWeekday27Thursday",
-            "name": "Jeudi de la Vingt-septième semaine du temps ordinaire",
+            "name": "Jeudi de la vingt-septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14535,7 +14535,7 @@
         },
         {
             "event_key": "OrdWeekday27Friday",
-            "name": "Vendredi de la Vingt-septième semaine du temps ordinaire",
+            "name": "Vendredi de la vingt-septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14565,7 +14565,7 @@
         },
         {
             "event_key": "OrdWeekday27Saturday",
-            "name": "Samedi de la Vingt-septième semaine du temps ordinaire",
+            "name": "Samedi de la vingt-septième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14722,7 +14722,7 @@
         },
         {
             "event_key": "OrdWeekday28Monday",
-            "name": "Lundi de la Vingt-huitième semaine du temps ordinaire",
+            "name": "Lundi de la vingt-huitième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14752,7 +14752,7 @@
         },
         {
             "event_key": "OrdWeekday28Tuesday",
-            "name": "Mardi de la Vingt-huitième semaine du temps ordinaire",
+            "name": "Mardi de la vingt-huitième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -14847,7 +14847,7 @@
         },
         {
             "event_key": "OrdWeekday28Thursday",
-            "name": "Jeudi de la Vingt-huitième semaine du temps ordinaire",
+            "name": "Jeudi de la vingt-huitième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15069,7 +15069,7 @@
         },
         {
             "event_key": "OrdWeekday29Monday",
-            "name": "Lundi de la Vingt-neuvième semaine du temps ordinaire",
+            "name": "Lundi de la vingt-neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15099,7 +15099,7 @@
         },
         {
             "event_key": "OrdWeekday29Tuesday",
-            "name": "Mardi de la Vingt-neuvième semaine du temps ordinaire",
+            "name": "Mardi de la vingt-neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15129,7 +15129,7 @@
         },
         {
             "event_key": "OrdWeekday29Wednesday",
-            "name": "Mercredi de la Vingt-neuvième semaine du temps ordinaire",
+            "name": "Mercredi de la vingt-neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15190,7 +15190,7 @@
         },
         {
             "event_key": "OrdWeekday29Thursday",
-            "name": "Jeudi de la Vingt-neuvième semaine du temps ordinaire",
+            "name": "Jeudi de la vingt-neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15252,7 +15252,7 @@
         },
         {
             "event_key": "OrdWeekday29Friday",
-            "name": "Vendredi de la Vingt-neuvième semaine du temps ordinaire",
+            "name": "Vendredi de la vingt-neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15314,7 +15314,7 @@
         },
         {
             "event_key": "OrdWeekday29Saturday",
-            "name": "Samedi de la Vingt-neuvième semaine du temps ordinaire",
+            "name": "Samedi de la vingt-neuvième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15509,7 +15509,7 @@
         },
         {
             "event_key": "OrdWeekday30Monday",
-            "name": "Lundi de la Trentième semaine du temps ordinaire",
+            "name": "Lundi de la trentième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15570,7 +15570,7 @@
         },
         {
             "event_key": "OrdWeekday30Wednesday",
-            "name": "Mercredi de la Trentième semaine du temps ordinaire",
+            "name": "Mercredi de la trentième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15600,7 +15600,7 @@
         },
         {
             "event_key": "OrdWeekday30Thursday",
-            "name": "Jeudi de la Trentième semaine du temps ordinaire",
+            "name": "Jeudi de la trentième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15630,7 +15630,7 @@
         },
         {
             "event_key": "OrdWeekday30Friday",
-            "name": "Vendredi de la Trentième semaine du temps ordinaire",
+            "name": "Vendredi de la trentième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15762,7 +15762,7 @@
         },
         {
             "event_key": "OrdWeekday31Monday",
-            "name": "Lundi de la Trente-et-unième semaine du temps ordinaire",
+            "name": "Lundi de la trente-et-unième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15854,7 +15854,7 @@
         },
         {
             "event_key": "OrdWeekday31Wednesday",
-            "name": "Mercredi de la Trente-et-unième semaine du temps ordinaire",
+            "name": "Mercredi de la trente-et-unième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15884,7 +15884,7 @@
         },
         {
             "event_key": "OrdWeekday31Thursday",
-            "name": "Jeudi de la Trente-et-unième semaine du temps ordinaire",
+            "name": "Jeudi de la trente-et-unième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15914,7 +15914,7 @@
         },
         {
             "event_key": "OrdWeekday31Friday",
-            "name": "Vendredi de la Trente-et-unième semaine du temps ordinaire",
+            "name": "Vendredi de la trente-et-unième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -15944,7 +15944,7 @@
         },
         {
             "event_key": "OrdWeekday31Saturday",
-            "name": "Samedi de la Trente-et-unième semaine du temps ordinaire",
+            "name": "Samedi de la trente-et-unième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16167,7 +16167,7 @@
         },
         {
             "event_key": "OrdWeekday32Thursday",
-            "name": "Jeudi de la Trente-deuxième semaine du temps ordinaire",
+            "name": "Jeudi de la trente-deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16197,7 +16197,7 @@
         },
         {
             "event_key": "OrdWeekday32Friday",
-            "name": "Vendredi de la Trente-deuxième semaine du temps ordinaire",
+            "name": "Vendredi de la trente-deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16227,7 +16227,7 @@
         },
         {
             "event_key": "OrdWeekday32Saturday",
-            "name": "Samedi de la Trente-deuxième semaine du temps ordinaire",
+            "name": "Samedi de la trente-deuxième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16416,7 +16416,7 @@
         },
         {
             "event_key": "OrdWeekday33Tuesday",
-            "name": "Mardi de la Trente-troisième semaine du temps ordinaire",
+            "name": "Mardi de la trente-troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16477,7 +16477,7 @@
         },
         {
             "event_key": "OrdWeekday33Wednesday",
-            "name": "Mercredi de la Trente-troisième semaine du temps ordinaire",
+            "name": "Mercredi de la trente-troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16507,7 +16507,7 @@
         },
         {
             "event_key": "OrdWeekday33Thursday",
-            "name": "Jeudi de la Trente-troisième semaine du temps ordinaire",
+            "name": "Jeudi de la trente-troisième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16698,7 +16698,7 @@
         },
         {
             "event_key": "OrdWeekday34Tuesday",
-            "name": "Mardi de la Trente-quatrième semaine du temps ordinaire",
+            "name": "Mardi de la trente-quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16762,7 +16762,7 @@
         },
         {
             "event_key": "OrdWeekday34Wednesday",
-            "name": "Mercredi de la Trente-quatrième semaine du temps ordinaire",
+            "name": "Mercredi de la trente-quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16792,7 +16792,7 @@
         },
         {
             "event_key": "OrdWeekday34Thursday",
-            "name": "Jeudi de la Trente-quatrième semaine du temps ordinaire",
+            "name": "Jeudi de la trente-quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16822,7 +16822,7 @@
         },
         {
             "event_key": "OrdWeekday34Friday",
-            "name": "Vendredi de la Trente-quatrième semaine du temps ordinaire",
+            "name": "Vendredi de la trente-quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],
@@ -16852,7 +16852,7 @@
         },
         {
             "event_key": "OrdWeekday34Saturday",
-            "name": "Samedi de la Trente-quatrième semaine du temps ordinaire",
+            "name": "Samedi de la trente-quatrième semaine du temps ordinaire",
             "color": [
                 "green"
             ],

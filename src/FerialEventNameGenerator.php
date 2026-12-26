@@ -25,16 +25,13 @@ use LiturgicalCalendar\Api\Services\LocaleConfigurator;
  * - EasterWeekday{week}{day} (e.g., EasterWeekday2Monday)
  * - OrdWeekday{week}{day} (e.g., OrdWeekday1Monday)
  *
- * @todo CalendarHandler::calculateWeekdaysOrdinaryTime() has similar logic for
- *       generating Ordinary Time weekday names. Consider refactoring CalendarHandler
- *       to use this class to avoid code duplication.
+ * The seasonal weekday names come from WeekdayNameBuilder, which CalendarHandler uses as well (#1260).
  */
 class FerialEventNameGenerator
 {
     private string $locale;
     private string $primaryLanguage;
-    private \IntlDateFormatter $dayOfTheWeekFormatter;
-    private \NumberFormatter $ordinalFormatter;
+    private WeekdayNameBuilder $weekdayNames;
 
     /**
      * Mapping of English day abbreviations to full day names.
@@ -74,50 +71,8 @@ class FerialEventNameGenerator
         $parts                 = preg_split('/[-_]/', $locale);
         $this->primaryLanguage = $parts[0] ?? $locale;
 
-        $this->initializeFormatters();
+        $this->weekdayNames = new WeekdayNameBuilder($locale);
         $this->initializeGettext();
-    }
-
-    /**
-     * Initialize IntlDateFormatter and NumberFormatter for the locale.
-     */
-    private function initializeFormatters(): void
-    {
-        // Use 'la' for Latin since ICU doesn't support it, we'll handle Latin specially
-        $formatterLocale = $this->primaryLanguage === 'la' ? 'en' : $this->primaryLanguage;
-
-        $dayOfWeekFormatter = \IntlDateFormatter::create(
-            $formatterLocale,
-            \IntlDateFormatter::FULL,
-            \IntlDateFormatter::NONE,
-            'UTC',
-            \IntlDateFormatter::GREGORIAN,
-            'EEEE'
-        );
-
-        if (null === $dayOfWeekFormatter) {
-            // Fallback to English
-            $dayOfWeekFormatter = \IntlDateFormatter::create(
-                'en',
-                \IntlDateFormatter::FULL,
-                \IntlDateFormatter::NONE,
-                'UTC',
-                \IntlDateFormatter::GREGORIAN,
-                'EEEE'
-            );
-        }
-
-        /** @var \IntlDateFormatter $dayOfWeekFormatter */
-        $this->dayOfTheWeekFormatter = $dayOfWeekFormatter;
-
-        $ordinalFormatter = \NumberFormatter::create($formatterLocale, \NumberFormatter::ORDINAL);
-        if (null === $ordinalFormatter) {
-            // Fallback to English
-            $ordinalFormatter = \NumberFormatter::create('en', \NumberFormatter::ORDINAL);
-        }
-
-        /** @var \NumberFormatter $ordinalFormatter */
-        $this->ordinalFormatter = $ordinalFormatter;
     }
 
     /**
@@ -176,12 +131,12 @@ class FerialEventNameGenerator
             return $this->generateChristmasWeekdayJanName((int) $matches[1]);
         }
 
-        if (preg_match('/^DayAfterEpiphany(\w+)$/', $eventKey, $matches)) {
-            return $this->generateDayAfterEpiphanyName($matches[1]);
-        }
-
         if (preg_match('/^DayAfterEpiphanyJan(\d+)$/', $eventKey, $matches)) {
             return $this->generateDayAfterEpiphanyJanName((int) $matches[1]);
+        }
+
+        if (preg_match('/^DayAfterEpiphany(\w+)$/', $eventKey, $matches)) {
+            return $this->generateDayAfterEpiphanyName($matches[1]);
         }
 
         if (preg_match('/^(Thursday|Friday|Saturday)AfterAshWednesday$/', $eventKey, $matches)) {
@@ -212,44 +167,19 @@ class FerialEventNameGenerator
     }
 
     /**
-     * Get the localized day of the week name.
-     *
-     * @param string $dayEnglish The English day name (e.g., 'Monday')
-     * @return string The localized day name
+     * The localized name of a weekday, from its English name ("Monday") or abbreviation ("Mon").
      */
-    private function getLocalizedDayName(string $dayEnglish): string
+    private function weekdayName(string $day): string
     {
-        // For Latin, use the Latin day names
-        if ($this->primaryLanguage === 'la') {
-            $dayNum = self::DAY_TO_NUMBER[$dayEnglish] ?? 1;
-            return LatinUtils::LATIN_DAYOFTHEWEEK[$dayNum];
-        }
-
-        // Create a date for that day of the week
-        // Use UTC timezone to match the IntlDateFormatter timezone
-        $dayNum    = self::DAY_TO_NUMBER[$dayEnglish] ?? 1;
-        $baseDate  = new \DateTime('2024-01-01', new \DateTimeZone('UTC')); // A Monday in UTC
-        $daysToAdd = ( $dayNum - 1 + 7 ) % 7; // Days from Monday
-        $baseDate->modify("+{$daysToAdd} days");
-
-        $formatted = $this->dayOfTheWeekFormatter->format($baseDate);
-        return $formatted !== false ? Utilities::ucfirst($formatted) : $dayEnglish;
+        return $this->weekdayNames->weekdayName(self::weekdayNumber($day));
     }
 
     /**
-     * Get a localized ordinal number for a week.
-     *
-     * @param int $weekNumber The week number
-     * @return string The localized ordinal
+     * The weekday number (0 for Sunday) of an English weekday name ("Monday") or abbreviation ("Mon").
      */
-    private function getLocalizedOrdinal(int $weekNumber): string
+    private static function weekdayNumber(string $day): int
     {
-        if ($this->primaryLanguage === 'la') {
-            return Utilities::ucfirst(LatinUtils::LATIN_ORDINAL_FEM_GEN[$weekNumber] ?? (string) $weekNumber);
-        }
-
-        $formatted = $this->ordinalFormatter->format($weekNumber);
-        return $formatted !== false ? $formatted : (string) $weekNumber;
+        return self::DAY_TO_NUMBER[self::DAY_ABBREV_MAP[$day] ?? $day] ?? 1;
     }
 
     /**
@@ -266,16 +196,11 @@ class FerialEventNameGenerator
     }
 
     /**
-     * Generate name for Advent weekday (e.g., "Monday of the 1st Week of Advent").
+     * Generate name for Advent weekday (e.g., "Monday of the First Week of Advent").
      */
     private function generateAdventWeekdayName(int $week, string $day): string
     {
-        $dayName = $this->getLocalizedDayName($day);
-        $ordinal = $this->getLocalizedOrdinal($week);
-
-        /**translators: %s is an ordinal number (1st, 2nd, 3rd) */
-        $weekPhrase = sprintf(_('of the %s Week of Advent'), $ordinal);
-        return $dayName . ' ' . $weekPhrase;
+        return $this->weekdayNames->adventWeekday($week, self::weekdayNumber($day));
     }
 
     /**
@@ -283,19 +208,12 @@ class FerialEventNameGenerator
      */
     private function generateChristmasOctaveName(int $dayOfMonth): string
     {
-        // Calculate which day of the octave (Dec 25 = day 1)
-        $octaveDay = $dayOfMonth - 24;
-        // "Dies" is masculine: the Latin day ordinal is the masculine nominative, as in CalendarHandler.
-        $ordinal = $this->primaryLanguage === 'la'
-            ? Utilities::ucfirst(LatinUtils::LATIN_ORDINAL[$octaveDay] ?? (string) $octaveDay)
-            : $this->getLocalizedOrdinal($octaveDay);
-
-        /**translators: %s is an ordinal number (2nd, 3rd, etc.) - Day of Christmas Octave */
-        return sprintf(_('%s Day of the Octave of Christmas'), $ordinal);
+        // Dec 25 is the first day of the Octave
+        return $this->weekdayNames->christmasOctaveDay($dayOfMonth - 24);
     }
 
     /**
-     * Generate name for Christmas weekday in January (Jan 2-6).
+     * Generate name for a Christmas weekday in January (Jan 2-6), whose weekday changes from year to year.
      */
     private function generateChristmasWeekdayJanName(int $dayOfMonth): string
     {
@@ -303,12 +221,9 @@ class FerialEventNameGenerator
             return sprintf('%s Ianuarii', $dayOfMonth);
         }
 
-        if ($this->primaryLanguage === 'it') {
-            return sprintf('Feria propria del %s gennaio', $dayOfMonth);
-        }
-
-        /**translators: %s is a day number (2, 3, etc.) - for Christmas weekdays Jan 2-6 */
-        return sprintf(_('January %s'), $dayOfMonth);
+        /**translators: %s is a day number (2, 3, etc.) - for the weekdays of Christmas Time in January, whose weekday changes from year to year (Italian: "Feria propria del %s gennaio") */
+        $pattern = _('January %s');
+        return Utilities::ucfirst(sprintf($pattern, $dayOfMonth));
     }
 
     /**
@@ -316,12 +231,8 @@ class FerialEventNameGenerator
      */
     private function generateDayAfterEpiphanyName(string $day): string
     {
-        // Expand abbreviation if needed
-        $fullDay = self::DAY_ABBREV_MAP[$day] ?? $day;
-        $dayName = $this->getLocalizedDayName($fullDay);
-
         /**translators: %s is a day of the week - for days after Epiphany */
-        return sprintf(_('%s after Epiphany'), $dayName);
+        return Utilities::ucfirst(sprintf(_('%s after Epiphany'), $this->weekdayName($day)));
     }
 
     /**
@@ -329,16 +240,7 @@ class FerialEventNameGenerator
      */
     private function generateDayAfterEpiphanyJanName(int $dayOfMonth): string
     {
-        if ($this->primaryLanguage === 'la') {
-            return sprintf('%s Ianuarii', $dayOfMonth);
-        }
-
-        if ($this->primaryLanguage === 'it') {
-            return sprintf('Feria propria del %s gennaio', $dayOfMonth);
-        }
-
-        /**translators: %s is a day number (7, 8, etc.) - for days after Epiphany */
-        return sprintf(_('January %s'), $dayOfMonth);
+        return $this->generateChristmasWeekdayJanName($dayOfMonth);
     }
 
     /**
@@ -346,24 +248,15 @@ class FerialEventNameGenerator
      */
     private function generateAfterAshWednesdayName(string $day): string
     {
-        $dayName = $this->getLocalizedDayName($day);
-
-        /**translators: Day after Ash Wednesday pattern */
-        $postStr = _('after Ash Wednesday');
-        return $dayName . ' ' . $postStr;
+        return $this->weekdayNames->afterAshWednesday(self::weekdayNumber($day));
     }
 
     /**
-     * Generate name for Lent weekday (e.g., "Monday of the 1st Week of Lent").
+     * Generate name for Lent weekday (e.g., "Monday of the First Week of Lent").
      */
     private function generateLentWeekdayName(int $week, string $day): string
     {
-        $dayName = $this->getLocalizedDayName($day);
-        $ordinal = $this->getLocalizedOrdinal($week);
-
-        /**translators: %s is an ordinal number (1st, 2nd, 3rd) */
-        $weekPhrase = sprintf(_('of the %s Week of Lent'), $ordinal);
-        return $dayName . ' ' . $weekPhrase;
+        return $this->weekdayNames->lentWeekday($week, self::weekdayNumber($day));
     }
 
     /**
@@ -371,24 +264,16 @@ class FerialEventNameGenerator
      */
     private function generateEasterOctaveName(string $dayAbbrev): string
     {
-        $fullDay = self::DAY_ABBREV_MAP[$dayAbbrev] ?? $dayAbbrev;
-        $dayName = $this->getLocalizedDayName($fullDay);
-
         /**translators: %s is a day of the week - Easter Octave pattern */
-        return sprintf(_('%s within the Octave of Easter'), $dayName);
+        return Utilities::ucfirst(sprintf(_('%s within the Octave of Easter'), $this->weekdayName($dayAbbrev)));
     }
 
     /**
-     * Generate name for Easter weekday (e.g., "Monday of the 2nd Week of Easter").
+     * Generate name for Easter weekday (e.g., "Monday of the Second Week of Easter").
      */
     private function generateEasterWeekdayName(int $week, string $day): string
     {
-        $dayName = $this->getLocalizedDayName($day);
-        $ordinal = $this->getLocalizedOrdinal($week);
-
-        /**translators: %s is an ordinal number (2nd, 3rd, etc.) */
-        $weekPhrase = sprintf(_('of the %s Week of Easter'), $ordinal);
-        return $dayName . ' ' . $weekPhrase;
+        return $this->weekdayNames->easterWeekday($week, self::weekdayNumber($day));
     }
 
     /**
@@ -396,12 +281,7 @@ class FerialEventNameGenerator
      */
     private function generateOrdinaryTimeWeekdayName(int $week, string $day): string
     {
-        $dayName = $this->getLocalizedDayName($day);
-        $ordinal = $this->getLocalizedOrdinal($week);
-
-        /**translators: %s is an ordinal number (1st, 2nd, etc.) */
-        $weekPhrase = sprintf(_('of the %s Week of Ordinary Time'), $ordinal);
-        return $dayName . ' ' . $weekPhrase;
+        return $this->weekdayNames->ordinaryTimeWeekday($week, self::weekdayNumber($day));
     }
 
     /**
@@ -409,10 +289,7 @@ class FerialEventNameGenerator
      */
     private function generateHolyWeekName(string $dayAbbrev): string
     {
-        $fullDay = self::DAY_ABBREV_MAP[$dayAbbrev] ?? $dayAbbrev;
-        $dayName = $this->getLocalizedDayName($fullDay);
-
         /**translators: %s is a day of the week - Holy Week pattern */
-        return sprintf(_('%s of Holy Week'), $dayName);
+        return Utilities::ucfirst(sprintf(_('%s of Holy Week'), $this->weekdayName($dayAbbrev)));
     }
 }

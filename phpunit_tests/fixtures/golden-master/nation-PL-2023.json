@@ -1023,7 +1023,7 @@
         },
         {
             "event_key": "AdventWeekdayDec21",
-            "name": "środa 4. tygodnia Adwentu",
+            "name": "Środa 4. tygodnia Adwentu",
             "color": [
                 "purple"
             ],
@@ -1638,7 +1638,7 @@
         },
         {
             "event_key": "ChristmasWeekdayJan4",
-            "name": "środa - Dzień powszedni po Narodzeniu Pańskim",
+            "name": "Środa - Dzień powszedni po Narodzeniu Pańskim",
             "color": [
                 "white"
             ],
@@ -1946,7 +1946,7 @@
         },
         {
             "event_key": "OrdWeekday1Wednesday",
-            "name": "środa 1. tygodnia zwykłego",
+            "name": "Środa 1. tygodnia zwykłego",
             "color": [
                 "green"
             ],
@@ -2255,7 +2255,7 @@
         },
         {
             "event_key": "OrdWeekday2Wednesday",
-            "name": "środa 2. tygodnia zwykłego",
+            "name": "Środa 2. tygodnia zwykłego",
             "color": [
                 "green"
             ],
@@ -2853,7 +2853,7 @@
         },
         {
             "event_key": "OrdWeekday4Wednesday",
-            "name": "środa 4. tygodnia zwykłego",
+            "name": "Środa 4. tygodnia zwykłego",
             "color": [
                 "green"
             ],
@@ -3198,7 +3198,7 @@
         },
         {
             "event_key": "OrdWeekday5Wednesday",
-            "name": "środa 5. tygodnia zwykłego",
+            "name": "Środa 5. tygodnia zwykłego",
             "color": [
                 "green"
             ],
@@ -3570,7 +3570,7 @@
         },
         {
             "event_key": "OrdWeekday6Wednesday",
-            "name": "środa 6. tygodnia zwykłego",
+            "name": "Środa 6. tygodnia zwykłego",
             "color": [
                 "green"
             ],
@@ -4214,7 +4214,7 @@
         },
         {
             "event_key": "LentWeekday1Wednesday",
-            "name": "środa 1. tygodnia Wielkiego Postu",
+            "name": "Środa 1. tygodnia Wielkiego Postu",
             "color": [
                 "purple"
             ],
@@ -4486,7 +4486,7 @@
         },
         {
             "event_key": "LentWeekday2Wednesday",
-            "name": "środa 2. tygodnia Wielkiego Postu",
+            "name": "Środa 2. tygodnia Wielkiego Postu",
             "color": [
                 "purple"
             ],
@@ -4789,7 +4789,7 @@
         },
         {
             "event_key": "LentWeekday3Wednesday",
-            "name": "środa 3. tygodnia Wielkiego Postu",
+            "name": "Środa 3. tygodnia Wielkiego Postu",
             "color": [
                 "purple"
             ],
@@ -5102,7 +5102,7 @@
         },
         {
             "event_key": "LentWeekday4Wednesday",
-            "name": "środa 4. tygodnia Wielkiego Postu",
+            "name": "Środa 4. tygodnia Wielkiego Postu",
             "color": [
                 "purple"
             ],
@@ -5412,7 +5412,7 @@
         },
         {
             "event_key": "LentWeekday5Wednesday",
-            "name": "środa 5. tygodnia Wielkiego Postu",
+            "name": "Środa 5. tygodnia Wielkiego Postu",
             "color": [
                 "purple"
             ],
@@ -6131,7 +6131,7 @@
         },
         {
             "event_key": "EasterWeekday2Wednesday",
-            "name": "środa 2. tygodnia wielkanocnego",
+            "name": "Środa 2. tygodnia wielkanocnego",
             "color": [
                 "white"
             ],
@@ -6408,7 +6408,7 @@
         },
         {
             "event_key": "EasterWeekday3Wednesday",
-            "name": "środa 3. tygodnia wielkanocnego",
+            "name": "Środa 3. tygodnia wielkanocnego",
             "color": [
                 "white"
             ],
@@ -7057,7 +7057,7 @@
         },
         {
             "event_key": "EasterWeekday5Wednesday",
-            "name": "środa 5. tygodnia wielkanocnego",
+            "name": "Środa 5. tygodnia wielkanocnego",
             "color": [
                 "white"
             ],
@@ -7421,7 +7421,7 @@
         },
         {
             "event_key": "EasterWeekday6Wednesday",
-            "name": "środa 6. tygodnia wielkanocnego",
+            "name": "Środa 6. tygodnia wielkanocnego",
             "color": [
                 "white"
             ],
@@ -8533,7 +8533,7 @@
         },
         {
             "event_key": "OrdWeekday9Wednesday",
-            "name": "środa 9. tygodnia zwykłego",
+            "name": "Środa 9. tygodnia zwykłego",
             "color": [
                 "green"
             ],
@@ -10126,7 +10126,7 @@
         },
         {
             "event_key": "OrdWeekday13Wednesday",
-            "name": "środa 13. tygodnia zwykłego",
+            "name": "Środa 13. tygodnia zwykłego",
             "color": [
                 "green"
             ],
@@ -10773,7 +10773,7 @@
         },
         {
             "event_key": "OrdWeekday15Wednesday",
-            "name": "środa 15. tygodnia zwykłego",
+            "name": "Środa 15. tygodnia zwykłego",
             "color": [
                 "green"
             ],
@@ -11397,7 +11397,7 @@
         },
         {
             "event_key": "OrdWeekday17Wednesday",
-            "name": "środa 17. tygodnia zwykłego",
+            "name": "Środa 17. tygodnia zwykłego",
             "color": [
                 "green"
             ],
@@ -12196,7 +12196,7 @@
         },
         {
             "event_key": "OrdWeekday19Wednesday",
-            "name": "środa 19. tygodnia zwykłego",
+            "name": "Środa 19. tygodnia zwykłego",
             "color": [
                 "green"
             ],
@@ -12536,7 +12536,7 @@
         },
         {
             "event_key": "OrdWeekday20Wednesday",
-            "name": "środa 20. tygodnia zwykłego",
+            "name": "Środa 20. tygodnia zwykłego",
             "color": [
                 "green"
             ],
@@ -12913,7 +12913,7 @@
         },
         {
             "event_key": "OrdWeekday21Wednesday",
-            "name": "środa 21. tygodnia zwykłego",
+            "name": "Środa 21. tygodnia zwykłego",
             "color": [
                 "green"
             ],
@@ -13218,7 +13218,7 @@
         },
         {
             "event_key": "OrdWeekday22Wednesday",
-            "name": "środa 22. tygodnia zwykłego",
+            "name": "Środa 22. tygodnia zwykłego",
             "color": [
                 "green"
             ],
@@ -14777,7 +14777,7 @@
         },
         {
             "event_key": "OrdWeekday27Wednesday",
-            "name": "środa 27. tygodnia zwykłego",
+            "name": "Środa 27. tygodnia zwykłego",
             "color": [
                 "green"
             ],
@@ -15616,7 +15616,7 @@
         },
         {
             "event_key": "OrdWeekday29Wednesday",
-            "name": "środa 29. tygodnia zwykłego",
+            "name": "Środa 29. tygodnia zwykłego",
             "color": [
                 "green"
             ],
@@ -16253,7 +16253,7 @@
         },
         {
             "event_key": "OrdWeekday31Wednesday",
-            "name": "środa 31. tygodnia zwykłego",
+            "name": "Środa 31. tygodnia zwykłego",
             "color": [
                 "green"
             ],
@@ -16501,7 +16501,7 @@
         },
         {
             "event_key": "OrdWeekday32Wednesday",
-            "name": "środa 32. tygodnia zwykłego",
+            "name": "Środa 32. tygodnia zwykłego",
             "color": [
                 "green"
             ],
@@ -17253,7 +17253,7 @@
         },
         {
             "event_key": "OrdWeekday34Wednesday",
-            "name": "środa 34. tygodnia zwykłego",
+            "name": "Środa 34. tygodnia zwykłego",
             "color": [
                 "green"
             ],
