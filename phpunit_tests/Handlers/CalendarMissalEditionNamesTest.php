@@ -1,0 +1,197 @@
+<?php
+
+declare(strict_types=1);
+
+namespace LiturgicalCalendar\Tests\Handlers;
+
+use LiturgicalCalendar\Api\Handlers\CalendarHandler;
+use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
+use LiturgicalCalendar\Api\Router;
+use LiturgicalCalendar\Api\Services\EngineCache\EngineCache;
+use PHPUnit\Framework\Attributes\CoversClass;
+
+/**
+ * Italian calendars dated before the First Sunday of Advent 2020 carry the names of the 1983 Italian Missal where they
+ * differ from the current wording (#1262); from that day on, and everywhere else, the current names apply.
+ */
+#[CoversClass(CalendarHandler::class)]
+final class CalendarMissalEditionNamesTest extends AbstractHandlerTestCase
+{
+    private const string MIKI_1983    = 'San Paolo Miki e compagni, martiri';
+    private const string MIKI_CURRENT = 'Santi Paolo Miki e compagni, martiri';
+
+    private string $savedApiFilePath;
+    private ?string $shadowRoot = null;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->savedApiFilePath = Router::$apiFilePath;
+        self::purgeEngineCache();
+    }
+
+    protected function tearDown(): void
+    {
+        Router::$apiFilePath = $this->savedApiFilePath;
+        if ($this->shadowRoot !== null) {
+            self::removeTree($this->shadowRoot);
+        }
+        // The engine cache lives under the working directory whatever the data root, and its key does not see the
+        // shadow tree: a calendar cached from it must not be served to a later test
+        self::purgeEngineCache();
+        parent::tearDown();
+    }
+
+    public function testItalyBefore2020UsesThe1983Name(): void
+    {
+        self::assertSame(self::MIKI_1983, $this->nameOf('/calendar/nation/IT/2019', ['nation', 'IT', '2019'], 'StsPaulMiki'));
+    }
+
+    public function testItalyFromAdvent2020UsesTheCurrentName(): void
+    {
+        self::assertSame(self::MIKI_CURRENT, $this->nameOf('/calendar/nation/IT/2021', ['nation', 'IT', '2021'], 'StsPaulMiki'));
+    }
+
+    public function testThe2020CivilYearSwitchesOnTheFirstSundayOfAdvent(): void
+    {
+        $events = $this->events('/calendar/nation/IT/2020?year_type=CIVIL', ['nation', 'IT', '2020']);
+        // 24 November 2020, before the switch
+        self::assertSame('Santi Andrea Dung-Lac, sacerdote, e compagni, martiri', self::nameIn($events, 'StAndrewDungLac', 2020));
+        // 3 December 2020, after it
+        self::assertSame('San Francesco Saverio, presbitero', self::nameIn($events, 'StFrancisXavier', 2020));
+    }
+
+    public function testLiturgicalYear2021UsesTheCurrentNamesFromAdvent2020(): void
+    {
+        $events = $this->events('/calendar/nation/IT/2021?year_type=LITURGICAL', ['nation', 'IT', '2021']);
+        self::assertSame('San Francesco Saverio, presbitero', self::nameIn($events, 'StFrancisXavier', 2020));
+        self::assertSame(self::MIKI_CURRENT, self::nameIn($events, 'StsPaulMiki', 2021));
+    }
+
+    public function testLiturgicalYear2020UsesThe1983NamesBeforeAdvent2020(): void
+    {
+        $events = $this->events('/calendar/nation/IT/2020?year_type=LITURGICAL', ['nation', 'IT', '2020']);
+        self::assertSame('San Francesco Saverio, sacerdote', self::nameIn($events, 'StFrancisXavier', 2019));
+        self::assertSame(self::MIKI_1983, self::nameIn($events, 'StsPaulMiki', 2020));
+    }
+
+    public function testDioceseOfItalyFollowsTheNation(): void
+    {
+        self::assertSame(self::MIKI_1983, $this->nameOf('/calendar/diocese/romamo_it/2019', ['diocese', 'romamo_it', '2019'], 'StsPaulMiki'));
+    }
+
+    public function testGeneralCalendarInItalianIsUnchanged(): void
+    {
+        self::assertSame(self::MIKI_CURRENT, $this->nameOf('/calendar/2019', ['2019'], 'StsPaulMiki', ['Accept-Language' => 'it']));
+    }
+
+    public function testNationWithoutOverridesIsUnchanged(): void
+    {
+        self::assertSame(
+            $this->nameOf('/calendar/nation/US/2021', ['nation', 'US', '2021'], 'StIgnatiusLoyola'),
+            $this->nameOf('/calendar/nation/US/2019', ['nation', 'US', '2019'], 'StIgnatiusLoyola')
+        );
+    }
+
+    public function testDecreeStillWins(): void
+    {
+        // St Teresa of Jesus is declared a Doctor by decree (1970); an override of hers must not undo the decree's name
+        $this->useOverrides(['StTeresaJesus' => 'PROVA Teresa 1983', 'StJohnBosco' => 'PROVA Bosco 1983']);
+        $events = $this->events('/calendar/nation/IT/2019', ['nation', 'IT', '2019']);
+        self::assertSame('PROVA Bosco 1983', self::nameIn($events, 'StJohnBosco', 2019), 'the shadow overrides must be read');
+        self::assertStringContainsString('dottore della Chiesa', self::nameIn($events, 'StTeresaJesus', 2019));
+    }
+
+    /**
+     * Points the API at a copy of its tree, made of symbolic links, whose IT_1983 name overrides are the given ones.
+     *
+     * @param array<string,string> $overrides
+     */
+    private function useOverrides(array $overrides): void
+    {
+        $real             = rtrim($this->savedApiFilePath, DIRECTORY_SEPARATOR);
+        $this->shadowRoot = sys_get_temp_dir() . '/litcal-edition-names-' . bin2hex(random_bytes(4));
+        $edition          = 'jsondata/sourcedata/rite/roman/missals/propriumdesanctis_IT_1983';
+        $parts            = explode('/', $edition);
+        // each folder on the way down to the edition is a real one holding links to its other entries
+        for ($depth = 0; $depth <= count($parts); $depth++) {
+            $relative = implode('/', array_slice($parts, 0, $depth));
+            $source   = $relative === '' ? $real : $real . '/' . $relative;
+            $target   = $relative === '' ? $this->shadowRoot : $this->shadowRoot . '/' . $relative;
+            $skip     = $depth < count($parts) ? $parts[$depth] : 'name_overrides';
+            mkdir($target, 0777, true);
+            foreach (scandir($source) ?: [] as $entry) {
+                if (in_array($entry, ['.', '..', $skip, EngineCache::DIRECTORY], true)) {
+                    continue;
+                }
+                symlink($source . '/' . $entry, $target . '/' . $entry);
+            }
+        }
+        mkdir($this->shadowRoot . '/' . $edition . '/name_overrides');
+        file_put_contents($this->shadowRoot . '/' . $edition . '/name_overrides/it_IT.json', json_encode($overrides, JSON_UNESCAPED_UNICODE));
+        Router::$apiFilePath = $this->shadowRoot . DIRECTORY_SEPARATOR;
+    }
+
+    private static function purgeEngineCache(): void
+    {
+        foreach (glob(EngineCache::DIRECTORY . '/v*/[0-9a-f]*.json') ?: [] as $cached) {
+            unlink($cached);
+        }
+    }
+
+    private static function removeTree(string $dir): void
+    {
+        foreach (scandir($dir) ?: [] as $entry) {
+            if ($entry === '.' || $entry === '..') {
+                continue;
+            }
+            $path = $dir . '/' . $entry;
+            if (is_link($path) || is_file($path)) {
+                unlink($path);
+            } else {
+                self::removeTree($path);
+            }
+        }
+        rmdir($dir);
+    }
+
+    /**
+     * @param list<string> $pathParams
+     * @param array<string,string> $headers
+     * @return list<array<string,mixed>>
+     */
+    private function events(string $uri, array $pathParams, array $headers = []): array
+    {
+        $handler = new CalendarHandler($pathParams);
+        $handler->setAllowedReturnTypes([ReturnTypeParam::JSON, ReturnTypeParam::YAML, ReturnTypeParam::XML, ReturnTypeParam::ICS]);
+        $response = $handler->handle($this->requestFor('GET', $uri, ['Accept' => 'application/json'] + $headers));
+        self::assertSame(200, $response->getStatusCode(), $uri);
+        /** @var list<array<string,mixed>> $litcal */
+        $litcal = $this->decodeJsonBody($response)['litcal'];
+        return $litcal;
+    }
+
+    /**
+     * @param list<string> $pathParams
+     * @param array<string,string> $headers
+     */
+    private function nameOf(string $uri, array $pathParams, string $eventKey, array $headers = []): string
+    {
+        $events = $this->events($uri, $pathParams, $headers);
+        return self::nameIn($events, $eventKey, (int) end($pathParams));
+    }
+
+    /**
+     * @param list<array<string,mixed>> $events
+     */
+    private static function nameIn(array $events, string $eventKey, int $year): string
+    {
+        foreach ($events as $event) {
+            if ($event['event_key'] === $eventKey && is_string($event['date']) && str_starts_with($event['date'], (string) $year)) {
+                self::assertIsString($event['name']);
+                return $event['name'];
+            }
+        }
+        self::fail("No {$eventKey} in {$year}");
+    }
+}

@@ -103,6 +103,7 @@ use LiturgicalCalendar\Api\Params\CalendarParams;
 use LiturgicalCalendar\Api\Services\CalendarMetadataProvider;
 use LiturgicalCalendar\Api\Services\DiocesanGroupRepository;
 use LiturgicalCalendar\Api\Services\EngineCache\EngineCache;
+use LiturgicalCalendar\Api\Services\MissalEditions\MissalEditionData;
 use LiturgicalCalendar\Api\Services\EngineCache\WorkerCatalogue;
 use LiturgicalCalendar\Api\Services\LocaleConfigurator;
 use LiturgicalCalendar\Api\Services\WiderRegionLayer;
@@ -213,6 +214,9 @@ final class CalendarHandler extends AbstractHandler
      */
     private bool $engineCacheBypassed   = false;
     private ?NationalData $NationalData = null;
+
+    /** The national calendar's Missal editions and their name overrides and notes (#1262, #1270), built on first use. */
+    private ?MissalEditionData $missalEditionData = null;
     /** @var list<WiderRegionLayer> In the nation's declared order; built with the locale in applyCalendarI18nData(). */
     private array $WiderRegionLayers = [];
     private PropriumDeTemporeMap $PropriumDeTempore;
@@ -2053,7 +2057,7 @@ final class CalendarHandler extends AbstractHandler
             throw new \Exception('We expected all the values of the array to be strings.');
         }
         /** @var array<string,string> $i18nData */
-        $this->missalsMap[$missal]->setNames($i18nData);
+        $this->missalsMap[$missal]->setNames($this->withMissalEditionNames($missal, $i18nData));
 
         /**
          * If the Roman Missal has lectionary data, we load that too.
@@ -2070,6 +2074,50 @@ final class CalendarHandler extends AbstractHandler
                 $this->Cal::$lectionary->addSanctoraleReadingsFromFile($lectionary);
             }
         }
+    }
+
+    /**
+     * The national calendar's Missal editions, or null for a calendar without a nation (#1262). Built on first use,
+     * once the calendar's locale is settled.
+     */
+    private function missalEditionData(): ?MissalEditionData
+    {
+        if ($this->NationalData === null) {
+            return null;
+        }
+        return $this->missalEditionData ??= new MissalEditionData(
+            array_values($this->NationalData->metadata->missals),
+            $this->CalendarParams->Locale
+        );
+    }
+
+    /**
+     * The sanctorale names of a Missal, with the names the national edition in use on each celebration's date prints
+     * differently from the current wording (#1262). Decrees and the calendar layers, applied later, still win.
+     *
+     * @param array<string,string> $names
+     * @return array<string,string>
+     */
+    private function withMissalEditionNames(string $missal, array $names): array
+    {
+        $editions = $this->missalEditionData();
+        if ($editions === null) {
+            return $names;
+        }
+        foreach ($this->missalsMap[$missal] as $event) {
+            if (false === checkdate($event->month, $event->day, $this->CalendarParams->Year)) {
+                continue;
+            }
+            $date     = new \DateTimeImmutable(
+                sprintf('%04d-%02d-%02d', $this->CalendarParams->Year, $event->month, $event->day),
+                new \DateTimeZone('UTC')
+            );
+            $override = $editions->overrideName($event->event_key, $date);
+            if ($override !== null) {
+                $names[$event->event_key] = $override;
+            }
+        }
+        return $names;
     }
 
     /**
