@@ -259,33 +259,13 @@ final class WeekdayNameBuilder
     }
 
     /**
-     * Whether a language has translated a pattern of #1260 yet.
+     * Fills a week pattern and capitalizes the first letter of the result.
      *
-     * The patterns replaced phrases that the code glued after the weekday ("of the %s Week of Advent"). Until a language
-     * translates a new pattern, its name is built from the old phrase as before, so a catalogue that Weblate has not caught
-     * up with yet never shows the English pattern. English needs no translation.
-     *
-     * @todo Remove, with the legacy phrases, once every language has translated the patterns.
-     */
-    private function hasPattern(string $translated, string $msgid): bool
-    {
-        return $this->primaryLanguage === 'en' || $translated !== $msgid;
-    }
-
-    /**
-     * Fills a week pattern and capitalizes the first letter of the result, or, while the pattern is not translated,
-     * glues the old phrase after the weekday.
-     *
-     * @param string $msgid The pattern as written in the code.
      * @param string $pattern The pattern as translated.
-     * @param string $legacy The old phrase as translated, with one placeholder for the capitalized ordinal.
      */
-    private function weekName(string $msgid, string $pattern, string $legacy, int $week, int $weekday): string
+    private function weekName(string $pattern, int $week, int $weekday): string
     {
         $ordinal = $this->ordinal($week);
-        if (!$this->hasPattern($pattern, $msgid)) {
-            return Utilities::ucfirst($this->weekdayName($weekday)) . ' ' . sprintf($legacy, Utilities::ucfirst($ordinal));
-        }
         return Utilities::ucfirst(sprintf($pattern, $this->weekdayName($weekday), $ordinal, self::titleCase($ordinal)));
     }
 
@@ -294,12 +274,9 @@ final class WeekdayNameBuilder
      */
     public function adventWeekday(int $week, int $weekday): string
     {
-        $msgid = '%1$s of the %3$s Week of Advent';
         /**translators: a weekday of Advent. 1: the weekday ("Monday"); 2: the ordinal of the week in lower case ("first"); 3: the same ordinal capitalized ("First"). Use the placeholders your Missal's wording needs, in its order */
         $pattern = _('%1$s of the %3$s Week of Advent');
-        /**translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week of Advent" */
-        $legacy = _('of the %s Week of Advent');
-        return $this->weekName($msgid, $pattern, $legacy, $week, $weekday);
+        return $this->weekName($pattern, $week, $weekday);
     }
 
     /**
@@ -307,12 +284,9 @@ final class WeekdayNameBuilder
      */
     public function lentWeekday(int $week, int $weekday): string
     {
-        $msgid = '%1$s of the %3$s Week of Lent';
         /**translators: a weekday of Lent. 1: the weekday ("Monday"); 2: the ordinal of the week in lower case ("first"); 3: the same ordinal capitalized ("First"). Use the placeholders your Missal's wording needs, in its order */
         $pattern = _('%1$s of the %3$s Week of Lent');
-        /**translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week of Lent" */
-        $legacy = _('of the %s Week of Lent');
-        return $this->weekName($msgid, $pattern, $legacy, $week, $weekday);
+        return $this->weekName($pattern, $week, $weekday);
     }
 
     /**
@@ -320,12 +294,9 @@ final class WeekdayNameBuilder
      */
     public function easterWeekday(int $week, int $weekday): string
     {
-        $msgid = '%1$s of the %3$s Week of Easter';
         /**translators: a weekday of Easter Time. 1: the weekday ("Monday"); 2: the ordinal of the week in lower case ("second"); 3: the same ordinal capitalized ("Second"). Use the placeholders your Missal's wording needs, in its order */
         $pattern = _('%1$s of the %3$s Week of Easter');
-        /**translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week of Easter" */
-        $legacy = _('of the %s Week of Easter');
-        return $this->weekName($msgid, $pattern, $legacy, $week, $weekday);
+        return $this->weekName($pattern, $week, $weekday);
     }
 
     /**
@@ -333,12 +304,9 @@ final class WeekdayNameBuilder
      */
     public function ordinaryTimeWeekday(int $week, int $weekday): string
     {
-        $msgid = '%1$s of the %3$s Week in Ordinary Time';
         /**translators: a weekday of Ordinary Time. 1: the weekday ("Monday"); 2: the ordinal of the week in lower case ("twenty-third"); 3: the same ordinal capitalized ("Twenty-Third"). Use the placeholders your Missal's wording needs, in its order */
         $pattern = _('%1$s of the %3$s Week in Ordinary Time');
-        /**translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week in Ordinary Time" */
-        $legacy = _('of the %s Week of Ordinary Time');
-        return $this->weekName($msgid, $pattern, $legacy, $week, $weekday);
+        return $this->weekName($pattern, $week, $weekday);
     }
 
     /**
@@ -350,10 +318,6 @@ final class WeekdayNameBuilder
     {
         /**translators: a weekday between Ash Wednesday and the First Sunday of Lent. 1: the weekday ("Thursday") */
         $pattern = _('%1$s after Ash Wednesday');
-        if (!$this->hasPattern($pattern, '%1$s after Ash Wednesday')) {
-            /**translators: Being replaced by "%1$s after Ash Wednesday" */
-            return Utilities::ucfirst($this->weekdayName($weekday)) . ' ' . _('after Ash Wednesday');
-        }
         return Utilities::ucfirst(sprintf($pattern, $this->weekdayName($weekday)));
     }
 
@@ -368,10 +332,6 @@ final class WeekdayNameBuilder
         $ordinal = $this->ordinal($day, false);
         /**translators: a day of the Octave of Christmas. 1: the ordinal of the day in lower case ("second"); 2: the same ordinal capitalized ("Second") */
         $pattern = _('%2$s Day within the Octave of the Nativity of the Lord');
-        if (!$this->hasPattern($pattern, '%2$s Day within the Octave of the Nativity of the Lord')) {
-            /**translators: %s is an ordinal number (second, third...). Being replaced by "%2$s Day within the Octave of the Nativity of the Lord" */
-            return sprintf(_('%s Day of the Octave of Christmas'), Utilities::ucfirst($ordinal));
-        }
         return Utilities::ucfirst(sprintf($pattern, $ordinal, self::titleCase($ordinal)));
     }
 
@@ -387,14 +347,6 @@ final class WeekdayNameBuilder
         }
         /**translators: a weekday of Christmas Time from 2 January to the Baptism of the Lord. 1: the weekday ("Monday"); 2: the day and month ("3 January"); Italian: "Feria propria del %2$s". Use the placeholders your Missal's wording needs, in its order */
         $pattern = _('%1$s - Christmas Weekday');
-        if (!$this->hasPattern($pattern, '%1$s - Christmas Weekday')) {
-            if ($this->primaryLanguage === 'it') {
-                return sprintf('Feria propria del %s', $this->dayAndMonth($date));
-            }
-            /**translators: Christmas weekday name pattern. Being replaced by "%1$s - Christmas Weekday" */
-            return sprintf(_('%s - Christmas Weekday'), Utilities::ucfirst($this->weekdayName($weekday)));
-        }
-        // The day and month are formatted only for a pattern that uses them
         return Utilities::ucfirst(sprintf($pattern, $this->weekdayName($weekday), $this->dayAndMonth($date)));
     }
 

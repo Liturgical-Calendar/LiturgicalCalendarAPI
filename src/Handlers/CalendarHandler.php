@@ -360,9 +360,16 @@ final class CalendarHandler extends AbstractHandler
      * must not hand one caller's echo to another. A browser may keep it for a day, then revalidates
      * with the ETag. A request without a year gets the current year, so its freshness stops at the
      * 1 January after the year the request selected (`$selectedYear`), 00:00 in the PHP default timezone, the one that decides the current year. The selected year is passed in rather than read from the clock again, so a request that selected the old year just before midnight is not given a full day after it.
+     *
+     * A worker that may still translate with the previous release's catalogues (#1227) does not store its answer in the
+     * engine cache, and the browser must not keep it either (`$catalogueMayBeStale`): it revalidates every time, and
+     * gets this release's names once php-fpm has reloaded.
      */
-    public static function cacheControl(bool $yearExplicit, int $selectedYear, ?\DateTimeImmutable $now = null): string
+    public static function cacheControl(bool $yearExplicit, int $selectedYear, ?\DateTimeImmutable $now = null, bool $catalogueMayBeStale = false): string
     {
+        if ($catalogueMayBeStale) {
+            return 'private, no-cache';
+        }
         $maxAge = self::MAX_AGE;
         if (!$yearExplicit) {
             $now      = $now ?? new \DateTimeImmutable('now');
@@ -7798,10 +7805,11 @@ final class CalendarHandler extends AbstractHandler
         // write the response body to the cache file, unless this worker may still hold the previous release's
         // catalogues: under this release's key, its English for a string the old catalogue lacks would be served by
         // every worker (#1227). The response is still served.
+        $catalogueMayBeStale = WorkerCatalogue::mayBeStaleUnder(Router::$apiFilePath);
         if (
             false === Router::isLocalhost()
             && false === $this->engineCacheBypassed
-            && false === WorkerCatalogue::mayBeStaleUnder(Router::$apiFilePath)
+            && false === $catalogueMayBeStale
         ) {
             if (false === EngineCache::writeAtomic($this->CacheFile, $responseBody)) {
                 throw new ServiceUnavailableException(sprintf('Could not write cache file: %s.', $this->CacheFile));
@@ -7816,7 +7824,7 @@ final class CalendarHandler extends AbstractHandler
                                   ->withHeader('X-LitCal-Endtime', $this->endTime . '')
                                   ->withHeader('X-LitCal-Executiontime', $executionTime . '')
                                   ->withHeader('Etag', $etag)
-                                  ->withHeader('Cache-Control', self::cacheControl($this->CalendarParams->YearExplicit, $this->CalendarParams->Year))
+                                  ->withHeader('Cache-Control', self::cacheControl($this->CalendarParams->YearExplicit, $this->CalendarParams->Year, null, $catalogueMayBeStale))
                                   ->withHeader('Vary', self::VARY);
 
         if (self::ifNoneMatchSatisfiedBy($request->getHeaderLine('If-None-Match'), $responseHash)) {

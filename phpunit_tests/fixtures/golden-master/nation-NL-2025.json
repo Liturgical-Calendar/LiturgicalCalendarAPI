@@ -67,7 +67,7 @@
         },
         {
             "event_key": "AdventWeekday1Monday",
-            "name": "Maandag in de Eerste week van de advent",
+            "name": "Maandag in de eerste week van de advent",
             "color": [
                 "purple"
             ],
@@ -127,7 +127,7 @@
         },
         {
             "event_key": "AdventWeekday1Wednesday",
-            "name": "Woensdag in de Eerste week van de advent",
+            "name": "Woensdag in de eerste week van de advent",
             "color": [
                 "purple"
             ],
@@ -188,7 +188,7 @@
         },
         {
             "event_key": "AdventWeekday1Thursday",
-            "name": "Donderdag in de Eerste week van de advent",
+            "name": "Donderdag in de eerste week van de advent",
             "color": [
                 "purple"
             ],
@@ -217,7 +217,7 @@
         },
         {
             "event_key": "AdventWeekday1Friday",
-            "name": "Vrijdag in de Eerste week van de advent",
+            "name": "Vrijdag in de eerste week van de advent",
             "color": [
                 "purple"
             ],
@@ -407,7 +407,7 @@
         },
         {
             "event_key": "AdventWeekday2Tuesday",
-            "name": "Dinsdag in de Tweede week van de advent",
+            "name": "Dinsdag in de tweede week van de advent",
             "color": [
                 "purple"
             ],
@@ -467,7 +467,7 @@
         },
         {
             "event_key": "AdventWeekday2Wednesday",
-            "name": "Woensdag in de Tweede week van de advent",
+            "name": "Woensdag in de tweede week van de advent",
             "color": [
                 "purple"
             ],
@@ -527,7 +527,7 @@
         },
         {
             "event_key": "AdventWeekday2Thursday",
-            "name": "Donderdag in de Tweede week van de advent",
+            "name": "Donderdag in de tweede week van de advent",
             "color": [
                 "purple"
             ],
@@ -721,7 +721,7 @@
         },
         {
             "event_key": "AdventWeekday3Monday",
-            "name": "Maandag in de Derde week van de advent",
+            "name": "Maandag in de derde week van de advent",
             "color": [
                 "purple"
             ],
@@ -750,7 +750,7 @@
         },
         {
             "event_key": "AdventWeekdayDec17",
-            "name": "Dinsdag in de Derde week van de advent",
+            "name": "Dinsdag in de derde week van de advent",
             "color": [
                 "purple"
             ],
@@ -779,7 +779,7 @@
         },
         {
             "event_key": "AdventWeekdayDec18",
-            "name": "Woensdag in de Derde week van de advent",
+            "name": "Woensdag in de derde week van de advent",
             "color": [
                 "purple"
             ],
@@ -808,7 +808,7 @@
         },
         {
             "event_key": "AdventWeekdayDec19",
-            "name": "Donderdag in de Derde week van de advent",
+            "name": "Donderdag in de derde week van de advent",
             "color": [
                 "purple"
             ],
@@ -837,7 +837,7 @@
         },
         {
             "event_key": "AdventWeekdayDec20",
-            "name": "Vrijdag in de Derde week van de advent",
+            "name": "Vrijdag in de derde week van de advent",
             "color": [
                 "purple"
             ],
@@ -866,7 +866,7 @@
         },
         {
             "event_key": "AdventWeekdayDec21",
-            "name": "Zaterdag in de Derde week van de advent",
+            "name": "Zaterdag in de derde week van de advent",
             "color": [
                 "purple"
             ],
@@ -992,7 +992,7 @@
         },
         {
             "event_key": "AdventWeekdayDec23",
-            "name": "Maandag in de Vierde week van de advent",
+            "name": "Maandag in de vierde week van de advent",
             "color": [
                 "purple"
             ],
@@ -1053,7 +1053,7 @@
         },
         {
             "event_key": "AdventWeekdayDec24",
-            "name": "Dinsdag in de Vierde week van de advent",
+            "name": "Dinsdag in de vierde week van de advent",
             "color": [
                 "purple"
             ],
@@ -1912,7 +1912,7 @@
         },
         {
             "event_key": "OrdWeekday1Monday",
-            "name": "Maandag in de Eerste week door het jaar",
+            "name": "Maandag in de eerste week door het jaar",
             "color": [
                 "green"
             ],
@@ -1974,7 +1974,7 @@
         },
         {
             "event_key": "OrdWeekday1Tuesday",
-            "name": "Dinsdag in de Eerste week door het jaar",
+            "name": "Dinsdag in de eerste week door het jaar",
             "color": [
                 "green"
             ],
@@ -2004,7 +2004,7 @@
         },
         {
             "event_key": "OrdWeekday1Wednesday",
-            "name": "Woensdag in de Eerste week door het jaar",
+            "name": "Woensdag in de eerste week door het jaar",
             "color": [
                 "green"
             ],
@@ -2034,7 +2034,7 @@
         },
         {
             "event_key": "OrdWeekday1Thursday",
-            "name": "Donderdag in de Eerste week door het jaar",
+            "name": "Donderdag in de eerste week door het jaar",
             "color": [
                 "green"
             ],
@@ -2095,7 +2095,7 @@
         },
         {
             "event_key": "OrdWeekday1Saturday",
-            "name": "Zaterdag in de Eerste week door het jaar",
+            "name": "Zaterdag in de eerste week door het jaar",
             "color": [
                 "green"
             ],
@@ -2221,7 +2221,7 @@
         },
         {
             "event_key": "OrdWeekday2Monday",
-            "name": "Maandag in de Tweede week door het jaar",
+            "name": "Maandag in de tweede week door het jaar",
             "color": [
                 "green"
             ],
@@ -2350,7 +2350,7 @@
         },
         {
             "event_key": "OrdWeekday2Wednesday",
-            "name": "Woensdag in de Tweede week door het jaar",
+            "name": "Woensdag in de tweede week door het jaar",
             "color": [
                 "green"
             ],
@@ -2411,7 +2411,7 @@
         },
         {
             "event_key": "OrdWeekday2Thursday",
-            "name": "Donderdag in de Tweede week door het jaar",
+            "name": "Donderdag in de tweede week door het jaar",
             "color": [
                 "green"
             ],
@@ -2569,7 +2569,7 @@
         },
         {
             "event_key": "OrdWeekday3Monday",
-            "name": "Maandag in de Derde week door het jaar",
+            "name": "Maandag in de derde week door het jaar",
             "color": [
                 "green"
             ],
@@ -2663,7 +2663,7 @@
         },
         {
             "event_key": "OrdWeekday3Wednesday",
-            "name": "Woensdag in de Derde week door het jaar",
+            "name": "Woensdag in de derde week door het jaar",
             "color": [
                 "green"
             ],
@@ -2693,7 +2693,7 @@
         },
         {
             "event_key": "OrdWeekday3Thursday",
-            "name": "Donderdag in de Derde week door het jaar",
+            "name": "Donderdag in de derde week door het jaar",
             "color": [
                 "green"
             ],
@@ -2755,7 +2755,7 @@
         },
         {
             "event_key": "OrdWeekday3Saturday",
-            "name": "Zaterdag in de Derde week door het jaar",
+            "name": "Zaterdag in de derde week door het jaar",
             "color": [
                 "green"
             ],
@@ -2883,7 +2883,7 @@
         },
         {
             "event_key": "OrdWeekday4Monday",
-            "name": "Maandag in de Vierde week door het jaar",
+            "name": "Maandag in de vierde week door het jaar",
             "color": [
                 "green"
             ],
@@ -2979,7 +2979,7 @@
         },
         {
             "event_key": "OrdWeekday4Tuesday",
-            "name": "Dinsdag in de Vierde week door het jaar",
+            "name": "Dinsdag in de vierde week door het jaar",
             "color": [
                 "green"
             ],
@@ -3074,7 +3074,7 @@
         },
         {
             "event_key": "OrdWeekday4Friday",
-            "name": "Vrijdag in de Vierde week door het jaar",
+            "name": "Vrijdag in de vierde week door het jaar",
             "color": [
                 "green"
             ],
@@ -3104,7 +3104,7 @@
         },
         {
             "event_key": "OrdWeekday4Saturday",
-            "name": "Zaterdag in de Vierde week door het jaar",
+            "name": "Zaterdag in de vierde week door het jaar",
             "color": [
                 "green"
             ],
@@ -3324,7 +3324,7 @@
         },
         {
             "event_key": "OrdWeekday5Tuesday",
-            "name": "Dinsdag in de Vijfde week door het jaar",
+            "name": "Dinsdag in de vijfde week door het jaar",
             "color": [
                 "green"
             ],
@@ -3385,7 +3385,7 @@
         },
         {
             "event_key": "OrdWeekday5Wednesday",
-            "name": "Woensdag in de Vijfde week door het jaar",
+            "name": "Woensdag in de vijfde week door het jaar",
             "color": [
                 "green"
             ],
@@ -3415,7 +3415,7 @@
         },
         {
             "event_key": "OrdWeekday5Thursday",
-            "name": "Donderdag in de Vijfde week door het jaar",
+            "name": "Donderdag in de vijfde week door het jaar",
             "color": [
                 "green"
             ],
@@ -3476,7 +3476,7 @@
         },
         {
             "event_key": "OrdWeekday5Saturday",
-            "name": "Zaterdag in de Vijfde week door het jaar",
+            "name": "Zaterdag in de vijfde week door het jaar",
             "color": [
                 "green"
             ],
@@ -3602,7 +3602,7 @@
         },
         {
             "event_key": "OrdWeekday6Monday",
-            "name": "Maandag in de Zesde week door het jaar",
+            "name": "Maandag in de zesde week door het jaar",
             "color": [
                 "green"
             ],
@@ -3663,7 +3663,7 @@
         },
         {
             "event_key": "OrdWeekday6Tuesday",
-            "name": "Dinsdag in de Zesde week door het jaar",
+            "name": "Dinsdag in de zesde week door het jaar",
             "color": [
                 "green"
             ],
@@ -3693,7 +3693,7 @@
         },
         {
             "event_key": "OrdWeekday6Wednesday",
-            "name": "Woensdag in de Zesde week door het jaar",
+            "name": "Woensdag in de zesde week door het jaar",
             "color": [
                 "green"
             ],
@@ -3723,7 +3723,7 @@
         },
         {
             "event_key": "OrdWeekday6Thursday",
-            "name": "Donderdag in de Zesde week door het jaar",
+            "name": "Donderdag in de zesde week door het jaar",
             "color": [
                 "green"
             ],
@@ -3753,7 +3753,7 @@
         },
         {
             "event_key": "OrdWeekday6Friday",
-            "name": "Vrijdag in de Zesde week door het jaar",
+            "name": "Vrijdag in de zesde week door het jaar",
             "color": [
                 "green"
             ],
@@ -3911,7 +3911,7 @@
         },
         {
             "event_key": "OrdWeekday7Monday",
-            "name": "Maandag in de Zevende week door het jaar",
+            "name": "Maandag in de zevende week door het jaar",
             "color": [
                 "green"
             ],
@@ -3941,7 +3941,7 @@
         },
         {
             "event_key": "OrdWeekday7Tuesday",
-            "name": "Dinsdag in de Zevende week door het jaar",
+            "name": "Dinsdag in de zevende week door het jaar",
             "color": [
                 "green"
             ],
@@ -3971,7 +3971,7 @@
         },
         {
             "event_key": "OrdWeekday7Wednesday",
-            "name": "Woensdag in de Zevende week door het jaar",
+            "name": "Woensdag in de zevende week door het jaar",
             "color": [
                 "green"
             ],
@@ -4001,7 +4001,7 @@
         },
         {
             "event_key": "OrdWeekday7Thursday",
-            "name": "Donderdag in de Zevende week door het jaar",
+            "name": "Donderdag in de zevende week door het jaar",
             "color": [
                 "green"
             ],
@@ -4063,7 +4063,7 @@
         },
         {
             "event_key": "OrdWeekday7Friday",
-            "name": "Vrijdag in de Zevende week door het jaar",
+            "name": "Vrijdag in de zevende week door het jaar",
             "color": [
                 "green"
             ],
@@ -4093,7 +4093,7 @@
         },
         {
             "event_key": "OrdWeekday7Saturday",
-            "name": "Zaterdag in de Zevende week door het jaar",
+            "name": "Zaterdag in de zevende week door het jaar",
             "color": [
                 "green"
             ],
@@ -4219,7 +4219,7 @@
         },
         {
             "event_key": "OrdWeekday8Monday",
-            "name": "Maandag in de Achtste week door het jaar",
+            "name": "Maandag in de achtste week door het jaar",
             "color": [
                 "green"
             ],
@@ -4249,7 +4249,7 @@
         },
         {
             "event_key": "OrdWeekday8Tuesday",
-            "name": "Dinsdag in de Achtste week door het jaar",
+            "name": "Dinsdag in de achtste week door het jaar",
             "color": [
                 "green"
             ],
@@ -4554,7 +4554,7 @@
         },
         {
             "event_key": "LentWeekday1Monday",
-            "name": "Maandag in de Eerste week van de veertigdagentijd",
+            "name": "Maandag in de eerste week van de veertigdagentijd",
             "color": [
                 "purple"
             ],
@@ -4583,7 +4583,7 @@
         },
         {
             "event_key": "LentWeekday1Tuesday",
-            "name": "Dinsdag in de Eerste week van de veertigdagentijd",
+            "name": "Dinsdag in de eerste week van de veertigdagentijd",
             "color": [
                 "purple"
             ],
@@ -4612,7 +4612,7 @@
         },
         {
             "event_key": "LentWeekday1Wednesday",
-            "name": "Woensdag in de Eerste week van de veertigdagentijd",
+            "name": "Woensdag in de eerste week van de veertigdagentijd",
             "color": [
                 "purple"
             ],
@@ -4641,7 +4641,7 @@
         },
         {
             "event_key": "LentWeekday1Thursday",
-            "name": "Donderdag in de Eerste week van de veertigdagentijd",
+            "name": "Donderdag in de eerste week van de veertigdagentijd",
             "color": [
                 "purple"
             ],
@@ -4670,7 +4670,7 @@
         },
         {
             "event_key": "LentWeekday1Friday",
-            "name": "Vrijdag in de Eerste week van de veertigdagentijd",
+            "name": "Vrijdag in de eerste week van de veertigdagentijd",
             "color": [
                 "purple"
             ],
@@ -4699,7 +4699,7 @@
         },
         {
             "event_key": "LentWeekday1Saturday",
-            "name": "Zaterdag in de Eerste week van de veertigdagentijd",
+            "name": "Zaterdag in de eerste week van de veertigdagentijd",
             "color": [
                 "purple"
             ],
@@ -4793,7 +4793,7 @@
         },
         {
             "event_key": "LentWeekday2Monday",
-            "name": "Maandag in de Tweede week van de veertigdagentijd",
+            "name": "Maandag in de tweede week van de veertigdagentijd",
             "color": [
                 "purple"
             ],
@@ -4854,7 +4854,7 @@
         },
         {
             "event_key": "LentWeekday2Tuesday",
-            "name": "Dinsdag in de Tweede week van de veertigdagentijd",
+            "name": "Dinsdag in de tweede week van de veertigdagentijd",
             "color": [
                 "purple"
             ],
@@ -4982,7 +4982,7 @@
         },
         {
             "event_key": "LentWeekday2Thursday",
-            "name": "Donderdag in de Tweede week van de veertigdagentijd",
+            "name": "Donderdag in de tweede week van de veertigdagentijd",
             "color": [
                 "purple"
             ],
@@ -5011,7 +5011,7 @@
         },
         {
             "event_key": "LentWeekday2Friday",
-            "name": "Vrijdag in de Tweede week van de veertigdagentijd",
+            "name": "Vrijdag in de tweede week van de veertigdagentijd",
             "color": [
                 "purple"
             ],
@@ -5040,7 +5040,7 @@
         },
         {
             "event_key": "LentWeekday2Saturday",
-            "name": "Zaterdag in de Tweede week van de veertigdagentijd",
+            "name": "Zaterdag in de tweede week van de veertigdagentijd",
             "color": [
                 "purple"
             ],
@@ -5134,7 +5134,7 @@
         },
         {
             "event_key": "LentWeekday3Monday",
-            "name": "Maandag in de Derde week van de veertigdagentijd",
+            "name": "Maandag in de derde week van de veertigdagentijd",
             "color": [
                 "purple"
             ],
@@ -5230,7 +5230,7 @@
         },
         {
             "event_key": "LentWeekday3Wednesday",
-            "name": "Woensdag in de Derde week van de veertigdagentijd",
+            "name": "Woensdag in de derde week van de veertigdagentijd",
             "color": [
                 "purple"
             ],
@@ -5259,7 +5259,7 @@
         },
         {
             "event_key": "LentWeekday3Thursday",
-            "name": "Donderdag in de Derde week van de veertigdagentijd",
+            "name": "Donderdag in de derde week van de veertigdagentijd",
             "color": [
                 "purple"
             ],
@@ -5288,7 +5288,7 @@
         },
         {
             "event_key": "LentWeekday3Friday",
-            "name": "Vrijdag in de Derde week van de veertigdagentijd",
+            "name": "Vrijdag in de derde week van de veertigdagentijd",
             "color": [
                 "purple"
             ],
@@ -5317,7 +5317,7 @@
         },
         {
             "event_key": "LentWeekday3Saturday",
-            "name": "Zaterdag in de Derde week van de veertigdagentijd",
+            "name": "Zaterdag in de derde week van de veertigdagentijd",
             "color": [
                 "purple"
             ],
@@ -5415,7 +5415,7 @@
         },
         {
             "event_key": "LentWeekday4Monday",
-            "name": "Maandag in de Vierde week van de veertigdagentijd",
+            "name": "Maandag in de vierde week van de veertigdagentijd",
             "color": [
                 "purple"
             ],
@@ -5444,7 +5444,7 @@
         },
         {
             "event_key": "LentWeekday4Tuesday",
-            "name": "Dinsdag in de Vierde week van de veertigdagentijd",
+            "name": "Dinsdag in de vierde week van de veertigdagentijd",
             "color": [
                 "purple"
             ],
@@ -5473,7 +5473,7 @@
         },
         {
             "event_key": "LentWeekday4Wednesday",
-            "name": "Woensdag in de Vierde week van de veertigdagentijd",
+            "name": "Woensdag in de vierde week van de veertigdagentijd",
             "color": [
                 "purple"
             ],
@@ -5533,7 +5533,7 @@
         },
         {
             "event_key": "LentWeekday4Thursday",
-            "name": "Donderdag in de Vierde week van de veertigdagentijd",
+            "name": "Donderdag in de vierde week van de veertigdagentijd",
             "color": [
                 "purple"
             ],
@@ -5562,7 +5562,7 @@
         },
         {
             "event_key": "LentWeekday4Friday",
-            "name": "Vrijdag in de Vierde week van de veertigdagentijd",
+            "name": "Vrijdag in de vierde week van de veertigdagentijd",
             "color": [
                 "purple"
             ],
@@ -5623,7 +5623,7 @@
         },
         {
             "event_key": "LentWeekday4Saturday",
-            "name": "Zaterdag in de Vierde week van de veertigdagentijd",
+            "name": "Zaterdag in de vierde week van de veertigdagentijd",
             "color": [
                 "purple"
             ],
@@ -5748,7 +5748,7 @@
         },
         {
             "event_key": "LentWeekday5Monday",
-            "name": "Maandag in de Vijfde week van de veertigdagentijd",
+            "name": "Maandag in de vijfde week van de veertigdagentijd",
             "color": [
                 "purple"
             ],
@@ -5809,7 +5809,7 @@
         },
         {
             "event_key": "LentWeekday5Tuesday",
-            "name": "Dinsdag in de Vijfde week van de veertigdagentijd",
+            "name": "Dinsdag in de vijfde week van de veertigdagentijd",
             "color": [
                 "purple"
             ],
@@ -5838,7 +5838,7 @@
         },
         {
             "event_key": "LentWeekday5Wednesday",
-            "name": "Woensdag in de Vijfde week van de veertigdagentijd",
+            "name": "Woensdag in de vijfde week van de veertigdagentijd",
             "color": [
                 "purple"
             ],
@@ -5867,7 +5867,7 @@
         },
         {
             "event_key": "LentWeekday5Thursday",
-            "name": "Donderdag in de Vijfde week van de veertigdagentijd",
+            "name": "Donderdag in de vijfde week van de veertigdagentijd",
             "color": [
                 "purple"
             ],
@@ -5896,7 +5896,7 @@
         },
         {
             "event_key": "LentWeekday5Friday",
-            "name": "Vrijdag in de Vijfde week van de veertigdagentijd",
+            "name": "Vrijdag in de vijfde week van de veertigdagentijd",
             "color": [
                 "purple"
             ],
@@ -5959,7 +5959,7 @@
         },
         {
             "event_key": "LentWeekday5Saturday",
-            "name": "Zaterdag in de Vijfde week van de veertigdagentijd",
+            "name": "Zaterdag in de vijfde week van de veertigdagentijd",
             "color": [
                 "purple"
             ],
@@ -6533,7 +6533,7 @@
         },
         {
             "event_key": "EasterWeekday2Monday",
-            "name": "Maandag van de Tweede week van Pasen",
+            "name": "Maandag van de tweede week van Pasen",
             "color": [
                 "white"
             ],
@@ -6658,7 +6658,7 @@
         },
         {
             "event_key": "EasterWeekday2Wednesday",
-            "name": "Woensdag van de Tweede week van Pasen",
+            "name": "Woensdag van de tweede week van Pasen",
             "color": [
                 "white"
             ],
@@ -6718,7 +6718,7 @@
         },
         {
             "event_key": "EasterWeekday2Thursday",
-            "name": "Donderdag van de Tweede week van Pasen",
+            "name": "Donderdag van de tweede week van Pasen",
             "color": [
                 "white"
             ],
@@ -6905,7 +6905,7 @@
         },
         {
             "event_key": "EasterWeekday3Monday",
-            "name": "Maandag van de Derde week van Pasen",
+            "name": "Maandag van de derde week van Pasen",
             "color": [
                 "white"
             ],
@@ -6934,7 +6934,7 @@
         },
         {
             "event_key": "EasterWeekday3Tuesday",
-            "name": "Dinsdag van de Derde week van Pasen",
+            "name": "Dinsdag van de derde week van Pasen",
             "color": [
                 "white"
             ],
@@ -6963,7 +6963,7 @@
         },
         {
             "event_key": "EasterWeekday3Wednesday",
-            "name": "Woensdag van de Derde week van Pasen",
+            "name": "Woensdag van de derde week van Pasen",
             "color": [
                 "white"
             ],
@@ -6992,7 +6992,7 @@
         },
         {
             "event_key": "EasterWeekday3Thursday",
-            "name": "Donderdag van de Derde week van Pasen",
+            "name": "Donderdag van de derde week van Pasen",
             "color": [
                 "white"
             ],
@@ -7021,7 +7021,7 @@
         },
         {
             "event_key": "EasterWeekday3Friday",
-            "name": "Vrijdag van de Derde week van Pasen",
+            "name": "Vrijdag van de derde week van Pasen",
             "color": [
                 "white"
             ],
@@ -7050,7 +7050,7 @@
         },
         {
             "event_key": "EasterWeekday3Saturday",
-            "name": "Zaterdag van de Derde week van Pasen",
+            "name": "Zaterdag van de derde week van Pasen",
             "color": [
                 "white"
             ],
@@ -7176,7 +7176,7 @@
         },
         {
             "event_key": "EasterWeekday4Monday",
-            "name": "Maandag van de Vierde week van Pasen",
+            "name": "Maandag van de vierde week van Pasen",
             "color": [
                 "white"
             ],
@@ -7267,7 +7267,7 @@
         },
         {
             "event_key": "EasterWeekday4Tuesday",
-            "name": "Dinsdag van de Vierde week van Pasen",
+            "name": "Dinsdag van de vierde week van Pasen",
             "color": [
                 "white"
             ],
@@ -7358,7 +7358,7 @@
         },
         {
             "event_key": "EasterWeekday4Thursday",
-            "name": "Donderdag van de Vierde week van Pasen",
+            "name": "Donderdag van de vierde week van Pasen",
             "color": [
                 "white"
             ],
@@ -7387,7 +7387,7 @@
         },
         {
             "event_key": "EasterWeekday4Friday",
-            "name": "Vrijdag van de Vierde week van Pasen",
+            "name": "Vrijdag van de vierde week van Pasen",
             "color": [
                 "white"
             ],
@@ -7416,7 +7416,7 @@
         },
         {
             "event_key": "EasterWeekday4Saturday",
-            "name": "Zaterdag van de Vierde week van Pasen",
+            "name": "Zaterdag van de vierde week van Pasen",
             "color": [
                 "white"
             ],
@@ -7510,7 +7510,7 @@
         },
         {
             "event_key": "EasterWeekday5Monday",
-            "name": "Maandag van de Vijfde week van Pasen",
+            "name": "Maandag van de vijfde week van Pasen",
             "color": [
                 "white"
             ],
@@ -7539,7 +7539,7 @@
         },
         {
             "event_key": "EasterWeekday5Tuesday",
-            "name": "Dinsdag van de Vijfde week van Pasen",
+            "name": "Dinsdag van de vijfde week van Pasen",
             "color": [
                 "white"
             ],
@@ -7600,7 +7600,7 @@
         },
         {
             "event_key": "EasterWeekday5Wednesday",
-            "name": "Woensdag van de Vijfde week van Pasen",
+            "name": "Woensdag van de vijfde week van Pasen",
             "color": [
                 "white"
             ],
@@ -7660,7 +7660,7 @@
         },
         {
             "event_key": "EasterWeekday5Thursday",
-            "name": "Donderdag van de Vijfde week van Pasen",
+            "name": "Donderdag van de vijfde week van Pasen",
             "color": [
                 "white"
             ],
@@ -7720,7 +7720,7 @@
         },
         {
             "event_key": "EasterWeekday5Friday",
-            "name": "Vrijdag van de Vijfde week van Pasen",
+            "name": "Vrijdag van de vijfde week van Pasen",
             "color": [
                 "white"
             ],
@@ -7749,7 +7749,7 @@
         },
         {
             "event_key": "EasterWeekday5Saturday",
-            "name": "Zaterdag van de Vijfde week van Pasen",
+            "name": "Zaterdag van de vijfde week van Pasen",
             "color": [
                 "white"
             ],
@@ -7874,7 +7874,7 @@
         },
         {
             "event_key": "EasterWeekday6Tuesday",
-            "name": "Dinsdag van de Zesde week van Pasen",
+            "name": "Dinsdag van de zesde week van Pasen",
             "color": [
                 "white"
             ],
@@ -7935,7 +7935,7 @@
         },
         {
             "event_key": "EasterWeekday6Wednesday",
-            "name": "Woensdag van de Zesde week van Pasen",
+            "name": "Woensdag van de zesde week van Pasen",
             "color": [
                 "white"
             ],
@@ -8031,7 +8031,7 @@
         },
         {
             "event_key": "EasterWeekday6Friday",
-            "name": "Vrijdag van de Zesde week van Pasen",
+            "name": "Vrijdag van de zesde week van Pasen",
             "color": [
                 "white"
             ],
@@ -8156,7 +8156,7 @@
         },
         {
             "event_key": "EasterWeekday7Monday",
-            "name": "Maandag van de Zevende week van Pasen",
+            "name": "Maandag van de zevende week van Pasen",
             "color": [
                 "white"
             ],
@@ -8312,7 +8312,7 @@
         },
         {
             "event_key": "EasterWeekday7Friday",
-            "name": "Vrijdag van de Zevende week van Pasen",
+            "name": "Vrijdag van de zevende week van Pasen",
             "color": [
                 "white"
             ],
@@ -8373,7 +8373,7 @@
         },
         {
             "event_key": "EasterWeekday7Saturday",
-            "name": "Zaterdag van de Zevende week van Pasen",
+            "name": "Zaterdag van de zevende week van Pasen",
             "color": [
                 "white"
             ],
@@ -8498,7 +8498,7 @@
         },
         {
             "event_key": "OrdWeekday10Tuesday",
-            "name": "Dinsdag in de Tiende week door het jaar",
+            "name": "Dinsdag in de tiende week door het jaar",
             "color": [
                 "green"
             ],
@@ -8624,7 +8624,7 @@
         },
         {
             "event_key": "OrdWeekday10Saturday",
-            "name": "Zaterdag in de Tiende week door het jaar",
+            "name": "Zaterdag in de tiende week door het jaar",
             "color": [
                 "green"
             ],
@@ -8750,7 +8750,7 @@
         },
         {
             "event_key": "OrdWeekday11Monday",
-            "name": "Maandag in de Elfde week door het jaar",
+            "name": "Maandag in de elfde week door het jaar",
             "color": [
                 "green"
             ],
@@ -8780,7 +8780,7 @@
         },
         {
             "event_key": "OrdWeekday11Tuesday",
-            "name": "Dinsdag in de Elfde week door het jaar",
+            "name": "Dinsdag in de elfde week door het jaar",
             "color": [
                 "green"
             ],
@@ -8810,7 +8810,7 @@
         },
         {
             "event_key": "OrdWeekday11Wednesday",
-            "name": "Woensdag in de Elfde week door het jaar",
+            "name": "Woensdag in de elfde week door het jaar",
             "color": [
                 "green"
             ],
@@ -8840,7 +8840,7 @@
         },
         {
             "event_key": "OrdWeekday11Thursday",
-            "name": "Donderdag in de Elfde week door het jaar",
+            "name": "Donderdag in de elfde week door het jaar",
             "color": [
                 "green"
             ],
@@ -8901,7 +8901,7 @@
         },
         {
             "event_key": "OrdWeekday11Friday",
-            "name": "Vrijdag in de Elfde week door het jaar",
+            "name": "Vrijdag in de elfde week door het jaar",
             "color": [
                 "green"
             ],
@@ -9027,7 +9027,7 @@
         },
         {
             "event_key": "OrdWeekday12Monday",
-            "name": "Maandag in de Twaalfde week door het jaar",
+            "name": "Maandag in de twaalfde week door het jaar",
             "color": [
                 "green"
             ],
@@ -9124,7 +9124,7 @@
         },
         {
             "event_key": "OrdWeekday12Wednesday",
-            "name": "Woensdag in de Twaalfde week door het jaar",
+            "name": "Woensdag in de twaalfde week door het jaar",
             "color": [
                 "green"
             ],
@@ -9154,7 +9154,7 @@
         },
         {
             "event_key": "OrdWeekday12Thursday",
-            "name": "Donderdag in de Twaalfde week door het jaar",
+            "name": "Donderdag in de twaalfde week door het jaar",
             "color": [
                 "green"
             ],
@@ -9249,7 +9249,7 @@
         },
         {
             "event_key": "OrdWeekday12Saturday",
-            "name": "Zaterdag in de Twaalfde week door het jaar",
+            "name": "Zaterdag in de twaalfde week door het jaar",
             "color": [
                 "green"
             ],
@@ -9439,7 +9439,7 @@
         },
         {
             "event_key": "OrdWeekday13Monday",
-            "name": "Maandag in de Dertiende week door het jaar",
+            "name": "Maandag in de dertiende week door het jaar",
             "color": [
                 "green"
             ],
@@ -9500,7 +9500,7 @@
         },
         {
             "event_key": "OrdWeekday13Tuesday",
-            "name": "Dinsdag in de Dertiende week door het jaar",
+            "name": "Dinsdag in de dertiende week door het jaar",
             "color": [
                 "green"
             ],
@@ -9530,7 +9530,7 @@
         },
         {
             "event_key": "OrdWeekday13Wednesday",
-            "name": "Woensdag in de Dertiende week door het jaar",
+            "name": "Woensdag in de dertiende week door het jaar",
             "color": [
                 "green"
             ],
@@ -9591,7 +9591,7 @@
         },
         {
             "event_key": "OrdWeekday13Friday",
-            "name": "Vrijdag in de Dertiende week door het jaar",
+            "name": "Vrijdag in de dertiende week door het jaar",
             "color": [
                 "green"
             ],
@@ -9652,7 +9652,7 @@
         },
         {
             "event_key": "OrdWeekday13Saturday",
-            "name": "Zaterdag in de Dertiende week door het jaar",
+            "name": "Zaterdag in de dertiende week door het jaar",
             "color": [
                 "green"
             ],
@@ -9811,7 +9811,7 @@
         },
         {
             "event_key": "OrdWeekday14Monday",
-            "name": "Maandag in de Veertiende week door het jaar",
+            "name": "Maandag in de veertiende week door het jaar",
             "color": [
                 "green"
             ],
@@ -9841,7 +9841,7 @@
         },
         {
             "event_key": "OrdWeekday14Tuesday",
-            "name": "Dinsdag in de Veertiende week door het jaar",
+            "name": "Dinsdag in de veertiende week door het jaar",
             "color": [
                 "green"
             ],
@@ -9902,7 +9902,7 @@
         },
         {
             "event_key": "OrdWeekday14Thursday",
-            "name": "Donderdag in de Veertiende week door het jaar",
+            "name": "Donderdag in de veertiende week door het jaar",
             "color": [
                 "green"
             ],
@@ -9963,7 +9963,7 @@
         },
         {
             "event_key": "OrdWeekday14Saturday",
-            "name": "Zaterdag in de Veertiende week door het jaar",
+            "name": "Zaterdag in de veertiende week door het jaar",
             "color": [
                 "green"
             ],
@@ -10089,7 +10089,7 @@
         },
         {
             "event_key": "OrdWeekday15Monday",
-            "name": "Maandag in de Vijftiende week door het jaar",
+            "name": "Maandag in de vijftiende week door het jaar",
             "color": [
                 "green"
             ],
@@ -10182,7 +10182,7 @@
         },
         {
             "event_key": "OrdWeekday15Wednesday",
-            "name": "Woensdag in de Vijftiende week door het jaar",
+            "name": "Woensdag in de vijftiende week door het jaar",
             "color": [
                 "green"
             ],
@@ -10243,7 +10243,7 @@
         },
         {
             "event_key": "OrdWeekday15Thursday",
-            "name": "Donderdag in de Vijftiende week door het jaar",
+            "name": "Donderdag in de vijftiende week door het jaar",
             "color": [
                 "green"
             ],
@@ -10273,7 +10273,7 @@
         },
         {
             "event_key": "OrdWeekday15Friday",
-            "name": "Vrijdag in de Vijftiende week door het jaar",
+            "name": "Vrijdag in de vijftiende week door het jaar",
             "color": [
                 "green"
             ],
@@ -10303,7 +10303,7 @@
         },
         {
             "event_key": "OrdWeekday15Saturday",
-            "name": "Zaterdag in de Vijftiende week door het jaar",
+            "name": "Zaterdag in de vijftiende week door het jaar",
             "color": [
                 "green"
             ],
@@ -10429,7 +10429,7 @@
         },
         {
             "event_key": "OrdWeekday16Monday",
-            "name": "Maandag in de Zestiende week door het jaar",
+            "name": "Maandag in de zestiende week door het jaar",
             "color": [
                 "green"
             ],
@@ -10555,7 +10555,7 @@
         },
         {
             "event_key": "OrdWeekday16Thursday",
-            "name": "Donderdag in de Zestiende week door het jaar",
+            "name": "Donderdag in de zestiende week door het jaar",
             "color": [
                 "green"
             ],
@@ -10744,7 +10744,7 @@
         },
         {
             "event_key": "OrdWeekday17Monday",
-            "name": "Maandag in de Zeventiende week door het jaar",
+            "name": "Maandag in de zeventiende week door het jaar",
             "color": [
                 "green"
             ],
@@ -10805,7 +10805,7 @@
         },
         {
             "event_key": "OrdWeekday17Wednesday",
-            "name": "Woensdag in de Zeventiende week door het jaar",
+            "name": "Woensdag in de zeventiende week door het jaar",
             "color": [
                 "green"
             ],
@@ -10930,7 +10930,7 @@
         },
         {
             "event_key": "OrdWeekday17Saturday",
-            "name": "Zaterdag in de Zeventiende week door het jaar",
+            "name": "Zaterdag in de zeventiende week door het jaar",
             "color": [
                 "green"
             ],
@@ -11150,7 +11150,7 @@
         },
         {
             "event_key": "OrdWeekday18Tuesday",
-            "name": "Dinsdag in de Achttiende week door het jaar",
+            "name": "Dinsdag in de achttiende week door het jaar",
             "color": [
                 "green"
             ],
@@ -11242,7 +11242,7 @@
         },
         {
             "event_key": "OrdWeekday18Thursday",
-            "name": "Donderdag in de Achttiende week door het jaar",
+            "name": "Donderdag in de achttiende week door het jaar",
             "color": [
                 "green"
             ],
@@ -11497,7 +11497,7 @@
         },
         {
             "event_key": "OrdWeekday19Tuesday",
-            "name": "Dinsdag in de Negentiende week door het jaar",
+            "name": "Dinsdag in de negentiende week door het jaar",
             "color": [
                 "green"
             ],
@@ -11558,7 +11558,7 @@
         },
         {
             "event_key": "OrdWeekday19Wednesday",
-            "name": "Woensdag in de Negentiende week door het jaar",
+            "name": "Woensdag in de negentiende week door het jaar",
             "color": [
                 "green"
             ],
@@ -11724,7 +11724,7 @@
         },
         {
             "event_key": "OrdWeekday19Saturday",
-            "name": "Zaterdag in de Negentiende week door het jaar",
+            "name": "Zaterdag in de negentiende week door het jaar",
             "color": [
                 "green"
             ],
@@ -11881,7 +11881,7 @@
         },
         {
             "event_key": "OrdWeekday20Monday",
-            "name": "Maandag in de Twintigste week door het jaar",
+            "name": "Maandag in de twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -11911,7 +11911,7 @@
         },
         {
             "event_key": "OrdWeekday20Tuesday",
-            "name": "Dinsdag in de Twintigste week door het jaar",
+            "name": "Dinsdag in de twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -12066,7 +12066,7 @@
         },
         {
             "event_key": "OrdWeekday20Saturday",
-            "name": "Zaterdag in de Twintigste week door het jaar",
+            "name": "Zaterdag in de twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -12223,7 +12223,7 @@
         },
         {
             "event_key": "OrdWeekday21Monday",
-            "name": "Maandag in de Een­en­twintigste week door het jaar",
+            "name": "Maandag in de een­en­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -12316,7 +12316,7 @@
         },
         {
             "event_key": "OrdWeekday21Tuesday",
-            "name": "Dinsdag in de Een­en­twintigste week door het jaar",
+            "name": "Dinsdag in de een­en­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -12439,7 +12439,7 @@
         },
         {
             "event_key": "OrdWeekday21Saturday",
-            "name": "Zaterdag in de Een­en­twintigste week door het jaar",
+            "name": "Zaterdag in de een­en­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -12565,7 +12565,7 @@
         },
         {
             "event_key": "OrdWeekday22Monday",
-            "name": "Maandag in de Twee­ën­twintigste week door het jaar",
+            "name": "Maandag in de twee­ën­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -12595,7 +12595,7 @@
         },
         {
             "event_key": "OrdWeekday22Tuesday",
-            "name": "Dinsdag in de Twee­ën­twintigste week door het jaar",
+            "name": "Dinsdag in de twee­ën­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -12656,7 +12656,7 @@
         },
         {
             "event_key": "OrdWeekday22Thursday",
-            "name": "Donderdag in de Twee­ën­twintigste week door het jaar",
+            "name": "Donderdag in de twee­ën­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -12686,7 +12686,7 @@
         },
         {
             "event_key": "OrdWeekday22Friday",
-            "name": "Vrijdag in de Twee­ën­twintigste week door het jaar",
+            "name": "Vrijdag in de twee­ën­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -12748,7 +12748,7 @@
         },
         {
             "event_key": "OrdWeekday22Saturday",
-            "name": "Zaterdag in de Twee­ën­twintigste week door het jaar",
+            "name": "Zaterdag in de twee­ën­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -12905,7 +12905,7 @@
         },
         {
             "event_key": "OrdWeekday23Tuesday",
-            "name": "Dinsdag in de Drie­ën­twintigste week door het jaar",
+            "name": "Dinsdag in de drie­ën­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -12967,7 +12967,7 @@
         },
         {
             "event_key": "OrdWeekday23Wednesday",
-            "name": "Woensdag in de Drie­ën­twintigste week door het jaar",
+            "name": "Woensdag in de drie­ën­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -12997,7 +12997,7 @@
         },
         {
             "event_key": "OrdWeekday23Thursday",
-            "name": "Donderdag in de Drie­ën­twintigste week door het jaar",
+            "name": "Donderdag in de drie­ën­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -13027,7 +13027,7 @@
         },
         {
             "event_key": "OrdWeekday23Friday",
-            "name": "Vrijdag in de Drie­ën­twintigste week door het jaar",
+            "name": "Vrijdag in de drie­ën­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -13251,7 +13251,7 @@
         },
         {
             "event_key": "OrdWeekday24Wednesday",
-            "name": "Woensdag in de Vier­en­twintigste week door het jaar",
+            "name": "Woensdag in de vier­en­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -13345,7 +13345,7 @@
         },
         {
             "event_key": "OrdWeekday24Thursday",
-            "name": "Donderdag in de Vier­en­twintigste week door het jaar",
+            "name": "Donderdag in de vier­en­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -13375,7 +13375,7 @@
         },
         {
             "event_key": "OrdWeekday24Friday",
-            "name": "Vrijdag in de Vier­en­twintigste week door het jaar",
+            "name": "Vrijdag in de vier­en­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -13535,7 +13535,7 @@
         },
         {
             "event_key": "OrdWeekday25Monday",
-            "name": "Maandag in de Vijf­en­twintigste week door het jaar",
+            "name": "Maandag in de vijf­en­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -13597,7 +13597,7 @@
         },
         {
             "event_key": "OrdWeekday25Wednesday",
-            "name": "Woensdag in de Vijf­en­twintigste week door het jaar",
+            "name": "Woensdag in de vijf­en­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -13627,7 +13627,7 @@
         },
         {
             "event_key": "OrdWeekday25Thursday",
-            "name": "Donderdag in de Vijf­en­twintigste week door het jaar",
+            "name": "Donderdag in de vijf­en­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -13657,7 +13657,7 @@
         },
         {
             "event_key": "OrdWeekday25Friday",
-            "name": "Vrijdag in de Vijf­en­twintigste week door het jaar",
+            "name": "Vrijdag in de vijf­en­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -13938,7 +13938,7 @@
         },
         {
             "event_key": "OrdWeekday26Friday",
-            "name": "Vrijdag in de Zes­en­twintigste week door het jaar",
+            "name": "Vrijdag in de zes­en­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -14064,7 +14064,7 @@
         },
         {
             "event_key": "OrdWeekday27Monday",
-            "name": "Maandag in de Zeven­en­twintigste week door het jaar",
+            "name": "Maandag in de zeven­en­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -14157,7 +14157,7 @@
         },
         {
             "event_key": "OrdWeekday27Wednesday",
-            "name": "Woensdag in de Zeven­en­twintigste week door het jaar",
+            "name": "Woensdag in de zeven­en­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -14187,7 +14187,7 @@
         },
         {
             "event_key": "OrdWeekday27Thursday",
-            "name": "Donderdag in de Zeven­en­twintigste week door het jaar",
+            "name": "Donderdag in de zeven­en­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -14280,7 +14280,7 @@
         },
         {
             "event_key": "OrdWeekday27Friday",
-            "name": "Vrijdag in de Zeven­en­twintigste week door het jaar",
+            "name": "Vrijdag in de zeven­en­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -14310,7 +14310,7 @@
         },
         {
             "event_key": "OrdWeekday27Saturday",
-            "name": "Zaterdag in de Zeven­en­twintigste week door het jaar",
+            "name": "Zaterdag in de zeven­en­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -14467,7 +14467,7 @@
         },
         {
             "event_key": "OrdWeekday28Monday",
-            "name": "Maandag in de Acht­en­twintigste week door het jaar",
+            "name": "Maandag in de acht­en­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -14497,7 +14497,7 @@
         },
         {
             "event_key": "OrdWeekday28Tuesday",
-            "name": "Dinsdag in de Acht­en­twintigste week door het jaar",
+            "name": "Dinsdag in de acht­en­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -14592,7 +14592,7 @@
         },
         {
             "event_key": "OrdWeekday28Thursday",
-            "name": "Donderdag in de Acht­en­twintigste week door het jaar",
+            "name": "Donderdag in de acht­en­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -14814,7 +14814,7 @@
         },
         {
             "event_key": "OrdWeekday29Monday",
-            "name": "Maandag in de Negen­en­twintigste week door het jaar",
+            "name": "Maandag in de negen­en­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -14844,7 +14844,7 @@
         },
         {
             "event_key": "OrdWeekday29Tuesday",
-            "name": "Dinsdag in de Negen­en­twintigste week door het jaar",
+            "name": "Dinsdag in de negen­en­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -14874,7 +14874,7 @@
         },
         {
             "event_key": "OrdWeekday29Wednesday",
-            "name": "Woensdag in de Negen­en­twintigste week door het jaar",
+            "name": "Woensdag in de negen­en­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -14935,7 +14935,7 @@
         },
         {
             "event_key": "OrdWeekday29Thursday",
-            "name": "Donderdag in de Negen­en­twintigste week door het jaar",
+            "name": "Donderdag in de negen­en­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -14997,7 +14997,7 @@
         },
         {
             "event_key": "OrdWeekday29Friday",
-            "name": "Vrijdag in de Negen­en­twintigste week door het jaar",
+            "name": "Vrijdag in de negen­en­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -15093,7 +15093,7 @@
         },
         {
             "event_key": "OrdWeekday29Saturday",
-            "name": "Zaterdag in de Negen­en­twintigste week door het jaar",
+            "name": "Zaterdag in de negen­en­twintigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -15254,7 +15254,7 @@
         },
         {
             "event_key": "OrdWeekday30Monday",
-            "name": "Maandag in de Dertigste week door het jaar",
+            "name": "Maandag in de dertigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -15315,7 +15315,7 @@
         },
         {
             "event_key": "OrdWeekday30Wednesday",
-            "name": "Woensdag in de Dertigste week door het jaar",
+            "name": "Woensdag in de dertigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -15345,7 +15345,7 @@
         },
         {
             "event_key": "OrdWeekday30Thursday",
-            "name": "Donderdag in de Dertigste week door het jaar",
+            "name": "Donderdag in de dertigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -15375,7 +15375,7 @@
         },
         {
             "event_key": "OrdWeekday30Friday",
-            "name": "Vrijdag in de Dertigste week door het jaar",
+            "name": "Vrijdag in de dertigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -15507,7 +15507,7 @@
         },
         {
             "event_key": "OrdWeekday31Monday",
-            "name": "Maandag in de Een­en­dertigste week door het jaar",
+            "name": "Maandag in de een­en­dertigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -15599,7 +15599,7 @@
         },
         {
             "event_key": "OrdWeekday31Wednesday",
-            "name": "Woensdag in de Een­en­dertigste week door het jaar",
+            "name": "Woensdag in de een­en­dertigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -15727,7 +15727,7 @@
         },
         {
             "event_key": "OrdWeekday31Saturday",
-            "name": "Zaterdag in de Een­en­dertigste week door het jaar",
+            "name": "Zaterdag in de een­en­dertigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -15950,7 +15950,7 @@
         },
         {
             "event_key": "OrdWeekday32Thursday",
-            "name": "Donderdag in de Twee­ën­dertigste week door het jaar",
+            "name": "Donderdag in de twee­ën­dertigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -15980,7 +15980,7 @@
         },
         {
             "event_key": "OrdWeekday32Friday",
-            "name": "Vrijdag in de Twee­ën­dertigste week door het jaar",
+            "name": "Vrijdag in de twee­ën­dertigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -16010,7 +16010,7 @@
         },
         {
             "event_key": "OrdWeekday32Saturday",
-            "name": "Zaterdag in de Twee­ën­dertigste week door het jaar",
+            "name": "Zaterdag in de twee­ën­dertigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -16199,7 +16199,7 @@
         },
         {
             "event_key": "OrdWeekday33Tuesday",
-            "name": "Dinsdag in de Drie­ën­dertigste week door het jaar",
+            "name": "Dinsdag in de drie­ën­dertigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -16260,7 +16260,7 @@
         },
         {
             "event_key": "OrdWeekday33Wednesday",
-            "name": "Woensdag in de Drie­ën­dertigste week door het jaar",
+            "name": "Woensdag in de drie­ën­dertigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -16290,7 +16290,7 @@
         },
         {
             "event_key": "OrdWeekday33Thursday",
-            "name": "Donderdag in de Drie­ën­dertigste week door het jaar",
+            "name": "Donderdag in de drie­ën­dertigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -16481,7 +16481,7 @@
         },
         {
             "event_key": "OrdWeekday34Tuesday",
-            "name": "Dinsdag in de Vier­en­dertigste week door het jaar",
+            "name": "Dinsdag in de vier­en­dertigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -16545,7 +16545,7 @@
         },
         {
             "event_key": "OrdWeekday34Wednesday",
-            "name": "Woensdag in de Vier­en­dertigste week door het jaar",
+            "name": "Woensdag in de vier­en­dertigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -16575,7 +16575,7 @@
         },
         {
             "event_key": "OrdWeekday34Thursday",
-            "name": "Donderdag in de Vier­en­dertigste week door het jaar",
+            "name": "Donderdag in de vier­en­dertigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -16605,7 +16605,7 @@
         },
         {
             "event_key": "OrdWeekday34Friday",
-            "name": "Vrijdag in de Vier­en­dertigste week door het jaar",
+            "name": "Vrijdag in de vier­en­dertigste week door het jaar",
             "color": [
                 "green"
             ],
@@ -16635,7 +16635,7 @@
         },
         {
             "event_key": "OrdWeekday34Saturday",
-            "name": "Zaterdag in de Vier­en­dertigste week door het jaar",
+            "name": "Zaterdag in de vier­en­dertigste week door het jaar",
             "color": [
                 "green"
             ],
