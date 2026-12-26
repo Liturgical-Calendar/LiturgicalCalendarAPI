@@ -9,9 +9,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-26 12:04+0000\n"
-"PO-Revision-Date: 2026-12-26 12:02+0000\n"
+"PO-Revision-Date: 2026-12-26 12:21+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Latin <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/la/>\n"
@@ -1536,8 +1536,8 @@ msgid ""
 "The %1$s '%2$s' has been moved from %3$s to %4$s since the year %5$d in the "
 "national calendar '%6$s' as per %8$s, applicable to the year %7$d."
 msgstr ""
-"%1$s '%2$s' mota est ex %3$s ad %4$s ex anno %5$d in calendario nationali "
-"'%6$s', applicabili ad annum %7$d."
+"Res eventus%1$s \"%2$s\" translatus est a %3$s in %4$s ab anno %5$d in "
+"calendario nationali \"%6$s\" prout %8$s, valet pro anno %7$d."
 
 #. translators:
 #.  1. Name of the liturgical event
@@ -1592,9 +1592,10 @@ msgid ""
 "the year %5$d since the new date %2$s seems to be a Sunday or a liturgical "
 "event of greater rank."
 msgstr ""
-"Eventus liturgicus '%1$s' ad %2$s cum anno %3$d in calendario nationali "
-"'%4$s' translatus est, sed hoc anno %5$d fieri non potuit, cum nova dies "
-"%2$s videtur esse dies Dominica aut eventus liturgicus maioris gradus."
+"Res liturgica \"%1$s\" translata est in %2$s ab anno %3$d in calendario "
+"nationali \"%4$s\" prout %6$s, sed id in anno %5$d fieri non potuit, quia "
+"dies novae datae \"%2$s\" videtur dominica esse vel res liturgica ordinis "
+"maioris."
 
 #. translators: 1. Country name, 2. List of missals
 #: src/Handlers/CalendarHandler.php:5798
@@ -1691,8 +1692,8 @@ msgid ""
 "The %1$s '%2$s' is transferred from %5$s to %6$s as per %7$s, to make room "
 "for '%3$s': applicable to the year %4$d."
 msgstr ""
-"%1$s '%2$s' traslata est de die %5$s ad diem %6$s secundum %7$s, cum spatium "
-"facere in gratiam '%3$s': ergo viget in anno %4$d."
+"Res eventus%1$s \"%2$s\" a %5$s in %6$s transferri debet prout %7$s, ut "
+"locus detur \"%3$s\", valet pro anno %4$d."
 
 #. translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. Old date, 4. New date, 5. Roman Missal edition, 6. New liturgical event name, 7. Superseding liturgical event grade, 8. Superseding liturgical event name, 9: Requested calendar year
 #: src/Handlers/CalendarHandler.php:6324
@@ -1714,9 +1715,8 @@ msgid ""
 "to make room for '%6$s', however it is suppressed by the %7$s '%8$s' in the "
 "year %9$d."
 msgstr ""
-"%1$s '%2$s' transferretur de die %3$s ad diem %4$s secundum %5$s, cum "
-"spatium facere in gratiam '%6$s', sed subplantata est ab %7$s '%8$s' in anno "
-"%9$d."
+"Res eventus%1$s \"%2$s\" translata esset a %3$s in %4$s prout %5$s, ut locus "
+"detur \"%6$s\"; tamen id prohibetur a %7$s \"%8$s\" in anno %9$d."
 
 #. translators: 1: Name of the Chrism Mass, 2: Name of the weekday of Holy Week on which it is celebrated, 3: Date on which it is celebrated, 4: Requested calendar year
 #: src/Handlers/CalendarHandler.php:6379
@@ -2066,7 +2066,7 @@ msgstr "%1$s (Prot. N. %2$s)"
 #: src/WeekdayNameBuilder.php:299
 #, fuzzy, php-format
 msgid "%1$s of the %3$s Week of Advent"
-msgstr "Hebdomadæ %s Adventus"
+msgstr "%1$s feria hebdomadis Adventus %3$s"
 
 #. translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week of Advent"
 #: src/WeekdayNameBuilder.php:301
@@ -2078,7 +2078,7 @@ msgstr "Hebdomadæ %s Adventus"
 #: src/WeekdayNameBuilder.php:312
 #, fuzzy, php-format
 msgid "%1$s of the %3$s Week of Lent"
-msgstr "Hebdomadæ %s Quadragesimæ"
+msgstr "%1$s feria hebdomadis Quadragesimae %3$s"
 
 #. translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week of Lent"
 #: src/WeekdayNameBuilder.php:314
@@ -2090,7 +2090,7 @@ msgstr "Hebdomadæ %s Quadragesimæ"
 #: src/WeekdayNameBuilder.php:325
 #, fuzzy, php-format
 msgid "%1$s of the %3$s Week of Easter"
-msgstr "Hebdomadæ %s Paschæ"
+msgstr "%1$s feria hebdomadis Paschae %3$s"
 
 #. translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week of Easter"
 #: src/WeekdayNameBuilder.php:327
@@ -2102,7 +2102,7 @@ msgstr "Hebdomadæ %s Paschæ"
 #: src/WeekdayNameBuilder.php:338
 #, fuzzy, php-format
 msgid "%1$s of the %3$s Week in Ordinary Time"
-msgstr "Hebdomadæ %s per annum"
+msgstr "%1$s feria hebdomadis per annum %3$s"
 
 #. translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week in Ordinary Time"
 #: src/WeekdayNameBuilder.php:340
@@ -2114,7 +2114,7 @@ msgstr "Hebdomadæ %s per annum"
 #: src/WeekdayNameBuilder.php:352
 #, fuzzy, php-format
 msgid "%1$s after Ash Wednesday"
-msgstr "post Cineres"
+msgstr "%1$s post Cineres"
 
 #. translators: Being replaced by "%1$s after Ash Wednesday"
 #: src/WeekdayNameBuilder.php:355
@@ -2125,7 +2125,7 @@ msgstr "post Cineres"
 #: src/WeekdayNameBuilder.php:370
 #, fuzzy, php-format
 msgid "%2$s Day within the Octave of the Nativity of the Lord"
-msgstr "%s infra Octavam Paschæ"
+msgstr "%2$s dies intra octavam Nativitatis Domini"
 
 #. translators: %s is an ordinal number (second, third...). Being replaced by "%2$s Day within the Octave of the Nativity of the Lord"
 #: src/WeekdayNameBuilder.php:373
@@ -2137,7 +2137,7 @@ msgstr "Dies %s infra octavam Nativitatis Domini"
 #: src/WeekdayNameBuilder.php:389
 #, fuzzy, php-format
 msgid "%1$s - Christmas Weekday"
-msgstr "%s - Feria temporis Nativitatis"
+msgstr "%1$s - Feria temporis Nativitatis"
 
 #. translators: Christmas weekday name pattern. Being replaced by "%1$s - Christmas Weekday"
 #: src/WeekdayNameBuilder.php:395
