@@ -1480,7 +1480,7 @@ final class CalendarHandler extends AbstractHandler
 
         foreach ($sanctoraleMap as $key => $propriumDeSanctisEvent) {
             if (null !== $this->Cal->getLiturgicalEvent($key)) {
-                $this->message(MessageKind::DATA_ISSUE, sprintf(
+                $this->message(MessageKind::DATA_ISSUE, eventKeys: [$key], text: sprintf(
                     /**translators:
                      * 1. Event key of the Ambrosian comune sanctorale event that was skipped
                      * 2. Name of the Ambrosian Missal edition the sanctorale event was read from
@@ -1690,7 +1690,7 @@ final class CalendarHandler extends AbstractHandler
         $liturgicalEvent->setDate($currentLitEventDate);
 
         if (null !== $this->Cal->getLiturgicalEvent($liturgicalEvent->event_key)) {
-            $this->message(MessageKind::DATA_ISSUE, sprintf(
+            $this->message(MessageKind::DATA_ISSUE, eventKeys: [$liturgicalEvent->event_key], text: sprintf(
                 /**translators: 1. Diocese name, 2. Event key, 3. Requested calendar year */
                 _('The diocesan calendar of %1$s tried to declare a new liturgical event `%2$s` for the year %3$d, but an event with that key already exists in the calendar. To override an existing celebration, use a `setProperty` row (`grade`, `name`, or `common`) instead of re-declaring it with `createNew`. The declaration was skipped.'),
                 $diocesanData->metadata->diocese_name,
@@ -1740,7 +1740,7 @@ final class CalendarHandler extends AbstractHandler
         $existingLiturgicalEvent = $this->Cal->getLiturgicalEvent($key);
 
         if (null === $existingLiturgicalEvent) {
-            $this->message(MessageKind::DATA_ISSUE, sprintf(
+            $this->message(MessageKind::DATA_ISSUE, eventKeys: [$key], text: sprintf(
                 /**translators: 1. Diocese name, 2. Event key, 3. Requested calendar year */
                 _('The diocesan calendar of %1$s tried to modify the liturgical event `%2$s`, but no such event exists in the calendar for the year %3$d. The modification was skipped.'),
                 $this->DiocesanData->metadata->diocese_name,
@@ -1793,7 +1793,7 @@ final class CalendarHandler extends AbstractHandler
         if ($this->Cal->setProperty($key, 'grade', $liturgicalEvent->grade)) {
             $existingLiturgicalEvent->setReadings(AmbrosianReadings::forGrade($liturgicalEvent->grade));
         } else {
-            $this->message(MessageKind::DATA_ISSUE, sprintf(
+            $this->message(MessageKind::DATA_ISSUE, eventKeys: [$key], text: sprintf(
                 /**translators: 1. Diocese name, 2. Event key, 3. Requested calendar year */
                 _('The diocesan calendar of %1$s declared a `setProperty:grade` override for the liturgical event `%2$s` for the year %3$d, but the grade was already set to that value. The override had no effect.'),
                 $this->DiocesanData->metadata->diocese_name,
@@ -1826,7 +1826,7 @@ final class CalendarHandler extends AbstractHandler
         }
 
         if (false === $this->Cal->setProperty($key, 'common', $liturgicalEvent->common)) {
-            $this->message(MessageKind::DATA_ISSUE, sprintf(
+            $this->message(MessageKind::DATA_ISSUE, eventKeys: [$key], text: sprintf(
                 /**translators: 1. Diocese name, 2. Event key, 3. Requested calendar year */
                 _('The diocesan calendar of %1$s declared a `setProperty:common` override for the liturgical event `%2$s` for the year %3$d, but the Common was already set to that value. The override had no effect.'),
                 $this->DiocesanData->metadata->diocese_name,
@@ -1853,7 +1853,7 @@ final class CalendarHandler extends AbstractHandler
         }
 
         if (false === $this->Cal->setProperty($key, 'name', $liturgicalEvent->name)) {
-            $this->message(MessageKind::DATA_ISSUE, sprintf(
+            $this->message(MessageKind::DATA_ISSUE, eventKeys: [$key], text: sprintf(
                 /**translators: 1. Diocese name, 2. Event key, 3. Requested calendar year */
                 _('The diocesan calendar of %1$s declared a `setProperty:name` override for the liturgical event `%2$s` for the year %3$d, but the name was already set to that value. The override had no effect.'),
                 $this->DiocesanData->metadata->diocese_name,
@@ -2269,7 +2269,7 @@ final class CalendarHandler extends AbstractHandler
         }
 
         if ($newDate != $fixedDate) {
-            $this->message(MessageKind::MOVED, date: $newDate, text: sprintf(
+            $this->message(MessageKind::MOVED, date: $newDate, eventKeys: 'AllSouls' === $eventKey ? [$eventKey, 'AllSaints'] : [$eventKey], text: sprintf(
                 /**translators: 1: Name of the celebration, 2: Its usual date, 3: The date to which it is transferred, 4: Requested calendar year */
                 _('\'%1$s\' is transferred from %2$s to %3$s in the year %4$d, according to the settings of the calendar.'),
                 $name,
@@ -2370,7 +2370,7 @@ final class CalendarHandler extends AbstractHandler
                         throw new ServiceUnavailableException('No coinciding Solemnity found for ' . $currentLitEventDate->format('Y-m-d'));
                     }
 
-                    $this->message(MessageKind::MOVED, date: $tempLiturgicalEvent->date, text: sprintf(
+                    $this->message(MessageKind::MOVED, date: $tempLiturgicalEvent->date, eventKeys: [$propriumDeSanctisEvent->event_key, $coincidingSolemnity->event_key], text: sprintf(
                         /**translators: 1: Solemnity name, 2: Coinciding Solemnity name, 3: Requested calendar year, 4: Description of the reason for the transferral (ex. the Saturday preceding Palm Sunday), 5: actual date for the transferral, 6: Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments  */
                         _('The Solemnity \'%1$s\' falls on %2$s in the year %3$d, the celebration has been transferred to %4$s (%5$s) as per the %6$s.'),
                         $tempLiturgicalEvent->name,
@@ -2390,7 +2390,7 @@ final class CalendarHandler extends AbstractHandler
                         throw new ServiceUnavailableException('No coinciding Solemnity found for ' . $currentLitEventDate->format('Y-m-d'));
                     }
 
-                    $this->message(MessageKind::MOVED, date: $tempLiturgicalEvent->date, text: sprintf(
+                    $this->message(MessageKind::MOVED, date: $tempLiturgicalEvent->date, eventKeys: [$propriumDeSanctisEvent->event_key, $coincidingSolemnity->event_key], text: sprintf(
                         /**translators: 1: Solemnity name, 2: Coinciding Solemnity name, 3: Requested calendar year, 4: Explicatory string for the transferral (ex. the Saturday preceding Palm Sunday), 5: actual date for the transferral, 6: Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments */
                         _('The Solemnity \'%1$s\' falls on %2$s in the year %3$d, the celebration has been transferred to %4$s (%5$s) as per the %6$s.'),
                         $tempLiturgicalEvent->name,
@@ -2421,7 +2421,7 @@ final class CalendarHandler extends AbstractHandler
                     if ($this->CalendarParams->Year >= 2024 && $propriumDeSanctisEvent->event_key === 'ImmaculateConception' && $this->CalendarParams->NationalCalendar === 'IT') {
                         // We actually suppress the Second Sunday of Advent in this case
                         $this->Cal->removeLiturgicalEvent('Advent2');
-                        $this->message(MessageKind::SUPPRESSED, date: $currentLitEventDate, text: sprintf(
+                        $this->message(MessageKind::SUPPRESSED, date: $currentLitEventDate, eventKeys: ['Advent2', 'ImmaculateConception'], text: sprintf(
                             'La solennità dell\'Immacolata Concezione\' coincide con la Seconda Domenica dell\'Avvento nell\'anno %1$d, e per <a href="%2$s" target="_blank">decreto della Congregazione per il Culto Divino</a> del 6 ottobre 2023 viene fatta deroga alla regola del trasferimento al lunedì seguente per tutte le diocesi dell\'Italia, per le quali verrà celebrata comunque il giorno 8 dicembre.',
                             $this->CalendarParams->Year,
                             'https://liturgico.chiesacattolica.it/solennita-dellimmacolata-concezione-2024/'
@@ -2434,7 +2434,7 @@ final class CalendarHandler extends AbstractHandler
                             throw new ServiceUnavailableException('No Solemnity found for ' . $currentLitEventDate->format('Y-m-d'));
                         }
 
-                        $this->message(MessageKind::MOVED, date: $tempLiturgicalEvent->date, text: sprintf(
+                        $this->message(MessageKind::MOVED, date: $tempLiturgicalEvent->date, eventKeys: [$propriumDeSanctisEvent->event_key, $coincidingSolemnity->event_key], text: sprintf(
                             /**translators:
                              * 1: Solemnity name,
                              * 2: Coinciding Solemnity name,
@@ -2493,7 +2493,7 @@ final class CalendarHandler extends AbstractHandler
                     $StsPeterPaulNewDate->add(new \DateInterval('P1D'));
                     if (false === $this->Cal->hasRankAtLeast($StsPeterPaulNewDate, LitGrade::SOLEMNITY)) {
                         $tempLiturgicalEvent->date = $StsPeterPaulNewDate;
-                        $this->message(MessageKind::MOVED, date: $tempLiturgicalEvent->date, text: sprintf(
+                        $this->message(MessageKind::MOVED, date: $tempLiturgicalEvent->date, eventKeys: [$propriumDeSanctisEvent->event_key, $coincidingSolemnity->event_key], text: sprintf(
                             /**translators: 1: Solemnity name, 2: Coinciding Solemnity name, 3: Requested calendar year, 4: Explicatory string for the transferral, 5: actual date for the transferral, 6: Reference to the norm that governs the transferral */
                             _('The Solemnity \'%1$s\' falls on %2$s in the year %3$d, the celebration has been transferred to %4$s (%5$s) as per the %6$s.'),
                             $tempLiturgicalEvent->name,
@@ -2504,7 +2504,7 @@ final class CalendarHandler extends AbstractHandler
                             _('General Norms for the Liturgical Year and the Calendar') . ', n. 60'
                         ));
                     } else {
-                        $this->message(MessageKind::COINCIDING, date: $StsPeterPaulNewDate, text: '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> ' . sprintf(
+                        $this->message(MessageKind::COINCIDING, date: $StsPeterPaulNewDate, eventKeys: [$propriumDeSanctisEvent->event_key, $coincidingSolemnity->event_key], text: '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> ' . sprintf(
                             /**translators: 1: Solemnity name, 2: Coinciding Solemnity name, 3: Requested calendar year */
                             _('The Solemnity \'%1$s\' coincides with the Solemnity \'%2$s\' in the year %3$d. We should ask the Dicastery for Divine Worship and the Discipline of the Sacraments what to do about this!'),
                             $propriumDeSanctisEvent->name,
@@ -2519,7 +2519,7 @@ final class CalendarHandler extends AbstractHandler
                         throw new ServiceUnavailableException('No Solemnity found for ' . $currentLitEventDate->format('Y-m-d'));
                     }
 
-                    $this->message(MessageKind::COINCIDING, date: $currentLitEventDate, text: '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> ' . sprintf(
+                    $this->message(MessageKind::COINCIDING, date: $currentLitEventDate, eventKeys: [$propriumDeSanctisEvent->event_key, $coincidingSolemnity->event_key], text: '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> ' . sprintf(
                         /**translators: 1: Solemnity name, 2: Coinciding Solemnity name, 3: Requested calendar year */
                         _('The Solemnity \'%1$s\' coincides with the Solemnity \'%2$s\' in the year %3$d. We should ask the Dicastery for Divine Worship and the Discipline of the Sacraments what to do about this!'),
                         $propriumDeSanctisEvent->name,
@@ -2553,6 +2553,7 @@ final class CalendarHandler extends AbstractHandler
                         $this->message(
                             MessageKind::MOVED,
                             date: $tempLiturgicalEvent->date,
+                            eventKeys: [$propriumDeSanctisEvent->event_key, 'SacredHeart'],
                             text: '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> '
                             . sprintf(
                             /**translators:
@@ -2641,7 +2642,7 @@ final class CalendarHandler extends AbstractHandler
 
         if (LiturgicalEventCollection::dateIsSunday($Christmas->date)) {
             $HolyFamily = $this->createPropriumDeTemporeLiturgicalEventByKey('HolyFamily', DateTime::fromFormat('30-12-' . $this->CalendarParams->Year));
-            $this->message(MessageKind::MOVED, date: $Christmas->date, text: sprintf(
+            $this->message(MessageKind::MOVED, date: $Christmas->date, eventKeys: ['HolyFamily', 'Christmas'], text: sprintf(
                 /**translators: 1: LiturgicalEvent name (Christmas), 2: Requested calendar year, 3: LiturgicalEvent name (Holy Family), 4: New date for Holy Family */
                 _('\'%1$s\' falls on a Sunday in the year %2$d, therefore the Feast \'%3$s\' is celebrated on %4$s rather than on the Sunday after Christmas.'),
                 $Christmas->name,
@@ -2760,7 +2761,7 @@ final class CalendarHandler extends AbstractHandler
                     $litEvent->name,
                     $this->CalendarParams->Year
                 );
-                $this->addSupersededDayMessage('OrdSunday' . $ordSun, $firstOrdinaryDate, $message);
+                $this->addSupersededDayMessage('OrdSunday' . $ordSun, $litEvent->event_key, $firstOrdinaryDate, $message);
             }
         }
 
@@ -2811,7 +2812,7 @@ final class CalendarHandler extends AbstractHandler
                     $litEvent->name,
                     $this->CalendarParams->Year
                 );
-                $this->addSupersededDayMessage('OrdSunday' . $ordSun, $lastOrdinaryDate, $message);
+                $this->addSupersededDayMessage('OrdSunday' . $ordSun, $litEvent->event_key, $lastOrdinaryDate, $message);
             }
         }
         return $created;
@@ -2843,14 +2844,13 @@ final class CalendarHandler extends AbstractHandler
      * key of that Sunday or weekday, so that it can be withdrawn if the day is given back (#1199).
      *
      * @param string $eventKey The key of the superseded Sunday or weekday.
+     * @param string $byEventKey The key of the celebration that supersedes or replaces it.
      * @param DateTime $date The day.
      * @param string $message The message.
      */
-    private function addSupersededDayMessage(string $eventKey, DateTime $date, string $message): void
+    private function addSupersededDayMessage(string $eventKey, string $byEventKey, DateTime $date, string $message): void
     {
-        $superseded                            = new CalendarMessage(MessageKind::SUPPRESSED, $message, $date);
-        $this->Messages[]                      = $superseded;
-        $this->supersededMessages[$eventKey][] = $superseded;
+        $this->supersededMessages[$eventKey][] = $this->message(MessageKind::SUPPRESSED, $message, $date, [$eventKey, $byEventKey]);
     }
 
     /**
@@ -3195,7 +3195,7 @@ final class CalendarHandler extends AbstractHandler
          * 6. Requested calendar year
          */
         $message = _('The %1$s \'%2$s\' has been added on %3$s since the year %4$d (%5$s), applicable to the year %6$d.');
-        $this->message(MessageKind::ADDED, date: $propriumDeSanctisEvent->date, text: sprintf(
+        $this->message(MessageKind::ADDED, date: $propriumDeSanctisEvent->date, eventKeys: [$propriumDeSanctisEvent->event_key], text: sprintf(
             $message,
             $propriumDeSanctisEvent->grade->i18n($this->CalendarParams->Locale, false),
             $propriumDeSanctisEvent->name,
@@ -3308,7 +3308,7 @@ final class CalendarHandler extends AbstractHandler
             $message = _(
                 'The %1$s \'%2$s\' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year %3$d, rank reduced to Commemoration.'
             );
-            $this->message(MessageKind::GRADE_CHANGED, date: $propriumDeSanctisEvent->date, text: sprintf(
+            $this->message(MessageKind::GRADE_CHANGED, date: $propriumDeSanctisEvent->date, eventKeys: [$propriumDeSanctisEvent->event_key], text: sprintf(
                 $message,
                 $propriumDeSanctisEvent->grade->i18n($this->CalendarParams->Locale, false),
                 $propriumDeSanctisEvent->name,
@@ -3356,7 +3356,7 @@ final class CalendarHandler extends AbstractHandler
             $message = _(
                 'The %1$s \'%2$s\' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year %3$d, rank reduced to Commemoration.'
             );
-            $this->message(MessageKind::GRADE_CHANGED, date: $date, text: sprintf(
+            $this->message(MessageKind::GRADE_CHANGED, date: $date, eventKeys: [$eventKey], text: sprintf(
                 $message,
                 $grade->i18n($this->CalendarParams->Locale, false),
                 $litEvent->name,
@@ -3393,7 +3393,7 @@ final class CalendarHandler extends AbstractHandler
                  * 5. Requested calendar year
                  */
                 $message = _('The %1$s \'%2$s\' is superseded by the %3$s \'%4$s\' in the year %5$d.');
-                $this->addSupersededDayMessage($key, $weekdayEpiphany->date, sprintf(
+                $this->addSupersededDayMessage($key, $event_key, $weekdayEpiphany->date, sprintf(
                     $message,
                     $weekdayEpiphany->grade->i18n($this->CalendarParams->Locale),
                     $weekdayEpiphany->name,
@@ -3441,7 +3441,7 @@ final class CalendarHandler extends AbstractHandler
                  * 5. Requested calendar year
                  */
                 $message = _('The %1$s \'%2$s\' is superseded by the %3$s \'%4$s\' in the year %5$d.');
-                $this->addSupersededDayMessage($key, $weekdayAdvent->date, sprintf(
+                $this->addSupersededDayMessage($key, $event_key, $weekdayAdvent->date, sprintf(
                     $message,
                     $weekdayAdvent->grade->i18n($this->CalendarParams->Locale),
                     $weekdayAdvent->name,
@@ -3504,7 +3504,7 @@ final class CalendarHandler extends AbstractHandler
          */
         $message   = _('The %1$s \'%2$s\', added in the %3$s of the Roman Missal since the year %4$d (%5$s) and usually celebrated on %6$s, is suppressed by the %7$s \'%8$s\' in the year %9$d.');
         $grade_str = $potentialEvent->grade->i18n($this->CalendarParams->Locale, false);
-        $this->message(MessageKind::SUPPRESSED, date: $potentialEvent->date, text: sprintf(
+        $this->message(MessageKind::SUPPRESSED, date: $potentialEvent->date, eventKeys: [$potentialEvent->event_key, $coincidingLiturgicalEvent->event->event_key], text: sprintf(
             $message,
             $grade_str,
             $potentialEvent->name,
@@ -3538,7 +3538,7 @@ final class CalendarHandler extends AbstractHandler
         $liturgicalEvent                                           = $decreeItem->liturgical_event;
         $coincidingLiturgicalEvent                                 = $this->Cal->determineSundaySolemnityOrFeast($liturgicalEvent->date, $liturgicalEvent->event_key);
         $this->supersededDecreeEvents[$liturgicalEvent->event_key] = ['date' => clone $liturgicalEvent->date, 'name' => $liturgicalEvent->name];
-        $this->message(MessageKind::SUPPRESSED, date: $liturgicalEvent->date, text: sprintf(
+        $this->message(MessageKind::SUPPRESSED, date: $liturgicalEvent->date, eventKeys: [$liturgicalEvent->event_key, $coincidingLiturgicalEvent->event->event_key], text: sprintf(
             /**translators:
              * 1. Grade or rank of the liturgical event
              * 2. Name of the liturgical event
@@ -3596,7 +3596,7 @@ final class CalendarHandler extends AbstractHandler
                     } else {
                         $this->Cal->setProperty($propriumDeSanctisEvent->event_key, 'grade', LitGrade::MEMORIAL_OPT);
                     }
-                    $this->message(MessageKind::COINCIDING, date: $propriumDeSanctisEvent->date, text: sprintf(
+                    $this->message(MessageKind::COINCIDING, date: $propriumDeSanctisEvent->date, eventKeys: ['ImmaculateHeart', $propriumDeSanctisEvent->event_key], text: sprintf(
                         /**translators:
                          * 1. Name of the first coinciding Memorial
                          * 2. Name of the second coinciding Memorial
@@ -3650,7 +3650,7 @@ final class CalendarHandler extends AbstractHandler
                         $decreeItemLiturgicalEvent->date->modify("next {$decreeItemLiturgicalEvent->strtotime->day_of_the_week}");
                         break;
                     default:
-                        $this->message(MessageKind::DATA_ISSUE, sprintf(
+                        $this->message(MessageKind::DATA_ISSUE, eventKeys: [$decreeItemLiturgicalEvent->event_key], text: sprintf(
                             /**translators: 1. Name of the mobile liturgical event being created, 2. Name of the liturgical event that it is relative to */
                             _('Cannot create mobile liturgical event \'%1$s\': can only be relative to liturgical event with key \'%2$s\' using keywords %3$s'),
                             $decreeItemLiturgicalEvent->name,
@@ -3664,7 +3664,7 @@ final class CalendarHandler extends AbstractHandler
                     $this->createMobileLiturgicalEvent($decreeItem);
                 }
             } else {
-                $this->message(MessageKind::DATA_ISSUE, sprintf(
+                $this->message(MessageKind::DATA_ISSUE, eventKeys: [$decreeItemLiturgicalEvent->event_key], text: sprintf(
                     /**translators: 1. Name of the mobile liturgical event being created, 2. Name of the liturgical event that it is relative to */
                     _('Cannot create mobile liturgical event \'%1$s\' relative to liturgical event with key \'%2$s\''),
                     $decreeItemLiturgicalEvent->name,
@@ -3706,7 +3706,7 @@ final class CalendarHandler extends AbstractHandler
                 $litEvent = LiturgicalEvent::fromObject($liturgicalEvent);
                 $this->setDecreeReadings($liturgicalEvent->event_key, $litEvent);
                 $this->Cal->addLiturgicalEvent($liturgicalEvent->event_key, $litEvent);
-                $this->message(MessageKind::ADDED, date: $date, text: sprintf(
+                $this->message(MessageKind::ADDED, date: $date, eventKeys: [$liturgicalEvent->event_key], text: sprintf(
                     /**translators:
                      * 1. Grade or rank of the liturgical event
                      * 2. Name of the liturgical event
@@ -3773,7 +3773,7 @@ final class CalendarHandler extends AbstractHandler
                  * 6. Source of the information
                  */
                 $message = _('The name of the %1$s \'%2$s\' has been changed to %3$s since the year %4$d, applicable to the year %5$d (%6$s).');
-                $this->message(MessageKind::RENAMED, date: $existingLiturgicalEvent->date, text: sprintf(
+                $this->message(MessageKind::RENAMED, date: $existingLiturgicalEvent->date, eventKeys: [$decreeLiturgicalEvent->event_key], text: sprintf(
                     $message,
                     $existingLiturgicalEvent->grade->i18n($this->CalendarParams->Locale, false),
                     '<i>' . $existingLiturgicalEvent->name . '</i>',
@@ -3806,7 +3806,7 @@ final class CalendarHandler extends AbstractHandler
                      */
                     $message = _('The %1$s \'%2$s\' has been lowered to the rank of %3$s since the year %4$d, applicable to the year %5$d (%6$s).');
                 }
-                $this->message(MessageKind::GRADE_CHANGED, date: $existingLiturgicalEvent->date, text: sprintf(
+                $this->message(MessageKind::GRADE_CHANGED, date: $existingLiturgicalEvent->date, eventKeys: [$decreeLiturgicalEvent->event_key], text: sprintf(
                     $message,
                     $existingLiturgicalEvent->grade->i18n($this->CalendarParams->Locale, false),
                     $existingLiturgicalEvent->name,
@@ -3888,7 +3888,7 @@ final class CalendarHandler extends AbstractHandler
                 $existingLitEvent = $this->Cal->getLiturgicalEvent($doctorDecreeLiturgicalEvent->event_key);
                 if ($existingLitEvent !== null) {
                     $message = $this->doctorDeclaredMessage($doctorDecreeLiturgicalEvent->gender);
-                    $this->message(MessageKind::RENAMED, date: $existingLitEvent->date, text: sprintf(
+                    $this->message(MessageKind::RENAMED, date: $existingLitEvent->date, eventKeys: [$doctorDecreeLiturgicalEvent->event_key], text: sprintf(
                         $message,
                         '<i>' . $existingLitEvent->name . '</i>',
                         $doctorDecreeMetadata->since_year,
@@ -3962,7 +3962,7 @@ final class CalendarHandler extends AbstractHandler
         $this->setDecreeReadings($liturgicalEvent->event_key, $litEvent);
         $this->Cal->addLiturgicalEvent($liturgicalEvent->event_key, $litEvent);
 
-        $this->message(MessageKind::ADDED, date: $litEvent->date, text: sprintf(
+        $this->message(MessageKind::ADDED, date: $litEvent->date, eventKeys: [$liturgicalEvent->event_key], text: sprintf(
             /**translators:
              * 1. Grade or rank of the liturgical event being created
              * 2. Name of the liturgical event being created
@@ -4015,7 +4015,7 @@ final class CalendarHandler extends AbstractHandler
                     throw new \UnexpectedValueException('Whatever happened to the solemnity or feast that we were expecting to find for the date ' . $decreeItemLiturgicalEvent->date->format('Y-m-d') . '?');
                 }
 
-                $this->message(MessageKind::SUPPRESSED, date: $decreeItemLiturgicalEvent->date, text: sprintf(
+                $this->message(MessageKind::SUPPRESSED, date: $decreeItemLiturgicalEvent->date, eventKeys: [$decreeItemLiturgicalEvent->event_key, $coincidingLiturgicalEvent->event_key], text: sprintf(
                     /**translators:
                      * 1. Grade or rank of the liturgical event being created
                      * 2. Name of the liturgical event being created
@@ -4042,7 +4042,7 @@ final class CalendarHandler extends AbstractHandler
                     $coincidingLiturgicalEvents = $this->Cal->getCalEventsFromDate($decreeItemLiturgicalEvent->date);
                     if (count($coincidingLiturgicalEvents) > 0) {
                         foreach ($coincidingLiturgicalEvents as $coincidingLiturgicalEventKey => $coincidingLiturgicalEvent) {
-                            $this->message(MessageKind::SUPPRESSED, date: $decreeItemLiturgicalEvent->date, text: sprintf(
+                            $this->message(MessageKind::SUPPRESSED, date: $decreeItemLiturgicalEvent->date, eventKeys: [$coincidingLiturgicalEventKey, $decreeItemLiturgicalEvent->event_key], text: sprintf(
                                 /**translators:
                                  * 1. Requested calendar year
                                  * 2. Grade or rank of suppressed liturgical event
@@ -4144,7 +4144,7 @@ final class CalendarHandler extends AbstractHandler
             $litEvent = $this->Cal->getLiturgicalEvent('StJaneFrancesDeChantal');
             if ($litEvent !== null) {
                 $this->Cal->moveLiturgicalEventDate('StJaneFrancesDeChantal', $StJaneFrancesNewDate);
-                $this->message(MessageKind::MOVED, date: $StJaneFrancesNewDate, text: sprintf(
+                $this->message(MessageKind::MOVED, date: $StJaneFrancesNewDate, eventKeys: ['StJaneFrancesDeChantal'], text: sprintf(
                     /**translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year  */
                     _('The optional memorial \'%1$s\' has been transferred from Dec. 12 to Aug. 12 since the year 2002 (%2$s), applicable to the year %3$d.'),
                     $litEvent->name,
@@ -4160,7 +4160,7 @@ final class CalendarHandler extends AbstractHandler
                 $propriumDeSanctisEvent->setDate($StJaneFrancesNewDate);
                 $litEvent = LiturgicalEvent::fromObject($propriumDeSanctisEvent);
                 $this->Cal->addLiturgicalEvent('StJaneFrancesDeChantal', $litEvent);
-                $this->message(MessageKind::MOVED, date: $StJaneFrancesNewDate, text: sprintf(
+                $this->message(MessageKind::MOVED, date: $StJaneFrancesNewDate, eventKeys: ['StJaneFrancesDeChantal'], text: sprintf(
                     /**translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year  */
                     _('The optional memorial \'%1$s\', which would have been superseded this year by a Sunday or Solemnity were it on Dec. 12, has however been transferred to Aug. 12 since the year 2002 (%2$s), applicable to the year %3$d.'),
                     $litEvent->name,
@@ -4178,7 +4178,7 @@ final class CalendarHandler extends AbstractHandler
                 $this->Cal->removeLiturgicalEvent('StJaneFrancesDeChantal');
             }
             $row = $this->missalsMap[RomanMissal::EDITIO_TYPICA_1970]['StJaneFrancesDeChantal'];
-            $this->message(MessageKind::SUPPRESSED, date: $StJaneFrancesNewDate, text: sprintf(
+            $this->message(MessageKind::SUPPRESSED, date: $StJaneFrancesNewDate, eventKeys: ['StJaneFrancesDeChantal', $coincidingLiturgicalEvent->event->event_key], text: sprintf(
                 /**translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year, 4: Coinciding LiturgicalEvent grade, 5: Coinciding LiturgicalEvent name */
                 _('The optional memorial \'%1$s\' has been transferred from Dec. 12 to Aug. 12 since the year 2002 (%2$s), applicable to the year %3$d. However, it is superseded by the %4$s \'%5$s\' in the year %3$d.'),
                 $row->name,
@@ -4217,7 +4217,7 @@ final class CalendarHandler extends AbstractHandler
             $this->Cal->addLiturgicalEvent('ConversionStPaul', $litEvent);
             $langs = ['fr' => 'fr', 'en' => 'en', 'it' => 'it', 'la' => 'lt', 'pt' => 'pt', 'es' => 'sp', 'de' => 'ge'];
             $lang  = in_array(LitLocale::$PRIMARY_LANGUAGE, array_keys($langs)) ? $langs[LitLocale::$PRIMARY_LANGUAGE] : 'en';
-            $this->message(MessageKind::REINSTATED, date: $litEvent->date, text: sprintf(
+            $this->message(MessageKind::REINSTATED, date: $litEvent->date, eventKeys: ['ConversionStPaul'], text: sprintf(
                 /**translators: 1: LiturgicalEvent name, 2: Source of the information  */
                 _('The Feast \'%1$s\' would have been suppressed this year ( 2009 ) since it falls on a Sunday, however being the Year of the Apostle Paul, as per the %2$s it has been reinstated so that local churches can optionally celebrate the memorial.'),
                 '<i>' . $propriumDeSanctisEvent->name . '</i>',
@@ -4493,7 +4493,7 @@ final class CalendarHandler extends AbstractHandler
                 // Add a message about the rule application
                 $previousDateStr = $this->localeDateFormatter->formatLocalizedDate($previousDate);
                 $newDateStr      = $this->localeDateFormatter->formatLocalizedDate($newDate);
-                $this->message(MessageKind::MOVED, date: $newDate, text: sprintf(
+                $this->message(MessageKind::MOVED, date: $newDate, eventKeys: [$eventKey], text: sprintf(
                     /**translators: 1: Event key, 2: Original date, 3: New date, 4: Requested calendar year */
                     _('The liturgical event \'%1$s\' has been moved from %2$s to %3$s due to conditional rules in the year %4$d.'),
                     $eventKey,
@@ -4520,12 +4520,12 @@ final class CalendarHandler extends AbstractHandler
      * @param string $calendarName The calendar whose patron it is: the id of a national calendar, or the name of a diocese.
      * @return LitGrade
      */
-    private function patronGrade(LitGrade $rowGrade, LiturgicalEvent $celebration, string $patronName, string $calendarName): LitGrade
+    private function patronGrade(string $eventKey, LitGrade $rowGrade, LiturgicalEvent $celebration, string $patronName, string $calendarName): LitGrade
     {
         if ($rowGrade->value >= $celebration->grade->value) {
             return $rowGrade;
         }
-        $this->message(MessageKind::DATA_ISSUE, date: $celebration->date, text: sprintf(
+        $this->message(MessageKind::DATA_ISSUE, date: $celebration->date, eventKeys: [$eventKey], text: sprintf(
             /**translators:
              * 1. Name of the celebration, as a patron
              * 2. The calendar: the id of a national calendar, or the name of a diocese
@@ -4569,7 +4569,7 @@ final class CalendarHandler extends AbstractHandler
                 : $liturgicalEvent->name;
 
             // A patronage never lowers a celebration (#1256)
-            $grade = $this->patronGrade($liturgicalEvent->grade, $suppressedEvent, $patronName, $calendarName);
+            $grade = $this->patronGrade($liturgicalEvent->event_key, $liturgicalEvent->grade, $suppressedEvent, $patronName, $calendarName);
 
             // A patron raised to a Solemnity, on a Sunday of Advent, Lent or Easter, is transferred as any proper
             // Solemnity is (General Norms for the Liturgical Year and the Calendar, n. 5)
@@ -4582,7 +4582,7 @@ final class CalendarHandler extends AbstractHandler
                     new LiturgicalEvent($patronName, $transferDate, $suppressedEvent->color, LitEventType::FIXED, $grade, LitCommon::PROPRIO)
                 );
                 $this->Cal->reinstateEvent($liturgicalEvent->event_key, $transferDate);
-                $this->addSundayTransferMessage($patronName, $suppressedEvent->date, $transferDate);
+                $this->addSundayTransferMessage($liturgicalEvent->event_key, $patronName, $suppressedEvent->date, $transferDate);
                 return;
             }
 
@@ -4675,7 +4675,7 @@ final class CalendarHandler extends AbstractHandler
                     $calendarName
                 );
             }
-            $this->message($kind, date: $suppressedEvent->date, text: $message);
+            $this->message($kind, date: $suppressedEvent->date, eventKeys: [$liturgicalEvent->event_key, $coincidingLiturgicalEvent->event->event_key], text: $message);
         }
     }
 
@@ -4761,7 +4761,7 @@ final class CalendarHandler extends AbstractHandler
                 });
                 foreach ($coincidingMemorials as $key => $value) {
                     $this->Cal->setProperty($key, 'grade', LitGrade::MEMORIAL_OPT);
-                    $this->message(MessageKind::COINCIDING, date: $liturgicalEvent->date, text: sprintf(
+                    $this->message(MessageKind::COINCIDING, date: $liturgicalEvent->date, eventKeys: [$liturgicalEvent->event_key, $key], text: sprintf(
                         /**translators:
                          * 1. Name of the first coinciding Memorial
                          * 2. Name of the second coinciding Memorial
@@ -4788,7 +4788,7 @@ final class CalendarHandler extends AbstractHandler
                     return $el->grade === $liturgicalEvent->grade;
                 });
                 foreach ($coincidingFeasts as $key => $value) {
-                    $this->message(MessageKind::COINCIDING, date: $liturgicalEvent->date, text: '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> '
+                    $this->message(MessageKind::COINCIDING, date: $liturgicalEvent->date, eventKeys: [$liturgicalEvent->event_key, $key], text: '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> '
                         . ( $calendarId ?? $this->CalendarParams->NationalCalendar ) . ': '
                         . sprintf(
                             /**translators: 1. LiturgicalEvent name, 2. LiturgicalEvent date, 3. Coinciding liturgical event name, 4. Requested calendar year */
@@ -4823,7 +4823,7 @@ final class CalendarHandler extends AbstractHandler
 
         $dayBefore = $this->nearestDayFreeOfTableNn1To8($impededOn, false);
         $dayAfter  = $this->nearestDayFreeOfTableNn1To8($impededOn, true);
-        $this->message(MessageKind::COINCIDING, date: $impededOn, text: '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> '
+        $this->message(MessageKind::COINCIDING, date: $impededOn, eventKeys: [$solemnity->event_key, $impedingEvent->event_key], text: '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> '
             . $this->CalendarParams->NationalCalendar . ': '
             . sprintf(
                 /**translators:
@@ -4858,7 +4858,7 @@ final class CalendarHandler extends AbstractHandler
             return false;
         }
 
-        $this->addSundayTransferMessage($solemnity->name, $solemnity->date, $newDate);
+        $this->addSundayTransferMessage($solemnity->event_key, $solemnity->name, $solemnity->date, $newDate);
         $solemnity->setDate($newDate);
         return true;
     }
@@ -4888,11 +4888,11 @@ final class CalendarHandler extends AbstractHandler
      * @param DateTime $impededOn The Sunday.
      * @param DateTime $newDate The day it is transferred to.
      */
-    private function addSundayTransferMessage(string $name, DateTime $impededOn, DateTime $newDate): void
+    private function addSundayTransferMessage(string $eventKey, string $name, DateTime $impededOn, DateTime $newDate): void
     {
         $transfer      = $this->CalendarParams->ImpededSolemnityTransfer ?? ImpededSolemnityTransfer::MONDAY_AFTER;
         $impedingEvent = $this->impedingSolemnity($impededOn);
-        $this->message(MessageKind::MOVED, date: $newDate, text: sprintf(
+        $this->message(MessageKind::MOVED, date: $newDate, eventKeys: [$eventKey, $impedingEvent->event_key], text: sprintf(
             /**translators: 1: Solemnity name, 2: Coinciding Solemnity name, 3: Requested calendar year, 4: Explicatory string for the transferral, 5: actual date for the transferral, 6: Reference to the norm that governs the transferral */
             _('The Solemnity \'%1$s\' falls on %2$s in the year %3$d, the celebration has been transferred to %4$s (%5$s) as per the %6$s.'),
             $name,
@@ -4987,7 +4987,7 @@ final class CalendarHandler extends AbstractHandler
             if ($impededEvent->grade !== LitGrade::FEAST || $impededEvent->only_where_applicable) {
                 continue;
             }
-            $this->message(MessageKind::SUPPRESSED, date: $celebration->date, text: sprintf(
+            $this->message(MessageKind::SUPPRESSED, date: $celebration->date, eventKeys: [$key, $celebration->event_key], text: sprintf(
                 /**translators: 1. Grade of the superseded event, 2. Name of the superseded event, 3. Grade of the superseding event, 4. Name of the superseding event, 5. Requested calendar year */
                 _('The %1$s \'%2$s\' is superseded by the %3$s \'%4$s\' in the year %5$d.'),
                 $impededEvent->grade->i18n($this->CalendarParams->Locale, false),
@@ -5011,7 +5011,8 @@ final class CalendarHandler extends AbstractHandler
     {
         /** @var LitCalItemCreateNewFixed|LitCalItemCreateNewMobile|LitCalItemMakePatron $liturgicalEvent */
         $liturgicalEvent = $litEvent->liturgical_event;
-        // What the row says before it is postponed, such as a conditional move, is said again when it is applied again
+        // What the row says before it is postponed, such as a conditional move, is said again when it is applied again.
+        // The rollback is by count ({@see self::postponeRefusedRow()}): no message may be withdrawn while the row is applied.
         $messageMark = count($this->Messages);
 
         // The celebration is proper to the layer whether or not it is added; the day it may already have is touched too
@@ -5073,7 +5074,7 @@ final class CalendarHandler extends AbstractHandler
             ];
 
             // Dropped again if the day, once settled, leaves the celebration out (#1155)
-            $this->message(MessageKind::ADDED, date: $liturgicalEvent->date, appliesWhile: $liturgicalEvent->event_key, text: sprintf(
+            $this->message(MessageKind::ADDED, date: $liturgicalEvent->date, eventKeys: [$liturgicalEvent->event_key], appliesWhile: $liturgicalEvent->event_key, text: sprintf(
                 /**translators:
                  * 1. Grade or rank of the liturgical event
                  * 2. Name of the liturgical event
@@ -5134,7 +5135,7 @@ final class CalendarHandler extends AbstractHandler
             var_dump($litEvent);
             $a = ob_get_contents();
             ob_end_clean();
-            $this->message(MessageKind::DATA_ISSUE, _('We should be creating a new liturgical event, however we do not seem to have the correct date information in order to proceed') . ' :: ' . $a);
+            $this->message(MessageKind::DATA_ISSUE, eventKeys: [$liturgicalEvent->event_key], text: _('We should be creating a new liturgical event, however we do not seem to have the correct date information in order to proceed') . ' :: ' . $a);
             return false;
         }
 
@@ -5190,7 +5191,7 @@ final class CalendarHandler extends AbstractHandler
     {
         $daysInMonth = cal_days_in_month(CAL_GREGORIAN, $liturgicalEvent->month, $this->CalendarParams->Year);
         if ($liturgicalEvent->day > $daysInMonth) {
-            $this->message(MessageKind::DATA_ISSUE, sprintf(
+            $this->message(MessageKind::DATA_ISSUE, eventKeys: [$liturgicalEvent->event_key], text: sprintf(
                 _('Cannot create liturgical event with key "%1$s": the day (%2$d) of the liturgical event is greater than the number of days (%3$d) in the month (%4$d) of the liturgical event year (%5$d).'),
                 $liturgicalEvent->event_key,
                 $liturgicalEvent->day,
@@ -5269,7 +5270,7 @@ final class CalendarHandler extends AbstractHandler
      */
     private function reportLiturgicalEventNotAdded(LitCalItemCreateNewFixed|LitCalItemCreateNewMobile|DiocesanLitCalItemCreateNewFixed|DiocesanLitCalItemCreateNewMobile $liturgicalEvent, string $dateStr): void
     {
-        $this->message(MessageKind::NOT_APPLIED, date: $liturgicalEvent->date, text: sprintf(
+        $this->message(MessageKind::NOT_APPLIED, date: $liturgicalEvent->date, eventKeys: [$liturgicalEvent->event_key], text: sprintf(
             /**translators:
              * 1. Grade or rank of the liturgical event
              * 2. Name of the liturgical event
@@ -5335,6 +5336,7 @@ final class CalendarHandler extends AbstractHandler
         if (false === array_key_exists(spl_object_id($liturgicalEvent), $this->postponedEarlierEvents)) {
             $this->postponedEarlierEvents[spl_object_id($liturgicalEvent)] = null === $earlier ? null : ['event' => $earlier, 'date' => clone $earlier->date];
         }
+        // By count: the messages added since the mark are the row's own, as none is withdrawn in between
         $this->Messages = array_slice($this->Messages, 0, $messageMark);
         return true;
     }
@@ -5447,7 +5449,7 @@ final class CalendarHandler extends AbstractHandler
         if (array_key_exists($id, $this->postponedEarlierEvents) && ( null === $recorded || $recorded['event'] !== $earlier || $recorded['date'] != $earlier->date )) {
             return;
         }
-        $this->message(MessageKind::SUPPRESSED, date: $earlier->date, text: sprintf(
+        $this->message(MessageKind::SUPPRESSED, date: $earlier->date, eventKeys: [$liturgicalEvent->event_key], text: sprintf(
             /**translators:
              * 1. Grade or rank of the liturgical event where it was
              * 2. Name of the liturgical event
@@ -5552,7 +5554,7 @@ final class CalendarHandler extends AbstractHandler
         $existingLitEvent = $this->Cal->getLiturgicalEvent($liturgicalEvent->event_key);
         if ($existingLitEvent !== null) {
             $this->touchDay($existingLitEvent->date);
-            $grade = $this->patronGrade($liturgicalEvent->grade, $existingLitEvent, $liturgicalEvent->name, (string) $this->CalendarParams->NationalCalendar);
+            $grade = $this->patronGrade($liturgicalEvent->event_key, $liturgicalEvent->grade, $existingLitEvent, $liturgicalEvent->name, (string) $this->CalendarParams->NationalCalendar);
             if ($existingLitEvent->grade !== $grade) {
                 $this->Cal->setProperty($liturgicalEvent->event_key, 'grade', $grade);
                 $this->properKeys[$liturgicalEvent->event_key] = true;
@@ -5591,7 +5593,7 @@ final class CalendarHandler extends AbstractHandler
                 $existingLiturgicalEvent = $this->Cal->getLiturgicalEvent($liturgicalEvent->event_key);
                 if (null !== $existingLiturgicalEvent) {
                     $this->touchDay($existingLiturgicalEvent->date);
-                    $this->message(MessageKind::RENAMED, date: $existingLiturgicalEvent->date, text: sprintf(
+                    $this->message(MessageKind::RENAMED, date: $existingLiturgicalEvent->date, eventKeys: [$liturgicalEvent->event_key], text: sprintf(
                         /**translators:
                          * 1. Liturgical grade
                          * 2. Original name of the liturgical event
@@ -5610,7 +5612,7 @@ final class CalendarHandler extends AbstractHandler
                     ));
                     $this->Cal->setProperty($liturgicalEvent->event_key, 'name', $liturgicalEvent->name);
                 } else {
-                    $this->message(MessageKind::NOT_APPLIED, sprintf(
+                    $this->message(MessageKind::NOT_APPLIED, eventKeys: [$liturgicalEvent->event_key], text: sprintf(
                         /**translators:
                          * 1. Event key of the liturgical event
                          * 2. New name of the liturgical event
@@ -5638,7 +5640,7 @@ final class CalendarHandler extends AbstractHandler
                 $escapedUrl = $metadata->url !== null ? htmlspecialchars($metadata->url, ENT_QUOTES, 'UTF-8', false) : null;
                 $url        = $escapedUrl !== null ? '<a href="' . $escapedUrl . '" target="_blank">' . $escapedUrl . '</a>' : 'source unknown #handleNationalCalendarEvents';
                 if (null !== $existingLiturgicalEvent) {
-                    $this->message(MessageKind::GRADE_CHANGED, date: $existingLiturgicalEvent->date, text: sprintf(
+                    $this->message(MessageKind::GRADE_CHANGED, date: $existingLiturgicalEvent->date, eventKeys: [$liturgicalEvent->event_key], text: sprintf(
                         /**translators:
                          * 1. Original liturgical grade
                          * 2. Name of the liturgical event
@@ -5663,7 +5665,7 @@ final class CalendarHandler extends AbstractHandler
                     $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($liturgicalEvent->event_key);
                     $this->memorialCoincidenceKeys[$liturgicalEvent->event_key] = true;
                 } else {
-                    $this->message(MessageKind::NOT_APPLIED, sprintf(
+                    $this->message(MessageKind::NOT_APPLIED, eventKeys: [$liturgicalEvent->event_key], text: sprintf(
                         /**translators:
                          * 1. Event key of the liturgical event
                          * 2. New name of the liturgical event
@@ -5710,7 +5712,7 @@ final class CalendarHandler extends AbstractHandler
                         throw new ServiceUnavailableException('eh daje. Hemo provato a recuperare l\'evento dal calendario, e non c\'era. Hemo provato a recuperarlo dagli eventi soppressi, e non c\'era. Ma \'ndo è andato a fini\'?');
                     }
                     $decree = $litEventItemMetadata->missal === null ? $litEventItemMetadata->decree : null;
-                    $this->message(MessageKind::MOVED, date: $litEventNewDate, text: sprintf(
+                    $this->message(MessageKind::MOVED, date: $litEventNewDate, eventKeys: [$liturgicalEvent->event_key], text: sprintf(
                         null === $decree
                             /**translators:
                              * 1. Liturgical grade
@@ -5744,7 +5746,7 @@ final class CalendarHandler extends AbstractHandler
                     ));
                     $this->moveLiturgicalEventDate($liturgicalEvent->event_key, $litEventNewDate, $litEventItemMetadata);
                 } else {
-                    $this->message(MessageKind::NOT_APPLIED, date: $litEventNewDate, text: sprintf(
+                    $this->message(MessageKind::NOT_APPLIED, date: $litEventNewDate, eventKeys: [$liturgicalEvent->event_key], text: sprintf(
                         /**translators:
                          * 1. Name of the liturgical event
                          * 2. New date of the liturgical event
@@ -5775,7 +5777,7 @@ final class CalendarHandler extends AbstractHandler
         } else {
             if (null !== $existingLitEvent) {
                 $decree = $litEventItemMetadata->missal === null ? $litEventItemMetadata->decree : null;
-                $this->message(MessageKind::NOT_APPLIED, date: $litEventNewDate, text: sprintf(
+                $this->message(MessageKind::NOT_APPLIED, date: $litEventNewDate, eventKeys: [$liturgicalEvent->event_key], text: sprintf(
                     null === $decree
                         /**translators:
                          * 1. event_key of the liturgical event
@@ -5929,7 +5931,7 @@ final class CalendarHandler extends AbstractHandler
                 $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($propriumDeSanctisEvent->event_key);
             } else {
                 $coincidingLiturgicalEvent = $this->Cal->determineSundaySolemnityOrFeast($currentLitEventDate, $propriumDeSanctisEvent->event_key);
-                $this->message(MessageKind::SUPPRESSED, date: $currentLitEventDate, text: sprintf(
+                $this->message(MessageKind::SUPPRESSED, date: $currentLitEventDate, eventKeys: [$propriumDeSanctisEvent->event_key, $coincidingLiturgicalEvent->event->event_key], text: sprintf(
                     /**translators:
                      * 1. LiturgicalEvent grade
                      * 2. LiturgicalEvent name
@@ -6078,10 +6080,10 @@ final class CalendarHandler extends AbstractHandler
     {
         switch ($outcome) {
             case SettleOutcome::OMITTED_BY_SUNDAY_OR_FEAST_OF_THE_LORD:
-                $this->addOmittedMessage($litEvent, $byEvent, $date);
+                $this->addOmittedMessage($eventKey, $litEvent, $byEventKey, $byEvent, $date);
                 break;
             case SettleOutcome::SUNDAY_REPLACED_BY_SOLEMNITY:
-                $this->addSupersededDayMessage($eventKey, $date, sprintf(
+                $this->addSupersededDayMessage($eventKey, $byEventKey, $date, sprintf(
                     /**translators:
                      * 1. Name of the Sunday
                      * 2. Grade or rank of the liturgical event that replaces it
@@ -6096,7 +6098,7 @@ final class CalendarHandler extends AbstractHandler
                 ));
                 break;
             case SettleOutcome::MEMORIAL_SUPPRESSED:
-                $this->addMemorialSuppressedMessage($litEvent, $byEvent, $date, $byEventKey);
+                $this->addMemorialSuppressedMessage($eventKey, $litEvent, $byEvent, $date, $byEventKey);
                 break;
             case SettleOutcome::WEEKDAY_REMOVED:
                 // As in the General Roman Calendar (removeWeekdaysAdventOverridenByMemorials()), an obligatory
@@ -6108,10 +6110,10 @@ final class CalendarHandler extends AbstractHandler
                 ) {
                     $this->Cal->setProperty($byEventKey, 'psalter_week', $litEvent->psalter_week);
                 }
-                $this->addSupersededDayMessage($eventKey, $date, $this->supersededMessage($litEvent, $byEvent));
+                $this->addSupersededDayMessage($eventKey, $byEventKey, $date, $this->supersededMessage($litEvent, $byEvent));
                 break;
             case SettleOutcome::FEAST_OF_THE_LORD_REPLACED_BY_SOLEMNITY:
-                $this->addSupersededMessage($litEvent, $byEvent, $date);
+                $this->addSupersededMessage($eventKey, $litEvent, $byEventKey, $byEvent, $date);
                 break;
         }
     }
@@ -6124,10 +6126,10 @@ final class CalendarHandler extends AbstractHandler
      * @param DateTime $date The day.
      * @return void
      */
-    private function addOmittedMessage(LiturgicalEvent $litEvent, LiturgicalEvent $byEvent, DateTime $date): void
+    private function addOmittedMessage(string $eventKey, LiturgicalEvent $litEvent, string $byEventKey, LiturgicalEvent $byEvent, DateTime $date): void
     {
         if (LiturgicalEventCollection::dateIsSunday($date)) {
-            $this->message(MessageKind::SUPPRESSED, date: $date, text: sprintf(
+            $this->message(MessageKind::SUPPRESSED, date: $date, eventKeys: [$eventKey, $byEventKey], text: sprintf(
                 /**translators:
                  * 1. Grade or rank of the omitted liturgical event
                  * 2. Name of the omitted liturgical event
@@ -6141,7 +6143,7 @@ final class CalendarHandler extends AbstractHandler
                 '<i>' . $byEvent->name . '</i>'
             ));
         } else {
-            $this->message(MessageKind::SUPPRESSED, date: $date, text: sprintf(
+            $this->message(MessageKind::SUPPRESSED, date: $date, eventKeys: [$eventKey, $byEventKey], text: sprintf(
                 /**translators:
                  * 1. Grade or rank of the omitted liturgical event
                  * 2. Name of the omitted liturgical event
@@ -6169,11 +6171,11 @@ final class CalendarHandler extends AbstractHandler
      * @param string $byEventKey The key of the celebration that suppresses it.
      * @return void
      */
-    private function addMemorialSuppressedMessage(LiturgicalEvent $litEvent, LiturgicalEvent $byEvent, DateTime $date, string $byEventKey): void
+    private function addMemorialSuppressedMessage(string $eventKey, LiturgicalEvent $litEvent, LiturgicalEvent $byEvent, DateTime $date, string $byEventKey): void
     {
         $origin = $this->properOrigins[$byEventKey] ?? null;
         if (null !== $origin) {
-            $this->message(MessageKind::SUPPRESSED, date: $date, text: sprintf(
+            $this->message(MessageKind::SUPPRESSED, date: $date, eventKeys: [$eventKey, $byEventKey], text: sprintf(
                 /**translators:
                  * 1. Requested calendar year
                  * 2. Grade or rank of suppressed liturgical event
@@ -6196,13 +6198,15 @@ final class CalendarHandler extends AbstractHandler
             ));
             return;
         }
-        $this->addSupersededMessage($litEvent, $byEvent, $date);
+        $this->addSupersededMessage($eventKey, $litEvent, $byEventKey, $byEvent, $date);
     }
 
     /**
-     * Adds a message to the calendar: the only way the handler does. A message about one day carries the day: every
-     * message that describes what happens to a celebration on a given day, in any layer, so that a liturgical year keeps
-     * only those about its own days (#1207). They are the messages that a celebration has been added, moved, reduced or
+     * Adds a message to the calendar. Every message the handler writes itself is built and added here; those of the
+     * temporale and precedence engines reach `$this->Messages` through their contexts' sinks, and the vigil messages of
+     * the collection are folded in once the vigils are set. A message about one day carries the day: every message
+     * that describes what happens to a celebration on a given day, in any layer, so that a liturgical year keeps only
+     * those about its own days (#1207). They are the messages that a celebration has been added, moved, reduced or
      * was not added, and the notices of settling a day (omitted, replaced, superseded, suppressed); the messages about the
      * calendar as a whole have none.
      *
@@ -6213,12 +6217,16 @@ final class CalendarHandler extends AbstractHandler
      * @param MessageKind $kind What the message is about.
      * @param string $text The message.
      * @param ?DateTime $date The day the message is about, if any.
-     * @param string[] $eventKeys The keys of the celebrations the message is about.
+     * @param string[] $eventKeys The keys of the celebrations the message is about: the celebration the message is about
+     *                            first, then the one that causes it.
      * @param ?string $appliesWhile For a message that says a celebration has been added, the key of the celebration.
+     * @return CalendarMessage The message added, for a caller that may have to withdraw it.
      */
-    private function message(MessageKind $kind, string $text, ?DateTime $date = null, array $eventKeys = [], ?string $appliesWhile = null): void
+    private function message(MessageKind $kind, string $text, ?DateTime $date = null, array $eventKeys = [], ?string $appliesWhile = null): CalendarMessage
     {
-        $this->Messages[] = new CalendarMessage($kind, $text, $date, $eventKeys, $appliesWhile);
+        $message          = new CalendarMessage($kind, $text, $date, $eventKeys, $appliesWhile);
+        $this->Messages[] = $message;
+        return $message;
     }
 
     /**
@@ -6279,9 +6287,9 @@ final class CalendarHandler extends AbstractHandler
      * @param LiturgicalEvent $byEvent  The superseding liturgical event.
      * @param DateTime        $date     The day it is superseded on.
      */
-    private function addSupersededMessage(LiturgicalEvent $litEvent, LiturgicalEvent $byEvent, DateTime $date): void
+    private function addSupersededMessage(string $eventKey, LiturgicalEvent $litEvent, string $byEventKey, LiturgicalEvent $byEvent, DateTime $date): void
     {
-        $this->message(MessageKind::SUPPRESSED, $this->supersededMessage($litEvent, $byEvent), $date);
+        $this->message(MessageKind::SUPPRESSED, $this->supersededMessage($litEvent, $byEvent), $date, [$eventKey, $byEventKey]);
     }
 
     /**
@@ -6363,7 +6371,7 @@ final class CalendarHandler extends AbstractHandler
 
             //If the liturgical event has been successfully recreated, let's make a note about that
             if ($litEvent !== null) {
-                $this->message(MessageKind::MOVED, date: $newDate, text: sprintf(
+                $this->message(MessageKind::MOVED, date: $newDate, eventKeys: [$event_key], text: sprintf(
                     $metadata->missal !== null
                         ? /**translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. New liturgical event name, 4: Requested calendar year, 5. Old date, 6. New date, 7. Roman Missal edition */
                           _('The %1$s \'%2$s\' is transferred from %5$s to %6$s as per the %7$s, to make room for \'%3$s\': applicable to the year %4$d.')
@@ -6384,7 +6392,7 @@ final class CalendarHandler extends AbstractHandler
                 $oldDateStr                = $this->localeDateFormatter->formatLocalizedDate($litEvent->date);
                 $coincidingLiturgicalEvent = $this->Cal->determineSundaySolemnityOrFeast($newDate, $event_key);
                 //If the new date is already covered by a Solemnity, Feast or Memorial, then we can't move the celebration, so we simply suppress it
-                $this->message(MessageKind::SUPPRESSED, date: $newDate, text: sprintf(
+                $this->message(MessageKind::SUPPRESSED, date: $newDate, eventKeys: [$event_key, $coincidingLiturgicalEvent->event->event_key], text: sprintf(
                     $metadata->missal !== null
                         ? /**translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. Old date, 4. New date, 5. Roman Missal edition, 6. New liturgical event name, 7. Superseding liturgical event grade, 8. Superseding liturgical event name, 9: Requested calendar year */
                           _('The %1$s \'%2$s\' would have been transferred from %3$s to %4$s as per the %5$s, to make room for \'%6$s\', however it is suppressed by the %7$s \'%8$s\' in the year %9$d.')
@@ -6440,7 +6448,7 @@ final class CalendarHandler extends AbstractHandler
             return;
         }
 
-        $this->message(MessageKind::SETTINGS, date: $event->date, text: sprintf(
+        $this->message(MessageKind::SETTINGS, date: $event->date, eventKeys: ['HolyThursChrism'], text: sprintf(
             /**translators: 1: Name of the Chrism Mass, 2: Name of the weekday of Holy Week on which it is celebrated, 3: Date on which it is celebrated, 4: Requested calendar year */
             _('\'%1$s\' is celebrated on %2$s (%3$s) in the year %4$d, instead of Holy Thursday, as set by the calendar.'),
             $event->name,
@@ -6610,7 +6618,7 @@ final class CalendarHandler extends AbstractHandler
 
         $relativeToLiturgicalEvent = $this->Cal->getLiturgicalEvent($strtotime->event_key);
         if (null === $relativeToLiturgicalEvent) {
-            $this->message(MessageKind::DATA_ISSUE, sprintf(
+            $this->message(MessageKind::DATA_ISSUE, eventKeys: [$mobileLiturgicalEvent->event_key], text: sprintf(
                 /**translators: 1. Name of the mobile liturgical event being created, 2. Name of the liturgical event that it is relative to */
                 _('Cannot create mobile liturgical event \'%1$s\' relative to liturgical event with key \'%2$s\', liturgical event does not exist.'),
                 $mobileLiturgicalEvent->name,
@@ -6626,7 +6634,7 @@ final class CalendarHandler extends AbstractHandler
             case DateRelation::After:
                 return $relativeToDate->modify("next {$strtotime->day_of_the_week}");
             default:
-                $this->message(MessageKind::DATA_ISSUE, sprintf(
+                $this->message(MessageKind::DATA_ISSUE, eventKeys: [$mobileLiturgicalEvent->event_key], text: sprintf(
                     /**translators: 1. Name of the mobile liturgical event being created, 2. event_key of the liturgical event that it is relative to, 3. List of valid keywords */
                     _('Cannot create mobile liturgical event \'%1$s\': the `strtotime.relative_time` property can only express relativity to the liturgical event with key \'%2$s\' using keywords %3$s.'),
                     $mobileLiturgicalEvent->name,
@@ -6657,7 +6665,7 @@ final class CalendarHandler extends AbstractHandler
             // Example: "wednesday after March 12" for the Miracle of the Holy Eucharist in Amsterdam
             $match = preg_split('/(before|after)/', $strtotime, -1, PREG_SPLIT_DELIM_CAPTURE);
             if (false === $match || count($match) !== 3) {
-                $this->message(MessageKind::DATA_ISSUE, sprintf(
+                $this->message(MessageKind::DATA_ISSUE, eventKeys: [$mobileLiturgicalEvent->event_key], text: sprintf(
                     /**translators: Do not translate 'strtotime'. 1. The value of the 'strtotime' property, 2. The result of preg_split */
                     'Could not interpret the \'strtotime\' property with value %1$s into a timestamp. Splitting failed: %2$s',
                     $strtotime,
@@ -6705,7 +6713,7 @@ final class CalendarHandler extends AbstractHandler
             try {
                 return $this->handleMobileEventRelativeToCalendarDate($liturgicalEvent);
             } catch (\DateMalformedStringException) {
-                $this->message(MessageKind::DATA_ISSUE, sprintf(
+                $this->message(MessageKind::DATA_ISSUE, eventKeys: [$liturgicalEvent->event_key], text: sprintf(
                     /**translators: Do not translate 'strtotime'! 1. Name of the mobile liturgical event being created, 2. Value of the 'strtotime' property */
                     _('Cannot create mobile liturgical event \'%1$s\': the \'strtotime\' property with value \'%2$s\' is not a valid date expression.'),
                     $liturgicalEvent->name,
@@ -6714,7 +6722,7 @@ final class CalendarHandler extends AbstractHandler
                 return false;
             }
         } else {
-            $this->message(MessageKind::DATA_ISSUE, sprintf(
+            $this->message(MessageKind::DATA_ISSUE, eventKeys: [$liturgicalEvent->event_key], text: sprintf(
                 /**translators: Do not translate 'strtotime'! 1. Name of the mobile liturgical event being created */
                 _('Cannot create mobile liturgical event \'%1$s\': \'strtotime\' property must be either an object or a string, instead it is of type \'%2$s\'.'),
                 $liturgicalEvent->name,
@@ -6887,7 +6895,7 @@ final class CalendarHandler extends AbstractHandler
 
         if (false === $this->liturgicalEventCanBeCreated($liturgicalEvent)) {
             $coincidingEvent = $this->Cal->determineSundaySolemnityOrFeast($liturgicalEvent->date, $key);
-            $this->message(MessageKind::SUPPRESSED, date: $liturgicalEvent->date, text: $dioceseId . ': ' . sprintf(
+            $this->message(MessageKind::SUPPRESSED, date: $liturgicalEvent->date, eventKeys: [$key, $coincidingEvent->event->event_key], text: $dioceseId . ': ' . sprintf(
                 /**translators: 1: LiturgicalEvent grade, 2: LiturgicalEvent name, 3: Name of the diocese, 4: LiturgicalEvent date, 5: Grade of the coinciding liturgical event, 6: Coinciding liturgical event name, 7: Requested calendar year */
                 _('The %1$s \'%2$s\', proper to the calendar of the %3$s and usually celebrated on %4$s, is suppressed by the %5$s %6$s in the year %7$d.'),
                 $liturgicalEvent->grade->i18n($this->CalendarParams->Locale, false),
@@ -6909,7 +6917,7 @@ final class CalendarHandler extends AbstractHandler
                     // The day it is transferred to is settled like any other day a row touches
                     $this->touchDay($liturgicalEvent->date);
                 } else {
-                    $this->addDiocesanSolemnityCoincidenceMessage($liturgicalEvent->date, $plainName, $dioceseId, $dioceseName);
+                    $this->addDiocesanSolemnityCoincidenceMessage($key, $liturgicalEvent->date, $plainName, $dioceseId, $dioceseName);
                 }
             }
             $doesNotCoincide = true;
@@ -6953,7 +6961,7 @@ final class CalendarHandler extends AbstractHandler
         if ($liturgicalEvent->grade->value > LitGrade::FEAST->value) {
             if ($this->Cal->hasRankAtLeast($currentLitEventDate, LitGrade::SOLEMNITY) && $liturgicalEvent->event_key !== $this->Cal->solemnityKeyFromDate($currentLitEventDate)) {
                 // There seems to be a coincidence with a different Solemnity on the same day!
-                $this->addDiocesanSolemnityCoincidenceMessage($currentLitEventDate, $liturgicalEvent->name, $dioceseId, $dioceseName);
+                $this->addDiocesanSolemnityCoincidenceMessage($dioceseId . '_' . $liturgicalEvent->event_key, $currentLitEventDate, $liturgicalEvent->name, $dioceseId, $dioceseName);
             }
             $liturgicalEvent->name = '[ ' . $dioceseName . ' ] ' . $liturgicalEvent->name;
             $this->addGroupMemberEvent($dioceseId . '_' . $liturgicalEvent->event_key, LiturgicalEvent::fromObject($liturgicalEvent));
@@ -6962,7 +6970,7 @@ final class CalendarHandler extends AbstractHandler
             $this->addGroupMemberEvent($dioceseId . '_' . $liturgicalEvent->event_key, LiturgicalEvent::fromObject($liturgicalEvent));
         } else {
             $coincidingEvent = $this->Cal->determineSundaySolemnityOrFeast($currentLitEventDate, $liturgicalEvent->event_key);
-            $this->message(MessageKind::SUPPRESSED, date: $currentLitEventDate, text: $dioceseId . ': ' . sprintf(
+            $this->message(MessageKind::SUPPRESSED, date: $currentLitEventDate, eventKeys: [$dioceseId . '_' . $liturgicalEvent->event_key, $coincidingEvent->event->event_key], text: $dioceseId . ': ' . sprintf(
                 /**translators: 1: LiturgicalEvent grade, 2: LiturgicalEvent name, 3: Name of the diocese, 4: LiturgicalEvent date, 5: Grade of the coinciding liturgical event, 6: Coinciding liturgical event name, 7: Requested calendar year */
                 _('The %1$s \'%2$s\', proper to the calendar of the %3$s and usually celebrated on %4$s, is suppressed by the %5$s %6$s in the year %7$d.'),
                 $liturgicalEvent->grade->i18n($this->CalendarParams->Locale, false),
@@ -6998,7 +7006,7 @@ final class CalendarHandler extends AbstractHandler
                 ? ['date' => $suppressedEvent->date, 'name' => $suppressedEvent->name]
                 : $this->supersededDecreeEvents[$key] ?? null;
             if (null !== $suppressed) {
-                $this->message(MessageKind::NOT_APPLIED, date: $suppressed['date'], text: sprintf(
+                $this->message(MessageKind::NOT_APPLIED, date: $suppressed['date'], eventKeys: [$key], text: sprintf(
                     /**translators:
                      * 1. Name of the liturgical event
                      * 2. New liturgical grade
@@ -7015,7 +7023,7 @@ final class CalendarHandler extends AbstractHandler
                 ));
                 return;
             }
-            $this->message(MessageKind::NOT_APPLIED, sprintf(
+            $this->message(MessageKind::NOT_APPLIED, eventKeys: [$key], text: sprintf(
                 /**translators:
                  * 1. Event key of the liturgical event
                  * 2. New liturgical grade
@@ -7034,7 +7042,7 @@ final class CalendarHandler extends AbstractHandler
         }
 
         if ($existing->grade === $row->grade) {
-            $this->message(MessageKind::DATA_ISSUE, date: $existing->date, text: sprintf(
+            $this->message(MessageKind::DATA_ISSUE, date: $existing->date, eventKeys: [$key], text: sprintf(
                 /**translators: 1. Diocese name, 2. Event key, 3. Requested calendar year */
                 _('The diocesan calendar of %1$s declared a `setProperty:grade` override for the liturgical event `%2$s` for the year %3$d, but the grade was already set to that value. The override had no effect.'),
                 $dioceseName,
@@ -7044,7 +7052,7 @@ final class CalendarHandler extends AbstractHandler
             return;
         }
 
-        $this->message(MessageKind::GRADE_CHANGED, date: $existing->date, text: sprintf(
+        $this->message(MessageKind::GRADE_CHANGED, date: $existing->date, eventKeys: [$key], text: sprintf(
             null === $metadata->decree
                 /**translators:
                  * 1. Original liturgical grade
@@ -7113,7 +7121,7 @@ final class CalendarHandler extends AbstractHandler
             $this->Cal->setProperty($key, 'grade', LitGrade::MEMORIAL_OPT);
             foreach ($coincidingMemorials as $coincidingKey => $coinciding) {
                 $this->Cal->setProperty($coincidingKey, 'grade', LitGrade::MEMORIAL_OPT);
-                $this->message(MessageKind::COINCIDING, date: $event->date, text: sprintf(
+                $this->message(MessageKind::COINCIDING, date: $event->date, eventKeys: [$key, $coincidingKey], text: sprintf(
                     /**translators:
                      * 1. Name of the first coinciding Memorial
                      * 2. Name of the second coinciding Memorial
@@ -7203,7 +7211,7 @@ final class CalendarHandler extends AbstractHandler
         $existing = $this->Cal->getLiturgicalEvent($key);
         if (null !== $existing) {
             $this->touchDay($existing->date);
-            $grade = $this->patronGrade($patron->grade, $existing, $patron->hasOwnName() ? $patron->name : $existing->name, $dioceseName);
+            $grade = $this->patronGrade($key, $patron->grade, $existing, $patron->hasOwnName() ? $patron->name : $existing->name, $dioceseName);
             if ($existing->grade !== $grade) {
                 $this->Cal->setProperty($key, 'grade', $grade);
                 $this->properKeys[$key] = true;
@@ -7250,7 +7258,7 @@ final class CalendarHandler extends AbstractHandler
         $date = clone $named->date;
         $name = $patron->hasOwnName() ? $patron->name : $named->name;
         // A patronage never lowers a celebration (#1256): the patronal celebration has at least the grade of the one it names
-        $grade = $this->patronGrade($patron->grade, $named, $name, $dioceseName);
+        $grade = $this->patronGrade($patron->event_key, $patron->grade, $named, $name, $dioceseName);
         $this->addDiocesanCelebrationBeside($patron->event_key, $named, $name, $grade, $dioceseId, $dioceseName);
     }
 
@@ -7273,7 +7281,7 @@ final class CalendarHandler extends AbstractHandler
         if ($grade->value > LitGrade::FEAST->value) {
             $admitted = true;
             if ($this->Cal->hasRankAtLeast($date, LitGrade::SOLEMNITY) && $eventKey !== $this->Cal->solemnityKeyFromDate($date)) {
-                $this->addDiocesanSolemnityCoincidenceMessage($date, $name, $dioceseId, $dioceseName);
+                $this->addDiocesanSolemnityCoincidenceMessage($dioceseId . '_' . $eventKey, $date, $name, $dioceseId, $dioceseName);
             }
         } else {
             $admitted = false === $this->Cal->hasRankAtLeast($date, LitGrade::SOLEMNITY) && $this->Cal->dateIsNotSunday($date);
@@ -7281,7 +7289,7 @@ final class CalendarHandler extends AbstractHandler
 
         if (false === $admitted) {
             $coincidingEvent = $this->Cal->determineSundaySolemnityOrFeast($date, $eventKey);
-            $this->message(MessageKind::SUPPRESSED, date: $date, text: $dioceseId . ': ' . sprintf(
+            $this->message(MessageKind::SUPPRESSED, date: $date, eventKeys: [$dioceseId . '_' . $eventKey, $coincidingEvent->event->event_key], text: $dioceseId . ': ' . sprintf(
                 /**translators: 1: LiturgicalEvent grade, 2: LiturgicalEvent name, 3: Name of the diocese, 4: LiturgicalEvent date, 5: Grade of the coinciding liturgical event, 6: Coinciding liturgical event name, 7: Requested calendar year */
                 _('The %1$s \'%2$s\', proper to the calendar of the %3$s and usually celebrated on %4$s, is suppressed by the %5$s %6$s in the year %7$d.'),
                 $grade->i18n($this->CalendarParams->Locale, false),
@@ -7331,7 +7339,7 @@ final class CalendarHandler extends AbstractHandler
      * @param string $dioceseId The id of the diocese.
      * @param string $dioceseName The name of the diocese.
      */
-    private function addDiocesanSolemnityCoincidenceMessage(DateTime $date, string $name, string $dioceseId, string $dioceseName): void
+    private function addDiocesanSolemnityCoincidenceMessage(string $eventKey, DateTime $date, string $name, string $dioceseId, string $dioceseName): void
     {
         $coincidingSolemnity = $this->Cal->solemnityFromDate($date);
         if (null === $coincidingSolemnity) {
@@ -7349,7 +7357,7 @@ final class CalendarHandler extends AbstractHandler
                 $this->CalendarParams->Year
             );
         // About its day, so that it is dropped with a day outside the liturgical year ({@see self::cropDatedMessages()})
-        $this->message(MessageKind::COINCIDING, date: $date, text: $message);
+        $this->message(MessageKind::COINCIDING, date: $date, eventKeys: [$eventKey, $coincidingSolemnity->event_key], text: $message);
     }
 
     /**

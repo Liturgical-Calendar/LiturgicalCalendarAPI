@@ -453,11 +453,13 @@ final class LiturgicalEventCollection
      * @param LiturgicalEvent $litEvent The celebration whose vigil the message is about.
      * @param MessageKind $kind What the message is about.
      * @param string $message The message.
+     * @param list<string> $eventKeys The vigil's key, or the celebration's when it is left without a vigil, then the key
+     *                                 of the celebration the vigil coincides with (#1303).
      * @return void
      */
-    private function addVigilMessage(LiturgicalEvent $litEvent, MessageKind $kind, string $message): void
+    private function addVigilMessage(LiturgicalEvent $litEvent, MessageKind $kind, string $message, array $eventKeys): void
     {
-        $this->Messages[] = new CalendarMessage($kind, $message, $litEvent->date);
+        $this->Messages[] = new CalendarMessage($kind, $message, $litEvent->date, $eventKeys);
     }
 
     /**
@@ -2230,11 +2232,13 @@ final class LiturgicalEventCollection
             );
         }
 
+        // The evening Mass is the vigil's when it has one; otherwise the celebration is left without a vigil
+        $eventKeys = [$eveningMass ? $litEvent->event_key . '_vigil' : $litEvent->event_key, $coincidingEvent->key];
         $this->addVigilMessage($litEvent, MessageKind::COINCIDING, '<span style="padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;">IMPORTANT</span> '
             . $intro . ' ' . $outcome . ' (' . sprintf(
                 '<a href="%s" target="_blank">Notitiae 20 (1984) 603-605</a>',
                 'https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf'
-            ) . ')');
+            ) . ')', $eventKeys);
 
         if ($leftToTheOrdinary) {
             $this->addVigilMessage($litEvent, MessageKind::COINCIDING, '<span style="padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;">'
@@ -2247,7 +2251,7 @@ final class LiturgicalEventCollection
                 ) . ' (' . sprintf(
                     '<a href="%s" target="_blank">Notitiae 10 (1974) 222-223, n. 4</a>',
                     'https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf'
-                ) . ')');
+                ) . ')', $eventKeys);
         }
     }
 
@@ -2274,7 +2278,7 @@ final class LiturgicalEventCollection
             $coincidingEvent->event->name,
             $this->CalendarParams->Year,
             '<a href="https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/2020/notitiae-56-(2020)/Notitiae-597-NS-005-2020.pdf" target="_blank">' . _('Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments') . '</a>'
-        ));
+        ), [$litEvent->event_key . '_vigil', $coincidingEvent->key]);
     }
 
     /**
@@ -2455,7 +2459,7 @@ final class LiturgicalEventCollection
             $coincidingEvent->grade_lcl,
             $coincidingEvent->event->name,
             $this->CalendarParams->Year
-        ));
+        ), [$litEvent->event_key, $coincidingEvent->key]);
     }
 
     /**

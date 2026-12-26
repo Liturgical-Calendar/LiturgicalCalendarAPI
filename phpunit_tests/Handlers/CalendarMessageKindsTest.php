@@ -233,6 +233,23 @@ final class CalendarMessageKindsTest extends AbstractHandlerTestCase
         }
     }
 
+    /**
+     * Every message about a celebration names it (#1303): only settings, info and data-issue messages may name none.
+     * Whether each key can be found is checked over a sample, by {@see CalendarMessageEventKeysTest}.
+     */
+    #[DataProvider('matrixProvider')]
+    public function testEveryMessageOfTheMatrixNamesItsCelebrations(string $label): void
+    {
+        $exempt = [MessageKind::SETTINGS->value, MessageKind::INFO->value, MessageKind::DATA_ISSUE->value];
+        foreach ($this->matrixMessages($label) as $message) {
+            if (in_array($message['kind'], $exempt, true)) {
+                continue;
+            }
+            self::assertIsString($message['text']);
+            self::assertNotSame([], $message['event_keys'], "{$label}: " . strip_tags($message['text']));
+        }
+    }
+
     public function testEveryKindAppearsInTheCalendarsChecked(): void
     {
         $kinds = [];
@@ -255,6 +272,8 @@ final class CalendarMessageKindsTest extends AbstractHandlerTestCase
         self::assertSame(MessageKind::DATA_ISSUE->value, $messages[0]['kind']);
         self::assertIsString($messages[0]['text']);
         self::assertStringContainsString('Test bad strtotime', $messages[0]['text']);
+        // A data issue names the key the bad row declares
+        self::assertSame(['TestBadStrtotime'], $messages[0]['event_keys']);
     }
 
     public function testALiturgicalYearKeepsEachMessageOnce(): void

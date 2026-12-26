@@ -1,0 +1,333 @@
+<?php
+
+declare(strict_types=1);
+
+namespace LiturgicalCalendar\Tests\Handlers;
+
+use LiturgicalCalendar\Api\Enum\JsonData;
+use LiturgicalCalendar\Api\Enum\MessageKind;
+use LiturgicalCalendar\Api\Enum\Rite;
+use LiturgicalCalendar\Api\Handlers\CalendarHandler;
+use LiturgicalCalendar\Api\Handlers\EventsHandler;
+use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
+
+/**
+ * Every message of a `/calendar` response names the celebrations it is about in `event_keys` (#1303): the celebration
+ * the message is about first, then the one that causes it, each by a key a client can find, in the calendar's `litcal`
+ * or, for a celebration that is not in the calendar, in `/events`.
+ *
+ * The calendars are built from the real project root, translations included.
+ */
+#[CoversClass(CalendarHandler::class)]
+final class CalendarMessageEventKeysTest extends AbstractHandlerTestCase
+{
+    /**
+     * The calendars whose keys are checked, with the `/events` paths their keys are looked up in when they are not in
+     * the calendar.
+     *
+     * @var array<string,array{pathParams:array<int,string>,uri:string,rite?:Rite,events:list<array<int,string>>}>
+     */
+    private const CALENDARS = [
+        'general-2025'        => ['pathParams' => ['2025'], 'uri' => '/calendar/2025?year_type=CIVIL', 'events' => [[]]],
+        'general-2025-litur'  => ['pathParams' => ['2025'], 'uri' => '/calendar/2025?year_type=LITURGICAL', 'events' => [[]]],
+        'nation-IT-2025'      => ['pathParams' => ['nation', 'IT', '2025'], 'uri' => '/calendar/nation/IT/2025', 'events' => [['nation', 'IT']]],
+        'diocese-boston-2025' => [
+            'pathParams' => ['diocese', 'boston_us', '2025'],
+            'uri'        => '/calendar/diocese/boston_us/2025',
+            'events'     => [['diocese', 'boston_us']]
+        ],
+        // Its Saturday memorials of Our Lady are superseded by the diocese's own celebrations
+        'diocese-romamo-2023' => [
+            'pathParams' => ['diocese', 'romamo_it', '2023'],
+            'uri'        => '/calendar/diocese/romamo_it/2023',
+            'events'     => [['diocese', 'romamo_it']]
+        ],
+        'group-it-lazio-2025' => ['pathParams' => ['group', 'it-lazio', '2025'], 'uri' => '/calendar/group/it-lazio/2025', 'events' => []],
+        // A civil year: the Ambrosian liturgical year still gives the messages of the whole first civil year, uncropped
+        'ambrosian-2025'      => ['pathParams' => ['2025'], 'uri' => '/calendar/ambrosian/2025?year_type=CIVIL', 'rite' => Rite::AMBROSIAN, 'events' => [[]]],
+    ];
+
+    /**
+     * The keys of the generated days, which are not in `/events` and leave `litcal` when a celebration supersedes
+     * them; a message about one still names its key (the design's first exception). The Roman patterns are those
+     * `FerialEventNameGenerator::generateName()` recognises; the Ambrosian ones are those the weekday builders of
+     * `AmbrosianTemporale` produce (`AdventWeekday{mmdd}`, `ChristmasWeekday{mmdd}`, and a week number and an English
+     * weekday after `AfterEpiphanyWeekday`, `AfterPentecostWeekday`, `AfterPentecostMartyrdomWeekday`,
+     * `AfterPentecostDedicationWeekday`, `LentWeekday` and `EasterWeekday`). The Ambrosian Sundays numbered after
+     * Epiphany and after Pentecost are generated too (`AmbrosianTemporale::synthesizeSunday()`), are not in `/events`,
+     * and are named by their key when a solemnity supersedes one, as a superseded weekday is; so is the Saturday
+     * memorial of Our Lady (`SatMemBVM{n}`, `CalendarHandler::calculateSaturdayMemorialBVM()`).
+     *
+     * @var list<string>
+     */
+    private const GENERATED_DAYS = [
+        '/^AdventWeekdayDec(\d+)$/',
+        '/^AdventWeekday(\d)(\w+)$/',
+        '/^ChristmasWeekdayDec(\d+)$/',
+        '/^ChristmasWeekdayJan(\d+)$/',
+        '/^DayAfterEpiphanyJan(\d+)$/',
+        '/^DayAfterEpiphany(\w+)$/',
+        '/^(Thursday|Friday|Saturday)AfterAshWednesday$/',
+        '/^LentWeekday(\d)(\w+)$/',
+        '/^(Mon|Tue|Wed|Thu|Fri|Sat)OctaveEaster$/',
+        '/^EasterWeekday(\d)(\w+)$/',
+        '/^OrdWeekday(\d+)(\w+)$/',
+        '/^(Mon|Tue|Wed)HolyWeek$/',
+        '/^(Advent|Christmas)Weekday\d{4}$/',
+        '/^(AfterEpiphany|AfterPentecost|AfterPentecostMartyrdom|AfterPentecostDedication|Lent|Easter)Weekday\d+(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)$/',
+        '/^(AfterEpiphany|AfterPentecost|AfterPentecostMartyrdom|AfterPentecostDedication)\d+$/',
+        '/^SatMemBVM\d+$/',
+    ];
+
+    /** @var array<string,array<string,mixed>> */
+    private static array $bodies = [];
+
+    public static function tearDownAfterClass(): void
+    {
+        self::$bodies = [];
+        parent::tearDownAfterClass();
+    }
+
+    protected function tearDown(): void
+    {
+        // EventsHandler::setLocale() sets the process locale (see EventsHandlerRiteRoutingTest::tearDown())
+        setlocale(LC_ALL, 'C');
+        parent::tearDown();
+    }
+
+    /**
+     * The decoded response of a calendar, built here and now: localhost never reads or writes the engine cache.
+     *
+     * @param array<int,string> $pathParams
+     * @return array<string,mixed>
+     */
+    private function calendar(array $pathParams, string $uri, string $language, Rite $rite = Rite::ROMAN): array
+    {
+        $id = $rite->value . ' ' . $uri . ' ' . $language;
+        if (array_key_exists($id, self::$bodies)) {
+            return self::$bodies[$id];
+        }
+        $serverAddress          = $_SERVER['SERVER_ADDR'] ?? null;
+        $_SERVER['SERVER_ADDR'] = '127.0.0.1';
+        try {
+            parse_str((string) parse_url($uri, PHP_URL_QUERY), $query);
+            $handler = new CalendarHandler($pathParams, $rite);
+            $handler->setAllowedReturnTypes([ReturnTypeParam::JSON]);
+            $response = $handler->handle(
+                $this->requestFor('GET', $uri, ['Accept' => 'application/json', 'Accept-Language' => $language])->withQueryParams($query)
+            );
+        } finally {
+            if (null === $serverAddress) {
+                unset($_SERVER['SERVER_ADDR']);
+            } else {
+                $_SERVER['SERVER_ADDR'] = $serverAddress;
+            }
+        }
+        self::assertSame(200, $response->getStatusCode(), (string) $response->getBody());
+        $body = $this->decodeJsonBody($response);
+        self::assertIsArray($body['litcal'] ?? null);
+        self::assertIsArray($body['messages'] ?? null);
+        return self::$bodies[$id] = $body;
+    }
+
+    /**
+     * @param array<string,mixed> $body
+     * @return list<array{text:string,kind:string,date:?string,event_keys:list<string>}>
+     */
+    private static function messages(array $body): array
+    {
+        self::assertIsArray($body['messages']);
+        $messages = [];
+        foreach ($body['messages'] as $message) {
+            self::assertIsArray($message);
+            self::assertIsString($message['text'] ?? null);
+            self::assertIsString($message['kind'] ?? null);
+            self::assertIsArray($message['event_keys'] ?? null);
+            $keys = array_values(array_filter($message['event_keys'], 'is_string'));
+            self::assertCount(count($message['event_keys']), $keys, 'Every key is a string');
+            $date = $message['date'] ?? null;
+            self::assertTrue(null === $date || is_string($date));
+            $messages[] = ['text' => strip_tags($message['text']), 'kind' => $message['kind'], 'date' => $date, 'event_keys' => $keys];
+        }
+        return $messages;
+    }
+
+    /**
+     * @param array<string,mixed> $body
+     * @return array<string,true>
+     */
+    private static function litcalKeys(array $body): array
+    {
+        self::assertIsArray($body['litcal']);
+        $keys = [];
+        foreach ($body['litcal'] as $event) {
+            self::assertIsArray($event);
+            self::assertIsString($event['event_key'] ?? null);
+            $keys[$event['event_key']] = true;
+        }
+        return $keys;
+    }
+
+    /**
+     * The keys of `/events` for a path.
+     *
+     * @param array<int,string> $pathParams
+     * @return array<string,true>
+     */
+    private function eventsKeys(array $pathParams, Rite $rite): array
+    {
+        $handler  = new EventsHandler($pathParams, $rite);
+        $uri      = '/events' . ( Rite::AMBROSIAN === $rite ? '/ambrosian' : '' ) . ( [] === $pathParams ? '' : '/' . implode('/', $pathParams) );
+        $response = $handler->handle($this->requestFor('GET', $uri, ['Accept-Language' => Rite::AMBROSIAN === $rite ? 'it' : 'en']));
+        self::assertSame(200, $response->getStatusCode(), $uri);
+        $body = $this->decodeJsonBody($response);
+        self::assertIsArray($body['litcal_events'] ?? null, $uri);
+        $keys = [];
+        foreach ($body['litcal_events'] as $event) {
+            self::assertIsArray($event);
+            self::assertIsString($event['event_key'] ?? null);
+            $keys[$event['event_key']] = true;
+        }
+        return $keys;
+    }
+
+    /** @return array<string,array{0:string}> */
+    public static function calendarProvider(): array
+    {
+        $cases = [];
+        foreach (array_keys(self::CALENDARS) as $label) {
+            $cases[$label] = [$label];
+        }
+        return $cases;
+    }
+
+    #[DataProvider('calendarProvider')]
+    public function testEveryKeyCanBeFound(string $label): void
+    {
+        $case = self::CALENDARS[$label];
+        $rite = $case['rite'] ?? Rite::ROMAN;
+        $body = $this->calendar($case['pathParams'], $case['uri'], Rite::AMBROSIAN === $rite ? 'it' : 'en', $rite);
+
+        $eventsPaths = $case['events'];
+        $prefixes    = [];
+        if ('group' === $case['pathParams'][0]) {
+            $file = strtr(JsonData::DIOCESAN_GROUP_FILE->path(), ['{group_id}' => $case['pathParams'][1]]);
+            $data = json_decode((string) file_get_contents($file), true, 512, JSON_THROW_ON_ERROR);
+            self::assertIsArray($data);
+            self::assertIsString($data['nation'] ?? null);
+            self::assertIsArray($data['dioceses'] ?? null);
+            $eventsPaths[] = ['nation', $data['nation']];
+            foreach ($data['dioceses'] as $dioceseId) {
+                self::assertIsString($dioceseId);
+                $eventsPaths[] = ['diocese', $dioceseId];
+                $prefixes[]    = $dioceseId . '_';
+            }
+        }
+
+        $known = self::litcalKeys($body);
+        foreach ($eventsPaths as $path) {
+            $known += $this->eventsKeys($path, $rite);
+        }
+
+        $messages = self::messages($body);
+        self::assertNotSame([], $messages, $label);
+        $lost = [];
+        foreach ($messages as $message) {
+            if (MessageKind::DATA_ISSUE->value === $message['kind']) {
+                continue;
+            }
+            if ([] === $message['event_keys']) {
+                if (MessageKind::SETTINGS->value !== $message['kind'] && MessageKind::INFO->value !== $message['kind']) {
+                    $lost[] = "no keys ({$message['kind']}): {$message['text']}";
+                }
+                continue;
+            }
+            foreach ($message['event_keys'] as $key) {
+                $bare = $key;
+                foreach ($prefixes as $prefix) {
+                    if (str_starts_with($key, $prefix)) {
+                        $bare = substr($key, strlen($prefix));
+                        break;
+                    }
+                }
+                if (isset($known[$key]) || isset($known[$bare]) || array_any(self::GENERATED_DAYS, static fn (string $pattern): bool => 1 === preg_match($pattern, $key))) {
+                    continue;
+                }
+                $lost[] = "{$key} ({$message['kind']}): {$message['text']}";
+            }
+        }
+        self::assertSame([], $lost, "{$label}: keys a client cannot find");
+    }
+
+    /**
+     * @param list<array{text:string,kind:string,date:?string,event_keys:list<string>}> $messages
+     * @return array{text:string,kind:string,date:?string,event_keys:list<string>}
+     */
+    private static function theMessageWith(array $messages, string ...$needles): array
+    {
+        $found = array_values(array_filter(
+            $messages,
+            static fn (array $m): bool => array_all($needles, static fn (string $needle): bool => str_contains($m['text'], $needle))
+        ));
+        self::assertCount(1, $found, 'One message contains all of: ' . implode(' | ', $needles));
+        return $found[0];
+    }
+
+    /**
+     * The date of an entry of `litcal`.
+     *
+     * @param array<string,mixed> $body
+     */
+    private static function dateOf(array $body, string $key): string
+    {
+        self::assertIsArray($body['litcal']);
+        $found = array_find($body['litcal'], static fn (mixed $e): bool => is_array($e) && ( $e['event_key'] ?? null ) === $key);
+        self::assertIsArray($found, $key);
+        self::assertIsString($found['date']);
+        return $found['date'];
+    }
+
+    public function testATransferNamesTheCelebrationThenWhatItMakesRoomFor(): void
+    {
+        $body    = $this->calendar(['2023'], '/calendar/2023?year_type=CIVIL', 'en');
+        $message = self::theMessageWith(self::messages($body), 'Joseph', 'transferred');
+
+        self::assertSame(MessageKind::MOVED->value, $message['kind']);
+        self::assertSame(['StJoseph', 'Lent4'], $message['event_keys']);
+        self::assertSame('2023-03-20T00:00:00+00:00', $message['date']);
+        self::assertSame('2023-03-19T00:00:00+00:00', self::dateOf($body, 'Lent4'));
+    }
+
+    public function testASupersededSundayNamesItselfThenTheFeast(): void
+    {
+        $body    = $this->calendar(['2023'], '/calendar/2023?year_type=CIVIL', 'en');
+        $message = self::theMessageWith(self::messages($body), 'Eighteenth Sunday', 'Transfiguration');
+
+        self::assertSame(MessageKind::SUPPRESSED->value, $message['kind']);
+        self::assertSame(['OrdSunday18', 'Transfiguration'], $message['event_keys']);
+        self::assertSame('2023-08-06T00:00:00+00:00', $message['date']);
+    }
+
+    /**
+     * The kind, the keys and the date of each message, in order.
+     *
+     * @param array<string,mixed> $body
+     * @return list<array{0:string,1:list<string>,2:?string}>
+     */
+    private static function shape(array $body): array
+    {
+        return array_map(static fn (array $m): array => [$m['kind'], $m['event_keys'], $m['date']], self::messages($body));
+    }
+
+    public function testKindKeysAndDateDoNotDependOnTheLocale(): void
+    {
+        $en = self::shape($this->calendar(['nation', 'IT', '2025'], '/calendar/nation/IT/2025', 'en'));
+        $it = self::shape($this->calendar(['nation', 'IT', '2025'], '/calendar/nation/IT/2025', 'it'));
+
+        self::assertNotSame([], $en);
+        self::assertSame($en, $it);
+        self::assertNotSame([], array_filter($en, static fn (array $m): bool => [] !== $m[1]), 'Some message names a celebration');
+    }
+}

@@ -11,10 +11,10 @@ use LiturgicalCalendar\Api\Handlers\CalendarHandler;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
 use LiturgicalCalendar\Api\Http\Logs\LoggerFactory;
 use LiturgicalCalendar\Api\Router;
+use LiturgicalCalendar\Tests\Support\MessageTexts;
 use LiturgicalCalendar\Tests\Support\ShadowProjectRootTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
-use LiturgicalCalendar\Tests\Support\MessageTexts;
 
 /**
  * The celebrations of a wider region or of a nation obey the Table of Liturgical Days once all their rows are applied:

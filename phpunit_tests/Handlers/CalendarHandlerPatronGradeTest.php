@@ -6,15 +6,16 @@ namespace LiturgicalCalendar\Tests\Handlers;
 
 use LiturgicalCalendar\Api\Enum\JsonData;
 use LiturgicalCalendar\Api\Enum\LitGrade;
+use LiturgicalCalendar\Api\Enum\MessageKind;
 use LiturgicalCalendar\Api\Enum\Rite;
 use LiturgicalCalendar\Api\Handlers\CalendarHandler;
 use LiturgicalCalendar\Api\Handlers\EventsHandler;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
 use LiturgicalCalendar\Api\Http\Logs\LoggerFactory;
 use LiturgicalCalendar\Api\Router;
+use LiturgicalCalendar\Tests\Support\MessageTexts;
 use LiturgicalCalendar\Tests\Support\ShadowProjectRootTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
-use LiturgicalCalendar\Tests\Support\MessageTexts;
 
 /**
  * A patronage never lowers a celebration, and a Roman diocese changes a grade with a grade row (#1256).
@@ -265,7 +266,7 @@ final class CalendarHandlerPatronGradeTest extends AbstractHandlerTestCase
 
     /**
      * @param string $path e.g. `nation/CA`, `diocese/charlo_ca` or `group/ca-grade-test`
-     * @return array{days:array<string,list<string>>,events:array<string,array<mixed>>,messages:list<string>,suppressed:list<string>}
+     * @return array{days:array<string,list<string>>,events:array<string,array<mixed>>,messages:list<string>,suppressed:list<string>,objects:list<array<mixed>>}
      */
     private function calendar(string $path, int $year, string $yearType = 'CIVIL'): array
     {
@@ -293,12 +294,14 @@ final class CalendarHandlerPatronGradeTest extends AbstractHandlerTestCase
                 $messages[] = strip_tags($message);
             }
         }
+        /** @var list<array<mixed>> $objects */
+        $objects  = array_values($body['messages']);
         $metadata = $body['metadata'] ?? null;
         self::assertIsArray($metadata);
         self::assertIsArray($metadata['suppressed_events_keys'] ?? null);
         /** @var list<string> $suppressed */
         $suppressed = array_values(array_filter($metadata['suppressed_events_keys'], 'is_string'));
-        return ['days' => $days, 'events' => $events, 'messages' => $messages, 'suppressed' => $suppressed];
+        return ['days' => $days, 'events' => $events, 'messages' => $messages, 'suppressed' => $suppressed, 'objects' => $objects];
     }
 
     /**
@@ -462,7 +465,10 @@ final class CalendarHandlerPatronGradeTest extends AbstractHandlerTestCase
     }
 
     /**
-     * @param array{days:array<string,list<string>>,events:array<string,array<string,mixed>>,messages:list<string>,suppressed:list<string>} $calendar
+     * Each reduction message is about both memorials, the first and the one reduced with it, in that order, and about
+     * their day (#1303).
+     *
+     * @param array{days:array<string,list<string>>,events:array<string,array<string,mixed>>,messages:list<string>,suppressed:list<string>,objects:list<array<mixed>>} $calendar
      */
     private static function assertObligatoryMemorialsOfOneDayReduced(array $calendar, string $date, string ...$keys): void
     {
@@ -475,7 +481,17 @@ final class CalendarHandlerPatronGradeTest extends AbstractHandlerTestCase
         // One message for each memorial reduced with the first
         $first = (string) $calendar['events'][$keys[0]]['name'];
         foreach (array_slice($keys, 1) as $key) {
-            self::assertCount(1, self::messagesWith($calendar['messages'], 'optional memorials', $first, (string) $calendar['events'][$key]['name']), $key);
+            $name = (string) $calendar['events'][$key]['name'];
+            self::assertCount(1, self::messagesWith($calendar['messages'], 'optional memorials', $first, $name), $key);
+            $found = array_values(array_filter(
+                $calendar['objects'],
+                static fn (array $m): bool => is_string($m['text'] ?? null) && str_contains($m['text'], 'optional memorials')
+                    && str_contains($m['text'], $first) && str_contains($m['text'], $name)
+            ));
+            self::assertCount(1, $found, $key);
+            self::assertSame(MessageKind::COINCIDING->value, $found[0]['kind'] ?? null, $key);
+            self::assertSame([$keys[0], $key], $found[0]['event_keys'] ?? null, $key);
+            self::assertSame($date . 'T00:00:00+00:00', $found[0]['date'] ?? null, $key);
         }
     }
 
