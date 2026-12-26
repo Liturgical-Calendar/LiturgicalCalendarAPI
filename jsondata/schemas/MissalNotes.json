@@ -25,7 +25,7 @@
                     "enum": [ "name_differs_from_missal" ]
                 },
                 "printed": {
-                    "$ref": "#/definitions/SingleLine",
+                    "allOf": [{ "$ref": "#/definitions/SingleLine" }],
                     "description": "the name as the edition prints it",
                     "minLength": 1
                 },
@@ -42,7 +42,7 @@
                     "required": [ "label" ],
                     "properties": {
                         "label": {
-                            "$ref": "#/definitions/SingleLine",
+                            "allOf": [{ "$ref": "#/definitions/SingleLine" }],
                             "minLength": 1
                         },
                         "register_id": {

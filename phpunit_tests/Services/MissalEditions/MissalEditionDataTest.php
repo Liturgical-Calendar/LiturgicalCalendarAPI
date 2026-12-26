@@ -184,6 +184,25 @@ final class MissalEditionDataTest extends TestCase
         Schema::import($schema->path())->in(json_decode($json));
     }
 
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function emptyNoteFields(): array
+    {
+        return [
+            'printed' => ['[{"event_key": "StA", "kind": "name_differs_from_missal", "printed": "", "text": "T", "source": {"label": "L"}}]'],
+            'label'   => ['[{"event_key": "StA", "kind": "name_differs_from_missal", "printed": "P", "text": "T", "source": {"label": ""}}]'],
+        ];
+    }
+
+    #[DataProvider('emptyNoteFields')]
+    public function testAnEmptyPrintedNameOrCitationLabelIsRejected(string $json): void
+    {
+        // In draft-07 a $ref ignores the keywords beside it, so minLength must not sit next to one
+        $this->expectException(\Swaggest\JsonSchema\Exception::class);
+        Schema::import(LitSchema::MISSAL_NOTES->path())->in(json_decode($json));
+    }
+
     public function testANoteTextMayHaveLineBreaks(): void
     {
         Schema::import(LitSchema::MISSAL_NOTES->path())->in(json_decode(
