@@ -67,7 +67,7 @@
         },
         {
             "event_key": "AdventWeekday1Monday",
-            "name": "Feria II Hebdomadæ Primæ Adventus",
+            "name": "Feria II hebdomadæ primæ Adventus",
             "color": [
                 "purple"
             ],
@@ -128,7 +128,7 @@
         },
         {
             "event_key": "AdventWeekday1Tuesday",
-            "name": "Feria III Hebdomadæ Primæ Adventus",
+            "name": "Feria III hebdomadæ primæ Adventus",
             "color": [
                 "purple"
             ],
@@ -157,7 +157,7 @@
         },
         {
             "event_key": "AdventWeekday1Wednesday",
-            "name": "Feria IV Hebdomadæ Primæ Adventus",
+            "name": "Feria IV hebdomadæ primæ Adventus",
             "color": [
                 "purple"
             ],
@@ -317,7 +317,7 @@
         },
         {
             "event_key": "AdventWeekday1Saturday",
-            "name": "Sabbato Hebdomadæ Primæ Adventus",
+            "name": "Sabbato hebdomadæ primæ Adventus",
             "color": [
                 "purple"
             ],
@@ -442,7 +442,7 @@
         },
         {
             "event_key": "AdventWeekday2Monday",
-            "name": "Feria II Hebdomadæ Secundæ Adventus",
+            "name": "Feria II hebdomadæ secundæ Adventus",
             "color": [
                 "purple"
             ],
@@ -502,7 +502,7 @@
         },
         {
             "event_key": "AdventWeekday2Tuesday",
-            "name": "Feria III Hebdomadæ Secundæ Adventus",
+            "name": "Feria III hebdomadæ secundæ Adventus",
             "color": [
                 "purple"
             ],
@@ -627,7 +627,7 @@
         },
         {
             "event_key": "AdventWeekday2Friday",
-            "name": "Feria VI Hebdomadæ Secundæ Adventus",
+            "name": "Feria VI hebdomadæ secundæ Adventus",
             "color": [
                 "purple"
             ],
@@ -656,7 +656,7 @@
         },
         {
             "event_key": "AdventWeekday2Saturday",
-            "name": "Sabbato Hebdomadæ Secundæ Adventus",
+            "name": "Sabbato hebdomadæ secundæ Adventus",
             "color": [
                 "purple"
             ],
@@ -754,7 +754,7 @@
         },
         {
             "event_key": "AdventWeekdayDec18",
-            "name": "Feria II Hebdomadæ Tertiæ Adventus",
+            "name": "Feria II hebdomadæ tertiæ Adventus",
             "color": [
                 "purple"
             ],
@@ -783,7 +783,7 @@
         },
         {
             "event_key": "AdventWeekdayDec19",
-            "name": "Feria III Hebdomadæ Tertiæ Adventus",
+            "name": "Feria III hebdomadæ tertiæ Adventus",
             "color": [
                 "purple"
             ],
@@ -812,7 +812,7 @@
         },
         {
             "event_key": "AdventWeekdayDec20",
-            "name": "Feria IV Hebdomadæ Tertiæ Adventus",
+            "name": "Feria IV hebdomadæ tertiæ Adventus",
             "color": [
                 "purple"
             ],
@@ -841,7 +841,7 @@
         },
         {
             "event_key": "AdventWeekdayDec21",
-            "name": "Feria V Hebdomadæ Tertiæ Adventus",
+            "name": "Feria V hebdomadæ tertiæ Adventus",
             "color": [
                 "purple"
             ],
@@ -902,7 +902,7 @@
         },
         {
             "event_key": "AdventWeekdayDec22",
-            "name": "Feria VI Hebdomadæ Tertiæ Adventus",
+            "name": "Feria VI hebdomadæ tertiæ Adventus",
             "color": [
                 "purple"
             ],
@@ -931,7 +931,7 @@
         },
         {
             "event_key": "AdventWeekdayDec23",
-            "name": "Sabbato Hebdomadæ Tertiæ Adventus",
+            "name": "Sabbato hebdomadæ tertiæ Adventus",
             "color": [
                 "purple"
             ],
@@ -1215,7 +1215,7 @@
         },
         {
             "event_key": "ChristmasWeekdayDec29",
-            "name": "Dies Quintus infra octavam Nativitatis Domini",
+            "name": "Dies quintus infra octavam Nativitatis Domini",
             "color": [
                 "white"
             ],
@@ -1278,7 +1278,7 @@
         },
         {
             "event_key": "ChristmasWeekdayDec30",
-            "name": "Dies Sextus infra octavam Nativitatis Domini",
+            "name": "Dies sextus infra octavam Nativitatis Domini",
             "color": [
                 "white"
             ],
@@ -1716,7 +1716,7 @@
         },
         {
             "event_key": "OrdWeekday1Monday",
-            "name": "Feria II Hebdomadæ Primæ per annum",
+            "name": "Feria II hebdomadæ primæ per annum",
             "color": [
                 "green"
             ],
@@ -1746,7 +1746,7 @@
         },
         {
             "event_key": "OrdWeekday1Tuesday",
-            "name": "Feria III Hebdomadæ Primæ per annum",
+            "name": "Feria III hebdomadæ primæ per annum",
             "color": [
                 "green"
             ],
@@ -1776,7 +1776,7 @@
         },
         {
             "event_key": "OrdWeekday1Wednesday",
-            "name": "Feria IV Hebdomadæ Primæ per annum",
+            "name": "Feria IV hebdomadæ primæ per annum",
             "color": [
                 "green"
             ],
@@ -1806,7 +1806,7 @@
         },
         {
             "event_key": "OrdWeekday1Thursday",
-            "name": "Feria V Hebdomadæ Primæ per annum",
+            "name": "Feria V hebdomadæ primæ per annum",
             "color": [
                 "green"
             ],
@@ -1836,7 +1836,7 @@
         },
         {
             "event_key": "OrdWeekday1Friday",
-            "name": "Feria VI Hebdomadæ Primæ per annum",
+            "name": "Feria VI hebdomadæ primæ per annum",
             "color": [
                 "green"
             ],
@@ -1866,7 +1866,7 @@
         },
         {
             "event_key": "OrdWeekday1Saturday",
-            "name": "Sabbato Hebdomadæ Primæ per annum",
+            "name": "Sabbato hebdomadæ primæ per annum",
             "color": [
                 "green"
             ],
@@ -2024,7 +2024,7 @@
         },
         {
             "event_key": "OrdWeekday2Monday",
-            "name": "Feria II Hebdomadæ Secundæ per annum",
+            "name": "Feria II hebdomadæ secundæ per annum",
             "color": [
                 "green"
             ],
@@ -2054,7 +2054,7 @@
         },
         {
             "event_key": "OrdWeekday2Tuesday",
-            "name": "Feria III Hebdomadæ Secundæ per annum",
+            "name": "Feria III hebdomadæ secundæ per annum",
             "color": [
                 "green"
             ],
@@ -2115,7 +2115,7 @@
         },
         {
             "event_key": "OrdWeekday2Thursday",
-            "name": "Feria V Hebdomadæ Secundæ per annum",
+            "name": "Feria V hebdomadæ secundæ per annum",
             "color": [
                 "green"
             ],
@@ -2145,7 +2145,7 @@
         },
         {
             "event_key": "OrdWeekday2Friday",
-            "name": "Feria VI Hebdomadæ Secundæ per annum",
+            "name": "Feria VI hebdomadæ secundæ per annum",
             "color": [
                 "green"
             ],
@@ -2175,7 +2175,7 @@
         },
         {
             "event_key": "OrdWeekday2Saturday",
-            "name": "Sabbato Hebdomadæ Secundæ per annum",
+            "name": "Sabbato hebdomadæ secundæ per annum",
             "color": [
                 "green"
             ],
@@ -2366,7 +2366,7 @@
         },
         {
             "event_key": "OrdWeekday3Monday",
-            "name": "Feria II Hebdomadæ Tertiæ per annum",
+            "name": "Feria II hebdomadæ tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -2427,7 +2427,7 @@
         },
         {
             "event_key": "OrdWeekday3Tuesday",
-            "name": "Feria III Hebdomadæ Tertiæ per annum",
+            "name": "Feria III hebdomadæ tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -2551,7 +2551,7 @@
         },
         {
             "event_key": "OrdWeekday3Saturday",
-            "name": "Sabbato Hebdomadæ Tertiæ per annum",
+            "name": "Sabbato hebdomadæ tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -2709,7 +2709,7 @@
         },
         {
             "event_key": "OrdWeekday4Monday",
-            "name": "Feria II Hebdomadæ Quartæ per annum",
+            "name": "Feria II hebdomadæ quartæ per annum",
             "color": [
                 "green"
             ],
@@ -2739,7 +2739,7 @@
         },
         {
             "event_key": "OrdWeekday4Tuesday",
-            "name": "Feria III Hebdomadæ Quartæ per annum",
+            "name": "Feria III hebdomadæ quartæ per annum",
             "color": [
                 "green"
             ],
@@ -2801,7 +2801,7 @@
         },
         {
             "event_key": "OrdWeekday4Thursday",
-            "name": "Feria V Hebdomadæ Quartæ per annum",
+            "name": "Feria V hebdomadæ quartæ per annum",
             "color": [
                 "green"
             ],
@@ -2862,7 +2862,7 @@
         },
         {
             "event_key": "OrdWeekday4Saturday",
-            "name": "Sabbato Hebdomadæ Quartæ per annum",
+            "name": "Sabbato hebdomadæ quartæ per annum",
             "color": [
                 "green"
             ],
@@ -3119,7 +3119,7 @@
         },
         {
             "event_key": "OrdWeekday5Wednesday",
-            "name": "Feria IV Hebdomadæ Quintæ per annum",
+            "name": "Feria IV hebdomadæ quintæ per annum",
             "color": [
                 "green"
             ],
@@ -3149,7 +3149,7 @@
         },
         {
             "event_key": "OrdWeekday5Thursday",
-            "name": "Feria V Hebdomadæ Quintæ per annum",
+            "name": "Feria V hebdomadæ quintæ per annum",
             "color": [
                 "green"
             ],
@@ -3241,7 +3241,7 @@
         },
         {
             "event_key": "OrdWeekday5Friday",
-            "name": "Feria VI Hebdomadæ Quintæ per annum",
+            "name": "Feria VI hebdomadæ quintæ per annum",
             "color": [
                 "green"
             ],
@@ -3368,7 +3368,7 @@
         },
         {
             "event_key": "OrdWeekday6Monday",
-            "name": "Feria II Hebdomadæ Sextæ per annum",
+            "name": "Feria II hebdomadæ sextæ per annum",
             "color": [
                 "green"
             ],
@@ -3398,7 +3398,7 @@
         },
         {
             "event_key": "OrdWeekday6Tuesday",
-            "name": "Feria III Hebdomadæ Sextæ per annum",
+            "name": "Feria III hebdomadæ sextæ per annum",
             "color": [
                 "green"
             ],
@@ -3640,7 +3640,7 @@
         },
         {
             "event_key": "LentWeekday1Monday",
-            "name": "Feria II Hebdomadæ Primæ Quadragesimæ",
+            "name": "Feria II hebdomadæ primæ Quadragesimæ",
             "color": [
                 "purple"
             ],
@@ -3669,7 +3669,7 @@
         },
         {
             "event_key": "LentWeekday1Tuesday",
-            "name": "Feria III Hebdomadæ Primæ Quadragesimæ",
+            "name": "Feria III hebdomadæ primæ Quadragesimæ",
             "color": [
                 "purple"
             ],
@@ -3698,7 +3698,7 @@
         },
         {
             "event_key": "LentWeekday1Wednesday",
-            "name": "Feria IV Hebdomadæ Primæ Quadragesimæ",
+            "name": "Feria IV hebdomadæ primæ Quadragesimæ",
             "color": [
                 "purple"
             ],
@@ -3790,7 +3790,7 @@
         },
         {
             "event_key": "LentWeekday1Friday",
-            "name": "Feria VI Hebdomadæ Primæ Quadragesimæ",
+            "name": "Feria VI hebdomadæ primæ Quadragesimæ",
             "color": [
                 "purple"
             ],
@@ -3853,7 +3853,7 @@
         },
         {
             "event_key": "LentWeekday1Saturday",
-            "name": "Sabbato Hebdomadæ Primæ Quadragesimæ",
+            "name": "Sabbato hebdomadæ primæ Quadragesimæ",
             "color": [
                 "purple"
             ],
@@ -3947,7 +3947,7 @@
         },
         {
             "event_key": "LentWeekday2Monday",
-            "name": "Feria II Hebdomadæ Secundæ Quadragesimæ",
+            "name": "Feria II hebdomadæ secundæ Quadragesimæ",
             "color": [
                 "purple"
             ],
@@ -3976,7 +3976,7 @@
         },
         {
             "event_key": "LentWeekday2Tuesday",
-            "name": "Feria III Hebdomadæ Secundæ Quadragesimæ",
+            "name": "Feria III hebdomadæ secundæ Quadragesimæ",
             "color": [
                 "purple"
             ],
@@ -4037,7 +4037,7 @@
         },
         {
             "event_key": "LentWeekday2Wednesday",
-            "name": "Feria IV Hebdomadæ Secundæ Quadragesimæ",
+            "name": "Feria IV hebdomadæ secundæ Quadragesimæ",
             "color": [
                 "purple"
             ],
@@ -4066,7 +4066,7 @@
         },
         {
             "event_key": "LentWeekday2Thursday",
-            "name": "Feria V Hebdomadæ Secundæ Quadragesimæ",
+            "name": "Feria V hebdomadæ secundæ Quadragesimæ",
             "color": [
                 "purple"
             ],
@@ -4095,7 +4095,7 @@
         },
         {
             "event_key": "LentWeekday2Friday",
-            "name": "Feria VI Hebdomadæ Secundæ Quadragesimæ",
+            "name": "Feria VI hebdomadæ secundæ Quadragesimæ",
             "color": [
                 "purple"
             ],
@@ -4124,7 +4124,7 @@
         },
         {
             "event_key": "LentWeekday2Saturday",
-            "name": "Sabbato Hebdomadæ Secundæ Quadragesimæ",
+            "name": "Sabbato hebdomadæ secundæ Quadragesimæ",
             "color": [
                 "purple"
             ],
@@ -4218,7 +4218,7 @@
         },
         {
             "event_key": "LentWeekday3Monday",
-            "name": "Feria II Hebdomadæ Tertiæ Quadragesimæ",
+            "name": "Feria II hebdomadæ tertiæ Quadragesimæ",
             "color": [
                 "purple"
             ],
@@ -4278,7 +4278,7 @@
         },
         {
             "event_key": "LentWeekday3Tuesday",
-            "name": "Feria III Hebdomadæ Tertiæ Quadragesimæ",
+            "name": "Feria III hebdomadæ tertiæ Quadragesimæ",
             "color": [
                 "purple"
             ],
@@ -4307,7 +4307,7 @@
         },
         {
             "event_key": "LentWeekday3Wednesday",
-            "name": "Feria IV Hebdomadæ Tertiæ Quadragesimæ",
+            "name": "Feria IV hebdomadæ tertiæ Quadragesimæ",
             "color": [
                 "purple"
             ],
@@ -4336,7 +4336,7 @@
         },
         {
             "event_key": "LentWeekday3Thursday",
-            "name": "Feria V Hebdomadæ Tertiæ Quadragesimæ",
+            "name": "Feria V hebdomadæ tertiæ Quadragesimæ",
             "color": [
                 "purple"
             ],
@@ -4396,7 +4396,7 @@
         },
         {
             "event_key": "LentWeekday3Friday",
-            "name": "Feria VI Hebdomadæ Tertiæ Quadragesimæ",
+            "name": "Feria VI hebdomadæ tertiæ Quadragesimæ",
             "color": [
                 "purple"
             ],
@@ -4457,7 +4457,7 @@
         },
         {
             "event_key": "LentWeekday3Saturday",
-            "name": "Sabbato Hebdomadæ Tertiæ Quadragesimæ",
+            "name": "Sabbato hebdomadæ tertiæ Quadragesimæ",
             "color": [
                 "purple"
             ],
@@ -4587,7 +4587,7 @@
         },
         {
             "event_key": "LentWeekday4Monday",
-            "name": "Feria II Hebdomadæ Quartæ Quadragesimæ",
+            "name": "Feria II hebdomadæ quartæ Quadragesimæ",
             "color": [
                 "purple"
             ],
@@ -4616,7 +4616,7 @@
         },
         {
             "event_key": "LentWeekday4Tuesday",
-            "name": "Feria III Hebdomadæ Quartæ Quadragesimæ",
+            "name": "Feria III hebdomadæ quartæ Quadragesimæ",
             "color": [
                 "purple"
             ],
@@ -4645,7 +4645,7 @@
         },
         {
             "event_key": "LentWeekday4Wednesday",
-            "name": "Feria IV Hebdomadæ Quartæ Quadragesimæ",
+            "name": "Feria IV hebdomadæ quartæ Quadragesimæ",
             "color": [
                 "purple"
             ],
@@ -4674,7 +4674,7 @@
         },
         {
             "event_key": "LentWeekday4Thursday",
-            "name": "Feria V Hebdomadæ Quartæ Quadragesimæ",
+            "name": "Feria V hebdomadæ quartæ Quadragesimæ",
             "color": [
                 "purple"
             ],
@@ -4703,7 +4703,7 @@
         },
         {
             "event_key": "LentWeekday4Friday",
-            "name": "Feria VI Hebdomadæ Quartæ Quadragesimæ",
+            "name": "Feria VI hebdomadæ quartæ Quadragesimæ",
             "color": [
                 "purple"
             ],
@@ -4732,7 +4732,7 @@
         },
         {
             "event_key": "LentWeekday4Saturday",
-            "name": "Sabbato Hebdomadæ Quartæ Quadragesimæ",
+            "name": "Sabbato hebdomadæ quartæ Quadragesimæ",
             "color": [
                 "purple"
             ],
@@ -4826,7 +4826,7 @@
         },
         {
             "event_key": "LentWeekday5Monday",
-            "name": "Feria II Hebdomadæ Quintæ Quadragesimæ",
+            "name": "Feria II hebdomadæ quintæ Quadragesimæ",
             "color": [
                 "purple"
             ],
@@ -4956,7 +4956,7 @@
         },
         {
             "event_key": "LentWeekday5Wednesday",
-            "name": "Feria IV Hebdomadæ Quintæ Quadragesimæ",
+            "name": "Feria IV hebdomadæ quintæ Quadragesimæ",
             "color": [
                 "purple"
             ],
@@ -4985,7 +4985,7 @@
         },
         {
             "event_key": "LentWeekday5Thursday",
-            "name": "Feria V Hebdomadæ Quintæ Quadragesimæ",
+            "name": "Feria V hebdomadæ quintæ Quadragesimæ",
             "color": [
                 "purple"
             ],
@@ -5014,7 +5014,7 @@
         },
         {
             "event_key": "LentWeekday5Friday",
-            "name": "Feria VI Hebdomadæ Quintæ Quadragesimæ",
+            "name": "Feria VI hebdomadæ quintæ Quadragesimæ",
             "color": [
                 "purple"
             ],
@@ -5043,7 +5043,7 @@
         },
         {
             "event_key": "LentWeekday5Saturday",
-            "name": "Sabbato Hebdomadæ Quintæ Quadragesimæ",
+            "name": "Sabbato hebdomadæ quintæ Quadragesimæ",
             "color": [
                 "purple"
             ],
@@ -5682,7 +5682,7 @@
         },
         {
             "event_key": "EasterWeekday2Tuesday",
-            "name": "Feria III Hebdomadæ Secundæ Paschæ",
+            "name": "Feria III hebdomadæ secundæ Paschæ",
             "color": [
                 "white"
             ],
@@ -5711,7 +5711,7 @@
         },
         {
             "event_key": "EasterWeekday2Wednesday",
-            "name": "Feria IV Hebdomadæ Secundæ Paschæ",
+            "name": "Feria IV hebdomadæ secundæ Paschæ",
             "color": [
                 "white"
             ],
@@ -5774,7 +5774,7 @@
         },
         {
             "event_key": "EasterWeekday2Friday",
-            "name": "Feria VI Hebdomadæ Secundæ Paschæ",
+            "name": "Feria VI hebdomadæ secundæ Paschæ",
             "color": [
                 "white"
             ],
@@ -5803,7 +5803,7 @@
         },
         {
             "event_key": "EasterWeekday2Saturday",
-            "name": "Sabbato Hebdomadæ Secundæ Paschæ",
+            "name": "Sabbato hebdomadæ secundæ Paschæ",
             "color": [
                 "white"
             ],
@@ -5931,7 +5931,7 @@
         },
         {
             "event_key": "EasterWeekday3Monday",
-            "name": "Feria II Hebdomadæ Tertiæ Paschæ",
+            "name": "Feria II hebdomadæ tertiæ Paschæ",
             "color": [
                 "white"
             ],
@@ -5960,7 +5960,7 @@
         },
         {
             "event_key": "EasterWeekday3Tuesday",
-            "name": "Feria III Hebdomadæ Tertiæ Paschæ",
+            "name": "Feria III hebdomadæ tertiæ Paschæ",
             "color": [
                 "white"
             ],
@@ -5989,7 +5989,7 @@
         },
         {
             "event_key": "EasterWeekday3Wednesday",
-            "name": "Feria IV Hebdomadæ Tertiæ Paschæ",
+            "name": "Feria IV hebdomadæ tertiæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6018,7 +6018,7 @@
         },
         {
             "event_key": "EasterWeekday3Thursday",
-            "name": "Feria V Hebdomadæ Tertiæ Paschæ",
+            "name": "Feria V hebdomadæ tertiæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6047,7 +6047,7 @@
         },
         {
             "event_key": "EasterWeekday3Friday",
-            "name": "Feria VI Hebdomadæ Tertiæ Paschæ",
+            "name": "Feria VI hebdomadæ tertiæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6076,7 +6076,7 @@
         },
         {
             "event_key": "EasterWeekday3Saturday",
-            "name": "Sabbato Hebdomadæ Tertiæ Paschæ",
+            "name": "Sabbato hebdomadæ tertiæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6170,7 +6170,7 @@
         },
         {
             "event_key": "EasterWeekday4Monday",
-            "name": "Feria II Hebdomadæ Quartæ Paschæ",
+            "name": "Feria II hebdomadæ quartæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6199,7 +6199,7 @@
         },
         {
             "event_key": "EasterWeekday4Tuesday",
-            "name": "Feria III Hebdomadæ Quartæ Paschæ",
+            "name": "Feria III hebdomadæ quartæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6293,7 +6293,7 @@
         },
         {
             "event_key": "EasterWeekday4Wednesday",
-            "name": "Feria IV Hebdomadæ Quartæ Paschæ",
+            "name": "Feria IV hebdomadæ quartæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6387,7 +6387,7 @@
         },
         {
             "event_key": "EasterWeekday4Friday",
-            "name": "Feria VI Hebdomadæ Quartæ Paschæ",
+            "name": "Feria VI hebdomadæ quartæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6416,7 +6416,7 @@
         },
         {
             "event_key": "EasterWeekday4Saturday",
-            "name": "Sabbato Hebdomadæ Quartæ Paschæ",
+            "name": "Sabbato hebdomadæ quartæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6541,7 +6541,7 @@
         },
         {
             "event_key": "EasterWeekday5Tuesday",
-            "name": "Feria III Hebdomadæ Quintæ Paschæ",
+            "name": "Feria III hebdomadæ quintæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6601,7 +6601,7 @@
         },
         {
             "event_key": "EasterWeekday5Wednesday",
-            "name": "Feria IV Hebdomadæ Quintæ Paschæ",
+            "name": "Feria IV hebdomadæ quintæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6723,7 +6723,7 @@
         },
         {
             "event_key": "EasterWeekday5Saturday",
-            "name": "Sabbato Hebdomadæ Quintæ Paschæ",
+            "name": "Sabbato hebdomadæ quintæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6817,7 +6817,7 @@
         },
         {
             "event_key": "EasterWeekday6Monday",
-            "name": "Feria II Hebdomadæ Sextæ Paschæ",
+            "name": "Feria II hebdomadæ sextæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6846,7 +6846,7 @@
         },
         {
             "event_key": "EasterWeekday6Tuesday",
-            "name": "Feria III Hebdomadæ Sextæ Paschæ",
+            "name": "Feria III hebdomadæ sextæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6875,7 +6875,7 @@
         },
         {
             "event_key": "EasterWeekday6Wednesday",
-            "name": "Feria IV Hebdomadæ Sextæ Paschæ",
+            "name": "Feria IV hebdomadæ sextæ Paschæ",
             "color": [
                 "white"
             ],
@@ -6971,7 +6971,7 @@
         },
         {
             "event_key": "EasterWeekday6Friday",
-            "name": "Feria VI Hebdomadæ Sextæ Paschæ",
+            "name": "Feria VI hebdomadæ sextæ Paschæ",
             "color": [
                 "white"
             ],
@@ -7032,7 +7032,7 @@
         },
         {
             "event_key": "EasterWeekday6Saturday",
-            "name": "Sabbato Hebdomadæ Sextæ Paschæ",
+            "name": "Sabbato hebdomadæ sextæ Paschæ",
             "color": [
                 "white"
             ],
@@ -7126,7 +7126,7 @@
         },
         {
             "event_key": "EasterWeekday7Monday",
-            "name": "Feria II Hebdomadæ Septimæ Paschæ",
+            "name": "Feria II hebdomadæ septimæ Paschæ",
             "color": [
                 "white"
             ],
@@ -7217,7 +7217,7 @@
         },
         {
             "event_key": "EasterWeekday7Wednesday",
-            "name": "Feria IV Hebdomadæ Septimæ Paschæ",
+            "name": "Feria IV hebdomadæ septimæ Paschæ",
             "color": [
                 "white"
             ],
@@ -7246,7 +7246,7 @@
         },
         {
             "event_key": "EasterWeekday7Thursday",
-            "name": "Feria V Hebdomadæ Septimæ Paschæ",
+            "name": "Feria V hebdomadæ septimæ Paschæ",
             "color": [
                 "white"
             ],
@@ -7275,7 +7275,7 @@
         },
         {
             "event_key": "EasterWeekday7Friday",
-            "name": "Feria VI Hebdomadæ Septimæ Paschæ",
+            "name": "Feria VI hebdomadæ septimæ Paschæ",
             "color": [
                 "white"
             ],
@@ -7304,7 +7304,7 @@
         },
         {
             "event_key": "EasterWeekday7Saturday",
-            "name": "Sabbato Hebdomadæ Septimæ Paschæ",
+            "name": "Sabbato hebdomadæ septimæ Paschæ",
             "color": [
                 "white"
             ],
@@ -7463,7 +7463,7 @@
         },
         {
             "event_key": "OrdWeekday7Tuesday",
-            "name": "Feria III Hebdomadæ Septimæ per annum",
+            "name": "Feria III hebdomadæ septimæ per annum",
             "color": [
                 "green"
             ],
@@ -7524,7 +7524,7 @@
         },
         {
             "event_key": "OrdWeekday7Wednesday",
-            "name": "Feria IV Hebdomadæ Septimæ per annum",
+            "name": "Feria IV hebdomadæ septimæ per annum",
             "color": [
                 "green"
             ],
@@ -7585,7 +7585,7 @@
         },
         {
             "event_key": "OrdWeekday7Thursday",
-            "name": "Feria V Hebdomadæ Septimæ per annum",
+            "name": "Feria V hebdomadæ septimæ per annum",
             "color": [
                 "green"
             ],
@@ -7615,7 +7615,7 @@
         },
         {
             "event_key": "OrdWeekday7Friday",
-            "name": "Feria VI Hebdomadæ Septimæ per annum",
+            "name": "Feria VI hebdomadæ septimæ per annum",
             "color": [
                 "green"
             ],
@@ -7645,7 +7645,7 @@
         },
         {
             "event_key": "OrdWeekday7Saturday",
-            "name": "Sabbato Hebdomadæ Septimæ per annum",
+            "name": "Sabbato hebdomadæ septimæ per annum",
             "color": [
                 "green"
             ],
@@ -7866,7 +7866,7 @@
         },
         {
             "event_key": "OrdWeekday8Monday",
-            "name": "Feria II Hebdomadæ Octavæ per annum",
+            "name": "Feria II hebdomadæ octavæ per annum",
             "color": [
                 "green"
             ],
@@ -7928,7 +7928,7 @@
         },
         {
             "event_key": "OrdWeekday8Tuesday",
-            "name": "Feria III Hebdomadæ Octavæ per annum",
+            "name": "Feria III hebdomadæ octavæ per annum",
             "color": [
                 "green"
             ],
@@ -7958,7 +7958,7 @@
         },
         {
             "event_key": "OrdWeekday8Wednesday",
-            "name": "Feria IV Hebdomadæ Octavæ per annum",
+            "name": "Feria IV hebdomadæ octavæ per annum",
             "color": [
                 "green"
             ],
@@ -8244,7 +8244,7 @@
         },
         {
             "event_key": "OrdWeekday9Tuesday",
-            "name": "Feria III Hebdomadæ Nonæ per annum",
+            "name": "Feria III hebdomadæ nonæ per annum",
             "color": [
                 "green"
             ],
@@ -8308,7 +8308,7 @@
         },
         {
             "event_key": "OrdWeekday9Thursday",
-            "name": "Feria V Hebdomadæ Nonæ per annum",
+            "name": "Feria V hebdomadæ nonæ per annum",
             "color": [
                 "green"
             ],
@@ -8529,7 +8529,7 @@
         },
         {
             "event_key": "OrdWeekday10Monday",
-            "name": "Feria II Hebdomadæ Decimæ per annum",
+            "name": "Feria II hebdomadæ decimæ per annum",
             "color": [
                 "green"
             ],
@@ -8590,7 +8590,7 @@
         },
         {
             "event_key": "OrdWeekday10Wednesday",
-            "name": "Feria IV Hebdomadæ Decimæ per annum",
+            "name": "Feria IV hebdomadæ decimæ per annum",
             "color": [
                 "green"
             ],
@@ -8653,7 +8653,7 @@
         },
         {
             "event_key": "OrdWeekday10Friday",
-            "name": "Feria VI Hebdomadæ Decimæ per annum",
+            "name": "Feria VI hebdomadæ decimæ per annum",
             "color": [
                 "green"
             ],
@@ -8683,7 +8683,7 @@
         },
         {
             "event_key": "OrdWeekday10Saturday",
-            "name": "Sabbato Hebdomadæ Decimæ per annum",
+            "name": "Sabbato hebdomadæ decimæ per annum",
             "color": [
                 "green"
             ],
@@ -8809,7 +8809,7 @@
         },
         {
             "event_key": "OrdWeekday11Monday",
-            "name": "Feria II Hebdomadæ Undecimæ per annum",
+            "name": "Feria II hebdomadæ undecimæ per annum",
             "color": [
                 "green"
             ],
@@ -8839,7 +8839,7 @@
         },
         {
             "event_key": "OrdWeekday11Tuesday",
-            "name": "Feria III Hebdomadæ Undecimæ per annum",
+            "name": "Feria III hebdomadæ undecimæ per annum",
             "color": [
                 "green"
             ],
@@ -8869,7 +8869,7 @@
         },
         {
             "event_key": "OrdWeekday11Wednesday",
-            "name": "Feria IV Hebdomadæ Undecimæ per annum",
+            "name": "Feria IV hebdomadæ undecimæ per annum",
             "color": [
                 "green"
             ],
@@ -8930,7 +8930,7 @@
         },
         {
             "event_key": "OrdWeekday11Thursday",
-            "name": "Feria V Hebdomadæ Undecimæ per annum",
+            "name": "Feria V hebdomadæ undecimæ per annum",
             "color": [
                 "green"
             ],
@@ -8991,7 +8991,7 @@
         },
         {
             "event_key": "OrdWeekday11Saturday",
-            "name": "Sabbato Hebdomadæ Undecimæ per annum",
+            "name": "Sabbato hebdomadæ undecimæ per annum",
             "color": [
                 "green"
             ],
@@ -9213,7 +9213,7 @@
         },
         {
             "event_key": "OrdWeekday12Tuesday",
-            "name": "Feria III Hebdomadæ Duodecimæ per annum",
+            "name": "Feria III hebdomadæ duodecimæ per annum",
             "color": [
                 "green"
             ],
@@ -9243,7 +9243,7 @@
         },
         {
             "event_key": "OrdWeekday12Wednesday",
-            "name": "Feria IV Hebdomadæ Duodecimæ per annum",
+            "name": "Feria IV hebdomadæ duodecimæ per annum",
             "color": [
                 "green"
             ],
@@ -9273,7 +9273,7 @@
         },
         {
             "event_key": "OrdWeekday12Thursday",
-            "name": "Feria V Hebdomadæ Duodecimæ per annum",
+            "name": "Feria V hebdomadæ duodecimæ per annum",
             "color": [
                 "green"
             ],
@@ -9502,7 +9502,7 @@
         },
         {
             "event_key": "OrdWeekday13Monday",
-            "name": "Feria II Hebdomadæ Decimæ tertiæ per annum",
+            "name": "Feria II hebdomadæ decimæ tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -9532,7 +9532,7 @@
         },
         {
             "event_key": "OrdWeekday13Tuesday",
-            "name": "Feria III Hebdomadæ Decimæ tertiæ per annum",
+            "name": "Feria III hebdomadæ decimæ tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -9593,7 +9593,7 @@
         },
         {
             "event_key": "OrdWeekday13Thursday",
-            "name": "Feria V Hebdomadæ Decimæ tertiæ per annum",
+            "name": "Feria V hebdomadæ decimæ tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -9654,7 +9654,7 @@
         },
         {
             "event_key": "OrdWeekday13Friday",
-            "name": "Feria VI Hebdomadæ Decimæ tertiæ per annum",
+            "name": "Feria VI hebdomadæ decimæ tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -9717,7 +9717,7 @@
         },
         {
             "event_key": "OrdWeekday13Saturday",
-            "name": "Sabbato Hebdomadæ Decimæ tertiæ per annum",
+            "name": "Sabbato hebdomadæ decimæ tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -9877,7 +9877,7 @@
         },
         {
             "event_key": "OrdWeekday14Monday",
-            "name": "Feria II Hebdomadæ Decimæ quartæ per annum",
+            "name": "Feria II hebdomadæ decimæ quartæ per annum",
             "color": [
                 "green"
             ],
@@ -9907,7 +9907,7 @@
         },
         {
             "event_key": "OrdWeekday14Tuesday",
-            "name": "Feria III Hebdomadæ Decimæ quartæ per annum",
+            "name": "Feria III hebdomadæ decimæ quartæ per annum",
             "color": [
                 "green"
             ],
@@ -9968,7 +9968,7 @@
         },
         {
             "event_key": "OrdWeekday14Wednesday",
-            "name": "Feria IV Hebdomadæ Decimæ quartæ per annum",
+            "name": "Feria IV hebdomadæ decimæ quartæ per annum",
             "color": [
                 "green"
             ],
@@ -10029,7 +10029,7 @@
         },
         {
             "event_key": "OrdWeekday14Friday",
-            "name": "Feria VI Hebdomadæ Decimæ quartæ per annum",
+            "name": "Feria VI hebdomadæ decimæ quartæ per annum",
             "color": [
                 "green"
             ],
@@ -10059,7 +10059,7 @@
         },
         {
             "event_key": "OrdWeekday14Saturday",
-            "name": "Sabbato Hebdomadæ Decimæ quartæ per annum",
+            "name": "Sabbato hebdomadæ decimæ quartæ per annum",
             "color": [
                 "green"
             ],
@@ -10248,7 +10248,7 @@
         },
         {
             "event_key": "OrdWeekday15Tuesday",
-            "name": "Feria III Hebdomadæ Decimæ quintæ per annum",
+            "name": "Feria III hebdomadæ decimæ quintæ per annum",
             "color": [
                 "green"
             ],
@@ -10309,7 +10309,7 @@
         },
         {
             "event_key": "OrdWeekday15Wednesday",
-            "name": "Feria IV Hebdomadæ Decimæ quintæ per annum",
+            "name": "Feria IV hebdomadæ decimæ quintæ per annum",
             "color": [
                 "green"
             ],
@@ -10339,7 +10339,7 @@
         },
         {
             "event_key": "OrdWeekday15Thursday",
-            "name": "Feria V Hebdomadæ Decimæ quintæ per annum",
+            "name": "Feria V hebdomadæ decimæ quintæ per annum",
             "color": [
                 "green"
             ],
@@ -10369,7 +10369,7 @@
         },
         {
             "event_key": "OrdWeekday15Friday",
-            "name": "Feria VI Hebdomadæ Decimæ quintæ per annum",
+            "name": "Feria VI hebdomadæ decimæ quintæ per annum",
             "color": [
                 "green"
             ],
@@ -10399,7 +10399,7 @@
         },
         {
             "event_key": "OrdWeekday15Saturday",
-            "name": "Sabbato Hebdomadæ Decimæ quintæ per annum",
+            "name": "Sabbato hebdomadæ decimæ quintæ per annum",
             "color": [
                 "green"
             ],
@@ -10590,7 +10590,7 @@
         },
         {
             "event_key": "OrdWeekday16Tuesday",
-            "name": "Feria III Hebdomadæ Decimæ sextæ per annum",
+            "name": "Feria III hebdomadæ decimæ sextæ per annum",
             "color": [
                 "green"
             ],
@@ -10652,7 +10652,7 @@
         },
         {
             "event_key": "OrdWeekday16Wednesday",
-            "name": "Feria IV Hebdomadæ Decimæ sextæ per annum",
+            "name": "Feria IV hebdomadæ decimæ sextæ per annum",
             "color": [
                 "green"
             ],
@@ -10776,7 +10776,7 @@
         },
         {
             "event_key": "OrdWeekday16Saturday",
-            "name": "Sabbato Hebdomadæ Decimæ sextæ per annum",
+            "name": "Sabbato hebdomadæ decimæ sextæ per annum",
             "color": [
                 "green"
             ],
@@ -10933,7 +10933,7 @@
         },
         {
             "event_key": "OrdWeekday17Tuesday",
-            "name": "Feria III Hebdomadæ Decimæ septimæ per annum",
+            "name": "Feria III hebdomadæ decimæ septimæ per annum",
             "color": [
                 "green"
             ],
@@ -11058,7 +11058,7 @@
         },
         {
             "event_key": "OrdWeekday17Friday",
-            "name": "Feria VI Hebdomadæ Decimæ septimæ per annum",
+            "name": "Feria VI hebdomadæ decimæ septimæ per annum",
             "color": [
                 "green"
             ],
@@ -11151,7 +11151,7 @@
         },
         {
             "event_key": "OrdWeekday17Saturday",
-            "name": "Sabbato Hebdomadæ Decimæ septimæ per annum",
+            "name": "Sabbato hebdomadæ decimæ septimæ per annum",
             "color": [
                 "green"
             ],
@@ -11277,7 +11277,7 @@
         },
         {
             "event_key": "OrdWeekday18Monday",
-            "name": "Feria II Hebdomadæ Duodevicesimæ per annum",
+            "name": "Feria II hebdomadæ duodevicesimæ per annum",
             "color": [
                 "green"
             ],
@@ -11369,7 +11369,7 @@
         },
         {
             "event_key": "OrdWeekday18Wednesday",
-            "name": "Feria IV Hebdomadæ Duodevicesimæ per annum",
+            "name": "Feria IV hebdomadæ duodevicesimæ per annum",
             "color": [
                 "green"
             ],
@@ -11493,7 +11493,7 @@
         },
         {
             "event_key": "OrdWeekday18Friday",
-            "name": "Feria VI Hebdomadæ Duodevicesimæ per annum",
+            "name": "Feria VI hebdomadæ duodevicesimæ per annum",
             "color": [
                 "green"
             ],
@@ -11655,7 +11655,7 @@
         },
         {
             "event_key": "OrdWeekday19Monday",
-            "name": "Feria II Hebdomadæ Undevicesimæ per annum",
+            "name": "Feria II hebdomadæ undevicesimæ per annum",
             "color": [
                 "green"
             ],
@@ -11716,7 +11716,7 @@
         },
         {
             "event_key": "OrdWeekday19Tuesday",
-            "name": "Feria III Hebdomadæ Undevicesimæ per annum",
+            "name": "Feria III hebdomadæ undevicesimæ per annum",
             "color": [
                 "green"
             ],
@@ -11882,7 +11882,7 @@
         },
         {
             "event_key": "OrdWeekday19Friday",
-            "name": "Feria VI Hebdomadæ Undevicesimæ per annum",
+            "name": "Feria VI hebdomadæ undevicesimæ per annum",
             "color": [
                 "green"
             ],
@@ -11943,7 +11943,7 @@
         },
         {
             "event_key": "OrdWeekday19Saturday",
-            "name": "Sabbato Hebdomadæ Undevicesimæ per annum",
+            "name": "Sabbato hebdomadæ undevicesimæ per annum",
             "color": [
                 "green"
             ],
@@ -12069,7 +12069,7 @@
         },
         {
             "event_key": "OrdWeekday20Monday",
-            "name": "Feria II Hebdomadæ Vigesimæ per annum",
+            "name": "Feria II hebdomadæ vigesimæ per annum",
             "color": [
                 "green"
             ],
@@ -12224,7 +12224,7 @@
         },
         {
             "event_key": "OrdWeekday20Friday",
-            "name": "Feria VI Hebdomadæ Vigesimæ per annum",
+            "name": "Feria VI hebdomadæ vigesimæ per annum",
             "color": [
                 "green"
             ],
@@ -12381,7 +12381,7 @@
         },
         {
             "event_key": "OrdWeekday21Monday",
-            "name": "Feria II Hebdomadæ Vigesimæ primæ per annum",
+            "name": "Feria II hebdomadæ vigesimæ primæ per annum",
             "color": [
                 "green"
             ],
@@ -12504,7 +12504,7 @@
         },
         {
             "event_key": "OrdWeekday21Friday",
-            "name": "Feria VI Hebdomadæ Vigesimæ primæ per annum",
+            "name": "Feria VI hebdomadæ vigesimæ primæ per annum",
             "color": [
                 "green"
             ],
@@ -12534,7 +12534,7 @@
         },
         {
             "event_key": "OrdWeekday21Saturday",
-            "name": "Sabbato Hebdomadæ Vigesimæ primæ per annum",
+            "name": "Sabbato hebdomadæ vigesimæ primæ per annum",
             "color": [
                 "green"
             ],
@@ -12660,7 +12660,7 @@
         },
         {
             "event_key": "OrdWeekday22Monday",
-            "name": "Feria II Hebdomadæ Vigesimæ secundæ per annum",
+            "name": "Feria II hebdomadæ vigesimæ secundæ per annum",
             "color": [
                 "green"
             ],
@@ -12721,7 +12721,7 @@
         },
         {
             "event_key": "OrdWeekday22Wednesday",
-            "name": "Feria IV Hebdomadæ Vigesimæ secundæ per annum",
+            "name": "Feria IV hebdomadæ vigesimæ secundæ per annum",
             "color": [
                 "green"
             ],
@@ -12751,7 +12751,7 @@
         },
         {
             "event_key": "OrdWeekday22Thursday",
-            "name": "Feria V Hebdomadæ Vigesimæ secundæ per annum",
+            "name": "Feria V hebdomadæ vigesimæ secundæ per annum",
             "color": [
                 "green"
             ],
@@ -12781,7 +12781,7 @@
         },
         {
             "event_key": "OrdWeekday22Friday",
-            "name": "Feria VI Hebdomadæ Vigesimæ secundæ per annum",
+            "name": "Feria VI hebdomadæ vigesimæ secundæ per annum",
             "color": [
                 "green"
             ],
@@ -12811,7 +12811,7 @@
         },
         {
             "event_key": "OrdWeekday22Saturday",
-            "name": "Sabbato Hebdomadæ Vigesimæ secundæ per annum",
+            "name": "Sabbato hebdomadæ vigesimæ secundæ per annum",
             "color": [
                 "green"
             ],
@@ -12937,7 +12937,7 @@
         },
         {
             "event_key": "OrdWeekday23Monday",
-            "name": "Feria II Hebdomadæ Vigesimæ tertiæ per annum",
+            "name": "Feria II hebdomadæ vigesimæ tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -12999,7 +12999,7 @@
         },
         {
             "event_key": "OrdWeekday23Tuesday",
-            "name": "Feria III Hebdomadæ Vigesimæ tertiæ per annum",
+            "name": "Feria III hebdomadæ vigesimæ tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -13029,7 +13029,7 @@
         },
         {
             "event_key": "OrdWeekday23Wednesday",
-            "name": "Feria IV Hebdomadæ Vigesimæ tertiæ per annum",
+            "name": "Feria IV hebdomadæ vigesimæ tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -13059,7 +13059,7 @@
         },
         {
             "event_key": "OrdWeekday23Thursday",
-            "name": "Feria V Hebdomadæ Vigesimæ tertiæ per annum",
+            "name": "Feria V hebdomadæ vigesimæ tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -13282,7 +13282,7 @@
         },
         {
             "event_key": "OrdWeekday24Tuesday",
-            "name": "Feria III Hebdomadæ Vigesimæ quartæ per annum",
+            "name": "Feria III hebdomadæ vigesimæ quartæ per annum",
             "color": [
                 "green"
             ],
@@ -13376,7 +13376,7 @@
         },
         {
             "event_key": "OrdWeekday24Wednesday",
-            "name": "Feria IV Hebdomadæ Vigesimæ quartæ per annum",
+            "name": "Feria IV hebdomadæ vigesimæ quartæ per annum",
             "color": [
                 "green"
             ],
@@ -13406,7 +13406,7 @@
         },
         {
             "event_key": "OrdWeekday24Thursday",
-            "name": "Feria V Hebdomadæ Vigesimæ quartæ per annum",
+            "name": "Feria V hebdomadæ vigesimæ quartæ per annum",
             "color": [
                 "green"
             ],
@@ -13629,7 +13629,7 @@
         },
         {
             "event_key": "OrdWeekday25Tuesday",
-            "name": "Feria III Hebdomadæ Vigesimæ quintæ per annum",
+            "name": "Feria III hebdomadæ vigesimæ quintæ per annum",
             "color": [
                 "green"
             ],
@@ -13659,7 +13659,7 @@
         },
         {
             "event_key": "OrdWeekday25Wednesday",
-            "name": "Feria IV Hebdomadæ Vigesimæ quintæ per annum",
+            "name": "Feria IV hebdomadæ vigesimæ quintæ per annum",
             "color": [
                 "green"
             ],
@@ -13689,7 +13689,7 @@
         },
         {
             "event_key": "OrdWeekday25Thursday",
-            "name": "Feria V Hebdomadæ Vigesimæ quintæ per annum",
+            "name": "Feria V hebdomadæ vigesimæ quintæ per annum",
             "color": [
                 "green"
             ],
@@ -13781,7 +13781,7 @@
         },
         {
             "event_key": "OrdWeekday25Saturday",
-            "name": "Sabbato Hebdomadæ Vigesimæ quintæ per annum",
+            "name": "Sabbato hebdomadæ vigesimæ quintæ per annum",
             "color": [
                 "green"
             ],
@@ -14062,7 +14062,7 @@
         },
         {
             "event_key": "OrdWeekday26Thursday",
-            "name": "Feria V Hebdomadæ Vigesimæ sextæ per annum",
+            "name": "Feria V hebdomadæ vigesimæ sextæ per annum",
             "color": [
                 "green"
             ],
@@ -14123,7 +14123,7 @@
         },
         {
             "event_key": "OrdWeekday26Saturday",
-            "name": "Sabbato Hebdomadæ Vigesimæ sextæ per annum",
+            "name": "Sabbato hebdomadæ vigesimæ sextæ per annum",
             "color": [
                 "green"
             ],
@@ -14311,7 +14311,7 @@
         },
         {
             "event_key": "OrdWeekday27Tuesday",
-            "name": "Feria III Hebdomadæ Vigesimæ septimæ per annum",
+            "name": "Feria III hebdomadæ vigesimæ septimæ per annum",
             "color": [
                 "green"
             ],
@@ -14341,7 +14341,7 @@
         },
         {
             "event_key": "OrdWeekday27Wednesday",
-            "name": "Feria IV Hebdomadæ Vigesimæ septimæ per annum",
+            "name": "Feria IV hebdomadæ vigesimæ septimæ per annum",
             "color": [
                 "green"
             ],
@@ -14434,7 +14434,7 @@
         },
         {
             "event_key": "OrdWeekday27Thursday",
-            "name": "Feria V Hebdomadæ Vigesimæ septimæ per annum",
+            "name": "Feria V hebdomadæ vigesimæ septimæ per annum",
             "color": [
                 "green"
             ],
@@ -14464,7 +14464,7 @@
         },
         {
             "event_key": "OrdWeekday27Friday",
-            "name": "Feria VI Hebdomadæ Vigesimæ septimæ per annum",
+            "name": "Feria VI hebdomadæ vigesimæ septimæ per annum",
             "color": [
                 "green"
             ],
@@ -14525,7 +14525,7 @@
         },
         {
             "event_key": "OrdWeekday27Saturday",
-            "name": "Sabbato Hebdomadæ Vigesimæ septimæ per annum",
+            "name": "Sabbato hebdomadæ vigesimæ septimæ per annum",
             "color": [
                 "green"
             ],
@@ -14651,7 +14651,7 @@
         },
         {
             "event_key": "OrdWeekday28Monday",
-            "name": "Feria II Hebdomadæ Vigesimæ octavæ per annum",
+            "name": "Feria II hebdomadæ vigesimæ octavæ per annum",
             "color": [
                 "green"
             ],
@@ -14746,7 +14746,7 @@
         },
         {
             "event_key": "OrdWeekday28Wednesday",
-            "name": "Feria IV Hebdomadæ Vigesimæ octavæ per annum",
+            "name": "Feria IV hebdomadæ vigesimæ octavæ per annum",
             "color": [
                 "green"
             ],
@@ -14903,7 +14903,7 @@
         },
         {
             "event_key": "OrdWeekday28Saturday",
-            "name": "Sabbato Hebdomadæ Vigesimæ octavæ per annum",
+            "name": "Sabbato hebdomadæ vigesimæ octavæ per annum",
             "color": [
                 "green"
             ],
@@ -15091,7 +15091,7 @@
         },
         {
             "event_key": "OrdWeekday29Monday",
-            "name": "Feria II Hebdomadæ Vigesimæ nonæ per annum",
+            "name": "Feria II hebdomadæ vigesimæ nonæ per annum",
             "color": [
                 "green"
             ],
@@ -15121,7 +15121,7 @@
         },
         {
             "event_key": "OrdWeekday29Tuesday",
-            "name": "Feria III Hebdomadæ Vigesimæ nonæ per annum",
+            "name": "Feria III hebdomadæ vigesimæ nonæ per annum",
             "color": [
                 "green"
             ],
@@ -15182,7 +15182,7 @@
         },
         {
             "event_key": "OrdWeekday29Wednesday",
-            "name": "Feria IV Hebdomadæ Vigesimæ nonæ per annum",
+            "name": "Feria IV hebdomadæ vigesimæ nonæ per annum",
             "color": [
                 "green"
             ],
@@ -15244,7 +15244,7 @@
         },
         {
             "event_key": "OrdWeekday29Thursday",
-            "name": "Feria V Hebdomadæ Vigesimæ nonæ per annum",
+            "name": "Feria V hebdomadæ vigesimæ nonæ per annum",
             "color": [
                 "green"
             ],
@@ -15306,7 +15306,7 @@
         },
         {
             "event_key": "OrdWeekday29Friday",
-            "name": "Feria VI Hebdomadæ Vigesimæ nonæ per annum",
+            "name": "Feria VI hebdomadæ vigesimæ nonæ per annum",
             "color": [
                 "green"
             ],
@@ -15336,7 +15336,7 @@
         },
         {
             "event_key": "OrdWeekday29Saturday",
-            "name": "Sabbato Hebdomadæ Vigesimæ nonæ per annum",
+            "name": "Sabbato hebdomadæ vigesimæ nonæ per annum",
             "color": [
                 "green"
             ],
@@ -15493,7 +15493,7 @@
         },
         {
             "event_key": "OrdWeekday30Tuesday",
-            "name": "Feria III Hebdomadæ Trigesimæ per annum",
+            "name": "Feria III hebdomadæ trigesimæ per annum",
             "color": [
                 "green"
             ],
@@ -15523,7 +15523,7 @@
         },
         {
             "event_key": "OrdWeekday30Wednesday",
-            "name": "Feria IV Hebdomadæ Trigesimæ per annum",
+            "name": "Feria IV hebdomadæ trigesimæ per annum",
             "color": [
                 "green"
             ],
@@ -15553,7 +15553,7 @@
         },
         {
             "event_key": "OrdWeekday30Thursday",
-            "name": "Feria V Hebdomadæ Trigesimæ per annum",
+            "name": "Feria V hebdomadæ trigesimæ per annum",
             "color": [
                 "green"
             ],
@@ -15782,7 +15782,7 @@
         },
         {
             "event_key": "OrdWeekday31Tuesday",
-            "name": "Feria III Hebdomadæ Trigesimæ primæ per annum",
+            "name": "Feria III hebdomadæ trigesimæ primæ per annum",
             "color": [
                 "green"
             ],
@@ -15812,7 +15812,7 @@
         },
         {
             "event_key": "OrdWeekday31Wednesday",
-            "name": "Feria IV Hebdomadæ Trigesimæ primæ per annum",
+            "name": "Feria IV hebdomadæ trigesimæ primæ per annum",
             "color": [
                 "green"
             ],
@@ -15842,7 +15842,7 @@
         },
         {
             "event_key": "OrdWeekday31Thursday",
-            "name": "Feria V Hebdomadæ Trigesimæ primæ per annum",
+            "name": "Feria V hebdomadæ trigesimæ primæ per annum",
             "color": [
                 "green"
             ],
@@ -15872,7 +15872,7 @@
         },
         {
             "event_key": "OrdWeekday31Friday",
-            "name": "Feria VI Hebdomadæ Trigesimæ primæ per annum",
+            "name": "Feria VI hebdomadæ trigesimæ primæ per annum",
             "color": [
                 "green"
             ],
@@ -16063,7 +16063,7 @@
         },
         {
             "event_key": "OrdWeekday32Wednesday",
-            "name": "Feria IV Hebdomadæ Trigesimæ secundæ per annum",
+            "name": "Feria IV hebdomadæ trigesimæ secundæ per annum",
             "color": [
                 "green"
             ],
@@ -16093,7 +16093,7 @@
         },
         {
             "event_key": "OrdWeekday32Thursday",
-            "name": "Feria V Hebdomadæ Trigesimæ secundæ per annum",
+            "name": "Feria V hebdomadæ trigesimæ secundæ per annum",
             "color": [
                 "green"
             ],
@@ -16123,7 +16123,7 @@
         },
         {
             "event_key": "OrdWeekday32Friday",
-            "name": "Feria VI Hebdomadæ Trigesimæ secundæ per annum",
+            "name": "Feria VI hebdomadæ trigesimæ secundæ per annum",
             "color": [
                 "green"
             ],
@@ -16185,7 +16185,7 @@
         },
         {
             "event_key": "OrdWeekday32Saturday",
-            "name": "Sabbato Hebdomadæ Trigesimæ secundæ per annum",
+            "name": "Sabbato hebdomadæ trigesimæ secundæ per annum",
             "color": [
                 "green"
             ],
@@ -16374,7 +16374,7 @@
         },
         {
             "event_key": "OrdWeekday33Monday",
-            "name": "Feria II Hebdomadæ Trigesimæ tertiæ per annum",
+            "name": "Feria II hebdomadæ trigesimæ tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -16435,7 +16435,7 @@
         },
         {
             "event_key": "OrdWeekday33Tuesday",
-            "name": "Feria III Hebdomadæ Trigesimæ tertiæ per annum",
+            "name": "Feria III hebdomadæ trigesimæ tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -16465,7 +16465,7 @@
         },
         {
             "event_key": "OrdWeekday33Wednesday",
-            "name": "Feria IV Hebdomadæ Trigesimæ tertiæ per annum",
+            "name": "Feria IV hebdomadæ trigesimæ tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -16560,7 +16560,7 @@
         },
         {
             "event_key": "OrdWeekday33Saturday",
-            "name": "Sabbato Hebdomadæ Trigesimæ tertiæ per annum",
+            "name": "Sabbato hebdomadæ trigesimæ tertiæ per annum",
             "color": [
                 "green"
             ],
@@ -16752,7 +16752,7 @@
         },
         {
             "event_key": "OrdWeekday34Monday",
-            "name": "Feria II Hebdomadæ Trigesimæ quartæ per annum",
+            "name": "Feria II hebdomadæ trigesimæ quartæ per annum",
             "color": [
                 "green"
             ],
@@ -16816,7 +16816,7 @@
         },
         {
             "event_key": "OrdWeekday34Tuesday",
-            "name": "Feria III Hebdomadæ Trigesimæ quartæ per annum",
+            "name": "Feria III hebdomadæ trigesimæ quartæ per annum",
             "color": [
                 "green"
             ],
@@ -16846,7 +16846,7 @@
         },
         {
             "event_key": "OrdWeekday34Wednesday",
-            "name": "Feria IV Hebdomadæ Trigesimæ quartæ per annum",
+            "name": "Feria IV hebdomadæ trigesimæ quartæ per annum",
             "color": [
                 "green"
             ],
@@ -16876,7 +16876,7 @@
         },
         {
             "event_key": "OrdWeekday34Thursday",
-            "name": "Feria V Hebdomadæ Trigesimæ quartæ per annum",
+            "name": "Feria V hebdomadæ trigesimæ quartæ per annum",
             "color": [
                 "green"
             ],
@@ -16906,7 +16906,7 @@
         },
         {
             "event_key": "OrdWeekday34Friday",
-            "name": "Feria VI Hebdomadæ Trigesimæ quartæ per annum",
+            "name": "Feria VI hebdomadæ trigesimæ quartæ per annum",
             "color": [
                 "green"
             ],
