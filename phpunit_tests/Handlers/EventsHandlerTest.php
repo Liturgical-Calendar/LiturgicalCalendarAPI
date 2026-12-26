@@ -62,7 +62,7 @@ final class EventsHandlerTest extends AbstractHandlerTestCase
 
         self::assertArrayHasKey('Pentecost', $byKey, 'temporale anchor Pentecost must be in the events catalog');
         self::assertArrayHasKey('Easter', $byKey);
-        self::assertSame('Pentecost', $byKey['Pentecost']['name']);
+        self::assertSame('Pentecost Sunday', $byKey['Pentecost']['name']);
         self::assertSame('mobile', $byKey['Pentecost']['type']);
         // Temporale entries are date-less: no month/day/strtotime, but carry the required localized fields.
         self::assertArrayNotHasKey('month', $byKey['Pentecost']);
