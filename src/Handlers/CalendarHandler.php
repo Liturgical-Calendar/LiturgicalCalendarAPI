@@ -1793,7 +1793,7 @@ final class CalendarHandler extends AbstractHandler
         if ($this->Cal->setProperty($key, 'grade', $liturgicalEvent->grade)) {
             $existingLiturgicalEvent->setReadings(AmbrosianReadings::forGrade($liturgicalEvent->grade));
         } else {
-            $this->message(MessageKind::DATA_ISSUE, eventKeys: [$key], text: sprintf(
+            $this->message(MessageKind::DATA_ISSUE, date: $this->Cal->getLiturgicalEvent($key)?->date, eventKeys: [$key], text: sprintf(
                 /**translators: 1. Diocese name, 2. Event key, 3. Requested calendar year */
                 _('The diocesan calendar of %1$s declared a `setProperty:grade` override for the liturgical event `%2$s` for the year %3$d, but the grade was already set to that value. The override had no effect.'),
                 $this->DiocesanData->metadata->diocese_name,
@@ -1826,7 +1826,7 @@ final class CalendarHandler extends AbstractHandler
         }
 
         if (false === $this->Cal->setProperty($key, 'common', $liturgicalEvent->common)) {
-            $this->message(MessageKind::DATA_ISSUE, eventKeys: [$key], text: sprintf(
+            $this->message(MessageKind::DATA_ISSUE, date: $this->Cal->getLiturgicalEvent($key)?->date, eventKeys: [$key], text: sprintf(
                 /**translators: 1. Diocese name, 2. Event key, 3. Requested calendar year */
                 _('The diocesan calendar of %1$s declared a `setProperty:common` override for the liturgical event `%2$s` for the year %3$d, but the Common was already set to that value. The override had no effect.'),
                 $this->DiocesanData->metadata->diocese_name,
@@ -1853,7 +1853,7 @@ final class CalendarHandler extends AbstractHandler
         }
 
         if (false === $this->Cal->setProperty($key, 'name', $liturgicalEvent->name)) {
-            $this->message(MessageKind::DATA_ISSUE, eventKeys: [$key], text: sprintf(
+            $this->message(MessageKind::DATA_ISSUE, date: $this->Cal->getLiturgicalEvent($key)?->date, eventKeys: [$key], text: sprintf(
                 /**translators: 1. Diocese name, 2. Event key, 3. Requested calendar year */
                 _('The diocesan calendar of %1$s declared a `setProperty:name` override for the liturgical event `%2$s` for the year %3$d, but the name was already set to that value. The override had no effect.'),
                 $this->DiocesanData->metadata->diocese_name,
@@ -2679,7 +2679,7 @@ final class CalendarHandler extends AbstractHandler
                 LitCommon::PROPRIO
             );
             $this->Cal->addLiturgicalEvent('JesusChristEternalHighPriest', $litEvent);
-            $this->message(MessageKind::INFO, date: $EternalHighPriestDate, text: sprintf(
+            $this->message(MessageKind::INFO, date: $EternalHighPriestDate, eventKeys: ['JesusChristEternalHighPriest'], text: sprintf(
                 /**translators: 1: National Calendar, 2: Requested calendar year, 3: source of the rule */
                 _('In 2012, Pope Benedict XVI gave faculty to the Episcopal Conferences' .
                    ' to insert the Feast of Our Lord Jesus Christ the Eternal High Priest in their own liturgical calendars' .

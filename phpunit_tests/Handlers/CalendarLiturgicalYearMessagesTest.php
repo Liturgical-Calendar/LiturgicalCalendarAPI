@@ -267,5 +267,6 @@ final class CalendarLiturgicalYearMessagesTest extends AbstractHandlerTestCase
         self::assertIsString($found[0]['date'] ?? null, 'It is dated');
         $date = new \DateTimeImmutable($found[0]['date']);
         self::assertTrue($date >= $first && $date <= $last, $date->format('Y-m-d') . ' is within the liturgical year');
+        self::assertSame(['JesusChristEternalHighPriest'], $found[0]['event_keys'] ?? null, 'It names its celebration');
     }
 }

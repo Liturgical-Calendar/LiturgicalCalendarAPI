@@ -321,6 +321,38 @@ final class CalendarHandlerAmbrosianDiocesanSetPropertyTest extends TestCase
     }
 
     /**
+     * The message that a row changed nothing is about one celebration, so it has that celebration's day: a liturgical
+     * year, built from two civil years, is cropped by it.
+     *
+     * @param string              $property     The `metadata->property` under test.
+     * @param array<string,mixed> $sameAsComune The value the comune event already has.
+     */
+    #[DataProvider('redundantOverrideProvider')]
+    public function testTheMessageThatARowChangedNothingHasTheCelebrationsDate(string $property, mixed $sameAsComune): void
+    {
+        [$cal, $handler] = $this->runOverlayWith([
+            [
+                'liturgical_event' => array_merge(['event_key' => 'StsProtaseGervase'], $sameAsComune),
+                'metadata'         => ['action' => 'setProperty', 'property' => $property, 'since_year' => 2024, 'form_rownum' => 1],
+            ],
+        ]);
+
+        $event = $cal->getLiturgicalEvent('StsProtaseGervase');
+        self::assertNotNull($event);
+
+        $messagesProp = ( new \ReflectionClass($handler) )->getProperty('Messages');
+        /** @var list<CalendarMessage> $calendarMessages */
+        $calendarMessages = $messagesProp->getValue($handler);
+        $matching         = array_values(array_filter(
+            $calendarMessages,
+            static fn (CalendarMessage $m): bool => str_contains($m->text, 'setProperty:' . $property)
+        ));
+
+        self::assertCount(1, $matching);
+        self::assertSame($event->date->format('Y-m-d'), $matching[0]->date?->format('Y-m-d'));
+    }
+
+    /**
      * The `setProperty` action with `property: name` or `common` is scoped to the Ambrosian overlay
      * (a Roman diocese may give only `property: grade`, #1256); the Roman diocesan path must reject
      * it rather than silently skipping the row, because silently skipping would drop a change the

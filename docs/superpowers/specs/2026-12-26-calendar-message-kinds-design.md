@@ -56,8 +56,8 @@ The user chose approach 1 (2026-12-26).
 - When a celebration has several keys, a message names only the one it is about: a message about the vigil names the
   vigil's key, not the celebration's as well.
 - `text` is the translated message as today, HTML where it has links.
-- Messages about problems in the source data get kinds of their own (option A). The log lines "Found Missals for region
-  …" and "Found a sanctorale data file for …" are dropped.
+- Messages about problems in the source data get kinds of their own (option A). The log lines "Did not find any Missals for
+  region …", "Found Missals for region …" and "Found a sanctorale data file for …" are dropped.
 
 ## The kinds
 
