@@ -69,7 +69,7 @@
         },
         {
             "event_key": "AdventWeekday1Monday",
-            "name": "Monday of the 1st Week of Advent",
+            "name": "Monday of the First Week of Advent",
             "color": [
                 "purple"
             ],
@@ -131,7 +131,7 @@
         },
         {
             "event_key": "AdventWeekday1Wednesday",
-            "name": "Wednesday of the 1st Week of Advent",
+            "name": "Wednesday of the First Week of Advent",
             "color": [
                 "purple"
             ],
@@ -194,7 +194,7 @@
         },
         {
             "event_key": "AdventWeekday1Thursday",
-            "name": "Thursday of the 1st Week of Advent",
+            "name": "Thursday of the First Week of Advent",
             "color": [
                 "purple"
             ],
@@ -224,7 +224,7 @@
         },
         {
             "event_key": "AdventWeekday1Friday",
-            "name": "Friday of the 1st Week of Advent",
+            "name": "Friday of the First Week of Advent",
             "color": [
                 "purple"
             ],
@@ -421,7 +421,7 @@
         },
         {
             "event_key": "AdventWeekday2Tuesday",
-            "name": "Tuesday of the 2nd Week of Advent",
+            "name": "Tuesday of the Second Week of Advent",
             "color": [
                 "purple"
             ],
@@ -483,7 +483,7 @@
         },
         {
             "event_key": "AdventWeekday2Wednesday",
-            "name": "Wednesday of the 2nd Week of Advent",
+            "name": "Wednesday of the Second Week of Advent",
             "color": [
                 "purple"
             ],
@@ -715,7 +715,7 @@
         },
         {
             "event_key": "AdventWeekday3Monday",
-            "name": "Monday of the 3rd Week of Advent",
+            "name": "Monday of the Third Week of Advent",
             "color": [
                 "purple"
             ],
@@ -745,7 +745,7 @@
         },
         {
             "event_key": "AdventWeekdayDec17",
-            "name": "Tuesday of the 3rd Week of Advent",
+            "name": "Tuesday of the Third Week of Advent",
             "color": [
                 "purple"
             ],
@@ -775,7 +775,7 @@
         },
         {
             "event_key": "AdventWeekdayDec18",
-            "name": "Wednesday of the 3rd Week of Advent",
+            "name": "Wednesday of the Third Week of Advent",
             "color": [
                 "purple"
             ],
@@ -805,7 +805,7 @@
         },
         {
             "event_key": "AdventWeekdayDec19",
-            "name": "Thursday of the 3rd Week of Advent",
+            "name": "Thursday of the Third Week of Advent",
             "color": [
                 "purple"
             ],
@@ -835,7 +835,7 @@
         },
         {
             "event_key": "AdventWeekdayDec20",
-            "name": "Friday of the 3rd Week of Advent",
+            "name": "Friday of the Third Week of Advent",
             "color": [
                 "purple"
             ],
@@ -865,7 +865,7 @@
         },
         {
             "event_key": "AdventWeekdayDec21",
-            "name": "Saturday of the 3rd Week of Advent",
+            "name": "Saturday of the Third Week of Advent",
             "color": [
                 "purple"
             ],
@@ -995,7 +995,7 @@
         },
         {
             "event_key": "AdventWeekdayDec23",
-            "name": "Monday of the 4th Week of Advent",
+            "name": "Monday of the Fourth Week of Advent",
             "color": [
                 "purple"
             ],
@@ -1058,7 +1058,7 @@
         },
         {
             "event_key": "AdventWeekdayDec24",
-            "name": "Tuesday of the 4th Week of Advent",
+            "name": "Tuesday of the Fourth Week of Advent",
             "color": [
                 "purple"
             ],
@@ -1318,7 +1318,7 @@
         },
         {
             "event_key": "ChristmasWeekdayDec30",
-            "name": "6th Day of the Octave of Christmas",
+            "name": "Sixth Day within the Octave of the Nativity of the Lord",
             "color": [
                 "white"
             ],
@@ -1348,7 +1348,7 @@
         },
         {
             "event_key": "ChristmasWeekdayDec31",
-            "name": "7th Day of the Octave of Christmas",
+            "name": "Seventh Day within the Octave of the Nativity of the Lord",
             "color": [
                 "white"
             ],
@@ -1950,7 +1950,7 @@
         },
         {
             "event_key": "OrdWeekday1Monday",
-            "name": "Monday of the 1st Week of Ordinary Time",
+            "name": "Monday of the First Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -2014,7 +2014,7 @@
         },
         {
             "event_key": "OrdWeekday1Tuesday",
-            "name": "Tuesday of the 1st Week of Ordinary Time",
+            "name": "Tuesday of the First Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -2045,7 +2045,7 @@
         },
         {
             "event_key": "OrdWeekday1Wednesday",
-            "name": "Wednesday of the 1st Week of Ordinary Time",
+            "name": "Wednesday of the First Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -2076,7 +2076,7 @@
         },
         {
             "event_key": "OrdWeekday1Thursday",
-            "name": "Thursday of the 1st Week of Ordinary Time",
+            "name": "Thursday of the First Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -2139,7 +2139,7 @@
         },
         {
             "event_key": "OrdWeekday1Saturday",
-            "name": "Saturday of the 1st Week of Ordinary Time",
+            "name": "Saturday of the First Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -2269,7 +2269,7 @@
         },
         {
             "event_key": "OrdWeekday2Monday",
-            "name": "Monday of the 2nd Week of Ordinary Time",
+            "name": "Monday of the Second Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -2437,7 +2437,7 @@
         },
         {
             "event_key": "OrdWeekday2Thursday",
-            "name": "Thursday of the 2nd Week of Ordinary Time",
+            "name": "Thursday of the Second Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -2632,7 +2632,7 @@
         },
         {
             "event_key": "OrdWeekday3Monday",
-            "name": "Monday of the 3rd Week of Ordinary Time",
+            "name": "Monday of the Third Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -2729,7 +2729,7 @@
         },
         {
             "event_key": "OrdWeekday3Wednesday",
-            "name": "Wednesday of the 3rd Week of Ordinary Time",
+            "name": "Wednesday of the Third Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -2760,7 +2760,7 @@
         },
         {
             "event_key": "OrdWeekday3Thursday",
-            "name": "Thursday of the 3rd Week of Ordinary Time",
+            "name": "Thursday of the Third Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -2824,7 +2824,7 @@
         },
         {
             "event_key": "OrdWeekday3Saturday",
-            "name": "Saturday of the 3rd Week of Ordinary Time",
+            "name": "Saturday of the Third Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -2956,7 +2956,7 @@
         },
         {
             "event_key": "OrdWeekday4Monday",
-            "name": "Monday of the 4th Week of Ordinary Time",
+            "name": "Monday of the Fourth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -3055,7 +3055,7 @@
         },
         {
             "event_key": "OrdWeekday4Tuesday",
-            "name": "Tuesday of the 4th Week of Ordinary Time",
+            "name": "Tuesday of the Fourth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -3153,7 +3153,7 @@
         },
         {
             "event_key": "OrdWeekday4Friday",
-            "name": "Friday of the 4th Week of Ordinary Time",
+            "name": "Friday of the Fourth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -3184,7 +3184,7 @@
         },
         {
             "event_key": "OrdWeekday4Saturday",
-            "name": "Saturday of the 4th Week of Ordinary Time",
+            "name": "Saturday of the Fourth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -3411,7 +3411,7 @@
         },
         {
             "event_key": "OrdWeekday5Tuesday",
-            "name": "Tuesday of the 5th Week of Ordinary Time",
+            "name": "Tuesday of the Fifth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -3474,7 +3474,7 @@
         },
         {
             "event_key": "OrdWeekday5Wednesday",
-            "name": "Wednesday of the 5th Week of Ordinary Time",
+            "name": "Wednesday of the Fifth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -3505,7 +3505,7 @@
         },
         {
             "event_key": "OrdWeekday5Thursday",
-            "name": "Thursday of the 5th Week of Ordinary Time",
+            "name": "Thursday of the Fifth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -3568,7 +3568,7 @@
         },
         {
             "event_key": "OrdWeekday5Saturday",
-            "name": "Saturday of the 5th Week of Ordinary Time",
+            "name": "Saturday of the Fifth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -3698,7 +3698,7 @@
         },
         {
             "event_key": "OrdWeekday6Monday",
-            "name": "Monday of the 6th Week of Ordinary Time",
+            "name": "Monday of the Sixth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -3761,7 +3761,7 @@
         },
         {
             "event_key": "OrdWeekday6Tuesday",
-            "name": "Tuesday of the 6th Week of Ordinary Time",
+            "name": "Tuesday of the Sixth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -3792,7 +3792,7 @@
         },
         {
             "event_key": "OrdWeekday6Wednesday",
-            "name": "Wednesday of the 6th Week of Ordinary Time",
+            "name": "Wednesday of the Sixth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -3823,7 +3823,7 @@
         },
         {
             "event_key": "OrdWeekday6Thursday",
-            "name": "Thursday of the 6th Week of Ordinary Time",
+            "name": "Thursday of the Sixth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -3854,7 +3854,7 @@
         },
         {
             "event_key": "OrdWeekday6Friday",
-            "name": "Friday of the 6th Week of Ordinary Time",
+            "name": "Friday of the Sixth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -4017,7 +4017,7 @@
         },
         {
             "event_key": "OrdWeekday7Monday",
-            "name": "Monday of the 7th Week of Ordinary Time",
+            "name": "Monday of the Seventh Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -4048,7 +4048,7 @@
         },
         {
             "event_key": "OrdWeekday7Tuesday",
-            "name": "Tuesday of the 7th Week of Ordinary Time",
+            "name": "Tuesday of the Seventh Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -4079,7 +4079,7 @@
         },
         {
             "event_key": "OrdWeekday7Wednesday",
-            "name": "Wednesday of the 7th Week of Ordinary Time",
+            "name": "Wednesday of the Seventh Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -4110,7 +4110,7 @@
         },
         {
             "event_key": "OrdWeekday7Thursday",
-            "name": "Thursday of the 7th Week of Ordinary Time",
+            "name": "Thursday of the Seventh Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -4174,7 +4174,7 @@
         },
         {
             "event_key": "OrdWeekday7Friday",
-            "name": "Friday of the 7th Week of Ordinary Time",
+            "name": "Friday of the Seventh Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -4205,7 +4205,7 @@
         },
         {
             "event_key": "OrdWeekday7Saturday",
-            "name": "Saturday of the 7th Week of Ordinary Time",
+            "name": "Saturday of the Seventh Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -4335,7 +4335,7 @@
         },
         {
             "event_key": "OrdWeekday8Monday",
-            "name": "Monday of the 8th Week of Ordinary Time",
+            "name": "Monday of the Eighth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -4398,7 +4398,7 @@
         },
         {
             "event_key": "OrdWeekday8Tuesday",
-            "name": "Tuesday of the 8th Week of Ordinary Time",
+            "name": "Tuesday of the Eighth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -4713,7 +4713,7 @@
         },
         {
             "event_key": "LentWeekday1Monday",
-            "name": "Monday of the 1st Week of Lent",
+            "name": "Monday of the First Week of Lent",
             "color": [
                 "purple"
             ],
@@ -4743,7 +4743,7 @@
         },
         {
             "event_key": "LentWeekday1Tuesday",
-            "name": "Tuesday of the 1st Week of Lent",
+            "name": "Tuesday of the First Week of Lent",
             "color": [
                 "purple"
             ],
@@ -4773,7 +4773,7 @@
         },
         {
             "event_key": "LentWeekday1Wednesday",
-            "name": "Wednesday of the 1st Week of Lent",
+            "name": "Wednesday of the First Week of Lent",
             "color": [
                 "purple"
             ],
@@ -4803,7 +4803,7 @@
         },
         {
             "event_key": "LentWeekday1Thursday",
-            "name": "Thursday of the 1st Week of Lent",
+            "name": "Thursday of the First Week of Lent",
             "color": [
                 "purple"
             ],
@@ -4833,7 +4833,7 @@
         },
         {
             "event_key": "LentWeekday1Friday",
-            "name": "Friday of the 1st Week of Lent",
+            "name": "Friday of the First Week of Lent",
             "color": [
                 "purple"
             ],
@@ -4863,7 +4863,7 @@
         },
         {
             "event_key": "LentWeekday1Saturday",
-            "name": "Saturday of the 1st Week of Lent",
+            "name": "Saturday of the First Week of Lent",
             "color": [
                 "purple"
             ],
@@ -4960,7 +4960,7 @@
         },
         {
             "event_key": "LentWeekday2Monday",
-            "name": "Monday of the 2nd Week of Lent",
+            "name": "Monday of the Second Week of Lent",
             "color": [
                 "purple"
             ],
@@ -5023,7 +5023,7 @@
         },
         {
             "event_key": "LentWeekday2Tuesday",
-            "name": "Tuesday of the 2nd Week of Lent",
+            "name": "Tuesday of the Second Week of Lent",
             "color": [
                 "purple"
             ],
@@ -5155,7 +5155,7 @@
         },
         {
             "event_key": "LentWeekday2Thursday",
-            "name": "Thursday of the 2nd Week of Lent",
+            "name": "Thursday of the Second Week of Lent",
             "color": [
                 "purple"
             ],
@@ -5185,7 +5185,7 @@
         },
         {
             "event_key": "LentWeekday2Friday",
-            "name": "Friday of the 2nd Week of Lent",
+            "name": "Friday of the Second Week of Lent",
             "color": [
                 "purple"
             ],
@@ -5215,7 +5215,7 @@
         },
         {
             "event_key": "LentWeekday2Saturday",
-            "name": "Saturday of the 2nd Week of Lent",
+            "name": "Saturday of the Second Week of Lent",
             "color": [
                 "purple"
             ],
@@ -5312,7 +5312,7 @@
         },
         {
             "event_key": "LentWeekday3Monday",
-            "name": "Monday of the 3rd Week of Lent",
+            "name": "Monday of the Third Week of Lent",
             "color": [
                 "purple"
             ],
@@ -5411,7 +5411,7 @@
         },
         {
             "event_key": "LentWeekday3Wednesday",
-            "name": "Wednesday of the 3rd Week of Lent",
+            "name": "Wednesday of the Third Week of Lent",
             "color": [
                 "purple"
             ],
@@ -5441,7 +5441,7 @@
         },
         {
             "event_key": "LentWeekday3Thursday",
-            "name": "Thursday of the 3rd Week of Lent",
+            "name": "Thursday of the Third Week of Lent",
             "color": [
                 "purple"
             ],
@@ -5471,7 +5471,7 @@
         },
         {
             "event_key": "LentWeekday3Friday",
-            "name": "Friday of the 3rd Week of Lent",
+            "name": "Friday of the Third Week of Lent",
             "color": [
                 "purple"
             ],
@@ -5501,7 +5501,7 @@
         },
         {
             "event_key": "LentWeekday3Saturday",
-            "name": "Saturday of the 3rd Week of Lent",
+            "name": "Saturday of the Third Week of Lent",
             "color": [
                 "purple"
             ],
@@ -5602,7 +5602,7 @@
         },
         {
             "event_key": "LentWeekday4Monday",
-            "name": "Monday of the 4th Week of Lent",
+            "name": "Monday of the Fourth Week of Lent",
             "color": [
                 "purple"
             ],
@@ -5632,7 +5632,7 @@
         },
         {
             "event_key": "LentWeekday4Tuesday",
-            "name": "Tuesday of the 4th Week of Lent",
+            "name": "Tuesday of the Fourth Week of Lent",
             "color": [
                 "purple"
             ],
@@ -5662,7 +5662,7 @@
         },
         {
             "event_key": "LentWeekday4Wednesday",
-            "name": "Wednesday of the 4th Week of Lent",
+            "name": "Wednesday of the Fourth Week of Lent",
             "color": [
                 "purple"
             ],
@@ -5724,7 +5724,7 @@
         },
         {
             "event_key": "LentWeekday4Thursday",
-            "name": "Thursday of the 4th Week of Lent",
+            "name": "Thursday of the Fourth Week of Lent",
             "color": [
                 "purple"
             ],
@@ -5754,7 +5754,7 @@
         },
         {
             "event_key": "LentWeekday4Friday",
-            "name": "Friday of the 4th Week of Lent",
+            "name": "Friday of the Fourth Week of Lent",
             "color": [
                 "purple"
             ],
@@ -5817,7 +5817,7 @@
         },
         {
             "event_key": "LentWeekday4Saturday",
-            "name": "Saturday of the 4th Week of Lent",
+            "name": "Saturday of the Fourth Week of Lent",
             "color": [
                 "purple"
             ],
@@ -5946,7 +5946,7 @@
         },
         {
             "event_key": "LentWeekday5Monday",
-            "name": "Monday of the 5th Week of Lent",
+            "name": "Monday of the Fifth Week of Lent",
             "color": [
                 "purple"
             ],
@@ -6009,7 +6009,7 @@
         },
         {
             "event_key": "LentWeekday5Tuesday",
-            "name": "Tuesday of the 5th Week of Lent",
+            "name": "Tuesday of the Fifth Week of Lent",
             "color": [
                 "purple"
             ],
@@ -6039,7 +6039,7 @@
         },
         {
             "event_key": "LentWeekday5Wednesday",
-            "name": "Wednesday of the 5th Week of Lent",
+            "name": "Wednesday of the Fifth Week of Lent",
             "color": [
                 "purple"
             ],
@@ -6069,7 +6069,7 @@
         },
         {
             "event_key": "LentWeekday5Thursday",
-            "name": "Thursday of the 5th Week of Lent",
+            "name": "Thursday of the Fifth Week of Lent",
             "color": [
                 "purple"
             ],
@@ -6099,7 +6099,7 @@
         },
         {
             "event_key": "LentWeekday5Friday",
-            "name": "Friday of the 5th Week of Lent",
+            "name": "Friday of the Fifth Week of Lent",
             "color": [
                 "purple"
             ],
@@ -6164,7 +6164,7 @@
         },
         {
             "event_key": "LentWeekday5Saturday",
-            "name": "Saturday of the 5th Week of Lent",
+            "name": "Saturday of the Fifth Week of Lent",
             "color": [
                 "purple"
             ],
@@ -6757,7 +6757,7 @@
         },
         {
             "event_key": "EasterWeekday2Monday",
-            "name": "Monday of the 2nd Week of Easter",
+            "name": "Monday of the Second Week of Easter",
             "color": [
                 "white"
             ],
@@ -6886,7 +6886,7 @@
         },
         {
             "event_key": "EasterWeekday2Wednesday",
-            "name": "Wednesday of the 2nd Week of Easter",
+            "name": "Wednesday of the Second Week of Easter",
             "color": [
                 "white"
             ],
@@ -6948,7 +6948,7 @@
         },
         {
             "event_key": "EasterWeekday2Thursday",
-            "name": "Thursday of the 2nd Week of Easter",
+            "name": "Thursday of the Second Week of Easter",
             "color": [
                 "white"
             ],
@@ -7141,7 +7141,7 @@
         },
         {
             "event_key": "EasterWeekday3Monday",
-            "name": "Monday of the 3rd Week of Easter",
+            "name": "Monday of the Third Week of Easter",
             "color": [
                 "white"
             ],
@@ -7171,7 +7171,7 @@
         },
         {
             "event_key": "EasterWeekday3Tuesday",
-            "name": "Tuesday of the 3rd Week of Easter",
+            "name": "Tuesday of the Third Week of Easter",
             "color": [
                 "white"
             ],
@@ -7201,7 +7201,7 @@
         },
         {
             "event_key": "EasterWeekday3Wednesday",
-            "name": "Wednesday of the 3rd Week of Easter",
+            "name": "Wednesday of the Third Week of Easter",
             "color": [
                 "white"
             ],
@@ -7231,7 +7231,7 @@
         },
         {
             "event_key": "EasterWeekday3Thursday",
-            "name": "Thursday of the 3rd Week of Easter",
+            "name": "Thursday of the Third Week of Easter",
             "color": [
                 "white"
             ],
@@ -7261,7 +7261,7 @@
         },
         {
             "event_key": "EasterWeekday3Friday",
-            "name": "Friday of the 3rd Week of Easter",
+            "name": "Friday of the Third Week of Easter",
             "color": [
                 "white"
             ],
@@ -7291,7 +7291,7 @@
         },
         {
             "event_key": "EasterWeekday3Saturday",
-            "name": "Saturday of the 3rd Week of Easter",
+            "name": "Saturday of the Third Week of Easter",
             "color": [
                 "white"
             ],
@@ -7453,7 +7453,7 @@
         },
         {
             "event_key": "EasterWeekday4Monday",
-            "name": "Monday of the 4th Week of Easter",
+            "name": "Monday of the Fourth Week of Easter",
             "color": [
                 "white"
             ],
@@ -7547,7 +7547,7 @@
         },
         {
             "event_key": "EasterWeekday4Tuesday",
-            "name": "Tuesday of the 4th Week of Easter",
+            "name": "Tuesday of the Fourth Week of Easter",
             "color": [
                 "white"
             ],
@@ -7641,7 +7641,7 @@
         },
         {
             "event_key": "EasterWeekday4Thursday",
-            "name": "Thursday of the 4th Week of Easter",
+            "name": "Thursday of the Fourth Week of Easter",
             "color": [
                 "white"
             ],
@@ -7703,7 +7703,7 @@
         },
         {
             "event_key": "EasterWeekday4Friday",
-            "name": "Friday of the 4th Week of Easter",
+            "name": "Friday of the Fourth Week of Easter",
             "color": [
                 "white"
             ],
@@ -7733,7 +7733,7 @@
         },
         {
             "event_key": "EasterWeekday4Saturday",
-            "name": "Saturday of the 4th Week of Easter",
+            "name": "Saturday of the Fourth Week of Easter",
             "color": [
                 "white"
             ],
@@ -7830,7 +7830,7 @@
         },
         {
             "event_key": "EasterWeekday5Monday",
-            "name": "Monday of the 5th Week of Easter",
+            "name": "Monday of the Fifth Week of Easter",
             "color": [
                 "white"
             ],
@@ -7860,7 +7860,7 @@
         },
         {
             "event_key": "EasterWeekday5Tuesday",
-            "name": "Tuesday of the 5th Week of Easter",
+            "name": "Tuesday of the Fifth Week of Easter",
             "color": [
                 "white"
             ],
@@ -7923,7 +7923,7 @@
         },
         {
             "event_key": "EasterWeekday5Wednesday",
-            "name": "Wednesday of the 5th Week of Easter",
+            "name": "Wednesday of the Fifth Week of Easter",
             "color": [
                 "white"
             ],
@@ -7985,7 +7985,7 @@
         },
         {
             "event_key": "EasterWeekday5Thursday",
-            "name": "Thursday of the 5th Week of Easter",
+            "name": "Thursday of the Fifth Week of Easter",
             "color": [
                 "white"
             ],
@@ -8047,7 +8047,7 @@
         },
         {
             "event_key": "EasterWeekday5Friday",
-            "name": "Friday of the 5th Week of Easter",
+            "name": "Friday of the Fifth Week of Easter",
             "color": [
                 "white"
             ],
@@ -8077,7 +8077,7 @@
         },
         {
             "event_key": "EasterWeekday5Saturday",
-            "name": "Saturday of the 5th Week of Easter",
+            "name": "Saturday of the Fifth Week of Easter",
             "color": [
                 "white"
             ],
@@ -8206,7 +8206,7 @@
         },
         {
             "event_key": "EasterWeekday6Tuesday",
-            "name": "Tuesday of the 6th Week of Easter",
+            "name": "Tuesday of the Sixth Week of Easter",
             "color": [
                 "white"
             ],
@@ -8269,7 +8269,7 @@
         },
         {
             "event_key": "EasterWeekday6Wednesday",
-            "name": "Wednesday of the 6th Week of Easter",
+            "name": "Wednesday of the Sixth Week of Easter",
             "color": [
                 "white"
             ],
@@ -8368,7 +8368,7 @@
         },
         {
             "event_key": "EasterWeekday6Friday",
-            "name": "Friday of the 6th Week of Easter",
+            "name": "Friday of the Sixth Week of Easter",
             "color": [
                 "white"
             ],
@@ -8497,7 +8497,7 @@
         },
         {
             "event_key": "EasterWeekday7Monday",
-            "name": "Monday of the 7th Week of Easter",
+            "name": "Monday of the Seventh Week of Easter",
             "color": [
                 "white"
             ],
@@ -8591,7 +8591,7 @@
         },
         {
             "event_key": "EasterWeekday7Wednesday",
-            "name": "Wednesday of the 7th Week of Easter",
+            "name": "Wednesday of the Seventh Week of Easter",
             "color": [
                 "white"
             ],
@@ -8656,7 +8656,7 @@
         },
         {
             "event_key": "EasterWeekday7Friday",
-            "name": "Friday of the 7th Week of Easter",
+            "name": "Friday of the Seventh Week of Easter",
             "color": [
                 "white"
             ],
@@ -8719,7 +8719,7 @@
         },
         {
             "event_key": "EasterWeekday7Saturday",
-            "name": "Saturday of the 7th Week of Easter",
+            "name": "Saturday of the Seventh Week of Easter",
             "color": [
                 "white"
             ],
@@ -8848,7 +8848,7 @@
         },
         {
             "event_key": "OrdWeekday10Tuesday",
-            "name": "Tuesday of the 10th Week of Ordinary Time",
+            "name": "Tuesday of the Tenth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -8911,7 +8911,7 @@
         },
         {
             "event_key": "OrdWeekday10Thursday",
-            "name": "Thursday of the 10th Week of Ordinary Time",
+            "name": "Thursday of the Tenth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -8976,7 +8976,7 @@
         },
         {
             "event_key": "OrdWeekday10Saturday",
-            "name": "Saturday of the 10th Week of Ordinary Time",
+            "name": "Saturday of the Tenth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -9106,7 +9106,7 @@
         },
         {
             "event_key": "OrdWeekday11Monday",
-            "name": "Monday of the 11th Week of Ordinary Time",
+            "name": "Monday of the Eleventh Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -9137,7 +9137,7 @@
         },
         {
             "event_key": "OrdWeekday11Tuesday",
-            "name": "Tuesday of the 11th Week of Ordinary Time",
+            "name": "Tuesday of the Eleventh Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -9168,7 +9168,7 @@
         },
         {
             "event_key": "OrdWeekday11Wednesday",
-            "name": "Wednesday of the 11th Week of Ordinary Time",
+            "name": "Wednesday of the Eleventh Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -9266,7 +9266,7 @@
         },
         {
             "event_key": "OrdWeekday11Friday",
-            "name": "Friday of the 11th Week of Ordinary Time",
+            "name": "Friday of the Eleventh Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -9396,7 +9396,7 @@
         },
         {
             "event_key": "OrdWeekday12Monday",
-            "name": "Monday of the 12th Week of Ordinary Time",
+            "name": "Monday of the Twelfth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -9496,7 +9496,7 @@
         },
         {
             "event_key": "OrdWeekday12Wednesday",
-            "name": "Wednesday of the 12th Week of Ordinary Time",
+            "name": "Wednesday of the Twelfth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -9527,7 +9527,7 @@
         },
         {
             "event_key": "OrdWeekday12Thursday",
-            "name": "Thursday of the 12th Week of Ordinary Time",
+            "name": "Thursday of the Twelfth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -9625,7 +9625,7 @@
         },
         {
             "event_key": "OrdWeekday12Saturday",
-            "name": "Saturday of the 12th Week of Ordinary Time",
+            "name": "Saturday of the Twelfth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -9821,7 +9821,7 @@
         },
         {
             "event_key": "OrdWeekday13Monday",
-            "name": "Monday of the 13th Week of Ordinary Time",
+            "name": "Monday of the Thirteenth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -9884,7 +9884,7 @@
         },
         {
             "event_key": "OrdWeekday13Tuesday",
-            "name": "Tuesday of the 13th Week of Ordinary Time",
+            "name": "Tuesday of the Thirteenth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -9948,7 +9948,7 @@
         },
         {
             "event_key": "OrdWeekday13Wednesday",
-            "name": "Wednesday of the 13th Week of Ordinary Time",
+            "name": "Wednesday of the Thirteenth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -10011,7 +10011,7 @@
         },
         {
             "event_key": "OrdWeekday13Friday",
-            "name": "Friday of the 13th Week of Ordinary Time",
+            "name": "Friday of the Thirteenth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -10074,7 +10074,7 @@
         },
         {
             "event_key": "OrdWeekday13Saturday",
-            "name": "Saturday of the 13th Week of Ordinary Time",
+            "name": "Saturday of the Thirteenth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -10270,7 +10270,7 @@
         },
         {
             "event_key": "OrdWeekday14Monday",
-            "name": "Monday of the 14th Week of Ordinary Time",
+            "name": "Monday of the Fourteenth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -10301,7 +10301,7 @@
         },
         {
             "event_key": "OrdWeekday14Tuesday",
-            "name": "Tuesday of the 14th Week of Ordinary Time",
+            "name": "Tuesday of the Fourteenth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -10332,7 +10332,7 @@
         },
         {
             "event_key": "OrdWeekday14Wednesday",
-            "name": "Wednesday of the 14th Week of Ordinary Time",
+            "name": "Wednesday of the Fourteenth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -10395,7 +10395,7 @@
         },
         {
             "event_key": "OrdWeekday14Thursday",
-            "name": "Thursday of the 14th Week of Ordinary Time",
+            "name": "Thursday of the Fourteenth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -10458,7 +10458,7 @@
         },
         {
             "event_key": "OrdWeekday14Saturday",
-            "name": "Saturday of the 14th Week of Ordinary Time",
+            "name": "Saturday of the Fourteenth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -10653,7 +10653,7 @@
         },
         {
             "event_key": "OrdWeekday15Wednesday",
-            "name": "Wednesday of the 15th Week of Ordinary Time",
+            "name": "Wednesday of the Fifteenth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -10716,7 +10716,7 @@
         },
         {
             "event_key": "OrdWeekday15Thursday",
-            "name": "Thursday of the 15th Week of Ordinary Time",
+            "name": "Thursday of the Fifteenth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -10747,7 +10747,7 @@
         },
         {
             "event_key": "OrdWeekday15Friday",
-            "name": "Friday of the 15th Week of Ordinary Time",
+            "name": "Friday of the Fifteenth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -10810,7 +10810,7 @@
         },
         {
             "event_key": "OrdWeekday15Saturday",
-            "name": "Saturday of the 15th Week of Ordinary Time",
+            "name": "Saturday of the Fifteenth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -10940,7 +10940,7 @@
         },
         {
             "event_key": "OrdWeekday16Monday",
-            "name": "Monday of the 16th Week of Ordinary Time",
+            "name": "Monday of the Sixteenth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -11037,7 +11037,7 @@
         },
         {
             "event_key": "OrdWeekday16Wednesday",
-            "name": "Wednesday of the 16th Week of Ordinary Time",
+            "name": "Wednesday of the Sixteenth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -11101,7 +11101,7 @@
         },
         {
             "event_key": "OrdWeekday16Thursday",
-            "name": "Thursday of the 16th Week of Ordinary Time",
+            "name": "Thursday of the Sixteenth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -11296,7 +11296,7 @@
         },
         {
             "event_key": "OrdWeekday17Monday",
-            "name": "Monday of the 17th Week of Ordinary Time",
+            "name": "Monday of the Seventeenth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -11359,7 +11359,7 @@
         },
         {
             "event_key": "OrdWeekday17Wednesday",
-            "name": "Wednesday of the 17th Week of Ordinary Time",
+            "name": "Wednesday of the Seventeenth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -11488,7 +11488,7 @@
         },
         {
             "event_key": "OrdWeekday17Saturday",
-            "name": "Saturday of the 17th Week of Ordinary Time",
+            "name": "Saturday of the Seventeenth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -11715,7 +11715,7 @@
         },
         {
             "event_key": "OrdWeekday18Tuesday",
-            "name": "Tuesday of the 18th Week of Ordinary Time",
+            "name": "Tuesday of the Eighteenth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -11810,7 +11810,7 @@
         },
         {
             "event_key": "OrdWeekday18Thursday",
-            "name": "Thursday of the 18th Week of Ordinary Time",
+            "name": "Thursday of the Eighteenth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -11938,7 +11938,7 @@
         },
         {
             "event_key": "OrdWeekday18Saturday",
-            "name": "Saturday of the 18th Week of Ordinary Time",
+            "name": "Saturday of the Eighteenth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -12136,7 +12136,7 @@
         },
         {
             "event_key": "OrdWeekday19Tuesday",
-            "name": "Tuesday of the 19th Week of Ordinary Time",
+            "name": "Tuesday of the Nineteenth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -12199,7 +12199,7 @@
         },
         {
             "event_key": "OrdWeekday19Wednesday",
-            "name": "Wednesday of the 19th Week of Ordinary Time",
+            "name": "Wednesday of the Nineteenth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -12370,7 +12370,7 @@
         },
         {
             "event_key": "OrdWeekday19Saturday",
-            "name": "Saturday of the 19th Week of Ordinary Time",
+            "name": "Saturday of the Nineteenth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -12532,7 +12532,7 @@
         },
         {
             "event_key": "OrdWeekday20Monday",
-            "name": "Monday of the 20th Week of Ordinary Time",
+            "name": "Monday of the Twentieth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -12563,7 +12563,7 @@
         },
         {
             "event_key": "OrdWeekday20Tuesday",
-            "name": "Tuesday of the 20th Week of Ordinary Time",
+            "name": "Tuesday of the Twentieth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -12723,7 +12723,7 @@
         },
         {
             "event_key": "OrdWeekday20Saturday",
-            "name": "Saturday of the 20th Week of Ordinary Time",
+            "name": "Saturday of the Twentieth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -12885,7 +12885,7 @@
         },
         {
             "event_key": "OrdWeekday21Monday",
-            "name": "Monday of the 21st Week of Ordinary Time",
+            "name": "Monday of the Twenty-First Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -12981,7 +12981,7 @@
         },
         {
             "event_key": "OrdWeekday21Tuesday",
-            "name": "Tuesday of the 21st Week of Ordinary Time",
+            "name": "Tuesday of the Twenty-First Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -13108,7 +13108,7 @@
         },
         {
             "event_key": "OrdWeekday21Saturday",
-            "name": "Saturday of the 21st Week of Ordinary Time",
+            "name": "Saturday of the Twenty-First Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -13238,7 +13238,7 @@
         },
         {
             "event_key": "OrdWeekday22Monday",
-            "name": "Monday of the 22nd Week of Ordinary Time",
+            "name": "Monday of the Twenty-Second Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -13269,7 +13269,7 @@
         },
         {
             "event_key": "OrdWeekday22Tuesday",
-            "name": "Tuesday of the 22nd Week of Ordinary Time",
+            "name": "Tuesday of the Twenty-Second Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -13332,7 +13332,7 @@
         },
         {
             "event_key": "OrdWeekday22Thursday",
-            "name": "Thursday of the 22nd Week of Ordinary Time",
+            "name": "Thursday of the Twenty-Second Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -13363,7 +13363,7 @@
         },
         {
             "event_key": "OrdWeekday22Friday",
-            "name": "Friday of the 22nd Week of Ordinary Time",
+            "name": "Friday of the Twenty-Second Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -13427,7 +13427,7 @@
         },
         {
             "event_key": "OrdWeekday22Saturday",
-            "name": "Saturday of the 22nd Week of Ordinary Time",
+            "name": "Saturday of the Twenty-Second Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -13622,7 +13622,7 @@
         },
         {
             "event_key": "OrdWeekday23Wednesday",
-            "name": "Wednesday of the 23rd Week of Ordinary Time",
+            "name": "Wednesday of the Twenty-Third Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -13653,7 +13653,7 @@
         },
         {
             "event_key": "OrdWeekday23Thursday",
-            "name": "Thursday of the 23rd Week of Ordinary Time",
+            "name": "Thursday of the Twenty-Third Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -13684,7 +13684,7 @@
         },
         {
             "event_key": "OrdWeekday23Friday",
-            "name": "Friday of the 23rd Week of Ordinary Time",
+            "name": "Friday of the Twenty-Third Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -13915,7 +13915,7 @@
         },
         {
             "event_key": "OrdWeekday24Wednesday",
-            "name": "Wednesday of the 24th Week of Ordinary Time",
+            "name": "Wednesday of the Twenty-Fourth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -14012,7 +14012,7 @@
         },
         {
             "event_key": "OrdWeekday24Thursday",
-            "name": "Thursday of the 24th Week of Ordinary Time",
+            "name": "Thursday of the Twenty-Fourth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -14043,7 +14043,7 @@
         },
         {
             "event_key": "OrdWeekday24Friday",
-            "name": "Friday of the 24th Week of Ordinary Time",
+            "name": "Friday of the Twenty-Fourth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -14208,7 +14208,7 @@
         },
         {
             "event_key": "OrdWeekday25Monday",
-            "name": "Monday of the 25th Week of Ordinary Time",
+            "name": "Monday of the Twenty-Fifth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -14272,7 +14272,7 @@
         },
         {
             "event_key": "OrdWeekday25Wednesday",
-            "name": "Wednesday of the 25th Week of Ordinary Time",
+            "name": "Wednesday of the Twenty-Fifth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -14303,7 +14303,7 @@
         },
         {
             "event_key": "OrdWeekday25Thursday",
-            "name": "Thursday of the 25th Week of Ordinary Time",
+            "name": "Thursday of the Twenty-Fifth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -14334,7 +14334,7 @@
         },
         {
             "event_key": "OrdWeekday25Friday",
-            "name": "Friday of the 25th Week of Ordinary Time",
+            "name": "Friday of the Twenty-Fifth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -14624,7 +14624,7 @@
         },
         {
             "event_key": "OrdWeekday26Friday",
-            "name": "Friday of the 26th Week of Ordinary Time",
+            "name": "Friday of the Twenty-Sixth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -14754,7 +14754,7 @@
         },
         {
             "event_key": "OrdWeekday27Monday",
-            "name": "Monday of the 27th Week of Ordinary Time",
+            "name": "Monday of the Twenty-Seventh Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -14882,7 +14882,7 @@
         },
         {
             "event_key": "OrdWeekday27Wednesday",
-            "name": "Wednesday of the 27th Week of Ordinary Time",
+            "name": "Wednesday of the Twenty-Seventh Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -14913,7 +14913,7 @@
         },
         {
             "event_key": "OrdWeekday27Thursday",
-            "name": "Thursday of the 27th Week of Ordinary Time",
+            "name": "Thursday of the Twenty-Seventh Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -15009,7 +15009,7 @@
         },
         {
             "event_key": "OrdWeekday27Friday",
-            "name": "Friday of the 27th Week of Ordinary Time",
+            "name": "Friday of the Twenty-Seventh Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -15040,7 +15040,7 @@
         },
         {
             "event_key": "OrdWeekday27Saturday",
-            "name": "Saturday of the 27th Week of Ordinary Time",
+            "name": "Saturday of the Twenty-Seventh Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -15202,7 +15202,7 @@
         },
         {
             "event_key": "OrdWeekday28Monday",
-            "name": "Monday of the 28th Week of Ordinary Time",
+            "name": "Monday of the Twenty-Eighth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -15233,7 +15233,7 @@
         },
         {
             "event_key": "OrdWeekday28Tuesday",
-            "name": "Tuesday of the 28th Week of Ordinary Time",
+            "name": "Tuesday of the Twenty-Eighth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -15331,7 +15331,7 @@
         },
         {
             "event_key": "OrdWeekday28Thursday",
-            "name": "Thursday of the 28th Week of Ordinary Time",
+            "name": "Thursday of the Twenty-Eighth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -15560,7 +15560,7 @@
         },
         {
             "event_key": "OrdWeekday29Monday",
-            "name": "Monday of the 29th Week of Ordinary Time",
+            "name": "Monday of the Twenty-Ninth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -15623,7 +15623,7 @@
         },
         {
             "event_key": "OrdWeekday29Tuesday",
-            "name": "Tuesday of the 29th Week of Ordinary Time",
+            "name": "Tuesday of the Twenty-Ninth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -15654,7 +15654,7 @@
         },
         {
             "event_key": "OrdWeekday29Wednesday",
-            "name": "Wednesday of the 29th Week of Ordinary Time",
+            "name": "Wednesday of the Twenty-Ninth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -15717,7 +15717,7 @@
         },
         {
             "event_key": "OrdWeekday29Thursday",
-            "name": "Thursday of the 29th Week of Ordinary Time",
+            "name": "Thursday of the Twenty-Ninth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -15781,7 +15781,7 @@
         },
         {
             "event_key": "OrdWeekday29Friday",
-            "name": "Friday of the 29th Week of Ordinary Time",
+            "name": "Friday of the Twenty-Ninth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -15845,7 +15845,7 @@
         },
         {
             "event_key": "OrdWeekday29Saturday",
-            "name": "Saturday of the 29th Week of Ordinary Time",
+            "name": "Saturday of the Twenty-Ninth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -15975,7 +15975,7 @@
         },
         {
             "event_key": "OrdWeekday30Monday",
-            "name": "Monday of the 30th Week of Ordinary Time",
+            "name": "Monday of the Thirtieth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -16038,7 +16038,7 @@
         },
         {
             "event_key": "OrdWeekday30Wednesday",
-            "name": "Wednesday of the 30th Week of Ordinary Time",
+            "name": "Wednesday of the Thirtieth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -16069,7 +16069,7 @@
         },
         {
             "event_key": "OrdWeekday30Thursday",
-            "name": "Thursday of the 30th Week of Ordinary Time",
+            "name": "Thursday of the Thirtieth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -16100,7 +16100,7 @@
         },
         {
             "event_key": "OrdWeekday30Friday",
-            "name": "Friday of the 30th Week of Ordinary Time",
+            "name": "Friday of the Thirtieth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -16236,7 +16236,7 @@
         },
         {
             "event_key": "OrdWeekday31Monday",
-            "name": "Monday of the 31st Week of Ordinary Time",
+            "name": "Monday of the Thirty-First Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -16331,7 +16331,7 @@
         },
         {
             "event_key": "OrdWeekday31Wednesday",
-            "name": "Wednesday of the 31st Week of Ordinary Time",
+            "name": "Wednesday of the Thirty-First Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -16362,7 +16362,7 @@
         },
         {
             "event_key": "OrdWeekday31Thursday",
-            "name": "Thursday of the 31st Week of Ordinary Time",
+            "name": "Thursday of the Thirty-First Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -16393,7 +16393,7 @@
         },
         {
             "event_key": "OrdWeekday31Friday",
-            "name": "Friday of the 31st Week of Ordinary Time",
+            "name": "Friday of the Thirty-First Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -16424,7 +16424,7 @@
         },
         {
             "event_key": "OrdWeekday31Saturday",
-            "name": "Saturday of the 31st Week of Ordinary Time",
+            "name": "Saturday of the Thirty-First Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -16687,7 +16687,7 @@
         },
         {
             "event_key": "OrdWeekday32Friday",
-            "name": "Friday of the 32nd Week of Ordinary Time",
+            "name": "Friday of the Thirty-Second Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -16718,7 +16718,7 @@
         },
         {
             "event_key": "OrdWeekday32Saturday",
-            "name": "Saturday of the 32nd Week of Ordinary Time",
+            "name": "Saturday of the Thirty-Second Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -16913,7 +16913,7 @@
         },
         {
             "event_key": "OrdWeekday33Tuesday",
-            "name": "Tuesday of the 33rd Week of Ordinary Time",
+            "name": "Tuesday of the Thirty-Third Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -17008,7 +17008,7 @@
         },
         {
             "event_key": "OrdWeekday33Wednesday",
-            "name": "Wednesday of the 33rd Week of Ordinary Time",
+            "name": "Wednesday of the Thirty-Third Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -17039,7 +17039,7 @@
         },
         {
             "event_key": "OrdWeekday33Thursday",
-            "name": "Thursday of the 33rd Week of Ordinary Time",
+            "name": "Thursday of the Thirty-Third Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -17236,7 +17236,7 @@
         },
         {
             "event_key": "OrdWeekday34Tuesday",
-            "name": "Tuesday of the 34th Week of Ordinary Time",
+            "name": "Tuesday of the Thirty-Fourth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -17302,7 +17302,7 @@
         },
         {
             "event_key": "OrdWeekday34Wednesday",
-            "name": "Wednesday of the 34th Week of Ordinary Time",
+            "name": "Wednesday of the Thirty-Fourth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -17333,7 +17333,7 @@
         },
         {
             "event_key": "OrdWeekday34Thursday",
-            "name": "Thursday of the 34th Week of Ordinary Time",
+            "name": "Thursday of the Thirty-Fourth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -17395,7 +17395,7 @@
         },
         {
             "event_key": "OrdWeekday34Friday",
-            "name": "Friday of the 34th Week of Ordinary Time",
+            "name": "Friday of the Thirty-Fourth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -17426,7 +17426,7 @@
         },
         {
             "event_key": "OrdWeekday34Saturday",
-            "name": "Saturday of the 34th Week of Ordinary Time",
+            "name": "Saturday of the Thirty-Fourth Week in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -19093,10 +19093,10 @@
     },
     "messages": [
         "The Solemnity 'The Immaculate Conception of the Blessed Virgin Mary' falls on Second Sunday of Advent in the year 2024, the celebration has been transferred to the following Monday (December 9th) as per the <a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1990/notitiae-26-(1990)/Notitiae-284-285-1990.pdf\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>.",
-        "The <I>weekday</I> 'Tuesday of the 1st Week of Advent' is superseded by the Memorial 'Saint Francis Xavier, Priest' in the year 2024.",
-        "The <I>weekday</I> 'Saturday of the 1st Week of Advent' is superseded by the Memorial 'Saint Ambrose, Bishop and Doctor of the Church' in the year 2024.",
-        "The <I>weekday</I> 'Friday of the 2nd Week of Advent' is superseded by the Memorial 'Saint Lucy, Virgin and Martyr' in the year 2024.",
-        "The <I>weekday</I> 'Saturday of the 2nd Week of Advent' is superseded by the Memorial 'Saint John of the Cross, Priest and Doctor of the Church' in the year 2024.",
+        "The <I>weekday</I> 'Tuesday of the First Week of Advent' is superseded by the Memorial 'Saint Francis Xavier, Priest' in the year 2024.",
+        "The <I>weekday</I> 'Saturday of the First Week of Advent' is superseded by the Memorial 'Saint Ambrose, Bishop and Doctor of the Church' in the year 2024.",
+        "The <I>weekday</I> 'Friday of the Second Week of Advent' is superseded by the Memorial 'Saint Lucy, Virgin and Martyr' in the year 2024.",
+        "The <I>weekday</I> 'Saturday of the Second Week of Advent' is superseded by the Memorial 'Saint John of the Cross, Priest and Doctor of the Church' in the year 2024.",
         "The optional memorial 'Saint Peter Canisius, Priest and Doctor of the Church' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2024, rank reduced to Commemoration.",
         "The optional memorial 'Saint John of Kanty, Priest' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2024, rank reduced to Commemoration.",
         "The optional memorial 'Saint Thomas Becket, Bishop and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on December 29th, is suppressed by the Sunday 'The Holy Family of Jesus, Mary and Joseph' in the year 2024.",
@@ -19106,7 +19106,7 @@
         "The optional memorial 'Blessed Virgin Mary of Loreto' has been added on December 10th since the year 2019 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20191007_decreto-celebrazione-verginediloreto_en.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2024.",
         "Found Missals for region United States: US_2011.",
         "Found a sanctorale data file for 2011 Roman Missal issued by the USCCB",
-        "The weekday '<i>Thursday of the 2nd Week of Advent</i>' is superseded by the FEAST '<i>[ USA ] Our Lady of Guadalupe</i>' in the year 2024.",
+        "The weekday '<i>Thursday of the Second Week of Advent</i>' is superseded by the FEAST '<i>[ USA ] Our Lady of Guadalupe</i>' in the year 2024.",
         "boston_us: The FEAST '<i>Dedication of the Cathedral of the Holy Cross</i>', proper to the calendar of the Archdiocese of Boston (Massachusetts) and usually celebrated on <b>December 8th</b>, is suppressed by the <i>celebration with precedence over solemnities</i> <i>Second Sunday of Advent</i> in the year 2024.",
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the SOLEMNITY 'The Immaculate Conception of the Blessed Virgin Mary, Patronal feastday of the United States of America' coincides with the <i>celebration with precedence over solemnities</i> 'Second Sunday of Advent' in the year 2024. The last has precedence: it will keep Vespers II and the evening Mass, whereas 'The Immaculate Conception of the Blessed Virgin Mary, Patronal feastday of the United States of America' will have neither a Vigil Mass nor Vespers I. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #F33;color:#FFF;border-radius:6px;\">TO BE DECIDED BY THE ORDINARY</span> 'Second Sunday of Advent' and 'The Immaculate Conception of the Blessed Virgin Mary, Patronal feastday of the United States of America', the day after, are both of precept in the year 2024. No universal norm settles which Mass is celebrated on that evening: this calendar follows the general indications given above, and the local Ordinary indicates the practice to follow in the diocese at the beginning of the year, departing from them if pastoral reasons call for it. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-10-(1974)/Notitiae-093-094-1974.pdf\" target=\"_blank\">Notitiae 10 (1974) 222-223, n. 4</a>)",
@@ -19204,10 +19204,10 @@
         "The optional memorial '<i>Saint Elizabeth of Portugal</i>' is transferred from July 4th to July 5th as per the 2011 Roman Missal issued by the USCCB, to make room for '<i>Independence Day</i>': applicable to the year 2025.",
         "The Memorial '[ USA ] Day of Prayer for the Legal Protection of Unborn Children' has been added on January 22nd since the year 2011 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
         "The weekday '<i>Saturday - Christmas Weekday</i>' is superseded by the Memorial '<i>[ US ] Saint Elizabeth Ann Seton, Religious</i>' in the year 2025.",
-        "The weekday '<i>Wednesday of the 2nd Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ USA ] Day of Prayer for the Legal Protection of Unborn Children</i>' in the year 2025.",
-        "The weekday '<i>Monday of the 15th Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Blessed Kateri Tekakwitha, Virgin</i>' in the year 2025.",
-        "The weekday '<i>Tuesday of the 23rd Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Saint Peter Claver, Priest</i>' in the year 2025.",
-        "The weekday '<i>Thursday of the 32nd Week of Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Saint Frances Xavier Cabrini, Virgin</i>' in the year 2025.",
+        "The weekday '<i>Wednesday of the Second Week in Ordinary Time</i>' is superseded by the Memorial '<i>[ USA ] Day of Prayer for the Legal Protection of Unborn Children</i>' in the year 2025.",
+        "The weekday '<i>Monday of the Fifteenth Week in Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Blessed Kateri Tekakwitha, Virgin</i>' in the year 2025.",
+        "The weekday '<i>Tuesday of the Twenty-Third Week in Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Saint Peter Claver, Priest</i>' in the year 2025.",
+        "The weekday '<i>Thursday of the Thirty-Second Week in Ordinary Time</i>' is superseded by the Memorial '<i>[ US ] Saint Frances Xavier Cabrini, Virgin</i>' in the year 2025.",
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the <i>celebration with precedence over solemnities</i> 'The Epiphany of the Lord' coincides with the Sunday 'Second Sunday after the Nativity' in the year 2025. Vespers are Vespers I of 'The Epiphany of the Lord', which ranks higher, whereas the evening Mass is that of 'Second Sunday after the Nativity', the day of precept. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)"
     ]
 }
