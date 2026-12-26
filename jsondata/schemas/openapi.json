@@ -175,6 +175,9 @@
             "$ref": "#/components/parameters/CorpusChristiParam"
           },
           {
+            "$ref": "#/components/parameters/ChrismMassParam"
+          },
+          {
             "$ref": "#/components/parameters/EternalHighPriestParam"
           },
           {
@@ -349,6 +352,9 @@
             "$ref": "#/components/parameters/CorpusChristiParam"
           },
           {
+            "$ref": "#/components/parameters/ChrismMassParam"
+          },
+          {
             "$ref": "#/components/parameters/EternalHighPriestParam"
           },
           {
@@ -512,6 +518,9 @@
           },
           {
             "$ref": "#/components/parameters/CorpusChristiParam"
+          },
+          {
+            "$ref": "#/components/parameters/ChrismMassParam"
           },
           {
             "$ref": "#/components/parameters/EternalHighPriestParam"
@@ -700,6 +709,9 @@
           },
           {
             "$ref": "#/components/parameters/CorpusChristiParam"
+          },
+          {
+            "$ref": "#/components/parameters/ChrismMassParam"
           },
           {
             "$ref": "#/components/parameters/EternalHighPriestParam"
@@ -17910,6 +17922,16 @@
                   "SATURDAY_BEFORE"
                 ]
               },
+              "ChrismMass": {
+                "description": "the day of Holy Week on which the Chrism Mass (`HolyThursChrism`) is celebrated: Holy Thursday, as the Roman Missal places it, or, when it is hard for the clergy and people to gather with the bishop on that day, an earlier day of Holy Week. It is celebrated beside the weekday of Holy Week, which keeps its own Mass. A national calendar may set it for its dioceses, and a diocesan calendar may set its own. `HOLY_THURSDAY` when not given",
+                "type": "string",
+                "enum": [
+                  "HOLY_THURSDAY",
+                  "HOLY_WEDNESDAY",
+                  "HOLY_TUESDAY",
+                  "HOLY_MONDAY"
+                ]
+              },
               "Locale": {
                 "description": "IETF language codes comprehensive of region and optionally an ISO 15924 script code, following the BCP 47 standard as implemented in PHP intl",
                 "type": "string"
@@ -17977,6 +17999,7 @@
               "Assumption",
               "AllSaints",
               "ImpededSolemnityTransfer",
+              "ChrismMass",
               "Locale",
               "ReturnType",
               "YearType",
@@ -18815,6 +18838,15 @@
             "enum": [
               "THURSDAY",
               "SUNDAY"
+            ]
+          },
+          "chrism_mass": {
+            "type": "string",
+            "enum": [
+              "HOLY_THURSDAY",
+              "HOLY_WEDNESDAY",
+              "HOLY_TUESDAY",
+              "HOLY_MONDAY"
             ]
           },
           "eternal_high_priest": {
@@ -22795,6 +22827,20 @@
           "enum": [
             "THURSDAY",
             "SUNDAY"
+          ]
+        }
+      },
+      "ChrismMassParam": {
+        "in": "query",
+        "name": "chrism_mass",
+        "description": "The day of Holy Week on which the Chrism Mass is celebrated: on Holy Thursday, or on the Wednesday, Tuesday or Monday of Holy Week, beside the weekday of Holy Week, which keeps its own Mass",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "HOLY_THURSDAY",
+            "HOLY_WEDNESDAY",
+            "HOLY_TUESDAY",
+            "HOLY_MONDAY"
           ]
         }
       },

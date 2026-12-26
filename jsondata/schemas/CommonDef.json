@@ -656,6 +656,17 @@
                 "SATURDAY_BEFORE"
             ]
         },
+        "ChrismMass": {
+            "type": "string",
+            "title": "Chrism Mass",
+            "description": "the day of Holy Week on which the Chrism Mass (`HolyThursChrism`) is celebrated: Holy Thursday, as the Roman Missal places it, or, when it is hard for the clergy and people to gather with the bishop on that day, an earlier day of Holy Week. It is celebrated beside the weekday of Holy Week, which keeps its own Mass. A national calendar may set it for its dioceses, and a diocesan calendar may set its own. `HOLY_THURSDAY` when not given",
+            "enum": [
+                "HOLY_THURSDAY",
+                "HOLY_WEDNESDAY",
+                "HOLY_TUESDAY",
+                "HOLY_MONDAY"
+            ]
+        },
         "Ascension": {
             "type": "string",
             "title": "Ascension",
@@ -755,6 +766,9 @@
                     "impeded_solemnity_transfer": {
                         "$ref": "#/definitions/ImpededSolemnityTransfer"
                     },
+                    "chrism_mass": {
+                        "$ref": "#/definitions/ChrismMass"
+                    },
                     "eternal_high_priest": {
                         "$ref": "#/definitions/EternalHighPriest"
                     },
@@ -804,6 +818,9 @@
                     },
                     "all_saints": {
                         "$ref": "#/definitions/SundayTransfer"
+                    },
+                    "chrism_mass": {
+                        "$ref": "#/definitions/ChrismMass"
                     }
                 }
             }
@@ -831,6 +848,9 @@
                 },
                 "impeded_solemnity_transfer": {
                     "$ref": "#/definitions/ImpededSolemnityTransfer"
+                },
+                "chrism_mass": {
+                    "$ref": "#/definitions/ChrismMass"
                 },
                 "eternal_high_priest": {
                     "$ref": "#/definitions/EternalHighPriest"

@@ -7,6 +7,7 @@ namespace LiturgicalCalendar\Api\Models\Calendar\Temporale;
 use LiturgicalCalendar\Api\DateTime;
 use LiturgicalCalendar\Api\Utilities;
 use LiturgicalCalendar\Api\Enum\Ascension;
+use LiturgicalCalendar\Api\Enum\ChrismMass;
 use LiturgicalCalendar\Api\Enum\CorpusChristi;
 use LiturgicalCalendar\Api\Enum\Epiphany;
 use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEventCollection;
@@ -215,6 +216,9 @@ final class RomanTemporale implements TemporaleEngine
      * Calculates the dates for Weekdays of Holy Week from Monday to Thursday inclusive
      * and creates the corresponding LiturgicalEvents in the calendar
      *
+     * The Chrism Mass is on Holy Thursday, unless the calendar's `chrism_mass` setting moves it to an earlier day of
+     * Holy Week (#1263): it is then celebrated beside that day's weekday of Holy Week, which keeps its own entry.
+     *
      * @return void
      */
     private function calculateWeekdaysHolyWeek(TemporaleContext $ctx): void
@@ -227,8 +231,8 @@ final class RomanTemporale implements TemporaleEngine
             ->sub(new \DateInterval('P5D')));
         $ctx->createPropriumDeTemporeEvent('WedHolyWeek', Utilities::calcGregEaster($ctx->params->Year)
             ->sub(new \DateInterval('P4D')));
-        $ctx->createPropriumDeTemporeEvent('HolyThursChrism', Utilities::calcGregEaster($ctx->params->Year)
-            ->sub(new \DateInterval('P3D')));
+        $chrismMass = $ctx->params->ChrismMass ?? ChrismMass::HOLY_THURSDAY;
+        $ctx->createPropriumDeTemporeEvent('HolyThursChrism', $chrismMass->dateFor(Utilities::calcGregEaster($ctx->params->Year)));
     }
 
     /**
