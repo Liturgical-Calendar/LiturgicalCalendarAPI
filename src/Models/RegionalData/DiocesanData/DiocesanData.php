@@ -115,10 +115,11 @@ final class DiocesanData extends AbstractJsonSrcData
         // Every locale must name every event. LitCalTranslation.json allows an empty map, which an
         // event-free national calendar needs (#990), so the schema no longer catches this; and a
         // missing name is otherwise only found when the calendar is generated, by setNames().
-        // A makePatron row needs a name only when the diocese gives the celebration a title of its own.
+        // A makePatron row needs a name only when the diocese gives the celebration a title of its own, and a grade row
+        // needs none ({@see self::needsNoName()}).
         $eventKeys = [];
         foreach ($this->litcal as $litcalItem) {
-            if ($litcalItem->liturgical_event instanceof DiocesanLitCalItemMakePatron) {
+            if (self::needsNoName($litcalItem)) {
                 continue;
             }
             $eventKeys[] = $litcalItem->getEventKey();

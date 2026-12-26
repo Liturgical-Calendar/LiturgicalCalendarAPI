@@ -29,7 +29,8 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * - Charlottetown gains a row making St Lawrence (10 August, a Feast) a patron at the grade of a memorial, and grade
  *   rows lowering St Matthew back to a Feast and St Bartholomew
  *   (24 August, a Feast, on a Monday in 2026) to an optional memorial, and raising St John Eudes (19 August, an
- *   optional memorial, on a Wednesday in 2026) to a memorial;
+ *   optional memorial, on a Wednesday in 2026) to a memorial and the Immaculate Heart of Mary, a celebration of the
+ *   temporale, to a Feast;
  * - a group `ca-grade-test` has Charlottetown as its member.
  */
 #[CoversClass(CalendarHandler::class)]
@@ -107,6 +108,10 @@ final class CalendarHandlerPatronGradeTest extends AbstractHandlerTestCase
                     'reason'     => 'Test row.',
                     'decree'     => ['authority' => 'local_ordinary', 'protocol' => 'T-1/70']
                 ]
+            ],
+            [
+                'liturgical_event' => ['event_key' => 'ImmaculateHeart', 'grade' => LitGrade::FEAST->value],
+                'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 1970, 'reason' => 'Test row.']
             ]
         ]);
 
@@ -241,6 +246,7 @@ final class CalendarHandlerPatronGradeTest extends AbstractHandlerTestCase
 
         self::assertSame(LitGrade::FEAST->value, $calendar['events']['StLawrenceDeacon']['grade']);
         self::assertSame(LitGrade::FEAST->value, $calendar['events']['charlo_ca_StLawrenceDeacon']['grade'] ?? null);
+        self::assertCount(1, self::messagesWith($calendar['messages'], 'Lawrence', 'patronage does not lower'), implode("\n", $calendar['messages']));
     }
 
     public function testADiocesanGradeRowRaisesACelebrationAndCitesItsDecree(): void
@@ -336,5 +342,6 @@ final class CalendarHandlerPatronGradeTest extends AbstractHandlerTestCase
         self::assertSame(LitGrade::MEMORIAL->value, $grades['StJohnEudes'] ?? null);
         self::assertSame(LitGrade::MEMORIAL_OPT->value, $grades['StBartholomewAp'] ?? null);
         self::assertSame(LitGrade::FEAST->value, $grades['StLawrenceDeacon'] ?? null);
+        self::assertSame(LitGrade::FEAST->value, $grades['ImmaculateHeart'] ?? null, 'a grade row reaches a celebration of the temporale too');
     }
 }

@@ -7310,7 +7310,7 @@ final class CalendarHandler extends AbstractHandler
         $date = clone $named->date;
         $name = $patron->hasOwnName() ? $patron->name : $named->name;
         // A patronage never lowers a celebration (#1256): the patronal celebration has at least the grade of the one it names
-        $grade = $patron->grade->value >= $named->grade->value ? $patron->grade : $named->grade;
+        $grade = $this->patronGrade($patron->grade, $named, $name, $dioceseName);
         $this->addDiocesanCelebrationBeside($patron->event_key, $named, $name, $grade, $dioceseId, $dioceseName);
     }
 

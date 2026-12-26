@@ -802,7 +802,7 @@ final class EventsHandler extends AbstractHandler
                 }
                 if ($diocesanLitCalItem->liturgical_event instanceof DiocesanLitCalItemSetPropertyGrade) {
                     // A grade row changes the grade of the celebration in place, under its plain key, as /calendar does
-                    self::$liturgicalEvents->getEvent($key)?->applyGrade($diocesanLitCalItem->liturgical_event->grade);
+                    self::catalogEvent($key)?->applyGrade($diocesanLitCalItem->liturgical_event->grade);
                     continue;
                 }
                 if (
