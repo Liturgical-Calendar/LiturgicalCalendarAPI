@@ -7,10 +7,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-26 16:25+0000\n"
-"PO-Revision-Date: 2026-12-26 12:21+0000\n"
-"Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
+"PO-Revision-Date: 2026-12-26 17:41+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Polish <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/pl/>\n"
 "Language: pl\n"
@@ -1840,9 +1840,9 @@ msgid ""
 "calendar of the %3$s since the year %4$d, but could not be applied to the "
 "year %5$d because the celebration was not found."
 msgstr ""
-"Od roku %4$d nazwa obchodu '%1$s' w kalendarzu narodowym '%3$s' brzmi "
-"'%2$s', ale nie można było zastosować tej zmiany w roku %5$d, ponieważ nie "
-"znaleziono obchodu."
+"Stopień uroczystości \"%1$s\" został zmieniony na \"%2$s\" w kalendarzu %3$s "
+"od roku %4$d, ale nie można było zastosować tej zmiany w roku %5$d, ponieważ "
+"nie znaleziono tej uroczystości."
 
 #. translators:
 #.  1. Original liturgical grade
@@ -1876,8 +1876,8 @@ msgid ""
 "The grade of the %1$s '%2$s' has been changed to '%3$s' in the calendar of "
 "the %4$s since the year %5$d as per %7$s, applicable to the year %6$d."
 msgstr ""
-"Stopień obchodu '%2$s' (%1$s) został w kalendarzu narodowym '%4$s' zmieniony "
-"od roku %5$d na '%3$s' (%6$s); dotyczy to roku %7$d."
+"Stopień dla %1$s ' %2$s ' został zmieniony na ' %3$s ' w kalendarzu %4$s od "
+"roku %5$d zgodnie z %7$s, obowiązujący w roku %6$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Name of the diocese, 3: LiturgicalEvent date, 4: Coinciding liturgical event name, 5: Requested calendar year
 #: src/Handlers/CalendarHandler.php:7390
