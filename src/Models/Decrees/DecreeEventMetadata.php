@@ -6,6 +6,7 @@ use LiturgicalCalendar\Api\Enum\CalEventAction;
 use LiturgicalCalendar\Api\Enum\LitLocale;
 use LiturgicalCalendar\Api\Models\AbstractJsonRepresentation;
 use LiturgicalCalendar\Api\Models\RegionalData\UrlLangMap;
+use LiturgicalCalendar\Api\Models\SourceUrl;
 
 abstract class DecreeEventMetadata extends AbstractJsonRepresentation
 {
@@ -29,11 +30,7 @@ abstract class DecreeEventMetadata extends AbstractJsonRepresentation
             throw new \ValueError('$since_year parameter must represent a year from the 19th century or later');
         }
 
-        $url = filter_var($url, FILTER_SANITIZE_URL);
-        if (false === $url) {
-            throw new \ValueError('`url` must be a valid URL');
-        }
-        $url = htmlspecialchars($url, ENT_QUOTES);
+        $url = SourceUrl::sanitize($url);
 
         $this->since_year   = $since_year;
         $this->action       = $action;
@@ -65,10 +62,10 @@ abstract class DecreeEventMetadata extends AbstractJsonRepresentation
             $url = $override;
         } elseif (null !== $this->url_lang_map && str_contains($this->url, '%s')) {
             $vaticanLangCode = $this->url_lang_map->getBestLangFromMap(LitLocale::$PRIMARY_LANGUAGE);
-            $url             = sprintf($this->url, $vaticanLangCode);
+            $url             = SourceUrl::withLanguage($this->url, $vaticanLangCode);
         }
 
-        // Escape the final value (i.e. after any sprintf interpolation) at the point where it becomes markup.
+        // Escape the final value (i.e. after the language is put in) at the point where it becomes markup.
         // `double_encode: false` keeps this idempotent with the escaping already applied in the constructor.
         $url = htmlspecialchars($url, ENT_QUOTES, 'UTF-8', false);
 

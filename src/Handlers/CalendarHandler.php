@@ -5218,11 +5218,6 @@ final class CalendarHandler extends AbstractHandler
                 }
             }
 
-            // TODO: if we are only creating new liturgical events here,
-            // will $litEvent->metadata ever be an instance of LitCalItemMakePatronMetadata
-            // or of LitCalItemMoveEventMetadata?
-            // Perhaps we can test this by adding a custom string to mark that the $infoSource was actually elaborated here?
-            // If the custom string is never present, then we can remove this logic entirely.
             $infoSource = $this->newCelebrationInfoSource($litEvent);
 
             // The memorials of its day are settled once all the rows are applied (#1168), see settleTouchedDays()
@@ -5397,8 +5392,8 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
-     * The source a message names for a celebration a wider region or national row creates: the decree of a
-     * `makePatron` row, the Missal of a `moveEvent` row, or none known.
+     * The source a message names for a celebration a wider region or national row creates: the document or decree of a
+     * `createNew` row, the decree of a `makePatron` row, the Missal of a `moveEvent` row, or none known.
      *
      * @param LitCalItem $litEvent The row.
      * @return string
@@ -5406,7 +5401,12 @@ final class CalendarHandler extends AbstractHandler
     private function newCelebrationInfoSource(LitCalItem $litEvent): string
     {
         $infoSource = 'unknown #createNewRegionalOrNationalLiturgicalEvent';
-        if ($litEvent->metadata instanceof LitCalItemMakePatronMetadata) {
+        if ($litEvent->metadata instanceof LitCalItemCreateNewMetadata) {
+            $source = $litEvent->metadata->source($this->CalendarParams->Locale);
+            if ($source !== null) {
+                $infoSource = $source . ' #createNewRegionalOrNationalLiturgicalEvent';
+            }
+        } elseif ($litEvent->metadata instanceof LitCalItemMakePatronMetadata) {
             $infoSource = $litEvent->metadata->getUrl($this->CalendarParams->Locale) . ' #createNewRegionalOrNationalLiturgicalEvent';
         } elseif ($litEvent->metadata instanceof LitCalItemMoveEventMetadata) {
             $infoSource = $litEvent->metadata->citation() . ' #createNewRegionalOrNationalLiturgicalEvent';
