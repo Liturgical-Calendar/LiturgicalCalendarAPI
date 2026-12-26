@@ -23,6 +23,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Http\Message\ResponseInterface;
 use Swaggest\JsonSchema\Schema;
+use LiturgicalCalendar\Tests\Support\MessageTexts;
 
 /**
  * A group of dioceses (`/calendar/group/{group_id}`) is the national calendar, with each member diocese's celebrations
@@ -292,7 +293,7 @@ final class CalendarHandlerDiocesanGroupTest extends AbstractHandlerTestCase
             'body'       => $body,
             'events'     => $events,
             'days'       => $days,
-            'messages'   => array_values(array_filter($body['messages'], 'is_string')),
+            'messages'   => MessageTexts::of($body['messages']),
             'suppressed' => array_values(array_filter($body['metadata']['suppressed_events_keys'], 'is_string')),
             'settings'   => $body['settings']
         ];
@@ -762,12 +763,12 @@ final class CalendarHandlerDiocesanGroupTest extends AbstractHandlerTestCase
         self::assertNotContains('boston_us_Epiphany', $keys);
         // Boston is still served beside the others: its cathedral's dedication (here suppressed by a Sunday) is reported
         self::assertNotEmpty(array_filter(
-            $body['messages'],
+            MessageTexts::of($body['messages']),
             static fn (mixed $m): bool => is_string($m) && str_starts_with($m, 'boston_us: ') && str_contains($m, 'Holy Cross')
         ));
         self::assertContains('worces_us_DedicationoftheCathedralofStPaul', $keys);
         $failures = array_values(array_filter(
-            $body['messages'],
+            MessageTexts::of($body['messages']),
             static fn (mixed $m): bool => is_string($m) && str_starts_with($m, 'boston_us: ') && str_contains($m, 'could not be calculated')
         ));
         self::assertCount(1, $failures);

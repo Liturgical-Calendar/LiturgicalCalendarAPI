@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Tests\Handlers;
 
+use LiturgicalCalendar\Api\Models\Calendar\CalendarMessage;
 use LiturgicalCalendar\Api\Enum\DiocesanLayerMode;
 use LiturgicalCalendar\Api\Enum\LitGrade;
 use LiturgicalCalendar\Api\Enum\LitLocale;
@@ -248,8 +249,9 @@ final class CalendarHandlerAmbrosianDiocesanSetPropertyTest extends TestCase
 
         $messagesProp = ( new \ReflectionClass($handler) )->getProperty('Messages');
         $messagesProp->setAccessible(true);
-        /** @var string[] $messages */
-        $messages = $messagesProp->getValue($handler);
+        /** @var list<CalendarMessage> $calendarMessages */
+        $calendarMessages = $messagesProp->getValue($handler);
+        $messages         = array_map(static fn (CalendarMessage $m): string => $m->text, $calendarMessages);
 
         $matching = array_filter(
             $messages,
@@ -302,8 +304,9 @@ final class CalendarHandlerAmbrosianDiocesanSetPropertyTest extends TestCase
 
         $messagesProp = ( new \ReflectionClass($handler) )->getProperty('Messages');
         $messagesProp->setAccessible(true);
-        /** @var string[] $messages */
-        $messages = $messagesProp->getValue($handler);
+        /** @var list<CalendarMessage> $calendarMessages */
+        $calendarMessages = $messagesProp->getValue($handler);
+        $messages         = array_map(static fn (CalendarMessage $m): string => $m->text, $calendarMessages);
 
         $matching = array_filter(
             $messages,
@@ -315,6 +318,38 @@ final class CalendarHandlerAmbrosianDiocesanSetPropertyTest extends TestCase
             $matching,
             "A `setProperty:{$property}` row that changed nothing must record a message saying so; otherwise the data author cannot tell a redundant override from an applied one."
         );
+    }
+
+    /**
+     * The message that a row changed nothing is about one celebration, so it has that celebration's day: a liturgical
+     * year, built from two civil years, is cropped by it.
+     *
+     * @param string              $property     The `metadata->property` under test.
+     * @param array<string,mixed> $sameAsComune The value the comune event already has.
+     */
+    #[DataProvider('redundantOverrideProvider')]
+    public function testTheMessageThatARowChangedNothingHasTheCelebrationsDate(string $property, mixed $sameAsComune): void
+    {
+        [$cal, $handler] = $this->runOverlayWith([
+            [
+                'liturgical_event' => array_merge(['event_key' => 'StsProtaseGervase'], $sameAsComune),
+                'metadata'         => ['action' => 'setProperty', 'property' => $property, 'since_year' => 2024, 'form_rownum' => 1],
+            ],
+        ]);
+
+        $event = $cal->getLiturgicalEvent('StsProtaseGervase');
+        self::assertNotNull($event);
+
+        $messagesProp = ( new \ReflectionClass($handler) )->getProperty('Messages');
+        /** @var list<CalendarMessage> $calendarMessages */
+        $calendarMessages = $messagesProp->getValue($handler);
+        $matching         = array_values(array_filter(
+            $calendarMessages,
+            static fn (CalendarMessage $m): bool => str_contains($m->text, 'setProperty:' . $property)
+        ));
+
+        self::assertCount(1, $matching);
+        self::assertSame($event->date->format('Y-m-d'), $matching[0]->date?->format('Y-m-d'));
     }
 
     /**
@@ -440,8 +475,9 @@ final class CalendarHandlerAmbrosianDiocesanSetPropertyTest extends TestCase
 
         $messagesProp = ( new \ReflectionClass($handler) )->getProperty('Messages');
         $messagesProp->setAccessible(true);
-        /** @var string[] $messages */
-        $messages = $messagesProp->getValue($handler);
+        /** @var list<CalendarMessage> $calendarMessages */
+        $calendarMessages = $messagesProp->getValue($handler);
+        $messages         = array_map(static fn (CalendarMessage $m): string => $m->text, $calendarMessages);
 
         $matching = array_filter(
             $messages,

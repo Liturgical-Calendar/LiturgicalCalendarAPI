@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Tests\Handlers;
 
+use LiturgicalCalendar\Api\Models\Calendar\CalendarMessage;
 use LiturgicalCalendar\Api\Enum\JsonData;
 use LiturgicalCalendar\Api\Enum\LitGrade;
 use LiturgicalCalendar\Api\Enum\LitLocale;
@@ -65,7 +66,7 @@ final class CalendarHandlerAmbrosianSanctoraleLoadTest extends AbstractHandlerTe
      * `AmbrosianTemporaleHarnessTrait::buildContext()` does it for the `Models/Calendar/Temporale`
      * suite).
      *
-     * @param array<string> $messages
+     * @param list<CalendarMessage> $messages
      */
     private function buildTemporaleContext(int $year, array &$messages): TemporaleContext
     {
@@ -192,8 +193,9 @@ final class CalendarHandlerAmbrosianSanctoraleLoadTest extends AbstractHandlerTe
 
         $messagesProp = $handlerRef->getProperty('Messages');
         $messagesProp->setAccessible(true);
-        /** @var array<int,string> $resultMessages */
-        $resultMessages = $messagesProp->getValue($handler);
+        /** @var list<CalendarMessage> $calendarMessages */
+        $calendarMessages = $messagesProp->getValue($handler);
+        $resultMessages   = array_map(static fn (CalendarMessage $m): string => $m->text, $calendarMessages);
 
         return [$cal, $resultMessages];
     }
@@ -275,8 +277,9 @@ final class CalendarHandlerAmbrosianSanctoraleLoadTest extends AbstractHandlerTe
 
         $messagesProp = $handlerRef->getProperty('Messages');
         $messagesProp->setAccessible(true);
-        /** @var array<int,string> $resultMessages */
-        $resultMessages = $messagesProp->getValue($handler);
+        /** @var list<CalendarMessage> $calendarMessages */
+        $calendarMessages = $messagesProp->getValue($handler);
+        $resultMessages   = array_map(static fn (CalendarMessage $m): string => $m->text, $calendarMessages);
 
         $joined = implode("\n", $resultMessages);
         self::assertStringContainsString('Christmas', $joined);

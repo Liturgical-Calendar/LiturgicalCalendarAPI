@@ -6,10 +6,12 @@ namespace LiturgicalCalendar\Tests\Handlers;
 
 use LiturgicalCalendar\Api\Enum\JsonData;
 use LiturgicalCalendar\Api\Enum\LitGrade;
+use LiturgicalCalendar\Api\Enum\MessageKind;
 use LiturgicalCalendar\Api\Handlers\CalendarHandler;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
 use LiturgicalCalendar\Api\Http\Logs\LoggerFactory;
 use LiturgicalCalendar\Api\Router;
+use LiturgicalCalendar\Tests\Support\MessageTexts;
 use LiturgicalCalendar\Tests\Support\ShadowProjectRootTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -419,7 +421,7 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         parent::tearDown();
     }
 
-    /** @return array{days:array<string,list<string>>,events:array<string,array<string,mixed>>,messages:list<string>,suppressed:list<string>} */
+    /** @return array{days:array<string,list<string>>,events:array<string,array<string,mixed>>,messages:list<string>,suppressed:list<string>,raw:array<mixed>} */
     private function calendar(string $nation, int $year, string $query = ''): array
     {
         $handler = new CalendarHandler(['nation', $nation, (string) $year]);
@@ -441,13 +443,13 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
             $days[substr($event['date'], 0, 10)][] = $event['event_key'];
         }
         /** @var list<string> $messages */
-        $messages = array_values(array_filter($body['messages'], 'is_string'));
+        $messages = MessageTexts::of($body['messages']);
         $metadata = $body['metadata'] ?? null;
         self::assertIsArray($metadata);
         self::assertIsArray($metadata['suppressed_events_keys'] ?? null);
         /** @var list<string> $suppressed */
         $suppressed = array_values(array_filter($metadata['suppressed_events_keys'], 'is_string'));
-        return ['days' => $days, 'events' => $events, 'messages' => $messages, 'suppressed' => $suppressed];
+        return ['days' => $days, 'events' => $events, 'messages' => $messages, 'suppressed' => $suppressed, 'raw' => $body['messages']];
     }
 
     /**
@@ -529,6 +531,33 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         );
         self::assertCount(1, $messages, implode(' | ', $messages));
         self::assertContains('TestFeastMoved', $this->calendar('NL', 2041)['days']['2041-07-16'] ?? []);
+    }
+
+    /**
+     * #1303: taking back what a postponed row said removes only its own messages: the messages of 16 July 2041 are
+     * those of the rows applied, once each and in order, each with its kind.
+     */
+    public function testARolledBackRowLeavesTheOtherMessagesIntact(): void
+    {
+        $ofTheDay = array_values(array_filter(
+            $this->calendar('NL', 2041)['raw'],
+            static fn (mixed $m): bool => is_array($m) && '2041-07-16T00:00:00+00:00' === ( $m['date'] ?? null )
+        ));
+        self::assertSame(
+            [
+                MessageKind::GRADE_CHANGED->value,
+                MessageKind::MOVED->value,
+                MessageKind::ADDED->value,
+                MessageKind::SUPPRESSED->value,
+                MessageKind::SUPPRESSED->value,
+                MessageKind::SUPPRESSED->value
+            ],
+            array_column($ofTheDay, 'kind'),
+            implode(' | ', array_column($ofTheDay, 'text'))
+        );
+        self::assertStringContainsString('Testhoogfeest C', MessageTexts::of($ofTheDay)[0]);
+        self::assertStringContainsString('TestFeastMoved', MessageTexts::of($ofTheDay)[1]);
+        self::assertStringContainsString('Verplaatst testfeest', MessageTexts::of($ofTheDay)[2]);
     }
 
     /** #1202: a refused row that no later row unblocks is refused at once, so a later row on its celebration stands. */
@@ -981,6 +1010,8 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         self::assertSame([], array_values($added));
         self::assertArrayNotHasKey('Brandsma', $calendar['events']);
         self::assertSomeMessageContains($calendar['messages'], 'Brandsma', 'is niet toegevoegd aan de kalender op 8 juli');
+        // A row that cannot be applied this year is not applied (#1303)
+        self::assertSame(MessageKind::NOT_APPLIED->value, MessageTexts::kindOf($calendar['raw'], 'Brandsma', 'is niet toegevoegd aan de kalender op 8 juli'));
         self::assertSomeMessageContains($calendar['messages'], 'Brandsma', '27 juli', '8 juli');
     }
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Tests\Models\Calendar\Precedence;
 
+use LiturgicalCalendar\Api\Models\Calendar\CalendarMessage;
 use LiturgicalCalendar\Api\Enum\LitGrade;
 use LiturgicalCalendar\Api\Enum\LitSeason;
 use LiturgicalCalendar\Api\Enum\LitLocale;
@@ -60,7 +61,7 @@ final class AmbrosianPrecedenceResolverTest extends TestCase
      * mirroring how CalendarHandler wires a PrecedenceContext and how
      * AmbrosianTemporaleHarnessTrait wires a TemporaleContext.
      *
-     * @param array<string> $messages
+     * @param list<CalendarMessage> $messages
      */
     private function buildContext(int $year, array &$messages): PrecedenceContext
     {
@@ -131,8 +132,8 @@ final class AmbrosianPrecedenceResolverTest extends TestCase
 
         // ...and a message explains the suppression.
         self::assertCount(1, $messages);
-        self::assertStringContainsString('SomeSaintMemorial', $messages[0]);
-        self::assertStringContainsString('SomeSaintSolemnity', $messages[0]);
+        self::assertStringContainsString('SomeSaintMemorial', $messages[0]->text);
+        self::assertStringContainsString('SomeSaintSolemnity', $messages[0]->text);
     }
 
     public function testUncontestedDateIsLeftUntouched(): void
@@ -199,8 +200,8 @@ final class AmbrosianPrecedenceResolverTest extends TestCase
         self::assertSame('2025-11-17', $moved->date->format('Y-m-d'));
 
         self::assertCount(1, $messages);
-        self::assertStringContainsString('SomeSaintSolemnity', $messages[0]);
-        self::assertStringContainsString('17 novembre', $messages[0]);
+        self::assertStringContainsString('SomeSaintSolemnity', $messages[0]->text);
+        self::assertStringContainsString('17 novembre', $messages[0]->text);
     }
 
     /**
@@ -257,8 +258,8 @@ final class AmbrosianPrecedenceResolverTest extends TestCase
         self::assertSame('2025-11-17', $mondayStillThere->date->format('Y-m-d'));
 
         self::assertCount(1, $messages);
-        self::assertStringContainsString('SomeSaintSolemnity', $messages[0]);
-        self::assertStringContainsString('15 novembre', $messages[0]);
+        self::assertStringContainsString('SomeSaintSolemnity', $messages[0]->text);
+        self::assertStringContainsString('15 novembre', $messages[0]->text);
     }
 
     /**
@@ -298,8 +299,8 @@ final class AmbrosianPrecedenceResolverTest extends TestCase
         self::assertSame('2025-03-10', $moved->date->format('Y-m-d'));
 
         self::assertCount(1, $messages);
-        self::assertStringContainsString('SomeLordSolemnity', $messages[0]);
-        self::assertStringContainsString('10 marzo', $messages[0]);
+        self::assertStringContainsString('SomeLordSolemnity', $messages[0]->text);
+        self::assertStringContainsString('10 marzo', $messages[0]->text);
     }
 
     /**
@@ -344,8 +345,8 @@ final class AmbrosianPrecedenceResolverTest extends TestCase
         self::assertSame('2025-03-09', $suppressed->date->format('Y-m-d'));
 
         self::assertCount(1, $messages);
-        self::assertStringContainsString('SomeLordFeast', $messages[0]);
-        self::assertStringContainsString('omitted', $messages[0]);
+        self::assertStringContainsString('SomeLordFeast', $messages[0]->text);
+        self::assertStringContainsString('omitted', $messages[0]->text);
     }
 
     /**
@@ -441,9 +442,9 @@ final class AmbrosianPrecedenceResolverTest extends TestCase
         self::assertSame('2025-03-12', $solemnityAfter->date->format('Y-m-d'));
 
         self::assertCount(1, $messages);
-        self::assertStringContainsString('LentFerieDay', $messages[0]);
-        self::assertStringContainsString('SomeSaintSolemnity', $messages[0]);
-        self::assertStringContainsString('12 marzo', $messages[0]);
+        self::assertStringContainsString('LentFerieDay', $messages[0]->text);
+        self::assertStringContainsString('SomeSaintSolemnity', $messages[0]->text);
+        self::assertStringContainsString('12 marzo', $messages[0]->text);
     }
 
     /**
@@ -502,8 +503,8 @@ final class AmbrosianPrecedenceResolverTest extends TestCase
         self::assertNull($ctx->cal->getLiturgicalEvent('LentFerieDay'));
 
         self::assertCount(1, $messages);
-        self::assertStringContainsString('LentFerieDay', $messages[0]);
-        self::assertStringContainsString('suppressed', $messages[0]);
+        self::assertStringContainsString('LentFerieDay', $messages[0]->text);
+        self::assertStringContainsString('suppressed', $messages[0]->text);
     }
 
     /**
@@ -595,8 +596,8 @@ final class AmbrosianPrecedenceResolverTest extends TestCase
         self::assertSame('2025-04-28', $moved->date->format('Y-m-d'));
 
         self::assertCount(1, $messages);
-        self::assertStringContainsString('Annunciation', $messages[0]);
-        self::assertStringContainsString('28 aprile', $messages[0]);
+        self::assertStringContainsString('Annunciation', $messages[0]->text);
+        self::assertStringContainsString('28 aprile', $messages[0]->text);
     }
 
     /**
@@ -635,8 +636,8 @@ final class AmbrosianPrecedenceResolverTest extends TestCase
         self::assertSame('2025-04-29', $moved->date->format('Y-m-d'));
 
         self::assertCount(1, $messages);
-        self::assertStringContainsString('StJoseph', $messages[0]);
-        self::assertStringContainsString('29 aprile', $messages[0]);
+        self::assertStringContainsString('StJoseph', $messages[0]->text);
+        self::assertStringContainsString('29 aprile', $messages[0]->text);
     }
 
     /**
@@ -711,8 +712,8 @@ final class AmbrosianPrecedenceResolverTest extends TestCase
         self::assertNotNull($ctx->cal->getLiturgicalEvent('Occupant2'));
 
         self::assertCount(1, $messages);
-        self::assertStringContainsString('SomeOtherSaintSolemnity', $messages[0]);
-        self::assertStringContainsString('23 luglio', $messages[0]);
+        self::assertStringContainsString('SomeOtherSaintSolemnity', $messages[0]->text);
+        self::assertStringContainsString('23 luglio', $messages[0]->text);
     }
 
     /**
@@ -805,9 +806,9 @@ final class AmbrosianPrecedenceResolverTest extends TestCase
         // Two distinct outcomes -> two messages: the n.56 transfer (pass 1)
         // and the pass-2 suppression of the displaced resident.
         self::assertCount(2, $messages);
-        self::assertStringContainsString('ImpededSolemnity', $messages[0]);
-        self::assertStringContainsString('21 luglio', $messages[0]);
-        self::assertStringContainsString('MondayResident', $messages[1]);
-        self::assertStringContainsString('ImpededSolemnity', $messages[1]);
+        self::assertStringContainsString('ImpededSolemnity', $messages[0]->text);
+        self::assertStringContainsString('21 luglio', $messages[0]->text);
+        self::assertStringContainsString('MondayResident', $messages[1]->text);
+        self::assertStringContainsString('ImpededSolemnity', $messages[1]->text);
     }
 }

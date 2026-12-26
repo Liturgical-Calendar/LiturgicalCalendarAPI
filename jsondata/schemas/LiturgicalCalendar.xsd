@@ -416,11 +416,19 @@
             <xs:sequence>
               <xs:element name="Message" minOccurs="0" maxOccurs="unbounded">
                 <xs:complexType>
-                  <xs:simpleContent>
-                    <xs:extension base="xs:string">
-                      <xs:attribute type="xs:short" name="idx" use="required" />
-                    </xs:extension>
-                  </xs:simpleContent>
+                  <xs:sequence>
+                    <xs:element name="Text" type="xs:string" />
+                    <xs:element name="EventKeys">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="Key" type="cl:KeyType" minOccurs="0" maxOccurs="unbounded" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:attribute type="xs:short" name="idx" use="required" />
+                  <xs:attribute type="cl:MessageKindEnumType" name="kind" use="required" />
+                  <xs:attribute type="xs:dateTime" name="date" use="optional" />
                 </xs:complexType>
               </xs:element>
             </xs:sequence>
@@ -446,6 +454,25 @@
       <xs:enumeration value="rose" />
       <xs:enumeration value="morello" />
       <xs:enumeration value="black" />
+    </xs:restriction>
+  </xs:simpleType>
+  <!--
+    What a message of the calendar is about, mirroring the `kind` enumeration of
+    LitCal.json#/definitions/CalendarMessage and the MessageKind PHP enum.
+  -->
+  <xs:simpleType name="MessageKindEnumType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="added" />
+      <xs:enumeration value="moved" />
+      <xs:enumeration value="suppressed" />
+      <xs:enumeration value="reinstated" />
+      <xs:enumeration value="coinciding" />
+      <xs:enumeration value="grade_changed" />
+      <xs:enumeration value="renamed" />
+      <xs:enumeration value="not_applied" />
+      <xs:enumeration value="settings" />
+      <xs:enumeration value="data_issue" />
+      <xs:enumeration value="info" />
     </xs:restriction>
   </xs:simpleType>
   <xs:complexType name="LitCalEventType">

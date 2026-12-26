@@ -9,6 +9,7 @@ use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
 use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEventCollection;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use LiturgicalCalendar\Tests\Support\MessageTexts;
 
 /**
  * The evening of a day that is itself a celebration, before a Sunday or a Solemnity: which day has the evening Mass,
@@ -82,7 +83,7 @@ final class CalendarVigilPrecedenceTest extends AbstractHandlerTestCase
             $events[$event['event_key']] = $event;
         }
         self::assertIsArray($body['messages']);
-        self::$messages[$path]         = array_values(array_filter($body['messages'], 'is_string'));
+        self::$messages[$path]         = MessageTexts::of($body['messages']);
         return self::$calendars[$path] = $events;
     }
 

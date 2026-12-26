@@ -313,6 +313,14 @@ final class GoldenMaster
             'rite'       => Rite::AMBROSIAN,
         ],
         [
+            'label'      => 'ambrosian-2025-litur',
+            'method'     => 'GET',
+            'uri'        => '/calendar/ambrosian/2025?year_type=LITURGICAL',
+            'headers'    => ['Accept' => 'application/json'],
+            'pathParams' => ['2025'],
+            'rite'       => Rite::AMBROSIAN,
+        ],
+        [
             'label'      => 'diocese-milano-ambrosian-2025',
             'method'     => 'GET',
             'uri'        => '/calendar/ambrosian/diocese/milano_it/2025',

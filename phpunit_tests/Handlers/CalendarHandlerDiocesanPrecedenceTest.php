@@ -12,6 +12,7 @@ use LiturgicalCalendar\Api\Http\Logs\LoggerFactory;
 use LiturgicalCalendar\Api\Router;
 use LiturgicalCalendar\Tests\Support\ShadowProjectRootTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
+use LiturgicalCalendar\Tests\Support\MessageTexts;
 
 /**
  * A diocese requested on its own (`/calendar/diocese/{id}`) follows the Table of Liturgical Days: its rows are created
@@ -171,7 +172,7 @@ final class CalendarHandlerDiocesanPrecedenceTest extends AbstractHandlerTestCas
             $days[substr($event['date'], 0, 10)][] = $event['event_key'];
         }
         /** @var list<string> $messages */
-        $messages = array_values(array_filter($body['messages'], 'is_string'));
+        $messages = MessageTexts::of($body['messages']);
         $metadata = $body['metadata'] ?? null;
         self::assertIsArray($metadata);
         self::assertIsArray($metadata['suppressed_events_keys'] ?? null);
