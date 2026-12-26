@@ -35,7 +35,7 @@ final class LatinTemporaleNamesTest extends TestCase
             'Advent3'         => 'Dominica III Adventus',
             'Advent4'         => 'Dominica IV Adventus',
             'Christmas'       => 'In Nativitate Domini',
-            'HolyFamily'      => 'S. Familiæ Iesu, Mariæ et Ioseph',
+            'HolyFamily'      => 'Sanctæ Familiæ Iesu, Mariæ et Ioseph',
             'MaryMotherOfGod' => 'Sollemnitas Sanctæ Dei Genetricis Mariæ',
             'Christmas2'      => 'Dominica II post Nativitatem',
             'Epiphany'        => 'In Epiphania Domini',
