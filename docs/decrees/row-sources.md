@@ -9,8 +9,8 @@ A decree is cited only where a register entry states the grant itself; a bare co
 which does not itemise its celebrations, is listed in the Decree column as a lead but not cited. Paths are relative to
 the Roman calendars folder (the Ambrosian rows say `ambrosian:`), and `until_year` is exclusive.
 
-58 rows: 14 national grade rows, 4 Ambrosian diocesan grade rows, and 9 national, 24 diocesan and 7 wider-region `makePatron` rows. 12 cite a decree.
-27 reasons end "(source not yet traced)".
+60 rows: 15 national grade rows, 4 Ambrosian diocesan grade rows, and 10 national, 24 diocesan and 7 wider-region `makePatron` rows. 12 cite a decree.
+29 reasons end "(source not yet traced)".
 
 | File                                                       | Row (event_key)             | Action            | Years      | Reason source                                                      | Decree                                                                                          |
 |------------------------------------------------------------|-----------------------------|-------------------|------------|--------------------------------------------------------------------|-------------------------------------------------------------------------------------------------|
@@ -61,6 +61,8 @@ the Roman calendars folder (the Ambrosian rows say `ambrosian:`), and `until_yea
 | `nations/PL/PL.json`                                       | `StJohnPaulII`              | setProperty grade | since 2014 | register N2011-300-11-L; decrees.json StJohnPaulII_Create          | `N2011-300-11-L` (Prot. 300/11/L, 2011-04-11)                                                   |
 | `nations/US/US.json`                                       | `ImmaculateConception`      | makePatron        | since 1970 | i18n en_US                                                         | none (N1971-2153-71 confirms the US calendar, not itemised)                                     |
 | `nations/US/US.json`                                       | `StsJeanBrebeuf`            | setProperty grade | since 1970 | none found                                                         | none (N1971-2153-71 confirms the US calendar, not itemised)                                     |
+| `nations/ZA/ZA.json`                                       | `Assumption`                | makePatron        | since 1970 | i18n en_ZA; row url                                                | none in the register for Southern Africa                                                        |
+| `nations/ZA/ZA.json`                                       | `BlBenedictDaswa`           | setProperty grade | since 2017 | none found                                                         | none (N2015-681-15 grants the optional memorial of 2016 only)                                   |
 | `wider_regions/americas/americas.json`                     | `OurLadyOfGuadalupe`        | makePatron        | since 1999 | register N1999-803-99-L; i18n (es, fr, pt, en_CA)                  | `N1999-803-99-L` (Prot. 803/99/L, 1999-03-25)                                                   |
 | `wider_regions/asia/asia.json`                             | `StFrancisXavier`           | makePatron        | since 1970 | row url only (not read)                                            | none in the register for Asia                                                                   |
 | `wider_regions/europe/europe.json`                         | `StBenedict`                | makePatron        | since 1964 | register N1965-006-p15-1, N1980-163-p56-1; row url                 | none (papal letter; N1965-006-p15-1 grants a votive Mass, N1980-163-p56-1 is an editorial note) |

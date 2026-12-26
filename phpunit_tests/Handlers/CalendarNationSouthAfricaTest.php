@@ -236,6 +236,23 @@ final class CalendarNationSouthAfricaTest extends AbstractHandlerTestCase
         self::assertSame('Blessed Benedict Daswa, Martyr', $events['BlBenedictDaswa']['name'] ?? null);
     }
 
+    public function testTheMessageOfStPiusVCitesTheConference(): void
+    {
+        $handler = new CalendarHandler(['nation', 'ZA', '2027']);
+        $handler->setAllowedReturnTypes([ReturnTypeParam::JSON]);
+        $decoded = $this->decodeJsonBody($handler->handle(
+            $this->requestFor('GET', '/calendar/nation/ZA/2027', ['Accept' => 'application/json'])
+        ));
+        self::assertIsArray($decoded['messages'] ?? null);
+
+        $messages = array_values(array_filter(
+            $decoded['messages'],
+            static fn (mixed $message): bool => is_string($message) && str_contains($message, 'Pius V') && str_contains($message, 'to make room for')
+        ));
+        self::assertCount(1, $messages);
+        self::assertStringContainsString("as per a decree of the Bishops' Conference, to make room for '<i>Our Lady, Mother of Africa</i>'", $messages[0]);
+    }
+
     /**
      * The holy days of obligation that are not on a Sunday, by liturgical year: Christmas is the one of the civil year before.
      *

@@ -40,21 +40,23 @@
             "metadata": {
                 "action": "createNew",
                 "since_year": 2016,
-                "until_year": 2017
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "681/15",
+                    "date": "2015-12-03"
+                }
             }
         },
         {
             "liturgical_event": {
                 "event_key": "BlBenedictDaswa",
-                "color": [ "red" ],
-                "grade": 3,
-                "day": 1,
-                "month": 2,
-                "common": [ "Martyrs:For One Martyr" ]
+                "grade": 3
             },
             "metadata": {
-                "action": "createNew",
-                "since_year": 2017
+                "action": "setProperty",
+                "property": "grade",
+                "since_year": 2017,
+                "reason": "Kept as a memorial in the Conference's proper calendar, above the optional memorial granted in 2015 (source not yet traced)."
             }
         },
         {
@@ -122,8 +124,11 @@
             "metadata": {
                 "action": "moveEvent",
                 "since_year": 1970,
-                "missal": "EDITIO_TYPICA_2008",
-                "reason": "make way for Our Lady, Mother of Africa on April 30"
+                "reason": "Our Lady, Mother of Africa",
+                "decree": {
+                    "authority": "bishops_conference",
+                    "url": "https://github.com/jddcef/LiturgicalCalendarAPI/blob/f92bcd03f129345f98ca248907d24f47bb022f7e/p029-proper-calendar-jan-aug.png"
+                }
             }
         },
         {
@@ -249,6 +254,7 @@
             "metadata": {
                 "action": "makePatron",
                 "since_year": 1970,
+                "reason": "Patroness of Southern Africa, kept as a solemnity in the Conference's proper calendar (source not yet traced).",
                 "url": "https://fides.org/en/news/9607-VATICAN_The_Month_of_Mary_Marian_Shrines_in_Africa_1_South_Africa_Mary_Queen_assumed_into_Heaven_patroness_of_South_Africa"
             }
         },
