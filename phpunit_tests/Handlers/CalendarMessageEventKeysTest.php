@@ -68,7 +68,8 @@ final class CalendarMessageEventKeysTest extends AbstractHandlerTestCase
      *
      * Ambrosian (`AmbrosianTemporale`): Advent ferie as `AdventWeekday{mmdd}`, from the Monday after Advent I (13-19
      * November) to 24 December; Christmas ferie as `ChristmasWeekday{mmdd}`, 26-31 December and 2 January up to the
-     * Baptism of the Lord (13 January at the latest); the numbered Sundays (`synthesizeSunday()`) and their weeks,
+     * day before the Baptism of the Lord, so 12 January at the latest (the Baptism is the Sunday after 6 January, and
+     * on 13 January, when it falls then, that day is the Baptism itself, not a feria); the numbered Sundays (`synthesizeSunday()`) and their weeks,
      * after Epiphany (Sundays 2-9, weeks 2-10), after Pentecost (Sundays 1-16, weeks 1-17), after the Martyrdom (1-7)
      * and after the Dedication (Sundays 1-3, weeks 1-4); the Lenten weeks 1-6 (the sixth is the Settimana autentica);
      * and the Easter weeks 2-7.

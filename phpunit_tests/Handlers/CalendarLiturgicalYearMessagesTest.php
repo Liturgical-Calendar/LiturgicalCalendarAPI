@@ -213,4 +213,59 @@ final class CalendarLiturgicalYearMessagesTest extends AbstractHandlerTestCase
         self::assertNotSame([], $messages);
         self::assertSame([], array_values(array_filter($messages, static fn (array $m): bool => null === $m['date'])));
     }
+
+    /**
+     * The decoded response of the liturgical year of a national calendar, built here and now.
+     *
+     * @return array<string,mixed>
+     */
+    private function nationalLiturgicalYear(string $nation, int $year): array
+    {
+        $uri                    = '/calendar/nation/' . $nation . '/' . $year . '?year_type=LITURGICAL';
+        $serverAddress          = $_SERVER['SERVER_ADDR'] ?? null;
+        $_SERVER['SERVER_ADDR'] = '127.0.0.1';
+        try {
+            $handler = new CalendarHandler(['nation', $nation, (string) $year]);
+            $handler->setAllowedReturnTypes([ReturnTypeParam::JSON]);
+            $response = $handler->handle(
+                $this->requestFor('GET', $uri, ['Accept' => 'application/json', 'Accept-Language' => 'en'])->withQueryParams(['year_type' => 'LITURGICAL'])
+            );
+        } finally {
+            if (null === $serverAddress) {
+                unset($_SERVER['SERVER_ADDR']);
+            } else {
+                $_SERVER['SERVER_ADDR'] = $serverAddress;
+            }
+        }
+        self::assertSame(200, $response->getStatusCode(), (string) $response->getBody());
+        $body = $this->decodeJsonBody($response);
+        self::assertIsArray($body['litcal'] ?? null);
+        self::assertIsArray($body['messages'] ?? null);
+        return $body;
+    }
+
+    /**
+     * The Netherlands keeps the Feast of Our Lord Jesus Christ the Eternal High Priest (`eternal_high_priest`). Both
+     * civil years a liturgical year is built from add it and say so; the message is about its day, so the liturgical
+     * year keeps only the one whose day is its own. Matched by the link to the 2012 decree, which no locale translates.
+     */
+    public function testTheEternalHighPriestIsAnnouncedOnceInALiturgicalYear(): void
+    {
+        $body           = $this->nationalLiturgicalYear('NL', 2025);
+        [$first, $last] = self::firstAndLastDay($body);
+        self::assertIsArray($body['messages']);
+
+        $found = [];
+        foreach ($body['messages'] as $message) {
+            self::assertIsArray($message);
+            self::assertIsString($message['text'] ?? null);
+            if (str_contains($message['text'], 'notitiae-2012-335-368.pdf')) {
+                $found[] = $message;
+            }
+        }
+        self::assertCount(1, $found, 'One message about the Eternal High Priest');
+        self::assertIsString($found[0]['date'] ?? null, 'It is dated');
+        $date = new \DateTimeImmutable($found[0]['date']);
+        self::assertTrue($date >= $first && $date <= $last, $date->format('Y-m-d') . ' is within the liturgical year');
+    }
 }
