@@ -274,7 +274,7 @@ problem rather than a path problem. No `sudo` is needed for this read: `.env.sta
 and group `psacln`, which the operator account is in.
 
 ```bash
-D=/var/www/vhosts/johnromanodorazio.com/httpdocs/LiturgicalCalendar/api/dev
+D=/var/www/vhosts/johnromanodorazio.com/litcal-api/dev
 DEPLOY_TOKEN=$(sed -n 's/^DEPLOY_TOKEN=//p' "$D/.env.staging")
 if [ -z "$DEPLOY_TOKEN" ]; then
   echo "no DEPLOY_TOKEN in $D/.env.staging" >&2
