@@ -98,10 +98,12 @@
                 "grade": 2
             },
             "metadata": {
-                "action": "makePatron",
+                "action": "setProperty",
+                "property": "grade",
                 "since_year": 1979,
+                "until_year": 2021,
                 "form_rownum": 2,
-                "reason": "Not a patronage: St Thérèse is lowered to an optional memorial so that St Bavo, kept on the same day, is an equal choice; to be rewritten as a grade row (#1256)."
+                "reason": "Lowered to an optional memorial so that St Bavo, kept on the same day, is an equal choice; from 2021 St Bavo is on 3 October and St Thérèse keeps her memorial (source of the lowering not yet traced)."
             }
         },
         {
@@ -115,7 +117,29 @@
             },
             "metadata": {
                 "since_year": 1979,
+                "until_year": 2021,
                 "form_rownum": 1
+            }
+        },
+        {
+            "liturgical_event": {
+                "color": [ "white" ],
+                "grade": 2,
+                "common": [ "Proper" ],
+                "day": 3,
+                "month": 10,
+                "event_key": "HBavo"
+            },
+            "metadata": {
+                "since_year": 2021,
+                "form_rownum": 4,
+                "reason": "Transferred from 1 to 3 October, leaving 1 October to the memorial of St Thérèse of the Child Jesus.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "136/21",
+                    "date": "2021-04-14",
+                    "register_id": "N2021-136-21"
+                }
             }
         },
         {

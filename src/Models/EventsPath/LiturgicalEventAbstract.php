@@ -115,6 +115,19 @@ abstract class LiturgicalEventAbstract implements \JsonSerializable
     }
 
     /**
+     * Gives this catalog entry the grade a `makePatron` row gives it, unless it already has a higher one, which it
+     * keeps: a patronage never lowers a celebration (#1256).
+     *
+     * @param LitGrade $grade The grade the row gives.
+     */
+    public function applyPatronGrade(LitGrade $grade): void
+    {
+        if ($grade->value > $this->grade->value) {
+            $this->applyGrade($grade);
+        }
+    }
+
+    /**
      * Changes the Common of this catalog entry, re-deriving the localized Common string.
      *
      * @param LitCommons $common The new Common.

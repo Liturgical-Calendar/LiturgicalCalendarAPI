@@ -700,7 +700,7 @@ final class EventsHandler extends AbstractHandler
                         }
                         $existingLiturgicalEvent->applyName($litCalItem->liturgical_event->name);
                         if (property_exists($litCalItem->liturgical_event, 'grade')) {
-                            $existingLiturgicalEvent->applyGrade($litCalItem->liturgical_event->grade);
+                            $existingLiturgicalEvent->applyPatronGrade($litCalItem->liturgical_event->grade);
                         }
                     } else {
                         throw new \ValueError('Unknown LitCalItem->liturgical_event type: ' . get_class($litCalItem->liturgical_event));
@@ -745,7 +745,7 @@ final class EventsHandler extends AbstractHandler
                         throw new \RuntimeException('Rising very early before dawn, he left and went off to a deserted place, where he prayed. Simon and those who were with him pursued him and on finding him said, “Everyone is looking for you.” - Mark 1:35-37');
                     }
                     $existingLiturgicalEvent->applyName($NationalCalendarI18nData[$key]);
-                    $existingLiturgicalEvent->applyGrade($litCalItem->liturgical_event->grade);
+                    $existingLiturgicalEvent->applyPatronGrade($litCalItem->liturgical_event->grade);
                 } elseif ($litCalItem->liturgical_event instanceof LitCalItemMoveEvent) {
                     // Do nothing
                 } else {
@@ -800,11 +800,16 @@ final class EventsHandler extends AbstractHandler
                     self::applyDiocesanPatron($diocesanLitCalItem->liturgical_event, $DiocesanCalendarI18nData);
                     continue;
                 }
+                if ($diocesanLitCalItem->liturgical_event instanceof DiocesanLitCalItemSetPropertyGrade) {
+                    // A grade row changes the grade of the celebration in place, under its plain key, as /calendar does
+                    self::$liturgicalEvents->getEvent($key)?->applyGrade($diocesanLitCalItem->liturgical_event->grade);
+                    continue;
+                }
                 if (
                     false === $diocesanLitCalItem->liturgical_event instanceof DiocesanLitCalItemCreateNewFixed
                     && false === $diocesanLitCalItem->liturgical_event instanceof DiocesanLitCalItemCreateNewMobile
                 ) {
-                    throw new \ValueError('diocesan calendar item `' . $key . '`: the `setProperty` action is not supported for Roman rite diocesan calendars');
+                    throw new \ValueError('diocesan calendar item `' . $key . '`: the `setProperty` action is supported for Roman rite diocesan calendars only with `property: grade`');
                 }
                 $name = $DiocesanCalendarI18nData[$key];
                 $diocesanLitCalItem->setName('[ ' . $dioceseName . ' ] ' . $name);
@@ -835,7 +840,7 @@ final class EventsHandler extends AbstractHandler
         if (isset($DiocesanCalendarI18nData[$key]) && '' !== $DiocesanCalendarI18nData[$key]) {
             $existingLiturgicalEvent->applyName($DiocesanCalendarI18nData[$key]);
         }
-        $existingLiturgicalEvent->applyGrade($makePatron->grade);
+        $existingLiturgicalEvent->applyPatronGrade($makePatron->grade);
     }
 
     /**

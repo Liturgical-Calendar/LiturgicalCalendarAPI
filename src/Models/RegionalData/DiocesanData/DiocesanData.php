@@ -147,7 +147,7 @@ final class DiocesanData extends AbstractJsonSrcData
     {
         foreach ($this->litcal as $litcalItem) {
             $name = $this->i18n->getTranslation($litcalItem->getEventKey(), $locale);
-            if (null === $name && $litcalItem->liturgical_event instanceof DiocesanLitCalItemMakePatron) {
+            if (null === $name && self::needsNoName($litcalItem)) {
                 // No title of its own: the celebration keeps its name
                 $litcalItem->setName('');
                 continue;
@@ -160,6 +160,16 @@ final class DiocesanData extends AbstractJsonSrcData
     }
 
     /**
+     * Whether a row may have no name in the diocese's translations: a `makePatron` row, which then gives the celebration
+     * no title of its own, and a grade row, which changes only the grade of a celebration that exists.
+     */
+    private static function needsNoName(DiocesanLitCalItem $litcalItem): bool
+    {
+        return $litcalItem->liturgical_event instanceof DiocesanLitCalItemMakePatron
+            || $litcalItem->liturgical_event instanceof DiocesanLitCalItemSetPropertyGrade;
+    }
+
+    /**
      * Sets the names of each liturgical item in the collection.
      *
      * This method takes an associative array of translations as its parameter,
@@ -168,8 +178,8 @@ final class DiocesanData extends AbstractJsonSrcData
      * calendar items and sets their name based on the translations available
      * for the specified event key.
      *
-     * A `makePatron` item without a translation gets an empty name: the diocese gives the celebration no title of its
-     * own, and it keeps the name it has. Any other item without a translation is an error.
+     * A `makePatron` or grade item without a translation gets an empty name: the diocese gives the celebration no title
+     * of its own, and it keeps the name it has. Any other item without a translation is an error.
      *
      * @param array<string,string|null> $translations The translations to use for setting the names.
      */
@@ -177,7 +187,7 @@ final class DiocesanData extends AbstractJsonSrcData
     {
         foreach ($this->litcal as $litcalItem) {
             $name = $translations[$litcalItem->getEventKey()] ?? null;
-            if (null === $name && $litcalItem->liturgical_event instanceof DiocesanLitCalItemMakePatron) {
+            if (null === $name && self::needsNoName($litcalItem)) {
                 // No title of its own: the celebration keeps its name
                 $litcalItem->setName('');
                 continue;

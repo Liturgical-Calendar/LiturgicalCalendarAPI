@@ -318,9 +318,10 @@ final class CalendarHandlerAmbrosianDiocesanSetPropertyTest extends TestCase
     }
 
     /**
-     * The `setProperty` action is scoped to the Ambrosian overlay; the Roman diocesan path must
-     * reject it rather than silently skipping the row, because silently skipping would drop a
-     * celebration the data author believes is in force.
+     * The `setProperty` action with `property: name` or `common` is scoped to the Ambrosian overlay
+     * (a Roman diocese may give only `property: grade`, #1256); the Roman diocesan path must reject
+     * it rather than silently skipping the row, because silently skipping would drop a change the
+     * data author believes is in force.
      *
      * This pins the rite boundary of the action, and pins the exception *type* specifically:
      * `InternalServerErrorException` extends `ApiException` and carries an HTTP 500 with the
@@ -328,7 +329,7 @@ final class CalendarHandlerAmbrosianDiocesanSetPropertyTest extends TestCase
      * untyped failure. The condition means malformed source data reached the handler — not a
      * transient outage — so a 503 would misdescribe it.
      */
-    public function testRomanRiteRejectsASetPropertyRow(): void
+    public function testRomanRiteRejectsASetPropertyNameRow(): void
     {
         LitLocale::$PRIMARY_LANGUAGE = 'it';
         LitLocale::$RUNTIME_LOCALE   = 'it_IT';
@@ -352,8 +353,8 @@ final class CalendarHandlerAmbrosianDiocesanSetPropertyTest extends TestCase
         $diocesanData = DiocesanData::fromArray([
             'litcal'   => [
                 [
-                    'liturgical_event' => ['event_key' => 'StsProtaseGervase', 'grade' => 3],
-                    'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 2024, 'form_rownum' => 0],
+                    'liturgical_event' => ['event_key' => 'StsProtaseGervase'],
+                    'metadata'         => ['action' => 'setProperty', 'property' => 'name', 'since_year' => 2024, 'form_rownum' => 0],
                 ],
             ],
             'metadata' => [
@@ -372,7 +373,7 @@ final class CalendarHandlerAmbrosianDiocesanSetPropertyTest extends TestCase
         foreach (DiocesanLayerMode::cases() as $mode) {
             try {
                 $apply->invoke($handler, $diocesanData, 'agrige_it', 'Agrigento', $mode);
-                self::fail('Expected the Roman diocesan path to reject a `setProperty` row (' . $mode->value . ').');
+                self::fail('Expected the Roman diocesan path to reject a `setProperty:name` row (' . $mode->value . ').');
             } catch (\ReflectionException $e) {
                 self::fail('Reflection failure rather than the expected rejection: ' . $e->getMessage());
             } catch (InternalServerErrorException $e) {

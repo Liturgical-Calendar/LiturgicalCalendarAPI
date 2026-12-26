@@ -156914,8 +156914,9 @@
     "excerpt": "Harlemensis-Amstelodamensis, Nederlandia: translatio memoriae ad libitum sancti Bavonis, monachi, inscriptae in Calendario Romano generali, a die 1 ad diem 3 octobris (14 apr. 2021; Prot. 136/21).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/dioceses/NL/haaams_nl/Haarlem–Amsterdam.json",
+      "note": "From 2021 Haarlem–Amsterdam keeps St Bavo on 3 October, and St Thérèse of the Child Jesus keeps her obligatory memorial on 1 October; from 1979 to 2020 the diocese kept both on 1 October, with St Thérèse lowered to an optional memorial. The act calls St Bavo's memorial one of the General Roman Calendar, which it is not: it is proper to the Dutch dioceses."
     },
     "needs_review": true
   },

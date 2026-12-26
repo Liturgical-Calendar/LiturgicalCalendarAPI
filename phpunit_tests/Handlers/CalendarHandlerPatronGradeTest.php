@@ -1,0 +1,340 @@
+<?php
+
+declare(strict_types=1);
+
+namespace LiturgicalCalendar\Tests\Handlers;
+
+use LiturgicalCalendar\Api\Enum\JsonData;
+use LiturgicalCalendar\Api\Enum\LitGrade;
+use LiturgicalCalendar\Api\Handlers\CalendarHandler;
+use LiturgicalCalendar\Api\Handlers\EventsHandler;
+use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
+use LiturgicalCalendar\Api\Http\Logs\LoggerFactory;
+use LiturgicalCalendar\Api\Router;
+use LiturgicalCalendar\Tests\Support\ShadowProjectRootTrait;
+use PHPUnit\Framework\Attributes\CoversClass;
+
+/**
+ * A patronage never lowers a celebration, and a Roman diocese changes a grade with a grade row (#1256).
+ *
+ * A `makePatron` row says that a celebration is a patron of the calendar: a principal patron is kept as a Solemnity, a
+ * secondary patron as a Feast, and a celebration that already has a higher grade keeps it (*Normae circa Patronos
+ * constituendos*, 1973). A row giving a lower grade leaves the grade as it is, and a message names the row. A change
+ * of grade that is not a patronage is a `setProperty` row with `property: grade`, which a Roman diocese can now give.
+ *
+ * The calendars are built from a shadow copy of the project root, whose data is the real data, except:
+ *
+ * - Canada gains a row making St Andrew (30 November, a Feast) a patron at the grade of a memorial, and one making St
+ *   Matthew (21 September, a Feast) a patron Solemnity, which takes the place of a Sunday in 2025;
+ * - Charlottetown gains a row making St Lawrence (10 August, a Feast) a patron at the grade of a memorial, and grade
+ *   rows lowering St Matthew back to a Feast and St Bartholomew
+ *   (24 August, a Feast, on a Monday in 2026) to an optional memorial, and raising St John Eudes (19 August, an
+ *   optional memorial, on a Wednesday in 2026) to a memorial;
+ * - a group `ca-grade-test` has Charlottetown as its member.
+ */
+#[CoversClass(CalendarHandler::class)]
+#[CoversClass(EventsHandler::class)]
+final class CalendarHandlerPatronGradeTest extends AbstractHandlerTestCase
+{
+    use ShadowProjectRootTrait;
+
+    private static string $root = '';
+
+    /** @var array<mixed> */
+    private static array $savedServer = [];
+
+    public static function setUpBeforeClass(): void
+    {
+        parent::setUpBeforeClass();
+
+        // Pin the 'calendar' logger to the real logs/ folder before repointing the root
+        // (see WiderRegionLayerOrderTest::setUpBeforeClass()).
+        $realLogs = Router::$apiFilePath . 'logs';
+        if (!is_dir($realLogs)) {
+            mkdir($realLogs, 0755, true);
+        }
+        LoggerFactory::create('calendar', $realLogs, 30, false, true, false);
+
+        self::$root          = self::createShadowProjectRoot(Router::$apiFilePath, 'litcal-patron-grade');
+        Router::$apiFilePath = self::$root . DIRECTORY_SEPARATOR;
+
+        $nationFile = strtr(JsonData::NATIONAL_CALENDAR_FILE->path(), ['{nation}' => 'CA']);
+        self::addRows($nationFile, [
+            [
+                'liturgical_event' => ['event_key' => 'StAndrewAp', 'grade' => LitGrade::MEMORIAL->value],
+                'metadata'         => ['action' => 'makePatron', 'since_year' => 1970, 'reason' => 'Test row.']
+            ],
+            [
+                'liturgical_event' => ['event_key' => 'StMatthewEvangelist', 'grade' => LitGrade::SOLEMNITY->value],
+                'metadata'         => ['action' => 'makePatron', 'since_year' => 1970, 'reason' => 'Test row.']
+            ]
+        ]);
+
+        foreach (['en_CA', 'fr_CA'] as $locale) {
+            $i18nFile = strtr(JsonData::NATIONAL_CALENDAR_I18N_FILE->path(), ['{nation}' => 'CA', '{locale}' => $locale]);
+            $i18n     = json_decode((string) file_get_contents($i18nFile), true, 512, JSON_THROW_ON_ERROR);
+            if (!is_array($i18n)) {
+                throw new \RuntimeException("No translations in {$i18nFile}");
+            }
+            $i18n['StAndrewAp']          = 'Test patron St Andrew';
+            $i18n['StMatthewEvangelist'] = 'Test patron St Matthew';
+            file_put_contents($i18nFile, json_encode($i18n, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
+        }
+
+        $dioceseFile = strtr(
+            JsonData::DIOCESAN_CALENDAR_FILE->path(),
+            ['{nation}' => 'CA', '{diocese}' => 'charlo_ca', '{diocese_name}' => 'Charlottetown']
+        );
+        self::addRows($dioceseFile, [
+            [
+                'liturgical_event' => ['event_key' => 'StLawrenceDeacon', 'grade' => LitGrade::MEMORIAL->value],
+                'metadata'         => ['action' => 'makePatron', 'since_year' => 1970, 'form_rownum' => 99, 'reason' => 'Test row.']
+            ],
+            [
+                'liturgical_event' => ['event_key' => 'StMatthewEvangelist', 'grade' => LitGrade::FEAST->value],
+                'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 1970, 'reason' => 'Test row.']
+            ],
+            [
+                'liturgical_event' => ['event_key' => 'StBartholomewAp', 'grade' => LitGrade::MEMORIAL_OPT->value],
+                'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 1970, 'reason' => 'Test row.']
+            ],
+            [
+                'liturgical_event' => ['event_key' => 'StJohnEudes', 'grade' => LitGrade::MEMORIAL->value],
+                'metadata'         => [
+                    'action'     => 'setProperty',
+                    'property'   => 'grade',
+                    'since_year' => 1970,
+                    'reason'     => 'Test row.',
+                    'decree'     => ['authority' => 'local_ordinary', 'protocol' => 'T-1/70']
+                ]
+            ]
+        ]);
+
+        $file = strtr(JsonData::DIOCESAN_CALENDAR_FILE->path(), ['{nation}' => 'CA', '{diocese}' => 'charlo_ca', '{diocese_name}' => 'Charlottetown']);
+        $data = json_decode((string) file_get_contents($file), true, 512, JSON_THROW_ON_ERROR);
+        if (!is_array($data) || !is_array($data['metadata'] ?? null)) {
+            throw new \RuntimeException("No metadata in {$file}");
+        }
+        $data['metadata']['group'] = 'ca-grade-test';
+        file_put_contents($file, json_encode($data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
+        file_put_contents(
+            strtr(JsonData::DIOCESAN_GROUP_FILE->path(), ['{group_id}' => 'ca-grade-test']),
+            json_encode(['id' => 'ca-grade-test', 'nation' => 'CA', 'labels' => ['en' => 'Test group'], 'dioceses' => ['charlo_ca']], JSON_THROW_ON_ERROR)
+        );
+    }
+
+    /**
+     * @param list<array<string,mixed>> $rows
+     */
+    private static function addRows(string $file, array $rows): void
+    {
+        $data = json_decode((string) file_get_contents($file), true, 512, JSON_THROW_ON_ERROR);
+        if (!is_array($data) || !is_array($data['litcal'] ?? null)) {
+            throw new \RuntimeException("No litcal in {$file}");
+        }
+        foreach ($rows as $row) {
+            $data['litcal'][] = $row;
+        }
+        file_put_contents($file, json_encode($data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
+    }
+
+    public static function tearDownAfterClass(): void
+    {
+        if (self::$root !== '') {
+            self::removeTree(self::$root);
+            self::$root = '';
+        }
+        parent::tearDownAfterClass();
+    }
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        // Router::isLocalhost() bypasses the engine cache.
+        self::$savedServer      = $_SERVER;
+        $_SERVER['SERVER_NAME'] = 'localhost';
+    }
+
+    protected function tearDown(): void
+    {
+        $_SERVER = self::$savedServer;
+        parent::tearDown();
+    }
+
+    /**
+     * @param string $path e.g. `nation/CA`, `diocese/charlo_ca` or `group/ca-grade-test`
+     * @return array{days:array<string,list<string>>,events:array<string,array<mixed>>,messages:list<string>,suppressed:list<string>}
+     */
+    private function calendar(string $path, int $year): array
+    {
+        $handler = new CalendarHandler([...explode('/', $path), (string) $year]);
+        $handler->setAllowedReturnTypes([ReturnTypeParam::JSON]);
+        $response = $handler->handle(
+            $this->requestFor('GET', "/calendar/{$path}/{$year}?year_type=CIVIL", ['Accept' => 'application/json', 'Accept-Language' => 'en-CA'])
+                ->withQueryParams(['year_type' => 'CIVIL'])
+        );
+        self::assertSame(200, $response->getStatusCode());
+        $body = $this->decodeJsonBody($response);
+        self::assertIsArray($body['litcal'] ?? null);
+        self::assertIsArray($body['messages'] ?? null);
+        $days = $events = [];
+        foreach ($body['litcal'] as $event) {
+            self::assertIsArray($event);
+            self::assertIsString($event['event_key']);
+            self::assertIsString($event['date']);
+            $events[$event['event_key']]           = $event;
+            $days[substr($event['date'], 0, 10)][] = $event['event_key'];
+        }
+        $messages = [];
+        foreach ($body['messages'] as $message) {
+            if (is_string($message)) {
+                $messages[] = strip_tags($message);
+            }
+        }
+        $metadata = $body['metadata'] ?? null;
+        self::assertIsArray($metadata);
+        self::assertIsArray($metadata['suppressed_events_keys'] ?? null);
+        /** @var list<string> $suppressed */
+        $suppressed = array_values(array_filter($metadata['suppressed_events_keys'], 'is_string'));
+        return ['days' => $days, 'events' => $events, 'messages' => $messages, 'suppressed' => $suppressed];
+    }
+
+    /**
+     * @param list<string> $messages
+     * @return list<string>
+     */
+    private static function messagesWith(array $messages, string ...$needles): array
+    {
+        return array_values(array_filter(
+            $messages,
+            static function (string $m) use ($needles): bool {
+                foreach ($needles as $needle) {
+                    if (!str_contains($m, $needle)) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+        ));
+    }
+
+    public function testANationalPatronRowDoesNotLowerAFeast(): void
+    {
+        $calendar = $this->calendar('nation/CA', 2026);
+
+        self::assertSame(LitGrade::FEAST->value, $calendar['events']['StAndrewAp']['grade']);
+        self::assertSame('Test patron St Andrew', $calendar['events']['StAndrewAp']['name'], 'the patronage still names it');
+        self::assertCount(1, self::messagesWith($calendar['messages'], 'Test patron St Andrew', 'patronage does not lower'), implode("\n", $calendar['messages']));
+    }
+
+    public function testADiocesanPatronRowDoesNotLowerAFeast(): void
+    {
+        $calendar = $this->calendar('diocese/charlo_ca', 2026);
+
+        self::assertSame(LitGrade::FEAST->value, $calendar['events']['StLawrenceDeacon']['grade']);
+        self::assertCount(1, self::messagesWith($calendar['messages'], 'Lawrence', 'patronage does not lower'), implode("\n", $calendar['messages']));
+    }
+
+    public function testAPatronRowInAGroupIsShownBesideAtTheCelebrationsOwnGrade(): void
+    {
+        $calendar = $this->calendar('group/ca-grade-test', 2026);
+
+        self::assertSame(LitGrade::FEAST->value, $calendar['events']['StLawrenceDeacon']['grade']);
+        self::assertSame(LitGrade::FEAST->value, $calendar['events']['charlo_ca_StLawrenceDeacon']['grade'] ?? null);
+    }
+
+    public function testADiocesanGradeRowRaisesACelebrationAndCitesItsDecree(): void
+    {
+        $calendar = $this->calendar('diocese/charlo_ca', 2026);
+
+        self::assertSame(LitGrade::MEMORIAL->value, $calendar['events']['StJohnEudes']['grade']);
+        self::assertSame(['StJohnEudes'], $calendar['days']['2026-08-19'], 'a memorial leaves no weekday beside it');
+        self::assertCount(1, self::messagesWith($calendar['messages'], 'John Eudes', 'Charlottetown', 'T-1/70'), implode("\n", $calendar['messages']));
+    }
+
+    /**
+     * St Bartholomew, lowered to an optional memorial on Monday 24 August 2026, leaves the weekday of Ordinary Time
+     * beside him.
+     */
+    public function testADiocesanGradeRowLoweringAFeastGivesBackTheWeekday(): void
+    {
+        $calendar = $this->calendar('diocese/charlo_ca', 2026);
+
+        self::assertSame(LitGrade::MEMORIAL_OPT->value, $calendar['events']['StBartholomewAp']['grade']);
+        self::assertCount(2, $calendar['days']['2026-08-24'], implode(', ', $calendar['days']['2026-08-24']));
+        $weekdays = array_filter($calendar['days']['2026-08-24'], static fn (string $key): bool => str_starts_with($key, 'OrdWeekday'));
+        self::assertCount(1, $weekdays);
+        self::assertNotContains(array_values($weekdays)[0], $calendar['suppressed']);
+    }
+
+    /**
+     * St Matthew, a patron Solemnity of the nation in the place of the Twenty-fifth Sunday in Ordinary Time on 21
+     * September 2025, lowered by the diocese to a Feast, gives way to the Sunday, which is no longer listed as
+     * suppressed (the finding of #1250).
+     */
+    public function testADiocesanGradeRowLoweringANationalSolemnityGivesBackTheSunday(): void
+    {
+        $nation = $this->calendar('nation/CA', 2025);
+        self::assertSame(['StMatthewEvangelist'], $nation['days']['2025-09-21'] ?? [], 'the nation\'s Solemnity takes the place of the Sunday');
+        self::assertContains('OrdSunday25', $nation['suppressed']);
+
+        $calendar = $this->calendar('diocese/charlo_ca', 2025);
+
+        self::assertSame(['OrdSunday25'], $calendar['days']['2025-09-21'] ?? []);
+        self::assertNotContains('OrdSunday25', $calendar['suppressed']);
+    }
+
+    /**
+     * In a group, a grade row that raises a celebration is shown beside it at the row's grade; one that lowers a
+     * celebration shows nothing, since a group displaces nothing.
+     */
+    public function testAGradeRowInAGroupIsShownBesideOnlyWhenItRaises(): void
+    {
+        $calendar = $this->calendar('group/ca-grade-test', 2026);
+
+        self::assertSame(LitGrade::MEMORIAL_OPT->value, $calendar['events']['StJohnEudes']['grade']);
+        self::assertSame(LitGrade::MEMORIAL->value, $calendar['events']['charlo_ca_StJohnEudes']['grade'] ?? null);
+        self::assertSame(LitGrade::FEAST->value, $calendar['events']['StBartholomewAp']['grade']);
+        self::assertArrayNotHasKey('charlo_ca_StBartholomewAp', $calendar['events']);
+    }
+
+    /**
+     * Haarlem–Amsterdam lowered St Thérèse of the Child Jesus to an optional memorial from 1979, so that St Bavo, kept on
+     * the same day, was an equal choice. From 2021 St Bavo is on 3 October (Prot. 136/21, 14 April 2021), and St
+     * Thérèse keeps her memorial on 1 October.
+     */
+    public function testHaarlemAmsterdamKeepsStThereseAndStBavoOnTheirDays(): void
+    {
+        $before = $this->calendar('diocese/haaams_nl', 2020);
+        self::assertSame(LitGrade::MEMORIAL_OPT->value, $before['events']['StThereseChildJesus']['grade']);
+        self::assertContains('haaams_nl_HBavo', $before['days']['2020-10-01']);
+        self::assertCount(1, array_filter($before['days']['2020-10-01'], static fn (string $key): bool => str_starts_with($key, 'OrdWeekday')), 'the weekday is beside two optional memorials');
+
+        $after = $this->calendar('diocese/haaams_nl', 2022);
+        self::assertSame(LitGrade::MEMORIAL->value, $after['events']['StThereseChildJesus']['grade']);
+        self::assertContains('StThereseChildJesus', $after['days']['2022-10-01']);
+        self::assertNotContains('haaams_nl_HBavo', $after['days']['2022-10-01']);
+        self::assertContains('haaams_nl_HBavo', $after['days']['2022-10-03']);
+        self::assertCount(0, self::messagesWith($after['messages'], 'patronage does not lower'));
+    }
+
+    public function testTheEventCatalogOfADioceseAppliesItsGradeRowsAndNeverLowersAPatron(): void
+    {
+        $response = ( new EventsHandler(['diocese', 'charlo_ca']) )->handle(
+            $this->requestFor('GET', '/events/diocese/charlo_ca', ['Accept-Language' => 'en-CA'])
+        );
+        self::assertSame(200, $response->getStatusCode());
+        $body = $this->decodeJsonBody($response);
+        self::assertIsArray($body['litcal_events'] ?? null);
+        $grades = [];
+        foreach ($body['litcal_events'] as $event) {
+            self::assertIsArray($event);
+            self::assertIsString($event['event_key']);
+            $grades[$event['event_key']] = $event['grade'] ?? null;
+        }
+
+        self::assertSame(LitGrade::MEMORIAL->value, $grades['StJohnEudes'] ?? null);
+        self::assertSame(LitGrade::MEMORIAL_OPT->value, $grades['StBartholomewAp'] ?? null);
+        self::assertSame(LitGrade::FEAST->value, $grades['StLawrenceDeacon'] ?? null);
+    }
+}

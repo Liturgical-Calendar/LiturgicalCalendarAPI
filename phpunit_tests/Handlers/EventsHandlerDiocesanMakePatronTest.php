@@ -27,7 +27,7 @@ final class EventsHandlerDiocesanMakePatronTest extends AbstractHandlerTestCase
             'romamo_it' => ['romamo_it', 'it', ['StsPeterPaulAp' => 6, 'FirstMartyrsRome' => 3, 'DedicationLateran' => 5]],
             'bredad_nl' => ['bredad_nl', 'nl', ['Assumption' => 6]],
             'grolee_nl' => ['grolee_nl', 'nl', ['StBoniface' => 4]],
-            'haaams_nl' => ['haaams_nl', 'nl', ['Willibrord' => 6, 'StBoniface' => 3, 'StThereseChildJesus' => 2]],
+            'haaams_nl' => ['haaams_nl', 'nl', ['Willibrord' => 6, 'StBoniface' => 3]],
             'roermo_nl' => ['roermo_nl', 'nl', ['ImmaculateConception' => 6]],
             'rotter_nl' => ['rotter_nl', 'nl', ['StLawrenceDeacon' => 4]],
             'sherto_nl' => ['sherto_nl', 'nl', ['StJohnEvangelist' => 4]],
