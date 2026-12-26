@@ -8,9 +8,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-26 12:04+0000\n"
-"PO-Revision-Date: 2026-12-26 12:02+0000\n"
+"PO-Revision-Date: 2026-12-26 12:21+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Vietnamese <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/vi/>\n"
@@ -2060,7 +2060,7 @@ msgstr "%1$s (Prot. N. %2$s)"
 #: src/WeekdayNameBuilder.php:299
 #, fuzzy, php-format
 msgid "%1$s of the %3$s Week of Advent"
-msgstr "trong Tuần %s Mùa Vọng"
+msgstr "%1$s thuộc Tuần %3$s Mùa Vọng"
 
 #. translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week of Advent"
 #: src/WeekdayNameBuilder.php:301
@@ -2072,7 +2072,7 @@ msgstr "trong Tuần %s Mùa Vọng"
 #: src/WeekdayNameBuilder.php:312
 #, fuzzy, php-format
 msgid "%1$s of the %3$s Week of Lent"
-msgstr "trong Tuần %s Mùa Chay"
+msgstr "%1$s thuộc Tuần %3$s Mùa Chay"
 
 #. translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week of Lent"
 #: src/WeekdayNameBuilder.php:314
@@ -2084,7 +2084,7 @@ msgstr "trong Tuần %s Mùa Chay"
 #: src/WeekdayNameBuilder.php:325
 #, fuzzy, php-format
 msgid "%1$s of the %3$s Week of Easter"
-msgstr "trong Tuần %s Mùa Phục Sinh"
+msgstr "%1$s thuộc Tuần %3$s Phục Sinh"
 
 #. translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week of Easter"
 #: src/WeekdayNameBuilder.php:327
@@ -2096,7 +2096,7 @@ msgstr "trong Tuần %s Mùa Phục Sinh"
 #: src/WeekdayNameBuilder.php:338
 #, fuzzy, php-format
 msgid "%1$s of the %3$s Week in Ordinary Time"
-msgstr "trong Tuần %s Mùa Thường Niên"
+msgstr "%1$s thuộc Tuần %3$s Thường Niên"
 
 #. translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week in Ordinary Time"
 #: src/WeekdayNameBuilder.php:340
@@ -2108,7 +2108,7 @@ msgstr "trong Tuần %s Mùa Thường Niên"
 #: src/WeekdayNameBuilder.php:352
 #, fuzzy, php-format
 msgid "%1$s after Ash Wednesday"
-msgstr "sau Thứ Tư Lễ Tro"
+msgstr "%1$s sau Lễ Tro"
 
 #. translators: Being replaced by "%1$s after Ash Wednesday"
 #: src/WeekdayNameBuilder.php:355
@@ -2119,7 +2119,7 @@ msgstr "sau Thứ Tư Lễ Tro"
 #: src/WeekdayNameBuilder.php:370
 #, fuzzy, php-format
 msgid "%2$s Day within the Octave of the Nativity of the Lord"
-msgstr "%s trong Tuần Bát Nhật Phục Sinh"
+msgstr "%2$s Ngày trong Bát Nhật Giáng Sinh của Chúa"
 
 #. translators: %s is an ordinal number (second, third...). Being replaced by "%2$s Day within the Octave of the Nativity of the Lord"
 #: src/WeekdayNameBuilder.php:373
@@ -2131,7 +2131,7 @@ msgstr "Ngày %s trong Tuần Bát Nhật Giáng Sinh"
 #: src/WeekdayNameBuilder.php:389
 #, fuzzy, php-format
 msgid "%1$s - Christmas Weekday"
-msgstr "%s - Ngày thường Mùa Giáng Sinh"
+msgstr "%1$s - Thứ trong mùa Giáng Sinh"
 
 #. translators: Christmas weekday name pattern. Being replaced by "%1$s - Christmas Weekday"
 #: src/WeekdayNameBuilder.php:395
