@@ -72,6 +72,13 @@ final class WeekdayNameBuilderTest extends TestCase
         self::assertSame('segunda', ( new WeekdayNameBuilder('es_ES') )->ordinal(2));
     }
 
+    public function testFallsBackToANumericOrdinalWhenIcuLacksTheRuleset(): void
+    {
+        // ICU has no %spellout-ordinal ruleset for these languages: the default cardinal ruleset would give "two"
+        self::assertSame('2.', ( new WeekdayNameBuilder('lb') )->ordinal(2));
+        self::assertSame('2.', ( new WeekdayNameBuilder('chr') )->ordinal(2));
+    }
+
     public function testCapitalizesAnAccentedFirstLetter(): void
     {
         self::assertSame('Štvrtok', Utilities::ucfirst('štvrtok'));

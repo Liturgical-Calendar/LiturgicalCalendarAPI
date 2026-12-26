@@ -173,20 +173,17 @@ final class WeekdayNameBuilder
     {
         try {
             if (in_array($language, self::GENERIC_SPELLOUT_ORDINAL, true)) {
-                $formatter = new \NumberFormatter($language, \NumberFormatter::SPELLOUT);
-                $formatter->setTextAttribute(\NumberFormatter::DEFAULT_RULESET, '%spellout-ordinal');
+                $formatter = self::spelloutFormatter($language, '%spellout-ordinal');
                 return [$formatter, $formatter];
             }
             if (in_array($language, self::MASC_FEM_SPELLOUT_ORDINAL, true) || in_array($language, self::MASC_FEM_NEUT_SPELLOUT_ORDINAL, true)) {
-                $masculine = new \NumberFormatter($language, \NumberFormatter::SPELLOUT);
-                $masculine->setTextAttribute(\NumberFormatter::DEFAULT_RULESET, '%spellout-ordinal-masculine');
-                $feminine = new \NumberFormatter($language, \NumberFormatter::SPELLOUT);
-                $feminine->setTextAttribute(\NumberFormatter::DEFAULT_RULESET, '%spellout-ordinal-feminine');
-                return [$masculine, $feminine];
+                return [
+                    self::spelloutFormatter($language, '%spellout-ordinal-masculine'),
+                    self::spelloutFormatter($language, '%spellout-ordinal-feminine')
+                ];
             }
             if (in_array($language, self::COMMON_NEUT_SPELLOUT_ORDINAL, true)) {
-                $formatter = new \NumberFormatter($language, \NumberFormatter::SPELLOUT);
-                $formatter->setTextAttribute(\NumberFormatter::DEFAULT_RULESET, '%spellout-ordinal-common');
+                $formatter = self::spelloutFormatter($language, '%spellout-ordinal-common');
                 return [$formatter, $formatter];
             }
             $formatter = new \NumberFormatter($language, \NumberFormatter::ORDINAL);
@@ -195,6 +192,19 @@ final class WeekdayNameBuilder
             // PHP 8.4+ throws ValueError for invalid locales
             throw new \RuntimeException(sprintf('Invalid locale "%s": %s', $language, $e->getMessage()), 0, $e);
         }
+    }
+
+    /**
+     * A spellout formatter using the given ordinal ruleset. When ICU does not know the ruleset,
+     * the formatter would keep its default cardinal ruleset, so a plain ordinal formatter ("2.") is used instead.
+     */
+    private static function spelloutFormatter(string $language, string $ruleset): \NumberFormatter
+    {
+        $formatter = new \NumberFormatter($language, \NumberFormatter::SPELLOUT);
+        if ($formatter->setTextAttribute(\NumberFormatter::DEFAULT_RULESET, $ruleset) === false) {
+            return new \NumberFormatter($language, \NumberFormatter::ORDINAL);
+        }
+        return $formatter;
     }
 
     private function isLatin(): bool
@@ -385,8 +395,7 @@ final class WeekdayNameBuilder
             return sprintf(_('%s - Christmas Weekday'), Utilities::ucfirst($this->weekdayName($weekday)));
         }
         // The day and month are formatted only for a pattern that uses them
-        $dayAndMonth = str_contains($pattern, '%2$s') ? $this->dayAndMonth($date) : '';
-        return Utilities::ucfirst(sprintf($pattern, $this->weekdayName($weekday), $dayAndMonth));
+        return Utilities::ucfirst(sprintf($pattern, $this->weekdayName($weekday), $this->dayAndMonth($date)));
     }
 
     /**
