@@ -156,7 +156,7 @@
         },
         {
             "event_key": "AdventWeekday1Thursday",
-            "name": "četvrtak Prva tjedna došašća",
+            "name": "Četvrtak Prva tjedna došašća",
             "color": [
                 "purple"
             ],
@@ -813,7 +813,7 @@
         },
         {
             "event_key": "AdventWeekday3Thursday",
-            "name": "četvrtak Treća tjedna došašća",
+            "name": "Četvrtak Treća tjedna došašća",
             "color": [
                 "purple"
             ],
@@ -965,7 +965,7 @@
         },
         {
             "event_key": "AdventWeekdayDec19",
-            "name": "Ponedjeljak četvrta tjedna došašća",
+            "name": "Ponedjeljak Četvrta tjedna došašća",
             "color": [
                 "purple"
             ],
@@ -994,7 +994,7 @@
         },
         {
             "event_key": "AdventWeekdayDec20",
-            "name": "Utorak četvrta tjedna došašća",
+            "name": "Utorak Četvrta tjedna došašća",
             "color": [
                 "purple"
             ],
@@ -1023,7 +1023,7 @@
         },
         {
             "event_key": "AdventWeekdayDec21",
-            "name": "Srijeda četvrta tjedna došašća",
+            "name": "Srijeda Četvrta tjedna došašća",
             "color": [
                 "purple"
             ],
@@ -1084,7 +1084,7 @@
         },
         {
             "event_key": "AdventWeekdayDec22",
-            "name": "četvrtak četvrta tjedna došašća",
+            "name": "Četvrtak Četvrta tjedna došašća",
             "color": [
                 "purple"
             ],
@@ -1113,7 +1113,7 @@
         },
         {
             "event_key": "AdventWeekdayDec23",
-            "name": "Petak četvrta tjedna došašća",
+            "name": "Petak Četvrta tjedna došašća",
             "color": [
                 "purple"
             ],
@@ -1174,7 +1174,7 @@
         },
         {
             "event_key": "AdventWeekdayDec24",
-            "name": "Subota četvrta tjedna došašća",
+            "name": "Subota Četvrta tjedna došašća",
             "color": [
                 "purple"
             ],
@@ -1699,7 +1699,7 @@
         },
         {
             "event_key": "ChristmasWeekdayJan5",
-            "name": "četvrtak u običnim danima poslije 2. siječnja",
+            "name": "Četvrtak u običnim danima poslije 2. siječnja",
             "color": [
                 "white"
             ],
@@ -2006,7 +2006,7 @@
         },
         {
             "event_key": "OrdWeekday1Thursday",
-            "name": "četvrtak Prva tjedna kroz godinu",
+            "name": "Četvrtak Prva tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -2315,7 +2315,7 @@
         },
         {
             "event_key": "OrdWeekday2Thursday",
-            "name": "četvrtak Druga tjedna kroz godinu",
+            "name": "Četvrtak Druga tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -2822,7 +2822,7 @@
         },
         {
             "event_key": "OrdWeekday4Monday",
-            "name": "Ponedjeljak četvrta tjedna kroz godinu",
+            "name": "Ponedjeljak Četvrta tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -2884,7 +2884,7 @@
         },
         {
             "event_key": "OrdWeekday4Wednesday",
-            "name": "Srijeda četvrta tjedna kroz godinu",
+            "name": "Srijeda Četvrta tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -2945,7 +2945,7 @@
         },
         {
             "event_key": "OrdWeekday4Friday",
-            "name": "Petak četvrta tjedna kroz godinu",
+            "name": "Petak Četvrta tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -3041,7 +3041,7 @@
         },
         {
             "event_key": "OrdWeekday4Saturday",
-            "name": "Subota četvrta tjedna kroz godinu",
+            "name": "Subota Četvrta tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -3320,7 +3320,7 @@
         },
         {
             "event_key": "OrdWeekday5Thursday",
-            "name": "četvrtak Peta tjedna kroz godinu",
+            "name": "Četvrtak Peta tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -3601,7 +3601,7 @@
         },
         {
             "event_key": "OrdWeekday6Monday",
-            "name": "Ponedjeljak šesta tjedna kroz godinu",
+            "name": "Ponedjeljak Šesta tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -3662,7 +3662,7 @@
         },
         {
             "event_key": "OrdWeekday6Wednesday",
-            "name": "Srijeda šesta tjedna kroz godinu",
+            "name": "Srijeda Šesta tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -3692,7 +3692,7 @@
         },
         {
             "event_key": "OrdWeekday6Thursday",
-            "name": "četvrtak šesta tjedna kroz godinu",
+            "name": "Četvrtak Šesta tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -3722,7 +3722,7 @@
         },
         {
             "event_key": "OrdWeekday6Friday",
-            "name": "Petak šesta tjedna kroz godinu",
+            "name": "Petak Šesta tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -3783,7 +3783,7 @@
         },
         {
             "event_key": "OrdWeekday6Saturday",
-            "name": "Subota šesta tjedna kroz godinu",
+            "name": "Subota Šesta tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -4030,7 +4030,7 @@
         },
         {
             "event_key": "ThursdayAfterAshWednesday",
-            "name": "četvrtak nakon Pepelnice",
+            "name": "Četvrtak nakon Pepelnice",
             "color": [
                 "purple"
             ],
@@ -4335,7 +4335,7 @@
         },
         {
             "event_key": "LentWeekday1Thursday",
-            "name": "četvrtak Prva tjedna korizme",
+            "name": "Četvrtak Prva tjedna korizme",
             "color": [
                 "purple"
             ],
@@ -4668,7 +4668,7 @@
         },
         {
             "event_key": "LentWeekday2Thursday",
-            "name": "četvrtak Druga tjedna korizme",
+            "name": "Četvrtak Druga tjedna korizme",
             "color": [
                 "purple"
             ],
@@ -4939,7 +4939,7 @@
         },
         {
             "event_key": "LentWeekday3Thursday",
-            "name": "četvrtak Treća tjedna korizme",
+            "name": "Četvrtak Treća tjedna korizme",
             "color": [
                 "purple"
             ],
@@ -5194,7 +5194,7 @@
         },
         {
             "event_key": "LentWeekday4Tuesday",
-            "name": "Utorak četvrta tjedna korizme",
+            "name": "Utorak Četvrta tjedna korizme",
             "color": [
                 "purple"
             ],
@@ -5223,7 +5223,7 @@
         },
         {
             "event_key": "LentWeekday4Wednesday",
-            "name": "Srijeda četvrta tjedna korizme",
+            "name": "Srijeda Četvrta tjedna korizme",
             "color": [
                 "purple"
             ],
@@ -5252,7 +5252,7 @@
         },
         {
             "event_key": "LentWeekday4Thursday",
-            "name": "četvrtak četvrta tjedna korizme",
+            "name": "Četvrtak Četvrta tjedna korizme",
             "color": [
                 "purple"
             ],
@@ -5312,7 +5312,7 @@
         },
         {
             "event_key": "LentWeekday4Friday",
-            "name": "Petak četvrta tjedna korizme",
+            "name": "Petak Četvrta tjedna korizme",
             "color": [
                 "purple"
             ],
@@ -5560,7 +5560,7 @@
         },
         {
             "event_key": "LentWeekday5Thursday",
-            "name": "četvrtak Peta tjedna korizme",
+            "name": "Četvrtak Peta tjedna korizme",
             "color": [
                 "purple"
             ],
@@ -6279,7 +6279,7 @@
         },
         {
             "event_key": "EasterWeekday2Thursday",
-            "name": "četvrtak Druga vazmenog tjedna",
+            "name": "Četvrtak Druga vazmenog tjedna",
             "color": [
                 "white"
             ],
@@ -6586,7 +6586,7 @@
         },
         {
             "event_key": "EasterWeekday3Thursday",
-            "name": "četvrtak Treća vazmenog tjedna",
+            "name": "Četvrtak Treća vazmenog tjedna",
             "color": [
                 "white"
             ],
@@ -6836,7 +6836,7 @@
         },
         {
             "event_key": "EasterWeekday4Monday",
-            "name": "Ponedjeljak četvrta vazmenog tjedna",
+            "name": "Ponedjeljak Četvrta vazmenog tjedna",
             "color": [
                 "white"
             ],
@@ -6958,7 +6958,7 @@
         },
         {
             "event_key": "EasterWeekday4Thursday",
-            "name": "četvrtak četvrta vazmenog tjedna",
+            "name": "Četvrtak Četvrta vazmenog tjedna",
             "color": [
                 "white"
             ],
@@ -6987,7 +6987,7 @@
         },
         {
             "event_key": "EasterWeekday4Friday",
-            "name": "Petak četvrta vazmenog tjedna",
+            "name": "Petak Četvrta vazmenog tjedna",
             "color": [
                 "white"
             ],
@@ -7016,7 +7016,7 @@
         },
         {
             "event_key": "EasterWeekday4Saturday",
-            "name": "Subota četvrta vazmenog tjedna",
+            "name": "Subota Četvrta vazmenog tjedna",
             "color": [
                 "white"
             ],
@@ -7260,7 +7260,7 @@
         },
         {
             "event_key": "EasterWeekday5Thursday",
-            "name": "četvrtak Peta vazmenog tjedna",
+            "name": "Četvrtak Peta vazmenog tjedna",
             "color": [
                 "white"
             ],
@@ -7445,7 +7445,7 @@
         },
         {
             "event_key": "EasterWeekday6Monday",
-            "name": "Ponedjeljak šesta vazmenog tjedna",
+            "name": "Ponedjeljak Šesta vazmenog tjedna",
             "color": [
                 "white"
             ],
@@ -7474,7 +7474,7 @@
         },
         {
             "event_key": "EasterWeekday6Tuesday",
-            "name": "Utorak šesta vazmenog tjedna",
+            "name": "Utorak Šesta vazmenog tjedna",
             "color": [
                 "white"
             ],
@@ -7503,7 +7503,7 @@
         },
         {
             "event_key": "EasterWeekday6Wednesday",
-            "name": "Srijeda šesta vazmenog tjedna",
+            "name": "Srijeda Šesta vazmenog tjedna",
             "color": [
                 "white"
             ],
@@ -7599,7 +7599,7 @@
         },
         {
             "event_key": "EasterWeekday6Friday",
-            "name": "Petak šesta vazmenog tjedna",
+            "name": "Petak Šesta vazmenog tjedna",
             "color": [
                 "white"
             ],
@@ -7628,7 +7628,7 @@
         },
         {
             "event_key": "EasterWeekday6Saturday",
-            "name": "Subota šesta vazmenog tjedna",
+            "name": "Subota Šesta vazmenog tjedna",
             "color": [
                 "white"
             ],
@@ -7872,7 +7872,7 @@
         },
         {
             "event_key": "EasterWeekday7Thursday",
-            "name": "četvrtak Sedma vazmenog tjedna",
+            "name": "Četvrtak Sedma vazmenog tjedna",
             "color": [
                 "white"
             ],
@@ -8906,7 +8906,7 @@
         },
         {
             "event_key": "OrdWeekday10Thursday",
-            "name": "četvrtak Deseta tjedna kroz godinu",
+            "name": "Četvrtak Deseta tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -9217,7 +9217,7 @@
         },
         {
             "event_key": "OrdWeekday11Thursday",
-            "name": "četvrtak Jedanaesta tjedna kroz godinu",
+            "name": "Četvrtak Jedanaesta tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -10005,7 +10005,7 @@
         },
         {
             "event_key": "OrdWeekday13Thursday",
-            "name": "četvrtak Trinaesta tjedna kroz godinu",
+            "name": "Četvrtak Trinaesta tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -10225,7 +10225,7 @@
         },
         {
             "event_key": "OrdWeekday14Monday",
-            "name": "Ponedjeljak četrnaesta tjedna kroz godinu",
+            "name": "Ponedjeljak Četrnaesta tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -10286,7 +10286,7 @@
         },
         {
             "event_key": "OrdWeekday14Wednesday",
-            "name": "Srijeda četrnaesta tjedna kroz godinu",
+            "name": "Srijeda Četrnaesta tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -10316,7 +10316,7 @@
         },
         {
             "event_key": "OrdWeekday14Thursday",
-            "name": "četvrtak četrnaesta tjedna kroz godinu",
+            "name": "Četvrtak Četrnaesta tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -10408,7 +10408,7 @@
         },
         {
             "event_key": "OrdWeekday14Friday",
-            "name": "Petak četrnaesta tjedna kroz godinu",
+            "name": "Petak Četrnaesta tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -10656,7 +10656,7 @@
         },
         {
             "event_key": "OrdWeekday15Thursday",
-            "name": "četvrtak Petnaesta tjedna kroz godinu",
+            "name": "Četvrtak Petnaesta tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -10879,7 +10879,7 @@
         },
         {
             "event_key": "OrdWeekday16Monday",
-            "name": "Ponedjeljak šesnaesta tjedna kroz godinu",
+            "name": "Ponedjeljak Šesnaesta tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -11003,7 +11003,7 @@
         },
         {
             "event_key": "OrdWeekday16Thursday",
-            "name": "četvrtak šesnaesta tjedna kroz godinu",
+            "name": "Četvrtak Šesnaesta tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -11033,7 +11033,7 @@
         },
         {
             "event_key": "OrdWeekday16Friday",
-            "name": "Petak šesnaesta tjedna kroz godinu",
+            "name": "Petak Šesnaesta tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -11315,7 +11315,7 @@
         },
         {
             "event_key": "OrdWeekday17Thursday",
-            "name": "četvrtak Sedamnaesta tjedna kroz godinu",
+            "name": "Četvrtak Sedamnaesta tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -12109,7 +12109,7 @@
         },
         {
             "event_key": "OrdWeekday19Thursday",
-            "name": "četvrtak Devetnaesta tjedna kroz godinu",
+            "name": "Četvrtak Devetnaesta tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -12792,7 +12792,7 @@
         },
         {
             "event_key": "OrdWeekday21Thursday",
-            "name": "četvrtak Dvadeset prva tjedna kroz godinu",
+            "name": "Četvrtak Dvadeset prva tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -13977,7 +13977,7 @@
         },
         {
             "event_key": "OrdWeekday25Thursday",
-            "name": "četvrtak Dvadeset peta tjedna kroz godinu",
+            "name": "Četvrtak Dvadeset peta tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -14288,7 +14288,7 @@
         },
         {
             "event_key": "OrdWeekday26Thursday",
-            "name": "četvrtak Dvadeset šesta tjedna kroz godinu",
+            "name": "Četvrtak Dvadeset šesta tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -14691,7 +14691,7 @@
         },
         {
             "event_key": "OrdWeekday27Thursday",
-            "name": "četvrtak Dvadeset sedma tjedna kroz godinu",
+            "name": "Četvrtak Dvadeset sedma tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -15068,7 +15068,7 @@
         },
         {
             "event_key": "OrdWeekday28Thursday",
-            "name": "četvrtak Dvadeset osma tjedna kroz godinu",
+            "name": "Četvrtak Dvadeset osma tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -15470,7 +15470,7 @@
         },
         {
             "event_key": "OrdWeekday29Thursday",
-            "name": "četvrtak Dvadeset deveta tjedna kroz godinu",
+            "name": "Četvrtak Dvadeset deveta tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -16347,7 +16347,7 @@
         },
         {
             "event_key": "OrdWeekday32Thursday",
-            "name": "četvrtak Trideset druga tjedna kroz godinu",
+            "name": "Četvrtak Trideset druga tjedna kroz godinu",
             "color": [
                 "green"
             ],
@@ -16723,7 +16723,7 @@
         },
         {
             "event_key": "OrdWeekday33Thursday",
-            "name": "četvrtak Trideset treća tjedna kroz godinu",
+            "name": "Četvrtak Trideset treća tjedna kroz godinu",
             "color": [
                 "green"
             ],
