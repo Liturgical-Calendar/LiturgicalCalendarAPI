@@ -4625,8 +4625,11 @@ final class CalendarHandler extends AbstractHandler
      * and then continue for every next Saturday until we reach the last Saturday of the year.
      *
      * III. 15. ***Saturday Memorial of the Blessed Virgin Mary: On Saturdays in Ordinary Time when there is no obligatory memorial, an optional memorial of the Blessed Virgin Mary is allowed.***
+     *
+     * @param bool $onlyMissing Once a diocese's rows are applied: add it only on the Saturdays that do not have it yet
+     *                          (a row lowered their memorial), under keys not in use, numbered after the existing ones.
      */
-    private function calculateSaturdayMemorialBVM(): void
+    private function calculateSaturdayMemorialBVM(bool $onlyMissing = false): void
     {
         $currentSaturdayDate = new DateTime("previous Saturday January {$this->CalendarParams->Year}", new \DateTimeZone('UTC'));
         $lastSaturdayDate    = new DateTime("last Saturday December {$this->CalendarParams->Year}", new \DateTimeZone('UTC'));
@@ -4634,7 +4637,12 @@ final class CalendarHandler extends AbstractHandler
         while ($currentSaturdayDate <= $lastSaturdayDate) {
             $currentSaturdayDate = DateTime::fromFormat($currentSaturdayDate->format('j-n-Y'))->modify('next Saturday');
             if ($this->Cal->inOrdinaryTime($currentSaturdayDate) && !$this->Cal->hasRankAtLeast($currentSaturdayDate, LitGrade::MEMORIAL)) {
-                $memID    = 'SatMemBVM' . ++$SatMemBVM_cnt;
+                if ($onlyMissing && [] !== array_filter(array_keys($this->Cal->getCalEventsFromDate($currentSaturdayDate)), static fn (int|string $key): bool => str_starts_with((string) $key, 'SatMemBVM'))) {
+                    continue;
+                }
+                do {
+                    $memID = 'SatMemBVM' . ++$SatMemBVM_cnt;
+                } while ($onlyMissing && null !== $this->Cal->getLiturgicalEvent($memID));
                 $name     = _('Saturday Memorial of the Blessed Virgin Mary');
                 $litEvent = new LiturgicalEvent(
                     $name,
@@ -7035,6 +7043,9 @@ final class CalendarHandler extends AbstractHandler
             $this->restorePrivilegedWeekdays();
             $this->settleTouchedDays();
             $this->recalculateWeekdaysAfterSettling();
+            // A Saturday memorial a row lowered leaves the day free for the Saturday memorial of Our Lady, which was
+            // calculated before this layer, while the day still had its memorial
+            $this->calculateSaturdayMemorialBVM(onlyMissing: true);
         }
     }
 

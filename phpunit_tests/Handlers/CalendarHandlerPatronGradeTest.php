@@ -110,6 +110,10 @@ final class CalendarHandlerPatronGradeTest extends AbstractHandlerTestCase
                 'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 1970, 'reason' => 'Test row.']
             ],
             [
+                'liturgical_event' => ['event_key' => 'StBenedict', 'grade' => LitGrade::MEMORIAL_OPT->value],
+                'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 1970, 'reason' => 'Test row.']
+            ],
+            [
                 'liturgical_event' => ['event_key' => 'StJohnEudes', 'grade' => LitGrade::MEMORIAL->value],
                 'metadata'         => [
                     'action'     => 'setProperty',
@@ -341,9 +345,27 @@ final class CalendarHandlerPatronGradeTest extends AbstractHandlerTestCase
      */
     public function testAGradeRowMessageIsCroppedWithItsDay(): void
     {
+        // Rome's only locale is it_IT, so the message names him in Italian
+        $civil = $this->calendar('diocese/romamo_it', 2023);
+        self::assertCount(1, self::messagesWith($civil['messages'], 'Giovanni Paolo II', 'Diocesi di Roma', '2023'), implode("\n", $civil['messages']));
+
         $calendar = $this->calendar('diocese/romamo_it', 2024, 'LITURGICAL');
-        self::assertCount(0, self::messagesWith($calendar['messages'], 'StJohnPaulII'), implode("\n", $calendar['messages']));
-        self::assertCount(0, self::messagesWith($calendar['messages'], 'John Paul II', '2023'), implode("\n", $calendar['messages']));
+        self::assertCount(0, self::messagesWith($calendar['messages'], 'Giovanni Paolo II', 'Diocesi di Roma', '2023'), implode("\n", $calendar['messages']));
+    }
+
+    /**
+     * St Benedict, lowered to an optional memorial on Saturday 11 July 2026, an Saturday of Ordinary Time, leaves the
+     * day without an obligatory memorial: the Saturday memorial of the Blessed Virgin Mary is offered beside him, as it
+     * is on a Saturday a diocese never gave a memorial.
+     */
+    public function testLoweringASaturdayMemorialOffersTheSaturdayMemorialOfOurLady(): void
+    {
+        $calendar = $this->calendar('diocese/charlo_ca', 2026);
+        self::assertSame(LitGrade::MEMORIAL_OPT->value, $calendar['events']['StBenedict']['grade']);
+        $bvm = array_values(array_filter($calendar['days']['2026-07-11'], static fn (string $key): bool => str_starts_with($key, 'SatMemBVM')));
+        self::assertCount(1, $bvm, implode(', ', $calendar['days']['2026-07-11']));
+        $keys = array_keys(array_filter($calendar['events'], static fn (string $key): bool => str_starts_with($key, 'SatMemBVM'), ARRAY_FILTER_USE_KEY));
+        self::assertSame(count($keys), count(array_unique($keys)));
     }
 
     /**
