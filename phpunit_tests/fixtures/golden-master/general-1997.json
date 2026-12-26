@@ -1210,7 +1210,7 @@
         },
         {
             "event_key": "HolyFamily_vigil",
-            "name": "S. Familiæ Iesu, Mariæ et Ioseph Missa in Vigilia",
+            "name": "Sanctæ Familiæ Iesu, Mariæ et Ioseph Missa in Vigilia",
             "color": [
                 "white"
             ],
@@ -1242,7 +1242,7 @@
         },
         {
             "event_key": "HolyFamily",
-            "name": "S. Familiæ Iesu, Mariæ et Ioseph",
+            "name": "Sanctæ Familiæ Iesu, Mariæ et Ioseph",
             "color": [
                 "white"
             ],
@@ -2416,7 +2416,7 @@
         },
         {
             "event_key": "ConversionStPaul",
-            "name": "In Conversione Sancti Pauli, Apostoli",
+            "name": "In Conversione Sancti Pauli, apostoli",
             "color": [
                 "white"
             ],
@@ -3538,7 +3538,7 @@
         },
         {
             "event_key": "SevenHolyFounders",
-            "name": "Sanctorum Septem Fundatorum Ordinis Servorum B. M. V.",
+            "name": "Sanctorum septem Fundatorum Ordinis Servorum beatæ Mariæ Virginis",
             "color": [
                 "white"
             ],
@@ -3717,7 +3717,7 @@
         },
         {
             "event_key": "ChairStPeter",
-            "name": "Cathedræ S. Petri, Apostoli",
+            "name": "Cathedræ Sancti Petri, apostoli",
             "color": [
                 "white"
             ],
@@ -4750,7 +4750,7 @@
         },
         {
             "event_key": "StJoseph_vigil",
-            "name": "Sancti Ioseph Sponsi Beatæ Mariæ Virginis Missa in Vigilia",
+            "name": "Sancti Ioseph, sponsi beatæ Mariæ Virginis Missa in Vigilia",
             "color": [
                 "white"
             ],
@@ -4784,7 +4784,7 @@
         },
         {
             "event_key": "StJoseph",
-            "name": "Sancti Ioseph Sponsi Beatæ Mariæ Virginis",
+            "name": "Sancti Ioseph, sponsi beatæ Mariæ Virginis",
             "color": [
                 "white"
             ],
@@ -6522,7 +6522,7 @@
         },
         {
             "event_key": "StsPhilipJames",
-            "name": "Sanctorum Philippi et Iacobi, Apostolorum",
+            "name": "Sanctorum Philippi et Iacobi, apostolorum",
             "color": [
                 "red"
             ],
@@ -7015,7 +7015,7 @@
         },
         {
             "event_key": "StMatthiasAp",
-            "name": "Sancti Matthiæ, Apostoli",
+            "name": "Sancti Matthiæ, apostoli",
             "color": [
                 "red"
             ],
@@ -8977,7 +8977,7 @@
         },
         {
             "event_key": "StsPeterPaulAp_vigil",
-            "name": "Sanctorum Petri et Pauli, Apostolorum Missa in Vigilia",
+            "name": "Sanctorum Petri et Pauli, apostolorum Missa in Vigilia",
             "color": [
                 "red"
             ],
@@ -9011,7 +9011,7 @@
         },
         {
             "event_key": "StsPeterPaulAp",
-            "name": "Sanctorum Petri et Pauli, Apostolorum",
+            "name": "Sanctorum Petri et Pauli, apostolorum",
             "color": [
                 "red"
             ],
@@ -9167,7 +9167,7 @@
         },
         {
             "event_key": "StThomasAp",
-            "name": "Sancti Thomæ, Apostoli",
+            "name": "Sancti Thomæ, apostoli",
             "color": [
                 "red"
             ],
@@ -10159,7 +10159,7 @@
         },
         {
             "event_key": "StBridget",
-            "name": "Sanctæ Brigittæ, religiosæ",
+            "name": "Sanctæ Birgittæ, religiosæ",
             "color": [
                 "white"
             ],
@@ -10221,7 +10221,7 @@
         },
         {
             "event_key": "StJamesAp",
-            "name": "Sancti Iacobi, Apostoli",
+            "name": "Sancti Iacobi, apostoli",
             "color": [
                 "red"
             ],
@@ -10439,7 +10439,7 @@
         },
         {
             "event_key": "StPeterChrysologus",
-            "name": "Sancti Petri Chrysologui, episcopi et Ecclesiæ doctoris",
+            "name": "Sancti Petri Chrysologi, episcopi et Ecclesiæ doctoris",
             "color": [
                 "white"
             ],
@@ -11849,7 +11849,7 @@
         },
         {
             "event_key": "StJosephCalasanz",
-            "name": "Sancti Ioseph de Calasanz, presbyteri",
+            "name": "Sancti Iosephi de Calasanz, presbyteri",
             "color": [
                 "white"
             ],
@@ -12589,7 +12589,7 @@
         },
         {
             "event_key": "ExaltationCross_vigil",
-            "name": "In Exaltatione Sanctæ Crucis Missa in Vigilia",
+            "name": "In Exaltatione sanctæ Crucis Missa in Vigilia",
             "color": [
                 "red"
             ],
@@ -12622,7 +12622,7 @@
         },
         {
             "event_key": "ExaltationCross",
-            "name": "In Exaltatione Sanctæ Crucis",
+            "name": "In Exaltatione sanctæ Crucis",
             "color": [
                 "red"
             ],
@@ -13153,7 +13153,7 @@
         },
         {
             "event_key": "StsCosmasDamian",
-            "name": "Ss. Cosmæ et Damiani, martyrum",
+            "name": "Sanctorum Cosmæ et Damiani, martyrum",
             "color": [
                 "red"
             ],
@@ -14809,7 +14809,7 @@
         },
         {
             "event_key": "AllSouls",
-            "name": "In Commemoratione Omnium Fidelium Defunctorum",
+            "name": "In Commemoratione omnium fidelium defunctorum",
             "color": [
                 "purple"
             ],
@@ -15085,7 +15085,7 @@
         },
         {
             "event_key": "DedicationLateran_vigil",
-            "name": "In Dedicatione Basilicæ Lateranensis Missa in Vigilia",
+            "name": "In Dedicatione basilicæ Lateranensis Missa in Vigilia",
             "color": [
                 "white"
             ],
@@ -15118,7 +15118,7 @@
         },
         {
             "event_key": "DedicationLateran",
-            "name": "In Dedicatione Basilicæ Lateranensis",
+            "name": "In Dedicatione basilicæ Lateranensis",
             "color": [
                 "white"
             ],
@@ -15183,7 +15183,7 @@
         },
         {
             "event_key": "StMartinTours",
-            "name": "Sancti Martini, episcopi",
+            "name": "Sancti Martini Turonensis, episcopi",
             "color": [
                 "white"
             ],

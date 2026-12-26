@@ -9,9 +9,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 10:44+0000\n"
-"PO-Revision-Date: 2026-12-23 03:01+0000\n"
-"Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
+"POT-Creation-Date: 2026-12-26 00:53+0000\n"
+"PO-Revision-Date: 2026-12-26 00:51+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Vietnamese <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/vi/>\n"
 "Language: vi\n"
@@ -921,8 +921,8 @@ msgstr "Thứ Bảy trước Chúa Nhật Lễ Lá"
 #: src/Handlers/CalendarHandler.php:4339 src/Handlers/CalendarHandler.php:4355
 #: src/Handlers/CalendarHandler.php:4373 src/Handlers/CalendarHandler.php:4412
 #: src/Models/Calendar/LiturgicalEventCollection.php:2274
-#: src/Models/Decrees/DecreeEventMetadata.php:75
-#: src/Models/RegionalData/NationalData/LitCalItemMakePatronMetadata.php:54
+#: src/Models/Decrees/DecreeEventMetadata.php:72
+#: src/Models/RegionalData/LinksToSourceDocument.php:45
 msgid ""
 "Decree of the Dicastery for Divine Worship and the Discipline of the "
 "Sacraments"
@@ -1030,7 +1030,7 @@ msgstr "'%1$s' bị thay thế bởi %2$s '%3$s' trong năm %4$d."
 #.  6. Requested calendar year
 #.
 #: src/Handlers/CalendarHandler.php:3385 src/Handlers/CalendarHandler.php:3905
-#: src/Handlers/CalendarHandler.php:4161 src/Handlers/CalendarHandler.php:5245
+#: src/Handlers/CalendarHandler.php:4161 src/Handlers/CalendarHandler.php:5240
 #, php-format
 msgid ""
 "The %1$s '%2$s' has been added on %3$s since the year %4$d (%5$s), "
@@ -1072,7 +1072,7 @@ msgstr ""
 #.  5. Requested calendar year
 #.
 #: src/Handlers/CalendarHandler.php:3583 src/Handlers/CalendarHandler.php:3631
-#: src/Handlers/CalendarHandler.php:5147 src/Handlers/CalendarHandler.php:6445
+#: src/Handlers/CalendarHandler.php:5147 src/Handlers/CalendarHandler.php:6470
 #, php-format
 msgid "The %1$s '%2$s' is superseded by the %3$s '%4$s' in the year %5$d."
 msgstr "%1$s '%2$s' bị thay thế bởi %3$s '%4$s' trong năm %5$d."
@@ -1259,7 +1259,7 @@ msgstr ""
 #.  7. Year from which the liturgical event has been added
 #.  8. Source of the information
 #.
-#: src/Handlers/CalendarHandler.php:4243 src/Handlers/CalendarHandler.php:6330
+#: src/Handlers/CalendarHandler.php:4243 src/Handlers/CalendarHandler.php:6355
 #, php-format
 msgid ""
 "In the year %1$d, the %2$s '%3$s' has been suppressed by the %4$s '%5$s', "
@@ -1420,7 +1420,7 @@ msgstr ""
 msgid "the preceding Saturday"
 msgstr "Thứ Bảy trước đó"
 
-#: src/Handlers/CalendarHandler.php:5297
+#: src/Handlers/CalendarHandler.php:5292
 msgid ""
 "We should be creating a new liturgical event, however we do not seem to have "
 "the correct date information in order to proceed"
@@ -1428,7 +1428,7 @@ msgstr ""
 "Chúng ta nên tạo một sự kiện phụng vụ mới, tuy nhiên có vẻ như chúng ta "
 "không có thông tin ngày tháng chính xác để tiến hành"
 
-#: src/Handlers/CalendarHandler.php:5354
+#: src/Handlers/CalendarHandler.php:5349
 #, php-format
 msgid ""
 "Cannot create liturgical event with key \"%1$s\": the day (%2$d) of the "
@@ -1550,11 +1550,30 @@ msgstr ""
 #.  6. ID of the national calendar
 #.  7. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5880
+#: src/Handlers/CalendarHandler.php:5882
 #, php-format
 msgid ""
 "The %1$s '%2$s' has been moved from %3$s to %4$s since the year %5$d in the "
 "national calendar '%6$s', applicable to the year %7$d."
+msgstr ""
+"%1$s '%2$s' đã được chuyển từ %3$s sang %4$s kể từ năm %5$d trong lịch quốc "
+"gia '%6$s', áp dụng cho năm %7$d."
+
+#. translators:
+#.  1. Liturgical grade
+#.  2. Name of the liturgical event
+#.  3. Original date of the liturgical event
+#.  4. New date of the liturgical event
+#.  5. Year from which the date has been changed
+#.  6. ID of the national calendar
+#.  7. Requested calendar year
+#.  8. Decree that authorizes the move, already worded, e.g. "a decree of the Bishops' Conference (Prot. N. 1/16)"
+#.
+#: src/Handlers/CalendarHandler.php:5893
+#, fuzzy, php-format
+msgid ""
+"The %1$s '%2$s' has been moved from %3$s to %4$s since the year %5$d in the "
+"national calendar '%6$s' as per %8$s, applicable to the year %7$d."
 msgstr ""
 "%1$s '%2$s' đã được chuyển từ %3$s sang %4$s kể từ năm %5$d trong lịch quốc "
 "gia '%6$s', áp dụng cho năm %7$d."
@@ -1566,7 +1585,7 @@ msgstr ""
 #.  4. ID of the national calendar
 #.  5. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5899
+#: src/Handlers/CalendarHandler.php:5913
 #, php-format
 msgid ""
 "The liturgical event '%1$s' has been moved to %2$s since the year %3$d in "
@@ -1584,7 +1603,7 @@ msgstr ""
 #.  4. ID of the national calendar
 #.  5. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:5930
+#: src/Handlers/CalendarHandler.php:5945
 #, php-format
 msgid ""
 "The liturgical event '%1$s' has been moved to %2$s since the year %3$d in "
@@ -1596,20 +1615,40 @@ msgstr ""
 "gia '%4$s', nhưng điều này không thể thực hiện được vào năm %5$d vì ngày mới "
 "%2$s dường như là Chúa Nhật hoặc một sự kiện phụng vụ có hạng cao hơn."
 
+#. translators:
+#.  1. event_key of the liturgical event
+#.  2. New date of the liturgical event
+#.  3. Year from which the date has been changed
+#.  4. ID of the national calendar
+#.  5. Requested calendar year
+#.  6. Decree that authorizes the move, already worded, e.g. "a decree of the Bishops' Conference (Prot. N. 1/16)"
+#.
+#: src/Handlers/CalendarHandler.php:5954
+#, fuzzy, php-format
+msgid ""
+"The liturgical event '%1$s' has been moved to %2$s since the year %3$d in "
+"the national calendar '%4$s' as per %6$s, but this could not take place in "
+"the year %5$d since the new date %2$s seems to be a Sunday or a liturgical "
+"event of greater rank."
+msgstr ""
+"Sự kiện phụng vụ '%1$s' đã được dời sang %2$s kể từ năm %3$d trong lịch quốc "
+"gia '%4$s', nhưng điều này không thể thực hiện được vào năm %5$d vì ngày mới "
+"%2$s dường như là Chúa Nhật hoặc một sự kiện phụng vụ có hạng cao hơn."
+
 #. translators: 1. Country name, 2. List of missals
-#: src/Handlers/CalendarHandler.php:6006
+#: src/Handlers/CalendarHandler.php:6031
 #, php-format
 msgid "Found Missals for region %1$s: %2$s."
 msgstr "Tìm thấy Sách lễ cho khu vực %1$s: %2$s."
 
 #. translators: Name of the Roman Missal
-#: src/Handlers/CalendarHandler.php:6032
+#: src/Handlers/CalendarHandler.php:6057
 #, php-format
 msgid "Could not find a sanctorale data file for %s"
 msgstr "Không thể tìm thấy tệp dữ liệu sanctorale cho %s"
 
 #. translators: Name of the Roman Missal
-#: src/Handlers/CalendarHandler.php:6054
+#: src/Handlers/CalendarHandler.php:6079
 #, php-format
 msgid "Found a sanctorale data file for %s"
 msgstr "Tìm thấy tệp dữ liệu sanctorale cho %s"
@@ -1623,7 +1662,7 @@ msgstr "Tìm thấy tệp dữ liệu sanctorale cho %s"
 #.  6. Superseding liturgical event name
 #.  7. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:6093
+#: src/Handlers/CalendarHandler.php:6118
 #, php-format
 msgid ""
 "The %1$s '%2$s' (%3$s), added to the national calendar in the %4$s, is "
@@ -1638,7 +1677,7 @@ msgstr ""
 #.  3. Name of the liturgical event that replaces it
 #.  4. Requested calendar year
 #.
-#: src/Handlers/CalendarHandler.php:6234
+#: src/Handlers/CalendarHandler.php:6259
 #, php-format
 msgid "The Sunday '%1$s' is replaced by the %2$s '%3$s' in the year %4$d."
 msgstr "Năm %4$d, Chúa Nhật '%1$s' được thay thế bằng %2$s '%3$s'."
@@ -1649,7 +1688,7 @@ msgstr "Năm %4$d, Chúa Nhật '%1$s' được thay thế bằng %2$s '%3$s'."
 #.  3. Requested calendar year
 #.  4. Name of the Sunday
 #.
-#: src/Handlers/CalendarHandler.php:6280
+#: src/Handlers/CalendarHandler.php:6305
 #, php-format
 msgid ""
 "The %1$s '%2$s' is omitted in the year %3$d, because it falls on the Sunday "
@@ -1663,15 +1702,15 @@ msgstr "Năm %3$d, không cử hành %1$s '%2$s' vì trùng với Chúa Nhật '
 #.  4. Grade or rank of the Feast of the Lord
 #.  5. Name of the Feast of the Lord
 #.
-#: src/Handlers/CalendarHandler.php:6295
+#: src/Handlers/CalendarHandler.php:6320
 #, php-format
 msgid ""
 "The %1$s '%2$s' is omitted in the year %3$d, because it falls on the %4$s "
 "'%5$s'."
 msgstr "Năm %3$d, không cử hành %1$s '%2$s' vì trùng với %4$s '%5$s'."
 
-#. translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. New liturgical event name, 4: Requested calendar year, 5. Old date, 6. New date
-#: src/Handlers/CalendarHandler.php:6509
+#. translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. New liturgical event name, 4: Requested calendar year, 5. Old date, 6. New date, 7. Roman Missal edition
+#: src/Handlers/CalendarHandler.php:6536
 #, php-format
 msgid ""
 "The %1$s '%2$s' is transferred from %5$s to %6$s as per the %7$s, to make "
@@ -1680,8 +1719,18 @@ msgstr ""
 "%1$s '%2$s' được chuyển từ %5$s sang %6$s theo %7$s, để nhường chỗ cho "
 "'%3$s': áp dụng cho năm %4$d."
 
-#. translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. Old date, 4. New date, 5. Source of the information, 6. New liturgical event name, 7. Superseding liturgical event grade, 8. Superseding liturgical event name, 9: Requested calendar year
-#: src/Handlers/CalendarHandler.php:6527
+#. translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. New liturgical event name, 4: Requested calendar year, 5. Old date, 6. New date, 7. Decree that authorizes the transfer, already worded, e.g. "a decree of the Bishops' Conference (Prot. N. 1/16)"
+#: src/Handlers/CalendarHandler.php:6538
+#, fuzzy, php-format
+msgid ""
+"The %1$s '%2$s' is transferred from %5$s to %6$s as per %7$s, to make room "
+"for '%3$s': applicable to the year %4$d."
+msgstr ""
+"%1$s '%2$s' được chuyển từ %5$s sang %6$s theo %7$s, để nhường chỗ cho "
+"'%3$s': áp dụng cho năm %4$d."
+
+#. translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. Old date, 4. New date, 5. Roman Missal edition, 6. New liturgical event name, 7. Superseding liturgical event grade, 8. Superseding liturgical event name, 9: Requested calendar year
+#: src/Handlers/CalendarHandler.php:6557
 #, php-format
 msgid ""
 "The %1$s '%2$s' would have been transferred from %3$s to %4$s as per the "
@@ -1691,8 +1740,19 @@ msgstr ""
 "%1$s '%2$s' lẽ ra được chuyển từ %3$s sang %4$s theo %5$s để nhường chỗ cho "
 "'%6$s', nhưng trong năm %9$d không được cử hành vì trùng với %7$s '%8$s'."
 
+#. translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. Old date, 4. New date, 5. Decree that authorizes the transfer, already worded, e.g. "a decree of the Bishops' Conference (Prot. N. 1/16)", 6. New liturgical event name, 7. Superseding liturgical event grade, 8. Superseding liturgical event name, 9: Requested calendar year
+#: src/Handlers/CalendarHandler.php:6559
+#, fuzzy, php-format
+msgid ""
+"The %1$s '%2$s' would have been transferred from %3$s to %4$s as per %5$s, "
+"to make room for '%6$s', however it is suppressed by the %7$s '%8$s' in the "
+"year %9$d."
+msgstr ""
+"Sẽ chuyển %1$s '%2$s ' từ %3$s sang %4$s theo %5$s, để nhường chỗ cho "
+"'%6$s', tuy nhiên nó bị kìm lại bởi %7$s '%8$s ' trong năm %9$d."
+
 #. translators: 1. Name of the mobile liturgical event being created, 2. Name of the liturgical event that it is relative to
-#: src/Handlers/CalendarHandler.php:6716
+#: src/Handlers/CalendarHandler.php:6748
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s' relative to liturgical event "
@@ -1702,7 +1762,7 @@ msgstr ""
 "với mã '%2$s', sự kiện phụng vụ không tồn tại."
 
 #. translators: 1. Name of the mobile liturgical event being created, 2. event_key of the liturgical event that it is relative to, 3. List of valid keywords
-#: src/Handlers/CalendarHandler.php:6732
+#: src/Handlers/CalendarHandler.php:6764
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s': the `strtotime.relative_time` "
@@ -1714,7 +1774,7 @@ msgstr ""
 "phụng vụ có khóa '%2$s' bằng cách sử dụng các từ khóa %3$s."
 
 #. translators: Do not translate 'strtotime'! 1. Name of the mobile liturgical event being created, 2. Value of the 'strtotime' property
-#: src/Handlers/CalendarHandler.php:6811
+#: src/Handlers/CalendarHandler.php:6843
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s': the 'strtotime' property with "
@@ -1724,7 +1784,7 @@ msgstr ""
 "giá trị '%2$s' không phải là biểu thức ngày hợp lệ."
 
 #. translators: Do not translate 'strtotime'! 1. Name of the mobile liturgical event being created
-#: src/Handlers/CalendarHandler.php:6820
+#: src/Handlers/CalendarHandler.php:6852
 #, php-format
 msgid ""
 "Cannot create mobile liturgical event '%1$s': 'strtotime' property must be "
@@ -1734,8 +1794,8 @@ msgstr ""
 "phải là một đối tượng hoặc một chuỗi, thay vào đó nó thuộc loại '%2$s'."
 
 #. translators: 1: LiturgicalEvent grade, 2: LiturgicalEvent name, 3: Name of the diocese, 4: LiturgicalEvent date, 5: Grade of the coinciding liturgical event, 6: Coinciding liturgical event name, 7: Requested calendar year
-#: src/Handlers/CalendarHandler.php:6974 src/Handlers/CalendarHandler.php:7049
-#: src/Handlers/CalendarHandler.php:7135
+#: src/Handlers/CalendarHandler.php:7006 src/Handlers/CalendarHandler.php:7081
+#: src/Handlers/CalendarHandler.php:7167
 #, php-format
 msgid ""
 "The %1$s '%2$s', proper to the calendar of the %3$s and usually celebrated "
@@ -1745,7 +1805,7 @@ msgstr ""
 "hủy bỏ bởi %5$s %6$s vào năm %7$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Name of the diocese, 3: LiturgicalEvent date, 4: Coinciding liturgical event name, 5: Requested calendar year
-#: src/Handlers/CalendarHandler.php:7193
+#: src/Handlers/CalendarHandler.php:7225
 #, php-format
 msgid ""
 "The Solemnity '%1$s', proper to the calendar of the %2$s and usually "
@@ -1756,11 +1816,11 @@ msgstr ""
 "trùng với Chúa Nhật hoặc Lễ Trọng '%4$s' trong năm %5$d! Có cần làm gì về "
 "việc này không?"
 
-#: src/Handlers/CalendarHandler.php:7604
+#: src/Handlers/CalendarHandler.php:7636
 msgid "Error serializing Liturgical Calendar."
 msgstr "Lỗi tuần tự hóa Lịch Phụng vụ."
 
-#: src/Handlers/CalendarHandler.php:7783
+#: src/Handlers/CalendarHandler.php:7815
 msgid "Error converting Liturgical Calendar to XML."
 msgstr "Lỗi chuyển đổi Lịch Phụng vụ sang XML."
 
@@ -2007,6 +2067,27 @@ msgstr "%s hoặc Chúa Nhật Lòng Chúa Thương Xót"
 #: src/Utilities.php:448
 msgid "or"
 msgstr "hoặc"
+
+#. translators: follows "as per" in the message that a celebration was moved
+#: src/Models/RegionalData/RowDecree.php:74
+msgid "a decree of the Apostolic See"
+msgstr ""
+
+#. translators: follows "as per" in the message that a celebration was moved
+#: src/Models/RegionalData/RowDecree.php:76
+msgid "a decree of the Bishops' Conference"
+msgstr ""
+
+#. translators: follows "as per" in the message that a celebration was moved; also stands for a diocesan liturgical office
+#: src/Models/RegionalData/RowDecree.php:78
+msgid "a decree of the diocesan Bishop"
+msgstr ""
+
+#. translators: 1. A decree of an authority, 2. The protocol number of the decree, without "Prot. N."
+#: src/Models/RegionalData/RowDecree.php:87
+#, php-format
+msgid "%1$s (Prot. N. %2$s)"
+msgstr ""
 
 #~ msgid "Divine Mercy Sunday"
 #~ msgstr "Chúa Nhật Lòng Chúa Thương Xót"

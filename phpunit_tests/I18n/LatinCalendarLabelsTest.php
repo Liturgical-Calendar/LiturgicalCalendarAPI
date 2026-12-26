@@ -42,7 +42,7 @@ final class LatinCalendarLabelsTest extends TestCase
             'Dominica II Paschæ seu de divina Misericordia',
             sprintf(_('%s or Divine Mercy Sunday'), 'Dominica II Paschæ')
         );
-        self::assertSame('Domini Nostri Iesu Christi Summi et Æterni Sacerdotis', _('Our Lord Jesus Christ, The Eternal High Priest'));
+        self::assertSame('Domini nostri Iesu Christi summi et æterni Sacerdotis', _('Our Lord Jesus Christ, The Eternal High Priest'));
         self::assertSame('ANNUM', _('YEAR'));
         self::assertSame('Missa in Vigilia', _('Vigil Mass'));
         self::assertSame('vel', _('or'));
