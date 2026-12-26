@@ -26,7 +26,9 @@ The names a previous edition prints differently from the current wording (#1262)
   A canonization is not such a change by itself: a celebration enters the calendar by its insertion decree (#1306).
 - They apply to the sanctorale of national and diocesan calendars, on each celebration's own date, so a liturgical year
   can switch editions in Advent. Decrees and the wider-region, national and diocesan rows are applied afterwards and win.
-- Patron and doctor titles are left out: the calendar rows and the decrees add them.
+- Titles that a later step adds are left out: a doctor title conferred by decree (`makeDoctor`, e.g. St Teresa of Jesus)
+  and a patron title from the national, wider-region or diocesan rows (e.g. St Catherine of Siena, patroness of Italy).
+  A doctor title that the name carries in its own right ("San Girolamo, sacerdote e dottore della Chiesa") is recorded.
 
 The Italian 1983 file was read from the second edition (2015 reprint). Celebrations added on reprint insert pages
 (numbered like `585/2`) are not 1983 text.

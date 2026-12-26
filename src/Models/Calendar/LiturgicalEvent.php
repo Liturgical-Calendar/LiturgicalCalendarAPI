@@ -95,11 +95,11 @@ final class LiturgicalEvent implements \JsonSerializable
 
     /**
      * Curator notes (#1270): where the name departs from the national Missal edition in use, what it follows instead.
-     * Serialized only when there is one.
+     * Serialized only when there is one; added through {@see self::addNote()}.
      *
      * @var list<EventNote>
      */
-    private array $notes = [];
+    public private(set) array $notes = [];
 
     /**
      * Whether the celebration is one member diocese's, in the calendar of a group of dioceses: it is shown beside the
@@ -400,16 +400,6 @@ final class LiturgicalEvent implements \JsonSerializable
     public function addNote(EventNote $note): void
     {
         $this->notes[] = $note;
-    }
-
-    /**
-     * The curator notes (#1270).
-     *
-     * @return list<EventNote>
-     */
-    public function getNotes(): array
-    {
-        return $this->notes;
     }
 
     /**

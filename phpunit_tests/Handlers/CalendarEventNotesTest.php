@@ -94,6 +94,16 @@ final class CalendarEventNotesTest extends AbstractHandlerTestCase
         self::assertStringContainsString('<BR>Il Messale Romano (2020) stampa «Santi Paolo Miki\, presbitero', $vevent);
     }
 
+    public function testANoteInTheHtmlDescriptionIsEscapedForIcal(): void
+    {
+        // an apostrophe stays one (no entity with a raw ';'), and ';' and '\' are escaped as RFC 5545 asks; commas are
+        // escaped later with the rest of X-ALT-DESC
+        self::assertSame(
+            "<BR>dell'Aquino &amp\\; co\\; a\\\\b, &lt\\;i&gt\\;",
+            CalendarHandler::icalHtmlNote("dell'Aquino & co; a\\b, <i>")
+        );
+    }
+
     /**
      * @param list<string> $pathParams
      * @param array<string,string> $headers

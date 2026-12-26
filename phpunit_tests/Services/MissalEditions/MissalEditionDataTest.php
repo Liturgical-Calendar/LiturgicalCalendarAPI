@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Tests\Services\MissalEditions;
 
+use LiturgicalCalendar\Api\Enum\JsonData;
 use LiturgicalCalendar\Api\Enum\LitSchema;
 use LiturgicalCalendar\Api\Enum\RomanMissal;
 use LiturgicalCalendar\Api\Router;
@@ -86,6 +87,23 @@ final class MissalEditionDataTest extends TestCase
         Schema::import(LitSchema::MISSAL_NAME_OVERRIDES->path())->in($overrides);
         Schema::import(LitSchema::MISSAL_NOTES->path())->in($notes);
         $this->addToAssertionCount(2);
+    }
+
+    public function testTheRealDataFilesFollowTheSchemas(): void
+    {
+        $missals = JsonData::MISSALS_FOLDER->path();
+        $files   = [
+            LitSchema::MISSAL_NAME_OVERRIDES->path() => glob($missals . '/propriumdesanctis_*/' . MissalEditionData::NAME_OVERRIDES_FOLDER . '/*.json') ?: [],
+            LitSchema::MISSAL_NOTES->path()          => glob($missals . '/propriumdesanctis_*/' . MissalEditionData::NOTES_FOLDER . '/*.json') ?: [],
+        ];
+        self::assertNotEmpty($files[LitSchema::MISSAL_NAME_OVERRIDES->path()]);
+        self::assertNotEmpty($files[LitSchema::MISSAL_NOTES->path()]);
+        foreach ($files as $schema => $paths) {
+            foreach ($paths as $path) {
+                Schema::import($schema)->in(json_decode((string) file_get_contents($path), false, 512, JSON_THROW_ON_ERROR));
+                $this->addToAssertionCount(1);
+            }
+        }
     }
 
     public function testTheSchemasRejectMalformedEntries(): void

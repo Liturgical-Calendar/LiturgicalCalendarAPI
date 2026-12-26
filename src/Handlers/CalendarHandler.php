@@ -8012,12 +8012,12 @@ final class CalendarHandler extends AbstractHandler
                     : '',
                 $liturgicalEvent->liturgical_year ?? '',
                 // the curator notes (#1270) close the description
-                ...array_map(static fn (EventNote $note): string => $note->text, $liturgicalEvent->getNotes()),
+                ...array_map(static fn (EventNote $note): string => $note->text, $liturgicalEvent->notes),
             ], static fn (string $part): bool => $part !== '');
             $description      = implode("\n", $descriptionParts);
             $notesHTML        = implode('', array_map(
-                static fn (EventNote $note): string => '<BR>' . htmlspecialchars($note->text, ENT_QUOTES | ENT_HTML401),
-                $liturgicalEvent->getNotes()
+                static fn (EventNote $note): string => self::icalHtmlNote($note->text),
+                $liturgicalEvent->notes
             ));
 
             $htmlDescription  = '<P DIR=LTR>' . $liturgicalEvent->getCommonLcl();
@@ -8573,6 +8573,16 @@ final class CalendarHandler extends AbstractHandler
         $this->Cal->calculatePsalterWeek();
 
         $this->addGroupMembersDifferingTemporale();
+    }
+
+    /**
+     * A curator note (#1270) as a line of the ICS `X-ALT-DESC` HTML: HTML-escaped without touching apostrophes, then
+     * with `\\` and `;` escaped as RFC 5545 asks of a TEXT value (the whole value's commas are escaped afterwards).
+     * Exposed for testing.
+     */
+    public static function icalHtmlNote(string $text): string
+    {
+        return '<BR>' . strtr(htmlspecialchars($text, ENT_NOQUOTES | ENT_HTML401), ['\\' => '\\\\', ';' => '\;']);
     }
 
     private static function escapeIcal(string $s): string
