@@ -121,58 +121,6 @@ class LocaleDateFormatter
     }
 
     /**
-     * Get the localized date identifier for Christmas weekday naming.
-     *
-     * Returns different formats based on locale, tailored for use in Christmas weekday names:
-     * - Latin: Day of the week (e.g., "Feria II") from LatinUtils::LATIN_DAYOFTHEWEEK
-     * - Italian: Day and month (e.g., "3 gennaio") using dayAndMonth formatter
-     * - Other locales: Day of the week using dayOfTheWeek formatter
-     *
-     * Note: This is specifically designed for formatChristmasWeekdayName() usage,
-     * where Italian uses day+month format ("Feria propria del 3 gennaio").
-     *
-     * @param DateTime $dateTime The date to format
-     * @return string The localized date identifier for Christmas weekday naming
-     */
-    public function getChristmasWeekdayIdentifier(DateTime $dateTime): string
-    {
-        if (str_starts_with($this->locale, LitLocale::LATIN_PRIMARY_LANGUAGE)) {
-            return LatinUtils::LATIN_DAYOFTHEWEEK[$dateTime->format('w')];
-        }
-        if (str_starts_with($this->locale, 'it')) {
-            $formatted = $this->dayAndMonth->format($dateTime);
-            return Utilities::ucfirst($formatted !== false ? $formatted : $dateTime->format('l'));
-        }
-        $formatted = $this->dayOfTheWeek->format($dateTime);
-        return Utilities::ucfirst($formatted !== false ? $formatted : $dateTime->format('l'));
-    }
-
-    /**
-     * Format the name of a Christmas weekday according to the current locale.
-     *
-     * Handles Latin ("X temporis Nativitatis"), Italian ("Feria propria del X"),
-     * and other locales using gettext translation.
-     *
-     * @param string $dateIdentifier The localized date identifier from getChristmasWeekdayIdentifier().
-     *                               For Latin/other locales: day of week. For Italian: day+month.
-     * @return string The formatted Christmas weekday name
-     */
-    public function formatChristmasWeekdayName(string $dateIdentifier): string
-    {
-        return match (true) {
-            str_starts_with($this->locale, LitLocale::LATIN_PRIMARY_LANGUAGE)
-                => sprintf('%s temporis Nativitatis', $dateIdentifier),
-            str_starts_with($this->locale, 'it')
-                => sprintf('Feria propria del %s', $dateIdentifier),
-            default => sprintf(
-                /**translators: Christmas weekday name pattern */
-                _('%s - Christmas Weekday'),
-                $dateIdentifier
-            ),
-        };
-    }
-
-    /**
      * Get the day and month formatter.
      *
      * Useful for testing or when direct access to the formatter is needed.
