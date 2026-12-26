@@ -1,0 +1,40 @@
+{
+    "$schema": "https://json-schema.org/draft-07/schema#",
+    "title": "MissalNameOverrides",
+    "description": "SOURCE-DATA shape: the names a previous national Missal edition prints differently from the current wording, for one locale (#1262). A map of event_key to the name as that edition prints it, applied to celebrations dated before the next edition the national calendar lists. An object entry ends earlier, on a canonization during the edition's period: from `until` the current name applies.",
+    "type": "object",
+    "propertyNames": {
+        "$ref": "./CommonDef.json#/definitions/EventKey"
+    },
+    "additionalProperties": {
+        "oneOf": [
+            {
+                "type": "string",
+                "minLength": 1
+            },
+            {
+                "$ref": "#/definitions/BoundedName"
+            }
+        ]
+    },
+    "definitions": {
+        "BoundedName": {
+            "type": "object",
+            "title": "Bounded Name",
+            "description": "a name that applies only until a date within the edition's period, e.g. a canonization",
+            "additionalProperties": false,
+            "required": [ "name", "until" ],
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "until": {
+                    "type": "string",
+                    "description": "the first day on which the current name applies (YYYY-MM-DD)",
+                    "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+                }
+            }
+        }
+    }
+}

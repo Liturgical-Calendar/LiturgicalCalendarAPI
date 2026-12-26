@@ -1,0 +1,51 @@
+{
+    "$schema": "https://json-schema.org/draft-07/schema#",
+    "title": "MissalNotes",
+    "description": "SOURCE-DATA shape: the curator notes of one national Missal edition, for one locale (#1270). Each note explains where the API departs from the edition as printed; it is shown on celebrations dated within the edition's period, in the edition's language.",
+    "type": "array",
+    "items": {
+        "$ref": "#/definitions/MissalNote"
+    },
+    "definitions": {
+        "MissalNote": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [ "event_key", "kind", "printed", "text", "source" ],
+            "properties": {
+                "event_key": {
+                    "$ref": "./CommonDef.json#/definitions/EventKey"
+                },
+                "kind": {
+                    "type": "string",
+                    "enum": [ "name_differs_from_missal" ]
+                },
+                "printed": {
+                    "type": "string",
+                    "description": "the name as the edition prints it",
+                    "minLength": 1
+                },
+                "text": {
+                    "type": "string",
+                    "description": "the note, in the edition's language",
+                    "minLength": 1
+                },
+                "source": {
+                    "type": "object",
+                    "description": "what the API follows instead",
+                    "additionalProperties": false,
+                    "required": [ "label" ],
+                    "properties": {
+                        "label": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "register_id": {
+                            "type": "string",
+                            "description": "the id of the entry in docs/decrees/notitiae-register.json"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

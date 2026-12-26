@@ -1,0 +1,94 @@
+<?php
+
+declare(strict_types=1);
+
+namespace LiturgicalCalendar\Tests\Services\MissalEditions;
+
+use LiturgicalCalendar\Api\Enum\LitSchema;
+use LiturgicalCalendar\Api\Enum\RomanMissal;
+use LiturgicalCalendar\Api\Router;
+use LiturgicalCalendar\Api\Services\MissalEditions\MissalEditionData;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\TestCase;
+use Swaggest\JsonSchema\Schema;
+
+/**
+ * Which national Missal edition is in use on a date, and the names and notes it carries (#1262, #1270).
+ */
+#[CoversClass(MissalEditionData::class)]
+final class MissalEditionDataTest extends TestCase
+{
+    private const string FIXTURES = __DIR__ . '/../../fixtures/missal-editions';
+
+    public static function setUpBeforeClass(): void
+    {
+        Router::getApiPaths();
+    }
+
+    private static function italy(string $locale = 'it_IT'): MissalEditionData
+    {
+        return new MissalEditionData([RomanMissal::ITALY_EDITION_1983, RomanMissal::ITALY_EDITION_2020], $locale, self::FIXTURES);
+    }
+
+    private static function date(string $ymd): \DateTimeImmutable
+    {
+        return new \DateTimeImmutable($ymd, new \DateTimeZone('UTC'));
+    }
+
+    public function testEditionOnTheSwitchDate(): void
+    {
+        self::assertSame(RomanMissal::ITALY_EDITION_1983, self::italy()->editionOn(self::date('2020-11-28')));
+        self::assertSame(RomanMissal::ITALY_EDITION_2020, self::italy()->editionOn(self::date('2020-11-29')));
+        // The first listed edition covers the years before it too: the 1973 first edition is not a source.
+        self::assertSame(RomanMissal::ITALY_EDITION_1983, self::italy()->editionOn(self::date('1975-01-01')));
+    }
+
+    public function testOverrideOnlyBeforeTheCurrentEdition(): void
+    {
+        self::assertSame('Nome 1983', self::italy()->overrideName('StA', self::date('2019-06-01')));
+        self::assertNull(self::italy()->overrideName('StA', self::date('2020-11-29')));
+        self::assertNull(self::italy()->overrideName('StUnknown', self::date('2019-06-01')));
+    }
+
+    public function testOverrideEndsOnTheCanonization(): void
+    {
+        self::assertSame('Beato B', self::italy()->overrideName('StB', self::date('1984-05-05')));
+        self::assertNull(self::italy()->overrideName('StB', self::date('1984-05-06')));
+    }
+
+    public function testNoFileMeansNoData(): void
+    {
+        self::assertNull(self::italy('en_US')->overrideName('StA', self::date('2019-06-01')));
+        self::assertSame([], self::italy('en_US')->notes('StsPaulMiki', self::date('2021-02-06')));
+    }
+
+    public function testNotesBelongToTheEditionInUse(): void
+    {
+        $notes = self::italy()->notes('StsPaulMiki', self::date('2021-02-06'));
+        self::assertCount(1, $notes);
+        self::assertSame('Santi Paolo Miki, presbitero, e compagni, martiri', $notes[0]['printed']);
+        self::assertSame([], self::italy()->notes('StsPaulMiki', self::date('2019-02-06')));
+        self::assertSame([], self::italy()->notes('StA', self::date('2021-02-06')));
+    }
+
+    public function testInUseFrom(): void
+    {
+        self::assertSame('2020-11-29', RomanMissal::getInUseFrom(RomanMissal::ITALY_EDITION_2020)->format('Y-m-d'));
+        self::assertSame('2011-01-01', RomanMissal::getInUseFrom(RomanMissal::USA_EDITION_2011)->format('Y-m-d'));
+    }
+
+    public function testTheFixturesFollowTheSchemas(): void
+    {
+        $overrides = json_decode((string) file_get_contents(self::FIXTURES . '/propriumdesanctis_IT_1983/name_overrides/it_IT.json'));
+        $notes     = json_decode((string) file_get_contents(self::FIXTURES . '/propriumdesanctis_IT_2020/notes/it_IT.json'));
+        Schema::import(LitSchema::MISSAL_NAME_OVERRIDES->path())->in($overrides);
+        Schema::import(LitSchema::MISSAL_NOTES->path())->in($notes);
+        $this->addToAssertionCount(2);
+    }
+
+    public function testTheSchemasRejectMalformedEntries(): void
+    {
+        $this->expectException(\Swaggest\JsonSchema\Exception::class);
+        Schema::import(LitSchema::MISSAL_NAME_OVERRIDES->path())->in(json_decode('{"StA": {"name": "X", "until": "1984"}}'));
+    }
+}

@@ -183,6 +183,18 @@ class RomanMissal
     ];
 
     /**
+     * The day from which a national edition is in use, where it is known to the day (#1262): from it, the edition's
+     * names apply, and the previous edition's overrides and notes stop. An edition not listed here is taken to be in use
+     * from 1 January of its `since_year`.
+     *
+     * IT_2020: the First Sunday of Advent 2020, from which the Messale Romano (2020) could be used; it was compulsory
+     * from Easter 2021.
+     *
+     * @var array<string,string>
+     */
+    private static array $inUseFrom = [ self::ITALY_EDITION_2020 => '2020-11-29' ];
+
+    /**
      * The editions that ARE typical editions: the normative bases from which the national editions
      * are computed as deltas.
      *
@@ -323,6 +335,28 @@ class RomanMissal
             throw new ValidationException('Invalid missal_id: ' . $missal_id);
         }
         return self::$yearLimits[$missal_id];
+    }
+
+    /**
+     * The day from which an edition is in use, at midnight UTC: the day listed in {@see self::$inUseFrom}, or else
+     * 1 January of its `since_year`.
+     */
+    public static function getInUseFrom(string $missal_id): \DateTimeImmutable
+    {
+        $day = self::$inUseFrom[$missal_id] ?? sprintf('%04d-01-01', self::getYearLimits($missal_id)['since_year']);
+        return new \DateTimeImmutable($day, new \DateTimeZone('UTC'));
+    }
+
+    /**
+     * The folder of a national edition's data, whether or not it has a sanctorale of its own: its name overrides
+     * (`name_overrides/`) and curator notes (`notes/`) live there (#1262, #1270).
+     */
+    public static function getEditionFolder(string $missal_id): string
+    {
+        if (false === self::isValid($missal_id) || str_starts_with($missal_id, 'EDITIO_TYPICA_')) {
+            throw new ValidationException('Not a national Roman Missal edition: ' . $missal_id);
+        }
+        return JsonData::MISSALS_FOLDER->path() . '/propriumdesanctis_' . $missal_id;
     }
 
     /**
