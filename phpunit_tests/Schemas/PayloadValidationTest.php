@@ -514,6 +514,27 @@ class PayloadValidationTest extends TestCase
     }
 
     /**
+     * A grade row changes only the grade of a celebration that exists, so, like a `makePatron` row, it needs no name in
+     * the diocese's translations (#1256): a payload without one is accepted, as the calendar it describes is.
+     */
+    public function testDiocesanGradeRowNeedsNoTranslation(): void
+    {
+        $payload           = self::loadFixture('valid_diocesan_multi_locale.json');
+        $payload->litcal[] = json_decode(
+            '{"liturgical_event":{"event_key":"StBartholomewAp","grade":2},'
+            . '"metadata":{"action":"setProperty","property":"grade","since_year":1970,"form_rownum":0,"reason":"Test row."}}',
+            false,
+            512,
+            JSON_THROW_ON_ERROR
+        );
+
+        Schema::import(LitSchema::DIOCESAN->path())->in($payload);
+        $data = DiocesanData::fromObject($payload);
+
+        $this->assertCount(2, $data->litcal);
+    }
+
+    /**
      * Test that a payload matching exactly what the frontend should produce validates.
      *
      * This is a comprehensive test using a complete payload structure.

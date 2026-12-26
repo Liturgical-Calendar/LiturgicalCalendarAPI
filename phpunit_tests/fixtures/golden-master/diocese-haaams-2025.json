@@ -13907,36 +13907,6 @@
             "liturgical_season_lcl": "Gewone tijd"
         },
         {
-            "event_key": "OrdWeekday26Wednesday",
-            "name": "Woensdag in de zes­en­twintigste week door het jaar",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "groen"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekdag",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-10-01T00:00:00+00:00",
-            "year": 2025,
-            "month": 10,
-            "month_short": "okt",
-            "month_long": "oktober",
-            "day": 1,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "wo",
-            "day_of_the_week_long": "woensdag",
-            "liturgical_year": "JAAR I",
-            "psalter_week": 2,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
-        },
-        {
             "event_key": "StThereseChildJesus",
             "name": "H. Teresia van het Kind Jezus (Teresia van Lisieux), maagd en kerklerares",
             "color": [
@@ -13945,9 +13915,9 @@
             "color_lcl": [
                 "wit"
             ],
-            "grade": 2,
-            "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "g",
+            "grade": 3,
+            "grade_lcl": "Gedachtenis",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -13963,38 +13933,7 @@
             "day_of_the_week_iso8601": 3,
             "day_of_the_week_short": "wo",
             "day_of_the_week_long": "woensdag",
-            "psalter_week": 2,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
-        },
-        {
-            "event_key": "haaams_nl_HBavo",
-            "name": "[ Haarlem–Amsterdam ] H. Bavo",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "wit"
-            ],
-            "grade": 2,
-            "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "g",
-            "grade_display": null,
-            "common": [
-                "Proper"
-            ],
-            "common_lcl": "Eigen",
-            "type": "fixed",
-            "date": "2025-10-01T00:00:00+00:00",
-            "year": 2025,
-            "month": 10,
-            "month_short": "okt",
-            "month_long": "oktober",
-            "day": 1,
-            "day_of_the_week_iso8601": 3,
-            "day_of_the_week_short": "wo",
-            "day_of_the_week_long": "woensdag",
-            "psalter_week": 2,
+            "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Gewone tijd"
         },
@@ -14030,21 +13969,23 @@
             "liturgical_season_lcl": "Gewone tijd"
         },
         {
-            "event_key": "OrdWeekday26Friday",
-            "name": "Vrijdag in de zes­en­twintigste week door het jaar",
+            "event_key": "haaams_nl_HBavo",
+            "name": "[ Haarlem–Amsterdam ] H. Bavo",
             "color": [
-                "green"
+                "white"
             ],
             "color_lcl": [
-                "groen"
+                "wit"
             ],
-            "grade": 0,
-            "grade_lcl": "weekdag",
-            "grade_abbr": "w",
+            "grade": 3,
+            "grade_lcl": "Gedachtenis",
+            "grade_abbr": "G",
             "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
+            "common": [
+                "Proper"
+            ],
+            "common_lcl": "Eigen",
+            "type": "fixed",
             "date": "2025-10-03T00:00:00+00:00",
             "year": 2025,
             "month": 10,
@@ -14054,8 +13995,7 @@
             "day_of_the_week_iso8601": 5,
             "day_of_the_week_short": "vr",
             "day_of_the_week_long": "vrijdag",
-            "liturgical_year": "JAAR I",
-            "psalter_week": 2,
+            "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Gewone tijd"
         },
@@ -17885,6 +17825,12 @@
                 "timezone": "UTC"
             },
             {
+                "event_key": "StThereseChildJesus",
+                "date": "2025-10-01T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
                 "event_key": "GuardianAngels",
                 "date": "2025-10-02T00:00:00+00:00",
                 "timezone_type": 3,
@@ -17991,6 +17937,12 @@
                 "date": "2025-06-25T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "haaams_nl_HBavo",
+                "date": "2025-10-03T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "memorials_keys": [
@@ -18033,6 +17985,7 @@
             "StsCorneliusCyprian",
             "StVincentDePaul",
             "StJerome",
+            "StThereseChildJesus",
             "GuardianAngels",
             "StFrancisAssisi",
             "OurLadyOfTheRosary",
@@ -18050,7 +18003,8 @@
             "StAndrewDungLac",
             "StPioPietrelcina",
             "MaryMotherChurch",
-            "haaams_nl_HAdalbertdiaken"
+            "haaams_nl_HAdalbertdiaken",
+            "haaams_nl_HBavo"
         ],
         "suppressed_events": [
             {
@@ -18340,6 +18294,12 @@
                 "date": "2025-06-25T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday26Friday",
+                "date": "2025-10-03T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "suppressed_events_keys": [
@@ -18390,7 +18350,8 @@
             "OrdWeekday31Thursday",
             "OrdWeekday31Friday",
             "StAthanasius",
-            "OrdWeekday12Wednesday"
+            "OrdWeekday12Wednesday",
+            "OrdWeekday26Friday"
         ],
         "reinstated_events": [],
         "reinstated_events_keys": [],
