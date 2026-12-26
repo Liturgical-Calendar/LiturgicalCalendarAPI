@@ -20,6 +20,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Http\Message\ResponseInterface;
 use Swaggest\JsonSchema\Schema;
+use LiturgicalCalendar\Tests\Support\MessageTexts;
 
 /**
  * The day of Holy Week on which the Chrism Mass is celebrated (`chrism_mass`, #1263).
@@ -150,7 +151,7 @@ final class CalendarChrismMassTest extends AbstractHandlerTestCase
             'settings' => $body['settings'],
             'days'     => $days,
             'events'   => $events,
-            'messages' => array_values(array_filter($body['messages'], 'is_string'))
+            'messages' => MessageTexts::of($body['messages'])
         ];
     }
 

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Tests\Handlers;
 
+use LiturgicalCalendar\Api\Models\Calendar\CalendarMessage;
+use LiturgicalCalendar\Api\Enum\MessageKind;
 use LiturgicalCalendar\Api\Enum\JsonData;
 use LiturgicalCalendar\Api\Handlers\CalendarHandler;
 use LiturgicalCalendar\Api\DateTime;
@@ -20,6 +22,7 @@ use LiturgicalCalendar\Api\Http\Logs\LoggerFactory;
 use LiturgicalCalendar\Api\Router;
 use LiturgicalCalendar\Tests\Support\ShadowProjectRootTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
+use LiturgicalCalendar\Tests\Support\MessageTexts;
 
 /**
  * A national `moveEvent` row may cite a decree instead of a Missal (#1256): the messages then name the decree.
@@ -125,7 +128,7 @@ final class CalendarHandlerMoveByDecreeTest extends AbstractHandlerTestCase
         $body = $this->decodeJsonBody($response);
         self::assertIsArray($body['messages'] ?? null);
 
-        return array_values(array_filter($body['messages'], 'is_string'));
+        return MessageTexts::of($body['messages']);
     }
 
     public function testTheTransferMessageCitesTheDecree(): void
@@ -189,9 +192,10 @@ final class CalendarHandlerMoveByDecreeTest extends AbstractHandlerTestCase
         $messages = ( new \ReflectionProperty(CalendarHandler::class, 'Messages') )->getValue($handler);
         self::assertIsArray($messages);
         self::assertCount(1, $messages);
-        self::assertIsString($messages[0]);
-        self::assertStringContainsString('would have been transferred', $messages[0]);
-        self::assertStringContainsString('as per a decree of the Bishops\' Conference (Prot. N. 1/16)', $messages[0]);
-        self::assertStringNotContainsString('Missal', $messages[0]);
+        self::assertInstanceOf(CalendarMessage::class, $messages[0]);
+        self::assertSame(MessageKind::SUPPRESSED, $messages[0]->kind);
+        self::assertStringContainsString('would have been transferred', $messages[0]->text);
+        self::assertStringContainsString('as per a decree of the Bishops\' Conference (Prot. N. 1/16)', $messages[0]->text);
+        self::assertStringNotContainsString('Missal', $messages[0]->text);
     }
 }

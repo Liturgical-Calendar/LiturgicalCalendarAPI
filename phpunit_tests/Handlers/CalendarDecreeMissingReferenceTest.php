@@ -10,6 +10,7 @@ use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
 use LiturgicalCalendar\Api\Http\Logs\LoggerFactory;
 use LiturgicalCalendar\Api\Router;
 use LiturgicalCalendar\Tests\Support\ShadowProjectRootTrait;
+use LiturgicalCalendar\Tests\Support\MessageTexts;
 
 /**
  * A mobile decree whose celebration is relative to one the calendar does not have is reported, not dated: no day can
@@ -91,7 +92,7 @@ final class CalendarDecreeMissingReferenceTest extends AbstractHandlerTestCase
             $body = $this->decodeJsonBody($response);
             self::assertIsArray($body['messages'] ?? null);
             $reported = array_filter(
-                $body['messages'],
+                MessageTexts::of($body['messages']),
                 static fn (mixed $m): bool => is_string($m) && str_contains($m, 'NoSuchCelebration')
             );
             self::assertNotSame([], $reported, "{$yearType}: no message names the missing celebration");
