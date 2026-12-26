@@ -5905,6 +5905,7 @@ final class CalendarHandler extends AbstractHandler
                     $this->properKeys[$liturgicalEvent->event_key] = true;
                     $this->touchDay($existingLiturgicalEvent->date);
                     $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($liturgicalEvent->event_key);
+                    $this->reduceCoincidingObligatoryMemorials($liturgicalEvent->event_key);
                 } else {
                     $this->Messages[] = sprintf(
                         /**translators:
@@ -7338,23 +7339,61 @@ final class CalendarHandler extends AbstractHandler
         if ($row->grade->value < LitGrade::FEAST->value) {
             $this->restoreSettledAwayMemorials($key);
         }
+        $this->reduceCoincidingObligatoryMemorials($key);
+    }
+
+    /**
+     * Reduces a celebration that is now an obligatory memorial, and every other obligatory memorial of its day, to
+     * optional memorials, with a message for each, as when a memorial is created on the day of another
+     * ({@see self::handleLiturgicalEventCreationWithCoincidence()}): a grade row that raises a memorial, or lowers a
+     * celebration to one, must not leave two obligatory memorials on one day. Memorials kept only where they apply take
+     * no part in precedence and keep their grade.
+     *
+     * @param string $key The key of the celebration whose grade has changed.
+     */
+    private function reduceCoincidingObligatoryMemorials(string $key): void
+    {
+        $event = $this->Cal->getLiturgicalEvent($key);
+        if (null === $event || LitGrade::MEMORIAL !== $event->grade || $event->only_where_applicable) {
+            return;
+        }
+        $coincidingMemorials = array_filter(
+            $this->Cal->getCalEventsFromDate($event->date),
+            static fn (LiturgicalEvent $el, string $elKey): bool => $elKey !== $key && LitGrade::MEMORIAL === $el->grade && false === $el->only_where_applicable,
+            ARRAY_FILTER_USE_BOTH
+        );
+        if ([] === $coincidingMemorials) {
+            return;
+        }
+        $this->Cal->setProperty($key, 'grade', LitGrade::MEMORIAL_OPT);
+        foreach ($coincidingMemorials as $coincidingKey => $coinciding) {
+            $this->Cal->setProperty($coincidingKey, 'grade', LitGrade::MEMORIAL_OPT);
+            $this->addDatedMessage($event->date, null, sprintf(
+                /**translators:
+                 * 1. Name of the first coinciding Memorial
+                 * 2. Name of the second coinciding Memorial
+                 * 3. Requested calendar year
+                 * 4. Source of the information
+                 */
+                _('The Memorial \'%1$s\' coincides with another Memorial \'%2$s\' in the year %3$d. They are both reduced in rank to optional memorials.'),
+                $event->name,
+                $coinciding->name,
+                $this->CalendarParams->Year
+            ));
+        }
     }
 
     /**
      * Gives back the memorials that settling a day removed because of a celebration a diocese has now lowered below a
      * Feast, no longer listed as suppressed, and withdraws the messages that reported their suppression, so that the day
-     * is as it would be had the celebration had the lower grade from the start. As when a memorial is created on the day
-     * of another ({@see self::handleLiturgicalEventCreationWithCoincidence()}), a celebration lowered to a memorial and
-     * a memorial given back beside it are both reduced to optional memorials, with a message. The diocese's own settling
-     * of the day then decides about the rest.
+     * is as it would be had the celebration had the lower grade from the start. A celebration lowered to a memorial and
+     * a memorial given back beside it are then both reduced to optional memorials
+     * ({@see self::reduceCoincidingObligatoryMemorials()}). The diocese's own settling of the day decides about the rest.
      *
      * @param string $byEventKey The key of the lowered celebration.
      */
     private function restoreSettledAwayMemorials(string $byEventKey): void
     {
-        // Read once: reducing the lowered celebration beside the first memorial must not spare the others
-        $lowered            = $this->Cal->getLiturgicalEvent($byEventKey);
-        $loweredToAMemorial = null !== $lowered && LitGrade::MEMORIAL === $lowered->grade && false === $lowered->only_where_applicable;
         foreach ($this->settledAwayMemorials[$byEventKey] ?? [] as $settled) {
             if (null !== $this->Cal->getLiturgicalEvent($settled['key'])) {
                 continue;
@@ -7364,28 +7403,6 @@ final class CalendarHandler extends AbstractHandler
                 $this->Cal->reinstateEvent($settled['key']);
             }
             $this->withdrawMessages($settled['messages']);
-
-            if (
-                $loweredToAMemorial
-                && null !== $lowered
-                && LitGrade::MEMORIAL === $settled['event']->grade
-                && false === $settled['event']->only_where_applicable
-            ) {
-                $this->Cal->setProperty($byEventKey, 'grade', LitGrade::MEMORIAL_OPT);
-                $this->Cal->setProperty($settled['key'], 'grade', LitGrade::MEMORIAL_OPT);
-                $this->addDatedMessage($lowered->date, null, sprintf(
-                    /**translators:
-                     * 1. Name of the first coinciding Memorial
-                     * 2. Name of the second coinciding Memorial
-                     * 3. Requested calendar year
-                     * 4. Source of the information
-                     */
-                    _('The Memorial \'%1$s\' coincides with another Memorial \'%2$s\' in the year %3$d. They are both reduced in rank to optional memorials.'),
-                    $lowered->name,
-                    $settled['event']->name,
-                    $this->CalendarParams->Year
-                ));
-            }
         }
         unset($this->settledAwayMemorials[$byEventKey]);
     }

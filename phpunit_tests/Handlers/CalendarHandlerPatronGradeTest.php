@@ -28,14 +28,16 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * - Canada gains a row making St Andrew (30 November, a Feast) a patron at the grade of a memorial, one making St
  *   Matthew (21 September, a Feast) a patron Solemnity, which takes the place of a Sunday in 2025, and a grade row
  *   raising St Eusebius of Vercelli (2 August, an optional memorial) to a Feast, which suppresses St Peter Julian
- *   Eymard on the same day, a new Feast on 11 August, which suppresses the memorial of St Clare, and grade rows raising
- *   Sts Fabian and Sebastian (20 January) to memorials beside a new Feast on their day, which suppresses them both;
+ *   Eymard on the same day, a new Feast on 11 August, which suppresses the memorial of St Clare, a grade row raising
+ *   St Fabian (20 January) to a memorial beside a new Feast on his day, which suppresses him and the optional memorial
+ *   of St Sebastian, and grade rows raising St George and St Adalbert (23 April) to memorials;
  * - Charlottetown gains a row making St Lawrence (10 August, a Feast) a patron at the grade of a memorial, and grade
  *   rows lowering St Matthew back to a Feast, St Eusebius back to an optional memorial, the Feasts of 11 August and 20
  *   January to memorials, and St Bartholomew
  *   (24 August, a Feast, on a Monday in 2026) to an optional memorial, and raising St John Eudes (19 August, an
  *   optional memorial, on a Wednesday in 2026) to a memorial and the Immaculate Heart of Mary, a celebration of the
- *   temporale, to a Feast;
+ *   temporale, to a Feast, and grade rows raising St Wenceslaus and Sts Lawrence Ruiz and companions (28 September) to
+ *   memorials;
  * - a group `ca-grade-test` has Charlottetown as its member.
  */
 #[CoversClass(CalendarHandler::class)]
@@ -96,12 +98,16 @@ final class CalendarHandlerPatronGradeTest extends AbstractHandlerTestCase
                 'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 1970, 'reason' => 'Test row.']
             ],
             [
-                'liturgical_event' => ['event_key' => 'StSebastian', 'grade' => LitGrade::MEMORIAL->value],
+                'liturgical_event' => ['event_key' => 'TestFeastJan20', 'day' => 20, 'month' => 1, 'color' => ['white'], 'grade' => LitGrade::FEAST->value, 'common' => []],
+                'metadata'         => ['action' => 'createNew', 'since_year' => 1970]
+            ],
+            [
+                'liturgical_event' => ['event_key' => 'StGeorge', 'grade' => LitGrade::MEMORIAL->value],
                 'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 1970, 'reason' => 'Test row.']
             ],
             [
-                'liturgical_event' => ['event_key' => 'TestFeastJan20', 'day' => 20, 'month' => 1, 'color' => ['white'], 'grade' => LitGrade::FEAST->value, 'common' => []],
-                'metadata'         => ['action' => 'createNew', 'since_year' => 1970]
+                'liturgical_event' => ['event_key' => 'StAdalbert', 'grade' => LitGrade::MEMORIAL->value],
+                'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 1970, 'reason' => 'Test row.']
             ]
         ]);
 
@@ -163,6 +169,14 @@ final class CalendarHandlerPatronGradeTest extends AbstractHandlerTestCase
             ],
             [
                 'liturgical_event' => ['event_key' => 'ImmaculateHeart', 'grade' => LitGrade::FEAST->value],
+                'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 1970, 'reason' => 'Test row.']
+            ],
+            [
+                'liturgical_event' => ['event_key' => 'StWenceslaus', 'grade' => LitGrade::MEMORIAL->value],
+                'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 1970, 'reason' => 'Test row.']
+            ],
+            [
+                'liturgical_event' => ['event_key' => 'StsLawrenceRuiz', 'grade' => LitGrade::MEMORIAL->value],
                 'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 1970, 'reason' => 'Test row.']
             ]
         ]);
@@ -347,9 +361,10 @@ final class CalendarHandlerPatronGradeTest extends AbstractHandlerTestCase
     }
 
     /**
-     * A Feast of the nation on Wednesday 11 August 2027 suppresses the memorial of St Clare; the diocese lowers it to a
-     * memorial, so, as when a memorial is created on the day of another, both are reduced to optional memorials, with
-     * a message, and the day keeps its weekday.
+     * A Feast of the nation on Wednesday 20 January 2027 suppresses the memorial of St Fabian and the optional memorial
+     * of St Sebastian; the diocese lowers it to a memorial, so both are given back and, as when a memorial is created on
+     * the day of another, the lowered Feast and St Fabian are reduced to optional memorials, and the day keeps its
+     * weekday.
      */
     public function testADiocesanGradeRowLoweringAFeastToAMemorialReducesEveryMemorialItGivesBack(): void
     {
@@ -368,7 +383,44 @@ final class CalendarHandlerPatronGradeTest extends AbstractHandlerTestCase
     }
 
     /**
-     * The same, with a single memorial given back.
+     * Two optional memorials of one day, St Wenceslaus and Sts Lawrence Ruiz and companions on 28 September, both raised
+     * to obligatory memorials by the diocese's grade rows, are both reduced to optional memorials, as when a memorial is
+     * created on the day of another, and the weekday stays.
+     */
+    public function testTwoDiocesanGradeRowsRaisingMemorialsOfOneDayReduceBothToOptional(): void
+    {
+        $calendar = $this->calendar('diocese/charlo_ca', 2027);
+
+        self::assertObligatoryMemorialsOfOneDayReduced($calendar, '2027-09-28', 'StWenceslaus', 'StsLawrenceRuiz');
+    }
+
+    /**
+     * The same, for two grade rows of a nation: St George and St Adalbert on 23 April.
+     */
+    public function testTwoNationalGradeRowsRaisingMemorialsOfOneDayReduceBothToOptional(): void
+    {
+        $calendar = $this->calendar('nation/CA', 2027);
+
+        self::assertObligatoryMemorialsOfOneDayReduced($calendar, '2027-04-23', 'StGeorge', 'StAdalbert');
+    }
+
+    /**
+     * @param array{days:array<string,list<string>>,events:array<string,array<string,mixed>>,messages:list<string>,suppressed:list<string>} $calendar
+     */
+    private static function assertObligatoryMemorialsOfOneDayReduced(array $calendar, string $date, string ...$keys): void
+    {
+        $day = $calendar['days'][$date];
+        foreach ($keys as $key) {
+            self::assertContains($key, $day);
+            self::assertSame(LitGrade::MEMORIAL_OPT->value, $calendar['events'][$key]['grade'], $key);
+        }
+        self::assertCount(1, array_filter($day, static fn (string $key): bool => !in_array($key, $keys, true)), implode(', ', $day));
+        $names = array_map(static fn (string $key): string => (string) $calendar['events'][$key]['name'], $keys);
+        self::assertCount(1, self::messagesWith($calendar['messages'], 'optional memorials', ...$names));
+    }
+
+    /**
+     * The same on Wednesday 11 August 2027, where the Feast suppresses the memorial of St Clare alone, with one message.
      */
     public function testADiocesanGradeRowLoweringAFeastToAMemorialReducesTheMemorialItGivesBack(): void
     {
