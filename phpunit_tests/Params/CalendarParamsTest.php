@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LiturgicalCalendar\Tests\Params;
 
 use LiturgicalCalendar\Api\Enum\Ascension;
+use LiturgicalCalendar\Api\Enum\ChrismMass;
 use LiturgicalCalendar\Api\Enum\CorpusChristi;
 use LiturgicalCalendar\Api\Enum\Epiphany;
 use LiturgicalCalendar\Api\Enum\JsonData;
@@ -159,6 +160,25 @@ final class CalendarParamsTest extends TestCase
         $this->expectExceptionMessage('parameter `corpus_christi`');
 
         $params->setParams(['corpus_christi' => 'NOPE']);
+    }
+
+    public function testChrismMassIsHolyThursdayUnlessRequested(): void
+    {
+        $params = new CalendarParams();
+        self::assertNull($params->ChrismMass);
+
+        $params->setParams(['chrism_mass' => 'HOLY_TUESDAY']);
+        self::assertSame(ChrismMass::HOLY_TUESDAY, $params->ChrismMass);
+    }
+
+    public function testInvalidChrismMassIsRejected(): void
+    {
+        $params = new CalendarParams();
+
+        $this->expectException(ValidationException::class);
+        $this->expectExceptionMessage('parameter `chrism_mass`');
+
+        $params->setParams(['chrism_mass' => 'HOLY_FRIDAY']);
     }
 
     public function testYearTypeIsApplied(): void

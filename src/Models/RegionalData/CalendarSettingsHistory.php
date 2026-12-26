@@ -3,6 +3,7 @@
 namespace LiturgicalCalendar\Api\Models\RegionalData;
 
 use LiturgicalCalendar\Api\Enum\Ascension;
+use LiturgicalCalendar\Api\Enum\ChrismMass;
 use LiturgicalCalendar\Api\Enum\CorpusChristi;
 use LiturgicalCalendar\Api\Enum\Epiphany;
 use LiturgicalCalendar\Api\Enum\ImpededSolemnityTransfer;
@@ -26,6 +27,7 @@ use LiturgicalCalendar\Api\Enum\SundayTransfer;
  *      assumption?:string,
  *      all_saints?:string,
  *      impeded_solemnity_transfer?:string,
+ *      chrism_mass?:string,
  *      eternal_high_priest?:bool,
  *      holydays_of_obligation?:array<string,bool>
  * }
@@ -44,10 +46,11 @@ final class CalendarSettingsHistory
         'assumption'                 => SundayTransfer::class,
         'all_saints'                 => SundayTransfer::class,
         'impeded_solemnity_transfer' => ImpededSolemnityTransfer::class,
+        'chrism_mass'                => ChrismMass::class,
     ];
 
     /** The settings a diocesan calendar can set for itself. */
-    public const array DIOCESAN_SETTINGS = ['epiphany', 'ascension', 'corpus_christi', 'assumption', 'all_saints'];
+    public const array DIOCESAN_SETTINGS = ['epiphany', 'ascension', 'corpus_christi', 'assumption', 'all_saints', 'chrism_mass'];
 
     public const array NATIONAL_SETTINGS = [...self::DIOCESAN_SETTINGS, 'impeded_solemnity_transfer', 'eternal_high_priest', 'holydays_of_obligation'];
 

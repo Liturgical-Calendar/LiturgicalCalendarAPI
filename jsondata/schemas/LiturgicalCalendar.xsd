@@ -225,6 +225,16 @@
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
+              <xs:element name="ChrismMass" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:enumeration value="HOLY_THURSDAY" />
+                    <xs:enumeration value="HOLY_WEDNESDAY" />
+                    <xs:enumeration value="HOLY_TUESDAY" />
+                    <xs:enumeration value="HOLY_MONDAY" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
               <xs:element name="Locale" type="xs:string" />
               <xs:element name="ReturnType">
                 <xs:simpleType>

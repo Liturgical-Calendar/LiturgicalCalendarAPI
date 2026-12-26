@@ -381,6 +381,11 @@ text instead — which is how a stale `locales` declaration surfaces.
     on any other impeded day (Palm Sunday, Easter Sunday, Holy Week, the Octave of Easter, another solemnity), the
     solemnity is not added, and a message refers the case to the Bishops' Conference under GNLY n. 60, naming the
     nearest free day before and after within the civil year (7 December 2025 is not moved: 8 December is impeded).
+    `chrism_mass` is optional, in a nation (the default for its dioceses), a diocese (which overrides it) or the request
+    for the General Roman Calendar: `HOLY_THURSDAY` (the default), `HOLY_WEDNESDAY`, `HOLY_TUESDAY` or `HOLY_MONDAY`.
+    `HolyThursChrism` is then dated on that day, in Lent, beside the weekday of Holy Week, which keeps its own entry;
+    a message says so. A member of a group keeping another day than its nation has its Chrism Mass beside the others.
+    The Ambrosian rite has no Chrism Mass and ignores it.
   - `dioceses/`: Diocesan calendars. A row's `until_year` is exclusive, as in every other layer: `"until_year": 2024`
     means the row applies up to 2023 (until December 2026 the diocesan layer alone read it as inclusive).
   - `diocesan_groups/`: Groups of dioceses, one `{group_id}.json` each, where the id is the lowercase nation code and a

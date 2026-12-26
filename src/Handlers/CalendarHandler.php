@@ -22,6 +22,7 @@ use LiturgicalCalendar\Api\Enum\LitLocale;
 use LiturgicalCalendar\Api\Enum\Rite;
 use LiturgicalCalendar\Api\Enum\SundayTransfer;
 use LiturgicalCalendar\Api\Enum\ImpededSolemnityTransfer;
+use LiturgicalCalendar\Api\Enum\ChrismMass;
 use LiturgicalCalendar\Api\Enum\RomanMissal;
 use LiturgicalCalendar\Api\Enum\YearType;
 use LiturgicalCalendar\Api\Enum\GrammaticalGender;
@@ -544,6 +545,7 @@ final class CalendarHandler extends AbstractHandler
             $this->CalendarParams->Locale                   = LitLocale::LATIN;
             $this->CalendarParams->EternalHighPriest        = false;
             $this->CalendarParams->ImpededSolemnityTransfer = null;
+            $this->CalendarParams->ChrismMass               = null;
             $this->CalendarParams->HolyDaysOfObligation     = [
                 'Christmas'            => true,
                 'Epiphany'             => true,
@@ -570,6 +572,7 @@ final class CalendarHandler extends AbstractHandler
             $this->CalendarParams->Assumption               = $settings->assumption;
             $this->CalendarParams->AllSaints                = $settings->all_saints;
             $this->CalendarParams->ImpededSolemnityTransfer = $settings->impeded_solemnity_transfer;
+            $this->CalendarParams->ChrismMass               = $settings->chrism_mass;
             $this->CalendarParams->EternalHighPriest        = $settings->eternal_high_priest;
             $this->CalendarParams->HolyDaysOfObligation     = $settings->holydays_of_obligation;
         }
@@ -602,6 +605,8 @@ final class CalendarHandler extends AbstractHandler
      * that keys the engine cache is computed and before the `settings` block is echoed, is
      * what makes the announced values and the applied values the same values by construction.
      *
+     * The Ambrosian temporale has no Chrism Mass, so `chrism_mass` is cleared as well, and neither applied nor echoed.
+     *
      * The Roman rite fixes nothing at rite level, so this is a no-op for it and the existing
      * General Roman / national / diocesan precedence is untouched.
      *
@@ -630,6 +635,7 @@ final class CalendarHandler extends AbstractHandler
         $this->CalendarParams->Assumption               = null;
         $this->CalendarParams->AllSaints                = null;
         $this->CalendarParams->ImpededSolemnityTransfer = null;
+        $this->CalendarParams->ChrismMass               = null;
         $this->CalendarParams->EternalHighPriest        = $fixedSettings->eternal_high_priest;
         $this->CalendarParams->HolyDaysOfObligation     = $fixedSettings->holydays_of_obligation;
     }
@@ -724,6 +730,10 @@ final class CalendarHandler extends AbstractHandler
                     case 'all_saints':
                         /** @var SundayTransfer $value */
                         $this->CalendarParams->AllSaints = $value;
+                        break;
+                    case 'chrism_mass':
+                        /** @var ChrismMass $value */
+                        $this->CalendarParams->ChrismMass = $value;
                         break;
                 }
             }
@@ -6650,6 +6660,39 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
+     * The note that the Chrism Mass is celebrated on an earlier day of Holy Week than Holy Thursday, as the calendar's
+     * `chrism_mass` setting (or the request) says (#1263). The temporale has already dated it there, beside the weekday
+     * of Holy Week, which keeps its own entry. Nothing is said when it stays on Holy Thursday.
+     */
+    private function addChrismMassMessage(): void
+    {
+        $chrismMass = $this->CalendarParams->ChrismMass ?? ChrismMass::HOLY_THURSDAY;
+        if ($chrismMass === ChrismMass::HOLY_THURSDAY) {
+            return;
+        }
+
+        $weekdayKey = match ($chrismMass) {
+            ChrismMass::HOLY_WEDNESDAY => 'WedHolyWeek',
+            ChrismMass::HOLY_TUESDAY   => 'TueHolyWeek',
+            ChrismMass::HOLY_MONDAY    => 'MonHolyWeek',
+        };
+        $event   = $this->Cal->getLiturgicalEvent('HolyThursChrism');
+        $weekday = $this->Cal->getLiturgicalEvent($weekdayKey);
+        if (null === $event || null === $weekday) {
+            return;
+        }
+
+        $this->addDatedMessage($event->date, null, sprintf(
+            /**translators: 1: Name of the Chrism Mass, 2: Name of the weekday of Holy Week on which it is celebrated, 3: Date on which it is celebrated, 4: Requested calendar year */
+            _('\'%1$s\' is celebrated on %2$s (%3$s) in the year %4$d, instead of Holy Thursday, as set by the calendar.'),
+            $event->name,
+            $weekday->name,
+            $this->localeDateFormatter->formatLocalizedDate($event->date),
+            $this->CalendarParams->Year
+        ));
+    }
+
+    /**
      * Calculates the liturgical events based on the order of precedence of liturgical days
      * as per the General Norms for the Liturgical Year and the Calendar ( issued on Feb. 14 1969 )
      *
@@ -6696,6 +6739,7 @@ final class CalendarHandler extends AbstractHandler
             $this->Messages
         );
         $riteProfile->temporaleEngine()->buildTemporale($temporaleContext);
+        $this->addChrismMassMessage();
 
         $this->loadPropriumDeSanctisData(RomanMissal::EDITIO_TYPICA_1970);
         $this->calculateFixedSolemnities(); //this will also handle All Souls Day
@@ -7920,6 +7964,9 @@ final class CalendarHandler extends AbstractHandler
         }
         if (null !== $this->CalendarParams->ImpededSolemnityTransfer) {
             $settings->impeded_solemnity_transfer = $this->CalendarParams->ImpededSolemnityTransfer;
+        }
+        if (null !== $this->CalendarParams->ChrismMass) {
+            $settings->chrism_mass = $this->CalendarParams->ChrismMass;
         }
         $settings->locale                 = LitLocale::$RUNTIME_LOCALE;
         $settings->return_type            = $this->CalendarParams->ReturnType;

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LiturgicalCalendar\Tests\Models\Calendar;
 
 use LiturgicalCalendar\Api\Enum\Ascension;
+use LiturgicalCalendar\Api\Enum\ChrismMass;
 use LiturgicalCalendar\Api\Enum\CorpusChristi;
 use LiturgicalCalendar\Api\Enum\Epiphany;
 use LiturgicalCalendar\Api\Enum\SundayTransfer;
@@ -70,6 +71,23 @@ final class GroupMemberSettingsLayerTest extends TestCase
         self::assertTrue(GroupMemberSettingsLayer::settingsDiffer($national, new MetadataDiocesanCalendarSettings(Epiphany::JAN6)));
         self::assertTrue(GroupMemberSettingsLayer::settingsDiffer($national, new MetadataDiocesanCalendarSettings(null, Ascension::THURSDAY)));
         self::assertTrue(GroupMemberSettingsLayer::settingsDiffer($national, new MetadataDiocesanCalendarSettings(null, null, CorpusChristi::THURSDAY)));
+    }
+
+    /**
+     * The Chrism Mass is a celebration of the Proper of Time: a member keeping it on another day than the nation is
+     * calculated on its own. The nation that does not say keeps it on Holy Thursday.
+     */
+    public function testTheDayOfTheChrismMassMakesAMemberDiffer(): void
+    {
+        $national = self::nationalParams();
+        $onDay    = static fn (ChrismMass $day): MetadataDiocesanCalendarSettings => new MetadataDiocesanCalendarSettings(null, null, null, null, null, $day);
+
+        self::assertTrue(GroupMemberSettingsLayer::settingsDiffer($national, $onDay(ChrismMass::HOLY_TUESDAY)));
+        self::assertFalse(GroupMemberSettingsLayer::settingsDiffer($national, $onDay(ChrismMass::HOLY_THURSDAY)));
+
+        $national->ChrismMass = ChrismMass::HOLY_TUESDAY;
+        self::assertFalse(GroupMemberSettingsLayer::settingsDiffer($national, $onDay(ChrismMass::HOLY_TUESDAY)));
+        self::assertTrue(GroupMemberSettingsLayer::settingsDiffer($national, $onDay(ChrismMass::HOLY_THURSDAY)));
     }
 
     /**
