@@ -12,7 +12,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-26 12:04+0000\n"
 "PO-Revision-Date: 2026-12-26 12:21+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Latin <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/la/>\n"
 "Language: la\n"
@@ -2064,9 +2064,9 @@ msgstr "%1$s (Prot. N. %2$s)"
 
 #. translators: a weekday of Advent. 1: the weekday ("Monday"); 2: the ordinal of the week in lower case ("first"); 3: the same ordinal capitalized ("First"). Use the placeholders your Missal's wording needs, in its order
 #: src/WeekdayNameBuilder.php:299
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s of the %3$s Week of Advent"
-msgstr "%1$s feria hebdomadis Adventus %3$s"
+msgstr "%1$s hebdomadæ %2$s Adventus"
 
 #. translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week of Advent"
 #: src/WeekdayNameBuilder.php:301
@@ -2076,9 +2076,9 @@ msgstr "Hebdomadæ %s Adventus"
 
 #. translators: a weekday of Lent. 1: the weekday ("Monday"); 2: the ordinal of the week in lower case ("first"); 3: the same ordinal capitalized ("First"). Use the placeholders your Missal's wording needs, in its order
 #: src/WeekdayNameBuilder.php:312
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s of the %3$s Week of Lent"
-msgstr "%1$s feria hebdomadis Quadragesimae %3$s"
+msgstr "%1$s hebdomadæ %2$s Quadragesimæ"
 
 #. translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week of Lent"
 #: src/WeekdayNameBuilder.php:314
@@ -2088,9 +2088,9 @@ msgstr "Hebdomadæ %s Quadragesimæ"
 
 #. translators: a weekday of Easter Time. 1: the weekday ("Monday"); 2: the ordinal of the week in lower case ("second"); 3: the same ordinal capitalized ("Second"). Use the placeholders your Missal's wording needs, in its order
 #: src/WeekdayNameBuilder.php:325
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s of the %3$s Week of Easter"
-msgstr "%1$s feria hebdomadis Paschae %3$s"
+msgstr "%1$s hebdomadæ %2$s Paschæ"
 
 #. translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week of Easter"
 #: src/WeekdayNameBuilder.php:327
@@ -2100,9 +2100,9 @@ msgstr "Hebdomadæ %s Paschæ"
 
 #. translators: a weekday of Ordinary Time. 1: the weekday ("Monday"); 2: the ordinal of the week in lower case ("twenty-third"); 3: the same ordinal capitalized ("Twenty-Third"). Use the placeholders your Missal's wording needs, in its order
 #: src/WeekdayNameBuilder.php:338
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s of the %3$s Week in Ordinary Time"
-msgstr "%1$s feria hebdomadis per annum %3$s"
+msgstr "%1$s hebdomadæ %2$s per annum"
 
 #. translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week in Ordinary Time"
 #: src/WeekdayNameBuilder.php:340
@@ -2112,7 +2112,7 @@ msgstr "Hebdomadæ %s per annum"
 
 #. translators: a weekday between Ash Wednesday and the First Sunday of Lent. 1: the weekday ("Thursday")
 #: src/WeekdayNameBuilder.php:352
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s after Ash Wednesday"
 msgstr "%1$s post Cineres"
 
@@ -2123,9 +2123,9 @@ msgstr "post Cineres"
 
 #. translators: a day of the Octave of Christmas. 1: the ordinal of the day in lower case ("second"); 2: the same ordinal capitalized ("Second")
 #: src/WeekdayNameBuilder.php:370
-#, fuzzy, php-format
+#, php-format
 msgid "%2$s Day within the Octave of the Nativity of the Lord"
-msgstr "%2$s dies intra octavam Nativitatis Domini"
+msgstr "Dies %1$s infra octavam Nativitatis Domini"
 
 #. translators: %s is an ordinal number (second, third...). Being replaced by "%2$s Day within the Octave of the Nativity of the Lord"
 #: src/WeekdayNameBuilder.php:373
@@ -2135,9 +2135,9 @@ msgstr "Dies %s infra octavam Nativitatis Domini"
 
 #. translators: a weekday of Christmas Time from 2 January to the Baptism of the Lord. 1: the weekday ("Monday"); 2: the day and month ("3 January"); Italian: "Feria propria del %2$s". Use the placeholders your Missal's wording needs, in its order
 #: src/WeekdayNameBuilder.php:389
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s - Christmas Weekday"
-msgstr "%1$s - Feria temporis Nativitatis"
+msgstr "%1$s temporis Nativitatis"
 
 #. translators: Christmas weekday name pattern. Being replaced by "%1$s - Christmas Weekday"
 #: src/WeekdayNameBuilder.php:395
