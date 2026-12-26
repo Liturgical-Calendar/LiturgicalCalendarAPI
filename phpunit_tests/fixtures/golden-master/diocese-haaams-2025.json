@@ -13969,36 +13969,6 @@
             "liturgical_season_lcl": "Gewone tijd"
         },
         {
-            "event_key": "OrdWeekday26Friday",
-            "name": "Vrijdag in de Zes­en­twintigste week door het jaar",
-            "color": [
-                "green"
-            ],
-            "color_lcl": [
-                "groen"
-            ],
-            "grade": 0,
-            "grade_lcl": "weekdag",
-            "grade_abbr": "w",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-10-03T00:00:00+00:00",
-            "year": 2025,
-            "month": 10,
-            "month_short": "okt",
-            "month_long": "oktober",
-            "day": 3,
-            "day_of_the_week_iso8601": 5,
-            "day_of_the_week_short": "vr",
-            "day_of_the_week_long": "vrijdag",
-            "liturgical_year": "JAAR I",
-            "psalter_week": 2,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Gewone tijd"
-        },
-        {
             "event_key": "haaams_nl_HBavo",
             "name": "[ Haarlem–Amsterdam ] H. Bavo",
             "color": [
@@ -14007,9 +13977,9 @@
             "color_lcl": [
                 "wit"
             ],
-            "grade": 2,
-            "grade_lcl": "vrije gedachtenis",
-            "grade_abbr": "g",
+            "grade": 3,
+            "grade_lcl": "Gedachtenis",
+            "grade_abbr": "G",
             "grade_display": null,
             "common": [
                 "Proper"
@@ -14025,7 +13995,7 @@
             "day_of_the_week_iso8601": 5,
             "day_of_the_week_short": "vr",
             "day_of_the_week_long": "vrijdag",
-            "psalter_week": 2,
+            "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Gewone tijd"
         },
@@ -17967,6 +17937,12 @@
                 "date": "2025-06-25T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "haaams_nl_HBavo",
+                "date": "2025-10-03T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "memorials_keys": [
@@ -18027,7 +18003,8 @@
             "StAndrewDungLac",
             "StPioPietrelcina",
             "MaryMotherChurch",
-            "haaams_nl_HAdalbertdiaken"
+            "haaams_nl_HAdalbertdiaken",
+            "haaams_nl_HBavo"
         ],
         "suppressed_events": [
             {
@@ -18317,6 +18294,12 @@
                 "date": "2025-06-25T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "OrdWeekday26Friday",
+                "date": "2025-10-03T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "suppressed_events_keys": [
@@ -18367,7 +18350,8 @@
             "OrdWeekday31Thursday",
             "OrdWeekday31Friday",
             "StAthanasius",
-            "OrdWeekday12Wednesday"
+            "OrdWeekday12Wednesday",
+            "OrdWeekday26Friday"
         ],
         "reinstated_events": [],
         "reinstated_events_keys": [],

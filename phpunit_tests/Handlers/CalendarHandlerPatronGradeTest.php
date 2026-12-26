@@ -319,9 +319,10 @@ final class CalendarHandlerPatronGradeTest extends AbstractHandlerTestCase
     }
 
     /**
-     * Haarlem–Amsterdam lowered St Thérèse of the Child Jesus to an optional memorial from 1979, so that St Bavo, kept on
-     * the same day, was an equal choice. From 2021 St Bavo is on 3 October (Prot. 136/21, 14 April 2021), and St
-     * Thérèse keeps her memorial on 1 October.
+     * Haarlem–Amsterdam kept 1 October as St Bavo or St Thérèse of the Child Jesus from 1979 (Supplement to the
+     * Altaarmissaal, 2020, p. 61), so both are optional memorials there. From 2022 St Bavo is an obligatory memorial on
+     * 3 October (Prot. 136/21, 14 April 2021; the Directorium for 2021-2022, #1205), and St Thérèse keeps her memorial
+     * on 1 October.
      */
     public function testHaarlemAmsterdamKeepsStThereseAndStBavoOnTheirDays(): void
     {
@@ -330,8 +331,14 @@ final class CalendarHandlerPatronGradeTest extends AbstractHandlerTestCase
         self::assertContains('haaams_nl_HBavo', $before['days']['2020-10-01']);
         self::assertCount(1, array_filter($before['days']['2020-10-01'], static fn (string $key): bool => str_starts_with($key, 'OrdWeekday')), 'the weekday is beside two optional memorials');
 
+        // The Directorium for the liturgical year 2021-2022 is the first to give St Bavo on 3 October (#1205)
+        $lastYear = $this->calendar('diocese/haaams_nl', 2021);
+        self::assertSame(LitGrade::MEMORIAL_OPT->value, $lastYear['events']['StThereseChildJesus']['grade']);
+        self::assertContains('haaams_nl_HBavo', $lastYear['days']['2021-10-01']);
+
         $after = $this->calendar('diocese/haaams_nl', 2022);
         self::assertSame(LitGrade::MEMORIAL->value, $after['events']['StThereseChildJesus']['grade']);
+        self::assertSame(LitGrade::MEMORIAL->value, $after['events']['haaams_nl_HBavo']['grade'], 'an obligatory memorial on 3 October');
         self::assertContains('StThereseChildJesus', $after['days']['2022-10-01']);
         self::assertNotContains('haaams_nl_HBavo', $after['days']['2022-10-01']);
         self::assertContains('haaams_nl_HBavo', $after['days']['2022-10-03']);
