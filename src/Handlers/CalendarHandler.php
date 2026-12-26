@@ -7352,6 +7352,9 @@ final class CalendarHandler extends AbstractHandler
      */
     private function restoreSettledAwayMemorials(string $byEventKey): void
     {
+        // Read once: reducing the lowered celebration beside the first memorial must not spare the others
+        $lowered            = $this->Cal->getLiturgicalEvent($byEventKey);
+        $loweredToAMemorial = null !== $lowered && LitGrade::MEMORIAL === $lowered->grade && false === $lowered->only_where_applicable;
         foreach ($this->settledAwayMemorials[$byEventKey] ?? [] as $settled) {
             if (null !== $this->Cal->getLiturgicalEvent($settled['key'])) {
                 continue;
@@ -7362,12 +7365,10 @@ final class CalendarHandler extends AbstractHandler
             }
             $this->withdrawMessages($settled['messages']);
 
-            $lowered = $this->Cal->getLiturgicalEvent($byEventKey);
             if (
-                null !== $lowered
-                && LitGrade::MEMORIAL === $lowered->grade
+                $loweredToAMemorial
+                && null !== $lowered
                 && LitGrade::MEMORIAL === $settled['event']->grade
-                && false === $lowered->only_where_applicable
                 && false === $settled['event']->only_where_applicable
             ) {
                 $this->Cal->setProperty($byEventKey, 'grade', LitGrade::MEMORIAL_OPT);
