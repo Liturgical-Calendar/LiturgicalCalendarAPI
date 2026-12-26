@@ -210,6 +210,50 @@ class Utilities
     }
 
     /**
+     * Adds a <Message> element for each message of the calendar. A message is the array that
+     * {@see \LiturgicalCalendar\Api\Models\Calendar\CalendarMessage::jsonSerialize()} gives, or a plain string.
+     *
+     * @param array<mixed> $messages
+     * @param \SimpleXMLElement $xml The <Messages> element.
+     * @return void
+     * @throws \UnexpectedValueException When an item is neither a message array nor a string.
+     */
+    private static function addMessageElements(array $messages, \SimpleXMLElement $xml): void
+    {
+        foreach ($messages as $idx => $message) {
+            if (is_string($message)) {
+                $xml->addChild('Message', htmlspecialchars($message))->addAttribute('idx', $idx . '');
+                continue;
+            }
+
+            if (
+                false === is_array($message)
+                || false === is_string($message['text'] ?? null)
+                || false === is_string($message['kind'] ?? null)
+                || false === is_array($message['event_keys'] ?? null)
+            ) {
+                throw new \UnexpectedValueException('Value of message ' . $idx . ' must be a calendar message or a string');
+            }
+
+            $el = $xml->addChild('Message');
+            $el->addAttribute('idx', $idx . '');
+            $el->addAttribute('kind', $message['kind']);
+            if (isset($message['date']) && is_string($message['date'])) {
+                $el->addAttribute('date', $message['date']);
+            }
+            $el->addChild('Text', htmlspecialchars($message['text']));
+
+            $eventKeys = $el->addChild('EventKeys');
+            foreach ($message['event_keys'] as $keyIdx => $eventKey) {
+                if (false === is_string($eventKey)) {
+                    throw new \UnexpectedValueException('Event keys of message ' . $idx . ' must be strings');
+                }
+                $eventKeys->addChild('Key', htmlspecialchars($eventKey))->addAttribute('idx', $keyIdx . '');
+            }
+        }
+    }
+
+    /**
      * Recursively convert an associative array to an XML object
      * @param array<string|int,mixed> $data
      * @param \SimpleXMLElement $xml
@@ -218,7 +262,9 @@ class Utilities
     public static function convertArray2XML(array $data, \SimpleXMLElement &$xml): void
     {
         foreach ($data as $key => $value) {
-            if (is_array($value)) {
+            if ('messages' === $key && is_array($value)) {
+                self::addMessageElements($value, $xml->addChild('Messages'));
+            } elseif (is_array($value)) {
                 self::$LAST_ARRAY_KEY = $key;
                 if (self::isNotLitCalEventKey($key)) {
                     // the key will always be a string in this case,
@@ -246,13 +292,7 @@ class Utilities
                 // however XML elements cannot have numerical names, they must have textual names,
                 // so we determine the item element name based on the array to which the item belongs
                 if (is_numeric($key)) {
-                    if (self::$LAST_ARRAY_KEY === 'messages') {
-                        if (false === is_string($value)) {
-                            throw new \UnexpectedValueException('Value of key ' . $key . ' must be a string');
-                        }
-                        $el = $xml->addChild('Message', htmlspecialchars($value));
-                        $el->addAttribute('idx', $key . '');
-                    } elseif (in_array(self::$LAST_ARRAY_KEY, self::EVENT_KEY_ELS, true)) {
+                    if (in_array(self::$LAST_ARRAY_KEY, self::EVENT_KEY_ELS, true)) {
                         if (false === is_string($value)) {
                             throw new \UnexpectedValueException('Value of key ' . $key . ' must be a string');
                         }
