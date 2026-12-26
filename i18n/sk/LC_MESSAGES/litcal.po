@@ -7,9 +7,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-26 12:04+0000\n"
-"PO-Revision-Date: 2026-12-26 12:02+0000\n"
+"PO-Revision-Date: 2026-12-26 12:21+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Slovak <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/sk/>\n"
@@ -2064,7 +2064,7 @@ msgstr "%1$s (Prot. N. %2$s)"
 #: src/WeekdayNameBuilder.php:299
 #, fuzzy, php-format
 msgid "%1$s of the %3$s Week of Advent"
-msgstr "%s adventného týždňa"
+msgstr "%1$s z %3$s v adventnom týždni"
 
 #. translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week of Advent"
 #: src/WeekdayNameBuilder.php:301
@@ -2076,7 +2076,7 @@ msgstr "%s adventného týždňa"
 #: src/WeekdayNameBuilder.php:312
 #, fuzzy, php-format
 msgid "%1$s of the %3$s Week of Lent"
-msgstr "%s pôstneho týždňa"
+msgstr "%1$s z %3$s v pôstnom týždni"
 
 #. translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week of Lent"
 #: src/WeekdayNameBuilder.php:314
@@ -2088,7 +2088,7 @@ msgstr "%s pôstneho týždňa"
 #: src/WeekdayNameBuilder.php:325
 #, fuzzy, php-format
 msgid "%1$s of the %3$s Week of Easter"
-msgstr "%s veľkonočného týždňa"
+msgstr "%1$s z %3$s vo veľkonočnom týždni"
 
 #. translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week of Easter"
 #: src/WeekdayNameBuilder.php:327
@@ -2100,7 +2100,7 @@ msgstr "%s veľkonočného týždňa"
 #: src/WeekdayNameBuilder.php:338
 #, fuzzy, php-format
 msgid "%1$s of the %3$s Week in Ordinary Time"
-msgstr "%s týždňa v Cezročnom období"
+msgstr "%1$s z %3$s v týždni v období cez rok"
 
 #. translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week in Ordinary Time"
 #: src/WeekdayNameBuilder.php:340
@@ -2112,7 +2112,7 @@ msgstr "%s týždňa v Cezročnom období"
 #: src/WeekdayNameBuilder.php:352
 #, fuzzy, php-format
 msgid "%1$s after Ash Wednesday"
-msgstr "po Popolcovej strede"
+msgstr "%1$s po Popolcovej stredy"
 
 #. translators: Being replaced by "%1$s after Ash Wednesday"
 #: src/WeekdayNameBuilder.php:355
@@ -2123,7 +2123,7 @@ msgstr "po Popolcovej strede"
 #: src/WeekdayNameBuilder.php:370
 #, fuzzy, php-format
 msgid "%2$s Day within the Octave of the Nativity of the Lord"
-msgstr "%s v oktáve Veľkej noci"
+msgstr "%2$s deň v oktáve Narodenia Pána"
 
 #. translators: %s is an ordinal number (second, third...). Being replaced by "%2$s Day within the Octave of the Nativity of the Lord"
 #: src/WeekdayNameBuilder.php:373
@@ -2135,7 +2135,7 @@ msgstr "%s deň v Oktáve Narodenia Pána"
 #: src/WeekdayNameBuilder.php:389
 #, fuzzy, php-format
 msgid "%1$s - Christmas Weekday"
-msgstr "%s - Vianočný všedný deň"
+msgstr "%1$s - Vianočný všedný deň"
 
 #. translators: Christmas weekday name pattern. Being replaced by "%1$s - Christmas Weekday"
 #: src/WeekdayNameBuilder.php:395
