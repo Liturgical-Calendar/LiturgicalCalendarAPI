@@ -364,8 +364,53 @@ final class CalendarHandlerPatronGradeTest extends AbstractHandlerTestCase
         self::assertSame(LitGrade::MEMORIAL_OPT->value, $calendar['events']['StBenedict']['grade']);
         $bvm = array_values(array_filter($calendar['days']['2026-07-11'], static fn (string $key): bool => str_starts_with($key, 'SatMemBVM')));
         self::assertCount(1, $bvm, implode(', ', $calendar['days']['2026-07-11']));
-        $keys = array_keys(array_filter($calendar['events'], static fn (string $key): bool => str_starts_with($key, 'SatMemBVM'), ARRAY_FILTER_USE_KEY));
-        self::assertSame(count($keys), count(array_unique($keys)));
+
+        // Every Saturday memorial of the nation is still there, on its day, beside the one added: none was overwritten.
+        // Only 13 June loses it: the Immaculate Heart, an optional memorial with St Anthony that year, is a Feast here
+        $nation   = $this->calendar('nation/CA', 2026);
+        $expected = array_values(array_diff(self::saturdayMemorialDays($nation), ['2026-06-13']));
+        self::assertSame(self::sortedDays([...$expected, '2026-07-11']), self::saturdayMemorialDays($calendar));
+    }
+
+    /**
+     * In Haarlem–Amsterdam in 2011, the Saturday memorial of Our Lady of 25 June is suppressed by a celebration of the
+     * diocese, and St Thérèse, lowered to an optional memorial, leaves Saturday 1 October free for one: the memorial
+     * added there takes a key that names no other occurrence, active or suppressed.
+     */
+    public function testASaturdayMemorialAddedAfterTheDioceseTakesAKeyNotUsedBySuppressedOnes(): void
+    {
+        $calendar = $this->calendar('diocese/haaams_nl', 2011);
+        $bvm      = array_values(array_filter($calendar['days']['2011-10-01'], static fn (string $key): bool => str_starts_with($key, 'SatMemBVM')));
+        self::assertCount(1, $bvm, implode(', ', $calendar['days']['2011-10-01']));
+        self::assertNotEmpty(array_filter($calendar['suppressed'], static fn (string $key): bool => str_starts_with($key, 'SatMemBVM')), 'a Saturday memorial is suppressed in 2011');
+        self::assertNotContains($bvm[0], $calendar['suppressed']);
+    }
+
+    /**
+     * @param array{days:array<string,list<string>>} $calendar
+     * @return list<string>
+     */
+    private static function saturdayMemorialDays(array $calendar): array
+    {
+        $days = [];
+        foreach ($calendar['days'] as $day => $keys) {
+            foreach ($keys as $key) {
+                if (str_starts_with($key, 'SatMemBVM')) {
+                    $days[] = $day;
+                }
+            }
+        }
+        return self::sortedDays($days);
+    }
+
+    /**
+     * @param list<string> $days
+     * @return list<string>
+     */
+    private static function sortedDays(array $days): array
+    {
+        sort($days);
+        return $days;
     }
 
     /**

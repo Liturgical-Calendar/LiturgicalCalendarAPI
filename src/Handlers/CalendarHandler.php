@@ -4627,7 +4627,8 @@ final class CalendarHandler extends AbstractHandler
      * III. 15. ***Saturday Memorial of the Blessed Virgin Mary: On Saturdays in Ordinary Time when there is no obligatory memorial, an optional memorial of the Blessed Virgin Mary is allowed.***
      *
      * @param bool $onlyMissing Once a diocese's rows are applied: add it only on the Saturdays that do not have it yet
-     *                          (a row lowered their memorial), under keys not in use, numbered after the existing ones.
+     *                          (a row lowered their memorial), under keys that name no other occurrence, active or
+     *                          suppressed.
      */
     private function calculateSaturdayMemorialBVM(bool $onlyMissing = false): void
     {
@@ -4642,7 +4643,7 @@ final class CalendarHandler extends AbstractHandler
                 }
                 do {
                     $memID = 'SatMemBVM' . ++$SatMemBVM_cnt;
-                } while ($onlyMissing && null !== $this->Cal->getLiturgicalEvent($memID));
+                } while ($onlyMissing && ( null !== $this->Cal->getLiturgicalEvent($memID) || $this->Cal->isSuppressed($memID) ));
                 $name     = _('Saturday Memorial of the Blessed Virgin Mary');
                 $litEvent = new LiturgicalEvent(
                     $name,
