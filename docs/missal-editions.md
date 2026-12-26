@@ -6,7 +6,8 @@ edition is in use from `RomanMissal::getInUseFrom()` until the next one is: the 
 first edition listed also covers the years before it.
 
 Weblate holds the current wording of every name. Two files, kept in the edition's folder
-(`jsondata/sourcedata/rite/roman/missals/propriumdesanctis_<EDITION>/`) and never sent to Weblate, record what an
+(`jsondata/sourcedata/rite/roman/missal_editions/<EDITION>/`, outside the missals tree, whose folders each hold a
+sanctorale) and never sent to Weblate, record what an
 edition says otherwise. A nation's Missal of one period concerns no other language.
 
 ## `name_overrides/<locale>.json`

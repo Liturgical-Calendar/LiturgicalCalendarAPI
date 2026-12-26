@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Tests\Handlers;
 
+use LiturgicalCalendar\Api\Enum\JsonData;
 use LiturgicalCalendar\Api\Handlers\CalendarHandler;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
 use LiturgicalCalendar\Api\Router;
@@ -111,7 +112,7 @@ final class CalendarMissalEditionNamesTest extends AbstractHandlerTestCase
     {
         $real             = rtrim($this->savedApiFilePath, DIRECTORY_SEPARATOR);
         $this->shadowRoot = sys_get_temp_dir() . '/litcal-edition-names-' . bin2hex(random_bytes(4));
-        $edition          = 'jsondata/sourcedata/rite/roman/missals/propriumdesanctis_IT_1983';
+        $edition          = JsonData::MISSAL_EDITIONS_FOLDER->value . '/IT_1983';
         $parts            = explode('/', $edition);
         // each folder on the way down to the edition is a real one holding links to its other entries
         for ($depth = 0; $depth <= count($parts); $depth++) {

@@ -118,7 +118,7 @@ final class MissalEditionData
     {
         return $this->baseFolder === null
             ? RomanMissal::getEditionFolder($missal)
-            : $this->baseFolder . '/propriumdesanctis_' . $missal;
+            : $this->baseFolder . '/' . $missal;
     }
 
     /**

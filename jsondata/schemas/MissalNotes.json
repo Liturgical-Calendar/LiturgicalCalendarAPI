@@ -7,6 +7,11 @@
         "$ref": "#/definitions/MissalNote"
     },
     "definitions": {
+        "SingleLine": {
+            "type": "string",
+            "description": "one line, without control characters, which XML and iCalendar cannot carry",
+            "pattern": "^[^\u0000-\u001F\u007F]*$"
+        },
         "MissalNote": {
             "type": "object",
             "additionalProperties": false,
@@ -20,7 +25,7 @@
                     "enum": [ "name_differs_from_missal" ]
                 },
                 "printed": {
-                    "type": "string",
+                    "$ref": "#/definitions/SingleLine",
                     "description": "the name as the edition prints it",
                     "minLength": 1
                 },
@@ -37,11 +42,11 @@
                     "required": [ "label" ],
                     "properties": {
                         "label": {
-                            "type": "string",
+                            "$ref": "#/definitions/SingleLine",
                             "minLength": 1
                         },
                         "register_id": {
-                            "type": "string",
+                            "$ref": "#/definitions/SingleLine",
                             "description": "the id of the entry in docs/decrees/notitiae-register.json"
                         }
                     }

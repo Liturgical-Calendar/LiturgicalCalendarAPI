@@ -81,10 +81,17 @@ final class MissalEditionDataTest extends TestCase
         self::assertSame('2011-01-01', RomanMissal::getInUseFrom(RomanMissal::USA_EDITION_2011)->format('Y-m-d'));
     }
 
+    public function testAnEditionFolderLiesOutsideTheMissalsTree(): void
+    {
+        // the missals tree holds only folders with a sanctorale of their own (composer lint:missals), and IT_2020 has none
+        self::assertSame(JsonData::MISSAL_EDITIONS_FOLDER->path() . '/IT_2020', RomanMissal::getEditionFolder(RomanMissal::ITALY_EDITION_2020));
+        self::assertStringNotContainsString(JsonData::MISSALS_FOLDER->path() . '/', RomanMissal::getEditionFolder(RomanMissal::ITALY_EDITION_1983));
+    }
+
     public function testTheFixturesFollowTheSchemas(): void
     {
-        $overrides = json_decode((string) file_get_contents(self::FIXTURES . '/propriumdesanctis_IT_1983/name_overrides/it_IT.json'));
-        $notes     = json_decode((string) file_get_contents(self::FIXTURES . '/propriumdesanctis_IT_2020/notes/it_IT.json'));
+        $overrides = json_decode((string) file_get_contents(self::FIXTURES . '/IT_1983/name_overrides/it_IT.json'));
+        $notes     = json_decode((string) file_get_contents(self::FIXTURES . '/IT_2020/notes/it_IT.json'));
         Schema::import(LitSchema::MISSAL_NAME_OVERRIDES->path())->in($overrides);
         Schema::import(LitSchema::MISSAL_NOTES->path())->in($notes);
         $this->addToAssertionCount(2);
@@ -107,7 +114,7 @@ final class MissalEditionDataTest extends TestCase
     public function testAFileThatIsNotAJsonContainerIsRefused(string $folder, string $json): void
     {
         $base = sys_get_temp_dir() . '/missal-editions-' . bin2hex(random_bytes(4));
-        $dir  = $base . '/propriumdesanctis_IT_1983/' . $folder;
+        $dir  = $base . '/IT_1983/' . $folder;
         mkdir($dir, 0777, true);
         file_put_contents($dir . '/it_IT.json', $json);
         try {
@@ -125,10 +132,10 @@ final class MissalEditionDataTest extends TestCase
 
     public function testTheRealDataFilesFollowTheSchemas(): void
     {
-        $missals = JsonData::MISSALS_FOLDER->path();
-        $files   = [
-            LitSchema::MISSAL_NAME_OVERRIDES->path() => glob($missals . '/propriumdesanctis_*/' . MissalEditionData::NAME_OVERRIDES_FOLDER . '/*.json') ?: [],
-            LitSchema::MISSAL_NOTES->path()          => glob($missals . '/propriumdesanctis_*/' . MissalEditionData::NOTES_FOLDER . '/*.json') ?: [],
+        $editions = JsonData::MISSAL_EDITIONS_FOLDER->path();
+        $files    = [
+            LitSchema::MISSAL_NAME_OVERRIDES->path() => glob($editions . '/*/' . MissalEditionData::NAME_OVERRIDES_FOLDER . '/*.json') ?: [],
+            LitSchema::MISSAL_NOTES->path()          => glob($editions . '/*/' . MissalEditionData::NOTES_FOLDER . '/*.json') ?: [],
         ];
         self::assertNotEmpty($files[LitSchema::MISSAL_NAME_OVERRIDES->path()]);
         self::assertNotEmpty($files[LitSchema::MISSAL_NOTES->path()]);
@@ -146,12 +153,42 @@ final class MissalEditionDataTest extends TestCase
         Schema::import(LitSchema::MISSAL_NAME_OVERRIDES->path())->in(json_decode('{"StA": {"name": "X", "until": "1984"}}'));
     }
 
-    public function testANoteWithAControlCharacterIsRejected(): void
+    /**
+     * @return array<string,array{LitSchema,string}>
+     */
+    public static function controlCharacters(): array
     {
-        // XML 1.0 cannot carry U+0007, and the ICS escapers keep it as it is: refused at the source
+        $note = static fn (string $text, string $label, string $id, string $printed): string => sprintf(
+            '[{"event_key": "StA", "kind": "name_differs_from_missal", "printed": "%s", "text": "%s", "source": {"label": "%s", "register_id": "%s"}}]',
+            $printed,
+            $text,
+            $label,
+            $id
+        );
+        return [
+            'note text'          => [LitSchema::MISSAL_NOTES, $note('a\\u0007b', 'L', 'R', 'P')],
+            'note label'         => [LitSchema::MISSAL_NOTES, $note('T', 'a\\u0007b', 'R', 'P')],
+            'note label newline' => [LitSchema::MISSAL_NOTES, $note('T', 'a\\nb', 'R', 'P')],
+            'note register id'   => [LitSchema::MISSAL_NOTES, $note('T', 'L', 'a\\u0007b', 'P')],
+            'note printed'       => [LitSchema::MISSAL_NOTES, $note('T', 'L', 'R', 'a\\u0007b')],
+            'override name'      => [LitSchema::MISSAL_NAME_OVERRIDES, '{"StA": "a\\u0007b"}'],
+            'bounded name'       => [LitSchema::MISSAL_NAME_OVERRIDES, '{"StA": {"name": "a\\nb", "until": "1984-05-06"}}'],
+        ];
+    }
+
+    #[DataProvider('controlCharacters')]
+    public function testAControlCharacterXmlAndIcsCannotCarryIsRejected(LitSchema $schema, string $json): void
+    {
+        // XML 1.0 cannot carry U+0007, and the ICS escapers keep it as it is; a name or citation is one line
         $this->expectException(\Swaggest\JsonSchema\Exception::class);
+        Schema::import($schema->path())->in(json_decode($json));
+    }
+
+    public function testANoteTextMayHaveLineBreaks(): void
+    {
         Schema::import(LitSchema::MISSAL_NOTES->path())->in(json_decode(
-            '[{"event_key": "StA", "kind": "name_differs_from_missal", "printed": "P", "text": "a\\u0007b", "source": {"label": "L"}}]'
+            '[{"event_key": "StA", "kind": "name_differs_from_missal", "printed": "P", "text": "a\\nb\\tc", "source": {"label": "L"}}]'
         ));
+        $this->addToAssertionCount(1);
     }
 }

@@ -4,7 +4,7 @@
 ## [v6.0](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/releases/tag/v6.0) (unreleased)
 
 * Italian national and diocesan calendars dated before the First Sunday of Advent 2020 give the saints the names of the
-  1983 Italian Missal where they differ from today's wording (#1262), from `name_overrides/` files kept outside Weblate.
+  1983 Italian Missal where they differ from today's wording (#1262), from `missal_editions/<EDITION>/name_overrides/` files kept outside Weblate.
   The names of the IT_1983 proper (1983-2001) are corrected to the Missal's wording. See `docs/missal-editions.md`
 * calendar events may carry curator `notes` (#1270): where the API departs from the national Missal edition in use, what
   it follows instead, in JSON, YAML, XML (`<Notes>`, in `LiturgicalCalendar.xsd`) and ICS. The first is on St Paul Miki in

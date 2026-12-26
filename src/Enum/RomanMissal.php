@@ -349,14 +349,15 @@ class RomanMissal
 
     /**
      * The folder of a national edition's data, whether or not it has a sanctorale of its own: its name overrides
-     * (`name_overrides/`) and curator notes (`notes/`) live there (#1262, #1270).
+     * (`name_overrides/`) and curator notes (`notes/`) live there (#1262, #1270). It is outside the missals tree,
+     * whose folders each hold a sanctorale (composer lint:missals).
      */
     public static function getEditionFolder(string $missal_id): string
     {
         if (false === self::isValid($missal_id) || str_starts_with($missal_id, 'EDITIO_TYPICA_')) {
             throw new ValidationException('Not a national Roman Missal edition: ' . $missal_id);
         }
-        return JsonData::MISSALS_FOLDER->path() . '/propriumdesanctis_' . $missal_id;
+        return JsonData::MISSAL_EDITIONS_FOLDER->path() . '/' . $missal_id;
     }
 
     /**
