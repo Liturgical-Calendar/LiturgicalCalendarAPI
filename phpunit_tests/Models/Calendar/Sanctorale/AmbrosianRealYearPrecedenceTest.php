@@ -82,7 +82,7 @@ final class AmbrosianRealYearPrecedenceTest extends TestCase
         foreach ($messages1 as $message) {
             self::assertStringNotContainsString(
                 're-resolution cap',
-                $message,
+                $message->text,
                 'The iterative pass hit its safety cap on real 2025 data -- this signals an anomaly, not a normal outcome'
             );
         }
@@ -122,7 +122,7 @@ final class AmbrosianRealYearPrecedenceTest extends TestCase
         self::assertNotEmpty($messages1, 'Expected the first resolve() pass to produce at least one message');
 
         foreach ($messages1 as $message) {
-            self::assertStringNotContainsString('re-resolution cap', $message);
+            self::assertStringNotContainsString('re-resolution cap', $message->text);
         }
 
         $signatureAfterFirstResolve = $this->signatureOf($cal);

@@ -168,7 +168,7 @@
             "type": "array",
             "description": "an array containing all of the significant operations done in the calculation of the requested Liturgical Calendar, with links to the Decrees of the Dicastery for Divine Worship and the Discipline of the Sacraments where applicable. Useful for understanding how or why the calculations were done, and what changes have been applied in the generation of the Calendar for the specific year requested.",
             "items": {
-                "type": "string"
+                "$ref": "#/definitions/CalendarMessage"
             }
         }
     },
@@ -405,12 +405,75 @@
                 }
             ],
             "messages": [
-                "The Solemnity 'Sancti Ioseph Sponsi Beatæ Mariæ Virginis' falls on Dominica IV in Quadragesima in the year 2023, the celebration has been transferred to the following Monday (20 Martius) as per the <a href=\"http://www.cultodivino.va/content/cultodivino/it/rivista-notitiae/indici-annate/1990/284-285.html\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>.",
-                "'Dominica XVIII “per annum”' is superseded by the FESTUM DOMINI 'In Transfiguratione Domini' in the year 2023."
+                {
+                    "text": "The Solemnity 'Sancti Ioseph Sponsi Beatæ Mariæ Virginis' falls on Dominica IV in Quadragesima in the year 2023, the celebration has been transferred to the following Monday (20 Martius) as per the <a href=\"http://www.cultodivino.va/content/cultodivino/it/rivista-notitiae/indici-annate/1990/284-285.html\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>.",
+                    "kind": "moved",
+                    "date": "2023-03-20T00:00:00+00:00",
+                    "event_keys": [
+                        "StJoseph",
+                        "Lent4"
+                    ]
+                },
+                {
+                    "text": "'Dominica XVIII “per annum”' is superseded by the FESTUM DOMINI 'In Transfiguratione Domini' in the year 2023.",
+                    "kind": "suppressed",
+                    "date": "2023-08-06T00:00:00+00:00",
+                    "event_keys": [
+                        "OrdSunday18",
+                        "Transfiguration"
+                    ]
+                }
             ]
         }
     ],
     "definitions": {
+        "CalendarMessage": {
+            "type": "object",
+            "title": "Calendar Message",
+            "description": "one of the operations done in the calculation of the calendar: what was done, what kind of operation it is, the day it is about if it is about one day, and the celebrations it is about",
+            "additionalProperties": false,
+            "properties": {
+                "text": {
+                    "type": "string",
+                    "description": "the message, in the language of the calendar; HTML where it links to a source"
+                },
+                "kind": {
+                    "type": "string",
+                    "description": "what the message is about: `added`, a celebration is added by a missal, a decree or a calendar layer; `moved`, it is transferred or anticipated; `suppressed`, it is suppressed, superseded, omitted or not kept on a day; `reinstated`, a celebration that would have been suppressed is kept; `coinciding`, two celebrations meet and one or both are reduced, or the case is referred to the Dicastery, the Conference or the Ordinary; `grade_changed`, the grade of a celebration is changed; `renamed`, its name is changed; `not_applied`, a row of a calendar could not be applied in this year; `settings`, a setting of the calendar shapes the year; `data_issue`, the source data is wrong or inconsistent; `info`, anything else about the calendar as a whole",
+                    "enum": [
+                        "added",
+                        "moved",
+                        "suppressed",
+                        "reinstated",
+                        "coinciding",
+                        "grade_changed",
+                        "renamed",
+                        "not_applied",
+                        "settings",
+                        "data_issue",
+                        "info"
+                    ]
+                },
+                "date": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "the day the message is about, as an RFC 3339 date-time in UTC like the dates of `litcal`; absent when the message is about the calendar as a whole"
+                },
+                "event_keys": {
+                    "type": "array",
+                    "description": "the keys of the celebrations the message is about: the one it is about first, then the one that causes it; empty when it is about none",
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            },
+            "required": [
+                "text",
+                "kind",
+                "event_keys"
+            ]
+        },
         "DateTimeObjectCollection": {
             "type": "array",
             "title": "Date Time Object Collection",

@@ -8,6 +8,7 @@ use LiturgicalCalendar\Api\Enum\LitGrade;
 use LiturgicalCalendar\Api\Handlers\CalendarHandler;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
 use PHPUnit\Framework\Attributes\DataProvider;
+use LiturgicalCalendar\Tests\Support\MessageTexts;
 
 /**
  * Pins the national calendar of Southern Africa against the Order of the Celebration of the Mass and the Liturgy of Hours
@@ -248,7 +249,7 @@ final class CalendarNationSouthAfricaTest extends AbstractHandlerTestCase
         self::assertIsArray($decoded['messages'] ?? null);
 
         $messages = array_values(array_filter(
-            $decoded['messages'],
+            MessageTexts::of($decoded['messages']),
             static fn (mixed $message): bool => is_string($message) && str_contains($message, 'Pius V') && str_contains($message, 'to make room for')
         ));
         self::assertCount(1, $messages);

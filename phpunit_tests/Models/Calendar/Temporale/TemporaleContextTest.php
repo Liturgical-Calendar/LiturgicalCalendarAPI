@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Tests\Models\Calendar\Temporale;
 
+use LiturgicalCalendar\Api\DateTime;
+use LiturgicalCalendar\Api\Enum\MessageKind;
+use LiturgicalCalendar\Api\Models\Calendar\CalendarMessage;
 use LiturgicalCalendar\Api\LocaleDateFormatter;
 use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEventCollection;
 use LiturgicalCalendar\Api\Models\Calendar\Temporale\TemporaleContext;
@@ -42,12 +45,16 @@ final class TemporaleContextTest extends TestCase
     public function testAddMessageAppendsToTheCallersArrayByReference(): void
     {
         [$cal, $params, $propriumDeTempore, $formatter] = $this->collaborators();
-        $sink                                           = ['pre-existing'];
+        $existing                                       = new CalendarMessage(MessageKind::INFO, 'pre-existing');
+        $sink                                           = [$existing];
         $context                                        = new TemporaleContext($cal, $params, $propriumDeTempore, $formatter, $sink);
 
-        $context->addMessage('from-engine');
+        $context->addMessage(MessageKind::MOVED, 'from-engine');
 
-        self::assertSame(['pre-existing', 'from-engine'], $sink);
+        self::assertCount(2, $sink);
+        self::assertSame($existing, $sink[0]);
+        self::assertSame('from-engine', $sink[1]->text);
+        self::assertSame(MessageKind::MOVED, $sink[1]->kind);
     }
 
     public function testAddMessagePreservesEmissionOrderAcrossAppends(): void
@@ -56,9 +63,14 @@ final class TemporaleContextTest extends TestCase
         $sink                                           = [];
         $context                                        = new TemporaleContext($cal, $params, $propriumDeTempore, $formatter, $sink);
 
-        $context->addMessage('first');
-        $context->addMessage('second');
+        $date = DateTime::fromFormat('1-1-2025');
+        $context->addMessage(MessageKind::SUPPRESSED, 'first', $date, ['A', 'B'], 'A');
+        $context->addMessage(MessageKind::INFO, 'second');
 
-        self::assertSame(['first', 'second'], $sink);
+        self::assertSame(['first', 'second'], array_map(static fn (CalendarMessage $m): string => $m->text, $sink));
+        self::assertEquals($date, $sink[0]->date);
+        self::assertSame(['A', 'B'], $sink[0]->eventKeys);
+        self::assertSame('A', $sink[0]->appliesWhile);
+        self::assertNull($sink[1]->date);
     }
 }

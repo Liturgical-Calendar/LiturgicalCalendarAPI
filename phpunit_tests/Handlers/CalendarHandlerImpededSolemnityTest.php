@@ -17,6 +17,7 @@ use LiturgicalCalendar\Tests\Support\ShadowProjectRootTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Swaggest\JsonSchema\Schema;
+use LiturgicalCalendar\Tests\Support\MessageTexts;
 
 /**
  * A proper Solemnity of a nation that meets a day ranked as a Solemnity or higher.
@@ -199,7 +200,7 @@ final class CalendarHandlerImpededSolemnityTest extends AbstractHandlerTestCase
             $days[substr($event['date'], 0, 10)][] = $event['event_key'];
         }
         /** @var list<string> $messages */
-        $messages = array_values(array_filter($body['messages'], 'is_string'));
+        $messages = MessageTexts::of($body['messages']);
 
         return self::$calendars[$cacheKey] = ['body' => $body, 'raw' => $raw, 'days' => $days, 'events' => $events, 'messages' => $messages];
     }

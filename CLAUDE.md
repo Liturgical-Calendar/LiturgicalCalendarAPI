@@ -528,6 +528,19 @@ Calendar calculation in `CalendarHandler` determines:
 - Event precedence and coincidence handling
 - Suppression/transfer rules
 
+### Calendar Messages
+
+Each entry of a `/calendar` response's `messages` is an object `{text, kind, date?, event_keys}` (`CalendarMessage`),
+not a string. `kind` is one of `added`, `moved`, `suppressed`, `reinstated`, `coinciding`, `grade_changed`, `renamed`,
+`not_applied`, `settings`, `data_issue`, `info`. A message's kind and keys are given by the code that writes it, through
+`CalendarHandler::message()` (or the engines' `TemporaleContext::addMessage()` and `PrecedenceContext::addMessage()`,
+or, for the vigil messages, `LiturgicalEventCollection::addVigilMessage()`, whose messages the handler folds in);
+nothing infers them from the text afterwards. A message about one day must be given its `date`, whatever its kind: a
+liturgical year, in either rite, is built from two civil years and its dated messages are cropped to it. A new kind goes
+in `MessageKind`, `LitCal.json` and `LiturgicalCalendar.xsd`, then regenerate `openapi.json`'s XML component (see *Data
+Sources*, *Schemas*). The rules for choosing a kind and keys are in
+`docs/superpowers/specs/2026-12-26-calendar-message-kinds-design.md`.
+
 ### Content Negotiation
 
 **Response Format Negotiation:**
