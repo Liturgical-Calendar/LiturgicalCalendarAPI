@@ -18743,15 +18743,80 @@
                       "xml": {
                         "attribute": true
                       }
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "added",
+                        "moved",
+                        "suppressed",
+                        "reinstated",
+                        "coinciding",
+                        "grade_changed",
+                        "renamed",
+                        "not_applied",
+                        "settings",
+                        "data_issue",
+                        "info"
+                      ],
+                      "xml": {
+                        "attribute": true
+                      }
+                    },
+                    "date": {
+                      "type": "string",
+                      "format": "date-time",
+                      "xml": {
+                        "attribute": true
+                      }
+                    },
+                    "Text": {
+                      "type": "string"
+                    },
+                    "EventKeys": {
+                      "type": "object",
+                      "properties": {
+                        "Key": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "idx": {
+                                "type": "integer",
+                                "minimum": -32768,
+                                "maximum": 32767,
+                                "xml": {
+                                  "attribute": true
+                                }
+                              }
+                            },
+                            "required": [
+                              "idx"
+                            ],
+                            "additionalProperties": false,
+                            "x-xml-text": {
+                              "type": "string"
+                            },
+                            "xml": {
+                              "name": "Key"
+                            }
+                          }
+                        }
+                      },
+                      "additionalProperties": false
                     }
                   },
                   "required": [
-                    "idx"
+                    "idx",
+                    "kind",
+                    "Text",
+                    "EventKeys"
                   ],
                   "additionalProperties": false,
-                  "x-xml-text": {
-                    "type": "string"
-                  },
+                  "x-xml-order": [
+                    "Text",
+                    "EventKeys"
+                  ],
                   "xml": {
                     "name": "Message"
                   }
