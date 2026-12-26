@@ -11,10 +11,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-26 16:25+0000\n"
-"PO-Revision-Date: 2026-12-26 12:21+0000\n"
-"Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
+"PO-Revision-Date: 2026-12-26 17:40+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Spanish <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/es/>\n"
 "Language: es\n"
@@ -1314,12 +1314,15 @@ msgstr ""
 #.  5. Requested calendar year
 #.
 #: src/Handlers/CalendarHandler.php:4550
-#, php-format
+#, fuzzy, php-format
 msgid ""
 "The row that makes '%1$s' a patron of %2$s gives it the grade of %3$s, lower "
 "than its own grade of %4$s: a patronage does not lower a celebration, which "
 "keeps its grade in the year %5$d."
 msgstr ""
+"La fila que hace que '%1$s' sea un patrono de %2$s le da el grado de %3$s, "
+"inferior a su propio grado de %4$s: el patrocinio no rebaja una celebración, "
+"que mantiene su grado en el año %5$d."
 
 #. translators:
 #.  1. Grade of the liturgical event
@@ -1829,9 +1832,9 @@ msgid ""
 "calendar of the %3$s since the year %4$d, but the celebration is superseded "
 "on its day in the year %5$d."
 msgstr ""
-"El grado de la celebración '%1$s' ha sido cambiado a '%2$s' en el calendario "
-"nacional '%3$s' desde el año %4$d (%5$s), pero no pudo aplicarse al año %6$d "
-"porque no se encontró la celebración."
+"El grado de la celebración '%1$s' ha cambiado a '%2$s' en el calendario de "
+"la %3$s desde el año %4$d, pero la celebración queda sustituida el día que "
+"le corresponde en el año %5$d."
 
 #. translators:
 #.  1. Event key of the liturgical event
@@ -1847,9 +1850,9 @@ msgid ""
 "calendar of the %3$s since the year %4$d, but could not be applied to the "
 "year %5$d because the celebration was not found."
 msgstr ""
-"El nombre de la celebración '%1$s' se ha cambiado a '%2$s' en el calendario "
-"nacional '%3$s' desde el año %4$d, pero no se pudo aplicar al año %5$d "
-"porque no se encontró la celebración."
+"El grado de la celebración '%1$s' ha cambiado a '%2$s' en el calendario de "
+"la %3$s desde el año %4$d, pero no se pudo aplicar al año %5$d porque no se "
+"encontró la celebración."
 
 #. translators:
 #.  1. Original liturgical grade
@@ -1865,8 +1868,8 @@ msgid ""
 "The grade of the %1$s '%2$s' has been changed to '%3$s' in the calendar of "
 "the %4$s since the year %5$d, applicable to the year %6$d."
 msgstr ""
-"El nombre de %1$s '%2$s' ha sido cambiado a '%3$s' en el calendario nacional "
-"'%4$s' desde el año %5$d, aplicable al año %6$d."
+"El grado de la %1$s '%2$s' ha cambiado a '%3$s' en el calendario de la %4$s "
+"desde el año %5$d, aplicable al año %6$d."
 
 #. translators:
 #.  1. Original liturgical grade
@@ -1883,8 +1886,8 @@ msgid ""
 "The grade of the %1$s '%2$s' has been changed to '%3$s' in the calendar of "
 "the %4$s since the year %5$d as per %7$s, applicable to the year %6$d."
 msgstr ""
-"El grado de la %1$s '%2$s' ha sido cambiado a '%3$s' en el calendario "
-"nacional '%4$s' desde el año %5$d (%6$s), aplicable al año %7$d."
+"El grado de la %1$s '%2$s' ha cambiado a '%3$s' en el calendario de la %4$s "
+"desde el año %5$d según %7$s, aplicable al año %6$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Name of the diocese, 3: LiturgicalEvent date, 4: Coinciding liturgical event name, 5: Requested calendar year
 #: src/Handlers/CalendarHandler.php:7390
