@@ -7,6 +7,7 @@ use LiturgicalCalendar\Api\LatinUtils;
 use LiturgicalCalendar\Api\LocaleDateFormatter;
 use LiturgicalCalendar\Api\Router;
 use LiturgicalCalendar\Api\Utilities;
+use LiturgicalCalendar\Api\WeekdayNameBuilder;
 use LiturgicalCalendar\Api\Enum\AmbrosianMissal;
 use LiturgicalCalendar\Api\Enum\Ascension;
 use LiturgicalCalendar\Api\Enum\CalEventAction;
@@ -168,11 +169,9 @@ final class CalendarHandler extends AbstractHandler
      * by (#1063); see {@see self::resolveCalendarLocale()}.
      */
     private ?string $explicitLocale = null;
-    private \NumberFormatter $formatter;
-    private \NumberFormatter $formatterFem;
-    private \IntlDateFormatter $dayOfTheWeek;
     private \IntlDateFormatter $dayOfTheWeekEnglish;
     private LocaleDateFormatter $localeDateFormatter;
+    private WeekdayNameBuilder $weekdayNames;
     private LiturgicalEventCollection $Cal;
     private int $startTime;
     private int $endTime;
@@ -364,163 +363,6 @@ final class CalendarHandler extends AbstractHandler
         return 'private, max-age=' . $maxAge;
     }
 
-    /**
-     * The following schemas for ordinal spellouts have been taken from
-     * https://www.saxonica.com/html/documentation12/localization/ICU-numbers-and-dates/ICU-numbering.html
-     *
-     * verbose forms supported by certain languages
-     *   - such as "one hundred and two" of British English
-     *   - as opposed to the shorter "one hundred two" of US English
-     *   should not be necessary in this project,
-     *   as the weeks of the liturgical calendar don't get that far
-     *   so we will only consider the basic ordinal form, not the verbose form
-     *
-     * plural forms supported by certain languages
-     *   - such as "los primeros hombres", "las primeras mujeres" in Spanish
-     *   also should not be necessary, since we refer to single weeks or days
-     *   so again in these cases we can stick with the singular masculine / feminine forms
-     */
-
-    /**
-     * Languages that use spellout-ordinal, without masculine or feminine specifications
-     */
-    private const GENERIC_SPELLOUT_ORDINAL = [
-        'af', //Afrikaans
-        'am', //Amharic
-        'as', //Assamese
-        'az', //Azerbaijani
-        'bn', //Bengali
-        'bo', //Tibetan
-        'chr', //Cherokee,
-        'de', //German : has also spellout-ordinal-n, spellout-ordinal-r, spellout-ordinal-s
-              //        these seem to affect the article "the" preceding the ordinal,
-              //        making it masculine, feminine, or neuter (or plural)
-              //        but which is which between n-r-s? I believe r = masc, n = plural, s = neut?
-              //        perhaps depends also on case: genitive, dative, etc.
-        'dsb', //Lower Sorbian
-        'dz', //Dzongha
-        'en', //English
-        'ee', //Ewe
-        'es', //Esperanto
-        'fi', //Finnish : also supports a myriad of other forms, too complicated to handle!
-        'fil', //Filipino
-        'gl', //Gallegan
-        'gu', //Gujarati
-        'ha', //Hausa
-        'haw', //Hawaiian
-        'hsb', //Upper Sorbian
-        'hu', //Hungarian
-        'id', //Indonesian
-        'ig', //Igbo
-        'ja', //Japanese
-        'kk', //Kazakh
-        'km', //Khmer
-        'kn', //Kannada
-        'kok', //Konkani
-        'jy', //Kirghiz
-        'lb', //Luxembourgish
-        'lkt', //Lakota
-        'ln', //Lingala
-        'lo', //Lao
-        'ml', //Malayalam
-        'mn', //Mongolian
-        'mr', //Marathi
-        'ms', //Malay
-        'my', //Burmese
-        'ne', //Nepali
-        'nl', //Dutch
-        'om', //Oromo
-        'or', //Oriva
-        'pa', //Panjabi
-        'ps', //Pushto
-        'si', //Sinhalese
-        'smn', //Inari Sami
-        'sr', //Serbian
-        'sw', //Swahili
-        'ta', //Tamil
-        'te', //Telugu
-        'th', //Thai
-        'to', //Tonga
-        'tr', //Turkish
-        'ug', //Uighur
-        'ur', //Urdu
-        'uz', //Uzbek
-        'vi', //Vietnamese
-        'wae', //Walser
-        'yi', //Yiddish
-        'yo', //Yoruba
-        'zh', //Chinese
-        'zu'  //Zulu
-    ];
-
-    /**
-     * Languages that use spellout-ordinal-masculine and spellout-ordinal-feminine
-     */
-    private const MASC_FEM_SPELLOUT_ORDINAL = [
-        'ar', //Arabic
-        'ca', //Catalan
-        'es', //Spanish : also supports plural forms, as well as a masculine adjective form (? spellout-ordinal-masculine-adjective)
-        'fr', //French
-        'he', //Hebrew
-        'hi', //Hindi
-        'it', //Italian
-        'pt'  //Portuguese
-    ];
-
-    /**
-     * Languages that use spellout-ordinal-masculine, spellout-ordinal-feminine, and spellout-ordinal-neuter
-     */
-    private const MASC_FEM_NEUT_SPELLOUT_ORDINAL = [
-        'bg', //Bulgarian
-        'be', //Belarusian
-        'el', //Greek
-        'hr', //Croatian
-        'nb', //Norwegian Bokmål
-        'ru', //Russian : also supports a myriad of other cases, too complicated to handle for now
-        'sv'  //Swedish : also supports spellout-ordinal-reale ?
-    ];
-
-    //even though these do not yet support spellout-ordinal, however they do support digits-ordinal
-    /*private const NO_SPELLOUT_ORDINAL               = [
-        'bs', //Bosnian
-        'cs', //Czech
-        'cy', //Welsh
-        'et', //Estonian
-        'fa', //Persian
-        'fo', //Faroese
-        'ga', //Irish
-        'hy', //Armenian
-        'is', //Icelandic
-        'ka', //Georgian
-        'kl', //Greenlandic aka Kalaallisut
-        'ko', //Korean : supports specific forms spellout-ordinal-native etc. but too complicated to handle for now
-        'lt', //Lithuanian
-        'lv', //Latvian
-        'mk', //Macedonian
-        'mt', //Maltese
-        'nn', //Norwegian Nynorsk
-        'pl', //Polish
-        'ro', //Romanian
-        'se', //Northern Sami
-        'sk', //Slovak
-        'sl', //Slovenian
-        'sq', //Albanian
-        'uq'  //Ukrainian
-    ];*/
-
-    /**
-     * Whatever does spellout-ordinal-common mean?
-     * ChatGPT tells us:
-     * In Danish, ordinals are formed by adding "-te" (for most ordinals) or "-ende" (for some specific cases).
-     * Danish ordinal formation becomes relatively regular after the first few numbers, with "-te" being the primary suffix.
-     * In Danish, ordinals may change depending on gender. For example, "2nd -> second": Anden (for common gender) vs. andet (for neuter gender).
-     * Examples:
-     *  - "anden plads" (second place)
-     *  - "andet hus" (second house) for neuter gender
-     *
-     * So apparently it is very similar to spellout-ordinal with a few cases using neutral gender.
-     */
-    private const COMMON_NEUT_SPELLOUT_ORDINAL = [ 'da' ]; //Danish
 
 
     /**
@@ -1145,15 +987,6 @@ final class CalendarHandler extends AbstractHandler
     private function createFormatters(): void
     {
         try {
-            $dayOfTheWeek = \IntlDateFormatter::create(
-                LitLocale::$PRIMARY_LANGUAGE,
-                \IntlDateFormatter::FULL,
-                \IntlDateFormatter::NONE,
-                'UTC',
-                \IntlDateFormatter::GREGORIAN,
-                'EEEE'
-            );
-
             $dayOfTheWeekEnglish = \IntlDateFormatter::create(
                 'en',
                 \IntlDateFormatter::FULL,
@@ -1161,11 +994,6 @@ final class CalendarHandler extends AbstractHandler
                 'UTC',
                 \IntlDateFormatter::GREGORIAN,
                 'EEEE'
-            );
-
-            $this->formatter = new \NumberFormatter(
-                LitLocale::$PRIMARY_LANGUAGE,
-                \NumberFormatter::SPELLOUT
             );
         } catch (\ValueError $e) {
             // PHP 8.4+ throws ValueError for invalid locales
@@ -1178,7 +1006,7 @@ final class CalendarHandler extends AbstractHandler
             );
         }
 
-        if (null === $dayOfTheWeek || null === $dayOfTheWeekEnglish) {
+        if (null === $dayOfTheWeekEnglish) {
             throw new ServiceUnavailableException(
                 '"Time is like a river made up of the events which happen, and a violent stream;'
                 . ' for as soon as a thing has been seen, it is carried away, and another comes in its place, and this will be carried away too."'
@@ -1186,31 +1014,11 @@ final class CalendarHandler extends AbstractHandler
             );
         }
 
-        $this->dayOfTheWeek        = $dayOfTheWeek;
         $this->dayOfTheWeekEnglish = $dayOfTheWeekEnglish;
-
-        //follow rules as indicated here:
-        // https://www.saxonica.com/html/documentation11/extensibility/localizing/ICU-numbering-dates/ICU-numbering.html
-        if (in_array(LitLocale::$PRIMARY_LANGUAGE, self::GENERIC_SPELLOUT_ORDINAL)) {
-            $this->formatter->setTextAttribute(\NumberFormatter::DEFAULT_RULESET, '%spellout-ordinal');
-            //feminine version will be the same as masculine
-            $this->formatterFem = $this->formatter;
-        } elseif (in_array(LitLocale::$PRIMARY_LANGUAGE, self::MASC_FEM_SPELLOUT_ORDINAL) || in_array(LitLocale::$PRIMARY_LANGUAGE, self::MASC_FEM_NEUT_SPELLOUT_ORDINAL)) {
-            $this->formatter->setTextAttribute(\NumberFormatter::DEFAULT_RULESET, '%spellout-ordinal-masculine');
-            $this->formatterFem = new \NumberFormatter(LitLocale::$PRIMARY_LANGUAGE, \NumberFormatter::SPELLOUT);
-            $this->formatterFem->setTextAttribute(\NumberFormatter::DEFAULT_RULESET, '%spellout-ordinal-feminine');
-        } elseif (in_array(LitLocale::$PRIMARY_LANGUAGE, self::COMMON_NEUT_SPELLOUT_ORDINAL)) {
-            $this->formatter->setTextAttribute(\NumberFormatter::DEFAULT_RULESET, '%spellout-ordinal-common');
-            //feminine version will be the same as masculine
-            $this->formatterFem = $this->formatter;
-        } else {
-            $this->formatter = new \NumberFormatter(LitLocale::$PRIMARY_LANGUAGE, \NumberFormatter::ORDINAL);
-            //feminine version will be the same as masculine
-            $this->formatterFem = $this->formatter;
-        }
 
         // Create the localized date formatter
         $this->localeDateFormatter = new LocaleDateFormatter(LitLocale::$RUNTIME_LOCALE);
+        $this->weekdayNames        = new WeekdayNameBuilder(LitLocale::$RUNTIME_LOCALE);
     }
 
     /**
@@ -2368,8 +2176,7 @@ final class CalendarHandler extends AbstractHandler
         for ($i = 2; $i < $DayOfEpiphany; $i++) {
             $dateTime = DateTime::fromFormat($i . '-1-' . $this->CalendarParams->Year);
             if (false === LiturgicalEventCollection::dateIsSunday($dateTime) && !$this->Cal->hasRankAtLeast($dateTime, LitGrade::MEMORIAL)) {
-                $dayOfTheWeek  = $this->localeDateFormatter->getChristmasWeekdayIdentifier($dateTime);
-                $name          = $this->localeDateFormatter->formatChristmasWeekdayName($dayOfTheWeek);
+                $name          = $this->weekdayNames->christmasWeekday($dateTime);
                 $dayOfTheMonth = $dateTime->format('j');
                 $event_key     = 'ChristmasWeekdayJan' . $dayOfTheMonth;
                 $litEvent      = new LiturgicalEvent(
@@ -2410,9 +2217,8 @@ final class CalendarHandler extends AbstractHandler
         for ($i = $DayOfEpiphany + 1; $i < $DayOfBaptismLord; $i++) {
             $dateTime = DateTime::fromFormat($i . '-1-' . $this->CalendarParams->Year);
             if (!$this->Cal->hasRankAtLeast($dateTime, LitGrade::MEMORIAL)) {
-                $dayOfTheWeek   = $this->localeDateFormatter->getChristmasWeekdayIdentifier($dateTime);
                 $dayOfTheWeekEn = $this->dayOfTheWeekEnglish->format($dateTime->format('U'));
-                $name           = $this->localeDateFormatter->formatChristmasWeekdayName($dayOfTheWeek);
+                $name           = $this->weekdayNames->christmasWeekday($dateTime);
                 $dayOfTheMonth  = $dateTime->format('j');
                 $event_key      = $this->CalendarParams->Epiphany === Epiphany::SUNDAY_JAN2_JAN8 ? 'DayAfterEpiphany' . $dayOfTheWeekEn : 'DayAfterEpiphanyJan' . $dayOfTheMonth;
                 $litEvent       = new LiturgicalEvent(
@@ -3142,22 +2948,11 @@ final class CalendarHandler extends AbstractHandler
             // is then reduced to a Commemoration
             $privileged = (int) $weekdayAdvent->format('n') === 12 && (int) $weekdayAdvent->format('j') >= 17;
             if (!$this->Cal->hasRankAtLeast($weekdayAdvent, $privileged ? LitGrade::FEAST : LitGrade::MEMORIAL) && self::dateIsNotSunday($weekdayAdvent)) {
-                $upper          = (int) $weekdayAdvent->format('z');
-                $diff           = $upper - (int) $Advent1->date->format('z'); //day count between current day and First Sunday of Advent
-                $currentAdvWeek = ( ( $diff - $diff % 7 ) / 7 ) + 1; //week count between current day and First Sunday of Advent
-                $dayOfTheWeek   = LitLocale::$PRIMARY_LANGUAGE === LitLocale::LATIN_PRIMARY_LANGUAGE
-                    ? LatinUtils::LATIN_DAYOFTHEWEEK[$weekdayAdvent->format('w')]
-                    : Utilities::ucfirst($this->dayOfTheWeek->format($weekdayAdvent->format('U')));
-                $dayOfTheWeekEn = $this->dayOfTheWeekEnglish->format($weekdayAdvent->format('U'));
-                $ordinal        = ucfirst(
-                    Utilities::getOrdinal($currentAdvWeek, $this->CalendarParams->Locale, $this->formatterFem, LatinUtils::LATIN_ORDINAL_FEM_GEN)
-                );
-                $nthStr         = sprintf(
-                    /**translators: %s is an ordinal number (first, second...) */
-                    _('of the %s Week of Advent'),
-                    $ordinal
-                );
-                $name                   = $dayOfTheWeek . ' ' . $nthStr;
+                $upper                  = (int) $weekdayAdvent->format('z');
+                $diff                   = $upper - (int) $Advent1->date->format('z'); //day count between current day and First Sunday of Advent
+                $currentAdvWeek         = ( ( $diff - $diff % 7 ) / 7 ) + 1; //week count between current day and First Sunday of Advent
+                $dayOfTheWeekEn         = $this->dayOfTheWeekEnglish->format($weekdayAdvent->format('U'));
+                $name                   = $this->weekdayNames->adventWeekday($currentAdvWeek, (int) $weekdayAdvent->format('w'));
                 $dayOfTheMonth          = $weekdayAdvent->format('j');
                 $event_key              = ( (int) $weekdayAdvent->format('n') === 12 && (int) $dayOfTheMonth >= 17 )
                                             ? 'AdventWeekdayDec' . $dayOfTheMonth
@@ -3222,12 +3017,7 @@ final class CalendarHandler extends AbstractHandler
                 && !$this->Cal->hasRankAtLeast($weekdayChristmas, LitGrade::FEAST)
                 && self::dateIsNotSunday($weekdayChristmas)
             ) {
-                $ordinal = ucfirst(Utilities::getOrdinal(( $weekdayChristmasCnt + 1 ), $this->CalendarParams->Locale, $this->formatter, LatinUtils::LATIN_ORDINAL));
-                $name    = sprintf(
-                    /**translators: %s is an ordinal number (first, second...) */
-                    _('%s Day of the Octave of Christmas'),
-                    $ordinal
-                );
+                $name          = $this->weekdayNames->christmasOctaveDay($weekdayChristmasCnt + 1);
                 $dayOfTheMonth = $weekdayChristmas->format('j');
                 $event_key     = 'ChristmasWeekdayDec' . $dayOfTheMonth;
                 $litEvent      = new LiturgicalEvent(
@@ -3354,20 +3144,10 @@ final class CalendarHandler extends AbstractHandler
     private function createLentWeekday(DateTime $weekdayLent, LiturgicalEvent $Lent1): array
     {
         if ($weekdayLent > $Lent1->date) {
-            $upper           =  (int) $weekdayLent->format('z');
-            $diff            = $upper -  (int) $Lent1->date->format('z'); //day count between current day and First Sunday of Lent
-            $currentLentWeek = ( ( $diff - $diff % 7 ) / 7 ) + 1; //week count between current day and First Sunday of Lent
-            $ordinal         = ucfirst(Utilities::getOrdinal($currentLentWeek, $this->CalendarParams->Locale, $this->formatterFem, LatinUtils::LATIN_ORDINAL_FEM_GEN));
-            $locale          = LitLocale::$PRIMARY_LANGUAGE;
-            $dayOfTheWeek    = $locale == LitLocale::LATIN_PRIMARY_LANGUAGE
-                ? LatinUtils::LATIN_DAYOFTHEWEEK[$weekdayLent->format('w')]
-                : Utilities::ucfirst($this->dayOfTheWeek->format($weekdayLent->format('U')));
-            $nthStr          = sprintf(
-                /**translators: %s is an ordinal number (first, second...) */
-                _('of the %s Week of Lent'),
-                $ordinal
-            );
-            $name                   = $dayOfTheWeek . ' ' .  $nthStr;
+            $upper                  =  (int) $weekdayLent->format('z');
+            $diff                   = $upper -  (int) $Lent1->date->format('z'); //day count between current day and First Sunday of Lent
+            $currentLentWeek        = ( ( $diff - $diff % 7 ) / 7 ) + 1; //week count between current day and First Sunday of Lent
+            $name                   = $this->weekdayNames->lentWeekday($currentLentWeek, (int) $weekdayLent->format('w'));
             $dayOfTheWeekEn         = $this->dayOfTheWeekEnglish->format($weekdayLent->format('U'));
             $event_key              = 'LentWeekday' . $currentLentWeek . $dayOfTheWeekEn;
             $litEvent               = new LiturgicalEvent(
@@ -3381,12 +3161,7 @@ final class CalendarHandler extends AbstractHandler
             );
             $litEvent->psalter_week = $this->Cal::psalterWeek($currentLentWeek);
         } else {
-            $locale         = LitLocale::$PRIMARY_LANGUAGE;
-            $dayOfTheWeek   = $locale == LitLocale::LATIN_PRIMARY_LANGUAGE
-                ? LatinUtils::LATIN_DAYOFTHEWEEK[$weekdayLent->format('w')]
-                : Utilities::ucfirst($this->dayOfTheWeek->format($weekdayLent->format('U')));
-            $postStr        = _('after Ash Wednesday');
-            $name           = $dayOfTheWeek . ' ' . $postStr;
+            $name           = $this->weekdayNames->afterAshWednesday((int) $weekdayLent->format('w'));
             $dayOfTheWeekEn = $this->dayOfTheWeekEnglish->format($weekdayLent->format('U'));
             $event_key      = $dayOfTheWeekEn . 'AfterAshWednesday';
             $litEvent       = new LiturgicalEvent(
@@ -4490,13 +4265,7 @@ final class CalendarHandler extends AbstractHandler
                 $upper                  = (int) $weekdayEasterDate->format('z');
                 $diff                   = $upper - (int) $Easter->date->format('z'); //day count between current day and Easter Sunday
                 $currentEasterWeek      = ( ( $diff - $diff % 7 ) / 7 ) + 1; //week count between current day and Easter Sunday
-                $ordinal                = ucfirst(Utilities::getOrdinal($currentEasterWeek, $this->CalendarParams->Locale, $this->formatterFem, LatinUtils::LATIN_ORDINAL_FEM_GEN));
-                $locale                 = LitLocale::$PRIMARY_LANGUAGE;
-                $dayOfTheWeek           = $locale === LitLocale::LATIN_PRIMARY_LANGUAGE
-                    ? LatinUtils::LATIN_DAYOFTHEWEEK[$weekdayEasterDate->format('w')]
-                    : Utilities::ucfirst($this->dayOfTheWeek->format($weekdayEasterDate->format('U')));
-                $t                      = sprintf(_('of the %s Week of Easter'), $ordinal);
-                $name                   = $dayOfTheWeek . ' ' . $t;
+                $name                   = $this->weekdayNames->easterWeekday($currentEasterWeek, (int) $weekdayEasterDate->format('w'));
                 $dayOfTheWeekEnglish    = $this->dayOfTheWeekEnglish->format($weekdayEasterDate->format('U'));
                 $event_key              = 'EasterWeekday' . $currentEasterWeek . $dayOfTheWeekEnglish;
                 $litEvent               = new LiturgicalEvent(
@@ -4564,13 +4333,7 @@ final class CalendarHandler extends AbstractHandler
                     $diff           = $upper - $dayFirstSunday;
                     $currentOrdWeek = ( ( $diff - $diff % 7 ) / 7 ) + 2;
                 }
-                $ordinal                = ucfirst(Utilities::getOrdinal($currentOrdWeek, $this->CalendarParams->Locale, $this->formatterFem, LatinUtils::LATIN_ORDINAL_FEM_GEN));
-                $locale                 = LitLocale::$PRIMARY_LANGUAGE;
-                $dayOfTheWeek           = $locale === LitLocale::LATIN_PRIMARY_LANGUAGE
-                    ? LatinUtils::LATIN_DAYOFTHEWEEK[$firstOrdinaryDate->format('w')]
-                    : Utilities::ucfirst($this->dayOfTheWeek->format($firstOrdinaryDate->format('U')));
-                $nthStr                 = sprintf(_('of the %s Week of Ordinary Time'), $ordinal);
-                $name                   = $dayOfTheWeek . ' ' . $nthStr;
+                $name                   = $this->weekdayNames->ordinaryTimeWeekday($currentOrdWeek, (int) $firstOrdinaryDate->format('w'));
                 $dayOfTheWeekEnglish    = $this->dayOfTheWeekEnglish->format($firstOrdinaryDate->format('U'));
                 $event_key              = 'OrdWeekday' . $currentOrdWeek . $dayOfTheWeekEnglish;
                 $litEvent               = new LiturgicalEvent(
@@ -4610,13 +4373,7 @@ final class CalendarHandler extends AbstractHandler
                 $diff                = $dayLastSunday - $lower; //day count between current day and Christ the King Sunday
                 $weekDiff            = ( ( $diff - $diff % 7 ) / 7 ); //week count between current day and Christ the King Sunday;
                 $currentOrdWeek      = 34 - $weekDiff;
-                $ordinal             = ucfirst(Utilities::getOrdinal($currentOrdWeek, $this->CalendarParams->Locale, $this->formatterFem, LatinUtils::LATIN_ORDINAL_FEM_GEN));
-                $locale              = LitLocale::$PRIMARY_LANGUAGE;
-                $dayOfTheWeek        = $locale === LitLocale::LATIN_PRIMARY_LANGUAGE
-                    ? LatinUtils::LATIN_DAYOFTHEWEEK[$lastOrdinaryDate->format('w')]
-                    : Utilities::ucfirst($this->dayOfTheWeek->format($lastOrdinaryDate->format('U')));
-                $nthStr              = sprintf(_('of the %s Week of Ordinary Time'), $ordinal);
-                $name                = $dayOfTheWeek . ' ' . $nthStr;
+                $name                = $this->weekdayNames->ordinaryTimeWeekday($currentOrdWeek, (int) $lastOrdinaryDate->format('w'));
                 $dayOfTheWeekEnglish = $this->dayOfTheWeekEnglish->format($lastOrdinaryDate->format('U'));
                 $event_key           = 'OrdWeekday' . $currentOrdWeek . $dayOfTheWeekEnglish;
                 $litEvent            = new LiturgicalEvent(
