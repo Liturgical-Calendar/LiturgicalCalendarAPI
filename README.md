@@ -90,8 +90,9 @@ Some characteristics of this API:
 
     Every calendar-relevant act in the 1965–2022 volumes is catalogued in
     [`docs/decrees/notitiae-register.json`](docs/decrees/notitiae-register.json); [`docs/decrees/`](docs/decrees/) holds its schema, the
-    transcription guide and the surveys' own accounts of themselves. The register is a survey, not source data: an entry reaches a calendar
-    only when a PR lands it in `jsondata/`.
+    transcription guide and the surveys' own accounts of themselves. The register can be read as pages, country by country, with a checklist
+    of which acts the API applies, at <https://liturgical-calendar.github.io/LiturgicalCalendarAPI/>. The register is a survey, not source
+    data: an entry reaches a calendar only when a PR lands it in `jsondata/`.
 * **The data is historically accurate**, *i.e.* the liturgical calendar produced for the year 1979 will reflect the calendar as it was in that year,
   and not as it would be today (obviously future years will reflect the calendar as it is generated in the current year;
   as new decrees are issued by the Dicastery for Divine Worship and the Discipline of the Sacraments or new editions of the Roman Missal are published,
