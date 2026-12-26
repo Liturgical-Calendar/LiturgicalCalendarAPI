@@ -1,0 +1,13 @@
+# Jekyll configuration of the GitHub Pages site of the decrees and responsa ad dubia,
+# built by scripts/notitiae/pages/build.sh and deployed by .github/workflows/decrees-pages.yml.
+title: Decrees and responsa ad dubia
+description: >-
+  Every act of the Dicastery for Divine Worship, and of the Congregations before it, that bears on a liturgical
+  calendar, and whether the Liturgical Calendar API follows it.
+theme: jekyll-theme-primer
+markdown: kramdown
+kramdown:
+  input: GFM
+# The pages have no front matter: publish each as a page, without also copying its Markdown
+optional_front_matter:
+  remove_originals: true
