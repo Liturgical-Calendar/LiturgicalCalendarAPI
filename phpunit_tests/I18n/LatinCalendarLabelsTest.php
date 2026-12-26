@@ -6,6 +6,7 @@ namespace LiturgicalCalendar\Tests\I18n;
 
 use LiturgicalCalendar\Api\Enum\LitLocale;
 use LiturgicalCalendar\Api\Handlers\CalendarHandler;
+use LiturgicalCalendar\Api\WeekdayNameBuilder;
 use LiturgicalCalendar\Tests\Support\GettextLocaleTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -31,12 +32,13 @@ final class LatinCalendarLabelsTest extends TestCase
     public function testLatinFramesFollowTheMissal(): void
     {
         $this->useGettextLocale(LitLocale::LATIN);
-        self::assertSame('Hebdomadæ Secundæ Paschæ', sprintf(_('of the %s Week of Easter'), 'Secundæ'));
-        self::assertSame('Hebdomadæ Tertiæ per annum', sprintf(_('of the %s Week of Ordinary Time'), 'Tertiæ'));
-        self::assertSame('Hebdomadæ Primæ Adventus', sprintf(_('of the %s Week of Advent'), 'Primæ'));
-        self::assertSame('Hebdomadæ Primæ Quadragesimæ', sprintf(_('of the %s Week of Lent'), 'Primæ'));
-        self::assertSame('Dies Quintus infra octavam Nativitatis Domini', sprintf(_('%s Day of the Octave of Christmas'), 'Quintus'));
-        self::assertSame('post Cineres', _('after Ash Wednesday'));
+        $la = new WeekdayNameBuilder(LitLocale::LATIN_PRIMARY_LANGUAGE);
+        self::assertSame('Feria II hebdomadæ secundæ Paschæ', $la->easterWeekday(2, 1));
+        self::assertSame('Feria II hebdomadæ tertiæ per annum', $la->ordinaryTimeWeekday(3, 1));
+        self::assertSame('Feria II hebdomadæ primæ Adventus', $la->adventWeekday(1, 1));
+        self::assertSame('Feria II hebdomadæ primæ Quadragesimæ', $la->lentWeekday(1, 1));
+        self::assertSame('Dies quintus infra octavam Nativitatis Domini', $la->christmasOctaveDay(5));
+        self::assertSame('Feria V post Cineres', $la->afterAshWednesday(4));
         self::assertSame('Memoria sanctæ Mariæ in sabbato', _('Saturday Memorial of the Blessed Virgin Mary'));
         self::assertSame(
             'Dominica II Paschæ seu de divina Misericordia',
