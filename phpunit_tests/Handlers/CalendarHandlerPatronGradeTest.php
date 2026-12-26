@@ -14,6 +14,7 @@ use LiturgicalCalendar\Api\Http\Logs\LoggerFactory;
 use LiturgicalCalendar\Api\Router;
 use LiturgicalCalendar\Tests\Support\ShadowProjectRootTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
+use LiturgicalCalendar\Tests\Support\MessageTexts;
 
 /**
  * A patronage never lowers a celebration, and a Roman diocese changes a grade with a grade row (#1256).
@@ -287,7 +288,7 @@ final class CalendarHandlerPatronGradeTest extends AbstractHandlerTestCase
             $days[substr($event['date'], 0, 10)][] = $event['event_key'];
         }
         $messages = [];
-        foreach ($body['messages'] as $message) {
+        foreach (MessageTexts::of($body['messages']) as $message) {
             if (is_string($message)) {
                 $messages[] = strip_tags($message);
             }

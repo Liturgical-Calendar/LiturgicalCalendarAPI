@@ -37,7 +37,11 @@ final class CalendarLiturgicalYearMessagesTest extends AbstractHandlerTestCase
         $body = json_decode((string) $response->getBody(), flags: JSON_THROW_ON_ERROR);
         self::assertInstanceOf(\stdClass::class, $body);
         self::assertIsArray($body->messages);
-        return array_map(static fn (mixed $m): string => strip_tags((string) $m), $body->messages);
+        return array_map(static function (mixed $m): string {
+            self::assertInstanceOf(\stdClass::class, $m);
+            self::assertIsString($m->text);
+            return strip_tags($m->text);
+        }, $body->messages);
     }
 
     /**

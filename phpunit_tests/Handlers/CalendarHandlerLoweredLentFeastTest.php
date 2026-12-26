@@ -12,6 +12,7 @@ use LiturgicalCalendar\Api\Http\Logs\LoggerFactory;
 use LiturgicalCalendar\Api\Router;
 use LiturgicalCalendar\Tests\Support\ShadowProjectRootTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
+use LiturgicalCalendar\Tests\Support\MessageTexts;
 
 /**
  * A feast precedes a weekday of Lent, so the weekday is not created beside it; but a national row may lower the feast.
@@ -106,7 +107,7 @@ final class CalendarHandlerLoweredLentFeastTest extends AbstractHandlerTestCase
         self::assertSame(LitGrade::COMMEMORATION->value, $events['ChairStPeter']['grade']);
 
         $reduced = array_filter(
-            $body['messages'],
+            MessageTexts::of($body['messages']),
             static fn (mixed $m): bool => is_string($m) && str_contains($m, 'Chair of Saint Peter') && str_contains($m, 'rank reduced to Commemoration')
         );
         self::assertCount(1, $reduced);

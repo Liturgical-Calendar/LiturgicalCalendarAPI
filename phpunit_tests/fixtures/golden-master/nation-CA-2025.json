@@ -18625,139 +18625,793 @@
         ]
     },
     "messages": [
-        "The Solemnity 'The Immaculate Conception of the Blessed Virgin Mary' falls on Second Sunday of Advent in the year 2024, the celebration has been transferred to the following Monday (December 9th) as per the <a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1990/notitiae-26-(1990)/Notitiae-284-285-1990.pdf\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>.",
-        "The <I>weekday</I> 'Tuesday of the First Week of Advent' is superseded by the Memorial 'Saint Francis Xavier, Priest' in the year 2024.",
-        "The <I>weekday</I> 'Saturday of the First Week of Advent' is superseded by the Memorial 'Saint Ambrose, Bishop and Doctor of the Church' in the year 2024.",
-        "The <I>weekday</I> 'Friday of the Second Week of Advent' is superseded by the Memorial 'Saint Lucy, Virgin and Martyr' in the year 2024.",
-        "The <I>weekday</I> 'Saturday of the Second Week of Advent' is superseded by the Memorial 'Saint John of the Cross, Priest and Doctor of the Church' in the year 2024.",
-        "The optional memorial 'Saint Peter Canisius, Priest and Doctor of the Church' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2024, rank reduced to Commemoration.",
-        "The optional memorial 'Saint John of Kanty, Priest' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2024, rank reduced to Commemoration.",
-        "The optional memorial 'Saint Thomas Becket, Bishop and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on December 29th, is suppressed by the Sunday 'The Holy Family of Jesus, Mary and Joseph' in the year 2024.",
-        "The optional memorial 'Saint Sylvester I, Pope' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2024, rank reduced to Commemoration.",
-        "The optional memorial 'Our Lady of Guadalupe' has been added on December 12th since the year 2008 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_lt.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2024.",
-        "The optional memorial 'Saint Juan Diego Cuauhtlatoatzin', added in the Editio Typica Tertia Emendata 2008 of the Roman Missal since the year 2008 () and usually celebrated on December 9th, is suppressed by the SOLEMNITY 'The Immaculate Conception of the Blessed Virgin Mary' in the year 2024.",
-        "The optional memorial 'Blessed Virgin Mary of Loreto' has been added on December 10th since the year 2019 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20191007_decreto-celebrazione-verginediloreto_en.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2024.",
-        "Found Missals for region Canada: CA_2011, CA_2016.",
-        "Could not find a sanctorale data file for 2011 Roman Missal issued by the CCCB",
-        "Could not find a sanctorale data file for 2016 Roman Missal issued by the CCCB",
-        "The weekday '<i>Thursday of the Second Week of Advent</i>' is superseded by the FEAST '<i>Our Lady of Guadalupe, Patroness of the Americas</i>' in the year 2024.",
-        "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the SOLEMNITY 'The Immaculate Conception of the Blessed Virgin Mary' coincides with the <i>celebration with precedence over solemnities</i> 'Second Sunday of Advent' in the year 2024. The last has precedence: it will keep Vespers II and the evening Mass, whereas 'The Immaculate Conception of the Blessed Virgin Mary' will have neither a Vigil Mass nor Vespers I. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
-        "'Fourth Sunday in Ordinary Time' is superseded by the FEAST OF THE LORD 'The Presentation of the Lord' in the year 2025.",
-        "'Thirty-Second Sunday in Ordinary Time' is superseded by the FEAST OF THE LORD 'The Dedication of the Lateran Basilica' in the year 2025.",
-        "'Thirty-First Sunday in Ordinary Time' is superseded by the SOLEMNITY 'The Commemoration of All the Faithful Departed (All Souls’ Day)' in the year 2025.",
-        "'Twenty-Fourth Sunday in Ordinary Time' is superseded by the FEAST OF THE LORD 'The Exaltation of the Holy Cross' in the year 2025.",
-        "'Thirteenth Sunday in Ordinary Time' is superseded by the SOLEMNITY 'Saints Peter and Paul, Apostles' in the year 2025.",
-        "'Twelfth Sunday in Ordinary Time' is superseded by the <i>celebration with precedence over solemnities</i> 'The Most Holy Body and Blood of Christ' in the year 2025.",
-        "The FEAST 'Saint Mark, Evangelist', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on April 25th, is suppressed by the <i>celebration with precedence over solemnities</i> 'Friday within the Octave of Easter' in the year 2025.",
-        "The FEAST 'Saint Lawrence, Deacon and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on August 10th, is suppressed by the Sunday 'Nineteenth Sunday in Ordinary Time' in the year 2025.",
-        "The FEAST 'Saint Bartholomew, Apostle', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on August 24th, is suppressed by the Sunday 'Twenty-First Sunday in Ordinary Time' in the year 2025.",
-        "The FEAST 'Saint Matthew, Apostle and Evangelist', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on September 21st, is suppressed by the Sunday 'Twenty-Fifth Sunday in Ordinary Time' in the year 2025.",
-        "The Memorial 'Saints Timothy and Titus, Bishops', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on January 26th, is suppressed by the Sunday 'Third Sunday in Ordinary Time' in the year 2025.",
-        "The Memorial 'Saint Polycarp, Bishop and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on February 23rd, is suppressed by the Sunday 'Seventh Sunday in Ordinary Time' in the year 2025.",
-        "The Memorial 'Saints Perpetua and Felicity, Martyrs' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",
-        "The Memorial 'Saint John Baptist de la Salle, Priest' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",
-        "The Memorial 'Saint Stanislaus, Bishop and Martyr' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",
-        "The Memorial 'Saint Justin, Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on June 1st, is suppressed by the <i>celebration with precedence over solemnities</i> 'The Ascension of the Lord' in the year 2025.",
-        "The Memorial 'The Immaculate Heart of the Blessed Virgin Mary' coincides with another Memorial 'Saint Irenaeus, Bishop and Martyr' in the year 2025. They are both reduced in rank to optional memorials (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000630_memoria-immaculati-cordis-mariae-virginis_lt.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
-        "The Memorial 'Saint Maximilian Mary Kolbe, Priest and Martyr' has been added on August 14th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
-        "The Memorial 'Saint Andrew Kim Tae-gŏn, Priest, and Paul Chŏng Ha-sang, and Companions, Martyrs' has been added on September 20th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
-        "The Memorial 'Saint Andrew Dũng-Lạc, Priest, and Companions, Martyrs' has been added on November 24th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
-        "The Memorial 'Saint Pius of Pietrelcina, Priest' has been added on September 23rd since the year 2008 (Editio Typica Tertia Emendata 2008), applicable to the year 2025.",
-        "The Memorial 'Blessed Virgin Mary, Mother of the Church' has been added on Monday after Pentecost since the year 2018 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2018/03/03/0168/00350.html#ingD\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2025.",
-        "The Memorial 'Saint Mary Magdalene' has been raised to the rank of FEAST since the year 2016, applicable to the year 2025 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/articolo-roche-maddalena_en.pdf\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
-        "The optional memorial 'Saint John of God, Religious' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",
-        "The optional memorial 'Saint Frances of Rome, Religious', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on March 9th, is suppressed by the <i>celebration with precedence over solemnities</i> 'First Sunday of Lent' in the year 2025.",
-        "The optional memorial 'Saint Patrick, Bishop' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",
-        "The optional memorial 'Saint Cyril of Jerusalem, Bishop and Doctor of the Church' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",
-        "The optional memorial 'Saint Turibius of Mogrovejo, Bishop', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on March 23rd, is suppressed by the <i>celebration with precedence over solemnities</i> 'Third Sunday of Lent' in the year 2025.",
-        "The optional memorial 'Saint Francis of Paola, Hermit' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",
-        "The optional memorial 'Saint Isidore, Bishop and Doctor of the Church' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",
-        "The optional memorial 'Saint Vincent Ferrer, Priest' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",
-        "The optional memorial 'Saint Martin I, Pope and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on April 13th, is suppressed by the <i>celebration with precedence over solemnities</i> 'Palm Sunday of the Passion of the Lord' in the year 2025.",
-        "The optional memorial 'Saint Anselm, Bishop and Doctor of the Church', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on April 21st, is suppressed by the <i>celebration with precedence over solemnities</i> 'Monday within the Octave of Easter' in the year 2025.",
-        "The optional memorial 'Saint George, Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on April 23rd, is suppressed by the <i>celebration with precedence over solemnities</i> 'Wednesday within the Octave of Easter' in the year 2025.",
-        "The optional memorial 'Saint Fidelis of Sigmaringen, Priest and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on April 24th, is suppressed by the <i>celebration with precedence over solemnities</i> 'Thursday within the Octave of Easter' in the year 2025.",
-        "The optional memorial 'Saint John I, Pope and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on May 18th, is suppressed by the <i>celebration with precedence over solemnities</i> 'Fifth Sunday of Easter' in the year 2025.",
-        "The optional memorial 'Saint Bede the Venerable, Priest and Doctor of the Church', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on May 25th, is suppressed by the <i>celebration with precedence over solemnities</i> 'Sixth Sunday of Easter' in the year 2025.",
-        "The optional memorial 'Saint Gregory VII, Pope', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on May 25th, is suppressed by the <i>celebration with precedence over solemnities</i> 'Sixth Sunday of Easter' in the year 2025.",
-        "The optional memorial 'Saint Mary Magdalene de’ Pazzi, Virgin', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on May 25th, is suppressed by the <i>celebration with precedence over solemnities</i> 'Sixth Sunday of Easter' in the year 2025.",
-        "The optional memorial 'Saint Ephrem, Deacon and Doctor of the Church', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on June 9th, is suppressed by the Memorial 'Blessed Virgin Mary, Mother of the Church' in the year 2025.",
-        "The optional memorial 'Saint Paulinus of Nola, Bishop', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on June 22nd, is suppressed by the <i>celebration with precedence over solemnities</i> 'The Most Holy Body and Blood of Christ' in the year 2025.",
-        "The optional memorial 'Saints John Fisher, Bishop, and Thomas More, Martyrs', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on June 22nd, is suppressed by the <i>celebration with precedence over solemnities</i> 'The Most Holy Body and Blood of Christ' in the year 2025.",
-        "The optional memorial 'Saint Cyril of Alexandria, Bishop and Doctor of the Church', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on June 27th, is suppressed by the SOLEMNITY 'The Most Sacred Heart of Jesus' in the year 2025.",
-        "The optional memorial 'Saint Maria Goretti, Virgin and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on July 6th, is suppressed by the Sunday 'Fourteenth Sunday in Ordinary Time' in the year 2025.",
-        "The optional memorial 'Saint Henry', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on July 13th, is suppressed by the Sunday 'Fifteenth Sunday in Ordinary Time' in the year 2025.",
-        "The optional memorial 'Saint Wenceslaus, Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on September 28th, is suppressed by the Sunday 'Twenty-Sixth Sunday in Ordinary Time' in the year 2025.",
-        "The optional memorial 'Saints John de Brébeuf and Isaac Jogues, Priests, and Companions, Martyrs', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on October 19th, is suppressed by the Sunday 'Twenty-Ninth Sunday in Ordinary Time' in the year 2025.",
-        "The optional memorial 'Saint Paul of the Cross, Priest', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on October 19th, is suppressed by the Sunday 'Twenty-Ninth Sunday in Ordinary Time' in the year 2025.",
-        "The optional memorial 'Saint Margaret of Scotland', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on November 16th, is suppressed by the Sunday 'Thirty-Third Sunday in Ordinary Time' in the year 2025.",
-        "The optional memorial 'Saint Gertrude, Virgin', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on November 16th, is suppressed by the Sunday 'Thirty-Third Sunday in Ordinary Time' in the year 2025.",
-        "The optional memorial 'Saint Clement I, Pope and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on November 23rd, is suppressed by the SOLEMNITY 'Our Lord Jesus Christ, King of the Universe' in the year 2025.",
-        "The optional memorial 'Saint Columban, Abbot', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on November 23rd, is suppressed by the SOLEMNITY 'Our Lord Jesus Christ, King of the Universe' in the year 2025.",
-        "The optional memorial 'The Most Holy Name of Jesus' has been added on January 3rd since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
-        "The optional memorial 'Saint Josephine Bakhita, Virgin' has been added on February 8th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
-        "The optional memorial 'Saint Adalbert, Bishop and Martyr', added in the Editio Typica Tertia 2002 of the Roman Missal since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>) and usually celebrated on April 23rd, is suppressed by the <i>celebration with precedence over solemnities</i> 'Wednesday within the Octave of Easter' in the year 2025.",
-        "The optional memorial 'Saint Louis Grignion de Montfort, Priest' has been added on April 28th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
-        "The optional memorial 'Our Lady of Fatima' has been added on May 13th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
-        "The optional memorial 'Saint Christopher Magallanes, Priest, and Companions, Martyrs' has been added on May 21st since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
-        "The optional memorial 'Saint Rita of Cascia, Religious' has been added on May 22nd since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
-        "The optional memorial 'Saint Augustine Zhao Rong, Priest, and Companions, Martyrs' has been added on July 9th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
-        "The optional memorial 'Saint Apollinaris, Bishop and Martyr', added in the Editio Typica Tertia 2002 of the Roman Missal since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>) and usually celebrated on July 20th, is suppressed by the Sunday 'Sixteenth Sunday in Ordinary Time' in the year 2025.",
-        "The optional memorial 'Saint Sharbel Makhluf, Priest' has been added on July 24th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
-        "The optional memorial 'Saint Peter Julian Eymard, Priest' has been added on August 2nd since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
-        "The optional memorial 'Saint Teresa Benedicta of the Cross, Virgin and Martyr' has been added on August 9th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
-        "The optional memorial 'Saint Peter Claver, Priest' has been added on September 9th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
-        "The optional memorial 'The Most Holy Name of Mary' has been added on September 12th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
-        "The optional memorial 'Saint Lawrence Ruiz and Companions, Martyrs', added in the Editio Typica Tertia 2002 of the Roman Missal since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>) and usually celebrated on September 28th, is suppressed by the Sunday 'Twenty-Sixth Sunday in Ordinary Time' in the year 2025.",
-        "The optional memorial 'Saint Catherine of Alexandria, Virgin and Martyr' has been added on November 25th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
-        "The optional memorial 'Saint Jane Frances de Chantal, Religious' has been transferred from Dec. 12 to Aug. 12 since the year 2002 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_lt.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2025.",
-        "The optional memorial 'Saint John XXIII, Pope' has been added on October 11th since the year 2014 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20140529_decreto-calendario-generale-gxxiii-gpii_en.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2025.",
-        "The optional memorial 'Saint John Paul II, Pope' has been added on October 22nd since the year 2014 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20140529_decreto-calendario-generale-gxxiii-gpii_en.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2025.",
-        "The optional memorial 'Saint Paul VI, Pope' has been added on May 29th since the year 2019 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20190125_decreto-celebrazione-paolovi_en.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2025.",
-        "The optional memorial 'Saint Faustina Kowalska, Virgin', added on October 5th since the year 2020 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20200518_decreto-celebrazione-santafaustina_en.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), is however superseded by the Sunday 'Twenty-Seventh Sunday in Ordinary Time' in the year 2025.",
-        "The optional memorial 'Saint Gregory of Narek, Abbot and Doctor of the Church' has been added on February 27th since the year 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_en.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2025.",
-        "The optional memorial 'Saint John of Avila, Priest and Doctor of the Church' has been added on May 10th since the year 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_en.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2025.",
-        "The optional memorial 'Saint Hildegard of Bingen, Virgin and Doctor of the Church' has been added on September 17th since the year 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_en.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2025.",
-        "The optional memorial 'Saint Teresa of Calcutta, Virgin' has been added on September 5th since the year 2025 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2025/02/11/0125/00250.html#inglese\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2025.",
-        "'<i>Saint Teresa of Jesus, Virgin</i>' has been declared a Doctor of the Church since the year 1971, applicable to the year 2025 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_letters/documents/hf_p-vi_apl_19700927_multiformis-sapientia.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
-        "'<i>Saint Catherine of Siena, Virgin</i>' has been declared a Doctor of the Church since the year 1971, applicable to the year 2025 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_letters/documents/hf_p-vi_apl_19701004_mirabilis-in-ecclesia.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
-        "'<i>Saint Thérèse of the Child Jesus, Virgin</i>' has been declared a Doctor of the Church since the year 1998, applicable to the year 2025 (<a href=\"https://www.vatican.va/content/john-paul-ii/en/apost_letters/1997/documents/hf_jp-ii_apl_19101997_divini-amoris.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
-        "'<i>Saint Irenaeus, Bishop and Martyr</i>' has been declared a Doctor of the Church since the year 2022, applicable to the year 2025 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2022/01/21/0048/00099.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
-        "Found Missals for region Canada: CA_2011, CA_2016.",
-        "Could not find a sanctorale data file for 2011 Roman Missal issued by the CCCB",
-        "Could not find a sanctorale data file for 2016 Roman Missal issued by the CCCB",
-        "The Memorial 'Saint André Bessette, Religious' has been added on January 7th since the year 2011 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
-        "The optional memorial '<i>Saint Raymond of Penyafort, Priest</i>' is transferred from January 7th to January 8th as per the 2011 Roman Missal issued by the CCCB, to make room for '<i>make way for Saint André Bessette on January 7</i>': applicable to the year 2025.",
-        "The Memorial 'Saint Marguerite Bourgeoys, Virgin' was not added to the calendar on January 12th because it conflicts with an existing liturgical event in the year 2025.",
-        "The Memorial 'Saint Kateri Tekakwitha, Virgin' was not added to the calendar on April 17th because it conflicts with an existing liturgical event in the year 2025.",
-        "The optional memorial 'Blessed Marie-Anne Blondin, Virgin' was not added to the calendar on April 18th because it conflicts with an existing liturgical event in the year 2025.",
-        "The optional memorial 'Our Lady of Good Counsel' was not added to the calendar on April 26th because it conflicts with an existing liturgical event in the year 2025.",
-        "The Memorial 'Saint Marie de l'Incarnation, Religious' has been added on April 30th since the year 2016 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
-        "The optional memorial '<i>Saint Pius V, Pope</i>' is transferred from April 30th to May 1st as per the 2016 Roman Missal issued by the CCCB, to make room for '<i>make way for Saint Marie de l'Incarnation on April 30</i>': applicable to the year 2025.",
-        "The optional memorial 'Saint Marie-Léonie Paradis, Virgin' was not added to the calendar on May 4th because it conflicts with an existing liturgical event in the year 2025.",
-        "The Memorial 'Saint François de Laval, Bishop' has been added on May 6th since the year 2014 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
-        "The optional memorial 'Blessed Catherine de Saint-Augustin, Virgin' has been added on May 8th since the year 1989 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
-        "The optional memorial 'Saint Eugène de Mazenod, Bishop' has been added on May 21st since the year 1996 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
-        "The optional memorial 'Blessed Louis-Zéphirin Moreau, Bishop' has been added on May 24th since the year 1987 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
-        "The optional memorial 'Blessed Nykyta Budka and Vasyl Velychkowsky, Bishops and Martyrs' was not added to the calendar on June 27th because it conflicts with an existing liturgical event in the year 2025.",
-        "The optional memorial 'Canada Day' has been added on July 1st since the year 2016 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
-        "The optional memorial 'Blessed Frédéric Janssoone, Priest' has been added on August 5th since the year 1989 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
-        "The optional memorial 'Blessed André Grasset, Priest and Martyr' has been added on September 2nd since the year 1927 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
-        "The optional memorial 'Blessed Dina Bélanger, Virgin' has been added on September 4th since the year 1992 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
-        "The optional memorial 'Blessed Émilie Tavernier-Gamelin, Religious' has been added on September 24th since the year 2002 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
-        "The optional memorial '<i>Saints Cosmas and Damian, Martyrs</i>' is transferred from September 26th to September 25th as per the 2016 Roman Missal issued by the CCCB, to make room for '<i>make way for StsJeanBrebeuf on September 26</i>': applicable to the year 2025.",
-        "The optional memorial 'Saints John de Brébeuf and Isaac Jogues, Priests, and Companions, Martyrs' has been moved from October 19th to September 26th since the year 2016 in the national calendar 'CA', applicable to the year 2025.",
-        "The optional memorial 'Labour Day' has been added on <i>first monday of september</i> since the year 2016 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
-        "The optional memorial 'Blessed Marie-Rose Durocher, Virgin' has been added on October 6th since the year 1982 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
-        "The Memorial 'Saint Marguerite d'Youville, Religious' has been added on October 16th since the year 1991 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
-        "The optional memorial '<i>Saint Hedwig, Religious</i>' is transferred from October 16th to October 20th as per the 2016 Roman Missal issued by the CCCB, to make room for '<i>make way for Saint Marguerite d'Youville on October 16</i>': applicable to the year 2025.",
-        "The optional memorial '<i>Saint Margaret Mary Alacoque, Virgin</i>' is transferred from October 16th to October 20th as per the 2016 Roman Missal issued by the CCCB, to make room for '<i>make way for Saint Marguerite d'Youville on October 16</i>': applicable to the year 2025.",
-        "The SOLEMNITY 'Dedication of Consecrated Churches whose date of Consecration is unknown' has been added on October 25th since the year 2025 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
-        "The optional memorial 'Remembrance Day' has been added on November 11th since the year 2016 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
-        "The weekday '<i>Tuesday - Christmas Weekday</i>' is superseded by the Memorial '<i>Saint André Bessette, Religious</i>' in the year 2025.",
-        "The weekday '<i>Wednesday of the Second Week of Easter</i>' is superseded by the Memorial '<i>Saint Marie de l'Incarnation, Religious</i>' in the year 2025.",
-        "The weekday '<i>Tuesday of the Third Week of Easter</i>' is superseded by the Memorial '<i>Saint François de Laval, Bishop</i>' in the year 2025.",
-        "The weekday '<i>Friday of the Twenty-Fifth Week in Ordinary Time</i>' is superseded by the FEAST '<i>Saints Jean de Brebeuf, Isaac Jogues, Priests, and Companions, Martrys, Secondary Patrons of Canada</i>' in the year 2025.",
-        "The weekday '<i>Thursday of the Twenty-Eighth Week in Ordinary Time</i>' is superseded by the Memorial '<i>Saint Marguerite d'Youville, Religious</i>' in the year 2025."
+        {
+            "text": "The Solemnity 'The Immaculate Conception of the Blessed Virgin Mary' falls on Second Sunday of Advent in the year 2024, the celebration has been transferred to the following Monday (December 9th) as per the <a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1990/notitiae-26-(1990)/Notitiae-284-285-1990.pdf\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>.",
+            "kind": "moved",
+            "date": "2024-12-09T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The <I>weekday</I> 'Tuesday of the First Week of Advent' is superseded by the Memorial 'Saint Francis Xavier, Priest' in the year 2024.",
+            "kind": "suppressed",
+            "date": "2024-12-03T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The <I>weekday</I> 'Saturday of the First Week of Advent' is superseded by the Memorial 'Saint Ambrose, Bishop and Doctor of the Church' in the year 2024.",
+            "kind": "suppressed",
+            "date": "2024-12-07T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The <I>weekday</I> 'Friday of the Second Week of Advent' is superseded by the Memorial 'Saint Lucy, Virgin and Martyr' in the year 2024.",
+            "kind": "suppressed",
+            "date": "2024-12-13T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The <I>weekday</I> 'Saturday of the Second Week of Advent' is superseded by the Memorial 'Saint John of the Cross, Priest and Doctor of the Church' in the year 2024.",
+            "kind": "suppressed",
+            "date": "2024-12-14T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Peter Canisius, Priest and Doctor of the Church' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2024, rank reduced to Commemoration.",
+            "kind": "grade_changed",
+            "date": "2024-12-21T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint John of Kanty, Priest' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2024, rank reduced to Commemoration.",
+            "kind": "grade_changed",
+            "date": "2024-12-23T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Thomas Becket, Bishop and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on December 29th, is suppressed by the Sunday 'The Holy Family of Jesus, Mary and Joseph' in the year 2024.",
+            "kind": "suppressed",
+            "date": "2024-12-29T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Sylvester I, Pope' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2024, rank reduced to Commemoration.",
+            "kind": "grade_changed",
+            "date": "2024-12-31T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Our Lady of Guadalupe' has been added on December 12th since the year 2008 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_lt.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2024.",
+            "kind": "added",
+            "date": "2024-12-12T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Juan Diego Cuauhtlatoatzin', added in the Editio Typica Tertia Emendata 2008 of the Roman Missal since the year 2008 () and usually celebrated on December 9th, is suppressed by the SOLEMNITY 'The Immaculate Conception of the Blessed Virgin Mary' in the year 2024.",
+            "kind": "suppressed",
+            "date": "2024-12-09T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Blessed Virgin Mary of Loreto' has been added on December 10th since the year 2019 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20191007_decreto-celebrazione-verginediloreto_en.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2024.",
+            "kind": "added",
+            "date": "2024-12-10T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "Could not find a sanctorale data file for 2011 Roman Missal issued by the CCCB",
+            "kind": "data_issue",
+            "event_keys": []
+        },
+        {
+            "text": "Could not find a sanctorale data file for 2016 Roman Missal issued by the CCCB",
+            "kind": "data_issue",
+            "event_keys": []
+        },
+        {
+            "text": "The weekday '<i>Thursday of the Second Week of Advent</i>' is superseded by the FEAST '<i>Our Lady of Guadalupe, Patroness of the Americas</i>' in the year 2024.",
+            "kind": "suppressed",
+            "date": "2024-12-12T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the SOLEMNITY 'The Immaculate Conception of the Blessed Virgin Mary' coincides with the <i>celebration with precedence over solemnities</i> 'Second Sunday of Advent' in the year 2024. The last has precedence: it will keep Vespers II and the evening Mass, whereas 'The Immaculate Conception of the Blessed Virgin Mary' will have neither a Vigil Mass nor Vespers I. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
+            "kind": "coinciding",
+            "date": "2024-12-09T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "'Fourth Sunday in Ordinary Time' is superseded by the FEAST OF THE LORD 'The Presentation of the Lord' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-02-02T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "'Thirty-Second Sunday in Ordinary Time' is superseded by the FEAST OF THE LORD 'The Dedication of the Lateran Basilica' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-11-09T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "'Thirty-First Sunday in Ordinary Time' is superseded by the SOLEMNITY 'The Commemoration of All the Faithful Departed (All Souls’ Day)' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-11-02T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "'Twenty-Fourth Sunday in Ordinary Time' is superseded by the FEAST OF THE LORD 'The Exaltation of the Holy Cross' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-09-14T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "'Thirteenth Sunday in Ordinary Time' is superseded by the SOLEMNITY 'Saints Peter and Paul, Apostles' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-06-29T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "'Twelfth Sunday in Ordinary Time' is superseded by the <i>celebration with precedence over solemnities</i> 'The Most Holy Body and Blood of Christ' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-06-22T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The FEAST 'Saint Mark, Evangelist', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on April 25th, is suppressed by the <i>celebration with precedence over solemnities</i> 'Friday within the Octave of Easter' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-04-25T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The FEAST 'Saint Lawrence, Deacon and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on August 10th, is suppressed by the Sunday 'Nineteenth Sunday in Ordinary Time' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-08-10T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The FEAST 'Saint Bartholomew, Apostle', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on August 24th, is suppressed by the Sunday 'Twenty-First Sunday in Ordinary Time' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-08-24T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The FEAST 'Saint Matthew, Apostle and Evangelist', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on September 21st, is suppressed by the Sunday 'Twenty-Fifth Sunday in Ordinary Time' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-09-21T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The Memorial 'Saints Timothy and Titus, Bishops', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on January 26th, is suppressed by the Sunday 'Third Sunday in Ordinary Time' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-01-26T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The Memorial 'Saint Polycarp, Bishop and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on February 23rd, is suppressed by the Sunday 'Seventh Sunday in Ordinary Time' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-02-23T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The Memorial 'Saints Perpetua and Felicity, Martyrs' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",
+            "kind": "grade_changed",
+            "date": "2025-03-07T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The Memorial 'Saint John Baptist de la Salle, Priest' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",
+            "kind": "grade_changed",
+            "date": "2025-04-07T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The Memorial 'Saint Stanislaus, Bishop and Martyr' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",
+            "kind": "grade_changed",
+            "date": "2025-04-11T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The Memorial 'Saint Justin, Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on June 1st, is suppressed by the <i>celebration with precedence over solemnities</i> 'The Ascension of the Lord' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-06-01T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The Memorial 'The Immaculate Heart of the Blessed Virgin Mary' coincides with another Memorial 'Saint Irenaeus, Bishop and Martyr' in the year 2025. They are both reduced in rank to optional memorials (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000630_memoria-immaculati-cordis-mariae-virginis_lt.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
+            "kind": "coinciding",
+            "date": "2025-06-28T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The Memorial 'Saint Maximilian Mary Kolbe, Priest and Martyr' has been added on August 14th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-08-14T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The Memorial 'Saint Andrew Kim Tae-gŏn, Priest, and Paul Chŏng Ha-sang, and Companions, Martyrs' has been added on September 20th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-09-20T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The Memorial 'Saint Andrew Dũng-Lạc, Priest, and Companions, Martyrs' has been added on November 24th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-11-24T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The Memorial 'Saint Pius of Pietrelcina, Priest' has been added on September 23rd since the year 2008 (Editio Typica Tertia Emendata 2008), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-09-23T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The Memorial 'Blessed Virgin Mary, Mother of the Church' has been added on Monday after Pentecost since the year 2018 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2018/03/03/0168/00350.html#ingD\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-06-09T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The Memorial 'Saint Mary Magdalene' has been raised to the rank of FEAST since the year 2016, applicable to the year 2025 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/articolo-roche-maddalena_en.pdf\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
+            "kind": "grade_changed",
+            "date": "2025-07-22T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint John of God, Religious' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",
+            "kind": "grade_changed",
+            "date": "2025-03-08T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Frances of Rome, Religious', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on March 9th, is suppressed by the <i>celebration with precedence over solemnities</i> 'First Sunday of Lent' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-03-09T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Patrick, Bishop' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",
+            "kind": "grade_changed",
+            "date": "2025-03-17T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Cyril of Jerusalem, Bishop and Doctor of the Church' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",
+            "kind": "grade_changed",
+            "date": "2025-03-18T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Turibius of Mogrovejo, Bishop', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on March 23rd, is suppressed by the <i>celebration with precedence over solemnities</i> 'Third Sunday of Lent' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-03-23T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Francis of Paola, Hermit' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",
+            "kind": "grade_changed",
+            "date": "2025-04-02T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Isidore, Bishop and Doctor of the Church' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",
+            "kind": "grade_changed",
+            "date": "2025-04-04T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Vincent Ferrer, Priest' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",
+            "kind": "grade_changed",
+            "date": "2025-04-05T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Martin I, Pope and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on April 13th, is suppressed by the <i>celebration with precedence over solemnities</i> 'Palm Sunday of the Passion of the Lord' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-04-13T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Anselm, Bishop and Doctor of the Church', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on April 21st, is suppressed by the <i>celebration with precedence over solemnities</i> 'Monday within the Octave of Easter' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-04-21T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint George, Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on April 23rd, is suppressed by the <i>celebration with precedence over solemnities</i> 'Wednesday within the Octave of Easter' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-04-23T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Fidelis of Sigmaringen, Priest and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on April 24th, is suppressed by the <i>celebration with precedence over solemnities</i> 'Thursday within the Octave of Easter' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-04-24T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint John I, Pope and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on May 18th, is suppressed by the <i>celebration with precedence over solemnities</i> 'Fifth Sunday of Easter' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-05-18T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Bede the Venerable, Priest and Doctor of the Church', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on May 25th, is suppressed by the <i>celebration with precedence over solemnities</i> 'Sixth Sunday of Easter' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-05-25T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Gregory VII, Pope', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on May 25th, is suppressed by the <i>celebration with precedence over solemnities</i> 'Sixth Sunday of Easter' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-05-25T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Mary Magdalene de’ Pazzi, Virgin', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on May 25th, is suppressed by the <i>celebration with precedence over solemnities</i> 'Sixth Sunday of Easter' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-05-25T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Ephrem, Deacon and Doctor of the Church', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on June 9th, is suppressed by the Memorial 'Blessed Virgin Mary, Mother of the Church' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-06-09T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Paulinus of Nola, Bishop', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on June 22nd, is suppressed by the <i>celebration with precedence over solemnities</i> 'The Most Holy Body and Blood of Christ' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-06-22T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saints John Fisher, Bishop, and Thomas More, Martyrs', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on June 22nd, is suppressed by the <i>celebration with precedence over solemnities</i> 'The Most Holy Body and Blood of Christ' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-06-22T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Cyril of Alexandria, Bishop and Doctor of the Church', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on June 27th, is suppressed by the SOLEMNITY 'The Most Sacred Heart of Jesus' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-06-27T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Maria Goretti, Virgin and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on July 6th, is suppressed by the Sunday 'Fourteenth Sunday in Ordinary Time' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-07-06T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Henry', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on July 13th, is suppressed by the Sunday 'Fifteenth Sunday in Ordinary Time' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-07-13T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Wenceslaus, Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on September 28th, is suppressed by the Sunday 'Twenty-Sixth Sunday in Ordinary Time' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-09-28T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saints John de Brébeuf and Isaac Jogues, Priests, and Companions, Martyrs', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on October 19th, is suppressed by the Sunday 'Twenty-Ninth Sunday in Ordinary Time' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-10-19T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Paul of the Cross, Priest', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on October 19th, is suppressed by the Sunday 'Twenty-Ninth Sunday in Ordinary Time' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-10-19T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Margaret of Scotland', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on November 16th, is suppressed by the Sunday 'Thirty-Third Sunday in Ordinary Time' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-11-16T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Gertrude, Virgin', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on November 16th, is suppressed by the Sunday 'Thirty-Third Sunday in Ordinary Time' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-11-16T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Clement I, Pope and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on November 23rd, is suppressed by the SOLEMNITY 'Our Lord Jesus Christ, King of the Universe' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-11-23T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Columban, Abbot', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on November 23rd, is suppressed by the SOLEMNITY 'Our Lord Jesus Christ, King of the Universe' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-11-23T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'The Most Holy Name of Jesus' has been added on January 3rd since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-01-03T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Josephine Bakhita, Virgin' has been added on February 8th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-02-08T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Adalbert, Bishop and Martyr', added in the Editio Typica Tertia 2002 of the Roman Missal since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>) and usually celebrated on April 23rd, is suppressed by the <i>celebration with precedence over solemnities</i> 'Wednesday within the Octave of Easter' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-04-23T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Louis Grignion de Montfort, Priest' has been added on April 28th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-04-28T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Our Lady of Fatima' has been added on May 13th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-05-13T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Christopher Magallanes, Priest, and Companions, Martyrs' has been added on May 21st since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-05-21T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Rita of Cascia, Religious' has been added on May 22nd since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-05-22T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Augustine Zhao Rong, Priest, and Companions, Martyrs' has been added on July 9th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-07-09T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Apollinaris, Bishop and Martyr', added in the Editio Typica Tertia 2002 of the Roman Missal since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>) and usually celebrated on July 20th, is suppressed by the Sunday 'Sixteenth Sunday in Ordinary Time' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-07-20T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Sharbel Makhluf, Priest' has been added on July 24th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-07-24T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Peter Julian Eymard, Priest' has been added on August 2nd since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-08-02T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Teresa Benedicta of the Cross, Virgin and Martyr' has been added on August 9th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-08-09T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Peter Claver, Priest' has been added on September 9th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-09-09T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'The Most Holy Name of Mary' has been added on September 12th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-09-12T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Lawrence Ruiz and Companions, Martyrs', added in the Editio Typica Tertia 2002 of the Roman Missal since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>) and usually celebrated on September 28th, is suppressed by the Sunday 'Twenty-Sixth Sunday in Ordinary Time' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-09-28T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Catherine of Alexandria, Virgin and Martyr' has been added on November 25th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-11-25T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Jane Frances de Chantal, Religious' has been transferred from Dec. 12 to Aug. 12 since the year 2002 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_lt.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2025.",
+            "kind": "moved",
+            "date": "2025-08-12T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint John XXIII, Pope' has been added on October 11th since the year 2014 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20140529_decreto-calendario-generale-gxxiii-gpii_en.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-10-11T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint John Paul II, Pope' has been added on October 22nd since the year 2014 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20140529_decreto-calendario-generale-gxxiii-gpii_en.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-10-22T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Paul VI, Pope' has been added on May 29th since the year 2019 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20190125_decreto-celebrazione-paolovi_en.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-05-29T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Faustina Kowalska, Virgin', added on October 5th since the year 2020 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20200518_decreto-celebrazione-santafaustina_en.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), is however superseded by the Sunday 'Twenty-Seventh Sunday in Ordinary Time' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-10-05T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Gregory of Narek, Abbot and Doctor of the Church' has been added on February 27th since the year 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_en.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-02-27T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint John of Avila, Priest and Doctor of the Church' has been added on May 10th since the year 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_en.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-05-10T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Hildegard of Bingen, Virgin and Doctor of the Church' has been added on September 17th since the year 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_en.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-09-17T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Teresa of Calcutta, Virgin' has been added on September 5th since the year 2025 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2025/02/11/0125/00250.html#inglese\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-09-05T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "'<i>Saint Teresa of Jesus, Virgin</i>' has been declared a Doctor of the Church since the year 1971, applicable to the year 2025 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_letters/documents/hf_p-vi_apl_19700927_multiformis-sapientia.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
+            "kind": "renamed",
+            "date": "2025-10-15T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "'<i>Saint Catherine of Siena, Virgin</i>' has been declared a Doctor of the Church since the year 1971, applicable to the year 2025 (<a href=\"https://www.vatican.va/content/paul-vi/la/apost_letters/documents/hf_p-vi_apl_19701004_mirabilis-in-ecclesia.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
+            "kind": "renamed",
+            "date": "2025-04-29T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "'<i>Saint Thérèse of the Child Jesus, Virgin</i>' has been declared a Doctor of the Church since the year 1998, applicable to the year 2025 (<a href=\"https://www.vatican.va/content/john-paul-ii/en/apost_letters/1997/documents/hf_jp-ii_apl_19101997_divini-amoris.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
+            "kind": "renamed",
+            "date": "2025-10-01T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "'<i>Saint Irenaeus, Bishop and Martyr</i>' has been declared a Doctor of the Church since the year 2022, applicable to the year 2025 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2022/01/21/0048/00099.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
+            "kind": "renamed",
+            "date": "2025-06-28T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "Could not find a sanctorale data file for 2011 Roman Missal issued by the CCCB",
+            "kind": "data_issue",
+            "event_keys": []
+        },
+        {
+            "text": "Could not find a sanctorale data file for 2016 Roman Missal issued by the CCCB",
+            "kind": "data_issue",
+            "event_keys": []
+        },
+        {
+            "text": "The Memorial 'Saint André Bessette, Religious' has been added on January 7th since the year 2011 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-01-07T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial '<i>Saint Raymond of Penyafort, Priest</i>' is transferred from January 7th to January 8th as per the 2011 Roman Missal issued by the CCCB, to make room for '<i>make way for Saint André Bessette on January 7</i>': applicable to the year 2025.",
+            "kind": "moved",
+            "date": "2025-01-08T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The Memorial 'Saint Marguerite Bourgeoys, Virgin' was not added to the calendar on January 12th because it conflicts with an existing liturgical event in the year 2025.",
+            "kind": "not_applied",
+            "date": "2025-01-12T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The Memorial 'Saint Kateri Tekakwitha, Virgin' was not added to the calendar on April 17th because it conflicts with an existing liturgical event in the year 2025.",
+            "kind": "not_applied",
+            "date": "2025-04-17T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Blessed Marie-Anne Blondin, Virgin' was not added to the calendar on April 18th because it conflicts with an existing liturgical event in the year 2025.",
+            "kind": "not_applied",
+            "date": "2025-04-18T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Our Lady of Good Counsel' was not added to the calendar on April 26th because it conflicts with an existing liturgical event in the year 2025.",
+            "kind": "not_applied",
+            "date": "2025-04-26T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The Memorial 'Saint Marie de l'Incarnation, Religious' has been added on April 30th since the year 2016 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-04-30T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial '<i>Saint Pius V, Pope</i>' is transferred from April 30th to May 1st as per the 2016 Roman Missal issued by the CCCB, to make room for '<i>make way for Saint Marie de l'Incarnation on April 30</i>': applicable to the year 2025.",
+            "kind": "moved",
+            "date": "2025-05-01T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Marie-Léonie Paradis, Virgin' was not added to the calendar on May 4th because it conflicts with an existing liturgical event in the year 2025.",
+            "kind": "not_applied",
+            "date": "2025-05-04T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The Memorial 'Saint François de Laval, Bishop' has been added on May 6th since the year 2014 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-05-06T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Blessed Catherine de Saint-Augustin, Virgin' has been added on May 8th since the year 1989 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-05-08T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saint Eugène de Mazenod, Bishop' has been added on May 21st since the year 1996 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-05-21T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Blessed Louis-Zéphirin Moreau, Bishop' has been added on May 24th since the year 1987 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-05-24T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Blessed Nykyta Budka and Vasyl Velychkowsky, Bishops and Martyrs' was not added to the calendar on June 27th because it conflicts with an existing liturgical event in the year 2025.",
+            "kind": "not_applied",
+            "date": "2025-06-27T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Canada Day' has been added on July 1st since the year 2016 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-07-01T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Blessed Frédéric Janssoone, Priest' has been added on August 5th since the year 1989 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-08-05T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Blessed André Grasset, Priest and Martyr' has been added on September 2nd since the year 1927 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-09-02T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Blessed Dina Bélanger, Virgin' has been added on September 4th since the year 1992 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-09-04T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Blessed Émilie Tavernier-Gamelin, Religious' has been added on September 24th since the year 2002 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-09-24T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial '<i>Saints Cosmas and Damian, Martyrs</i>' is transferred from September 26th to September 25th as per the 2016 Roman Missal issued by the CCCB, to make room for '<i>make way for StsJeanBrebeuf on September 26</i>': applicable to the year 2025.",
+            "kind": "moved",
+            "date": "2025-09-25T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Saints John de Brébeuf and Isaac Jogues, Priests, and Companions, Martyrs' has been moved from October 19th to September 26th since the year 2016 in the national calendar 'CA', applicable to the year 2025.",
+            "kind": "moved",
+            "date": "2025-09-26T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Labour Day' has been added on <i>first monday of september</i> since the year 2016 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-09-01T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Blessed Marie-Rose Durocher, Virgin' has been added on October 6th since the year 1982 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-10-06T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The Memorial 'Saint Marguerite d'Youville, Religious' has been added on October 16th since the year 1991 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-10-16T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial '<i>Saint Hedwig, Religious</i>' is transferred from October 16th to October 20th as per the 2016 Roman Missal issued by the CCCB, to make room for '<i>make way for Saint Marguerite d'Youville on October 16</i>': applicable to the year 2025.",
+            "kind": "moved",
+            "date": "2025-10-20T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial '<i>Saint Margaret Mary Alacoque, Virgin</i>' is transferred from October 16th to October 20th as per the 2016 Roman Missal issued by the CCCB, to make room for '<i>make way for Saint Marguerite d'Youville on October 16</i>': applicable to the year 2025.",
+            "kind": "moved",
+            "date": "2025-10-20T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The SOLEMNITY 'Dedication of Consecrated Churches whose date of Consecration is unknown' has been added on October 25th since the year 2025 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-10-25T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The optional memorial 'Remembrance Day' has been added on November 11th since the year 2016 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
+            "kind": "added",
+            "date": "2025-11-11T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The weekday '<i>Tuesday - Christmas Weekday</i>' is superseded by the Memorial '<i>Saint André Bessette, Religious</i>' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-01-07T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The weekday '<i>Wednesday of the Second Week of Easter</i>' is superseded by the Memorial '<i>Saint Marie de l'Incarnation, Religious</i>' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-04-30T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The weekday '<i>Tuesday of the Third Week of Easter</i>' is superseded by the Memorial '<i>Saint François de Laval, Bishop</i>' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-05-06T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The weekday '<i>Friday of the Twenty-Fifth Week in Ordinary Time</i>' is superseded by the FEAST '<i>Saints Jean de Brebeuf, Isaac Jogues, Priests, and Companions, Martrys, Secondary Patrons of Canada</i>' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-09-26T00:00:00+00:00",
+            "event_keys": []
+        },
+        {
+            "text": "The weekday '<i>Thursday of the Twenty-Eighth Week in Ordinary Time</i>' is superseded by the Memorial '<i>Saint Marguerite d'Youville, Religious</i>' in the year 2025.",
+            "kind": "suppressed",
+            "date": "2025-10-16T00:00:00+00:00",
+            "event_keys": []
+        }
     ]
 }

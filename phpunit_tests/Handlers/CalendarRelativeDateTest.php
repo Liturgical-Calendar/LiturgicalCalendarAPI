@@ -17,6 +17,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Swaggest\JsonSchema\InvalidValue;
 use Swaggest\JsonSchema\Schema;
+use LiturgicalCalendar\Tests\Support\MessageTexts;
 
 /**
  * National, wider region and diocesan calendars can date a celebration relative to another one (#1152).
@@ -337,7 +338,7 @@ final class CalendarRelativeDateTest extends AbstractHandlerTestCase
 
         return [
             'events'   => array_column($body['litcal'], null, 'event_key'),
-            'messages' => $body['messages'],
+            'messages' => MessageTexts::of($body['messages']),
             'body'     => json_decode((string) $response->getBody(), false, 512, JSON_THROW_ON_ERROR)
         ];
     }

@@ -13,6 +13,7 @@ use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEventCollection;
 use LiturgicalCalendar\Api\Router;
 use LiturgicalCalendar\Tests\Support\ShadowProjectRootTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
+use LiturgicalCalendar\Tests\Support\MessageTexts;
 
 /**
  * The edges of the proper celebrations of a nation: celebrations kept only where they apply, the boundary of the civil
@@ -164,7 +165,7 @@ final class CalendarHandlerProperCelebrationEdgeCasesTest extends AbstractHandle
             $days[substr($event['date'], 0, 10)][] = $event['event_key'];
         }
         /** @var list<string> $messages */
-        $messages = array_values(array_filter($body['messages'], 'is_string'));
+        $messages = MessageTexts::of($body['messages']);
 
         return self::$calendars[$cacheKey] = ['days' => $days, 'events' => $events, 'messages' => $messages];
     }

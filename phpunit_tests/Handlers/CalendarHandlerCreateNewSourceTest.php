@@ -8,6 +8,7 @@ use LiturgicalCalendar\Api\Handlers\CalendarHandler;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use LiturgicalCalendar\Tests\Support\MessageTexts;
 
 /**
  * When a wider region creates a celebration, the message that reports it names the source the row gives, a link to
@@ -53,7 +54,7 @@ final class CalendarHandlerCreateNewSourceTest extends AbstractHandlerTestCase
         self::assertIsArray($body['messages'] ?? null);
 
         $citing = array_filter(
-            $body['messages'],
+            MessageTexts::of($body['messages']),
             static fn (mixed $m): bool => is_string($m) && str_contains($m, $document)
         );
         self::assertNotEmpty($citing, "the message that reports the celebration should link to $document");

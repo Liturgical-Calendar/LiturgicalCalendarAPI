@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Tests\Models\Calendar\Sanctorale;
 
+use LiturgicalCalendar\Api\Models\Calendar\CalendarMessage;
 use LiturgicalCalendar\Api\DateTime;
 use LiturgicalCalendar\Api\Enum\JsonData;
 use LiturgicalCalendar\Api\LocaleDateFormatter;
@@ -112,7 +113,7 @@ final class AmbrosianRealYearBvmMemorialPrecedenceTest extends TestCase
         // "higher-ranking" -- on the three comune-memorial days the two events share Tabella
         // rank 10, so a message claiming a higher RANK would be factually wrong.
         $suppressionMessages = array_values(array_filter(
-            $messages,
+            array_map(static fn (CalendarMessage $message): string => $message->text, $messages),
             static fn (string $message): bool => str_contains($message, "'$saint->name'") && str_contains($message, 'suppressed')
         ));
         self::assertCount(1, $suppressionMessages, "Expected exactly one suppression message naming $saintKey ($date)");

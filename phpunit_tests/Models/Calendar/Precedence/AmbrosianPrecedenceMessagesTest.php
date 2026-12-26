@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Tests\Models\Calendar\Precedence;
 
+use LiturgicalCalendar\Api\Models\Calendar\CalendarMessage;
 use LiturgicalCalendar\Api\Enum\LitGrade;
 use LiturgicalCalendar\Api\Enum\LitSeason;
 use LiturgicalCalendar\Api\Models\Calendar\LiturgicalEventCollection;
@@ -71,8 +72,9 @@ final class AmbrosianPrecedenceMessagesTest extends TestCase
         $messages = [];
         ( new AmbrosianPrecedenceResolver() )->resolve($this->buildContextFor($cal, 2025, $messages));
 
-        $roch = array_values(array_filter($messages, static fn (string $m): bool => str_contains($m, 'S. Rocco')));
-        self::assertCount(1, $roch, 'Expected one message about St Roch in 2025: ' . implode("\n", $messages));
+        $texts = array_map(static fn (CalendarMessage $m): string => $m->text, $messages);
+        $roch  = array_values(array_filter($texts, static fn (string $m): bool => str_contains($m, 'S. Rocco')));
+        self::assertCount(1, $roch, 'Expected one message about St Roch in 2025: ' . implode("\n", $texts));
         self::assertStringContainsString("'S. Rocco'", $roch[0]);
         // With the year: an Ambrosian calendar is a liturgical year by default and spans two civil years.
         self::assertStringContainsString('16 agosto 2025', $roch[0]);
@@ -107,9 +109,9 @@ final class AmbrosianPrecedenceMessagesTest extends TestCase
         ( new AmbrosianPrecedenceResolver() )->resolve($ctx);
 
         self::assertCount(1, $messages);
-        self::assertStringContainsString("'Memoria al 100%s %1\$s'", $messages[0]);
-        self::assertStringContainsString("'Sant’Ambrogio e sant'Agostino'", $messages[0]);
-        self::assertStringContainsString('20 luglio 2026', $messages[0]);
+        self::assertStringContainsString("'Memoria al 100%s %1\$s'", $messages[0]->text);
+        self::assertStringContainsString("'Sant’Ambrogio e sant'Agostino'", $messages[0]->text);
+        self::assertStringContainsString('20 luglio 2026', $messages[0]->text);
     }
 
     public function testLoopCapGoesToTheLogNotTheResponse(): void

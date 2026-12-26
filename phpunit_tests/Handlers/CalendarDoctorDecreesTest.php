@@ -7,6 +7,7 @@ namespace LiturgicalCalendar\Tests\Handlers;
 use LiturgicalCalendar\Api\Handlers\CalendarHandler;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
 use PHPUnit\Framework\Attributes\DataProvider;
+use LiturgicalCalendar\Tests\Support\MessageTexts;
 
 /**
  * A saint declared a Doctor of the Church after the 1970 Missal is "virgin" until the year after the declaration,
@@ -135,7 +136,7 @@ final class CalendarDoctorDecreesTest extends AbstractHandlerTestCase
         $decoded = $this->decodedFor($year, $language);
         self::assertIsArray($decoded['messages'] ?? null);
         $found = array_values(array_filter(
-            $decoded['messages'],
+            MessageTexts::of($decoded['messages']),
             static fn (mixed $m): bool => is_string($m) && str_contains($m, $saint) && str_contains($m, (string) $year)
                 && ( str_contains($m, 'Doctor') || str_contains($m, 'Dottore') )
         ));

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Tests\Handlers;
 
+use LiturgicalCalendar\Api\Models\Calendar\CalendarMessage;
 use LiturgicalCalendar\Api\Enum\DiocesanLayerMode;
 use LiturgicalCalendar\Api\Enum\LitGrade;
 use LiturgicalCalendar\Api\Enum\LitLocale;
@@ -248,8 +249,9 @@ final class CalendarHandlerAmbrosianDiocesanSetPropertyTest extends TestCase
 
         $messagesProp = ( new \ReflectionClass($handler) )->getProperty('Messages');
         $messagesProp->setAccessible(true);
-        /** @var string[] $messages */
-        $messages = $messagesProp->getValue($handler);
+        /** @var list<CalendarMessage> $calendarMessages */
+        $calendarMessages = $messagesProp->getValue($handler);
+        $messages         = array_map(static fn (CalendarMessage $m): string => $m->text, $calendarMessages);
 
         $matching = array_filter(
             $messages,
@@ -302,8 +304,9 @@ final class CalendarHandlerAmbrosianDiocesanSetPropertyTest extends TestCase
 
         $messagesProp = ( new \ReflectionClass($handler) )->getProperty('Messages');
         $messagesProp->setAccessible(true);
-        /** @var string[] $messages */
-        $messages = $messagesProp->getValue($handler);
+        /** @var list<CalendarMessage> $calendarMessages */
+        $calendarMessages = $messagesProp->getValue($handler);
+        $messages         = array_map(static fn (CalendarMessage $m): string => $m->text, $calendarMessages);
 
         $matching = array_filter(
             $messages,
@@ -440,8 +443,9 @@ final class CalendarHandlerAmbrosianDiocesanSetPropertyTest extends TestCase
 
         $messagesProp = ( new \ReflectionClass($handler) )->getProperty('Messages');
         $messagesProp->setAccessible(true);
-        /** @var string[] $messages */
-        $messages = $messagesProp->getValue($handler);
+        /** @var list<CalendarMessage> $calendarMessages */
+        $calendarMessages = $messagesProp->getValue($handler);
+        $messages         = array_map(static fn (CalendarMessage $m): string => $m->text, $calendarMessages);
 
         $matching = array_filter(
             $messages,
