@@ -231,6 +231,15 @@ final class CalendarHandler extends AbstractHandler
     private array $touchedDays = [];
 
     /**
+     * The celebrations that a layer's grade rows made, or may have made, obligatory memorials, in the order of the rows:
+     * once every row of the layer is applied, an obligatory memorial among them that shares its day with another is
+     * reduced with it ({@see self::reduceCoincidingObligatoryMemorials()}).
+     *
+     * @var array<string,true>
+     */
+    private array $memorialCoincidenceKeys = [];
+
+    /**
      * The celebrations that the wider regions and the nation created, regraded or placed on their day: the proper
      * celebrations of {@see RomanDaySettler::settle()}. A row that only renames a celebration does not make it proper.
      *
@@ -5662,7 +5671,7 @@ final class CalendarHandler extends AbstractHandler
                     $this->properKeys[$liturgicalEvent->event_key] = true;
                     $this->touchDay($existingLiturgicalEvent->date);
                     $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($liturgicalEvent->event_key);
-                    $this->reduceCoincidingObligatoryMemorials($liturgicalEvent->event_key);
+                    $this->memorialCoincidenceKeys[$liturgicalEvent->event_key] = true;
                 } else {
                     $this->Messages[] = sprintf(
                         /**translators:
@@ -5823,9 +5832,10 @@ final class CalendarHandler extends AbstractHandler
     private function applyNationalCalendar(): void
     {
         // The calendar of the previous year (liturgical year type) is built by the same handler
-        $this->touchedDays   = [];
-        $this->properKeys    = [];
-        $this->properOrigins = [];
+        $this->touchedDays             = [];
+        $this->memorialCoincidenceKeys = [];
+        $this->properKeys              = [];
+        $this->properOrigins           = [];
 
         // Apply any new celebrations that the National Calendar introduces via it's Missals
         $this->applyNationalMissals();
@@ -5843,6 +5853,7 @@ final class CalendarHandler extends AbstractHandler
 
         // Once every row is applied, each day they touched follows the Table of Liturgical Days (#1155, #1168, #1174), a
         // privileged weekday that a row gave back taking precedence over the memorials on it
+        $this->reduceCoincidingObligatoryMemorials();
         $this->restorePrivilegedWeekdays();
         $this->settleTouchedDays();
         $this->recalculateWeekdaysAfterSettling();
@@ -6777,9 +6788,10 @@ final class CalendarHandler extends AbstractHandler
     {
         if ($mode === DiocesanLayerMode::SETTLED) {
             // The days and celebrations of the national layer were settled with it: only the diocese's are settled now
-            $this->touchedDays   = [];
-            $this->properKeys    = [];
-            $this->properOrigins = [];
+            $this->touchedDays             = [];
+            $this->memorialCoincidenceKeys = [];
+            $this->properKeys              = [];
+            $this->properOrigins           = [];
         }
 
         foreach ($data->litcal as $litCalItem) {
@@ -6861,6 +6873,7 @@ final class CalendarHandler extends AbstractHandler
 
         if ($mode === DiocesanLayerMode::SETTLED) {
             // Once every row is applied, each day they touched follows the Table of Liturgical Days, as for a nation
+            $this->reduceCoincidingObligatoryMemorials();
             $this->restorePrivilegedWeekdays();
             $this->settleTouchedDays();
             $this->recalculateWeekdaysAfterSettling();
@@ -7096,48 +7109,54 @@ final class CalendarHandler extends AbstractHandler
         if ($row->grade->value < LitGrade::FEAST->value) {
             $this->restoreSettledAwayMemorials($key);
         }
-        $this->reduceCoincidingObligatoryMemorials($key);
+        $this->memorialCoincidenceKeys[$key] = true;
     }
 
     /**
-     * Reduces a celebration that is now an obligatory memorial, and every other obligatory memorial of its day, to
-     * optional memorials, with a message for each, as when a memorial is created on the day of another
-     * ({@see self::handleLiturgicalEventCreationWithCoincidence()}): a grade row that raises a memorial, or lowers a
-     * celebration to one, must not leave two obligatory memorials on one day. Memorials kept only where they apply take
-     * no part in precedence and keep their grade.
-     *
-     * @param string $key The key of the celebration whose grade has changed.
+     * Once every row of a layer is applied, reduces each celebration that its grade rows left an obligatory memorial, and
+     * every other obligatory memorial of its day, to optional memorials, with a message for each, as when a memorial is
+     * created on the day of another ({@see self::handleLiturgicalEventCreationWithCoincidence()}): grade rows that raise
+     * memorials, or lower a celebration to one, must not leave two obligatory memorials on one day. The day of each is
+     * read only now, so that a celebration a later row moves away meets the memorials of its new day, and every
+     * obligatory memorial of a day is reduced together, whatever the order of the rows. Memorials kept only where they
+     * apply take no part in precedence and keep their grade.
      */
-    private function reduceCoincidingObligatoryMemorials(string $key): void
+    private function reduceCoincidingObligatoryMemorials(): void
     {
-        $event = $this->Cal->getLiturgicalEvent($key);
-        if (null === $event || LitGrade::MEMORIAL !== $event->grade || $event->only_where_applicable) {
-            return;
+        $isObligatory = static fn (LiturgicalEvent $el): bool => LitGrade::MEMORIAL === $el->grade && false === $el->only_where_applicable;
+        $reducedDays  = [];
+        foreach (array_keys($this->memorialCoincidenceKeys) as $key) {
+            $event = $this->Cal->getLiturgicalEvent($key);
+            if (null === $event || false === $isObligatory($event) || isset($reducedDays[$event->date->format('Y-m-d')])) {
+                continue;
+            }
+            $coincidingMemorials = array_filter(
+                $this->Cal->getCalEventsFromDate($event->date),
+                static fn (LiturgicalEvent $el, string $elKey): bool => $elKey !== $key && $isObligatory($el),
+                ARRAY_FILTER_USE_BOTH
+            );
+            if ([] === $coincidingMemorials) {
+                continue;
+            }
+            $reducedDays[$event->date->format('Y-m-d')] = true;
+            $this->Cal->setProperty($key, 'grade', LitGrade::MEMORIAL_OPT);
+            foreach ($coincidingMemorials as $coincidingKey => $coinciding) {
+                $this->Cal->setProperty($coincidingKey, 'grade', LitGrade::MEMORIAL_OPT);
+                $this->addDatedMessage($event->date, null, sprintf(
+                    /**translators:
+                     * 1. Name of the first coinciding Memorial
+                     * 2. Name of the second coinciding Memorial
+                     * 3. Requested calendar year
+                     * 4. Source of the information
+                     */
+                    _('The Memorial \'%1$s\' coincides with another Memorial \'%2$s\' in the year %3$d. They are both reduced in rank to optional memorials.'),
+                    $event->name,
+                    $coinciding->name,
+                    $this->CalendarParams->Year
+                ));
+            }
         }
-        $coincidingMemorials = array_filter(
-            $this->Cal->getCalEventsFromDate($event->date),
-            static fn (LiturgicalEvent $el, string $elKey): bool => $elKey !== $key && LitGrade::MEMORIAL === $el->grade && false === $el->only_where_applicable,
-            ARRAY_FILTER_USE_BOTH
-        );
-        if ([] === $coincidingMemorials) {
-            return;
-        }
-        $this->Cal->setProperty($key, 'grade', LitGrade::MEMORIAL_OPT);
-        foreach ($coincidingMemorials as $coincidingKey => $coinciding) {
-            $this->Cal->setProperty($coincidingKey, 'grade', LitGrade::MEMORIAL_OPT);
-            $this->addDatedMessage($event->date, null, sprintf(
-                /**translators:
-                 * 1. Name of the first coinciding Memorial
-                 * 2. Name of the second coinciding Memorial
-                 * 3. Requested calendar year
-                 * 4. Source of the information
-                 */
-                _('The Memorial \'%1$s\' coincides with another Memorial \'%2$s\' in the year %3$d. They are both reduced in rank to optional memorials.'),
-                $event->name,
-                $coinciding->name,
-                $this->CalendarParams->Year
-            ));
-        }
+        $this->memorialCoincidenceKeys = [];
     }
 
     /**

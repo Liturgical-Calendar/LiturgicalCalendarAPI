@@ -30,14 +30,15 @@ use PHPUnit\Framework\Attributes\CoversClass;
  *   raising St Eusebius of Vercelli (2 August, an optional memorial) to a Feast, which suppresses St Peter Julian
  *   Eymard on the same day, a new Feast on 11 August, which suppresses the memorial of St Clare, a grade row raising
  *   St Fabian (20 January) to a memorial beside a new Feast on his day, which suppresses him and the optional memorial
- *   of St Sebastian, and grade rows raising St George and St Adalbert (23 April) to memorials;
+ *   of St Sebastian, grade rows raising St George and St Adalbert (23 April) to memorials, and grade rows raising St
+ *   Denis and St John Leonardi (9 October) to memorials, followed by a row moving St John Leonardi to 8 October;
  * - Charlottetown gains a row making St Lawrence (10 August, a Feast) a patron at the grade of a memorial, and grade
  *   rows lowering St Matthew back to a Feast, St Eusebius back to an optional memorial, the Feasts of 11 August and 20
  *   January to memorials, and St Bartholomew
  *   (24 August, a Feast, on a Monday in 2026) to an optional memorial, and raising St John Eudes (19 August, an
  *   optional memorial, on a Wednesday in 2026) to a memorial and the Immaculate Heart of Mary, a celebration of the
- *   temporale, to a Feast, and grade rows raising St Wenceslaus and Sts Lawrence Ruiz and companions (28 September) to
- *   memorials;
+ *   temporale, to a Feast, and grade rows raising St Wenceslaus and Sts Lawrence Ruiz and companions (28 September)
+ *   and the three optional memorials of 25 May to memorials;
  * - a group `ca-grade-test` has Charlottetown as its member.
  */
 #[CoversClass(CalendarHandler::class)]
@@ -108,6 +109,23 @@ final class CalendarHandlerPatronGradeTest extends AbstractHandlerTestCase
             [
                 'liturgical_event' => ['event_key' => 'StAdalbert', 'grade' => LitGrade::MEMORIAL->value],
                 'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 1970, 'reason' => 'Test row.']
+            ],
+            [
+                'liturgical_event' => ['event_key' => 'StDenis', 'grade' => LitGrade::MEMORIAL->value],
+                'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 1970, 'reason' => 'Test row.']
+            ],
+            [
+                'liturgical_event' => ['event_key' => 'StJohnLeonardi', 'grade' => LitGrade::MEMORIAL->value],
+                'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 1970, 'reason' => 'Test row.']
+            ],
+            [
+                'liturgical_event' => ['event_key' => 'StJohnLeonardi', 'day' => 8, 'month' => 10],
+                'metadata'         => [
+                    'action'     => 'moveEvent',
+                    'since_year' => 1970,
+                    'reason'     => 'St Denis and companions',
+                    'decree'     => ['authority' => 'bishops_conference', 'protocol' => 'T-2/70']
+                ]
             ]
         ]);
 
@@ -177,6 +195,18 @@ final class CalendarHandlerPatronGradeTest extends AbstractHandlerTestCase
             ],
             [
                 'liturgical_event' => ['event_key' => 'StsLawrenceRuiz', 'grade' => LitGrade::MEMORIAL->value],
+                'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 1970, 'reason' => 'Test row.']
+            ],
+            [
+                'liturgical_event' => ['event_key' => 'StBedeVenerable', 'grade' => LitGrade::MEMORIAL->value],
+                'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 1970, 'reason' => 'Test row.']
+            ],
+            [
+                'liturgical_event' => ['event_key' => 'StGregoryVII', 'grade' => LitGrade::MEMORIAL->value],
+                'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 1970, 'reason' => 'Test row.']
+            ],
+            [
+                'liturgical_event' => ['event_key' => 'StMaryMagdalenePazzi', 'grade' => LitGrade::MEMORIAL->value],
                 'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 1970, 'reason' => 'Test row.']
             ]
         ]);
@@ -395,6 +425,32 @@ final class CalendarHandlerPatronGradeTest extends AbstractHandlerTestCase
     }
 
     /**
+     * Three grade rows raising the three optional memorials of 25 May (St Bede, St Gregory VII and St Mary Magdalene de'
+     * Pazzi) leave all three optional memorials, whatever their order, and the weekday stays.
+     */
+    public function testThreeDiocesanGradeRowsRaisingMemorialsOfOneDayReduceAllToOptional(): void
+    {
+        $calendar = $this->calendar('diocese/charlo_ca', 2027);
+
+        self::assertObligatoryMemorialsOfOneDayReduced($calendar, '2027-05-25', 'StBedeVenerable', 'StGregoryVII', 'StMaryMagdalenePazzi');
+    }
+
+    /**
+     * A nation raises St Denis and St John Leonardi (9 October) to memorials, then moves St John Leonardi to 8 October:
+     * they no longer meet, so both keep the obligatory memorial their rows give them.
+     */
+    public function testMemorialsThatALaterMoveSeparatesKeepTheirGrade(): void
+    {
+        $calendar = $this->calendar('nation/CA', 2027);
+
+        self::assertContains('StDenis', $calendar['days']['2027-10-09']);
+        self::assertContains('StJohnLeonardi', $calendar['days']['2027-10-08']);
+        self::assertSame(LitGrade::MEMORIAL->value, $calendar['events']['StDenis']['grade']);
+        self::assertSame(LitGrade::MEMORIAL->value, $calendar['events']['StJohnLeonardi']['grade']);
+        self::assertSame([], self::messagesWith($calendar['messages'], 'Denis', 'optional memorials'));
+    }
+
+    /**
      * The same, for two grade rows of a nation: St George and St Adalbert on 23 April.
      */
     public function testTwoNationalGradeRowsRaisingMemorialsOfOneDayReduceBothToOptional(): void
@@ -415,8 +471,11 @@ final class CalendarHandlerPatronGradeTest extends AbstractHandlerTestCase
             self::assertSame(LitGrade::MEMORIAL_OPT->value, $calendar['events'][$key]['grade'], $key);
         }
         self::assertCount(1, array_filter($day, static fn (string $key): bool => !in_array($key, $keys, true)), implode(', ', $day));
-        $names = array_map(static fn (string $key): string => (string) $calendar['events'][$key]['name'], $keys);
-        self::assertCount(1, self::messagesWith($calendar['messages'], 'optional memorials', ...$names));
+        // One message for each memorial reduced with the first
+        $first = (string) $calendar['events'][$keys[0]]['name'];
+        foreach (array_slice($keys, 1) as $key) {
+            self::assertCount(1, self::messagesWith($calendar['messages'], 'optional memorials', $first, (string) $calendar['events'][$key]['name']), $key);
+        }
     }
 
     /**
