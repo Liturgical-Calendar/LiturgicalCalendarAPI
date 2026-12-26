@@ -215,10 +215,8 @@ final class WeekdayNameBuilder
         // 2024-01-07 is a Sunday
         $date      = new DateTime(sprintf('2024-01-%02d', 7 + $weekday), new \DateTimeZone('UTC'));
         $formatted = $this->dateFormatter->getDayOfTheWeekFormatter()->format($date);
-        if (false === $formatted) {
-            throw new \RuntimeException(sprintf('Unable to format weekday %d in "%s"', $weekday, $this->primaryLanguage));
-        }
-        return $formatted;
+        // Should ICU fail, the English weekday still names the day, as before #1260
+        return false === $formatted ? $date->format('l') : $formatted;
     }
 
     /**
@@ -234,10 +232,8 @@ final class WeekdayNameBuilder
             return $ordinals[$number] ?? (string) $number;
         }
         $formatted = ( $feminine ? $this->ordinalFeminine : $this->ordinalMasculine )->format($number);
-        if (false === $formatted) {
-            throw new \RuntimeException(sprintf('Unable to format ordinal %d in "%s"', $number, $this->primaryLanguage));
-        }
-        return $formatted;
+        // Should ICU fail, the number itself stands in for the ordinal, as before #1260
+        return false === $formatted ? (string) $number : $formatted;
     }
 
     /**
@@ -379,19 +375,26 @@ final class WeekdayNameBuilder
         if ($this->isLatin()) {
             return sprintf('%s temporis Nativitatis', $this->weekdayName($weekday));
         }
-        $dayAndMonth = $this->dateFormatter->getDayAndMonthFormatter()->format($date);
-        if (false === $dayAndMonth) {
-            throw new \RuntimeException(sprintf('Unable to format %s in "%s"', $date->format('Y-m-d'), $this->primaryLanguage));
-        }
         /**translators: a weekday of Christmas Time from 2 January to the Baptism of the Lord. 1: the weekday ("Monday"); 2: the day and month ("3 January"); Italian: "Feria propria del %2$s". Use the placeholders your Missal's wording needs, in its order */
         $pattern = _('%1$s - Christmas Weekday');
         if (!$this->hasPattern($pattern, '%1$s - Christmas Weekday')) {
             if ($this->primaryLanguage === 'it') {
-                return sprintf('Feria propria del %s', $dayAndMonth);
+                return sprintf('Feria propria del %s', $this->dayAndMonth($date));
             }
             /**translators: Christmas weekday name pattern. Being replaced by "%1$s - Christmas Weekday" */
             return sprintf(_('%s - Christmas Weekday'), Utilities::ucfirst($this->weekdayName($weekday)));
         }
+        // The day and month are formatted only for a pattern that uses them
+        $dayAndMonth = str_contains($pattern, '%2$s') ? $this->dayAndMonth($date) : '';
         return Utilities::ucfirst(sprintf($pattern, $this->weekdayName($weekday), $dayAndMonth));
+    }
+
+    /**
+     * The day and month of a date in the language ("3 gennaio"); should ICU fail, the day and the English month.
+     */
+    private function dayAndMonth(DateTime $date): string
+    {
+        $formatted = $this->dateFormatter->getDayAndMonthFormatter()->format($date);
+        return false === $formatted ? $date->format('j F') : $formatted;
     }
 }
