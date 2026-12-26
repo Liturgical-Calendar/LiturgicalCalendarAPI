@@ -11,7 +11,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-26 12:04+0000\n"
 "PO-Revision-Date: 2026-12-26 12:21+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Vietnamese <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/vi/>\n"
 "Language: vi\n"
@@ -2058,9 +2058,9 @@ msgstr "%1$s (Prot. N. %2$s)"
 
 #. translators: a weekday of Advent. 1: the weekday ("Monday"); 2: the ordinal of the week in lower case ("first"); 3: the same ordinal capitalized ("First"). Use the placeholders your Missal's wording needs, in its order
 #: src/WeekdayNameBuilder.php:299
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s of the %3$s Week of Advent"
-msgstr "%1$s thuộc Tuần %3$s Mùa Vọng"
+msgstr "%1$s trong Tuần %3$s Mùa Vọng"
 
 #. translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week of Advent"
 #: src/WeekdayNameBuilder.php:301
@@ -2070,9 +2070,9 @@ msgstr "trong Tuần %s Mùa Vọng"
 
 #. translators: a weekday of Lent. 1: the weekday ("Monday"); 2: the ordinal of the week in lower case ("first"); 3: the same ordinal capitalized ("First"). Use the placeholders your Missal's wording needs, in its order
 #: src/WeekdayNameBuilder.php:312
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s of the %3$s Week of Lent"
-msgstr "%1$s thuộc Tuần %3$s Mùa Chay"
+msgstr "%1$s trong Tuần %3$s Mùa Chay"
 
 #. translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week of Lent"
 #: src/WeekdayNameBuilder.php:314
@@ -2082,9 +2082,9 @@ msgstr "trong Tuần %s Mùa Chay"
 
 #. translators: a weekday of Easter Time. 1: the weekday ("Monday"); 2: the ordinal of the week in lower case ("second"); 3: the same ordinal capitalized ("Second"). Use the placeholders your Missal's wording needs, in its order
 #: src/WeekdayNameBuilder.php:325
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s of the %3$s Week of Easter"
-msgstr "%1$s thuộc Tuần %3$s Phục Sinh"
+msgstr "%1$s trong Tuần %3$s Mùa Phục Sinh"
 
 #. translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week of Easter"
 #: src/WeekdayNameBuilder.php:327
@@ -2094,9 +2094,9 @@ msgstr "trong Tuần %s Mùa Phục Sinh"
 
 #. translators: a weekday of Ordinary Time. 1: the weekday ("Monday"); 2: the ordinal of the week in lower case ("twenty-third"); 3: the same ordinal capitalized ("Twenty-Third"). Use the placeholders your Missal's wording needs, in its order
 #: src/WeekdayNameBuilder.php:338
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s of the %3$s Week in Ordinary Time"
-msgstr "%1$s thuộc Tuần %3$s Thường Niên"
+msgstr "%1$s trong Tuần %3$s Mùa Thường Niên"
 
 #. translators: %s is an ordinal number (first, second...). Being replaced by "%1$s of the %3$s Week in Ordinary Time"
 #: src/WeekdayNameBuilder.php:340
@@ -2106,9 +2106,9 @@ msgstr "trong Tuần %s Mùa Thường Niên"
 
 #. translators: a weekday between Ash Wednesday and the First Sunday of Lent. 1: the weekday ("Thursday")
 #: src/WeekdayNameBuilder.php:352
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s after Ash Wednesday"
-msgstr "%1$s sau Lễ Tro"
+msgstr "%1$s sau Thứ Tư Lễ Tro"
 
 #. translators: Being replaced by "%1$s after Ash Wednesday"
 #: src/WeekdayNameBuilder.php:355
@@ -2117,9 +2117,9 @@ msgstr "sau Thứ Tư Lễ Tro"
 
 #. translators: a day of the Octave of Christmas. 1: the ordinal of the day in lower case ("second"); 2: the same ordinal capitalized ("Second")
 #: src/WeekdayNameBuilder.php:370
-#, fuzzy, php-format
+#, php-format
 msgid "%2$s Day within the Octave of the Nativity of the Lord"
-msgstr "%2$s Ngày trong Bát Nhật Giáng Sinh của Chúa"
+msgstr "Ngày %2$s trong Tuần Bát Nhật Giáng Sinh"
 
 #. translators: %s is an ordinal number (second, third...). Being replaced by "%2$s Day within the Octave of the Nativity of the Lord"
 #: src/WeekdayNameBuilder.php:373
@@ -2129,9 +2129,9 @@ msgstr "Ngày %s trong Tuần Bát Nhật Giáng Sinh"
 
 #. translators: a weekday of Christmas Time from 2 January to the Baptism of the Lord. 1: the weekday ("Monday"); 2: the day and month ("3 January"); Italian: "Feria propria del %2$s". Use the placeholders your Missal's wording needs, in its order
 #: src/WeekdayNameBuilder.php:389
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s - Christmas Weekday"
-msgstr "%1$s - Thứ trong mùa Giáng Sinh"
+msgstr "%1$s - Ngày thường Mùa Giáng Sinh"
 
 #. translators: Christmas weekday name pattern. Being replaced by "%1$s - Christmas Weekday"
 #: src/WeekdayNameBuilder.php:395
