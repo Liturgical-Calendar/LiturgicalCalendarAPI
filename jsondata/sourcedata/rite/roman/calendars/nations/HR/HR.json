@@ -146,18 +146,6 @@
         },
         {
             "liturgical_event": {
-                "event_key": "StJerome",
-                "grade": 3
-            },
-            "metadata": {
-                "action": "setProperty",
-                "property": "grade",
-                "since_year": 1970,
-                "reason": "Keeps St Jerome in Croatia as an obligatory memorial, the grade he already has in the General Roman Calendar, so the row changes no grade (source not yet traced)."
-            }
-        },
-        {
-            "liturgical_event": {
                 "event_key": "BlessedGracijaKotorski",
                 "color": [ "white" ],
                 "grade": 2,
