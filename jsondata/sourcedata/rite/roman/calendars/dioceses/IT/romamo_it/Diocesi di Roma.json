@@ -80,11 +80,12 @@
                 "grade": 3
             },
             "metadata": {
-                "action": "makePatron",
+                "action": "setProperty",
+                "property": "grade",
                 "form_rownum": 2,
                 "since_year": 1973,
                 "until_year": 2024,
-                "reason": "Recorded as a patron of the diocese of Rome, raising this optional memorial of the General Roman Calendar to an obligatory memorial (source not yet traced)."
+                "reason": "Raised in the diocese of Rome from an optional memorial of the General Roman Calendar to an obligatory memorial, as a pope, who was bishop of Rome; not a patronage (source not yet traced)."
             }
         },
         {
@@ -123,11 +124,12 @@
                 "grade": 3
             },
             "metadata": {
-                "action": "makePatron",
+                "action": "setProperty",
+                "property": "grade",
                 "form_rownum": 5,
                 "since_year": 1973,
                 "until_year": 2024,
-                "reason": "Recorded as a patron of the diocese of Rome, raising this optional memorial of the General Roman Calendar to an obligatory memorial (source not yet traced)."
+                "reason": "Raised in the diocese of Rome from an optional memorial of the General Roman Calendar to an obligatory memorial, as a pope, who was bishop of Rome; not a patronage (source not yet traced)."
             }
         },
         {
@@ -180,11 +182,12 @@
                 "grade": 3
             },
             "metadata": {
-                "action": "makePatron",
+                "action": "setProperty",
+                "property": "grade",
                 "form_rownum": 7,
                 "since_year": 1973,
                 "until_year": 2024,
-                "reason": "Recorded as a patron of the diocese of Rome, raising this optional memorial of the General Roman Calendar to an obligatory memorial (source not yet traced)."
+                "reason": "Raised in the diocese of Rome from an optional memorial of the General Roman Calendar to an obligatory memorial, as a pope, who was bishop of Rome; not a patronage (source not yet traced)."
             }
         },
         {
@@ -193,11 +196,12 @@
                 "grade": 3
             },
             "metadata": {
-                "action": "makePatron",
+                "action": "setProperty",
+                "property": "grade",
                 "form_rownum": 8,
                 "since_year": 1973,
                 "until_year": 2024,
-                "reason": "Recorded as a patron of the diocese of Rome, raising this optional memorial of the General Roman Calendar to an obligatory memorial (source not yet traced)."
+                "reason": "Raised in the diocese of Rome from an optional memorial of the General Roman Calendar to an obligatory memorial, as martyrs of the Church of Rome; not a patronage (source not yet traced)."
             }
         },
         {
@@ -235,11 +239,12 @@
                 "grade": 3
             },
             "metadata": {
-                "action": "makePatron",
+                "action": "setProperty",
+                "property": "grade",
                 "form_rownum": 11,
                 "since_year": 1973,
                 "until_year": 1999,
-                "reason": "Recorded as a patron of the diocese of Rome, raising the optional memorial of the 1970 Missal to an obligatory memorial until 1999, when the Europe layer makes her a feast (source not yet traced)."
+                "reason": "Raised in the diocese of Rome, where she lived and died, from the optional memorial of the 1970 Missal to an obligatory memorial until 1999, when the Europe layer makes her a feast; not a patronage (source not yet traced)."
             }
         },
         {
@@ -323,11 +328,12 @@
                 "grade": 3
             },
             "metadata": {
-                "action": "makePatron",
+                "action": "setProperty",
+                "property": "grade",
                 "form_rownum": 15,
                 "since_year": 1973,
                 "until_year": 2024,
-                "reason": "Recorded as a patron of the diocese of Rome, raising this optional memorial of the General Roman Calendar to an obligatory memorial (source not yet traced)."
+                "reason": "Raised in the diocese of Rome from an optional memorial of the General Roman Calendar to an obligatory memorial, as a pope, who was bishop of Rome; not a patronage (source not yet traced)."
             }
         },
         {
@@ -351,11 +357,12 @@
                 "grade": 3
             },
             "metadata": {
-                "action": "makePatron",
+                "action": "setProperty",
+                "property": "grade",
                 "form_rownum": 16,
                 "since_year": 1973,
                 "until_year": 2024,
-                "reason": "Recorded as a patron of the diocese of Rome, raising this optional memorial of the General Roman Calendar to an obligatory memorial (source not yet traced)."
+                "reason": "Raised in the diocese of Rome from an optional memorial of the General Roman Calendar to an obligatory memorial, as a pope, who was bishop of Rome; not a patronage (source not yet traced)."
             }
         },
         {
@@ -364,7 +371,8 @@
                 "grade": 3
             },
             "metadata": {
-                "action": "makePatron",
+                "action": "setProperty",
+                "property": "grade",
                 "form_rownum": 17,
                 "since_year": 2014,
                 "until_year": 2024,
@@ -435,11 +443,12 @@
                 "grade": 3
             },
             "metadata": {
-                "action": "makePatron",
+                "action": "setProperty",
+                "property": "grade",
                 "form_rownum": 12,
                 "since_year": 1970,
                 "until_year": 2024,
-                "reason": "Recorded as a patron of the diocese of Rome, raising this optional memorial of the General Roman Calendar to an obligatory memorial (source not yet traced)."
+                "reason": "Raised in the diocese of Rome from an optional memorial of the General Roman Calendar to an obligatory memorial, as a pope, who was bishop of Rome; not a patronage (source not yet traced)."
             }
         },
         {
@@ -544,10 +553,11 @@
                 "grade": 3
             },
             "metadata": {
-                "action": "makePatron",
+                "action": "setProperty",
+                "property": "grade",
                 "form_rownum": 10,
                 "since_year": 1973,
-                "reason": "Recorded as a patron of the diocese of Rome, raising this optional memorial of the General Roman Calendar to an obligatory memorial (source not yet traced)."
+                "reason": "Raised in the diocese of Rome from an optional memorial of the General Roman Calendar to an obligatory memorial, as martyrs of the Church of Rome; not a patronage (source not yet traced)."
             }
         },
         {

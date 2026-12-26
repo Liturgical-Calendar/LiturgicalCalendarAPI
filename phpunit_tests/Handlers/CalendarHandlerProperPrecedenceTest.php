@@ -638,7 +638,9 @@ final class CalendarHandlerProperPrecedenceTest extends AbstractHandlerTestCase
         $calendar = $this->calendar('NL', 2047);
         self::assertContains('TestFeastI', $calendar['days']['2047-07-15'] ?? []);
         self::assertNotContains('TestFeastI', $calendar['days']['2047-07-09'] ?? []);
-        self::assertSame(LitGrade::MEMORIAL->value, $calendar['events']['TestFeastI']['grade']);
+        // The row makes it a memorial on the day of the memorial of St Bonaventure, so both are optional memorials
+        self::assertSame(LitGrade::MEMORIAL_OPT->value, $calendar['events']['TestFeastI']['grade']);
+        self::assertSame(LitGrade::MEMORIAL_OPT->value, $calendar['events']['StBonaventure']['grade']);
     }
 
     /** #1202: a later row that moves a celebration to the day a refused row leaves out moves it there. */
