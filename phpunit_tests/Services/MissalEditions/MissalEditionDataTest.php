@@ -10,6 +10,7 @@ use LiturgicalCalendar\Api\Enum\RomanMissal;
 use LiturgicalCalendar\Api\Router;
 use LiturgicalCalendar\Api\Services\MissalEditions\MissalEditionData;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Swaggest\JsonSchema\Schema;
 
@@ -87,6 +88,39 @@ final class MissalEditionDataTest extends TestCase
         Schema::import(LitSchema::MISSAL_NAME_OVERRIDES->path())->in($overrides);
         Schema::import(LitSchema::MISSAL_NOTES->path())->in($notes);
         $this->addToAssertionCount(2);
+    }
+
+    /**
+     * @return array<string,array{string,string}>
+     */
+    public static function malformedRoots(): array
+    {
+        return [
+            'overrides null'  => [MissalEditionData::NAME_OVERRIDES_FOLDER, 'null'],
+            'overrides false' => [MissalEditionData::NAME_OVERRIDES_FOLDER, 'false'],
+            'notes null'      => [MissalEditionData::NOTES_FOLDER, 'null'],
+            'notes string'    => [MissalEditionData::NOTES_FOLDER, '"x"'],
+        ];
+    }
+
+    #[DataProvider('malformedRoots')]
+    public function testAFileThatIsNotAJsonContainerIsRefused(string $folder, string $json): void
+    {
+        $base = sys_get_temp_dir() . '/missal-editions-' . bin2hex(random_bytes(4));
+        $dir  = $base . '/propriumdesanctis_IT_1983/' . $folder;
+        mkdir($dir, 0777, true);
+        file_put_contents($dir . '/it_IT.json', $json);
+        try {
+            $data = new MissalEditionData([RomanMissal::ITALY_EDITION_1983, RomanMissal::ITALY_EDITION_2020], 'it_IT', $base);
+            $this->expectException(\UnexpectedValueException::class);
+            $date = new \DateTimeImmutable('2019-02-06', new \DateTimeZone('UTC'));
+            $folder === MissalEditionData::NOTES_FOLDER ? $data->notes('StsPaulMiki', $date) : $data->overrideName('StsPaulMiki', $date);
+        } finally {
+            unlink($dir . '/it_IT.json');
+            rmdir($dir);
+            rmdir(dirname($dir));
+            rmdir($base);
+        }
     }
 
     public function testTheRealDataFilesFollowTheSchemas(): void

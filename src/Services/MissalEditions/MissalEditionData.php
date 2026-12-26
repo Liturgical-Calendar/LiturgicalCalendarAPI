@@ -129,7 +129,7 @@ final class MissalEditionData
         if (false === array_key_exists($missal, $this->overrides)) {
             $data    = self::readJson($this->editionFolder($missal) . '/' . self::NAME_OVERRIDES_FOLDER . '/' . $this->locale . '.json');
             $entries = [];
-            if (is_array($data)) {
+            if (null !== $data) {
                 foreach ($data as $key => $entry) {
                     if (is_string($entry)) {
                         $entries[(string) $key] = $entry;
@@ -153,9 +153,10 @@ final class MissalEditionData
         if (false === array_key_exists($missal, $this->notes)) {
             $data  = self::readJson($this->editionFolder($missal) . '/' . self::NOTES_FOLDER . '/' . $this->locale . '.json');
             $byKey = [];
-            if (is_array($data)) {
+            if (null !== $data) {
                 foreach ($data as $row) {
-                    $byKey[self::noteRow($row, $missal)['event_key']][] = self::noteRow($row, $missal);
+                    $note                        = self::noteRow($row, $missal);
+                    $byKey[$note['event_key']][] = $note;
                 }
             }
             $this->notes[$missal] = $byKey;
@@ -193,9 +194,12 @@ final class MissalEditionData
     }
 
     /**
-     * A file's decoded JSON, or null when there is no such file: an edition need not have one.
+     * A file's decoded JSON object or array, or null when there is no such file: an edition need not have one. A file
+     * holding anything else (`null`, `false`, a string) is refused, so that it cannot pass for an edition without data.
+     *
+     * @return array<mixed>|null
      */
-    private static function readJson(string $file): mixed
+    private static function readJson(string $file): ?array
     {
         if (false === is_file($file)) {
             return null;
@@ -204,6 +208,10 @@ final class MissalEditionData
         if ($contents === false) {
             throw new \RuntimeException('Could not read ' . $file);
         }
-        return json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+        $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+        if (false === is_array($data)) {
+            throw new \UnexpectedValueException('Neither a JSON object nor an array: ' . $file);
+        }
+        return $data;
     }
 }

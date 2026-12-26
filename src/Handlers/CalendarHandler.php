@@ -8577,12 +8577,18 @@ final class CalendarHandler extends AbstractHandler
 
     /**
      * A curator note (#1270) as a line of the ICS `X-ALT-DESC` HTML: HTML-escaped without touching apostrophes, then
-     * with `\\` and `;` escaped as RFC 5545 asks of a TEXT value (the whole value's commas are escaped afterwards).
+     * with `\\` and `;` escaped and line breaks written `\\n`, as RFC 5545 asks of a TEXT value (the whole value's commas are escaped afterwards).
      * Exposed for testing.
      */
     public static function icalHtmlNote(string $text): string
     {
-        return '<BR>' . strtr(htmlspecialchars($text, ENT_NOQUOTES | ENT_HTML401), ['\\' => '\\\\', ';' => '\;']);
+        return '<BR>' . strtr(htmlspecialchars($text, ENT_NOQUOTES | ENT_HTML401), [
+            '\\'   => '\\\\',
+            ';'    => '\;',
+            "\r\n" => '\\n',
+            "\r"   => '\\n',
+            "\n"   => '\\n',
+        ]);
     }
 
     private static function escapeIcal(string $s): string

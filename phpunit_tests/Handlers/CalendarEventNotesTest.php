@@ -104,6 +104,11 @@ final class CalendarEventNotesTest extends AbstractHandlerTestCase
         );
     }
 
+    public function testAMultiLineNoteStaysOnOneIcalContentLine(): void
+    {
+        self::assertSame('<BR>riga uno\\nriga due\\nriga tre', CalendarHandler::icalHtmlNote("riga uno\r\nriga due\nriga tre"));
+    }
+
     /**
      * @param list<string> $pathParams
      * @param array<string,string> $headers
