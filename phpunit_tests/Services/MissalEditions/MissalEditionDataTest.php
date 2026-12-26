@@ -66,7 +66,9 @@ final class MissalEditionDataTest extends TestCase
     {
         $notes = self::italy()->notes('StsPaulMiki', self::date('2021-02-06'));
         self::assertCount(1, $notes);
-        self::assertSame('Santi Paolo Miki, presbitero, e compagni, martiri', $notes[0]['printed']);
+        self::assertSame('Nota di prova.', $notes[0]->text);
+        self::assertSame(RomanMissal::ITALY_EDITION_2020, $notes[0]->missal);
+        self::assertSame('N1969-047-p89-1', $notes[0]->sourceRegisterId);
         self::assertSame([], self::italy()->notes('StsPaulMiki', self::date('2019-02-06')));
         self::assertSame([], self::italy()->notes('StA', self::date('2021-02-06')));
     }

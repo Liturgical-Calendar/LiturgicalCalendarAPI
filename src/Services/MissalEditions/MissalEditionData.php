@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace LiturgicalCalendar\Api\Services\MissalEditions;
 
+use LiturgicalCalendar\Api\Enum\EventNoteKind;
 use LiturgicalCalendar\Api\Enum\RomanMissal;
+use LiturgicalCalendar\Api\Models\Calendar\EventNote;
 
 /**
  * The national Missal editions of one calendar, in the order its `metadata.missals` lists them, and what each edition
@@ -86,7 +88,7 @@ final class MissalEditionData
     /**
      * The curator notes of the edition in use on a date, for an event.
      *
-     * @return list<MissalNoteRow>
+     * @return list<EventNote>
      */
     public function notes(string $eventKey, \DateTimeImmutable $date): array
     {
@@ -94,7 +96,16 @@ final class MissalEditionData
         if ($edition === null) {
             return [];
         }
-        return $this->notesOf($edition)[$eventKey] ?? [];
+        return array_map(
+            static fn (array $row): EventNote => new EventNote(
+                EventNoteKind::from($row['kind']),
+                $row['text'],
+                $row['source']['label'],
+                $row['source']['register_id'] ?? null,
+                $edition
+            ),
+            $this->notesOf($edition)[$eventKey] ?? []
+        );
     }
 
     private function currentEdition(): ?string

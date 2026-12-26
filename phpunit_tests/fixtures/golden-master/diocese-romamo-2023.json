@@ -3333,7 +3333,18 @@
             "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20230206",
             "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempo Ordinario"
+            "liturgical_season_lcl": "Tempo Ordinario",
+            "notes": [
+                {
+                    "kind": "name_differs_from_missal",
+                    "text": "Il Messale Romano (2020) stampa «Santi Paolo Miki, presbitero, e compagni, martiri». Qui si omette «presbitero», secondo la correzione al Calendarium Romanum pubblicata in Notitiae nel 1969: san Paolo Miki non fu ordinato presbitero.",
+                    "source": {
+                        "label": "Notitiae 5 (1969), n. 47, p. 303",
+                        "register_id": "N1969-047-p89-1"
+                    },
+                    "missal": "IT_2020"
+                }
+            ]
         },
         {
             "event_key": "OrdWeekday5Tuesday",

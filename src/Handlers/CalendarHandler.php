@@ -104,6 +104,7 @@ use LiturgicalCalendar\Api\Services\CalendarMetadataProvider;
 use LiturgicalCalendar\Api\Services\DiocesanGroupRepository;
 use LiturgicalCalendar\Api\Services\EngineCache\EngineCache;
 use LiturgicalCalendar\Api\Services\MissalEditions\MissalEditionData;
+use LiturgicalCalendar\Api\Models\Calendar\EventNote;
 use LiturgicalCalendar\Api\Services\EngineCache\WorkerCatalogue;
 use LiturgicalCalendar\Api\Services\LocaleConfigurator;
 use LiturgicalCalendar\Api\Services\WiderRegionLayer;
@@ -2118,6 +2119,25 @@ final class CalendarHandler extends AbstractHandler
             }
         }
         return $names;
+    }
+
+    /**
+     * Gives each celebration of the finished calendar the curator notes of the national Missal edition in use on its
+     * date (#1270). Called once every layer is applied, and after both passes of a liturgical year.
+     */
+    private function attachMissalEditionNotes(): void
+    {
+        $editions = $this->missalEditionData();
+        if ($editions === null) {
+            return;
+        }
+        // the collection, not the map: after the two passes of a liturgical year are merged, the map is not iterable
+        foreach ($this->Cal->getLiturgicalEventsCollection() as $event) {
+            $date = new \DateTimeImmutable($event->date->format('Y-m-d'), new \DateTimeZone('UTC'));
+            foreach ($editions->notes($event->event_key, $date) as $note) {
+                $event->addNote($note);
+            }
+        }
     }
 
     /**
@@ -7991,8 +8011,14 @@ final class CalendarHandler extends AbstractHandler
                     ? Utilities::parseColorToString($liturgicalEvent->color, $this->CalendarParams->Locale, false)
                     : '',
                 $liturgicalEvent->liturgical_year ?? '',
+                // the curator notes (#1270) close the description
+                ...array_map(static fn (EventNote $note): string => $note->text, $liturgicalEvent->getNotes()),
             ], static fn (string $part): bool => $part !== '');
             $description      = implode("\n", $descriptionParts);
+            $notesHTML        = implode('', array_map(
+                static fn (EventNote $note): string => '<BR>' . htmlspecialchars($note->text, ENT_QUOTES | ENT_HTML401),
+                $liturgicalEvent->getNotes()
+            ));
 
             $htmlDescription  = '<P DIR=LTR>' . $liturgicalEvent->getCommonLcl();
             $htmlDescription .=  '<BR>' . $displayGradeHTML;
@@ -8003,8 +8029,8 @@ final class CalendarHandler extends AbstractHandler
                     isset($liturgicalEvent->liturgical_year) // no need to check for null value, isset will fail for a null value
                     && $liturgicalEvent->liturgical_year != ''
                 )
-                ? '<BR>' . $liturgicalEvent->liturgical_year . '</P>'
-                : '</P>';
+                ? '<BR>' . $liturgicalEvent->liturgical_year . $notesHTML . '</P>'
+                : $notesHTML . '</P>';
 
             $ical .= "BEGIN:VEVENT\r\n";
             $ical .= "CLASS:PUBLIC\r\n";
@@ -8498,9 +8524,11 @@ final class CalendarHandler extends AbstractHandler
             //   about the calendar as a whole (its settings, its data, the Missals it applies), are kept (#1207).
             array_push($this->Messages, ...$Messages);
 
+            $this->attachMissalEditionNotes();
             $response = $this->prepareResponseBody($request, $response);
         } else {
             $this->Cal->sortLiturgicalEvents();
+            $this->attachMissalEditionNotes();
             $response = $this->prepareResponseBody($request, $response);
         }
 
