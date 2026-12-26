@@ -558,7 +558,7 @@
         },
         {
             "event_key": "StLucySyracuse",
-            "name": "Saint Lucy of Syracuse, Virgin and Martyr",
+            "name": "Saint Lucy, Virgin and Martyr",
             "color": [
                 "white",
                 "red"
@@ -623,7 +623,7 @@
         },
         {
             "event_key": "Advent3_vigil",
-            "name": "Third Sunday of Advent (Gaudete) Vigil Mass",
+            "name": "Third Sunday of Advent Vigil Mass",
             "color": [
                 "rose",
                 "purple"
@@ -657,7 +657,7 @@
         },
         {
             "event_key": "Advent3",
-            "name": "Third Sunday of Advent (Gaudete)",
+            "name": "Third Sunday of Advent",
             "color": [
                 "rose",
                 "purple"
@@ -1053,7 +1053,7 @@
         },
         {
             "event_key": "Christmas_vigil",
-            "name": "Christmas Vigil Mass",
+            "name": "The Nativity of the Lord Vigil Mass",
             "color": [
                 "white"
             ],
@@ -1085,7 +1085,7 @@
         },
         {
             "event_key": "Christmas",
-            "name": "Christmas",
+            "name": "The Nativity of the Lord",
             "color": [
                 "white"
             ],
@@ -1118,7 +1118,7 @@
         },
         {
             "event_key": "StStephenProtomartyr",
-            "name": "Saint Stephen, The First Martyr",
+            "name": "Saint Stephen, the First Martyr",
             "color": [
                 "red"
             ],
@@ -1211,7 +1211,7 @@
         },
         {
             "event_key": "HolyFamily_vigil",
-            "name": "Holy Family of Jesus, Mary and Joseph Vigil Mass",
+            "name": "The Holy Family of Jesus, Mary and Joseph Vigil Mass",
             "color": [
                 "white"
             ],
@@ -1243,7 +1243,7 @@
         },
         {
             "event_key": "HolyFamily",
-            "name": "Holy Family of Jesus, Mary and Joseph",
+            "name": "The Holy Family of Jesus, Mary and Joseph",
             "color": [
                 "white"
             ],
@@ -1365,7 +1365,7 @@
         },
         {
             "event_key": "MaryMotherOfGod_vigil",
-            "name": "Mary, Mother of God Vigil Mass",
+            "name": "Solemnity of Mary, the Holy Mother of God Vigil Mass",
             "color": [
                 "white"
             ],
@@ -1397,7 +1397,7 @@
         },
         {
             "event_key": "MaryMotherOfGod",
-            "name": "Mary, Mother of God",
+            "name": "Solemnity of Mary, the Holy Mother of God",
             "color": [
                 "white"
             ],
@@ -1550,7 +1550,7 @@
         },
         {
             "event_key": "Epiphany_vigil",
-            "name": "Epiphany Vigil Mass",
+            "name": "The Epiphany of the Lord Vigil Mass",
             "color": [
                 "white"
             ],
@@ -1581,7 +1581,7 @@
         },
         {
             "event_key": "Epiphany",
-            "name": "Epiphany",
+            "name": "The Epiphany of the Lord",
             "color": [
                 "white"
             ],
@@ -1818,7 +1818,7 @@
         },
         {
             "event_key": "BaptismLord_vigil",
-            "name": "Baptism of the Lord Vigil Mass",
+            "name": "The Baptism of the Lord Vigil Mass",
             "color": [
                 "white"
             ],
@@ -1850,7 +1850,7 @@
         },
         {
             "event_key": "BaptismLord",
-            "name": "Baptism of the Lord",
+            "name": "The Baptism of the Lord",
             "color": [
                 "white"
             ],
@@ -2127,7 +2127,7 @@
         },
         {
             "event_key": "OrdSunday2_vigil",
-            "name": "2nd Sunday of Ordinary Time Vigil Mass",
+            "name": "Second Sunday in Ordinary Time Vigil Mass",
             "color": [
                 "green"
             ],
@@ -2159,7 +2159,7 @@
         },
         {
             "event_key": "OrdSunday2",
-            "name": "2nd Sunday of Ordinary Time",
+            "name": "Second Sunday in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -2475,7 +2475,7 @@
         },
         {
             "event_key": "OrdSunday3_vigil",
-            "name": "3rd Sunday of Ordinary Time Vigil Mass",
+            "name": "Third Sunday in Ordinary Time Vigil Mass",
             "color": [
                 "green"
             ],
@@ -2507,7 +2507,7 @@
         },
         {
             "event_key": "OrdSunday3",
-            "name": "3rd Sunday of Ordinary Time",
+            "name": "Third Sunday in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -2787,7 +2787,7 @@
         },
         {
             "event_key": "Presentation_vigil",
-            "name": "Presentation of the Lord Vigil Mass",
+            "name": "The Presentation of the Lord Vigil Mass",
             "color": [
                 "white"
             ],
@@ -2820,7 +2820,7 @@
         },
         {
             "event_key": "Presentation",
-            "name": "Presentation of the Lord",
+            "name": "The Presentation of the Lord",
             "color": [
                 "white"
             ],
@@ -2884,7 +2884,7 @@
         },
         {
             "event_key": "StBlase",
-            "name": "Saint Blase, Bishop and Martyr",
+            "name": "Saint Blaise, Bishop and Martyr",
             "color": [
                 "white",
                 "red"
@@ -3198,7 +3198,7 @@
         },
         {
             "event_key": "OrdSunday5_vigil",
-            "name": "5th Sunday of Ordinary Time Vigil Mass",
+            "name": "Fifth Sunday in Ordinary Time Vigil Mass",
             "color": [
                 "green"
             ],
@@ -3230,7 +3230,7 @@
         },
         {
             "event_key": "OrdSunday5",
-            "name": "5th Sunday of Ordinary Time",
+            "name": "Fifth Sunday in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -3508,7 +3508,7 @@
         },
         {
             "event_key": "OrdSunday6_vigil",
-            "name": "6th Sunday of Ordinary Time Vigil Mass",
+            "name": "Sixth Sunday in Ordinary Time Vigil Mass",
             "color": [
                 "green"
             ],
@@ -3540,7 +3540,7 @@
         },
         {
             "event_key": "OrdSunday6",
-            "name": "6th Sunday of Ordinary Time",
+            "name": "Sixth Sunday in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -3817,7 +3817,7 @@
         },
         {
             "event_key": "OrdSunday7_vigil",
-            "name": "7th Sunday of Ordinary Time Vigil Mass",
+            "name": "Seventh Sunday in Ordinary Time Vigil Mass",
             "color": [
                 "green"
             ],
@@ -3849,7 +3849,7 @@
         },
         {
             "event_key": "OrdSunday7",
-            "name": "7th Sunday of Ordinary Time",
+            "name": "Seventh Sunday in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -4125,7 +4125,7 @@
         },
         {
             "event_key": "OrdSunday8_vigil",
-            "name": "8th Sunday of Ordinary Time Vigil Mass",
+            "name": "Eighth Sunday in Ordinary Time Vigil Mass",
             "color": [
                 "green"
             ],
@@ -4157,7 +4157,7 @@
         },
         {
             "event_key": "OrdSunday8",
-            "name": "8th Sunday of Ordinary Time",
+            "name": "Eighth Sunday in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -5134,7 +5134,7 @@
         },
         {
             "event_key": "Annunciation_vigil",
-            "name": "Annunciation of the Lord Vigil Mass",
+            "name": "The Annunciation of the Lord Vigil Mass",
             "color": [
                 "white"
             ],
@@ -5167,7 +5167,7 @@
         },
         {
             "event_key": "Annunciation",
-            "name": "Annunciation of the Lord",
+            "name": "The Annunciation of the Lord",
             "color": [
                 "white"
             ],
@@ -5959,7 +5959,7 @@
         },
         {
             "event_key": "PalmSun_vigil",
-            "name": "Palm Sunday Vigil Mass",
+            "name": "Palm Sunday of the Passion of the Lord Vigil Mass",
             "color": [
                 "red"
             ],
@@ -5991,7 +5991,7 @@
         },
         {
             "event_key": "PalmSun",
-            "name": "Palm Sunday",
+            "name": "Palm Sunday of the Passion of the Lord",
             "color": [
                 "red"
             ],
@@ -6120,7 +6120,7 @@
         },
         {
             "event_key": "HolyThursChrism",
-            "name": "Chrism Mass",
+            "name": "The Chrism Mass",
             "color": [
                 "white"
             ],
@@ -6149,7 +6149,7 @@
         },
         {
             "event_key": "HolyThurs",
-            "name": "Holy Thursday",
+            "name": "Thursday of the Lord’s Supper",
             "color": [
                 "white"
             ],
@@ -6178,7 +6178,7 @@
         },
         {
             "event_key": "GoodFri",
-            "name": "Good Friday",
+            "name": "Friday of the Passion of the Lord",
             "color": [
                 "red"
             ],
@@ -6207,7 +6207,7 @@
         },
         {
             "event_key": "EasterVigil",
-            "name": "Easter Vigil",
+            "name": "The Easter Vigil in the Holy Night",
             "color": [
                 "white"
             ],
@@ -6236,7 +6236,7 @@
         },
         {
             "event_key": "Easter",
-            "name": "Easter Sunday",
+            "name": "Easter Sunday of the Resurrection of the Lord",
             "color": [
                 "white"
             ],
@@ -6265,7 +6265,7 @@
         },
         {
             "event_key": "MonOctaveEaster",
-            "name": "Monday of the Octave of Easter",
+            "name": "Monday within the Octave of Easter",
             "color": [
                 "white"
             ],
@@ -6294,7 +6294,7 @@
         },
         {
             "event_key": "TueOctaveEaster",
-            "name": "Tuesday of the Octave of Easter",
+            "name": "Tuesday within the Octave of Easter",
             "color": [
                 "white"
             ],
@@ -6323,7 +6323,7 @@
         },
         {
             "event_key": "WedOctaveEaster",
-            "name": "Wednesday of the Octave of Easter",
+            "name": "Wednesday within the Octave of Easter",
             "color": [
                 "white"
             ],
@@ -6352,7 +6352,7 @@
         },
         {
             "event_key": "ThuOctaveEaster",
-            "name": "Thursday of the Octave of Easter",
+            "name": "Thursday within the Octave of Easter",
             "color": [
                 "white"
             ],
@@ -6381,7 +6381,7 @@
         },
         {
             "event_key": "FriOctaveEaster",
-            "name": "Friday of the Octave of Easter",
+            "name": "Friday within the Octave of Easter",
             "color": [
                 "white"
             ],
@@ -6410,7 +6410,7 @@
         },
         {
             "event_key": "SatOctaveEaster",
-            "name": "Saturday of the Octave of Easter",
+            "name": "Saturday within the Octave of Easter",
             "color": [
                 "white"
             ],
@@ -6439,7 +6439,7 @@
         },
         {
             "event_key": "Easter2_vigil",
-            "name": "Second Sunday of Easter or Divine Mercy Sunday Vigil Mass",
+            "name": "Second Sunday of Easter (or of Divine Mercy) or Divine Mercy Sunday Vigil Mass",
             "color": [
                 "white"
             ],
@@ -6471,7 +6471,7 @@
         },
         {
             "event_key": "Easter2",
-            "name": "Second Sunday of Easter or Divine Mercy Sunday",
+            "name": "Second Sunday of Easter (or of Divine Mercy) or Divine Mercy Sunday",
             "color": [
                 "white"
             ],
@@ -7327,7 +7327,7 @@
         },
         {
             "event_key": "StMatthiasAp",
-            "name": "Saint Matthias the Apostle",
+            "name": "Saint Matthias, Apostle",
             "color": [
                 "red"
             ],
@@ -8113,7 +8113,7 @@
         },
         {
             "event_key": "Visitation",
-            "name": "Visitation of the Blessed Virgin Mary",
+            "name": "The Visitation of the Blessed Virgin Mary",
             "color": [
                 "white"
             ],
@@ -8144,7 +8144,7 @@
         },
         {
             "event_key": "Ascension_vigil",
-            "name": "Ascension Vigil Mass",
+            "name": "The Ascension of the Lord Vigil Mass",
             "color": [
                 "white"
             ],
@@ -8176,7 +8176,7 @@
         },
         {
             "event_key": "Ascension",
-            "name": "Ascension",
+            "name": "The Ascension of the Lord",
             "color": [
                 "white"
             ],
@@ -8453,7 +8453,7 @@
         },
         {
             "event_key": "Pentecost_vigil",
-            "name": "Pentecost Vigil Mass",
+            "name": "Pentecost Sunday Vigil Mass",
             "color": [
                 "red"
             ],
@@ -8485,7 +8485,7 @@
         },
         {
             "event_key": "Pentecost",
-            "name": "Pentecost",
+            "name": "Pentecost Sunday",
             "color": [
                 "red"
             ],
@@ -8579,7 +8579,7 @@
         },
         {
             "event_key": "StBarnabasAp",
-            "name": "Saint Barnabas the Apostle",
+            "name": "Saint Barnabas, Apostle",
             "color": [
                 "red"
             ],
@@ -8734,7 +8734,7 @@
         },
         {
             "event_key": "Trinity_vigil",
-            "name": "Holy Trinity Sunday Vigil Mass",
+            "name": "The Most Holy Trinity Vigil Mass",
             "color": [
                 "white"
             ],
@@ -8766,7 +8766,7 @@
         },
         {
             "event_key": "Trinity",
-            "name": "Holy Trinity Sunday",
+            "name": "The Most Holy Trinity",
             "color": [
                 "white"
             ],
@@ -9011,7 +9011,7 @@
         },
         {
             "event_key": "CorpusChristi_vigil",
-            "name": "Corpus Christi Vigil Mass",
+            "name": "The Most Holy Body and Blood of Christ Vigil Mass",
             "color": [
                 "white"
             ],
@@ -9043,7 +9043,7 @@
         },
         {
             "event_key": "CorpusChristi",
-            "name": "Corpus Christi",
+            "name": "The Most Holy Body and Blood of Christ",
             "color": [
                 "white"
             ],
@@ -9234,7 +9234,7 @@
         },
         {
             "event_key": "SacredHeart_vigil",
-            "name": "Most Sacred Heart of Jesus Vigil Mass",
+            "name": "The Most Sacred Heart of Jesus Vigil Mass",
             "color": [
                 "white"
             ],
@@ -9266,7 +9266,7 @@
         },
         {
             "event_key": "SacredHeart",
-            "name": "Most Sacred Heart of Jesus",
+            "name": "The Most Sacred Heart of Jesus",
             "color": [
                 "white"
             ],
@@ -9639,7 +9639,7 @@
         },
         {
             "event_key": "StThomasAp",
-            "name": "Saint Thomas the Apostle",
+            "name": "Saint Thomas, Apostle",
             "color": [
                 "red"
             ],
@@ -9825,7 +9825,7 @@
         },
         {
             "event_key": "OrdSunday14_vigil",
-            "name": "14th Sunday of Ordinary Time Vigil Mass",
+            "name": "Fourteenth Sunday in Ordinary Time Vigil Mass",
             "color": [
                 "green"
             ],
@@ -9857,7 +9857,7 @@
         },
         {
             "event_key": "OrdSunday14",
-            "name": "14th Sunday of Ordinary Time",
+            "name": "Fourteenth Sunday in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -10133,7 +10133,7 @@
         },
         {
             "event_key": "OrdSunday15_vigil",
-            "name": "15th Sunday of Ordinary Time Vigil Mass",
+            "name": "Fifteenth Sunday in Ordinary Time Vigil Mass",
             "color": [
                 "green"
             ],
@@ -10165,7 +10165,7 @@
         },
         {
             "event_key": "OrdSunday15",
-            "name": "15th Sunday of Ordinary Time",
+            "name": "Fifteenth Sunday in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -10473,7 +10473,7 @@
         },
         {
             "event_key": "OrdSunday16_vigil",
-            "name": "16th Sunday of Ordinary Time Vigil Mass",
+            "name": "Sixteenth Sunday in Ordinary Time Vigil Mass",
             "color": [
                 "green"
             ],
@@ -10505,7 +10505,7 @@
         },
         {
             "event_key": "OrdSunday16",
-            "name": "16th Sunday of Ordinary Time",
+            "name": "Sixteenth Sunday in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -10818,7 +10818,7 @@
         },
         {
             "event_key": "OrdSunday17_vigil",
-            "name": "17th Sunday of Ordinary Time Vigil Mass",
+            "name": "Seventeenth Sunday in Ordinary Time Vigil Mass",
             "color": [
                 "green"
             ],
@@ -10850,7 +10850,7 @@
         },
         {
             "event_key": "OrdSunday17",
-            "name": "17th Sunday of Ordinary Time",
+            "name": "Seventeenth Sunday in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -11037,7 +11037,7 @@
         },
         {
             "event_key": "StAlphonsusMariaDeLiguori",
-            "name": "Saint Alphonsus Mary Liguori, Bishop and Doctor of the Church",
+            "name": "Saint Alphonsus Liguori, Bishop and Doctor of the Church",
             "color": [
                 "white"
             ],
@@ -11193,7 +11193,7 @@
         },
         {
             "event_key": "OrdSunday18_vigil",
-            "name": "18th Sunday of Ordinary Time Vigil Mass",
+            "name": "Eighteenth Sunday in Ordinary Time Vigil Mass",
             "color": [
                 "green"
             ],
@@ -11225,7 +11225,7 @@
         },
         {
             "event_key": "OrdSunday18",
-            "name": "18th Sunday of Ordinary Time",
+            "name": "Eighteenth Sunday in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -11258,7 +11258,7 @@
         },
         {
             "event_key": "StJeanVianney",
-            "name": "Saint John Mary Vianney, Priest",
+            "name": "Saint John Vianney, Priest",
             "color": [
                 "white"
             ],
@@ -11629,7 +11629,7 @@
         },
         {
             "event_key": "OrdSunday19_vigil",
-            "name": "19th Sunday of Ordinary Time Vigil Mass",
+            "name": "Nineteenth Sunday in Ordinary Time Vigil Mass",
             "color": [
                 "green"
             ],
@@ -11661,7 +11661,7 @@
         },
         {
             "event_key": "OrdSunday19",
-            "name": "19th Sunday of Ordinary Time",
+            "name": "Nineteenth Sunday in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -12043,7 +12043,7 @@
         },
         {
             "event_key": "OrdSunday20_vigil",
-            "name": "20th Sunday of Ordinary Time Vigil Mass",
+            "name": "Twentieth Sunday in Ordinary Time Vigil Mass",
             "color": [
                 "green"
             ],
@@ -12075,7 +12075,7 @@
         },
         {
             "event_key": "OrdSunday20",
-            "name": "20th Sunday of Ordinary Time",
+            "name": "Twentieth Sunday in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -12323,7 +12323,7 @@
         },
         {
             "event_key": "StRoseLima",
-            "name": "Saint Rose of Lima, virgin",
+            "name": "Saint Rose of Lima, Virgin",
             "color": [
                 "white"
             ],
@@ -12385,7 +12385,7 @@
         },
         {
             "event_key": "OrdSunday21_vigil",
-            "name": "21st Sunday of Ordinary Time Vigil Mass",
+            "name": "Twenty-First Sunday in Ordinary Time Vigil Mass",
             "color": [
                 "green"
             ],
@@ -12417,7 +12417,7 @@
         },
         {
             "event_key": "OrdSunday21",
-            "name": "21st Sunday of Ordinary Time",
+            "name": "Twenty-First Sunday in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -12635,7 +12635,7 @@
         },
         {
             "event_key": "BeheadingJohnBaptist",
-            "name": "The Beheading of Saint John the Baptist, Martyr",
+            "name": "The Passion of Saint John the Baptist",
             "color": [
                 "red"
             ],
@@ -12727,7 +12727,7 @@
         },
         {
             "event_key": "OrdSunday22_vigil",
-            "name": "22nd Sunday of Ordinary Time Vigil Mass",
+            "name": "Twenty-Second Sunday in Ordinary Time Vigil Mass",
             "color": [
                 "green"
             ],
@@ -12759,7 +12759,7 @@
         },
         {
             "event_key": "OrdSunday22",
-            "name": "22nd Sunday of Ordinary Time",
+            "name": "Twenty-Second Sunday in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -13124,7 +13124,7 @@
         },
         {
             "event_key": "OrdSunday23_vigil",
-            "name": "23rd Sunday of Ordinary Time Vigil Mass",
+            "name": "Twenty-Third Sunday in Ordinary Time Vigil Mass",
             "color": [
                 "green"
             ],
@@ -13156,7 +13156,7 @@
         },
         {
             "event_key": "OrdSunday23",
-            "name": "23rd Sunday of Ordinary Time",
+            "name": "Twenty-Third Sunday in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -13372,7 +13372,7 @@
         },
         {
             "event_key": "HolyNameMary",
-            "name": "The Holy Name of the Blessed Virgin Mary",
+            "name": "The Most Holy Name of Mary",
             "color": [
                 "white"
             ],
@@ -13434,7 +13434,7 @@
         },
         {
             "event_key": "ExaltationCross_vigil",
-            "name": "Exaltation of the Holy Cross Vigil Mass",
+            "name": "The Exaltation of the Holy Cross Vigil Mass",
             "color": [
                 "red"
             ],
@@ -13467,7 +13467,7 @@
         },
         {
             "event_key": "ExaltationCross",
-            "name": "Exaltation of the Holy Cross",
+            "name": "The Exaltation of the Holy Cross",
             "color": [
                 "red"
             ],
@@ -13785,7 +13785,7 @@
         },
         {
             "event_key": "OrdSunday25_vigil",
-            "name": "25th Sunday of Ordinary Time Vigil Mass",
+            "name": "Twenty-Fifth Sunday in Ordinary Time Vigil Mass",
             "color": [
                 "green"
             ],
@@ -13817,7 +13817,7 @@
         },
         {
             "event_key": "OrdSunday25",
-            "name": "25th Sunday of Ordinary Time",
+            "name": "Twenty-Fifth Sunday in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -14094,7 +14094,7 @@
         },
         {
             "event_key": "OrdSunday26_vigil",
-            "name": "26th Sunday of Ordinary Time Vigil Mass",
+            "name": "Twenty-Sixth Sunday in Ordinary Time Vigil Mass",
             "color": [
                 "green"
             ],
@@ -14126,7 +14126,7 @@
         },
         {
             "event_key": "OrdSunday26",
-            "name": "26th Sunday of Ordinary Time",
+            "name": "Twenty-Sixth Sunday in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -14344,7 +14344,7 @@
         },
         {
             "event_key": "OrdSunday27_vigil",
-            "name": "27th Sunday of Ordinary Time Vigil Mass",
+            "name": "Twenty-Seventh Sunday in Ordinary Time Vigil Mass",
             "color": [
                 "green"
             ],
@@ -14376,7 +14376,7 @@
         },
         {
             "event_key": "OrdSunday27",
-            "name": "27th Sunday of Ordinary Time",
+            "name": "Twenty-Seventh Sunday in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -14776,7 +14776,7 @@
         },
         {
             "event_key": "OrdSunday28_vigil",
-            "name": "28th Sunday of Ordinary Time Vigil Mass",
+            "name": "Twenty-Eighth Sunday in Ordinary Time Vigil Mass",
             "color": [
                 "green"
             ],
@@ -14808,7 +14808,7 @@
         },
         {
             "event_key": "OrdSunday28",
-            "name": "28th Sunday of Ordinary Time",
+            "name": "Twenty-Eighth Sunday in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -15059,7 +15059,7 @@
         },
         {
             "event_key": "OrdSunday29_vigil",
-            "name": "29th Sunday of Ordinary Time Vigil Mass",
+            "name": "Twenty-Ninth Sunday in Ordinary Time Vigil Mass",
             "color": [
                 "green"
             ],
@@ -15091,7 +15091,7 @@
         },
         {
             "event_key": "OrdSunday29",
-            "name": "29th Sunday of Ordinary Time",
+            "name": "Twenty-Ninth Sunday in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -15338,7 +15338,7 @@
         },
         {
             "event_key": "StJohnCapistrano",
-            "name": "Saint John of Capestrano, Priest",
+            "name": "Saint John of Capistrano, Priest",
             "color": [
                 "white"
             ],
@@ -15558,7 +15558,7 @@
         },
         {
             "event_key": "OrdSunday30_vigil",
-            "name": "30th Sunday of Ordinary Time Vigil Mass",
+            "name": "Thirtieth Sunday in Ordinary Time Vigil Mass",
             "color": [
                 "green"
             ],
@@ -15590,7 +15590,7 @@
         },
         {
             "event_key": "OrdSunday30",
-            "name": "30th Sunday of Ordinary Time",
+            "name": "Thirtieth Sunday in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -15841,7 +15841,7 @@
         },
         {
             "event_key": "AllSouls",
-            "name": "The Commemoration of all the Faithful Departed (All Souls' Day)",
+            "name": "The Commemoration of All the Faithful Departed (All Souls’ Day)",
             "color": [
                 "purple"
             ],
@@ -16462,7 +16462,7 @@
         },
         {
             "event_key": "OrdSunday33_vigil",
-            "name": "33rd Sunday of Ordinary Time Vigil Mass",
+            "name": "Thirty-Third Sunday in Ordinary Time Vigil Mass",
             "color": [
                 "green"
             ],
@@ -16494,7 +16494,7 @@
         },
         {
             "event_key": "OrdSunday33",
-            "name": "33rd Sunday of Ordinary Time",
+            "name": "Thirty-Third Sunday in Ordinary Time",
             "color": [
                 "green"
             ],
@@ -16744,7 +16744,7 @@
         },
         {
             "event_key": "ChristKing_vigil",
-            "name": "Christ the King Vigil Mass",
+            "name": "Our Lord Jesus Christ, King of the Universe Vigil Mass",
             "color": [
                 "white"
             ],
@@ -16776,7 +16776,7 @@
         },
         {
             "event_key": "ChristKing",
-            "name": "Christ the King",
+            "name": "Our Lord Jesus Christ, King of the Universe",
             "color": [
                 "white"
             ],
@@ -18661,11 +18661,11 @@
         "The Solemnity 'The Immaculate Conception of the Blessed Virgin Mary' falls on Second Sunday of Advent in the year 2024, the celebration has been transferred to the following Monday (December 9th) as per the <a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1990/notitiae-26-(1990)/Notitiae-284-285-1990.pdf\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>.",
         "The <I>weekday</I> 'Tuesday of the First Week of Advent' is superseded by the Memorial 'Saint Francis Xavier, Priest' in the year 2024.",
         "The <I>weekday</I> 'Saturday of the First Week of Advent' is superseded by the Memorial 'Saint Ambrose, Bishop and Doctor of the Church' in the year 2024.",
-        "The <I>weekday</I> 'Friday of the Second Week of Advent' is superseded by the Memorial 'Saint Lucy of Syracuse, Virgin and Martyr' in the year 2024.",
+        "The <I>weekday</I> 'Friday of the Second Week of Advent' is superseded by the Memorial 'Saint Lucy, Virgin and Martyr' in the year 2024.",
         "The <I>weekday</I> 'Saturday of the Second Week of Advent' is superseded by the Memorial 'Saint John of the Cross, Priest and Doctor of the Church' in the year 2024.",
         "The optional memorial 'Saint Peter Canisius, Priest and Doctor of the Church' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2024, rank reduced to Commemoration.",
         "The optional memorial 'Saint John of Kanty, Priest' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2024, rank reduced to Commemoration.",
-        "The optional memorial 'Saint Thomas Becket, Bishop and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on December 29th, is suppressed by the Sunday 'Holy Family of Jesus, Mary and Joseph' in the year 2024.",
+        "The optional memorial 'Saint Thomas Becket, Bishop and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on December 29th, is suppressed by the Sunday 'The Holy Family of Jesus, Mary and Joseph' in the year 2024.",
         "The optional memorial 'Saint Sylvester I, Pope' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2024, rank reduced to Commemoration.",
         "The optional memorial 'Our Lady of Guadalupe' has been added on December 12th since the year 2008 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_lt.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2024.",
         "The optional memorial 'Saint Juan Diego Cuauhtlatoatzin', added in the Editio Typica Tertia Emendata 2008 of the Roman Missal since the year 2008 () and usually celebrated on December 9th, is suppressed by the SOLEMNITY 'The Immaculate Conception of the Blessed Virgin Mary' in the year 2024.",
@@ -18675,22 +18675,22 @@
         "Could not find a sanctorale data file for 2016 Roman Missal issued by the CCCB",
         "The weekday '<i>Thursday of the Second Week of Advent</i>' is superseded by the FEAST '<i>Our Lady of Guadalupe, Patroness of the Americas</i>' in the year 2024.",
         "<span style=\"padding:3px 6px; font-weight: bold; background-color: #FFC;color:Red;border-radius:6px;\">IMPORTANT</span> The Vigil Mass for the SOLEMNITY 'The Immaculate Conception of the Blessed Virgin Mary' coincides with the <i>celebration with precedence over solemnities</i> 'Second Sunday of Advent' in the year 2024. The last has precedence: it will keep Vespers II and the evening Mass, whereas 'The Immaculate Conception of the Blessed Virgin Mary' will have neither a Vigil Mass nor Vespers I. (<a href=\"https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-20-(1984)/Notitiae-219-1984.pdf\" target=\"_blank\">Notitiae 20 (1984) 603-605</a>)",
-        "'4th Sunday of Ordinary Time' is superseded by the FEAST OF THE LORD 'Presentation of the Lord' in the year 2025.",
-        "'32nd Sunday of Ordinary Time' is superseded by the FEAST OF THE LORD 'The Dedication of the Lateran Basilica' in the year 2025.",
-        "'31st Sunday of Ordinary Time' is superseded by the SOLEMNITY 'The Commemoration of all the Faithful Departed (All Souls' Day)' in the year 2025.",
-        "'24th Sunday of Ordinary Time' is superseded by the FEAST OF THE LORD 'Exaltation of the Holy Cross' in the year 2025.",
-        "'13th Sunday of Ordinary Time' is superseded by the SOLEMNITY 'Saints Peter and Paul, Apostles' in the year 2025.",
-        "'12th Sunday of Ordinary Time' is superseded by the <i>celebration with precedence over solemnities</i> 'Corpus Christi' in the year 2025.",
-        "The FEAST 'Saint Mark the Evangelist', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on April 25th, is suppressed by the <i>celebration with precedence over solemnities</i> 'Friday of the Octave of Easter' in the year 2025.",
-        "The FEAST 'Saint Lawrence, Deacon and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on August 10th, is suppressed by the Sunday '19th Sunday of Ordinary Time' in the year 2025.",
-        "The FEAST 'Saint Bartholomew, Apostle', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on August 24th, is suppressed by the Sunday '21st Sunday of Ordinary Time' in the year 2025.",
-        "The FEAST 'Saint Matthew, Apostle and Evangelist', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on September 21st, is suppressed by the Sunday '25th Sunday of Ordinary Time' in the year 2025.",
-        "The Memorial 'Saints Timothy and Titus, Bishops', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on January 26th, is suppressed by the Sunday '3rd Sunday of Ordinary Time' in the year 2025.",
-        "The Memorial 'Saint Polycarp, Bishop and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on February 23rd, is suppressed by the Sunday '7th Sunday of Ordinary Time' in the year 2025.",
+        "'Fourth Sunday in Ordinary Time' is superseded by the FEAST OF THE LORD 'The Presentation of the Lord' in the year 2025.",
+        "'Thirty-Second Sunday in Ordinary Time' is superseded by the FEAST OF THE LORD 'The Dedication of the Lateran Basilica' in the year 2025.",
+        "'Thirty-First Sunday in Ordinary Time' is superseded by the SOLEMNITY 'The Commemoration of All the Faithful Departed (All Souls’ Day)' in the year 2025.",
+        "'Twenty-Fourth Sunday in Ordinary Time' is superseded by the FEAST OF THE LORD 'The Exaltation of the Holy Cross' in the year 2025.",
+        "'Thirteenth Sunday in Ordinary Time' is superseded by the SOLEMNITY 'Saints Peter and Paul, Apostles' in the year 2025.",
+        "'Twelfth Sunday in Ordinary Time' is superseded by the <i>celebration with precedence over solemnities</i> 'The Most Holy Body and Blood of Christ' in the year 2025.",
+        "The FEAST 'Saint Mark, Evangelist', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on April 25th, is suppressed by the <i>celebration with precedence over solemnities</i> 'Friday within the Octave of Easter' in the year 2025.",
+        "The FEAST 'Saint Lawrence, Deacon and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on August 10th, is suppressed by the Sunday 'Nineteenth Sunday in Ordinary Time' in the year 2025.",
+        "The FEAST 'Saint Bartholomew, Apostle', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on August 24th, is suppressed by the Sunday 'Twenty-First Sunday in Ordinary Time' in the year 2025.",
+        "The FEAST 'Saint Matthew, Apostle and Evangelist', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on September 21st, is suppressed by the Sunday 'Twenty-Fifth Sunday in Ordinary Time' in the year 2025.",
+        "The Memorial 'Saints Timothy and Titus, Bishops', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on January 26th, is suppressed by the Sunday 'Third Sunday in Ordinary Time' in the year 2025.",
+        "The Memorial 'Saint Polycarp, Bishop and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on February 23rd, is suppressed by the Sunday 'Seventh Sunday in Ordinary Time' in the year 2025.",
         "The Memorial 'Saints Perpetua and Felicity, Martyrs' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",
         "The Memorial 'Saint John Baptist de la Salle, Priest' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",
         "The Memorial 'Saint Stanislaus, Bishop and Martyr' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",
-        "The Memorial 'Saint Justin Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on June 1st, is suppressed by the <i>celebration with precedence over solemnities</i> 'Ascension' in the year 2025.",
+        "The Memorial 'Saint Justin, Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on June 1st, is suppressed by the <i>celebration with precedence over solemnities</i> 'The Ascension of the Lord' in the year 2025.",
         "The Memorial 'The Immaculate Heart of the Blessed Virgin Mary' coincides with another Memorial 'Saint Irenaeus, Bishop and Martyr' in the year 2025. They are both reduced in rank to optional memorials (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000630_memoria-immaculati-cordis-mariae-virginis_lt.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>).",
         "The Memorial 'Saint Maximilian Mary Kolbe, Priest and Martyr' has been added on August 14th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
         "The Memorial 'Saint Andrew Kim Tae-gŏn, Priest, and Paul Chŏng Ha-sang, and Companions, Martyrs' has been added on September 20th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
@@ -18706,48 +18706,48 @@
         "The optional memorial 'Saint Francis of Paola, Hermit' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",
         "The optional memorial 'Saint Isidore, Bishop and Doctor of the Church' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",
         "The optional memorial 'Saint Vincent Ferrer, Priest' either falls between 17 Dec. and 24 Dec., or during the Octave of Christmas, or on the weekdays of the Lenten season in the year 2025, rank reduced to Commemoration.",
-        "The optional memorial 'Saint Martin I, Pope and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on April 13th, is suppressed by the <i>celebration with precedence over solemnities</i> 'Palm Sunday' in the year 2025.",
-        "The optional memorial 'Saint Anselm, Bishop and Doctor of the Church', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on April 21st, is suppressed by the <i>celebration with precedence over solemnities</i> 'Monday of the Octave of Easter' in the year 2025.",
-        "The optional memorial 'Saint George, Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on April 23rd, is suppressed by the <i>celebration with precedence over solemnities</i> 'Wednesday of the Octave of Easter' in the year 2025.",
-        "The optional memorial 'Saint Fidelis of Sigmaringen, Priest and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on April 24th, is suppressed by the <i>celebration with precedence over solemnities</i> 'Thursday of the Octave of Easter' in the year 2025.",
+        "The optional memorial 'Saint Martin I, Pope and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on April 13th, is suppressed by the <i>celebration with precedence over solemnities</i> 'Palm Sunday of the Passion of the Lord' in the year 2025.",
+        "The optional memorial 'Saint Anselm, Bishop and Doctor of the Church', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on April 21st, is suppressed by the <i>celebration with precedence over solemnities</i> 'Monday within the Octave of Easter' in the year 2025.",
+        "The optional memorial 'Saint George, Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on April 23rd, is suppressed by the <i>celebration with precedence over solemnities</i> 'Wednesday within the Octave of Easter' in the year 2025.",
+        "The optional memorial 'Saint Fidelis of Sigmaringen, Priest and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on April 24th, is suppressed by the <i>celebration with precedence over solemnities</i> 'Thursday within the Octave of Easter' in the year 2025.",
         "The optional memorial 'Saint John I, Pope and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on May 18th, is suppressed by the <i>celebration with precedence over solemnities</i> 'Fifth Sunday of Easter' in the year 2025.",
         "The optional memorial 'Saint Bede the Venerable, Priest and Doctor of the Church', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on May 25th, is suppressed by the <i>celebration with precedence over solemnities</i> 'Sixth Sunday of Easter' in the year 2025.",
         "The optional memorial 'Saint Gregory VII, Pope', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on May 25th, is suppressed by the <i>celebration with precedence over solemnities</i> 'Sixth Sunday of Easter' in the year 2025.",
-        "The optional memorial 'Saint Mary Magdalene de Pazzi, Virgin', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on May 25th, is suppressed by the <i>celebration with precedence over solemnities</i> 'Sixth Sunday of Easter' in the year 2025.",
+        "The optional memorial 'Saint Mary Magdalene de’ Pazzi, Virgin', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on May 25th, is suppressed by the <i>celebration with precedence over solemnities</i> 'Sixth Sunday of Easter' in the year 2025.",
         "The optional memorial 'Saint Ephrem, Deacon and Doctor of the Church', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on June 9th, is suppressed by the Memorial 'Blessed Virgin Mary, Mother of the Church' in the year 2025.",
-        "The optional memorial 'Saint Paulinus of Nola, Bishop', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on June 22nd, is suppressed by the <i>celebration with precedence over solemnities</i> 'Corpus Christi' in the year 2025.",
-        "The optional memorial 'Saints John Fisher, Bishop, and Thomas More, Martyrs', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on June 22nd, is suppressed by the <i>celebration with precedence over solemnities</i> 'Corpus Christi' in the year 2025.",
-        "The optional memorial 'Saint Cyril of Alexandria, Bishop and Doctor of the Church', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on June 27th, is suppressed by the SOLEMNITY 'Most Sacred Heart of Jesus' in the year 2025.",
-        "The optional memorial 'Saint Maria Goretti, Virgin and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on July 6th, is suppressed by the Sunday '14th Sunday of Ordinary Time' in the year 2025.",
-        "The optional memorial 'Saint Henry', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on July 13th, is suppressed by the Sunday '15th Sunday of Ordinary Time' in the year 2025.",
-        "The optional memorial 'Saint Wenceslaus, Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on September 28th, is suppressed by the Sunday '26th Sunday of Ordinary Time' in the year 2025.",
-        "The optional memorial 'Saints John de Brébeuf and Isaac Jogues, Priests, and Companions, Martyrs', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on October 19th, is suppressed by the Sunday '29th Sunday of Ordinary Time' in the year 2025.",
-        "The optional memorial 'Saint Paul of the Cross, Priest', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on October 19th, is suppressed by the Sunday '29th Sunday of Ordinary Time' in the year 2025.",
-        "The optional memorial 'Saint Margaret of Scotland', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on November 16th, is suppressed by the Sunday '33rd Sunday of Ordinary Time' in the year 2025.",
-        "The optional memorial 'Saint Gertrude the Great, Virgin', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on November 16th, is suppressed by the Sunday '33rd Sunday of Ordinary Time' in the year 2025.",
-        "The optional memorial 'Saint Clement I, Pope and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on November 23rd, is suppressed by the SOLEMNITY 'Christ the King' in the year 2025.",
-        "The optional memorial 'Saint Columban, Religious', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on November 23rd, is suppressed by the SOLEMNITY 'Christ the King' in the year 2025.",
+        "The optional memorial 'Saint Paulinus of Nola, Bishop', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on June 22nd, is suppressed by the <i>celebration with precedence over solemnities</i> 'The Most Holy Body and Blood of Christ' in the year 2025.",
+        "The optional memorial 'Saints John Fisher, Bishop, and Thomas More, Martyrs', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on June 22nd, is suppressed by the <i>celebration with precedence over solemnities</i> 'The Most Holy Body and Blood of Christ' in the year 2025.",
+        "The optional memorial 'Saint Cyril of Alexandria, Bishop and Doctor of the Church', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on June 27th, is suppressed by the SOLEMNITY 'The Most Sacred Heart of Jesus' in the year 2025.",
+        "The optional memorial 'Saint Maria Goretti, Virgin and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on July 6th, is suppressed by the Sunday 'Fourteenth Sunday in Ordinary Time' in the year 2025.",
+        "The optional memorial 'Saint Henry', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on July 13th, is suppressed by the Sunday 'Fifteenth Sunday in Ordinary Time' in the year 2025.",
+        "The optional memorial 'Saint Wenceslaus, Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on September 28th, is suppressed by the Sunday 'Twenty-Sixth Sunday in Ordinary Time' in the year 2025.",
+        "The optional memorial 'Saints John de Brébeuf and Isaac Jogues, Priests, and Companions, Martyrs', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on October 19th, is suppressed by the Sunday 'Twenty-Ninth Sunday in Ordinary Time' in the year 2025.",
+        "The optional memorial 'Saint Paul of the Cross, Priest', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on October 19th, is suppressed by the Sunday 'Twenty-Ninth Sunday in Ordinary Time' in the year 2025.",
+        "The optional memorial 'Saint Margaret of Scotland', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on November 16th, is suppressed by the Sunday 'Thirty-Third Sunday in Ordinary Time' in the year 2025.",
+        "The optional memorial 'Saint Gertrude, Virgin', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on November 16th, is suppressed by the Sunday 'Thirty-Third Sunday in Ordinary Time' in the year 2025.",
+        "The optional memorial 'Saint Clement I, Pope and Martyr', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on November 23rd, is suppressed by the SOLEMNITY 'Our Lord Jesus Christ, King of the Universe' in the year 2025.",
+        "The optional memorial 'Saint Columban, Abbot', added in the Editio Typica 1970 of the Roman Missal since the year 1970 (<a href=\"https://www.vatican.va/content/paul-vi/en/apost_constitutions/documents/hf_p-vi_apc_19690403_missale-romanum.html\" target=\"_blank\">Apostolic Constitution Missale Romanum</a>) and usually celebrated on November 23rd, is suppressed by the SOLEMNITY 'Our Lord Jesus Christ, King of the Universe' in the year 2025.",
         "The optional memorial 'The Most Holy Name of Jesus' has been added on January 3rd since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
         "The optional memorial 'Saint Josephine Bakhita, Virgin' has been added on February 8th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
-        "The optional memorial 'Saint Adalbert, Bishop and Martyr', added in the Editio Typica Tertia 2002 of the Roman Missal since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>) and usually celebrated on April 23rd, is suppressed by the <i>celebration with precedence over solemnities</i> 'Wednesday of the Octave of Easter' in the year 2025.",
+        "The optional memorial 'Saint Adalbert, Bishop and Martyr', added in the Editio Typica Tertia 2002 of the Roman Missal since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>) and usually celebrated on April 23rd, is suppressed by the <i>celebration with precedence over solemnities</i> 'Wednesday within the Octave of Easter' in the year 2025.",
         "The optional memorial 'Saint Louis Grignion de Montfort, Priest' has been added on April 28th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
         "The optional memorial 'Our Lady of Fatima' has been added on May 13th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
         "The optional memorial 'Saint Christopher Magallanes, Priest, and Companions, Martyrs' has been added on May 21st since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
         "The optional memorial 'Saint Rita of Cascia, Religious' has been added on May 22nd since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
         "The optional memorial 'Saint Augustine Zhao Rong, Priest, and Companions, Martyrs' has been added on July 9th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
-        "The optional memorial 'Saint Apollinaris, Bishop and Martyr', added in the Editio Typica Tertia 2002 of the Roman Missal since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>) and usually celebrated on July 20th, is suppressed by the Sunday '16th Sunday of Ordinary Time' in the year 2025.",
+        "The optional memorial 'Saint Apollinaris, Bishop and Martyr', added in the Editio Typica Tertia 2002 of the Roman Missal since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>) and usually celebrated on July 20th, is suppressed by the Sunday 'Sixteenth Sunday in Ordinary Time' in the year 2025.",
         "The optional memorial 'Saint Sharbel Makhluf, Priest' has been added on July 24th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
         "The optional memorial 'Saint Peter Julian Eymard, Priest' has been added on August 2nd since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
         "The optional memorial 'Saint Teresa Benedicta of the Cross, Virgin and Martyr' has been added on August 9th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
         "The optional memorial 'Saint Peter Claver, Priest' has been added on September 9th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
-        "The optional memorial 'The Holy Name of the Blessed Virgin Mary' has been added on September 12th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
-        "The optional memorial 'Saint Lawrence Ruiz and Companions, Martyrs', added in the Editio Typica Tertia 2002 of the Roman Missal since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>) and usually celebrated on September 28th, is suppressed by the Sunday '26th Sunday of Ordinary Time' in the year 2025.",
+        "The optional memorial 'The Most Holy Name of Mary' has been added on September 12th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
+        "The optional memorial 'Saint Lawrence Ruiz and Companions, Martyrs', added in the Editio Typica Tertia 2002 of the Roman Missal since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>) and usually celebrated on September 28th, is suppressed by the Sunday 'Twenty-Sixth Sunday in Ordinary Time' in the year 2025.",
         "The optional memorial 'Saint Catherine of Alexandria, Virgin and Martyr' has been added on November 25th since the year 2002 (<a href=\"https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html\" target=\"_blank\">Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal</a>), applicable to the year 2025.",
         "The optional memorial 'Saint Jane Frances de Chantal, Religious' has been transferred from Dec. 12 to Aug. 12 since the year 2002 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_lt.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2025.",
         "The optional memorial 'Saint John XXIII, Pope' has been added on October 11th since the year 2014 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20140529_decreto-calendario-generale-gxxiii-gpii_en.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2025.",
         "The optional memorial 'Saint John Paul II, Pope' has been added on October 22nd since the year 2014 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20140529_decreto-calendario-generale-gxxiii-gpii_en.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2025.",
         "The optional memorial 'Saint Paul VI, Pope' has been added on May 29th since the year 2019 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20190125_decreto-celebrazione-paolovi_en.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2025.",
-        "The optional memorial 'Saint Faustina Kowalska', added on October 5th since the year 2020 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20200518_decreto-celebrazione-santafaustina_en.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), is however superseded by the Sunday '27th Sunday of Ordinary Time' in the year 2025.",
+        "The optional memorial 'Saint Faustina Kowalska, Virgin', added on October 5th since the year 2020 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20200518_decreto-celebrazione-santafaustina_en.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), is however superseded by the Sunday 'Twenty-Seventh Sunday in Ordinary Time' in the year 2025.",
         "The optional memorial 'Saint Gregory of Narek, Abbot and Doctor of the Church' has been added on February 27th since the year 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_en.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2025.",
         "The optional memorial 'Saint John of Avila, Priest and Doctor of the Church' has been added on May 10th since the year 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_en.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2025.",
         "The optional memorial 'Saint Hildegard of Bingen, Virgin and Doctor of the Church' has been added on September 17th since the year 2021 (<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20210125_decreto-dottori_en.html\" target=\"_blank\">Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments</a>), applicable to the year 2025.",
