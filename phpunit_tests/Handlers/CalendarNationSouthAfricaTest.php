@@ -17,6 +17,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
  *
  * The Ascension and the Assumption are on a Sunday by the indult of 12 November 2015 (Prot. 291/15, Notitiae 2015 p. 334).
  * Bl Benedict Daswa was granted as an optional memorial on 3 December 2015 (Prot. 681/15, Notitiae 2015 p. 334).
+ * The Ascension was a holy day of obligation until that indult (SACBC, Complementary Norms to the Code, April 2006, quoted in
+ * the Statutes for the Clergy of the Archdiocese of Johannesburg, 5.4.3.2).
  * 15 August replaced 1 January as a holy day of obligation on 22 September 2006 (Prot. 275/06/L, Notitiae 2007 p. 40).
  */
 final class CalendarNationSouthAfricaTest extends AbstractHandlerTestCase
@@ -261,10 +263,10 @@ final class CalendarNationSouthAfricaTest extends AbstractHandlerTestCase
     public static function holyDaysOnWeekdays(): array
     {
         return [
-            'before the grant of 22 September 2006'          => [2003, ['Christmas', 'MaryMotherOfGod']],
-            '15 August 2006, five weeks before the grant'    => [2006, []],
-            'the first liturgical year after the grant'      => [2007, ['Christmas', 'Assumption']],
-            'the last year with the Assumption on 15 August' => [2015, ['Christmas', 'Assumption']],
+            'before the grant of 22 September 2006'          => [2003, ['Christmas', 'MaryMotherOfGod', 'Ascension']],
+            '15 August 2006, five weeks before the grant'    => [2006, ['Ascension']],
+            'the first liturgical year after the grant'      => [2007, ['Christmas', 'Ascension', 'Assumption']],
+            'the last year with the Assumption on 15 August' => [2015, ['Christmas', 'Ascension', 'Assumption']],
             'the first year with the Assumption on a Sunday' => [2016, ['Christmas']],
             'the Ordo, p. 34'                                => [2027, ['Christmas']],
         ];

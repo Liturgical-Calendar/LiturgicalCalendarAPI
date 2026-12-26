@@ -369,6 +369,7 @@
             "ascension": "THURSDAY",
             "assumption": "FIXED_DATE",
             "holydays_of_obligation": {
+                "Ascension": true,
                 "Assumption": true
             }
         },
