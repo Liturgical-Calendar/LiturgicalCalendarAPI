@@ -26,8 +26,9 @@
                 },
                 "text": {
                     "type": "string",
-                    "description": "the note, in the edition's language",
-                    "minLength": 1
+                    "description": "the note, in the edition's language; no control characters but tab and line breaks, which XML and iCalendar cannot carry",
+                    "minLength": 1,
+                    "pattern": "^[^\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]*$"
                 },
                 "source": {
                     "type": "object",

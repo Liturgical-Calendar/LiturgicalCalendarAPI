@@ -145,4 +145,13 @@ final class MissalEditionDataTest extends TestCase
         $this->expectException(\Swaggest\JsonSchema\Exception::class);
         Schema::import(LitSchema::MISSAL_NAME_OVERRIDES->path())->in(json_decode('{"StA": {"name": "X", "until": "1984"}}'));
     }
+
+    public function testANoteWithAControlCharacterIsRejected(): void
+    {
+        // XML 1.0 cannot carry U+0007, and the ICS escapers keep it as it is: refused at the source
+        $this->expectException(\Swaggest\JsonSchema\Exception::class);
+        Schema::import(LitSchema::MISSAL_NOTES->path())->in(json_decode(
+            '[{"event_key": "StA", "kind": "name_differs_from_missal", "printed": "P", "text": "a\\u0007b", "source": {"label": "L"}}]'
+        ));
+    }
 }
