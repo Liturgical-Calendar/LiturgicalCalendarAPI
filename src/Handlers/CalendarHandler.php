@@ -289,6 +289,15 @@ final class CalendarHandler extends AbstractHandler
     private array $datedMessages = [];
 
     /**
+     * The celebrations a decree adds that are superseded on their day in the year being calculated, by key: they are not
+     * in the calendar, and not among its suppressed celebrations either ({@see self::handleCoincidenceDecree()}), so a
+     * later row about one of them finds its day and name here. Reset with the calendar of each civil year.
+     *
+     * @var array<string,array{date:DateTime,name:string}>
+     */
+    private array $supersededDecreeEvents = [];
+
+    /**
      * The messages that say a Sunday or a weekday is superseded or replaced, by the key of that Sunday or weekday: if it
      * is kept after all, because a row left out the celebration that superseded it (#1199), they are withdrawn.
      *
@@ -3729,8 +3738,9 @@ final class CalendarHandler extends AbstractHandler
     private function handleCoincidenceDecree(DecreeItem $decreeItem): void
     {
         /** @var DecreeItemCreateNewFixed $liturgicalEvent */
-        $liturgicalEvent           = $decreeItem->liturgical_event;
-        $coincidingLiturgicalEvent = $this->Cal->determineSundaySolemnityOrFeast($liturgicalEvent->date, $liturgicalEvent->event_key);
+        $liturgicalEvent                                           = $decreeItem->liturgical_event;
+        $coincidingLiturgicalEvent                                 = $this->Cal->determineSundaySolemnityOrFeast($liturgicalEvent->date, $liturgicalEvent->event_key);
+        $this->supersededDecreeEvents[$liturgicalEvent->event_key] = ['date' => clone $liturgicalEvent->date, 'name' => $liturgicalEvent->name];
         $this->addDatedMessage($liturgicalEvent->date, null, sprintf(
             /**translators:
              * 1. Grade or rank of the liturgical event
@@ -7165,6 +7175,30 @@ final class CalendarHandler extends AbstractHandler
         $key      = $row->event_key;
         $existing = $this->Cal->getLiturgicalEvent($key);
         if (null === $existing) {
+            // A celebration superseded on its day is not kept that year: the message is about that day, so it is dated,
+            // and cropped with the day when a liturgical year leaves it out
+            $suppressedEvent = $this->Cal->getSuppressedEventByKey($key);
+            $suppressed      = null !== $suppressedEvent
+                ? ['date' => $suppressedEvent->date, 'name' => $suppressedEvent->name]
+                : $this->supersededDecreeEvents[$key] ?? null;
+            if (null !== $suppressed) {
+                $this->addDatedMessage($suppressed['date'], null, sprintf(
+                    /**translators:
+                     * 1. Name of the liturgical event
+                     * 2. New liturgical grade
+                     * 3. Name of the diocese
+                     * 4. Year from which the grade has been changed
+                     * 5. Requested calendar year
+                     */
+                    _('The grade of the celebration \'%1$s\' has been changed to \'%2$s\' in the calendar of the %3$s since the year %4$d, but the celebration is superseded on its day in the year %5$d.'),
+                    $suppressed['name'],
+                    $row->grade->i18n($this->CalendarParams->Locale, false),
+                    $dioceseName,
+                    $metadata->since_year,
+                    $this->CalendarParams->Year
+                ));
+                return;
+            }
             $this->Messages[] = sprintf(
                 /**translators:
                  * 1. Event key of the liturgical event
@@ -7184,13 +7218,13 @@ final class CalendarHandler extends AbstractHandler
         }
 
         if ($existing->grade === $row->grade) {
-            $this->Messages[] = sprintf(
+            $this->addDatedMessage($existing->date, null, sprintf(
                 /**translators: 1. Diocese name, 2. Event key, 3. Requested calendar year */
                 _('The diocesan calendar of %1$s declared a `setProperty:grade` override for the liturgical event `%2$s` for the year %3$d, but the grade was already set to that value. The override had no effect.'),
                 $dioceseName,
                 $key,
                 $this->CalendarParams->Year
-            );
+            ));
             return;
         }
 
@@ -8772,11 +8806,12 @@ final class CalendarHandler extends AbstractHandler
         if ($this->CalendarParams->YearType === YearType::LITURGICAL) {
             // Save the state of the current Calendar calculation
             $this->Cal->sortLiturgicalEvents();
-            $CalBackup           = clone( $this->Cal );
-            $Messages            = $this->Messages;
-            $DatedMessages       = $this->datedMessages;
-            $this->Messages      = [];
-            $this->datedMessages = [];
+            $CalBackup                    = clone( $this->Cal );
+            $Messages                     = $this->Messages;
+            $DatedMessages                = $this->datedMessages;
+            $this->Messages               = [];
+            $this->datedMessages          = [];
+            $this->supersededDecreeEvents = [];
 
             // Calculate the calendar for the previous year
             $this->CalendarParams->Year--;

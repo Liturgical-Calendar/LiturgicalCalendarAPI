@@ -923,8 +923,7 @@ final class EventsHandler extends AbstractHandler
         $DiocesanCalendarI18nData = Utilities::jsonFileToArray($DiocesanCalendarI18nFile);
 
         foreach ($DiocesanData->litcal as $diocesanLitCalItem) {
-            $key  = $diocesanLitCalItem->liturgical_event->event_key;
-            $name = $DiocesanCalendarI18nData[$key];
+            $key = $diocesanLitCalItem->liturgical_event->event_key;
 
             // A setProperty row modifies the comune catalog entry in place, under its plain key.
             // Prefixing it would emit a phantom duplicate that `/calendar` never produces.
@@ -945,7 +944,7 @@ final class EventsHandler extends AbstractHandler
 
             if ($diocesanLitCalItem->liturgical_event instanceof DiocesanLitCalItemSetPropertyName) {
                 // Unprefixed: `/calendar` emits the plain diocesan name for an overridden key.
-                self::$liturgicalEvents->getEvent($key)?->applyName($name);
+                self::$liturgicalEvents->getEvent($key)?->applyName($DiocesanCalendarI18nData[$key]);
                 continue;
             }
 
@@ -953,7 +952,8 @@ final class EventsHandler extends AbstractHandler
                 throw new \ValueError('diocesan calendar item `' . $key . '`: the `makePatron` action is not supported for Ambrosian rite diocesan calendars');
             }
 
-            $diocesanLitCalItem->setName('[ ' . $DiocesanData->metadata->diocese_name . ' ] ' . $name);
+            // Only a row that adds or names a celebration reads its name: a grade or common row needs none (#1256)
+            $diocesanLitCalItem->setName('[ ' . $DiocesanData->metadata->diocese_name . ' ] ' . $DiocesanCalendarI18nData[$key]);
             $diocesanLitCalItem->liturgical_event->setKey($this->EventsParams->DiocesanCalendar . '_' . $key);
             self::addCreatedDiocesanEvent($diocesanLitCalItem);
         }

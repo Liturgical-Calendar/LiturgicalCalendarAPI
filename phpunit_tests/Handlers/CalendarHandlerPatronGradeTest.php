@@ -6,6 +6,7 @@ namespace LiturgicalCalendar\Tests\Handlers;
 
 use LiturgicalCalendar\Api\Enum\JsonData;
 use LiturgicalCalendar\Api\Enum\LitGrade;
+use LiturgicalCalendar\Api\Enum\Rite;
 use LiturgicalCalendar\Api\Handlers\CalendarHandler;
 use LiturgicalCalendar\Api\Handlers\EventsHandler;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
@@ -58,6 +59,15 @@ final class CalendarHandlerPatronGradeTest extends AbstractHandlerTestCase
 
         self::$root          = self::createShadowProjectRoot(Router::$apiFilePath, 'litcal-patron-grade');
         Router::$apiFilePath = self::$root . DIRECTORY_SEPARATOR;
+
+        // An Ambrosian grade row needs no name either: Bergamo's row for Sts Protase and Gervase loses its translations
+        foreach (['it_IT', 'la_VA'] as $locale) {
+            $i18nFile = strtr(JsonData::AMBROSIAN_DIOCESAN_CALENDAR_I18N_FILE->path(), ['{nation}' => 'IT', '{diocese}' => 'bergam_it', '{locale}' => $locale]);
+            /** @var array<string,string> $names */
+            $names = json_decode((string) file_get_contents($i18nFile), true, 512, JSON_THROW_ON_ERROR);
+            unset($names['StsProtaseGervase']);
+            file_put_contents($i18nFile, json_encode($names, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
+        }
 
         $nationFile = strtr(JsonData::NATIONAL_CALENDAR_FILE->path(), ['{nation}' => 'CA']);
         self::addRows($nationFile, [
@@ -170,13 +180,13 @@ final class CalendarHandlerPatronGradeTest extends AbstractHandlerTestCase
      * @param string $path e.g. `nation/CA`, `diocese/charlo_ca` or `group/ca-grade-test`
      * @return array{days:array<string,list<string>>,events:array<string,array<mixed>>,messages:list<string>,suppressed:list<string>}
      */
-    private function calendar(string $path, int $year): array
+    private function calendar(string $path, int $year, string $yearType = 'CIVIL'): array
     {
         $handler = new CalendarHandler([...explode('/', $path), (string) $year]);
         $handler->setAllowedReturnTypes([ReturnTypeParam::JSON]);
         $response = $handler->handle(
-            $this->requestFor('GET', "/calendar/{$path}/{$year}?year_type=CIVIL", ['Accept' => 'application/json', 'Accept-Language' => 'en-CA'])
-                ->withQueryParams(['year_type' => 'CIVIL'])
+            $this->requestFor('GET', "/calendar/{$path}/{$year}?year_type={$yearType}", ['Accept' => 'application/json', 'Accept-Language' => 'en-CA'])
+                ->withQueryParams(['year_type' => $yearType])
         );
         self::assertSame(200, $response->getStatusCode());
         $body = $this->decodeJsonBody($response);
@@ -322,6 +332,47 @@ final class CalendarHandlerPatronGradeTest extends AbstractHandlerTestCase
         self::assertNotContains('haaams_nl_HBavo', $after['days']['2022-10-01']);
         self::assertContains('haaams_nl_HBavo', $after['days']['2022-10-03']);
         self::assertCount(0, self::messagesWith($after['messages'], 'patronage does not lower'));
+    }
+
+    /**
+     * The liturgical year 2024 of Rome is built from the civil years 2023 and 2024. In 2023 Rome's grade row for St John
+     * Paul II applies, but 22 October 2023 is a Sunday and his memorial is not kept: the message saying so is about a day
+     * outside the part of 2023 that the liturgical year gives (from Advent), so it is cropped with that day.
+     */
+    public function testAGradeRowMessageIsCroppedWithItsDay(): void
+    {
+        $calendar = $this->calendar('diocese/romamo_it', 2024, 'LITURGICAL');
+        self::assertCount(0, self::messagesWith($calendar['messages'], 'StJohnPaulII'), implode("\n", $calendar['messages']));
+        self::assertCount(0, self::messagesWith($calendar['messages'], 'John Paul II', '2023'), implode("\n", $calendar['messages']));
+    }
+
+    /**
+     * The Ambrosian catalog of a diocese reads a translation only for the rows that use it: Bergamo's grade row, with
+     * none, still raises Sts Protase and Gervase to an obligatory memorial.
+     */
+    public function testTheAmbrosianEventCatalogNeedsNoNameForAGradeRow(): void
+    {
+        // As the error middleware does over HTTP, where the warning of a missing name is a 500
+        set_error_handler(static function (int $severity, string $message, string $file, int $line): never {
+            throw new \ErrorException($message, 0, $severity, $file, $line);
+        });
+        try {
+            $response = ( new EventsHandler(['diocese', 'bergam_it'], Rite::AMBROSIAN) )->handle(
+                $this->requestFor('GET', '/events/ambrosian/diocese/bergam_it', ['Accept-Language' => 'it'])
+            );
+        } finally {
+            restore_error_handler();
+        }
+        self::assertSame(200, $response->getStatusCode());
+        $body = $this->decodeJsonBody($response);
+        self::assertIsArray($body['litcal_events'] ?? null);
+        $grades = [];
+        foreach ($body['litcal_events'] as $event) {
+            self::assertIsArray($event);
+            self::assertIsString($event['event_key']);
+            $grades[$event['event_key']] = $event['grade'] ?? null;
+        }
+        self::assertSame(LitGrade::MEMORIAL->value, $grades['StsProtaseGervase'] ?? null);
     }
 
     public function testTheEventCatalogOfADioceseAppliesItsGradeRowsAndNeverLowersAPatron(): void
