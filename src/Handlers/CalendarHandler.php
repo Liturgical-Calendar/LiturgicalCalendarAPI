@@ -299,6 +299,16 @@ final class CalendarHandler extends AbstractHandler
     private array $supersededDecreeEvents = [];
 
     /**
+     * The memorials that settling a day removed because a Feast or higher was on it, by the key of that celebration,
+     * each with the messages that reported it ({@see self::settleTouchedDays()}): a diocese that lowers the celebration
+     * below a Feast gives them back ({@see self::restoreSettledAwayMemorials()}). Reset with the calendar of each civil
+     * year.
+     *
+     * @var array<string,list<array{key:string,event:LiturgicalEvent,messages:list<string>}>>
+     */
+    private array $settledAwayMemorials = [];
+
+    /**
      * The messages that say a Sunday or a weekday is superseded or replaced, by the key of that Sunday or weekday: if it
      * is kept after all, because a row left out the celebration that superseded it (#1199), they are withdrawn.
      *
@@ -6294,7 +6304,15 @@ final class CalendarHandler extends AbstractHandler
                     throw new ServiceUnavailableException('The celebrations of ' . $date->format('Y-m-d') . ' changed while their day was being settled.');
                 }
 
+                $reported = count($this->Messages);
                 $this->reportSettledAction($action->outcome, $action->eventKey, $litEvent, $byEvent, $action->byEventKey, $date);
+                if (SettleOutcome::MEMORIAL_SUPPRESSED === $action->outcome) {
+                    $this->settledAwayMemorials[$action->byEventKey][] = [
+                        'key'      => $action->eventKey,
+                        'event'    => $litEvent,
+                        'messages' => array_values(array_slice($this->Messages, $reported))
+                    ];
+                }
 
                 $this->Cal->removeLiturgicalEvent($action->eventKey);
             }
@@ -7317,6 +7335,53 @@ final class CalendarHandler extends AbstractHandler
         $this->properKeys[$key] = true;
         $this->touchDay($existing->date);
         $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($key);
+        if ($row->grade->value < LitGrade::FEAST->value) {
+            $this->restoreSettledAwayMemorials($key);
+        }
+    }
+
+    /**
+     * Gives back the memorials that settling a day removed because of a celebration a diocese has now lowered below a
+     * Feast, and withdraws the messages that reported their suppression, so that the day is as it would be had the
+     * celebration had the lower grade from the start. The diocese's own settling of the day then decides about them.
+     *
+     * @param string $byEventKey The key of the lowered celebration.
+     */
+    private function restoreSettledAwayMemorials(string $byEventKey): void
+    {
+        foreach ($this->settledAwayMemorials[$byEventKey] ?? [] as $settled) {
+            if (null !== $this->Cal->getLiturgicalEvent($settled['key'])) {
+                continue;
+            }
+            $this->Cal->addLiturgicalEvent($settled['key'], $settled['event']);
+            $this->withdrawMessages($settled['messages']);
+        }
+        unset($this->settledAwayMemorials[$byEventKey]);
+    }
+
+    /**
+     * Removes messages from the calendar's messages, once each, keeping the messages about one day
+     * ({@see self::$datedMessages}) in step with the indexes of the others.
+     *
+     * @param list<string> $withdrawn The messages to remove.
+     */
+    private function withdrawMessages(array $withdrawn): void
+    {
+        $messages = [];
+        $dated    = [];
+        foreach (array_values($this->Messages) as $index => $message) {
+            $found = array_search($message, $withdrawn, true);
+            if (false !== $found) {
+                unset($withdrawn[$found]);
+                continue;
+            }
+            if (isset($this->datedMessages[$index])) {
+                $dated[count($messages)] = $this->datedMessages[$index];
+            }
+            $messages[] = $message;
+        }
+        $this->Messages      = $messages;
+        $this->datedMessages = $dated;
     }
 
     /**
@@ -8871,6 +8936,7 @@ final class CalendarHandler extends AbstractHandler
             $this->Messages               = [];
             $this->datedMessages          = [];
             $this->supersededDecreeEvents = [];
+            $this->settledAwayMemorials   = [];
 
             // Calculate the calendar for the previous year
             $this->CalendarParams->Year--;
