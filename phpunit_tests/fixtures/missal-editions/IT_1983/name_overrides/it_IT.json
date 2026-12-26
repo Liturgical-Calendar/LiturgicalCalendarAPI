@@ -1,0 +1,7 @@
+{
+    "StA": "Nome 1983",
+    "StB": {
+        "name": "Beato B",
+        "until": "1984-05-06"
+    }
+}

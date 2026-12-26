@@ -26,6 +26,10 @@ enum LitSchema: string
      * day's readings, their URL patterns and published range, and the page leftovers.
      */
     case LECTIONARY_SOURCES = '/LectionarySources.json';
+    /** The names a previous national Missal edition prints differently from the current wording (#1262). */
+    case MISSAL_NAME_OVERRIDES = '/MissalNameOverrides.json';
+    /** The curator notes of a national Missal edition (#1270). */
+    case MISSAL_NOTES = '/MissalNotes.json';
     /**
      * `/lectionary` responses — the section index and a single event's readings (#942).
      *
@@ -120,6 +124,8 @@ enum LitSchema: string
             LitSchema::LECTIONARY        => $ERRMSG . 'Lectionary data not created / updated',
             LitSchema::LECTIONARY_OVERRIDES => $ERRMSG . 'Lectionary overrides data not created / updated',
             LitSchema::LECTIONARY_SOURCES => $ERRMSG . 'Lectionary sources data not created / updated',
+            LitSchema::MISSAL_NAME_OVERRIDES => $ERRMSG . 'Missal name overrides data not created / updated',
+            LitSchema::MISSAL_NOTES => $ERRMSG . 'Missal notes data not created / updated',
             LitSchema::METADATA => $ERRMSG . 'LitCalMetadata not valid',
             LitSchema::LITCAL   => $ERRMSG . 'LitCal not valid',
             LitSchema::EVENTS   => $ERRMSG . 'Events path data not valid',
@@ -163,6 +169,8 @@ enum LitSchema: string
             LitSchema::SUPPORTED_LOCALES,
             LitSchema::LECTIONARY_SOURCES,
             LitSchema::LECTIONARY_OVERRIDES,
+            LitSchema::MISSAL_NAME_OVERRIDES,
+            LitSchema::MISSAL_NOTES,
             LitSchema::LECTIONARY        => SchemaRole::SOURCE,
             LitSchema::LITCAL,
             LitSchema::METADATA,
@@ -201,6 +209,8 @@ enum LitSchema: string
             LitSchema::LECTIONARY->path()        => LitSchema::LECTIONARY,
             LitSchema::LECTIONARY_OVERRIDES->path() => LitSchema::LECTIONARY_OVERRIDES,
             LitSchema::LECTIONARY_SOURCES->path() => LitSchema::LECTIONARY_SOURCES,
+            LitSchema::MISSAL_NAME_OVERRIDES->path() => LitSchema::MISSAL_NAME_OVERRIDES,
+            LitSchema::MISSAL_NOTES->path() => LitSchema::MISSAL_NOTES,
             LitSchema::METADATA->path()          => LitSchema::METADATA,
             LitSchema::LITCAL->path()            => LitSchema::LITCAL,
             LitSchema::EVENTS->path()            => LitSchema::EVENTS,

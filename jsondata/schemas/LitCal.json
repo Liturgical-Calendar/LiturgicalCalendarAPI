@@ -623,6 +623,15 @@
                     "type": "boolean",
                     "description": "True if the event is aliturgical (no Mass celebrated), e.g. the aliturgical Fridays of Ambrosian Lent."
                 },
+                "notes": {
+                    "type": "array",
+                    "title": "Curator notes",
+                    "description": "Where this event's name departs from the national Missal edition in use on its date, what the API follows instead (#1270), in the edition's language. Present only when there is a note.",
+                    "minItems": 1,
+                    "items": {
+                        "$ref": "#/definitions/EventNote"
+                    }
+                },
                 "only_where_applicable": {
                     "const": true,
                     "title": "Only where applicable",
@@ -848,6 +857,15 @@
                 "is_aliturgical": {
                     "type": "boolean",
                     "description": "True if the event is aliturgical (no Mass celebrated), e.g. the aliturgical Fridays of Ambrosian Lent."
+                },
+                "notes": {
+                    "type": "array",
+                    "title": "Curator notes",
+                    "description": "Where this event's name departs from the national Missal edition in use on its date, what the API follows instead (#1270), in the edition's language. Present only when there is a note.",
+                    "minItems": 1,
+                    "items": {
+                        "$ref": "#/definitions/EventNote"
+                    }
                 },
                 "only_where_applicable": {
                     "const": true,
@@ -1259,6 +1277,53 @@
                 "rite",
                 "diocesan_calendar"
             ]
+        },
+        "EventNote": {
+            "type": "object",
+            "title": "Event Note",
+            "description": "A curator note on a liturgical event (#1270).",
+            "additionalProperties": false,
+            "required": [
+                "kind",
+                "text",
+                "source",
+                "missal"
+            ],
+            "properties": {
+                "kind": {
+                    "type": "string",
+                    "enum": [
+                        "name_differs_from_missal"
+                    ],
+                    "description": "what the note explains: `name_differs_from_missal`, the name departs from the Missal edition as printed"
+                },
+                "text": {
+                    "type": "string",
+                    "description": "the note, in the language of the Missal edition"
+                },
+                "source": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "label"
+                    ],
+                    "description": "what the API follows instead",
+                    "properties": {
+                        "label": {
+                            "type": "string",
+                            "description": "a citation of the source"
+                        },
+                        "register_id": {
+                            "type": "string",
+                            "description": "the id of the source's entry in the API's register of Notitiae decrees"
+                        }
+                    }
+                },
+                "missal": {
+                    "type": "string",
+                    "description": "the Missal edition the note concerns, a RomanMissal id"
+                }
+            }
         }
     }
 }

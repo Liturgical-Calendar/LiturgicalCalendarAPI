@@ -132,6 +132,8 @@
                       offered beside the celebration of the day (a civic holiday's Mass).
                     -->
                     <xs:element name="OnlyWhereApplicable" minOccurs="0" type="xs:boolean" />
+                    <!-- Curator notes (#1270), serialized only when the event has one. -->
+                    <xs:element name="Notes" minOccurs="0" type="cl:NotesType" />
                     <xs:element name="PsalterWeek" minOccurs="0">
                       <xs:simpleType>
                         <xs:restriction base="xs:byte">
@@ -467,6 +469,33 @@
         </xs:simpleType>
       </xs:element>
     </xs:sequence>
+    <xs:attribute name="idx" type="xs:integer" use="required" />
+  </xs:complexType>
+  <xs:complexType name="NotesType">
+    <xs:sequence>
+      <xs:element name="Note" type="cl:NoteType" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="NoteType">
+    <xs:all>
+      <xs:element name="Kind">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="name_differs_from_missal" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="Text" type="xs:string" />
+      <xs:element name="Source">
+        <xs:complexType>
+          <xs:all>
+            <xs:element name="Label" type="xs:string" />
+            <xs:element name="RegisterId" type="xs:string" minOccurs="0" />
+          </xs:all>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="Missal" type="xs:string" />
+    </xs:all>
     <xs:attribute name="idx" type="xs:integer" use="required" />
   </xs:complexType>
   <xs:complexType name="KeyType">
