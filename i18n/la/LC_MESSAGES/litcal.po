@@ -9,9 +9,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-26 00:53+0000\n"
-"PO-Revision-Date: 2026-12-23 00:50+0000\n"
+"PO-Revision-Date: 2026-12-26 02:58+0000\n"
 "Last-Translator: \"John R. D'Orazio\" <priest@johnromanodorazio.com>\n"
 "Language-Team: Latin <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/la/>\n"
@@ -120,7 +120,7 @@ msgstr "pro pluribus pastoribus"
 #. translators: after "From the Common of Pastors: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
 #: src/Enum/LitCommon.php:154
 msgid "For Founders of a Church"
-msgstr "pro fundatoribus ecclesiarum"
+msgstr "pro fundatoribus Ecclesiarum"
 
 #. translators: after "From the Common of Pastors: ", as the Roman Missal in your language prints it (the Latin and Italian Missals lowercase it: "pro uno martyre", "per un martire")
 #: src/Enum/LitCommon.php:156
@@ -421,7 +421,7 @@ msgstr "Pro familia"
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:174
 msgid "For Religious"
-msgstr "Pro religiosis"
+msgstr "pro religiosis"
 
 #. translators: context = Masses and Prayers for Various Needs and Occasions
 #: src/Enum/LitMassVariousNeeds.php:176
@@ -987,7 +987,7 @@ msgstr ""
 #. translators: You can ignore this translation if the Feast has not been inserted by the Episcopal Conference
 #: src/Handlers/CalendarHandler.php:2826
 msgid "Our Lord Jesus Christ, The Eternal High Priest"
-msgstr "Domini Nostri Iesu Christi Summi et Æterni Sacerdotis"
+msgstr "Domini nostri Iesu Christi summi et æterni Sacerdotis"
 
 #. translators: 1: National Calendar, 2: Requested calendar year, 3: source of the rule
 #: src/Handlers/CalendarHandler.php:2838
