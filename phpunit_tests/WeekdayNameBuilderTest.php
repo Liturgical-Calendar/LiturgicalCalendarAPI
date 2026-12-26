@@ -68,6 +68,8 @@ final class WeekdayNameBuilderTest extends TestCase
         self::assertSame('prima', ( new WeekdayNameBuilder('it_IT') )->ordinal(1));
         self::assertSame('première', ( new WeekdayNameBuilder('fr_FR') )->ordinal(1));
         self::assertSame('primo', ( new WeekdayNameBuilder('it_IT') )->ordinal(1, false));
+        // Spanish has no plain %spellout-ordinal rule: it takes the feminine one, never the cardinal "dos"
+        self::assertSame('segunda', ( new WeekdayNameBuilder('es_ES') )->ordinal(2));
     }
 
     public function testCapitalizesAnAccentedFirstLetter(): void

@@ -61,7 +61,6 @@ final class WeekdayNameBuilder
         'dz', //Dzongha
         'en', //English
         'ee', //Ewe
-        'es', //Esperanto
         'fi', //Finnish : also supports a myriad of other forms, too complicated to handle!
         'fil', //Filipino
         'gl', //Gallegan

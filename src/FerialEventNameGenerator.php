@@ -131,12 +131,12 @@ class FerialEventNameGenerator
             return $this->generateChristmasWeekdayJanName((int) $matches[1]);
         }
 
-        if (preg_match('/^DayAfterEpiphany(\w+)$/', $eventKey, $matches)) {
-            return $this->generateDayAfterEpiphanyName($matches[1]);
-        }
-
         if (preg_match('/^DayAfterEpiphanyJan(\d+)$/', $eventKey, $matches)) {
             return $this->generateDayAfterEpiphanyJanName((int) $matches[1]);
+        }
+
+        if (preg_match('/^DayAfterEpiphany(\w+)$/', $eventKey, $matches)) {
+            return $this->generateDayAfterEpiphanyName($matches[1]);
         }
 
         if (preg_match('/^(Thursday|Friday|Saturday)AfterAshWednesday$/', $eventKey, $matches)) {
@@ -222,7 +222,12 @@ class FerialEventNameGenerator
         }
 
         /**translators: %s is a day number (2, 3, etc.) - for the weekdays of Christmas Time in January, whose weekday changes from year to year (Italian: "Feria propria del %s gennaio") */
-        return Utilities::ucfirst(sprintf(_('January %s'), $dayOfMonth));
+        $pattern = _('January %s');
+        // @todo Remove once the Italian catalogue carries "Feria propria del %s gennaio" (#1260): until then the name matches /calendar
+        if ($this->primaryLanguage === 'it' && $pattern === '%s Gennaio') {
+            return sprintf('Feria propria del %s gennaio', $dayOfMonth);
+        }
+        return Utilities::ucfirst(sprintf($pattern, $dayOfMonth));
     }
 
     /**
