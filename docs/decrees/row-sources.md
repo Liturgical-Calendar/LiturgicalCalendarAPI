@@ -10,7 +10,7 @@ which does not itemise its celebrations, is listed in the Decree column as a lea
 the Roman calendars folder (the Ambrosian rows say `ambrosian:`), and `until_year` is exclusive.
 
 60 rows: 15 national grade rows, 4 Ambrosian diocesan grade rows, and 10 national, 24 diocesan and 7 wider-region `makePatron` rows. 12 cite a decree.
-29 reasons end "(source not yet traced)".
+28 reasons end "(source not yet traced)".
 
 | File                                                       | Row (event_key)             | Action            | Years      | Reason source                                                      | Decree                                                                                          |
 |------------------------------------------------------------|-----------------------------|-------------------|------------|--------------------------------------------------------------------|-------------------------------------------------------------------------------------------------|
@@ -61,7 +61,7 @@ the Roman calendars folder (the Ambrosian rows say `ambrosian:`), and `until_yea
 | `nations/PL/PL.json`                                       | `StJohnPaulII`              | setProperty grade | since 2014 | register N2011-300-11-L; decrees.json StJohnPaulII_Create          | `N2011-300-11-L` (Prot. 300/11/L, 2011-04-11)                                                   |
 | `nations/US/US.json`                                       | `ImmaculateConception`      | makePatron        | since 1970 | i18n en_US                                                         | none (N1971-2153-71 confirms the US calendar, not itemised)                                     |
 | `nations/US/US.json`                                       | `StsJeanBrebeuf`            | setProperty grade | since 1970 | none found                                                         | none (N1971-2153-71 confirms the US calendar, not itemised)                                     |
-| `nations/ZA/ZA.json`                                       | `Assumption`                | makePatron        | since 1970 | i18n en_ZA; row url                                                | none in the register for Southern Africa                                                        |
+| `nations/ZA/ZA.json`                                       | `Assumption`                | makePatron        | since 1970 | row url (AAS 44, 1952, Suavi quidem)                               | none (papal letter, not in the register)                                                        |
 | `nations/ZA/ZA.json`                                       | `BlBenedictDaswa`           | setProperty grade | since 2017 | none found                                                         | none (N2015-681-15 grants the optional memorial of 2016 only)                                   |
 | `wider_regions/americas/americas.json`                     | `OurLadyOfGuadalupe`        | makePatron        | since 1999 | register N1999-803-99-L; i18n (es, fr, pt, en_CA)                  | `N1999-803-99-L` (Prot. 803/99/L, 1999-03-25)                                                   |
 | `wider_regions/asia/asia.json`                             | `StFrancisXavier`           | makePatron        | since 1970 | row url only (not read)                                            | none in the register for Asia                                                                   |
