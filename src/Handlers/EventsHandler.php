@@ -885,8 +885,10 @@ final class EventsHandler extends AbstractHandler
      * catalog.
      *
      * Rite-scoped mirror of {@see self::processDiocesanCalendarData()} above: same event-object
-     * construction and `[ {diocese_name} ] {name}` naming / `{diocese}_{key}` key-prefixing shape,
-     * but reading the localized names from the Ambrosian diocesan i18n tree
+     * construction, but without the Roman `[ {diocese_name} ] {name}` naming and `{diocese}_{key}`
+     * key-prefixing: an Ambrosian diocese is the whole calendar, so its own celebrations keep their
+     * bare keys and printed names, as `/calendar` gives them (#1313). It reads the localized names
+     * from the Ambrosian diocesan i18n tree
      * ({@see JsonData::AMBROSIAN_DIOCESAN_CALENDAR_I18N_FILE}) instead of the Roman one. Unlike the
      * comune Ambrosian sanctorale/temporale i18n files (named `it.json`/`la.json`), the Ambrosian
      * diocesan i18n files reuse the Roman diocesan-calendar naming convention and are named after
@@ -922,6 +924,9 @@ final class EventsHandler extends AbstractHandler
         /** @var array<string,string> $DiocesanCalendarI18nData */
         $DiocesanCalendarI18nData = Utilities::jsonFileToArray($DiocesanCalendarI18nFile);
 
+        // The keys this diocese's own rows add: a later row for another period replaces an earlier one, as before.
+        $diocesanKeys = [];
+
         foreach ($DiocesanData->litcal as $diocesanLitCalItem) {
             $key = $diocesanLitCalItem->liturgical_event->event_key;
 
@@ -952,9 +957,15 @@ final class EventsHandler extends AbstractHandler
                 throw new \ValueError('diocesan calendar item `' . $key . '`: the `makePatron` action is not supported for Ambrosian rite diocesan calendars');
             }
 
+            // The diocese is the whole Ambrosian calendar, so its own celebrations keep their bare keys and printed
+            // names, as `/calendar` gives them (#1313). `/calendar` skips a row whose key is already in the
+            // calendar, with a message: skip it here too, rather than replace the comune event.
+            if (false === isset($diocesanKeys[$key]) && null !== self::catalogEvent($key)) {
+                continue;
+            }
+            $diocesanKeys[$key] = true;
             // Only a row that adds or names a celebration reads its name: a grade or common row needs none (#1256)
-            $diocesanLitCalItem->setName('[ ' . $DiocesanData->metadata->diocese_name . ' ] ' . $DiocesanCalendarI18nData[$key]);
-            $diocesanLitCalItem->liturgical_event->setKey($this->EventsParams->DiocesanCalendar . '_' . $key);
+            $diocesanLitCalItem->setName($DiocesanCalendarI18nData[$key]);
             self::addCreatedDiocesanEvent($diocesanLitCalItem);
         }
     }
