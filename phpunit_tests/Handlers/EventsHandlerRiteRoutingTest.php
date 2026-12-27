@@ -136,8 +136,7 @@ final class EventsHandlerRiteRoutingTest extends AbstractHandlerTestCase
     public function testAmbrosianDiocesanCatalogContainsDiocesanEventsAndComune(): void
     {
         // Task 12: /events/ambrosian/diocese/{diocese_id} must merge the diocese's own
-        // sanctorale (event_key prefixed with the diocese id, per
-        // EventsHandler::processAmbrosianDiocesanCalendarData()) into the comune
+        // sanctorale (under their bare event_keys, as /calendar gives them, #1313) into the comune
         // Ambrosian catalog (temporale + comune sanctorale) already served by
         // /events/ambrosian.
         $result = $this->handle(['diocese', 'milano_it'], Rite::AMBROSIAN, '/events/ambrosian/diocese/milano_it');
@@ -146,8 +145,8 @@ final class EventsHandlerRiteRoutingTest extends AbstractHandlerTestCase
         $byKey = self::byKey($result['body']['litcal_events']);
 
         // Milan-diocese-only sanctorale events (see jsondata/sourcedata/rite/ambrosian/calendars/dioceses/IT/milano_it).
-        self::assertArrayHasKey('milano_it_SanLuigiGuanella', $byKey);
-        self::assertArrayHasKey('milano_it_BeatoCarloAcutis', $byKey);
+        self::assertArrayHasKey('SanLuigiGuanella', $byKey);
+        self::assertArrayHasKey('BeatoCarloAcutis', $byKey);
 
         // The comune Ambrosian catalog (temporale + comune sanctorale) must still be present.
         self::assertArrayHasKey('DedicationDuomo', $byKey);
@@ -181,8 +180,8 @@ final class EventsHandlerRiteRoutingTest extends AbstractHandlerTestCase
         self::assertArrayNotHasKey('lugano_ch_StsProtaseGervase', $byKey);
         self::assertArrayNotHasKey('lugano_ch_StFrancisOfAssisi', $byKey);
 
-        // A genuine createNew diocesan row is still prefixed, as before.
-        self::assertArrayHasKey('lugano_ch_BeatoManfredoSettala', $byKey);
+        // A genuine createNew diocesan row keeps its bare key, as /calendar gives it (#1313).
+        self::assertArrayHasKey('BeatoManfredoSettala', $byKey);
 
         // The override applied to the comune entry.
         self::assertSame(LitGrade::MEMORIAL->value, $byKey['StsProtaseGervase']['grade']);

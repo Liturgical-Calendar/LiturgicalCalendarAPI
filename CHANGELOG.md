@@ -24,6 +24,9 @@
   `reinstated`, `coinciding`, `grade_changed`, `renamed`, `not_applied`, `settings`, `data_issue`, `info`; `event_keys` names the celebrations the
   message is about. Three log messages about missals and sanctorale files are gone ("Did not find any Missals for region", "Found Missals for
   region" and "Found a sanctorale data file for"), and an Ambrosian liturgical year now drops the dated messages outside it, as a Roman one does
+* **breaking:** `/events/ambrosian/diocese/{diocese_id}` lists the diocese's own celebrations under their bare keys and with their printed
+  names, as `/calendar/ambrosian/diocese/{diocese_id}` gives them (#1313): `SanDanieleComboni`, "S. Daniele Comboni, vescovo", no longer
+  `milano_it_SanDanieleComboni`, "[ Arcidiocesi di Milano ] S. Daniele Comboni, vescovo". Roman dioceses are unchanged
 * **behaviour change:** `GET /health` now has its own per-IP allowance, `HEALTH_RATE_LIMIT` (default 600 requests an hour), independent of
   `UNAUTHENTICATED_RATE_LIMIT`: monitors can no longer use up the anonymous allowance, nor be refused by it. Before, `/health` shared the
   anonymous allowance (10 an hour by default), which also bounded the database and outbox work each `/health` request does. A deployment that
