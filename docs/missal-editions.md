@@ -25,8 +25,10 @@ The names a previous edition prints differently from the current wording (#1262)
 - Only differences are recorded, and only for a previous edition: the current one has no overrides.
 - An object entry stops at `until` (the first day the current name applies), for a change within the edition's period.
   A canonization is not such a change by itself: a celebration enters the calendar by its insertion decree (#1306).
-- They apply to the sanctorale of national and diocesan calendars, on each celebration's own date, so a liturgical year
-  can switch editions in Advent. Decrees and the wider-region, national and diocesan rows are applied afterwards and win.
+- They apply to the sanctorale of national and diocesan calendars, on the date each celebration is kept, so a liturgical
+  year can switch editions in Advent, and a celebration transferred past an `until` or an edition's first day takes the
+  name in force on its new date (#1309). Decrees and the wider-region, national and diocesan rows are applied afterwards
+  and win.
 - Titles that a later step adds are left out: a doctor title conferred by decree (`makeDoctor`, e.g. St Teresa of Jesus)
   and a patron title from the national, wider-region or diocesan rows (e.g. St Catherine of Siena, patroness of Italy).
   A doctor title that the name carries in its own right ("San Girolamo, sacerdote e dottore della Chiesa") is recorded.

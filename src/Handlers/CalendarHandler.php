@@ -221,6 +221,13 @@ final class CalendarHandler extends AbstractHandler
 
     /** The national calendar's Missal editions and their name overrides and notes (#1262, #1270), built on first use. */
     private ?MissalEditionData $missalEditionData = null;
+    /**
+     * The sanctorale names chosen by the usual date, per civil year and event key: the plain name and the one given
+     * (#1309). {@see self::settleMissalEditionNames()} chooses again once the celebration's date is settled.
+     *
+     * @var array<int,array<string,array{plain:string,given:string}>>
+     */
+    private array $missalEditionNames = [];
     /** @var list<WiderRegionLayer> In the nation's declared order; built with the locale in applyCalendarI18nData(). */
     private array $WiderRegionLayers = [];
     private PropriumDeTemporeMap $PropriumDeTempore;
@@ -2129,16 +2136,50 @@ final class CalendarHandler extends AbstractHandler
             if (false === checkdate($event->month, $event->day, $this->CalendarParams->Year)) {
                 continue;
             }
-            $date     = new \DateTimeImmutable(
+            $date = new \DateTimeImmutable(
                 sprintf('%04d-%02d-%02d', $this->CalendarParams->Year, $event->month, $event->day),
                 new \DateTimeZone('UTC')
             );
+            if (false === array_key_exists($event->event_key, $names)) {
+                continue;
+            }
+            $plain    = $names[$event->event_key];
             $override = $editions->overrideName($event->event_key, $date);
             if ($override !== null) {
                 $names[$event->event_key] = $override;
             }
+            $this->missalEditionNames[$this->CalendarParams->Year][$event->event_key] = [
+                'plain' => $plain,
+                'given' => $names[$event->event_key],
+            ];
         }
         return $names;
+    }
+
+    /**
+     * Chooses the edition's name again by the date each sanctorale celebration settled on (#1309): a celebration
+     * transferred across an edition's switch or across a name's cut-off takes the name in force on its new date.
+     * A name a decree or a calendar layer has set since is left alone. Called before the vigils are made, since they
+     * take their celebration's name.
+     */
+    private function settleMissalEditionNames(): void
+    {
+        $editions = $this->missalEditionData();
+        $given    = $this->missalEditionNames[$this->CalendarParams->Year] ?? [];
+        if ($editions === null || $given === []) {
+            return;
+        }
+        foreach ($this->Cal->getLiturgicalEventsCollection() as $event) {
+            $names = $given[$event->event_key] ?? null;
+            if ($names === null || $event->name !== $names['given']) {
+                continue;
+            }
+            $date = new \DateTimeImmutable($event->date->format('Y-m-d'), new \DateTimeZone('UTC'));
+            $name = $editions->overrideName($event->event_key, $date) ?? $names['plain'];
+            if ($name !== $event->name) {
+                $event->name = $name;
+            }
+        }
     }
 
     /**
@@ -8896,6 +8937,9 @@ final class CalendarHandler extends AbstractHandler
             );
         }
         $this->applyDiocesanGroupMembers();
+
+        // the celebrations' dates are settled now, and the vigils, made next, take their names
+        $this->settleMissalEditionNames();
 
         $this->Cal->setSeasonsAndHolyDaysOfObligation($this->holyDaysOfObligationFromAdvent());
 

@@ -104,9 +104,31 @@ final class CalendarMissalEditionNamesTest extends AbstractHandlerTestCase
     }
 
     /**
+     * In 2016 the Annunciation fell in Holy Week and was kept on Monday 4 April (#1309): a cut-off between 25 March and
+     * 4 April must give the celebration the name in force on 4 April.
+     */
+    public function testACutOffBeforeTheTransferredDateGivesTheLaterName(): void
+    {
+        $current = $this->nameOf('/calendar/nation/IT/2016', ['nation', 'IT', '2016'], 'Annunciation');
+        $this->useOverrides(['Annunciation' => ['name' => 'PROVA Annunciazione 1983', 'until' => '2016-03-30']]);
+        // the cache key does not see the shadow tree, so the calendar read above must not be served again
+        self::purgeEngineCache();
+        $events = $this->events('/calendar/nation/IT/2016', ['nation', 'IT', '2016']);
+        self::assertSame('2016-04-04', substr(self::dateOf($events, 'Annunciation', 2016), 0, 10), 'the Annunciation must be transferred');
+        self::assertSame($current, self::nameIn($events, 'Annunciation', 2016));
+    }
+
+    public function testACutOffAfterTheTransferredDateKeepsTheEarlierName(): void
+    {
+        $this->useOverrides(['Annunciation' => ['name' => 'PROVA Annunciazione 1983', 'until' => '2016-04-10']]);
+        $events = $this->events('/calendar/nation/IT/2016', ['nation', 'IT', '2016']);
+        self::assertSame('PROVA Annunciazione 1983', self::nameIn($events, 'Annunciation', 2016));
+    }
+
+    /**
      * Points the API at a copy of its tree, made of symbolic links, whose IT_1983 name overrides are the given ones.
      *
-     * @param array<string,string> $overrides
+     * @param array<string,string|array{name:string,until:string}> $overrides
      */
     private function useOverrides(array $overrides): void
     {
@@ -191,6 +213,19 @@ final class CalendarMissalEditionNamesTest extends AbstractHandlerTestCase
             if ($event['event_key'] === $eventKey && is_string($event['date']) && str_starts_with($event['date'], (string) $year)) {
                 self::assertIsString($event['name']);
                 return $event['name'];
+            }
+        }
+        self::fail("No {$eventKey} in {$year}");
+    }
+
+    /**
+     * @param list<array<string,mixed>> $events
+     */
+    private static function dateOf(array $events, string $eventKey, int $year): string
+    {
+        foreach ($events as $event) {
+            if ($event['event_key'] === $eventKey && is_string($event['date']) && str_starts_with($event['date'], (string) $year)) {
+                return $event['date'];
             }
         }
         self::fail("No {$eventKey} in {$year}");
