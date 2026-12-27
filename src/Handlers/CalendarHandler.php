@@ -5782,7 +5782,7 @@ final class CalendarHandler extends AbstractHandler
                         throw new ServiceUnavailableException('eh daje. Hemo provato a recuperare l\'evento dal calendario, e non c\'era. Hemo provato a recuperarlo dagli eventi soppressi, e non c\'era. Ma \'ndo è andato a fini\'?');
                     }
                     $decree = $litEventItemMetadata->missal === null ? $litEventItemMetadata->decree : null;
-                    $this->message(MessageKind::MOVED, date: $litEventNewDate, eventKeys: [$liturgicalEvent->event_key], text: sprintf(
+                    $this->message(MessageKind::MOVED, date: $litEventNewDate, eventKeys: $litEventItemMetadata->eventKeys($liturgicalEvent->event_key), text: sprintf(
                         null === $decree
                             /**translators:
                              * 1. Liturgical grade
@@ -5816,7 +5816,7 @@ final class CalendarHandler extends AbstractHandler
                     ));
                     $this->moveLiturgicalEventDate($liturgicalEvent->event_key, $litEventNewDate, $litEventItemMetadata);
                 } else {
-                    $this->message(MessageKind::NOT_APPLIED, date: $litEventNewDate, eventKeys: [$liturgicalEvent->event_key], text: sprintf(
+                    $this->message(MessageKind::NOT_APPLIED, date: $litEventNewDate, eventKeys: $litEventItemMetadata->eventKeys($liturgicalEvent->event_key), text: sprintf(
                         /**translators:
                          * 1. Name of the liturgical event
                          * 2. New date of the liturgical event
@@ -5847,7 +5847,7 @@ final class CalendarHandler extends AbstractHandler
         } else {
             if (null !== $existingLitEvent) {
                 $decree = $litEventItemMetadata->missal === null ? $litEventItemMetadata->decree : null;
-                $this->message(MessageKind::NOT_APPLIED, date: $litEventNewDate, eventKeys: [$liturgicalEvent->event_key], text: sprintf(
+                $this->message(MessageKind::NOT_APPLIED, date: $litEventNewDate, eventKeys: $litEventItemMetadata->eventKeys($liturgicalEvent->event_key), text: sprintf(
                     null === $decree
                         /**translators:
                          * 1. event_key of the liturgical event
@@ -6441,7 +6441,7 @@ final class CalendarHandler extends AbstractHandler
 
             //If the liturgical event has been successfully recreated, let's make a note about that
             if ($litEvent !== null) {
-                $this->message(MessageKind::MOVED, date: $newDate, eventKeys: [$event_key], text: sprintf(
+                $this->message(MessageKind::MOVED, date: $newDate, eventKeys: $metadata->eventKeys($event_key), text: sprintf(
                     $metadata->missal !== null
                         ? /**translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. New liturgical event name, 4: Requested calendar year, 5. Old date, 6. New date, 7. Roman Missal edition */
                           _('The %1$s \'%2$s\' is transferred from %5$s to %6$s as per the %7$s, to make room for \'%3$s\': applicable to the year %4$d.')
@@ -6462,7 +6462,7 @@ final class CalendarHandler extends AbstractHandler
                 $oldDateStr                = $this->localeDateFormatter->formatLocalizedDate($litEvent->date);
                 $coincidingLiturgicalEvent = $this->Cal->determineSundaySolemnityOrFeast($newDate, $event_key);
                 //If the new date is already covered by a Solemnity, Feast or Memorial, then we can't move the celebration, so we simply suppress it
-                $this->message(MessageKind::SUPPRESSED, date: $newDate, eventKeys: [$event_key, $coincidingLiturgicalEvent->event->event_key], text: sprintf(
+                $this->message(MessageKind::SUPPRESSED, date: $newDate, eventKeys: $metadata->eventKeys($event_key, $coincidingLiturgicalEvent->event->event_key), text: sprintf(
                     $metadata->missal !== null
                         ? /**translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. Old date, 4. New date, 5. Roman Missal edition, 6. New liturgical event name, 7. Superseding liturgical event grade, 8. Superseding liturgical event name, 9: Requested calendar year */
                           _('The %1$s \'%2$s\' would have been transferred from %3$s to %4$s as per the %5$s, to make room for \'%6$s\', however it is suppressed by the %7$s \'%8$s\' in the year %9$d.')

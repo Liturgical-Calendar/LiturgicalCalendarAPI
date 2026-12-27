@@ -125,6 +125,7 @@
                 "action": "moveEvent",
                 "since_year": 1970,
                 "reason": "Our Lady, Mother of Africa",
+                "makes_room_for": "OurLadyMotherOfAfrica",
                 "decree": {
                     "authority": "bishops_conference",
                     "url": "https://github.com/jddcef/LiturgicalCalendarAPI/blob/f92bcd03f129345f98ca248907d24f47bb022f7e/p029-proper-calendar-jan-aug.png"

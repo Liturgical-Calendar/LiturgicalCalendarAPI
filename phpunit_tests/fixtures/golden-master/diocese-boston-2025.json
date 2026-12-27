@@ -19953,7 +19953,8 @@
             "kind": "moved",
             "date": "2025-01-23T00:00:00+00:00",
             "event_keys": [
-                "StVincentDeacon"
+                "StVincentDeacon",
+                "PrayerUnborn"
             ]
         },
         {
@@ -19961,7 +19962,8 @@
             "kind": "moved",
             "date": "2025-10-20T00:00:00+00:00",
             "event_keys": [
-                "StPaulCross"
+                "StPaulCross",
+                "StsJeanBrebeuf"
             ]
         },
         {
@@ -19984,7 +19986,8 @@
             "kind": "moved",
             "date": "2025-07-18T00:00:00+00:00",
             "event_keys": [
-                "StCamillusDeLellis"
+                "StCamillusDeLellis",
+                "KateriTekakwitha"
             ]
         },
         {
@@ -19992,7 +19995,8 @@
             "kind": "moved",
             "date": "2025-07-05T00:00:00+00:00",
             "event_keys": [
-                "StElizabethPortugal"
+                "StElizabethPortugal",
+                "IndependenceDay"
             ]
         },
         {
