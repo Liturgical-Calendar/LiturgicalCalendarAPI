@@ -924,6 +924,9 @@ final class EventsHandler extends AbstractHandler
         /** @var array<string,string> $DiocesanCalendarI18nData */
         $DiocesanCalendarI18nData = Utilities::jsonFileToArray($DiocesanCalendarI18nFile);
 
+        // The keys this diocese's own rows add: a later row for another period replaces an earlier one, as before.
+        $diocesanKeys = [];
+
         foreach ($DiocesanData->litcal as $diocesanLitCalItem) {
             $key = $diocesanLitCalItem->liturgical_event->event_key;
 
@@ -957,9 +960,10 @@ final class EventsHandler extends AbstractHandler
             // The diocese is the whole Ambrosian calendar, so its own celebrations keep their bare keys and printed
             // names, as `/calendar` gives them (#1313). `/calendar` skips a row whose key is already in the
             // calendar, with a message: skip it here too, rather than replace the comune event.
-            if (null !== self::catalogEvent($key)) {
+            if (false === isset($diocesanKeys[$key]) && null !== self::catalogEvent($key)) {
                 continue;
             }
+            $diocesanKeys[$key] = true;
             // Only a row that adds or names a celebration reads its name: a grade or common row needs none (#1256)
             $diocesanLitCalItem->setName($DiocesanCalendarI18nData[$key]);
             self::addCreatedDiocesanEvent($diocesanLitCalItem);

@@ -22,6 +22,8 @@ final class AmbrosianDiocesanEventKeyCollisionTest extends AbstractHandlerTestCa
 
     private const string DIOCESE_FOLDER = 'jsondata/sourcedata/rite/ambrosian/calendars/dioceses/CH/lugano_ch/';
 
+    private const string NOVARA_FOLDER = 'jsondata/sourcedata/rite/ambrosian/calendars/dioceses/IT/novara_it/';
+
     private static string $realRoot    = '';
     private static string $fixtureRoot = '';
 
@@ -48,6 +50,27 @@ final class AmbrosianDiocesanEventKeyCollisionTest extends AbstractHandlerTestCa
             $i18n['DedicationDuomo'] = $i18n['BeatoManfredoSettala'];
             file_put_contents($i18nFile, json_encode($i18n, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
         }
+
+        // Novara declares its own San Arialdo twice, for two periods: until 2024 on 26 June, from 2024 on 27 June.
+        $files = glob(Router::$apiFilePath . self::NOVARA_FOLDER . '*.json');
+        if (!is_array($files) || count($files) !== 1) {
+            throw new \RuntimeException('expected one source file for novara_it');
+        }
+        $data = json_decode((string) file_get_contents($files[0]), true, 512, JSON_THROW_ON_ERROR);
+        if (!is_array($data) || !is_array($data['litcal'])) {
+            throw new \RuntimeException('unreadable novara_it source file');
+        }
+        foreach ($data['litcal'] as $row) {
+            if (is_array($row) && is_array($row['liturgical_event']) && ( $row['liturgical_event']['event_key'] ?? null ) === 'SanArialdo') {
+                $earlier                            = $row;
+                $earlier['liturgical_event']['day'] = 26;
+                $earlier['metadata']['since_year']  = 1976;
+                $earlier['metadata']['until_year']  = 2024;
+                array_unshift($data['litcal'], $earlier);
+                break;
+            }
+        }
+        file_put_contents($files[0], json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
     }
 
     public static function tearDownAfterClass(): void
@@ -98,5 +121,17 @@ final class AmbrosianDiocesanEventKeyCollisionTest extends AbstractHandlerTestCa
         self::assertSame($comune['DedicationDuomo']['grade'], $diocese['DedicationDuomo']['grade']);
         self::assertSame($comune['DedicationDuomo']['month'] ?? null, $diocese['DedicationDuomo']['month'] ?? null);
         self::assertSame($comune['DedicationDuomo']['day'] ?? null, $diocese['DedicationDuomo']['day'] ?? null);
+    }
+
+    /**
+     * A diocese may declare one celebration in two rows for two periods: the skip is for comune keys only, so the
+     * later row still replaces the earlier, as before.
+     */
+    public function testARepeatedDiocesanKeyKeepsTheLastRow(): void
+    {
+        $diocese = $this->eventsByKey(['diocese', 'novara_it'], '/events/ambrosian/diocese/novara_it');
+
+        self::assertArrayHasKey('SanArialdo', $diocese);
+        self::assertSame(27, $diocese['SanArialdo']['day'] ?? null);
     }
 }
