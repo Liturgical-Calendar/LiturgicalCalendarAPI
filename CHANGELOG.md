@@ -14,7 +14,7 @@
   the 2008 reprint from 1 November 2008, the US 2011 edition from 27 November 2011, the Italian 1983 edition from
   27 November 1983 until 22 June 2000, and the Italian 2020 edition from 4 April 2021. Other editions still start on 1 January.
   St Jane Frances de Chantal moves to 12 August from 2000, and in the United States St Elizabeth of Portugal moves to
-  5 July from 2012, the first year Independence Day is in force on 4 July. The messages about celebrations an edition
+  5 July from 2012, the first full year of the 2011 edition, which moves her. The messages about celebrations an edition
   added or that are superseded give that day ("since June 22, 2000") instead of a year, and `/missals` gives `in_force_from` and, for an edition no longer in force,
   `in_force_until` (`Y-m-d`) for the Roman editions
 * Italian national and diocesan calendars dated before Easter 2021 (4 April, when the 2020 Italian Missal became obligatory) give the saints the names of the

@@ -500,6 +500,36 @@ final class MissalsHandlerWriteTest extends AbstractHandlerTestCase
         self::assertSame(['month', 'day', 'event_key', 'since_year', 'grade'], array_slice(array_keys($rows['StAndrewDungLac']), 0, 5));
     }
 
+    /** A write may set a row's own years, which the payload schema admits (#1331). */
+    public function testAWriteMaySetTheRowsOwnYears(): void
+    {
+        $this->write('PATCH', RomanMissal::USA_EDITION_1985, 'OurLadyOfGuadalupe', ['until_year' => 2000]);
+        self::assertSame(200, $this->lastResponse?->getStatusCode());
+        $rows = array_column($this->structureRows(RomanMissal::USA_EDITION_1985), null, 'event_key');
+        self::assertSame(2000, $rows['OurLadyOfGuadalupe']['until_year'] ?? null);
+
+        $this->write('PATCH', RomanMissal::USA_EDITION_1985, 'MarieDurocher', ['since_year' => 1986]);
+        self::assertSame(200, $this->lastResponse?->getStatusCode());
+        $rows = array_column($this->structureRows(RomanMissal::USA_EDITION_1985), null, 'event_key');
+        self::assertSame(1986, $rows['MarieDurocher']['since_year'] ?? null);
+    }
+
+    /** Only a national Missal's rows have years of their own: the general calendar never reads them. */
+    public function testAGeneralRomanRowRefusesYearsOfItsOwn(): void
+    {
+        $before = self::sourceTreeFingerprint();
+        $key    = (string) $this->structureRows(RomanMissal::EDITIO_TYPICA_1970)[0]['event_key'];
+
+        try {
+            $this->write('PATCH', RomanMissal::EDITIO_TYPICA_1970, $key, ['until_year' => 2001]);
+            self::fail('A General Roman row must not take an until_year the calendar would ignore');
+        } catch (ValidationException $e) {
+            self::assertStringContainsString('until_year', $e->getMessage());
+        }
+
+        self::assertSame($before, self::sourceTreeFingerprint(), 'A refused write must leave the tree untouched');
+    }
+
     /** A PATCH that cannot find its target must not become a create under a nearly-right key. */
     public function testPatchOfAnUnknownKeyIsNotFoundRatherThanACreate(): void
     {

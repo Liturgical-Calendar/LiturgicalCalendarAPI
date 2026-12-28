@@ -880,6 +880,19 @@ final class MissalsHandler extends AbstractHandler
             ));
         }
 
+        // Only a national Missal's rows have years of their own: the General Roman Calendar and the
+        // Ambrosian calendar never read them, so a year there would be ignored in silence (#1331).
+        if (in_array($expectedCalendar, ['GENERAL ROMAN', 'AMBROSIAN'], true)) {
+            $years = array_values(array_filter(['since_year', 'until_year'], static fn (string $p): bool => property_exists($merged, $p)));
+            if ($years !== []) {
+                throw new ValidationException(sprintf(
+                    'Only the rows of a national Missal may give %s: the `%s` calendar never reads them, so the row would be kept in every year anyway.',
+                    implode(' or ', $years),
+                    $expectedCalendar
+                ));
+            }
+        }
+
         // Canonical property order, matching every row already in the corpus; a row's own years after its key (#1306, #1331).
         $row = new \stdClass();
         foreach (['month', 'day', 'event_key', 'since_year', 'until_year', 'grade', 'grade_display', 'common', 'calendar', 'color', 'is_dominical', 'is_bvm', 'color_ad_libitum'] as $property) {

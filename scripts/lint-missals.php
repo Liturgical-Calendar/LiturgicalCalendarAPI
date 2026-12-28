@@ -188,6 +188,16 @@ foreach (Rite::cases() as $rite) {
             }
             $declaredKeys[] = $row['event_key'];
 
+            // Only a national Missal's rows have years of their own: the General Roman and Ambrosian
+            // calendars never read them, so a year there would be ignored in silence (#1331).
+            if (in_array($row['calendar'] ?? null, ['GENERAL ROMAN', 'AMBROSIAN'], true)) {
+                foreach (['since_year', 'until_year'] as $yearProperty) {
+                    if (array_key_exists($yearProperty, $row)) {
+                        $failures[] = $relative($structureFile) . ": `{$row['event_key']}` gives {$yearProperty}, which only a national Missal's rows may give";
+                    }
+                }
+            }
+
             if (str_starts_with($entry, SANCTORALE_PREFIX)) {
                 ++$sanctoraleRowCount;
                 $sanctoraleRows[$row['event_key']][] = [

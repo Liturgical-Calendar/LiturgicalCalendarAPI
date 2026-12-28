@@ -54,12 +54,12 @@
                 "since_year": {
                     "type": "integer",
                     "minimum": 1970,
-                    "description": "The first year the celebration is kept, for a row that a later printing of a national Missal added: the year of the decree that inserted it into the calendar. Optional; without it the row is kept in every year the Missal is."
+                    "description": "The first year the celebration is kept, for a row that a later printing of a national Missal added: the year of the decree that inserted it into the calendar. Optional; without it the row is kept in every year the Missal is. Only the rows of a national Missal may give it: the General Roman and Ambrosian calendars never read it."
                 },
                 "until_year": {
                     "type": "integer",
                     "minimum": 1971,
-                    "description": "The first year the celebration is no longer kept (exclusive, as until_year is in every layer), for a row that another layer replaces: Our Lady of Guadalupe in the US 1985 Sacramentary, a Feast of the Americas region from 1999. Optional; without it the row is kept in every year the Missal is."
+                    "description": "The first year the celebration is no longer kept (exclusive, as until_year is in every layer), for a row that another layer replaces: Our Lady of Guadalupe in the US 1985 Sacramentary, a Feast of the Americas region from 1999. Optional; without it the row is kept in every year the Missal is. Only the rows of a national Missal may give it: the General Roman and Ambrosian calendars never read it."
                 }
             },
             "required": [
