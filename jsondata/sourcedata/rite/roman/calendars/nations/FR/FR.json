@@ -145,7 +145,8 @@
                 "action": "moveEvent",
                 "since_year": 2022,
                 "missal": "FR_2021",
-                "reason": "make way for Saint Louis, an obligatory memorial on August 25"
+                "reason": "Saint Louis",
+                "makes_room_for": "StLouis"
             }
         },
         {

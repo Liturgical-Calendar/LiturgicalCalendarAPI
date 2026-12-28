@@ -46,6 +46,32 @@ final class LitCalItemTest extends TestCase
         self::assertSame('CorpusChristi', $item->getEventKey());
     }
 
+    public function testAMoveReadsTheKeyOfTheCelebrationItMakesRoomFor(): void
+    {
+        $metadata = [
+            'action'         => CalEventAction::MoveEvent->value,
+            'since_year'     => 2016,
+            'until_year'     => null,
+            'missal'         => 'CA_2016',
+            'reason'         => 'St. André Bessette, Religious',
+            'makes_room_for' => 'StAndreBessette',
+        ];
+        $event    = ['event_key' => 'StRayPenyafort', 'day' => 8, 'month' => 1];
+
+        $fromObject = LitCalItem::fromObject((object) ['liturgical_event' => (object) $event, 'metadata' => (object) $metadata]);
+        self::assertInstanceOf(LitCalItemMoveEventMetadata::class, $fromObject->metadata);
+        self::assertSame('StAndreBessette', $fromObject->metadata->makes_room_for);
+
+        $fromArray = LitCalItem::fromArray(['liturgical_event' => $event, 'metadata' => $metadata]);
+        self::assertInstanceOf(LitCalItemMoveEventMetadata::class, $fromArray->metadata);
+        self::assertSame('StAndreBessette', $fromArray->metadata->makes_room_for);
+
+        unset($metadata['makes_room_for']);
+        $without = LitCalItem::fromArray(['liturgical_event' => $event, 'metadata' => $metadata]);
+        self::assertInstanceOf(LitCalItemMoveEventMetadata::class, $without->metadata);
+        self::assertNull($without->metadata->makes_room_for);
+    }
+
     public function testFromObjectCreateNewFixed(): void
     {
         $item = LitCalItem::fromObject((object) [

@@ -21,6 +21,7 @@
                 "action": "moveEvent",
                 "missal": "US_2011",
                 "reason": "National Day of Prayer for the Unborn",
+                "makes_room_for": "PrayerUnborn",
                 "since_year": 2011
             }
         },
@@ -34,6 +35,7 @@
                 "action": "moveEvent",
                 "missal": "US_2011",
                 "reason": "Saint John Brebeuf (elevated to memorial)",
+                "makes_room_for": "StsJeanBrebeuf",
                 "since_year": 1970
             }
         },
@@ -73,6 +75,7 @@
                 "action": "moveEvent",
                 "missal": "US_2011",
                 "reason": "Blessed Kateri Tekakwitha",
+                "makes_room_for": "KateriTekakwitha",
                 "since_year": 1970
             }
         },
@@ -86,6 +89,7 @@
                 "action": "moveEvent",
                 "missal": "US_2011",
                 "reason": "Independence Day",
+                "makes_room_for": "IndependenceDay",
                 "since_year": 2011
             }
         },
