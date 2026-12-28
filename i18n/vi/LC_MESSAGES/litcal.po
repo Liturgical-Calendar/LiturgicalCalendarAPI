@@ -8,9 +8,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-28 08:14+0000\n"
-"PO-Revision-Date: 2026-12-26 17:41+0000\n"
+"PO-Revision-Date: 2026-12-28 18:27+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Vietnamese <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/vi/>\n"
@@ -1553,8 +1553,8 @@ msgid ""
 "The %1$s '%2$s' has been moved from %3$s to %4$s since the year %5$d in the "
 "national calendar '%6$s' as per %8$s, applicable to the year %7$d."
 msgstr ""
-"%1$s '%2$s' đã được chuyển từ %3$s sang %4$s kể từ năm %5$d trong lịch quốc "
-"gia '%6$s', áp dụng cho năm %7$d."
+"Lễ %1$s '%2$s' đã được chuyển từ %3$s sang %4$s kể từ năm %5$d trong lịch "
+"quốc gia '%6$s' theo %8$s, áp dụng cho năm %7$d."
 
 #. translators:
 #.  1. Name of the liturgical event
@@ -1609,9 +1609,10 @@ msgid ""
 "the year %5$d since the new date %2$s seems to be a Sunday or a liturgical "
 "event of greater rank."
 msgstr ""
-"Sự kiện phụng vụ '%1$s' đã được dời sang %2$s kể từ năm %3$d trong lịch quốc "
-"gia '%4$s', nhưng điều này không thể thực hiện được vào năm %5$d vì ngày mới "
-"%2$s dường như là Chúa Nhật hoặc một sự kiện phụng vụ có hạng cao hơn."
+"Sự kiện phụng vụ '%1$s' đã được chuyển sang %2$s kể từ năm %3$d trong lịch "
+"quốc gia '%4$s' theo %6$s, nhưng điều đó không thể diễn ra trong năm %5$d vì "
+"ngày mới %2$s có vẻ rơi vào Chúa Nhật hoặc là một sự kiện phụng vụ có tầm "
+"quan trọng cao hơn."
 
 #. translators: Name of the Roman Missal
 #: src/Handlers/CalendarHandler.php:6003
@@ -1692,7 +1693,7 @@ msgid ""
 "The %1$s '%2$s' is transferred from %5$s to %6$s as per %7$s, to make room "
 "for '%3$s': applicable to the year %4$d."
 msgstr ""
-"%1$s '%2$s' được chuyển từ %5$s sang %6$s theo %7$s, để nhường chỗ cho "
+"Lễ %1$s '%2$s' được chuyển từ %5$s sang %6$s theo %7$s, để nhường chỗ cho "
 "'%3$s': áp dụng cho năm %4$d."
 
 #. translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. Old date, 4. New date, 5. Roman Missal edition, 6. New liturgical event name, 7. Superseding liturgical event grade, 8. Superseding liturgical event name, 9: Requested calendar year
