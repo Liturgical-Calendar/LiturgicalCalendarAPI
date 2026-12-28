@@ -256,16 +256,17 @@ final class MissalMetadataMap implements \IteratorAggregate, \JsonSerializable
         // than any usability check made elsewhere — which is exactly what used to happen.
         // `fetch()` reports both a miss and an unusable backend through `$success`, so an
         // `exists()` first would only add a second round trip (#836).
+        // An entry whose objects lack a property added since it was written (#1325) is rebuilt, not served.
         $cached = ApcuCache::fetch($this->cacheKey(), $success);
         if (
             $success
             && is_array($cached)
             && isset($cached['missals'])
             && is_array($cached['missals'])
-            && array_all($cached['missals'], fn ($item, $key): bool => is_string($key) && $item instanceof MissalMetadata)
+            && array_all($cached['missals'], fn ($item, $key): bool => is_string($key) && $item instanceof MissalMetadata && $item->isComplete())
             && isset($cached['allMissals'])
             && is_array($cached['allMissals'])
-            && array_all($cached['allMissals'], fn ($item, $key): bool => is_string($key) && $item instanceof MissalMetadata)
+            && array_all($cached['allMissals'], fn ($item, $key): bool => is_string($key) && $item instanceof MissalMetadata && $item->isComplete())
         ) {
             /** @var array<string,MissalMetadata> $missals */
             $missals = $cached['missals'];

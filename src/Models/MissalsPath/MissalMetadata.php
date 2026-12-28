@@ -55,6 +55,20 @@ final class MissalMetadata extends AbstractJsonRepresentation
     }
 
     /**
+     * Whether every property is initialized: false for an instance unserialized from a cache entry written by an
+     * earlier revision of this class, which lacks the properties added since (#1325), and which reading would fail on.
+     */
+    public function isComplete(): bool
+    {
+        foreach (( new \ReflectionObject($this) )->getProperties() as $property) {
+            if (false === $property->isInitialized($this)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
      * Creates an instance of Missal from a stdClass object.
      *
      * The object must have the following properties:

@@ -80,6 +80,18 @@ final class CalendarMissalInForceTest extends AbstractHandlerTestCase
         self::assertStringNotContainsString('since the year 2002', $texts[0]);
     }
 
+    public function testTheSupersededMessageGivesTheDay(): void
+    {
+        // 9 July 2000 is a Sunday
+        $suppressed = array_values(array_filter(
+            self::messages($this->body('/calendar/2000?year_type=CIVIL', ['2000'])),
+            static fn (array $m): bool => $m['kind'] === 'suppressed' && in_array('StAugustineZhaoRong', $m['event_keys'], true)
+        ));
+        self::assertCount(1, $suppressed);
+        self::assertStringContainsString('since June 22, 2000', $suppressed[0]['text']);
+        self::assertStringNotContainsString('since the year 2002', $suppressed[0]['text']);
+    }
+
     public function testUs2011EntersUseOnTheFirstSundayOfAdvent2011(): void
     {
         $y2011 = $this->litcal('/calendar/nation/US/2011?year_type=CIVIL', ['nation', 'US', '2011']);
@@ -89,6 +101,17 @@ final class CalendarMissalInForceTest extends AbstractHandlerTestCase
         $y2012 = $this->litcal('/calendar/nation/US/2012?year_type=CIVIL', ['nation', 'US', '2012']);
         self::assertTrue(self::has($y2012, 'StElizabethSeton', 2012));
         self::assertTrue(self::has($y2012, 'MiguelPro', 2012));
+    }
+
+    public function testStElizabethOfPortugalMakesRoomOnlyOnceIndependenceDayIsInForce(): void
+    {
+        $y2011 = $this->litcal('/calendar/nation/US/2011?year_type=CIVIL', ['nation', 'US', '2011']);
+        self::assertFalse(self::has($y2011, 'IndependenceDay', 2011));
+        self::assertSame('2011-07-04', substr(self::dateOf($y2011, 'StElizabethPortugal', 2011), 0, 10));
+
+        $y2012 = $this->litcal('/calendar/nation/US/2012?year_type=CIVIL', ['nation', 'US', '2012']);
+        self::assertSame('2012-07-04', substr(self::dateOf($y2012, 'IndependenceDay', 2012), 0, 10));
+        self::assertSame('2012-07-05', substr(self::dateOf($y2012, 'StElizabethPortugal', 2012), 0, 10));
     }
 
     public function testItaly1983EntersUseOnTheFirstSundayOfAdvent1983(): void

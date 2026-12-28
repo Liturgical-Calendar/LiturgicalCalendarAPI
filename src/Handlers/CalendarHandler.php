@@ -3609,25 +3609,43 @@ final class CalendarHandler extends AbstractHandler
                 $decree = '';
         }
 
-        /**translators:
-         * 1. Grade or rank of the liturgical event that has been superseded
-         * 2. Name of the liturgical event that has been superseded
-         * 3. Edition of the Roman Missal
-         * 4. Year in which the Edition of the Roman Missal was published
-         * 5. Any possible decrees or sources about the edition of the Roman Missal
-         * 6. Date in which the superseded liturgical event is usually celebrated
-         * 7. Grade or rank of the liturgical event that is superseding
-         * 8. Name of the liturgical event that is superseding
-         * 9. Requested calendar year
-         */
-        $message   = _('The %1$s \'%2$s\', added in the %3$s of the Roman Missal since the year %4$d (%5$s) and usually celebrated on %6$s, is suppressed by the %7$s \'%8$s\' in the year %9$d.');
         $grade_str = $potentialEvent->grade->i18n($this->CalendarParams->Locale, false);
+        if ($missal === RomanMissal::EDITIO_TYPICA_1970) {
+            /**translators:
+             * 1. Grade or rank of the liturgical event that has been superseded
+             * 2. Name of the liturgical event that has been superseded
+             * 3. Edition of the Roman Missal
+             * 4. Year in which the Edition of the Roman Missal was published
+             * 5. Any possible decrees or sources about the edition of the Roman Missal
+             * 6. Date in which the superseded liturgical event is usually celebrated
+             * 7. Grade or rank of the liturgical event that is superseding
+             * 8. Name of the liturgical event that is superseding
+             * 9. Requested calendar year
+             */
+            $message = _('The %1$s \'%2$s\', added in the %3$s of the Roman Missal since the year %4$d (%5$s) and usually celebrated on %6$s, is suppressed by the %7$s \'%8$s\' in the year %9$d.');
+            $since   = $year;
+        } else {
+            /**translators:
+             * 1. Grade or rank of the liturgical event that has been superseded
+             * 2. Name of the liturgical event that has been superseded
+             * 3. Edition of the Roman Missal
+             * 4. Day from which the edition of the Roman Missal is in force
+             * 5. Any possible decrees or sources about the edition of the Roman Missal
+             * 6. Date in which the superseded liturgical event is usually celebrated
+             * 7. Grade or rank of the liturgical event that is superseding
+             * 8. Name of the liturgical event that is superseding
+             * 9. Requested calendar year
+             */
+            $message = _('The %1$s \'%2$s\', added in the %3$s of the Roman Missal since %4$s (%5$s) and usually celebrated on %6$s, is suppressed by the %7$s \'%8$s\' in the year %9$d.');
+            // The day the edition is in force, not its year (#1325)
+            $since = $this->localeDateFormatter->formatLocalizedFullDate(DateTime::fromFormat(RomanMissal::getInUseFrom($missal)->format('j-n-Y')));
+        }
         $this->message(MessageKind::SUPPRESSED, date: $potentialEvent->date, eventKeys: [$potentialEvent->event_key, $coincidingLiturgicalEvent->event->event_key], text: sprintf(
             $message,
             $grade_str,
             $potentialEvent->name,
             RomanMissal::getName($missal),
-            $year,
+            $since,
             $decree,
             $this->localeDateFormatter->formatLocalizedDate($potentialEvent->date),
             $coincidingLiturgicalEvent->grade_lcl,
