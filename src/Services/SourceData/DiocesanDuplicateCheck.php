@@ -270,14 +270,14 @@ final class DiocesanDuplicateCheck
                     continue;
                 }
                 $seen[$key]    = true;
-                $byDay[$day][] = ['key' => $key, 'source' => "General Roman Calendar ({$folder})", 'since' => self::inForceYear($missal, $day), 'until' => null, 'name' => $this->generalName($key)];
+                $byDay[$day][] = ['key' => $key, 'source' => "General Roman Calendar ({$folder})", 'since' => self::inForceYears($missal, $day)[0], 'until' => null, 'name' => $this->generalName($key)];
             }
         }
 
         $this->addDecrees($byDay);
 
         foreach (self::GENERAL_DATE_CHANGES as $key => [$newDay, $missal]) {
-            self::move($byDay, $key, $newDay, self::inForceYear($missal, $newDay));
+            self::move($byDay, $key, $newDay, self::inForceYears($missal, $newDay)[0]);
         }
 
         return $byDay;
@@ -438,14 +438,13 @@ final class DiocesanDuplicateCheck
         if (null === $missal || false === is_dir("{$missalsFolder}/{$folder}")) {
             return;
         }
-        $year = preg_match('/(\d{4})$/', $missal, $m) ? (int) $m[1] : null;
         $this->addLayer(
             $byDay,
             $this->read(strtr(JsonData::MISSAL_FILE->path(), ['{missal_folder}' => $folder])),
             $folder,
             fn (string $locale): array => $this->read("{$missalsFolder}/{$folder}/i18n/{$locale}.json"),
             $dated,
-            $year,
+            $missal,
             $moves
         );
     }
@@ -460,11 +459,11 @@ final class DiocesanDuplicateCheck
      * @param array<string,string> $dated
      * @param list<array{0:string,1:string,2:?int,3:?int}> $moves
      */
-    private function addLayer(array &$byDay, array $source, string $label, \Closure $i18n, array $dated, ?int $missalYear, array &$moves): void
+    private function addLayer(array &$byDay, array $source, string $label, \Closure $i18n, array $dated, ?string $missal, array &$moves): void
     {
         foreach ($this->rows($source) as [$event, $meta]) {
             $key    = self::str($event['event_key'] ?? null);
-            $action = null === $missalYear ? ( self::str($meta['action'] ?? null) ?? 'createNew' ) : 'createNew';
+            $action = null === $missal ? ( self::str($meta['action'] ?? null) ?? 'createNew' ) : 'createNew';
             if (null === $key) {
                 continue;
             }
@@ -476,7 +475,7 @@ final class DiocesanDuplicateCheck
                 continue;
             }
             $nameKey = self::str($event['name_key'] ?? null) ?? $key;
-            foreach ($this->layerDays($key, $action, $event, $meta, $dated, $missalYear) as [$date, $from, $to]) {
+            foreach ($this->layerDays($key, $action, $event, $meta, $dated, $missal) as [$date, $from, $to]) {
                 $byDay[$date][] = [
                     'key'    => $key,
                     'source' => $label,
@@ -498,10 +497,15 @@ final class DiocesanDuplicateCheck
      * @param array<string,string> $dated
      * @return list<array{0:string,1:?int,2:?int}>
      */
-    private function layerDays(string $key, string $action, array $event, array $meta, array $dated, ?int $missalYear): array
+    private function layerDays(string $key, string $action, array $event, array $meta, array $dated, ?string $missal): array
     {
-        $since = $missalYear ?? self::year($meta['since_year'] ?? null);
+        $since = self::year($meta['since_year'] ?? null);
         $until = self::lastYear($meta['until_year'] ?? null);
+        if (null !== $missal) {
+            // A missal's row applies in the years its edition is in force on the row's day (#1325)
+            [$since, $last] = self::inForceYears($missal, self::monthDay($event));
+            $until          = null === $last ? $until : min($last, $until ?? $last);
+        }
         return match (true) {
             'makePatron' === $action && null === self::year($event['month'] ?? null) => isset($dated[$key]) ? [[$dated[$key], $since, $until]] : [],
             'makePatron' === $action, 'createNew' === $action                     => $this->daysOf($event, $since, $until) ?? [],
@@ -604,16 +608,31 @@ final class DiocesanDuplicateCheck
     }
 
     /**
-     * The first year a celebration of an edition applies in: the year the edition is in force from, or the next one
-     * when the celebration's "month-day" falls before the in-force day in that year (#1325).
+     * The first and last years (inclusive; null when open) that a celebration of an edition applies in (#1325): the
+     * years the edition is in force on its "month-day". The first is the next year when the day falls before the
+     * in-force day; the last is the year before the end when the day falls on or after the end day. Without a
+     * "month-day" (a row dated by strtotime), the years of the in-force days themselves.
+     *
+     * @return array{0:int,1:?int}
      */
-    private static function inForceYear(string $missal, string $monthDay): int
+    private static function inForceYears(string $missal, ?string $monthDay): array
     {
-        $from     = RomanMissal::getInUseFrom($missal);
-        $year     = (int) $from->format('Y');
-        [$m, $d]  = array_map('intval', explode('-', $monthDay));
-        $thatYear = new \DateTimeImmutable(sprintf('%04d-%02d-%02d', $year, $m, $d), new \DateTimeZone('UTC'));
-        return $thatYear < $from ? $year + 1 : $year;
+        $from  = RomanMissal::getInUseFrom($missal);
+        $until = RomanMissal::getInUseUntil($missal);
+        $first = (int) $from->format('Y');
+        $last  = null === $until ? null : (int) $until->format('Y');
+        if (null === $monthDay) {
+            return [$first, null === $until || '01-01' !== $until->format('m-d') ? $last : $last - 1];
+        }
+        [$m, $d] = array_map('intval', explode('-', $monthDay));
+        $on      = static fn (int $year): \DateTimeImmutable => new \DateTimeImmutable(sprintf('%04d-%02d-%02d', $year, $m, $d), new \DateTimeZone('UTC'));
+        if ($on($first) < $from) {
+            ++$first;
+        }
+        if (null !== $until && null !== $last && $on($last) >= $until) {
+            --$last;
+        }
+        return [$first, $last];
     }
 
     /**
