@@ -50,6 +50,11 @@
                 },
                 "color_ad_libitum": {
                     "$ref": "CommonDef.json#/definitions/LitColorAdLibitum"
+                },
+                "since_year": {
+                    "type": "integer",
+                    "minimum": 1970,
+                    "description": "The first year the celebration is kept, for a row that a later printing of a national Missal added: the year of the decree that inserted it into the calendar. Optional; without it the row is kept in every year the Missal is."
                 }
             },
             "required": [

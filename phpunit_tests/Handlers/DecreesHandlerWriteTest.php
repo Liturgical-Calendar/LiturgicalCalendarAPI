@@ -243,6 +243,21 @@ final class DecreesHandlerWriteTest extends AbstractHandlerTestCase
         );
     }
 
+    /**
+     * A createNew decree whose `until_year` is not later than its `since_year` passes the schema but not the model
+     * (#1306): it is a client error, reported as such, not a server error.
+     */
+    public function testPutWithUntilYearNotAfterSinceYearIsRejected(): void
+    {
+        $payload                           = self::createNewPayload();
+        $payload['metadata']['until_year'] = 2025;
+        $this->expectException(ValidationException::class);
+        $this->expectExceptionMessageMatches('/until_year/');
+        ( new DecreesHandler(['StTest_Create']) )->handle(
+            $this->requestFor('PUT', '/decrees/StTest_Create', ['Accept-Language' => 'en'], $payload)
+        );
+    }
+
     public function testPatchUpdatesExistingDecree(): void
     {
         // First create, then patch the description and the i18n entry.

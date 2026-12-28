@@ -185,6 +185,15 @@ final class PropriumDeSanctisEvent extends AbstractJsonSrcData
     }
 
     /**
+     * Whether the celebration is kept in the given year: always, unless its row gives a `since_year`, as a row a
+     * reprint of a national Missal added does, from the year the celebration was inserted (#1306).
+     */
+    public function appliesTo(int $year): bool
+    {
+        return false === isset($this->since_year) || $year >= $this->since_year;
+    }
+
+    /**
      * Creates an instance of PropriumDeSanctisEvent from an associative array.
      *
      * The array should have the following keys:
@@ -195,7 +204,7 @@ final class PropriumDeSanctisEvent extends AbstractJsonSrcData
      * - common (string[]): The liturgical common of the event, as an array of strings
      * - grade (int): The liturgical grade of the event
      *
-     * @param array{event_key:string,day:int,month:int,color:string[],common:string[],grade:int,grade_display?:string|null,type?:string|null,calendar?:string|null,is_dominical?:bool|null,is_bvm?:bool|null} $data
+     * @param array{event_key:string,day:int,month:int,color:string[],common:string[],grade:int,grade_display?:string|null,type?:string|null,calendar?:string|null,is_dominical?:bool|null,is_bvm?:bool|null,since_year?:int} $data
      * @return static
      */
     protected static function fromArrayInternal(array $data): static
@@ -232,7 +241,7 @@ final class PropriumDeSanctisEvent extends AbstractJsonSrcData
             }
         }
 
-        return new static(
+        $event = new static(
             $data['event_key'],
             $data['day'],
             $data['month'],
@@ -251,6 +260,10 @@ final class PropriumDeSanctisEvent extends AbstractJsonSrcData
             $is_bvm,
             $color_ad_libitum
         );
+        if (isset($data['since_year'])) {
+            $event->setSinceYear($data['since_year']);
+        }
+        return $event;
     }
 
     /**
@@ -269,7 +282,7 @@ final class PropriumDeSanctisEvent extends AbstractJsonSrcData
      * they are spelled required-nullable here rather than optional: PHPStan widens an optional
      * property of an object shape to `mixed`, which would cost the value types at every use.
      *
-     * @param \stdClass&object{event_key:string,day:int,month:int,color:string[],common:string[],grade:int,grade_display:?string,type:?string,calendar:?string,is_dominical?:bool|null,is_bvm?:bool|null} $data The stdClass object or array containing event data.
+     * @param \stdClass&object{event_key:string,day:int,month:int,color:string[],common:string[],grade:int,grade_display:?string,type:?string,calendar:?string,is_dominical?:bool|null,is_bvm?:bool|null,since_year?:int} $data The stdClass object or array containing event data.
      * @return static The newly created instance(s).
      */
     protected static function fromObjectInternal(\stdClass $data): static
@@ -306,7 +319,7 @@ final class PropriumDeSanctisEvent extends AbstractJsonSrcData
             }
         }
 
-        return new static(
+        $event = new static(
             $data->event_key,
             $data->day,
             $data->month,
@@ -325,5 +338,9 @@ final class PropriumDeSanctisEvent extends AbstractJsonSrcData
             $is_bvm,
             $color_ad_libitum
         );
+        if (isset($data->since_year)) {
+            $event->setSinceYear($data->since_year);
+        }
+        return $event;
     }
 }

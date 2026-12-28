@@ -12,9 +12,39 @@ use LiturgicalCalendar\Api\Models\Decrees\UrlsLangs;
  */
 final class DecreeItemCreateNewMetadata extends DecreeEventMetadata
 {
-    private function __construct(int $since_year, string $url, ?UrlLangMap $url_lang_map, ?UrlsLangs $urls_langs)
+    /**
+     * The first year the decree no longer adds the celebration (exclusive), because a later book carries it: the
+     * celebrations inserted in the 1980s are printed in the 2002 Missal, which adds them from 2002 (#1306).
+     */
+    public readonly ?int $until_year;
+
+    private function __construct(int $since_year, string $url, ?UrlLangMap $url_lang_map, ?UrlsLangs $urls_langs, ?int $until_year = null)
     {
         parent::__construct($since_year, CalEventAction::CreateNew, $url, $url_lang_map, $urls_langs);
+        if (null !== $until_year && $until_year <= $since_year) {
+            throw new \ValueError('`until_year` must be later than `since_year`');
+        }
+        $this->until_year = $until_year;
+    }
+
+    /**
+     * Whether the decree adds the celebration in the given year.
+     */
+    public function appliesTo(int $year): bool
+    {
+        return $year >= $this->since_year && ( null === $this->until_year || $year < $this->until_year );
+    }
+
+    /**
+     * @return array<string,string|int|array<string,string>>
+     */
+    public function jsonSerialize(): array
+    {
+        $returnArray = parent::jsonSerialize();
+        if (null !== $this->until_year) {
+            $returnArray['until_year'] = $this->until_year;
+        }
+        return $returnArray;
     }
 
     /**
@@ -27,6 +57,7 @@ final class DecreeItemCreateNewMetadata extends DecreeEventMetadata
      *
      * Optional properties:
      * - url_lang_map (object): Maps ISO 639-1 language codes to Vatican website language codes.
+     * - until_year (int): The first year the decree no longer adds the celebration.
      *
      * @return static A new instance created from the given data.
      */
@@ -50,7 +81,8 @@ final class DecreeItemCreateNewMetadata extends DecreeEventMetadata
             $data->since_year,
             $data->url,
             $url_lang_map,
-            $urls_langs
+            $urls_langs,
+            isset($data->until_year) ? $data->until_year : null
         );
     }
 
@@ -63,6 +95,7 @@ final class DecreeItemCreateNewMetadata extends DecreeEventMetadata
      *
      * Optional keys:
      * - url_lang_map (array): Maps ISO 639-1 language codes to Vatican website language codes.
+     * - until_year (int): The first year the decree no longer adds the celebration.
      *
      * @param DecreeItemMetadataArray $data The associative array containing the properties of the class.
      * @return static A new instance of the class.
@@ -88,7 +121,8 @@ final class DecreeItemCreateNewMetadata extends DecreeEventMetadata
             $data['since_year'],
             $data['url'],
             $url_lang_map,
-            $urls_langs
+            $urls_langs,
+            $data['until_year'] ?? null
         );
     }
 }

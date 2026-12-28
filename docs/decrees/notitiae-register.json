@@ -38424,8 +38424,9 @@
     "excerpt": "Instante quidem Episcoporum Coetu Coreano, litteris die 8 aprilis 1984 datis, ut celebratio Sanctorum martyrum Coreae Calendario Romano generali inscriberetur, Summus Pontifex IOANNES PAULUS II eandem celebrationem in Calendarium Romanum inseri decrevit, statuens ut memoria Sanctorum martyrum Coreae quotannis die 20 septembris gradu memoriae obligatoriae ab omnibus peragatur.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json",
+      "note": "obligatory memorial on 20 September from 1985; the 2002 Missal carries it from 2002"
     },
     "needs_review": false,
     "also_in": [
@@ -47227,8 +47228,9 @@
     "excerpt": "Summus Pontifex Ioannes Paulus II eandem celebrationem in Calendarium Romanum inseri decrevit, statuens ut memoria Sanctorum martyrum quotannis die 28 septembris gradu memoriae ad libitum ab omnibus peragi possit.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json",
+      "note": "optional memorial on 28 September from 1988; the 2002 Missal carries it from 2002"
     },
     "needs_review": false,
     "also_in": [
@@ -51837,8 +51839,9 @@
     "excerpt": "Instante quidem Episcoporum Coetu Vietnamensi, litteris die 12 aprilis 1989 datis, ut celebratio Sanctorum Martyrum Vietnamensium Andreae Dung-Lac, presbyteri et sociorum, Calendario Romano generali inscriberetur, Summus Pontifex IOANNES PAULUS II eandem celebrationem in Calendarium Romanum inseri decrevit, statuens ut memoria Sanctorum Martyrum Vietnamensium quotannis die 24 novembris gradu memoriae obligatoriae ab omnibus peragatur.\nNova igitur memoria cunctis Ordinibus pro Missae et Liturgiae Horarum celebratione erit inscribenda atque eius indicatio ponetur in libris liturgicis cura Conferentiarum Episcoporum in posterum edendis.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json",
+      "note": "obligatory memorial on 24 November from 1989; the 2002 Missal carries it from 2002"
     },
     "needs_review": false,
     "also_in": [
