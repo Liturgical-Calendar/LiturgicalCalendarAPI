@@ -486,6 +486,20 @@ final class MissalsHandlerWriteTest extends AbstractHandlerTestCase
         self::assertSame(4, $rows[$existing]['grade']);
     }
 
+    /** A row's own years are part of the row: a PATCH of another property keeps them (#1331). */
+    public function testPatchKeepsTheRowsOwnSinceAndUntilYears(): void
+    {
+        $this->write('PATCH', RomanMissal::USA_EDITION_1985, 'OurLadyOfGuadalupe', ['color' => ['white']]);
+        $rows = array_column($this->structureRows(RomanMissal::USA_EDITION_1985), null, 'event_key');
+        self::assertSame(1999, $rows['OurLadyOfGuadalupe']['until_year'] ?? null);
+
+        $this->write('PATCH', RomanMissal::ITALY_EDITION_1983, 'StAndrewDungLac', ['color' => ['red']]);
+        $rows = array_column($this->structureRows(RomanMissal::ITALY_EDITION_1983), null, 'event_key');
+        self::assertSame(1989, $rows['StAndrewDungLac']['since_year'] ?? null);
+        // in the corpus's order, right after the key
+        self::assertSame(['month', 'day', 'event_key', 'since_year', 'grade'], array_slice(array_keys($rows['StAndrewDungLac']), 0, 5));
+    }
+
     /** A PATCH that cannot find its target must not become a create under a nearly-right key. */
     public function testPatchOfAnUnknownKeyIsNotFoundRatherThanACreate(): void
     {

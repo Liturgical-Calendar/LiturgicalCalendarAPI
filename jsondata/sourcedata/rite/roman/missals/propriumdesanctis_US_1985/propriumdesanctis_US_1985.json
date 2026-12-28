@@ -129,6 +129,7 @@
         "month": 12,
         "day": 12,
         "event_key": "OurLadyOfGuadalupe",
+        "until_year": 1999,
         "grade": 3,
         "grade_display": null,
         "common": [
@@ -137,7 +138,6 @@
         "calendar": "US",
         "color": [
             "white"
-        ],
-        "until_year": 1999
+        ]
     }
 ]

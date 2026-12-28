@@ -507,6 +507,9 @@ final class DiocesanDuplicateCheck
             [$first, $last] = self::inForceYears($missal, self::monthDay($event));
             $since          = max($first, self::year($event['since_year'] ?? null) ?? $first);
             $until          = null === $last ? $until : min($last, $until ?? $last);
+            // and until its own until_year where it has one (Our Lady of Guadalupe in US_1985, until 1999) (#1331)
+            $rowLast = self::lastYear($event['until_year'] ?? null);
+            $until   = null === $rowLast ? $until : min($rowLast, $until ?? $rowLast);
         }
         return match (true) {
             'makePatron' === $action && null === self::year($event['month'] ?? null) => isset($dated[$key]) ? [[$dated[$key], $since, $until]] : [],

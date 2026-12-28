@@ -170,8 +170,11 @@ final class DiocesanDuplicateCheckTest extends TestCase
         file_put_contents($missalI18nFile, json_encode($missalI18n, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
         self::addDiocesanRows('US', 'boston_us', 'Archdiocese of Boston (Massachusetts)', 'en_US', [
             // St Damien de Veuster is in the 2011 edition only (the 1985 Sacramentary gives St Elizabeth Ann Seton in 2011)
-            'TestDamien2011' => [10, 5, 2011, 2012, 'Saint Damien de Veuster, Priest'],
-            'TestDamien2012' => [10, 5, 2012, 2013, 'Saint Damien de Veuster, Priest'],
+            'TestDamien2011'    => [10, 5, 2011, 2012, 'Saint Damien de Veuster, Priest'],
+            'TestDamien2012'    => [10, 5, 2012, 2013, 'Saint Damien de Veuster, Priest'],
+            // The 1985 Sacramentary's Our Lady of Guadalupe ends with its row's until_year, 1999
+            'TestGuadalupe1990' => [12, 12, 1990, 1991, 'Our Lady of Guadalupe'],
+            'TestGuadalupe2005' => [12, 12, 2005, 2006, 'Our Lady of Guadalupe'],
         ]);
         self::addDiocesanRows('IT', 'romamo_it', 'Diocesi di Roma', 'it_IT', [
             'TestItalian1999' => [1, 9, 1999, 2000, 'San Testio di Esempio, sacerdote'],
@@ -290,6 +293,8 @@ final class DiocesanDuplicateCheckTest extends TestCase
         self::assertSame([], self::about(self::report()['failures'], 'TestDamien2011'), '10 May 2011 is before 27 November 2011');
         self::assertCount(1, self::about(self::report()['failures'], 'TestDamien2012'));
         self::assertStringContainsString('`StDamienVeuster`', self::about(self::report()['failures'], 'TestDamien2012')[0]);
+        self::assertStringContainsString('of the propriumdesanctis_US_1985', implode("\n", self::about(self::report()['failures'], 'TestGuadalupe1990')));
+        self::assertStringNotContainsString('propriumdesanctis_US_1985', implode("\n", self::about(self::report()['failures'], 'TestGuadalupe2005')), 'the row ends in 1999');
         self::assertCount(1, self::about(self::report()['failures'], 'TestItalian1999'));
         self::assertStringContainsString('`TestItalianSaint`', self::about(self::report()['failures'], 'TestItalian1999')[0]);
         self::assertSame([], self::about(self::report()['failures'], 'TestItalian2000'), '1 September 2000 is after 22 June 2000');
@@ -343,7 +348,7 @@ final class DiocesanDuplicateCheckTest extends TestCase
     {
         $others = array_filter(
             self::report()['failures'],
-            static fn (string $message): bool => 0 === preg_match('/`(TestPopeJohnPaul|StCajetan_charlo|TestJaneFrances\w+|TestRaymondMoved|TestLabourDay\w*|TestCajetanFuture|TestAthanasius\w+|TestRenamedDiocesan|TestAdalbert\w+|TestDamien\w+|TestItalian\d+|TestDungLac\d+)`/', $message)
+            static fn (string $message): bool => 0 === preg_match('/`(TestPopeJohnPaul|StCajetan_charlo|TestJaneFrances\w+|TestRaymondMoved|TestLabourDay\w*|TestCajetanFuture|TestAthanasius\w+|TestRenamedDiocesan|TestAdalbert\w+|TestDamien\w+|TestGuadalupe\d+|TestItalian\d+|TestDungLac\d+)`/', $message)
         );
         self::assertSame([], array_values($others));
         self::assertGreaterThan(100, self::report()['checked']);

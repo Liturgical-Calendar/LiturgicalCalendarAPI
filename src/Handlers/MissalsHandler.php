@@ -880,9 +880,9 @@ final class MissalsHandler extends AbstractHandler
             ));
         }
 
-        // Canonical property order, matching every row already in the corpus.
+        // Canonical property order, matching every row already in the corpus; a row's own years after its key (#1306, #1331).
         $row = new \stdClass();
-        foreach (['month', 'day', 'event_key', 'grade', 'grade_display', 'common', 'calendar', 'color', 'is_dominical', 'is_bvm', 'color_ad_libitum'] as $property) {
+        foreach (['month', 'day', 'event_key', 'since_year', 'until_year', 'grade', 'grade_display', 'common', 'calendar', 'color', 'is_dominical', 'is_bvm', 'color_ad_libitum'] as $property) {
             if (property_exists($merged, $property)) {
                 $row->{$property} = $merged->{$property};
             }
