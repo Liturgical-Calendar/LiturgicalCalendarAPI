@@ -7,9 +7,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-28 21:30+0000\n"
-"PO-Revision-Date: 2026-12-26 17:41+0000\n"
+"PO-Revision-Date: 2026-12-29 00:42+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Hungarian <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/hu/>\n"
@@ -981,8 +981,8 @@ msgid ""
 "The %1$s '%2$s' has been added on %3$s since %4$s (%5$s), applicable to the "
 "year %6$d."
 msgstr ""
-"A(z) '%2$s' (%1$s) %4$d óta szerepel a naptárban %3$s napján (%5$s); ez a(z) "
-"%6$d. évre is érvényes."
+"Az „%1$s” „%2$s” tétel a(z) „%3$s” óta fel van véve „%4$s” (%5$s), az „%6$d” "
+"évre vonatkozóan."
 
 #: src/Handlers/CalendarHandler.php:3363 src/Handlers/CalendarHandler.php:3601
 msgid ""
@@ -1068,9 +1068,9 @@ msgid ""
 "usually celebrated on %6$s, is suppressed by the %7$s '%8$s' in the year "
 "%9$d."
 msgstr ""
-"A(z) '%2$s' (%1$s), amelyet %4$d óta tartalmaz a Római Misekönyv (%3$s, "
-"%5$s), és rendszerint %6$s napján ünneplik, a(z) %9$d. évben elmarad, mert "
-"'%8$s' (%7$s) kiszorítja."
+"Az „%1$s” „%2$s”, amelyet a Római Misekönyv „%3$s” részében „%4$s” (%5$s) "
+"óta adtak hozzá, és általában „%6$s” szokták ünnepelni, az „%7$s” „%8$s” a"
+"(z) „%9$d” évben elnyomja."
 
 #. translators:
 #.  1. Grade or rank of the liturgical event
@@ -1276,8 +1276,8 @@ msgid ""
 "The optional memorial '%1$s' has been transferred from Dec. 12 to Aug. 12 "
 "since %4$s (%2$s), applicable to the year %3$d."
 msgstr ""
-"A(z) '%1$s' szabadon választható emléknapot 2002 óta (%2$s) december 12-ről "
-"augusztus 12-re helyezték át; ez a(z) %3$d. évre is érvényes."
+"A(z) „%1$s” fakultatív megemlékezés „dec. 12.”-ről „aug. 12.”-re lett "
+"áthelyezve „%4$s” óta (%2$s), az „%3$d” évre vonatkozóan."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year, 4: Day from which the transfer applies
 #: src/Handlers/CalendarHandler.php:4320
@@ -1287,9 +1287,10 @@ msgid ""
 "a Sunday or Solemnity were it on Dec. 12, has however been transferred to "
 "Aug. 12 since %4$s (%2$s), applicable to the year %3$d."
 msgstr ""
-"A(z) '%1$s' szabadon választható emléknapot, amelyet idén egy vasárnap vagy "
-"főünnep kiszorított volna, ha december 12-re esne, 2002 óta (%2$s) augusztus "
-"12-re helyezték át; ez a(z) %3$d. évre is érvényes."
+"A(z) „%1$s” fakultatív megemlékezés, amelyet ezen az éven „dec. 12.”-én való "
+"elhelyezkedése esetén egy vasárnap vagy ünnepélyesség váltott volna fel, "
+"mindazonáltal „%4$s” óta „aug. 12.”-re lett áthelyezve (%2$s), az „%3$d” "
+"évre vonatkozóan."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year, 4: Coinciding LiturgicalEvent grade, 5: Coinciding LiturgicalEvent name, 6: Day from which the transfer applies
 #: src/Handlers/CalendarHandler.php:4341
@@ -1299,9 +1300,9 @@ msgid ""
 "since %6$s (%2$s), applicable to the year %3$d. However, it is superseded by "
 "the %4$s '%5$s' in the year %3$d."
 msgstr ""
-"A(z) '%1$s' szabadon választható emléknapot 2002 óta (%2$s) december 12-ről "
-"augusztus 12-re helyezték át; ez a(z) %3$d. évre is érvényes. A(z) %3$d. "
-"évben azonban '%5$s' (%4$s) kiszorítja."
+"A(z) „%1$s” fakultatív megemlékezés „dec. 12.”-ről „aug. 12.”-re lett "
+"áthelyezve „%6$s” óta (%2$s), az „%3$d” évre vonatkozóan. Mindazonáltal az "
+"„%4$s” „%5$s” a(z) „%3$d” évben elnyomja."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information
 #: src/Handlers/CalendarHandler.php:4381
@@ -1338,12 +1339,16 @@ msgstr ""
 #.  5. Requested calendar year
 #.
 #: src/Handlers/CalendarHandler.php:4695
-#, php-format
+#, fuzzy, php-format
 msgid ""
 "The row that makes '%1$s' a patron of %2$s gives it the grade of %3$s, lower "
 "than its own grade of %4$s: a patronage does not lower a celebration, which "
 "keeps its grade in the year %5$d."
 msgstr ""
+"Az a sor, amely miatt „%1$s” védőszentje lesz „%2$s, és ez megadja neki a(z) "
+"„%3$s” fokozatot, ami alacsonyabb, mint saját „%4$s” fokozata: a pártfogás "
+"nem csökkenti az ünneplést, amely megtartja a(z) „%5$d” évben érvényes "
+"fokozatát."
 
 #. translators:
 #.  1. Grade of the liturgical event
@@ -1843,9 +1848,9 @@ msgid ""
 "calendar of the %3$s since the year %4$d, but the celebration is superseded "
 "on its day in the year %5$d."
 msgstr ""
-"A(z) '%1$s' ünneplés fokozatát %4$d óta '%2$s' fokozatra változtatták a(z) "
-"'%3$s' nemzeti naptárban (%5$s), de a(z) %6$d. évre nem lehetett alkalmazni, "
-"mert az ünneplés nem található."
+"Az „%1$s” ünneplés fokozata „%2$s”-ra lett módosítva a(z) „%3$s” naptárában, "
+"a „%4$d” évtől kezdve, de az ünneplést az adott év „%5$d” napján hatályon "
+"kívül helyezi."
 
 #. translators:
 #.  1. Event key of the liturgical event
