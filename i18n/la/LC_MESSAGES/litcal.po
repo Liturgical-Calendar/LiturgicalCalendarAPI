@@ -9,9 +9,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-28 21:30+0000\n"
-"PO-Revision-Date: 2026-12-26 17:40+0000\n"
+"PO-Revision-Date: 2026-12-29 00:42+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Latin <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/la/>\n"
@@ -1068,8 +1068,8 @@ msgid ""
 "usually celebrated on %6$s, is suppressed by the %7$s '%8$s' in the year "
 "%9$d."
 msgstr ""
-"%1$s '%2$s', quæ in %3$s Missalis Romani ab anno %4$d (%5$s) inscribitur et "
-"plerumque die %6$s celebratur, anno %9$d impeditur: praevalet %7$s '%8$s'."
+"Ritus \" %1$s \", adiectus in %2$s in %3$s Missalis Romani ex %4$s (%5$s) et "
+"plerumque celebratur die %6$s, a %7$s \" %8$s \" in anno %9$d."
 
 #. translators:
 #.  1. Grade or rank of the liturgical event
