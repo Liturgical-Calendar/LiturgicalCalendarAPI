@@ -8,9 +8,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-28 21:30+0000\n"
-"PO-Revision-Date: 2026-12-28 18:27+0000\n"
+"PO-Revision-Date: 2026-12-29 00:42+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Vietnamese <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/vi/>\n"
@@ -1064,9 +1064,8 @@ msgid ""
 "usually celebrated on %6$s, is suppressed by the %7$s '%8$s' in the year "
 "%9$d."
 msgstr ""
-"%1$s '%2$s', được thêm vào %3$s của Sách Lễ Rôma kể từ năm %4$d (%5$s) và "
-"thường được cử hành vào ngày %6$s, không được cử hành trong năm %9$d vì "
-"trùng với %7$s '%8$s'."
+"Các %1$s '%2$s', được thêm trong %3$s của Sách Lễ Rôma kể từ %4$s (%5$s) và "
+"thường được cử hành vào %6$s, bị dẹp bỏ bởi %7$s '%8$s' trong năm %9$d."
 
 #. translators:
 #.  1. Grade or rank of the liturgical event
