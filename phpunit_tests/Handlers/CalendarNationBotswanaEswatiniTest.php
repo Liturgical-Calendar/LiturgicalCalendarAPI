@@ -6,6 +6,7 @@ namespace LiturgicalCalendar\Tests\Handlers;
 
 use LiturgicalCalendar\Api\Enum\LitGrade;
 use LiturgicalCalendar\Api\Handlers\CalendarHandler;
+use LiturgicalCalendar\Api\Handlers\EventsHandler;
 use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -124,5 +125,20 @@ final class CalendarNationBotswanaEswatiniTest extends AbstractHandlerTestCase
             'The Assumption of the Blessed Virgin Mary, Patronal Feast of Southern Africa',
             $events['Assumption']['name'] ?? null
         );
+    }
+
+    /** The catalog of events is served too, though the wider region moves a celebration (St Pius V). */
+    #[DataProvider('nations')]
+    public function testTheEventsCatalogIsServed(string $nation): void
+    {
+        $response = ( new EventsHandler(['nation', $nation]) )
+            ->handle($this->requestFor('GET', "/events/nation/{$nation}", ['Accept' => 'application/json', 'Accept-Language' => "en-{$nation}"]));
+
+        self::assertSame(200, $response->getStatusCode());
+        $decoded = $this->decodeJsonBody($response);
+        self::assertIsArray($decoded['litcal_events'] ?? null);
+        $grades = array_column($decoded['litcal_events'], 'grade', 'event_key');
+        self::assertSame(LitGrade::FEAST->value, $grades['OurLadyMotherOfAfrica'] ?? null);
+        self::assertSame(LitGrade::MEMORIAL->value, $grades['BlBenedictDaswa'] ?? null);
     }
 }
