@@ -947,12 +947,14 @@
             "schema": {
               "type": "string",
               "enum": [
+                "BW",
                 "CA",
                 "FR",
                 "HR",
                 "IT",
                 "NL",
                 "PL",
+                "SZ",
                 "US",
                 "VA",
                 "ZA"
@@ -1120,12 +1122,14 @@
             "schema": {
               "type": "string",
               "enum": [
+                "BW",
                 "CA",
                 "FR",
                 "HR",
                 "IT",
                 "NL",
                 "PL",
+                "SZ",
                 "US",
                 "VA",
                 "ZA"
@@ -1296,12 +1300,14 @@
             "schema": {
               "type": "string",
               "enum": [
+                "BW",
                 "CA",
                 "FR",
                 "HR",
                 "IT",
                 "NL",
                 "PL",
+                "SZ",
                 "US",
                 "VA",
                 "ZA"
@@ -1482,12 +1488,14 @@
             "schema": {
               "type": "string",
               "enum": [
+                "BW",
                 "CA",
                 "FR",
                 "HR",
                 "IT",
                 "NL",
                 "PL",
+                "SZ",
                 "US",
                 "VA",
                 "ZA"
@@ -8492,12 +8500,14 @@
             "schema": {
               "type": "string",
               "enum": [
+                "BW",
                 "CA",
                 "FR",
                 "HR",
                 "IT",
                 "NL",
                 "PL",
+                "SZ",
                 "US",
                 "VA",
                 "ZA"
@@ -8574,12 +8584,14 @@
             "schema": {
               "type": "string",
               "enum": [
+                "BW",
                 "CA",
                 "FR",
                 "HR",
                 "IT",
                 "NL",
                 "PL",
+                "SZ",
                 "US",
                 "VA",
                 "ZA"
@@ -8657,12 +8669,14 @@
             "schema": {
               "type": "string",
               "enum": [
+                "BW",
                 "CA",
                 "FR",
                 "HR",
                 "IT",
                 "NL",
                 "PL",
+                "SZ",
                 "US",
                 "VA",
                 "ZA"
@@ -8728,12 +8742,14 @@
             "schema": {
               "type": "string",
               "enum": [
+                "BW",
                 "CA",
                 "FR",
                 "HR",
                 "IT",
                 "NL",
                 "PL",
+                "SZ",
                 "US",
                 "VA",
                 "ZA"
@@ -23021,12 +23037,14 @@
         "schema": {
           "type": "string",
           "enum": [
+            "BW",
             "CA",
             "FR",
             "HR",
             "IT",
             "NL",
             "PL",
+            "SZ",
             "US",
             "VA",
             "ZA"

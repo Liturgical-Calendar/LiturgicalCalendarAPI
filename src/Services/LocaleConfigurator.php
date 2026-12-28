@@ -73,9 +73,16 @@ final class LocaleConfigurator
         }
 
         $candidates = [];
+        $langRegion = '';
         if ($region !== '') {
             $langRegion = $primaryLanguage . '_' . $region;
             $candidates = [$langRegion . '.utf8', $langRegion . '.UTF-8', $langRegion];
+        }
+        // glibc has no locale for some regions of a language, such as English in Eswatini: its likely region stands in
+        $likelyRegion = LikelySubtags::regionFor($primaryLanguage);
+        if ($likelyRegion !== '' && $likelyRegion !== $region) {
+            $likely     = $primaryLanguage . '_' . $likelyRegion;
+            $candidates = array_merge($candidates, [$likely . '.utf8', $likely . '.UTF-8', $likely]);
         }
         $candidates = array_merge($candidates, [
             $primaryLanguage . '.utf8',
@@ -92,6 +99,9 @@ final class LocaleConfigurator
         $normalizedLocale = strtok($runtimeLocale, '.') ?: $runtimeLocale;
         if ($normalizedLocale === 'C' || $normalizedLocale === 'POSIX') {
             $normalizedLocale = $region !== '' ? $primaryLanguage . '_' . $region : $primaryLanguage;
+        } elseif ($langRegion !== '' && $normalizedLocale !== $langRegion) {
+            // A stand-in for the region asked for: ICU knows the region, and formats for it
+            $normalizedLocale = $langRegion;
         }
 
         // Pin gettext's catalog for THIS request, overriding any LANGUAGE a prior

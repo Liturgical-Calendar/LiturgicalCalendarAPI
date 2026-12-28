@@ -3,6 +3,10 @@
 <!--
 ## [v6.0](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/releases/tag/v6.0) (unreleased)
 
+* add the national calendars of Botswana (`BW`, `en_BW`) and Eswatini (`SZ`, `en_SZ`) (#1271). They share the proper calendar of the
+  Southern African Catholic Bishops' Conference with South Africa (`ZA`) through a new wider region, `southern-africa`, which now holds
+  it, and keep the Ascension on Thursday, as a holy day of obligation (SACBC Ordo 2026-2027, pp. 280-284). A locale glibc does not
+  install, such as `en_SZ`, falls back to its language's likely region (`en_US`) for the system locale, and is still reported as asked
 * Italian national and diocesan calendars dated before the First Sunday of Advent 2020 give the saints the names of the
   1983 Italian Missal where they differ from today's wording (#1262), from `missal_editions/<EDITION>/name_overrides/` files kept outside Weblate.
   The names of the IT_1983 proper (1983-2001) are corrected to the Missal's wording. See `docs/missal-editions.md`
