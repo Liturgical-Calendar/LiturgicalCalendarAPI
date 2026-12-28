@@ -45,9 +45,9 @@ final class CalendarHandlerMakesRoomForTest extends AbstractHandlerTestCase
 
     /**
      * The `moveEvent` rows of every national calendar: [nation, moved key, reason, makes_room_for or null, three years
-     * the row applies to].
+     * the row applies to, the year it applies from].
      *
-     * @return array<string, array{string, string, string, ?string, list<int>}>
+     * @return array<string, array{string, string, string, ?string, list<int>, int}>
      */
     public static function moveRows(): array
     {
@@ -78,7 +78,7 @@ final class CalendarHandlerMakesRoomForTest extends AbstractHandlerTestCase
                 self::assertIsInt($until);
                 // until_year is exclusive
                 $years                = array_values(array_filter([$until - 3, $until - 2, $until - 1], static fn (int $y): bool => $y >= $since));
-                $rows["$nation $key"] = [$nation, $key, $row['metadata']['reason'], $makesRoomFor, $years];
+                $rows["$nation $key"] = [$nation, $key, $row['metadata']['reason'], $makesRoomFor, $years, $since];
             }
         }
         return $rows;
@@ -120,7 +120,7 @@ final class CalendarHandlerMakesRoomForTest extends AbstractHandlerTestCase
 
     /** @param list<int> $years */
     #[DataProvider('moveRows')]
-    public function testEveryMoveNamesTheKeyOfTheCelebrationItMakesRoomFor(string $nation, string $key, string $reason, ?string $makesRoomFor, array $years): void
+    public function testEveryMoveNamesTheKeyOfTheCelebrationItMakesRoomFor(string $nation, string $key, string $reason, ?string $makesRoomFor, array $years, int $since): void
     {
         if (in_array($key, self::WITHOUT_A_KEY[$nation] ?? [], true)) {
             self::assertNull($makesRoomFor, "$nation $key makes room for no single celebration");
@@ -133,7 +133,7 @@ final class CalendarHandlerMakesRoomForTest extends AbstractHandlerTestCase
 
     /** @param list<int> $years */
     #[DataProvider('moveRows')]
-    public function testTheTransferMessagesNameBothCelebrations(string $nation, string $key, string $reason, ?string $makesRoomFor, array $years): void
+    public function testTheTransferMessagesNameBothCelebrations(string $nation, string $key, string $reason, ?string $makesRoomFor, array $years, int $since): void
     {
         if (in_array($key, self::WITHOUT_A_KEY[$nation] ?? [], true)) {
             $this->addToAssertionCount(1);
@@ -145,7 +145,14 @@ final class CalendarHandlerMakesRoomForTest extends AbstractHandlerTestCase
             foreach ($this->messagesOf($nation, $year) as $message) {
                 self::assertIsArray($message['event_keys']);
                 self::assertIsString($message['text']);
-                if (( $message['event_keys'][0] ?? null ) !== $key || false === str_contains($message['text'], $reason)) {
+                if (( $message['event_keys'][0] ?? null ) !== $key) {
+                    continue;
+                }
+                // The transfer and suppression messages quote the reason; the "has been moved since" and "not applied"
+                // messages name the nation and the year the row applies from instead, in every language.
+                $aboutTheMove = str_contains($message['text'], $reason)
+                    || ( str_contains($message['text'], "'$nation'") && str_contains($message['text'], (string) $since) );
+                if (false === $aboutTheMove) {
                     continue;
                 }
                 ++$found;

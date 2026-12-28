@@ -26,7 +26,8 @@
   region" and "Found a sanctorale data file for"), and an Ambrosian liturgical year now drops the dated messages outside it, as a Roman one does
 * a national `moveEvent` row may give the key of the celebration it makes room for in `metadata.makes_room_for` (#1312), and the messages
   about the move name it in `event_keys`, after the celebration moved. Every existing row that makes room for a single celebration has it, and
-  the Canadian and French rows' `reason` is now that celebration's name as the national calendar prints it, not a sentence
+  the Canadian and French rows' `reason` is now that celebration's name as the national calendar prints it (the Canadian feast of the martyrs,
+  printed in capitals, in title case), not a sentence
 * **breaking:** `/events/ambrosian/diocese/{diocese_id}` lists the diocese's own celebrations under their bare keys and with their printed
   names, as `/calendar/ambrosian/diocese/{diocese_id}` gives them (#1313): `SanDanieleComboni`, "S. Daniele Comboni, vescovo", no longer
   `milano_it_SanDanieleComboni`, "[ Arcidiocesi di Milano ] S. Daniele Comboni, vescovo". Roman dioceses are unchanged
