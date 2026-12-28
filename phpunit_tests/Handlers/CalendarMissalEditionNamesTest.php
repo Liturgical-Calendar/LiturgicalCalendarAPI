@@ -125,34 +125,88 @@ final class CalendarMissalEditionNamesTest extends AbstractHandlerTestCase
         self::assertSame('PROVA Annunciazione 1983', self::nameIn($events, 'Annunciation', 2016));
     }
 
+    public function testAGroupMembersPatronalCelebrationTakesTheSettledName(): void
+    {
+        $current = $this->nameOf('/calendar/nation/IT/2016', ['nation', 'IT', '2016'], 'Annunciation');
+        $this->useOverrides(['Annunciation' => ['name' => 'PROVA Annunciazione 1983', 'until' => '2016-03-30']], $this->soraPatronOfTheAnnunciation());
+        self::purgeEngineCache();
+        $events = $this->events('/calendar/group/it-lazio/2016', ['group', 'it-lazio', '2016']);
+        self::assertSame('2016-04-04', substr(self::dateOf($events, 'socaap_it_Annunciation', 2016), 0, 10), 'the patronal celebration must be beside the transferred one');
+        self::assertSame($current, self::nameIn($events, 'Annunciation', 2016));
+        self::assertStringEndsWith('] ' . $current, self::nameIn($events, 'socaap_it_Annunciation', 2016));
+    }
+
+    public function testAGroupMembersPatronalCelebrationKeepsAnOverrideStillInForce(): void
+    {
+        $this->useOverrides(['Annunciation' => ['name' => 'PROVA Annunciazione 1983', 'until' => '2016-04-10']], $this->soraPatronOfTheAnnunciation());
+        self::purgeEngineCache();
+        $events = $this->events('/calendar/group/it-lazio/2016', ['group', 'it-lazio', '2016']);
+        self::assertStringEndsWith('] PROVA Annunciazione 1983', self::nameIn($events, 'socaap_it_Annunciation', 2016));
+    }
+
     /**
      * Points the API at a copy of its tree, made of symbolic links, whose IT_1983 name overrides are the given ones.
      *
      * @param array<string,string|array{name:string,until:string}> $overrides
+     * @param array<string,string> $files more files of the copy, by their path from the root, with their content
      */
-    private function useOverrides(array $overrides): void
+    private function useOverrides(array $overrides, array $files = []): void
     {
         $real             = rtrim($this->savedApiFilePath, DIRECTORY_SEPARATOR);
         $this->shadowRoot = sys_get_temp_dir() . '/litcal-edition-names-' . bin2hex(random_bytes(4));
-        $edition          = JsonData::MISSAL_EDITIONS_FOLDER->value . '/IT_1983';
-        $parts            = explode('/', $edition);
-        // each folder on the way down to the edition is a real one holding links to its other entries
-        for ($depth = 0; $depth <= count($parts); $depth++) {
-            $relative = implode('/', array_slice($parts, 0, $depth));
-            $source   = $relative === '' ? $real : $real . '/' . $relative;
-            $target   = $relative === '' ? $this->shadowRoot : $this->shadowRoot . '/' . $relative;
-            $skip     = $depth < count($parts) ? $parts[$depth] : 'name_overrides';
-            mkdir($target, 0777, true);
-            foreach (scandir($source) ?: [] as $entry) {
-                if (in_array($entry, ['.', '..', $skip, EngineCache::DIRECTORY], true)) {
+        $overridesFile    = JsonData::MISSAL_EDITIONS_FOLDER->value . '/IT_1983/name_overrides/it_IT.json';
+        $files            = [$overridesFile => (string) json_encode($overrides, JSON_UNESCAPED_UNICODE)] + $files;
+        foreach ($files as $path => $content) {
+            $parts = explode('/', $path);
+            // each folder on the way down to the file is a real one holding links to its other entries
+            for ($depth = 0; $depth < count($parts); $depth++) {
+                $relative = implode('/', array_slice($parts, 0, $depth));
+                $source   = $relative === '' ? $real : $real . '/' . $relative;
+                $target   = $relative === '' ? $this->shadowRoot : $this->shadowRoot . '/' . $relative;
+                if (is_link($target)) {
+                    unlink($target);
+                }
+                if (is_dir($target)) {
                     continue;
                 }
-                symlink($source . '/' . $entry, $target . '/' . $entry);
+                mkdir($target, 0777, true);
+                foreach (is_dir($source) ? scandir($source) ?: [] : [] as $entry) {
+                    if (in_array($entry, ['.', '..', EngineCache::DIRECTORY], true)) {
+                        continue;
+                    }
+                    symlink($source . '/' . $entry, $target . '/' . $entry);
+                }
             }
+            $file = $this->shadowRoot . '/' . $path;
+            if (is_link($file)) {
+                unlink($file);
+            }
+            file_put_contents($file, $content);
         }
-        mkdir($this->shadowRoot . '/' . $edition . '/name_overrides');
-        file_put_contents($this->shadowRoot . '/' . $edition . '/name_overrides/it_IT.json', json_encode($overrides, JSON_UNESCAPED_UNICODE));
         Router::$apiFilePath = $this->shadowRoot . DIRECTORY_SEPARATOR;
+    }
+
+    /**
+     * Sora's calendar with one more row, which makes the Annunciation its patronal celebration without a name of its own.
+     *
+     * @return array<string,string>
+     */
+    private function soraPatronOfTheAnnunciation(): array
+    {
+        $path     = strtr(JsonData::DIOCESAN_CALENDAR_FILE->path(), [
+            Router::$apiFilePath => '',
+            '{nation}'           => 'IT',
+            '{diocese}'          => 'socaap_it',
+            '{diocese_name}'     => 'Diocesi di Sora - Cassino - Aquino - Pontecorvo',
+        ]);
+        $calendar = json_decode((string) file_get_contents($this->savedApiFilePath . $path), true, 512, JSON_THROW_ON_ERROR);
+        self::assertIsArray($calendar);
+        self::assertIsArray($calendar['litcal']);
+        $calendar['litcal'][] = [
+            'liturgical_event' => ['event_key' => 'Annunciation', 'grade' => 6],
+            'metadata'         => ['action' => 'makePatron', 'since_year' => 1970, 'form_rownum' => count($calendar['litcal'])],
+        ];
+        return [$path => (string) json_encode($calendar, JSON_UNESCAPED_UNICODE)];
     }
 
     private static function purgeEngineCache(): void

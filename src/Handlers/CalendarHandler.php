@@ -2160,7 +2160,8 @@ final class CalendarHandler extends AbstractHandler
      * Chooses the edition's name again by the date each sanctorale celebration settled on (#1309): a celebration
      * transferred across an edition's switch or across a name's cut-off takes the name in force on its new date.
      * A name a decree or a calendar layer has set since is left alone, even one that restores the text the edition gave.
-     * Called before the vigils are made, since they take their celebration's name.
+     * Called before a group's members are shown beside the celebrations and before the vigils are made, since both
+     * take their celebration's name; a member, shown beside, moves no celebration.
      */
     private function settleMissalEditionNames(): void
     {
@@ -8938,10 +8939,10 @@ final class CalendarHandler extends AbstractHandler
                 DiocesanLayerMode::SETTLED
             );
         }
-        $this->applyDiocesanGroupMembers();
-
-        // the celebrations' dates are settled now, and the vigils, made next, take their names
+        // the celebrations' dates are settled now: a group's members, shown beside them, and the vigils take their names
         $this->settleMissalEditionNames();
+
+        $this->applyDiocesanGroupMembers();
 
         $this->Cal->setSeasonsAndHolyDaysOfObligation($this->holyDaysOfObligationFromAdvent());
 
