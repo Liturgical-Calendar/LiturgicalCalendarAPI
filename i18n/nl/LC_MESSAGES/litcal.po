@@ -9,9 +9,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-28 21:30+0000\n"
-"PO-Revision-Date: 2026-12-26 22:21+0000\n"
+"PO-Revision-Date: 2026-12-29 00:42+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Dutch <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/nl/>\n"
@@ -996,7 +996,7 @@ msgid ""
 "The %1$s '%2$s' has been added on %3$s since %4$s (%5$s), applicable to the "
 "year %6$d."
 msgstr ""
-"De %1$s '%2$s' is toegevoegd op %3$s vanaf %4$d (%5$s), van toepassing in "
+"Het %1$s '%2$s' is toegevoegd op %3$s sinds %4$s (%5$s), van toepassing op "
 "het jaar %6$d."
 
 #: src/Handlers/CalendarHandler.php:3363 src/Handlers/CalendarHandler.php:3601
@@ -1083,9 +1083,9 @@ msgid ""
 "usually celebrated on %6$s, is suppressed by the %7$s '%8$s' in the year "
 "%9$d."
 msgstr ""
-"De %1$s '%2$s', toegevoegd aan de %3$s aan het Romeins Missaal vanaf %4$d "
-"(%5$s) en gewoonlijk gevierd op %6$s, wordt vervangen door de %7$s '%8$s' in "
-"het jaar %9$d."
+"Het %1$s '%2$s', toegevoegd in het %3$s van het Romeins Missaal sinds %4$s "
+"(%5$s) en gewoonlijk gevierd op %6$s, wordt onderdrukt door de %7$s '%8$s' "
+"in het jaar %9$d."
 
 #. translators:
 #.  1. Grade or rank of the liturgical event
@@ -1294,8 +1294,8 @@ msgid ""
 "The optional memorial '%1$s' has been transferred from Dec. 12 to Aug. 12 "
 "since %4$s (%2$s), applicable to the year %3$d."
 msgstr ""
-"De vrije gedachtenis '%1$s' is verplaatst van 12 december naar 12 augustus "
-"vanaf het jaar 2002 (%2$s), van toepassing in het jaar %3$d."
+"Het optionele gedachtenis '%1$s' is verplaatst van 12 dec. naar 12 aug. "
+"sinds %4$s (%2$s), van toepassing op het jaar %3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year, 4: Day from which the transfer applies
 #: src/Handlers/CalendarHandler.php:4320
@@ -1305,10 +1305,9 @@ msgid ""
 "a Sunday or Solemnity were it on Dec. 12, has however been transferred to "
 "Aug. 12 since %4$s (%2$s), applicable to the year %3$d."
 msgstr ""
-"De vrije gedachtenis '%1$s', die dit jaar vervangen zou worden door een "
-"zondag of hoogfeest als het op 12 december gevierd zou worden, is echter "
-"vanaf het jaar 2002 verplaatst naar 12 augustus (%2$s), van toepassing in "
-"het jaar %3$d."
+"Het optionele gedachtenis '%1$s', dat dit jaar zou zijn vervangen door een "
+"zondag of een plechtigheid als het op 12 dec. viel, is echter verplaatst "
+"naar 12 aug. sinds %4$s (%2$s), van toepassing op het jaar %3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year, 4: Coinciding LiturgicalEvent grade, 5: Coinciding LiturgicalEvent name, 6: Day from which the transfer applies
 #: src/Handlers/CalendarHandler.php:4341
@@ -1318,9 +1317,9 @@ msgid ""
 "since %6$s (%2$s), applicable to the year %3$d. However, it is superseded by "
 "the %4$s '%5$s' in the year %3$d."
 msgstr ""
-"De facultatieve herdenking '%1$s' is sinds het jaar 2002 (%2$s) verplaatst "
-"van 12 december naar 12 augustus, van toepassing op het jaar %3$d. Echter, "
-"in het jaar %3$d wordt het overschaduwd door de %4$s '%5$s'."
+"Het optionele gedachtenis '%1$s' is verplaatst van 12 dec. naar 12 aug. "
+"sinds %6$s (%2$s), van toepassing op het jaar %3$d. Echter, het wordt "
+"vervangen door de %4$s '%5$s' in het jaar %3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information
 #: src/Handlers/CalendarHandler.php:4381
