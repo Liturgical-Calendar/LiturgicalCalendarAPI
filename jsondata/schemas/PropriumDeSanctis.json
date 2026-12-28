@@ -71,6 +71,36 @@
                 "month",
                 "event_key"
             ],
+            "if": {
+                "properties": {
+                    "calendar": {
+                        "enum": [
+                            "GENERAL ROMAN",
+                            "AMBROSIAN"
+                        ]
+                    }
+                },
+                "required": [
+                    "calendar"
+                ]
+            },
+            "then": {
+                "$comment": "A row's own since_year and until_year are for a national Missal's rows only: the General Roman and Ambrosian calendars never read them (#1331).",
+                "not": {
+                    "anyOf": [
+                        {
+                            "required": [
+                                "since_year"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "until_year"
+                            ]
+                        }
+                    ]
+                }
+            },
             "title": "PropriumDeSanctis"
         },
         "ReadingsWithVigil": {
