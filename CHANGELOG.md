@@ -24,6 +24,14 @@
   `reinstated`, `coinciding`, `grade_changed`, `renamed`, `not_applied`, `settings`, `data_issue`, `info`; `event_keys` names the celebrations the
   message is about. Three log messages about missals and sanctorale files are gone ("Did not find any Missals for region", "Found Missals for
   region" and "Found a sanctorale data file for"), and an Ambrosian liturgical year now drops the dated messages outside it, as a Roman one does
+* a national `moveEvent` row may give the key of the celebration it makes room for in `metadata.makes_room_for` (#1312), and the messages
+  about the move name it in `event_keys`, after the celebration moved. Every existing row that makes room for a single celebration has it, and
+  the Canadian and French rows' `reason` is now that celebration's name as the national calendar prints it (the Canadian feast of the martyrs,
+  printed in capitals, in title case), not a sentence
+* the co-patrons of Europe are feasts from the years the Congregation's circular letters give (#1282): Sts Cyril and
+  Methodius from 1981, not 1980 (Prot. CD 199/81), and St Bridget and St Catherine of Siena from 2000, not 1999
+  (Prot. N. 2350/99/L). St Teresa Benedicta of the Cross (Edith Stein) is added to the calendars of Europe from 2000 by
+  the same letter, no longer in 1999. Italy keeps St Catherine, and Rome St Bridget, with its own grade until then
 * **breaking:** `/events/ambrosian/diocese/{diocese_id}` lists the diocese's own celebrations under their bare keys and with their printed
   names, as `/calendar/ambrosian/diocese/{diocese_id}` gives them (#1313): `SanDanieleComboni`, "S. Daniele Comboni, vescovo", no longer
   `milano_it_SanDanieleComboni`, "[ Arcidiocesi di Milano ] S. Daniele Comboni, vescovo". Roman dioceses are unchanged

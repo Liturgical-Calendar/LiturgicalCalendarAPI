@@ -69,7 +69,8 @@
                 "since_year": 1989,
                 "until_year": 2018,
                 "missal": "PL_1986",
-                "reason": "Błogosławiony Jerzy Matulewicz, biskup"
+                "reason": "Błogosławiony Jerzy Matulewicz, biskup",
+                "makes_room_for": "BlJerzyMatulewicz"
             }
         },
         {
@@ -124,7 +125,8 @@
                 "action": "moveEvent",
                 "since_year": 1975,
                 "missal": "PL_1986",
-                "reason": "Najświętsza Maryja Panna, Królowa Polski, główna patronka Polski"
+                "reason": "Najświętsza Maryja Panna, Królowa Polski, główna patronka Polski",
+                "makes_room_for": "OurLadyQueenOfPoland"
             }
         },
         {
@@ -236,7 +238,8 @@
                 "action": "moveEvent",
                 "since_year": 1972,
                 "missal": "PL_1986",
-                "reason": "Święty Wojciech, biskup i męczennik, główny patron Polski"
+                "reason": "Święty Wojciech, biskup i męczennik, główny patron Polski",
+                "makes_room_for": "StAdalbert"
             }
         },
         {
@@ -540,7 +543,8 @@
                 "since_year": 2026,
                 "until_year": 2027,
                 "missal": "PL_1986",
-                "reason": "Najświętsza Maryja Panna, Królowa Polski, główna patronka Polski"
+                "reason": "Najświętsza Maryja Panna, Królowa Polski, główna patronka Polski",
+                "makes_room_for": "OurLadyQueenOfPoland"
             }
         },
         {
@@ -872,7 +876,8 @@
                 "action": "moveEvent",
                 "since_year": 1976,
                 "missal": "PL_1986",
-                "reason": "Błogosławiona Maria Teresa Ledóchowska, dziewica"
+                "reason": "Błogosławiona Maria Teresa Ledóchowska, dziewica",
+                "makes_room_for": "BlMariaTeresaLedochowska"
             }
         },
         {
@@ -942,7 +947,8 @@
                 "action": "moveEvent",
                 "since_year": 1975,
                 "missal": "PL_1986",
-                "reason": "Święci Andrzej Świerad i Benedykt, pustelnicy"
+                "reason": "Święci Andrzej Świerad i Benedykt, pustelnicy",
+                "makes_room_for": "StsAndrewZoerardBenedict"
             }
         },
         {
@@ -1001,7 +1007,8 @@
                 "action": "moveEvent",
                 "since_year": 2003,
                 "missal": "PL_1986",
-                "reason": "Błogosławiony Czesław, prezbiter"
+                "reason": "Błogosławiony Czesław, prezbiter",
+                "makes_room_for": "BlCzeslaw"
             }
         },
         {
@@ -1043,7 +1050,8 @@
                 "action": "moveEvent",
                 "since_year": 2003,
                 "missal": "PL_1986",
-                "reason": "Święta Kinga, dziewica"
+                "reason": "Święta Kinga, dziewica",
+                "makes_room_for": "StKinga"
             }
         },
         {
@@ -1229,7 +1237,8 @@
                 "action": "moveEvent",
                 "since_year": 2002,
                 "missal": "PL_1986",
-                "reason": "Święty Wacław, męczennik"
+                "reason": "Święty Wacław, męczennik",
+                "makes_room_for": "StWenceslaus"
             }
         },
         {
@@ -1303,7 +1312,8 @@
                 "since_year": 1975,
                 "until_year": 2017,
                 "missal": "PL_1986",
-                "reason": "Błogosławiony Wincenty Kadłubek, biskup"
+                "reason": "Błogosławiony Wincenty Kadłubek, biskup",
+                "makes_room_for": "BlWincentyKadlubek"
             }
         },
         {
@@ -1317,7 +1327,8 @@
                 "since_year": 1975,
                 "until_year": 2017,
                 "missal": "PL_1986",
-                "reason": "Błogosławiony Wincenty Kadłubek, biskup"
+                "reason": "Błogosławiony Wincenty Kadłubek, biskup",
+                "makes_room_for": "BlWincentyKadlubek"
             }
         },
         {
@@ -1388,7 +1399,8 @@
                 "action": "moveEvent",
                 "since_year": 1975,
                 "missal": "PL_1986",
-                "reason": "Święta Jadwiga Śląska"
+                "reason": "Święta Jadwiga Śląska",
+                "makes_room_for": "StHedwig"
             }
         },
         {
@@ -1528,7 +1540,8 @@
                 "action": "moveEvent",
                 "since_year": 1989,
                 "missal": "PL_1986",
-                "reason": "Błogosławiona Karolina Kózkówna, dziewica i męczennica"
+                "reason": "Błogosławiona Karolina Kózkówna, dziewica i męczennica",
+                "makes_room_for": "BlKarolinaKozka"
             }
         },
         {

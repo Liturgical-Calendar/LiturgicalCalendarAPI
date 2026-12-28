@@ -24,7 +24,8 @@
                 "action": "moveEvent",
                 "since_year": 2011,
                 "missal": "CA_2011",
-                "reason": "make way for Saint André Bessette on January 7"
+                "reason": "St. André Bessette, Religious",
+                "makes_room_for": "StAndreBessette"
             }
         },
         {
@@ -118,7 +119,8 @@
                 "action": "moveEvent",
                 "since_year": 2016,
                 "missal": "CA_2016",
-                "reason": "make way for Saint Marie de l'Incarnation on April 30"
+                "reason": "St. Marie de l’Incarnation, Religious",
+                "makes_room_for": "StMariedelIncarnation"
             }
         },
         {
@@ -311,7 +313,8 @@
                 "action": "moveEvent",
                 "since_year": 2016,
                 "missal": "CA_2016",
-                "reason": "make way for StsJeanBrebeuf on September 26"
+                "reason": "Sts. Jean de Brébeuf, Isaac Jogues, Priests, and Companions, Martyrs, Secondary Patrons of Canada",
+                "makes_room_for": "StsJeanBrebeuf"
             }
         },
         {
@@ -390,7 +393,8 @@
                 "action": "moveEvent",
                 "since_year": 2016,
                 "missal": "CA_2016",
-                "reason": "make way for Saint Marguerite d'Youville on October 16"
+                "reason": "St. Marguerite d’Youville, Religious",
+                "makes_room_for": "StMargueritedYouville"
             }
         },
         {
@@ -403,7 +407,8 @@
                 "action": "moveEvent",
                 "since_year": 2016,
                 "missal": "CA_2016",
-                "reason": "make way for Saint Marguerite d'Youville on October 16"
+                "reason": "St. Marguerite d’Youville, Religious",
+                "makes_room_for": "StMargueritedYouville"
             }
         },
         {

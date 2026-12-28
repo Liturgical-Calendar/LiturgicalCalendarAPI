@@ -19509,11 +19509,12 @@
             ]
         },
         {
-            "text": "The optional memorial '<i>Saint Raymond of Penyafort, Priest</i>' is transferred from January 7th to January 8th as per the 2011 Roman Missal issued by the CCCB, to make room for '<i>make way for Saint André Bessette on January 7</i>': applicable to the year 2025.",
+            "text": "The optional memorial '<i>Saint Raymond of Penyafort, Priest</i>' is transferred from January 7th to January 8th as per the 2011 Roman Missal issued by the CCCB, to make room for '<i>St. André Bessette, Religious</i>': applicable to the year 2025.",
             "kind": "moved",
             "date": "2025-01-08T00:00:00+00:00",
             "event_keys": [
-                "StRayPenyafort"
+                "StRayPenyafort",
+                "StAndreBessette"
             ]
         },
         {
@@ -19557,11 +19558,12 @@
             ]
         },
         {
-            "text": "The optional memorial '<i>Saint Pius V, Pope</i>' is transferred from April 30th to May 1st as per the 2016 Roman Missal issued by the CCCB, to make room for '<i>make way for Saint Marie de l'Incarnation on April 30</i>': applicable to the year 2025.",
+            "text": "The optional memorial '<i>Saint Pius V, Pope</i>' is transferred from April 30th to May 1st as per the 2016 Roman Missal issued by the CCCB, to make room for '<i>St. Marie de l’Incarnation, Religious</i>': applicable to the year 2025.",
             "kind": "moved",
             "date": "2025-05-01T00:00:00+00:00",
             "event_keys": [
-                "StPiusV"
+                "StPiusV",
+                "StMariedelIncarnation"
             ]
         },
         {
@@ -19653,11 +19655,12 @@
             ]
         },
         {
-            "text": "The optional memorial '<i>Saints Cosmas and Damian, Martyrs</i>' is transferred from September 26th to September 25th as per the 2016 Roman Missal issued by the CCCB, to make room for '<i>make way for StsJeanBrebeuf on September 26</i>': applicable to the year 2025.",
+            "text": "The optional memorial '<i>Saints Cosmas and Damian, Martyrs</i>' is transferred from September 26th to September 25th as per the 2016 Roman Missal issued by the CCCB, to make room for '<i>Sts. Jean de Brébeuf, Isaac Jogues, Priests, and Companions, Martyrs, Secondary Patrons of Canada</i>': applicable to the year 2025.",
             "kind": "moved",
             "date": "2025-09-25T00:00:00+00:00",
             "event_keys": [
-                "StsCosmasDamian"
+                "StsCosmasDamian",
+                "StsJeanBrebeuf"
             ]
         },
         {
@@ -19693,19 +19696,21 @@
             ]
         },
         {
-            "text": "The optional memorial '<i>Saint Hedwig, Religious</i>' is transferred from October 16th to October 20th as per the 2016 Roman Missal issued by the CCCB, to make room for '<i>make way for Saint Marguerite d'Youville on October 16</i>': applicable to the year 2025.",
+            "text": "The optional memorial '<i>Saint Hedwig, Religious</i>' is transferred from October 16th to October 20th as per the 2016 Roman Missal issued by the CCCB, to make room for '<i>St. Marguerite d’Youville, Religious</i>': applicable to the year 2025.",
             "kind": "moved",
             "date": "2025-10-20T00:00:00+00:00",
             "event_keys": [
-                "StHedwig"
+                "StHedwig",
+                "StMargueritedYouville"
             ]
         },
         {
-            "text": "The optional memorial '<i>Saint Margaret Mary Alacoque, Virgin</i>' is transferred from October 16th to October 20th as per the 2016 Roman Missal issued by the CCCB, to make room for '<i>make way for Saint Marguerite d'Youville on October 16</i>': applicable to the year 2025.",
+            "text": "The optional memorial '<i>Saint Margaret Mary Alacoque, Virgin</i>' is transferred from October 16th to October 20th as per the 2016 Roman Missal issued by the CCCB, to make room for '<i>St. Marguerite d’Youville, Religious</i>': applicable to the year 2025.",
             "kind": "moved",
             "date": "2025-10-20T00:00:00+00:00",
             "event_keys": [
-                "StMargaretAlacoque"
+                "StMargaretAlacoque",
+                "StMargueritedYouville"
             ]
         },
         {

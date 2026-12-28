@@ -105,6 +105,14 @@ final class LiturgicalEventCollection
     private ReinstatedEventsMap $reinstatedEvents;
 
     /**
+     * The keys of the celebrations whose name {@see self::setProperty()} was asked to set, even to the name they already
+     * had: those a decree or a calendar layer has named (#1309).
+     *
+     * @var array<string,true>
+     */
+    private array $namedKeys = [];
+
+    /**
      * The date of the Baptism of the Lord, kept when the celebration is added. It ends Christmas Time and begins
      * Ordinary Time, so the engine still needs it when a proper Solemnity has replaced the celebration on its day.
      */
@@ -1013,6 +1021,9 @@ final class LiturgicalEventCollection
                 throw new \InvalidArgumentException(__METHOD__ . ": liturgical event `{$key}` disappeared from the collection between the key check and the lookup.");
             }
             if ($reflect->hasProperty($property)) {
+                if ($property === 'name') {
+                    $this->namedKeys[$key] = true;
+                }
                 $oldValue        = $litEvent->{$property};
                 $reflectProperty = $reflect->getProperty($property);
 
@@ -2913,5 +2924,15 @@ final class LiturgicalEventCollection
         $this->liturgicalEvents->mergeCollections($litEvents->liturgicalEvents);
         $this->suppressedEvents->merge($litEvents->suppressedEvents);
         $this->reinstatedEvents->merge($litEvents->reinstatedEvents);
+        $this->namedKeys += $litEvents->namedKeys;
+    }
+
+    /**
+     * Whether {@see self::setProperty()} was asked to set the name of the celebration with this key, even to the name it
+     * already had (#1309).
+     */
+    public function nameWasSet(string $key): bool
+    {
+        return isset($this->namedKeys[$key]);
     }
 }

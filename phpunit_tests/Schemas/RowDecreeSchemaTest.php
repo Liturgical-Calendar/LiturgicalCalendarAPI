@@ -334,6 +334,17 @@ class RowDecreeSchemaTest extends TestCase
         self::validate(LitSchema::NATIONAL, $event, $base, []);
     }
 
+    public function testAMoveMayNameTheKeyOfTheCelebrationItMakesRoomFor(): void
+    {
+        $event = ['event_key' => 'StRayPenyafort', 'month' => 1, 'day' => 8];
+        $base  = ['action' => 'moveEvent', 'since_year' => 2016, 'missal' => 'CA_2016', 'reason' => 'St. André Bessette, Religious'];
+
+        self::validate(LitSchema::NATIONAL, $event, $base, ['makes_room_for' => 'StAndreBessette']);
+
+        $this->expectException(InvalidValue::class);
+        self::validate(LitSchema::NATIONAL, $event, $base, ['makes_room_for' => 'St. André Bessette']);
+    }
+
     public function testAWiderRegionRowStillNeedsItsUrl(): void
     {
         $this->expectException(InvalidValue::class);

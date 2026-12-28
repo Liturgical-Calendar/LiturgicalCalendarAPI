@@ -221,6 +221,13 @@ final class CalendarHandler extends AbstractHandler
 
     /** The national calendar's Missal editions and their name overrides and notes (#1262, #1270), built on first use. */
     private ?MissalEditionData $missalEditionData = null;
+    /**
+     * The sanctorale names chosen by the usual date, per civil year and event key: the plain name and the one given
+     * (#1309). {@see self::settleMissalEditionNames()} chooses again once the celebration's date is settled.
+     *
+     * @var array<int,array<string,array{plain:string,given:string}>>
+     */
+    private array $missalEditionNames = [];
     /** @var list<WiderRegionLayer> In the nation's declared order; built with the locale in applyCalendarI18nData(). */
     private array $WiderRegionLayers = [];
     private PropriumDeTemporeMap $PropriumDeTempore;
@@ -2129,16 +2136,53 @@ final class CalendarHandler extends AbstractHandler
             if (false === checkdate($event->month, $event->day, $this->CalendarParams->Year)) {
                 continue;
             }
-            $date     = new \DateTimeImmutable(
+            $date = new \DateTimeImmutable(
                 sprintf('%04d-%02d-%02d', $this->CalendarParams->Year, $event->month, $event->day),
                 new \DateTimeZone('UTC')
             );
+            if (false === array_key_exists($event->event_key, $names)) {
+                continue;
+            }
+            $plain    = $names[$event->event_key];
             $override = $editions->overrideName($event->event_key, $date);
             if ($override !== null) {
                 $names[$event->event_key] = $override;
             }
+            $this->missalEditionNames[$this->CalendarParams->Year][$event->event_key] = [
+                'plain' => $plain,
+                'given' => $names[$event->event_key],
+            ];
         }
         return $names;
+    }
+
+    /**
+     * Chooses the edition's name again by the date each sanctorale celebration settled on (#1309): a celebration
+     * transferred across an edition's switch or across a name's cut-off takes the name in force on its new date.
+     * A name a decree or a calendar layer has set since is left alone, even one that restores the text the edition gave.
+     * Called before a group's members are shown beside the celebrations and before the vigils are made, since both
+     * take their celebration's name; a member, shown beside, moves no celebration.
+     */
+    private function settleMissalEditionNames(): void
+    {
+        $editions = $this->missalEditionData();
+        $given    = $this->missalEditionNames[$this->CalendarParams->Year] ?? [];
+        if ($editions === null || $given === []) {
+            return;
+        }
+        foreach ($this->Cal->getLiturgicalEventsCollection() as $event) {
+            $names = $given[$event->event_key] ?? null;
+            // left alone: a name a decree or a layer has set, even back to the edition's earlier wording, and one
+            // written outside setProperty(), such as a diocese's prefix
+            if ($names === null || $this->Cal->nameWasSet($event->event_key) || $event->name !== $names['given']) {
+                continue;
+            }
+            $date = new \DateTimeImmutable($event->date->format('Y-m-d'), new \DateTimeZone('UTC'));
+            $name = $editions->overrideName($event->event_key, $date) ?? $names['plain'];
+            if ($name !== $event->name) {
+                $event->name = $name;
+            }
+        }
     }
 
     /**
@@ -5782,7 +5826,7 @@ final class CalendarHandler extends AbstractHandler
                         throw new ServiceUnavailableException('eh daje. Hemo provato a recuperare l\'evento dal calendario, e non c\'era. Hemo provato a recuperarlo dagli eventi soppressi, e non c\'era. Ma \'ndo è andato a fini\'?');
                     }
                     $decree = $litEventItemMetadata->missal === null ? $litEventItemMetadata->decree : null;
-                    $this->message(MessageKind::MOVED, date: $litEventNewDate, eventKeys: [$liturgicalEvent->event_key], text: sprintf(
+                    $this->message(MessageKind::MOVED, date: $litEventNewDate, eventKeys: $litEventItemMetadata->eventKeys($liturgicalEvent->event_key), text: sprintf(
                         null === $decree
                             /**translators:
                              * 1. Liturgical grade
@@ -5816,7 +5860,7 @@ final class CalendarHandler extends AbstractHandler
                     ));
                     $this->moveLiturgicalEventDate($liturgicalEvent->event_key, $litEventNewDate, $litEventItemMetadata);
                 } else {
-                    $this->message(MessageKind::NOT_APPLIED, date: $litEventNewDate, eventKeys: [$liturgicalEvent->event_key], text: sprintf(
+                    $this->message(MessageKind::NOT_APPLIED, date: $litEventNewDate, eventKeys: $litEventItemMetadata->eventKeys($liturgicalEvent->event_key), text: sprintf(
                         /**translators:
                          * 1. Name of the liturgical event
                          * 2. New date of the liturgical event
@@ -5847,7 +5891,7 @@ final class CalendarHandler extends AbstractHandler
         } else {
             if (null !== $existingLitEvent) {
                 $decree = $litEventItemMetadata->missal === null ? $litEventItemMetadata->decree : null;
-                $this->message(MessageKind::NOT_APPLIED, date: $litEventNewDate, eventKeys: [$liturgicalEvent->event_key], text: sprintf(
+                $this->message(MessageKind::NOT_APPLIED, date: $litEventNewDate, eventKeys: $litEventItemMetadata->eventKeys($liturgicalEvent->event_key), text: sprintf(
                     null === $decree
                         /**translators:
                          * 1. event_key of the liturgical event
@@ -6441,7 +6485,7 @@ final class CalendarHandler extends AbstractHandler
 
             //If the liturgical event has been successfully recreated, let's make a note about that
             if ($litEvent !== null) {
-                $this->message(MessageKind::MOVED, date: $newDate, eventKeys: [$event_key], text: sprintf(
+                $this->message(MessageKind::MOVED, date: $newDate, eventKeys: $metadata->eventKeys($event_key), text: sprintf(
                     $metadata->missal !== null
                         ? /**translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. New liturgical event name, 4: Requested calendar year, 5. Old date, 6. New date, 7. Roman Missal edition */
                           _('The %1$s \'%2$s\' is transferred from %5$s to %6$s as per the %7$s, to make room for \'%3$s\': applicable to the year %4$d.')
@@ -6462,7 +6506,7 @@ final class CalendarHandler extends AbstractHandler
                 $oldDateStr                = $this->localeDateFormatter->formatLocalizedDate($litEvent->date);
                 $coincidingLiturgicalEvent = $this->Cal->determineSundaySolemnityOrFeast($newDate, $event_key);
                 //If the new date is already covered by a Solemnity, Feast or Memorial, then we can't move the celebration, so we simply suppress it
-                $this->message(MessageKind::SUPPRESSED, date: $newDate, eventKeys: [$event_key, $coincidingLiturgicalEvent->event->event_key], text: sprintf(
+                $this->message(MessageKind::SUPPRESSED, date: $newDate, eventKeys: $metadata->eventKeys($event_key, $coincidingLiturgicalEvent->event->event_key), text: sprintf(
                     $metadata->missal !== null
                         ? /**translators: 1. LiturgicalEvent grade, 2. LiturgicalEvent name, 3. Old date, 4. New date, 5. Roman Missal edition, 6. New liturgical event name, 7. Superseding liturgical event grade, 8. Superseding liturgical event name, 9: Requested calendar year */
                           _('The %1$s \'%2$s\' would have been transferred from %3$s to %4$s as per the %5$s, to make room for \'%6$s\', however it is suppressed by the %7$s \'%8$s\' in the year %9$d.')
@@ -8895,6 +8939,9 @@ final class CalendarHandler extends AbstractHandler
                 DiocesanLayerMode::SETTLED
             );
         }
+        // the celebrations' dates are settled now: a group's members, shown beside them, and the vigils take their names
+        $this->settleMissalEditionNames();
+
         $this->applyDiocesanGroupMembers();
 
         $this->Cal->setSeasonsAndHolyDaysOfObligation($this->holyDaysOfObligationFromAdvent());

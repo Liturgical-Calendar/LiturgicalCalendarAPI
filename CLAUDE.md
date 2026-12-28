@@ -366,7 +366,9 @@ text instead — which is how a stale `locales` declaration surfaces.
   every `setProperty` row with `property: grade`, in every rite and at every level, and optional elsewhere; where no
   source is known it ends "(source not yet traced)", and `docs/decrees/row-sources.md` holds the evidence for each. On a
   `moveEvent` row `reason` means something else and is required: the name of the celebration the move makes room for,
-  which the transfer message quotes ("to make room for '…'"), never a sentence. A
+  which the transfer message quotes ("to make room for '…'"), never a sentence; its optional `makes_room_for` gives that
+  celebration's event key, which the messages about the move name in `event_keys` after the celebration moved (#1312), and
+  is left out only when the move makes room for no single celebration. A
   national `moveEvent` row needs a `missal` or a `decree`; without a missal the transfer message cites the decree (e.g.
   "a decree of the Apostolic See (Prot. N. …)"). `/data` writes are validated against the same schemas, so a PUT or
   PATCH lacking a required `reason` gets a 422 whose detail names the field.

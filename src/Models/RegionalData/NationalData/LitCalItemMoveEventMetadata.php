@@ -18,6 +18,9 @@ final class LitCalItemMoveEventMetadata extends LiturgicalEventMetadata
 
     public readonly string $reason;
 
+    /** The event key of the celebration the move makes room for, when it makes room for a single one (#1312). */
+    public readonly ?string $makes_room_for;
+
     /**
      * Constructor for LitCalItemMoveEventMetadata.
      *
@@ -33,10 +36,11 @@ final class LitCalItemMoveEventMetadata extends LiturgicalEventMetadata
      * @param ?string $missal The name of the missal
      * @param string $reason The reason for the move
      * @param ?RowDecree $decree The decree on which the move rests, when it is not a Missal
+     * @param ?string $makes_room_for The event key of the celebration the move makes room for
      *
      * @throws \ValueError If neither a missal nor a decree is given
      */
-    private function __construct(int $since_year, ?int $until_year, ?string $missal, string $reason, ?RowDecree $decree = null)
+    private function __construct(int $since_year, ?int $until_year, ?string $missal, string $reason, ?RowDecree $decree = null, ?string $makes_room_for = null)
     {
         parent::__construct($since_year, $until_year);
         if ($missal === null && $decree === null) {
@@ -46,6 +50,8 @@ final class LitCalItemMoveEventMetadata extends LiturgicalEventMetadata
         $this->action = CalEventAction::MoveEvent;
         $this->missal = $missal;
         $this->reason = $reason;
+
+        $this->makes_room_for = $makes_room_for;
     }
 
     /**
@@ -57,8 +63,9 @@ final class LitCalItemMoveEventMetadata extends LiturgicalEventMetadata
      * - missal (string, optional when a decree is given): the name of the missal
      * - decree (object, optional when a missal is given): the decree on which the move rests
      * - reason (string): the reason for the move
+     * - makes_room_for (string, optional): the event key of the celebration the move makes room for
      *
-     * @param \stdClass&object{since_year:int,until_year:int|null,missal?:string,reason:string,decree?:\stdClass} $data The stdClass object containing the properties of the class.
+     * @param \stdClass&object{since_year:int,until_year:int|null,missal?:string,reason:string,decree?:\stdClass,makes_room_for?:string} $data The stdClass object containing the properties of the class.
      * @return static The newly created instance.
      * @throws \ValueError if the required properties are not present in the stdClass object or if the properties have invalid types.
      */
@@ -73,7 +80,8 @@ final class LitCalItemMoveEventMetadata extends LiturgicalEventMetadata
             $data->until_year ?? null,
             $data->missal ?? null,
             $data->reason,
-            isset($data->decree) ? RowDecree::fromObject($data->decree) : null
+            isset($data->decree) ? RowDecree::fromObject($data->decree) : null,
+            $data->makes_room_for ?? null
         );
     }
 
@@ -88,8 +96,9 @@ final class LitCalItemMoveEventMetadata extends LiturgicalEventMetadata
      *
      * Optional keys:
      * - until_year (int|null): The year until when the metadata is applied.
+     * - makes_room_for (string): The event key of the celebration the move makes room for.
      *
-     * @param array{since_year:int,until_year:int|null,missal?:string,reason:string,decree?:array<string,mixed>|\stdClass} $data The associative array containing the properties of the class.
+     * @param array{since_year:int,until_year:int|null,missal?:string,reason:string,decree?:array<string,mixed>|\stdClass,makes_room_for?:string} $data The associative array containing the properties of the class.
      * @return static A new instance of the class.
      * @throws \ValueError If the required keys are not present in the array.
      */
@@ -104,8 +113,26 @@ final class LitCalItemMoveEventMetadata extends LiturgicalEventMetadata
             $data['until_year'] ?? null,
             $data['missal'] ?? null,
             $data['reason'],
-            self::decreeFromArray($data['decree'] ?? null)
+            self::decreeFromArray($data['decree'] ?? null),
+            $data['makes_room_for'] ?? null
         );
+    }
+
+    /**
+     * The keys a message about the move names: the celebration moved, then the one it makes room for, if the row names
+     * it, then any others the message is about.
+     *
+     * @param string $eventKey The key of the celebration moved.
+     * @param string ...$others The keys of the other celebrations the message is about.
+     * @return list<string>
+     */
+    public function eventKeys(string $eventKey, string ...$others): array
+    {
+        $keys = [$eventKey];
+        if (null !== $this->makes_room_for) {
+            $keys[] = $this->makes_room_for;
+        }
+        return array_values(array_unique([...$keys, ...array_values($others)]));
     }
 
     /**
