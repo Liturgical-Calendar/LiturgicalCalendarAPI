@@ -250,6 +250,49 @@ final class MissalMetadataMap implements \IteratorAggregate, \JsonSerializable
 
     public function buildIndex(): void
     {
+        if ($this->restoreFromCache()) {
+            return;
+        }
+
+        $source = MissalCatalog::for($this->rite);
+        $this->assertMissalFolders();
+
+        // The folder scan answers only "which editions are present on disk". Identity — id, region,
+        // name, year limits — comes from the rite's MissalSource. Deriving the id from the folder
+        // NAME is what made `propriumdesanctis_2024` read with region VA (#953) — the wrong region
+        // for what MissalSource declares as an AMBROSIAN edition. The Ambrosian typical edition's
+        // id was later renamed to EDITIO_TYPICA_2024 (#953 round 1), which happens to be the exact
+        // string the old, since-removed folder-name derivation produced; region is what still
+        // tells the two apart, since the derivation defaulted to VA and MissalSource says
+        // AMBROSIAN.
+        foreach ($source->getMissalIds() as $missalId) {
+            $missal = $this->missalEntry($source, $missalId);
+            if (null !== $missal) {
+                $this->addMissal($missal);
+            }
+        }
+
+        // Identity comes from the source, the same as every other fact derived in this loop —
+        // NOT from a rite conditional, which would silently fall through to the Roman catalogue
+        // for a rite this file has not been taught about yet.
+        $this->allMissals = $source->produceMetadata();
+
+        // Both maps are ordered here rather than left in the order the loop above happened to visit
+        // them, which is `getMissalIds()`'s declaration order (#964).
+        $this->missals    = self::sortByEdition($this->missals, $source);
+        $this->allMissals = self::sortByEdition($this->allMissals, $source);
+
+        ApcuCache::store($this->cacheKey(), [
+            'missals'    => $this->missals,
+            'allMissals' => $this->allMissals
+        ], 600);
+    }
+
+    /**
+     * Serves the index from the cache, when its entry is usable: sets both maps and answers true.
+     */
+    private function restoreFromCache(): bool
+    {
         // #836: both the decision and the calls belong to ApcuCache, which lives in
         // `LiturgicalCalendar\Api`. An unqualified `apcu_store()` written *here* would resolve against
         // `LiturgicalCalendar\Api\Models\MissalsPath` first and so could reach a different function
@@ -276,7 +319,7 @@ final class MissalMetadataMap implements \IteratorAggregate, \JsonSerializable
             // Sorted again on read rather than trusted from the entry (#964). The key
             // (`litcal_missals_index_{rite}`) is unversioned, so an entry written by a revision whose
             // ordering differed — pre-#964 code, most immediately — comes back in whatever order it was
-            // stored in, and this early return never reaches the sort on the miss path below. Versioning
+            // stored in, and a cache hit never reaches the sort on `buildIndex()`'s miss path. Versioning
             // the key instead would fix only the entries alive at one deploy and would rely on somebody
             // remembering to bump a constant whenever the ordering changes: the "correct by convention"
             // failure #964 exists to remove. Sorting on read cannot be forgotten, and a `uasort` over
@@ -286,10 +329,17 @@ final class MissalMetadataMap implements \IteratorAggregate, \JsonSerializable
 
             $this->missals    = self::sortByEdition($missals, $cachedSource);
             $this->allMissals = self::sortByEdition($allMissals, $cachedSource);
-            return;
+            return true;
         }
 
-        $source      = MissalCatalog::for($this->rite);
+        return false;
+    }
+
+    /**
+     * Checks that the rite's missals folder can be read and holds at least one sanctorale folder.
+     */
+    private function assertMissalFolders(): void
+    {
         $missalsPath = JsonData::missalsFolderFor($this->rite)->path();
 
         if (false === is_readable($missalsPath)) {
@@ -304,67 +354,48 @@ final class MissalMetadataMap implements \IteratorAggregate, \JsonSerializable
         if (count($missalFolderPaths) === 0) {
             throw new NotFoundException('No Missals found');
         }
+    }
 
-        // The folder scan answers only "which editions are present on disk". Identity — id, region,
-        // name, year limits — comes from the rite's MissalSource. Deriving the id from the folder
-        // NAME is what made `propriumdesanctis_2024` read with region VA (#953) — the wrong region
-        // for what MissalSource declares as an AMBROSIAN edition. The Ambrosian typical edition's
-        // id was later renamed to EDITIO_TYPICA_2024 (#953 round 1), which happens to be the exact
-        // string the old, since-removed folder-name derivation produced; region is what still
-        // tells the two apart, since the derivation defaulted to VA and MissalSource says
-        // AMBROSIAN.
-        foreach ($source->getMissalIds() as $missalId) {
-            $structureFile = $source->getSanctoraleFileName($missalId);
-            if (false === $structureFile || false === file_exists($structureFile)) {
-                continue;
-            }
-
-            $missal = [
-                'missal_id' => $missalId,
-                'region'    => $source->regionFor($missalId),
-            ];
-
-            $i18nPath = $source->getSanctoraleI18nFilePath($missalId);
-            if (is_string($i18nPath) && is_readable($i18nPath)) {
-                $locales = [];
-                foreach (new \DirectoryIterator('glob://' . rtrim($i18nPath, '/\\') . '/*.json') as $f) {
-                    $locales[] = $f->getBasename('.json');
-                }
-                sort($locales);
-                $missal['locales'] = $locales;
-            } else {
-                // `MissalMetadata::$locales` is `array` (non-nullable): `RomanMissal::produceMetadata()`
-                // uses the same empty-array convention for "no locale files", never null — `api_path`
-                // is the field that already carries the "no sanctorale data at all" signal (it goes
-                // null, not `locales`), so this stays consistent with that split rather than inventing
-                // a second one. A missal with a structure file but no `i18n/` folder (reachable once
-                // #957 lands a rite with sparser data) would otherwise hit a TypeError here.
-                $missal['locales'] = [];
-            }
-
-            $missal['name']           = $source->getName($missalId);
-            $missal['year_limits']    = $source->getYearLimits($missalId);
-            $missal['year_published'] = $missal['year_limits']['since_year'];
-            $missal['api_path']       = Router::$apiPath . '/missals/' . $this->rite->value . '/' . $missalId;
-            if ($this->rite === Rite::ROMAN) {
-                $missal += RomanMissal::inForceDays($missalId);
-            }
-            $this->addMissal(MissalMetadata::fromArray($missal));
+    /**
+     * The metadata of one edition present on disk, or null when its sanctorale structure file is missing.
+     */
+    private function missalEntry(MissalSource $source, string $missalId): ?MissalMetadata
+    {
+        $structureFile = $source->getSanctoraleFileName($missalId);
+        if (false === $structureFile || false === file_exists($structureFile)) {
+            return null;
         }
 
-        // Identity comes from the source, the same as every other fact derived in this loop —
-        // NOT from a rite conditional, which would silently fall through to the Roman catalogue
-        // for a rite this file has not been taught about yet.
-        $this->allMissals = $source->produceMetadata();
+        $missal = [
+            'missal_id' => $missalId,
+            'region'    => $source->regionFor($missalId),
+        ];
 
-        // Both maps are ordered here rather than left in the order the loop above happened to visit
-        // them, which is `getMissalIds()`'s declaration order (#964).
-        $this->missals    = self::sortByEdition($this->missals, $source);
-        $this->allMissals = self::sortByEdition($this->allMissals, $source);
+        $i18nPath = $source->getSanctoraleI18nFilePath($missalId);
+        if (is_string($i18nPath) && is_readable($i18nPath)) {
+            $locales = [];
+            foreach (new \DirectoryIterator('glob://' . rtrim($i18nPath, '/\\') . '/*.json') as $f) {
+                $locales[] = $f->getBasename('.json');
+            }
+            sort($locales);
+            $missal['locales'] = $locales;
+        } else {
+            // `MissalMetadata::$locales` is `array` (non-nullable): `RomanMissal::produceMetadata()`
+            // uses the same empty-array convention for "no locale files", never null — `api_path`
+            // is the field that already carries the "no sanctorale data at all" signal (it goes
+            // null, not `locales`), so this stays consistent with that split rather than inventing
+            // a second one. A missal with a structure file but no `i18n/` folder (reachable once
+            // #957 lands a rite with sparser data) would otherwise hit a TypeError here.
+            $missal['locales'] = [];
+        }
 
-        ApcuCache::store($this->cacheKey(), [
-            'missals'    => $this->missals,
-            'allMissals' => $this->allMissals
-        ], 600);
+        $missal['name']           = $source->getName($missalId);
+        $missal['year_limits']    = $source->getYearLimits($missalId);
+        $missal['year_published'] = $missal['year_limits']['since_year'];
+        $missal['api_path']       = Router::$apiPath . '/missals/' . $this->rite->value . '/' . $missalId;
+        if ($this->rite === Rite::ROMAN) {
+            $missal += RomanMissal::inForceDays($missalId);
+        }
+        return MissalMetadata::fromArray($missal);
     }
 }
