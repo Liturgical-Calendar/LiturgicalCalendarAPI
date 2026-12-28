@@ -6420,9 +6420,6 @@
             "day_of_the_week_short": "mer",
             "day_of_the_week_long": "mercoledì",
             "readings_source_url": "https://www.chiesacattolica.it/liturgia-del-giorno/?data-liturgia=20250416",
-            "liturgical_year": "ANNO C",
-            "has_vigil_mass": false,
-            "has_vesper_i": false,
             "psalter_week": 0,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Quaresima"

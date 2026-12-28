@@ -6351,9 +6351,6 @@
             "day_of_the_week_short": "Tue",
             "day_of_the_week_long": "Tuesday",
             "readings_source_url": "https://bible.usccb.org/bible/readings/041525.cfm",
-            "liturgical_year": "YEAR C",
-            "has_vigil_mass": false,
-            "has_vesper_i": false,
             "psalter_week": 0,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Lent"

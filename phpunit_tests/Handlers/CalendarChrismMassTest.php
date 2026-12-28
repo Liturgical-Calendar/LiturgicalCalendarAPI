@@ -186,6 +186,10 @@ final class CalendarChrismMassTest extends AbstractHandlerTestCase
         self::assertSame(LitSeason::LENT->value, $calendar['events']['HolyThursChrism']['liturgical_season'] ?? null);
         self::assertSame(LitSeason::LENT->value, $calendar['events'][$weekdayKey]['liturgical_season'] ?? null);
         self::assertSame('2026-04-02', substr((string) ( $calendar['events']['HolyThurs']['date'] ?? '' ), 0, 10), 'the Evening Mass stays on Holy Thursday');
+        // Moved, it is still the Mass of Holy Thursday: the same readings in every cycle, and no Vigil Mass.
+        foreach (['liturgical_year', 'has_vigil_mass', 'has_vesper_i'] as $property) {
+            self::assertArrayNotHasKey($property, $calendar['events']['HolyThursChrism'], "the moved Chrism Mass has no {$property}, as on Holy Thursday");
+        }
     }
 
     public function testByDefaultTheChrismMassIsOnHolyThursday(): void

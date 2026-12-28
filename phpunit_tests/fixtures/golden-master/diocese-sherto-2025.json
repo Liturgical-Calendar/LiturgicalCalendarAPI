@@ -6174,9 +6174,6 @@
             "day_of_the_week_iso8601": 3,
             "day_of_the_week_short": "wo",
             "day_of_the_week_long": "woensdag",
-            "liturgical_year": "JAAR C",
-            "has_vigil_mass": false,
-            "has_vesper_i": false,
             "psalter_week": 0,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Vastentijd"
