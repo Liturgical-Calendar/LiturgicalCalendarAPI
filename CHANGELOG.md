@@ -43,8 +43,9 @@
   after all its rows, whatever their order (#1304). A memorial a row creates on the day of another is no longer reduced
   at once, so a later row that moves it away or lowers the other leaves it obligatory; its message gives the grade of the
   row ("Memorial"), and the message about the two reduced follows the layer's other messages, as in Croatia's calendar for
-  Bl. Aloysius Stepinac and Poland's for St Hedwig the Queen and St Florian. An optional memorial created on, or a
-  celebration moved to, a day whose memorials are reduced in this way is added there instead of refused
+  Bl. Aloysius Stepinac and Poland's for St Hedwig the Queen and St Florian. An optional memorial created on a fixed day,
+  or a celebration moved to a day, whose memorials are reduced in this way is added there instead of refused, unless a
+  later row acts on the same celebration; an obligatory memorial moved there is reduced with them
 * **breaking:** `/events/ambrosian/diocese/{diocese_id}` lists the diocese's own celebrations under their bare keys and with their printed
   names, as `/calendar/ambrosian/diocese/{diocese_id}` gives them (#1313): `SanDanieleComboni`, "S. Daniele Comboni, vescovo", no longer
   `milano_it_SanDanieleComboni`, "[ Arcidiocesi di Milano ] S. Daniele Comboni, vescovo". Roman dioceses are unchanged

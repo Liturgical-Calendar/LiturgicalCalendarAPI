@@ -47,7 +47,7 @@ final class CalendarHandlerLayerCoincidenceTest extends AbstractHandlerTestCase
     /** @var array<mixed> */
     private static array $savedServer = [];
 
-    /** @var array<string,array{days:array<string,list<string>>,events:array<string,array<mixed>>,messages:list<string>}> */
+    /** @var array<string,array{days:array<string,list<string>>,events:array<string,array<mixed>>,messages:list<string>,suppressed:list<mixed>,reinstated:list<mixed>}> */
     private static array $calendars = [];
 
     public static function setUpBeforeClass(): void
@@ -103,10 +103,27 @@ final class CalendarHandlerLayerCoincidenceTest extends AbstractHandlerTestCase
             $create('TestMemAug9', LitGrade::MEMORIAL, 9, 8),
             $raise('StEdithStein'),
             $move('TestMemAug9', 17, 8),
+            // Review of #1329
+            $raise('StChristopherMagallanes'),
+            $create('TestMemMay21', LitGrade::MEMORIAL, 21, 5),
+            $move('StFrancisPaola', 21, 5),
+            $move('StAgatha', 12, 5),
+            $raise('StsNereusAchilleus'),
+            $raise('StPancras'),
+            $raise('StBruno'),
+            $raise('BlMarieRoseDurocher'),
+            $move('StJohnBaptistDeLaSalle', 6, 10),
+            $raise('StClementIPope'),
+            $raise('StColumban'),
+            $create('TestOptNov23', LitGrade::MEMORIAL_OPT, 23, 11),
+            $create('TestOptNov23', LitGrade::MEMORIAL_OPT, 26, 11),
+            $raise('DedicationStMaryMajor'),
+            $raise('BlFredericJanssoone'),
+            $create('StCamillusDeLellis', LitGrade::MEMORIAL_OPT, 5, 8),
         ]);
         self::addNames(
             strtr(JsonData::NATIONAL_CALENDAR_I18N_FILE->path(), ['{nation}' => 'CA', '{locale}' => '{locale}']),
-            ['TestOptFeb8', 'TestOptFeb3', 'TestMemAug2', 'TestMemJul13', 'TestMemAug9']
+            ['TestOptFeb8', 'TestOptFeb3', 'TestMemAug2', 'TestMemJul13', 'TestMemAug9', 'TestMemMay21', 'TestOptNov23', 'StCamillusDeLellis']
         );
 
         $dioceseCreate = static fn (string $key, LitGrade $grade, int $day, int $month): array => [
@@ -205,7 +222,7 @@ final class CalendarHandlerLayerCoincidenceTest extends AbstractHandlerTestCase
 
     /**
      * @param string $path `nation/CA` or `diocese/charlo_ca`
-     * @return array{days:array<string,list<string>>,events:array<string,array<mixed>>,messages:list<string>}
+     * @return array{days:array<string,list<string>>,events:array<string,array<mixed>>,messages:list<string>,suppressed:list<mixed>,reinstated:list<mixed>}
      */
     private function calendar(string $path): array
     {
@@ -235,11 +252,23 @@ final class CalendarHandlerLayerCoincidenceTest extends AbstractHandlerTestCase
                 $messages[] = strip_tags($message);
             }
         }
-        return self::$calendars[$path] = ['days' => $days, 'events' => $events, 'messages' => $messages];
+        $metadata = $body['metadata'] ?? null;
+        self::assertIsArray($metadata);
+        $suppressed = $metadata['suppressed_events_keys'] ?? [];
+        $reinstated = $metadata['reinstated_events_keys'] ?? [];
+        self::assertIsArray($suppressed);
+        self::assertIsArray($reinstated);
+        return self::$calendars[$path] = [
+            'days'       => $days,
+            'events'     => $events,
+            'messages'   => $messages,
+            'suppressed' => array_values($suppressed),
+            'reinstated' => array_values($reinstated)
+        ];
     }
 
     /**
-     * @param array{days:array<string,list<string>>,events:array<string,array<mixed>>,messages:list<string>} $calendar
+     * @param array{days:array<string,list<string>>,events:array<string,array<mixed>>,messages:list<string>,suppressed:list<mixed>,reinstated:list<mixed>} $calendar
      */
     private static function assertOnDayWithGrade(array $calendar, string $key, string $date, LitGrade $grade): void
     {
@@ -248,7 +277,7 @@ final class CalendarHandlerLayerCoincidenceTest extends AbstractHandlerTestCase
     }
 
     /**
-     * @param array{days:array<string,list<string>>,events:array<string,array<mixed>>,messages:list<string>} $calendar
+     * @param array{days:array<string,list<string>>,events:array<string,array<mixed>>,messages:list<string>,suppressed:list<mixed>,reinstated:list<mixed>} $calendar
      */
     private static function assertNoMessageWith(array $calendar, string ...$needles): void
     {
@@ -353,5 +382,76 @@ final class CalendarHandlerLayerCoincidenceTest extends AbstractHandlerTestCase
         }
         $name = (string) ( $calendar['events'][$key]['name'] ?? $key );
         self::assertNoMessageWith($calendar, $name, 'optional memorials');
+    }
+
+    /**
+     * A celebration already suppressed this year, St Francis of Paola (in the Octave of Easter), moved to a day whose
+     * memorials the layer reduces, 21 May, is brought back there, as when the memorials were reduced at once.
+     */
+    public function testASuppressedCelebrationIsMovedOntoMemorialsTheLayerReduces(): void
+    {
+        $calendar = $this->calendar('nation/CA');
+
+        self::assertOnDayWithGrade($calendar, 'StFrancisPaola', '2027-05-21', LitGrade::MEMORIAL_OPT);
+        self::assertOnDayWithGrade($calendar, 'StChristopherMagallanes', '2027-05-21', LitGrade::MEMORIAL_OPT);
+        self::assertOnDayWithGrade($calendar, 'TestMemMay21', '2027-05-21', LitGrade::MEMORIAL_OPT);
+    }
+
+    /**
+     * An obligatory memorial moved to a day whose memorials the layer reduces is reduced with them, whether the move
+     * comes before the grade rows (St Agatha to 12 May) or after them (St John Baptist de La Salle to 6 October).
+     *
+     * @return array<string,array{string,string,list<string>}>
+     */
+    public static function obligatoryMoveCases(): array
+    {
+        return [
+            'move first' => ['StAgatha', '2027-05-12', ['StsNereusAchilleus', 'StPancras']],
+            'move last'  => ['StJohnBaptistDeLaSalle', '2027-10-06', ['StBruno', 'BlMarieRoseDurocher']],
+        ];
+    }
+
+    /**
+     * @param list<string> $raised
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('obligatoryMoveCases')]
+    public function testAnObligatoryMemorialMovedOntoMemorialsTheLayerReducesIsReducedWithThem(string $key, string $date, array $raised): void
+    {
+        $calendar = $this->calendar('nation/CA');
+
+        self::assertOnDayWithGrade($calendar, $key, $date, LitGrade::MEMORIAL_OPT);
+        foreach ($raised as $raisedKey) {
+            self::assertOnDayWithGrade($calendar, $raisedKey, $date, LitGrade::MEMORIAL_OPT);
+        }
+        $name  = (string) ( $calendar['events'][$key]['name'] ?? $key );
+        $found = array_filter($calendar['messages'], static fn (string $m): bool => str_contains($m, $name) && str_contains($m, 'optional memorials'));
+        self::assertCount(1, $found);
+    }
+
+    /**
+     * A row refused on a day whose memorials the layer reduces is not applied again when a later row has decided about
+     * the same celebration: the optional memorial created on 26 November stays there, not on 23 November.
+     */
+    public function testALaterRowOnTheSameCelebrationKeepsItsPlace(): void
+    {
+        $calendar = $this->calendar('nation/CA');
+
+        self::assertOnDayWithGrade($calendar, 'TestOptNov23', '2027-11-26', LitGrade::MEMORIAL_OPT);
+        self::assertNotContains('TestOptNov23', $calendar['days']['2027-11-23'] ?? []);
+    }
+
+    /**
+     * A celebration of the General Roman Calendar, St Camillus de Lellis (14 July), created on a day whose memorials the
+     * layer reduces, 5 August, is moved there as though it had never been refused: it is neither suppressed nor
+     * reinstated.
+     */
+    public function testACelebrationCreatedAgainIsNeitherSuppressedNorReinstated(): void
+    {
+        $calendar = $this->calendar('nation/CA');
+
+        self::assertOnDayWithGrade($calendar, 'StCamillusDeLellis', '2027-08-05', LitGrade::MEMORIAL_OPT);
+        self::assertNotContains('StCamillusDeLellis', $calendar['suppressed']);
+        self::assertNotContains('StCamillusDeLellis', $calendar['reinstated']);
+        self::assertNoMessageWith($calendar, 'Test StCamillusDeLellis', 'not kept');
     }
 }
