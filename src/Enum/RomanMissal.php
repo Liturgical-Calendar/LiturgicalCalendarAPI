@@ -183,16 +183,46 @@ class RomanMissal
     ];
 
     /**
-     * The day from which a national edition is in use, where it is known to the day (#1262): from it, the edition's
-     * names apply, and the previous edition's overrides and notes stop. An edition not listed here is taken to be in use
-     * from 1 January of its `since_year`.
+     * The day from which an edition is in force (#1325): the day its decree makes it binding or, where the decree only
+     * allows its use "as soon as published", the First Sunday of Advent after its confirmation. Each sanctorale
+     * celebration of the edition applies when its own date is in force, and from that day the edition's names apply
+     * and the previous edition's name overrides and notes stop (#1262). An edition not listed here is taken to be in
+     * force from 1 January of its `since_year`.
      *
-     * IT_2020: the First Sunday of Advent 2020, from which the Messale Romano (2020) could be used; it was compulsory
-     * from Easter 2021.
+     * - EDITIO_TYPICA_1970: Prot. 166/70; its sanctorale is the Calendarium Romanum (1969), in force from 1 January 1970.
+     * - EDITIO_TYPICA_TERTIA_2002: Prot. 143/00/L, "incipere autem vigebit in Sollemnitate Corporis et Sanguinis Domini
+     *   anno 2000" (Thursday 22 June 2000).
+     * - EDITIO_TYPICA_TERTIA_EMENDATA_2008: Prot. N. 652/08/L of 8 June 2008 (Notitiae 44 [2008], pp. 175-176),
+     *   "vigere autem incipiet a die 1 mensis novembris 2008".
+     * - USA_EDITION_2011: USCCB decree of publication of 15 August 2010, "enters into use [...] as of the First Sunday of
+     *   Advent, November 27, 2011".
+     * - ITALY_EDITION_1983: CEI Prot. 745/83, "si potrà adoperare appena pubblicato", confirmed by Prot. CD 1045/83 of
+     *   29 June 1983: the First Sunday of Advent 1983.
+     * - ITALY_EDITION_2020: CEI Prot. 551/19, "diventerà obbligatorio dal 4 aprile 2021" (Easter 2021).
      *
      * @var array<string,string>
      */
-    private static array $inUseFrom = [ self::ITALY_EDITION_2020 => '2020-11-29' ];
+    private static array $inUseFrom = [
+        self::EDITIO_TYPICA_1970                 => '1970-01-01',
+        self::EDITIO_TYPICA_TERTIA_2002          => '2000-06-22',
+        self::EDITIO_TYPICA_TERTIA_EMENDATA_2008 => '2008-11-01',
+        self::USA_EDITION_2011                   => '2011-11-27',
+        self::ITALY_EDITION_1983                 => '1983-11-27',
+        self::ITALY_EDITION_2020                 => '2021-04-04'
+    ];
+
+    /**
+     * The day from which an edition is no longer in force, exclusive (#1325). An edition not listed here ends on
+     * 1 January of its `until_year`, if it has one.
+     *
+     * - ITALY_EDITION_1983: its sanctorale ends where the Latin 2002 edition starts, which took its celebrations into
+     *   the General Roman Calendar.
+     *
+     * @var array<string,string>
+     */
+    private static array $inUseUntil = [
+        self::ITALY_EDITION_1983 => '2000-06-22'
+    ];
 
     /**
      * The editions that ARE typical editions: the normative bases from which the national editions
@@ -338,13 +368,50 @@ class RomanMissal
     }
 
     /**
-     * The day from which an edition is in use, at midnight UTC: the day listed in {@see self::$inUseFrom}, or else
+     * The day from which an edition is in force, at midnight UTC: the day listed in {@see self::$inUseFrom}, or else
      * 1 January of its `since_year`.
      */
     public static function getInUseFrom(string $missal_id): \DateTimeImmutable
     {
-        $day = self::$inUseFrom[$missal_id] ?? sprintf('%04d-01-01', self::getYearLimits($missal_id)['since_year']);
-        return new \DateTimeImmutable($day, new \DateTimeZone('UTC'));
+        return self::utcDay(self::$inUseFrom[$missal_id] ?? sprintf('%04d-01-01', self::getYearLimits($missal_id)['since_year']));
+    }
+
+    /**
+     * The day from which an edition is no longer in force (exclusive), at midnight UTC: the day listed in
+     * {@see self::$inUseUntil}, or else 1 January of its `until_year`; null when it is still in force.
+     */
+    public static function getInUseUntil(string $missal_id): ?\DateTimeImmutable
+    {
+        if (array_key_exists($missal_id, self::$inUseUntil)) {
+            return self::utcDay(self::$inUseUntil[$missal_id]);
+        }
+        $untilYear = self::getYearLimits($missal_id)['until_year'] ?? null;
+        return $untilYear === null ? null : self::utcDay(sprintf('%04d-01-01', $untilYear));
+    }
+
+    /**
+     * Whether an edition is in force on a day (its calendar day in UTC): from its first day, and before its end.
+     */
+    public static function isInForceOn(string $missal_id, \DateTimeInterface $date): bool
+    {
+        $day   = self::utcDay(( new \DateTimeImmutable('@' . $date->getTimestamp()) )->format('Y-m-d'));
+        $until = self::getInUseUntil($missal_id);
+        return self::getInUseFrom($missal_id) <= $day && ( $until === null || $day < $until );
+    }
+
+    /**
+     * Whether an edition is in force on at least one day of a civil year.
+     */
+    public static function isInForceDuringYear(string $missal_id, int $year): bool
+    {
+        $until = self::getInUseUntil($missal_id);
+        return (int) self::getInUseFrom($missal_id)->format('Y') <= $year
+            && ( $until === null || self::utcDay(sprintf('%04d-01-01', $year)) < $until );
+    }
+
+    private static function utcDay(string $ymd): \DateTimeImmutable
+    {
+        return new \DateTimeImmutable($ymd, new \DateTimeZone('UTC'));
     }
 
     /**
