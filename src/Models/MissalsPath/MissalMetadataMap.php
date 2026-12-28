@@ -7,6 +7,7 @@ use LiturgicalCalendar\Api\Enum\JsonData;
 use LiturgicalCalendar\Api\Enum\MissalCatalog;
 use LiturgicalCalendar\Api\Enum\MissalSource;
 use LiturgicalCalendar\Api\Enum\Rite;
+use LiturgicalCalendar\Api\Enum\RomanMissal;
 use LiturgicalCalendar\Api\Http\Exception\NotFoundException;
 use LiturgicalCalendar\Api\Http\Exception\ServiceUnavailableException;
 use LiturgicalCalendar\Api\Router;
@@ -249,59 +250,12 @@ final class MissalMetadataMap implements \IteratorAggregate, \JsonSerializable
 
     public function buildIndex(): void
     {
-        // #836: both the decision and the calls belong to ApcuCache, which lives in
-        // `LiturgicalCalendar\Api`. An unqualified `apcu_store()` written *here* would resolve against
-        // `LiturgicalCalendar\Api\Models\MissalsPath` first and so could reach a different function
-        // than any usability check made elsewhere — which is exactly what used to happen.
-        // `fetch()` reports both a miss and an unusable backend through `$success`, so an
-        // `exists()` first would only add a second round trip (#836).
-        $cached = ApcuCache::fetch($this->cacheKey(), $success);
-        if (
-            $success
-            && is_array($cached)
-            && isset($cached['missals'])
-            && is_array($cached['missals'])
-            && array_all($cached['missals'], fn ($item, $key): bool => is_string($key) && $item instanceof MissalMetadata)
-            && isset($cached['allMissals'])
-            && is_array($cached['allMissals'])
-            && array_all($cached['allMissals'], fn ($item, $key): bool => is_string($key) && $item instanceof MissalMetadata)
-        ) {
-            /** @var array<string,MissalMetadata> $missals */
-            $missals = $cached['missals'];
-            /** @var array<string,MissalMetadata> $allMissals */
-            $allMissals = $cached['allMissals'];
-
-            // Sorted again on read rather than trusted from the entry (#964). The key
-            // (`litcal_missals_index_{rite}`) is unversioned, so an entry written by a revision whose
-            // ordering differed — pre-#964 code, most immediately — comes back in whatever order it was
-            // stored in, and this early return never reaches the sort on the miss path below. Versioning
-            // the key instead would fix only the entries alive at one deploy and would rely on somebody
-            // remembering to bump a constant whenever the ordering changes: the "correct by convention"
-            // failure #964 exists to remove. Sorting on read cannot be forgotten, and a `uasort` over
-            // eleven items is negligible next to the guarantee that sorted order is a postcondition of
-            // `buildIndex()` no matter who wrote the entry or when.
-            $cachedSource = MissalCatalog::for($this->rite);
-
-            $this->missals    = self::sortByEdition($missals, $cachedSource);
-            $this->allMissals = self::sortByEdition($allMissals, $cachedSource);
+        if ($this->restoreFromCache()) {
             return;
         }
 
-        $source      = MissalCatalog::for($this->rite);
-        $missalsPath = JsonData::missalsFolderFor($this->rite)->path();
-
-        if (false === is_readable($missalsPath)) {
-            throw new ServiceUnavailableException('Unable to read the ' . $missalsPath . ' directory');
-        }
-
-        $missalFolderPaths = glob($missalsPath . '/propriumdesanctis*', GLOB_ONLYDIR);
-        if (false === $missalFolderPaths) {
-            throw new ServiceUnavailableException('Unable to read the ' . $missalsPath . ' directory contents');
-        }
-
-        if (count($missalFolderPaths) === 0) {
-            throw new NotFoundException('No Missals found');
-        }
+        $source = MissalCatalog::for($this->rite);
+        $this->assertMissalFolders();
 
         // The folder scan answers only "which editions are present on disk". Identity — id, region,
         // name, year limits — comes from the rite's MissalSource. Deriving the id from the folder
@@ -312,39 +266,10 @@ final class MissalMetadataMap implements \IteratorAggregate, \JsonSerializable
         // tells the two apart, since the derivation defaulted to VA and MissalSource says
         // AMBROSIAN.
         foreach ($source->getMissalIds() as $missalId) {
-            $structureFile = $source->getSanctoraleFileName($missalId);
-            if (false === $structureFile || false === file_exists($structureFile)) {
-                continue;
+            $missal = $this->missalEntry($source, $missalId);
+            if (null !== $missal) {
+                $this->addMissal($missal);
             }
-
-            $missal = [
-                'missal_id' => $missalId,
-                'region'    => $source->regionFor($missalId),
-            ];
-
-            $i18nPath = $source->getSanctoraleI18nFilePath($missalId);
-            if (is_string($i18nPath) && is_readable($i18nPath)) {
-                $locales = [];
-                foreach (new \DirectoryIterator('glob://' . rtrim($i18nPath, '/\\') . '/*.json') as $f) {
-                    $locales[] = $f->getBasename('.json');
-                }
-                sort($locales);
-                $missal['locales'] = $locales;
-            } else {
-                // `MissalMetadata::$locales` is `array` (non-nullable): `RomanMissal::produceMetadata()`
-                // uses the same empty-array convention for "no locale files", never null — `api_path`
-                // is the field that already carries the "no sanctorale data at all" signal (it goes
-                // null, not `locales`), so this stays consistent with that split rather than inventing
-                // a second one. A missal with a structure file but no `i18n/` folder (reachable once
-                // #957 lands a rite with sparser data) would otherwise hit a TypeError here.
-                $missal['locales'] = [];
-            }
-
-            $missal['name']           = $source->getName($missalId);
-            $missal['year_limits']    = $source->getYearLimits($missalId);
-            $missal['year_published'] = $missal['year_limits']['since_year'];
-            $missal['api_path']       = Router::$apiPath . '/missals/' . $this->rite->value . '/' . $missalId;
-            $this->addMissal(MissalMetadata::fromArray($missal));
         }
 
         // Identity comes from the source, the same as every other fact derived in this loop —
@@ -361,5 +286,116 @@ final class MissalMetadataMap implements \IteratorAggregate, \JsonSerializable
             'missals'    => $this->missals,
             'allMissals' => $this->allMissals
         ], 600);
+    }
+
+    /**
+     * Serves the index from the cache, when its entry is usable: sets both maps and answers true.
+     */
+    private function restoreFromCache(): bool
+    {
+        // #836: both the decision and the calls belong to ApcuCache, which lives in
+        // `LiturgicalCalendar\Api`. An unqualified `apcu_store()` written *here* would resolve against
+        // `LiturgicalCalendar\Api\Models\MissalsPath` first and so could reach a different function
+        // than any usability check made elsewhere — which is exactly what used to happen.
+        // `fetch()` reports both a miss and an unusable backend through `$success`, so an
+        // `exists()` first would only add a second round trip (#836).
+        // An entry whose objects lack a property added since it was written (#1325) is rebuilt, not served.
+        $cached = ApcuCache::fetch($this->cacheKey(), $success);
+        if (
+            $success
+            && is_array($cached)
+            && isset($cached['missals'])
+            && is_array($cached['missals'])
+            && array_all($cached['missals'], fn ($item, $key): bool => is_string($key) && $item instanceof MissalMetadata && $item->isComplete())
+            && isset($cached['allMissals'])
+            && is_array($cached['allMissals'])
+            && array_all($cached['allMissals'], fn ($item, $key): bool => is_string($key) && $item instanceof MissalMetadata && $item->isComplete())
+        ) {
+            /** @var array<string,MissalMetadata> $missals */
+            $missals = $cached['missals'];
+            /** @var array<string,MissalMetadata> $allMissals */
+            $allMissals = $cached['allMissals'];
+
+            // Sorted again on read rather than trusted from the entry (#964). The key
+            // (`litcal_missals_index_{rite}`) is unversioned, so an entry written by a revision whose
+            // ordering differed — pre-#964 code, most immediately — comes back in whatever order it was
+            // stored in, and a cache hit never reaches the sort on `buildIndex()`'s miss path. Versioning
+            // the key instead would fix only the entries alive at one deploy and would rely on somebody
+            // remembering to bump a constant whenever the ordering changes: the "correct by convention"
+            // failure #964 exists to remove. Sorting on read cannot be forgotten, and a `uasort` over
+            // eleven items is negligible next to the guarantee that sorted order is a postcondition of
+            // `buildIndex()` no matter who wrote the entry or when.
+            $cachedSource = MissalCatalog::for($this->rite);
+
+            $this->missals    = self::sortByEdition($missals, $cachedSource);
+            $this->allMissals = self::sortByEdition($allMissals, $cachedSource);
+            return true;
+        }
+
+        return false;
+    }
+
+    /**
+     * Checks that the rite's missals folder can be read and holds at least one sanctorale folder.
+     */
+    private function assertMissalFolders(): void
+    {
+        $missalsPath = JsonData::missalsFolderFor($this->rite)->path();
+
+        if (false === is_readable($missalsPath)) {
+            throw new ServiceUnavailableException('Unable to read the ' . $missalsPath . ' directory');
+        }
+
+        $missalFolderPaths = glob($missalsPath . '/propriumdesanctis*', GLOB_ONLYDIR);
+        if (false === $missalFolderPaths) {
+            throw new ServiceUnavailableException('Unable to read the ' . $missalsPath . ' directory contents');
+        }
+
+        if (count($missalFolderPaths) === 0) {
+            throw new NotFoundException('No Missals found');
+        }
+    }
+
+    /**
+     * The metadata of one edition present on disk, or null when its sanctorale structure file is missing.
+     */
+    private function missalEntry(MissalSource $source, string $missalId): ?MissalMetadata
+    {
+        $structureFile = $source->getSanctoraleFileName($missalId);
+        if (false === $structureFile || false === file_exists($structureFile)) {
+            return null;
+        }
+
+        $missal = [
+            'missal_id' => $missalId,
+            'region'    => $source->regionFor($missalId),
+        ];
+
+        $i18nPath = $source->getSanctoraleI18nFilePath($missalId);
+        if (is_string($i18nPath) && is_readable($i18nPath)) {
+            $locales = [];
+            foreach (new \DirectoryIterator('glob://' . rtrim($i18nPath, '/\\') . '/*.json') as $f) {
+                $locales[] = $f->getBasename('.json');
+            }
+            sort($locales);
+            $missal['locales'] = $locales;
+        } else {
+            // `MissalMetadata::$locales` is `array` (non-nullable): `RomanMissal::produceMetadata()`
+            // uses the same empty-array convention for "no locale files", never null — `api_path`
+            // is the field that already carries the "no sanctorale data at all" signal (it goes
+            // null, not `locales`), so this stays consistent with that split rather than inventing
+            // a second one. A missal with a structure file but no `i18n/` folder (reachable once
+            // #957 lands a rite with sparser data) would otherwise hit a TypeError here.
+            $missal['locales'] = [];
+        }
+
+        $missal['name']           = $source->getName($missalId);
+        $missal['year_limits']    = $source->getYearLimits($missalId);
+        $missal['year_published'] = $missal['year_limits']['since_year'];
+        $missal['api_path']       = Router::$apiPath . '/missals/' . $this->rite->value . '/' . $missalId;
+        if ($this->rite === Rite::ROMAN) {
+            $missal += RomanMissal::inForceDays($missalId);
+        }
+        return MissalMetadata::fromArray($missal);
     }
 }
