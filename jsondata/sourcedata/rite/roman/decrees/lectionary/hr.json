@@ -11,6 +11,18 @@
         "gospel_acclamation": "",
         "gospel": ""
     },
+    "StAndrewDungLac": {
+        "first_reading": "Mudr 3,1-9",
+        "responsorial_psalm": "Ps 126",
+        "gospel_acclamation": "1 Pt 4,14",
+        "gospel": "Mt 10,17-22"
+    },
+    "StAndrewKimTaegon": {
+        "first_reading": "Mudr 3,1-9",
+        "responsorial_psalm": "Ps 126",
+        "gospel_acclamation": "1 Pt 4,14",
+        "gospel": "Lk 9,23-26"
+    },
     "StFaustinaKowalska": {
         "first_reading": "",
         "responsorial_psalm": "",
@@ -64,5 +76,11 @@
         "responsorial_psalm": "",
         "gospel_acclamation": "",
         "gospel": ""
+    },
+    "StsLawrenceRuiz": {
+        "first_reading": "2 Mak 7,1-2.9-14",
+        "responsorial_psalm": "Ps 34",
+        "gospel_acclamation": "",
+        "gospel": "Iv 15,18-21"
     }
 }

@@ -3797,9 +3797,7 @@ final class CalendarHandler extends AbstractHandler
      */
     private function setDecreeReadings(string $eventKey, LiturgicalEvent $litEvent): void
     {
-        // A celebration the Lectionary for the sanctorale has readings for takes them from there, once the year is
-        // built (LiturgicalEventCollection::setYearCyclesAndVigils()): the memorials inserted in the 1980s (#1306)
-        if ($this->Cal::$lectionary->hasSanctoraleReadings($eventKey) || $this->Cal::$lectionary->lacksDecreeReadings($eventKey)) {
+        if ($this->Cal::$lectionary->lacksDecreeReadings($eventKey)) {
             return;
         }
         $litEvent->setReadings($this->Cal::$lectionary->getReadingsForDecreedEvent($eventKey, $this->Cal->sundayCycleFor($litEvent->date)));
