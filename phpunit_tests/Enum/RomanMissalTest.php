@@ -195,4 +195,22 @@ final class RomanMissalTest extends TestCase
         self::assertFalse(RomanMissal::isInForceDuringYear(RomanMissal::EDITIO_TYPICA_TERTIA_EMENDATA_2008, 2007));
         self::assertTrue(RomanMissal::isInForceDuringYear(RomanMissal::EDITIO_TYPICA_TERTIA_EMENDATA_2008, 2008));
     }
+
+    public function testTheUsSacramentariesFollowOneAnother(): void
+    {
+        $day = static fn (string $ymd): \DateTimeImmutable => new \DateTimeImmutable($ymd, new \DateTimeZone('UTC'));
+        self::assertSame('1974-02-04', RomanMissal::getInUseFrom('US_1974')->format('Y-m-d'));
+        self::assertSame('1985-03-01', RomanMissal::getInUseUntil('US_1974')?->format('Y-m-d'));
+        self::assertSame('1985-03-01', RomanMissal::getInUseFrom('US_1985')->format('Y-m-d'));
+        self::assertSame('2011-11-27', RomanMissal::getInUseUntil('US_1985')?->format('Y-m-d'));
+        self::assertTrue(RomanMissal::isInForceOn('US_1974', $day('1985-02-28')));
+        self::assertFalse(RomanMissal::isInForceOn('US_1974', $day('1985-03-01')));
+        self::assertTrue(RomanMissal::isInForceOn('US_1985', $day('2011-11-26')));
+        self::assertFalse(RomanMissal::isInForceOn('US_1985', $day('2011-11-27')));
+        self::assertFalse(RomanMissal::isInForceOn('US_1974', $day('1974-02-03')));
+        self::assertSame(['since_year' => 1974, 'until_year' => 1986], RomanMissal::getYearLimits('US_1974'));
+        self::assertSame(['since_year' => 1985, 'until_year' => 2012], RomanMissal::getYearLimits('US_1985'));
+        self::assertFalse(RomanMissal::getLectionaryFilePath('US_1974'));
+        self::assertFalse(RomanMissal::getLectionaryFilePath('US_1985'));
+    }
 }

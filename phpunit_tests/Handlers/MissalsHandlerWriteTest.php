@@ -765,7 +765,7 @@ final class MissalsHandlerWriteTest extends AbstractHandlerTestCase
             );
             ++$checked;
         }
-        self::assertSame(5, $checked);
+        self::assertSame(7, $checked);
 
         foreach (glob(JsonData::LECTIONARY_SAINTS_FOLDER->path() . '/*.json') ?: [] as $file) {
             $raw = (string) file_get_contents($file);

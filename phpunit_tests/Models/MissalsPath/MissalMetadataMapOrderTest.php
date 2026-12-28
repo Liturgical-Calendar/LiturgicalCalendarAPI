@@ -110,8 +110,10 @@ final class MissalMetadataMapOrderTest extends TestCase
                 'EDITIO_TYPICA_1975',
                 'EDITIO_TYPICA_2002',
                 'EDITIO_TYPICA_2008',
+                'US_1974',
                 'NL_1978',
                 'IT_1983',
+                'US_1985',
                 'PL_1986',
                 'CA_2011',
                 'US_2011',
@@ -124,7 +126,7 @@ final class MissalMetadataMapOrderTest extends TestCase
 
         // The built index is the same order with the editions that ship no sanctorale data removed.
         self::assertSame(
-            ['EDITIO_TYPICA_1970', 'EDITIO_TYPICA_2002', 'EDITIO_TYPICA_2008', 'IT_1983', 'US_2011'],
+            ['EDITIO_TYPICA_1970', 'EDITIO_TYPICA_2002', 'EDITIO_TYPICA_2008', 'US_1974', 'IT_1983', 'US_1985', 'US_2011'],
             $map->getMissalIDs()
         );
     }

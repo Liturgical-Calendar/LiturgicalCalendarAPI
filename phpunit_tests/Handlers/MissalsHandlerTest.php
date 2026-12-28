@@ -72,6 +72,24 @@ final class MissalsHandlerTest extends AbstractHandlerTestCase
         self::assertSame(['since_year' => 1983, 'until_year' => 2002], $italy1983['year_limits']);
     }
 
+    public function testTheUsSacramentariesAreListedWithTheirInForceDays(): void
+    {
+        $response = ( new MissalsHandler() )->handle($this->requestFor('GET', '/missals', ['Accept-Language' => 'en']));
+        self::assertSame(200, $response->getStatusCode());
+        $byId = [];
+        foreach ($this->decodeJsonBody($response)['litcal_missals'] as $missal) {
+            $byId[$missal['missal_id']] = $missal;
+        }
+
+        foreach (['US_1974' => ['1974-02-04', '1985-03-01'], 'US_1985' => ['1985-03-01', '2011-11-27']] as $id => [$from, $until]) {
+            self::assertArrayHasKey($id, $byId);
+            self::assertSame($from, $byId[$id]['in_force_from'], $id);
+            self::assertSame($until, $byId[$id]['in_force_until'], $id);
+            self::assertSame(['en_US'], $byId[$id]['locales'], $id);
+            self::assertSame('US', $byId[$id]['region'], $id);
+        }
+    }
+
     public function testGetReturnsSingleMissalByPathId(): void
     {
         // First, discover a missal_id from the index.
