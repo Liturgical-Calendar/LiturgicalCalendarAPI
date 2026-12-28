@@ -223,7 +223,7 @@
     "calendar": "wider_region/Europe",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/wider_regions/europe/europe.json",
-    "note": "feast on 14 February; the data start in 1980, the letter says from 1981"
+    "note": "feast on 14 February from 1981"
   },
   "N1982-197-p71-1": {
     "act": "Acting on a number of requests sent to the Committee, the members decided to",
@@ -419,7 +419,7 @@
     "calendar": "wider_region/Europe",
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/wider_regions/europe/europe.json",
-    "note": "feasts; the data start in 1999, the letter says from 2000"
+    "note": "feasts from 2000"
   },
   "N1999-2674-99-L": {
     "act": "Polonia: 12 iunii, Beatorum martyrum Iuliani, episcopi, eiusque sociorum,",
