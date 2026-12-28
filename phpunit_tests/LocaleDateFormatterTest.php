@@ -254,4 +254,24 @@ class LocaleDateFormatterTest extends TestCase
 
         $this->assertSame($formatter, $result);
     }
+
+    /* ========================= formatLocalizedFullDate Tests ========================= */
+
+    public function testFormatLocalizedFullDateEnglish(): void
+    {
+        $date = new \LiturgicalCalendar\Api\DateTime('2000-06-22', new \DateTimeZone('UTC'));
+        $this->assertSame('June 22, 2000', ( new LocaleDateFormatter('en') )->formatLocalizedFullDate($date));
+    }
+
+    public function testFormatLocalizedFullDateLatin(): void
+    {
+        $date = new \LiturgicalCalendar\Api\DateTime('2000-06-22', new \DateTimeZone('UTC'));
+        $this->assertSame('22 ' . LatinUtils::LATIN_MONTHS[6] . ' 2000', ( new LocaleDateFormatter('la') )->formatLocalizedFullDate($date));
+    }
+
+    public function testFormatLocalizedFullDateItalian(): void
+    {
+        $date = new \LiturgicalCalendar\Api\DateTime('2000-06-22', new \DateTimeZone('UTC'));
+        $this->assertSame('22 giugno 2000', ( new LocaleDateFormatter('it_IT') )->formatLocalizedFullDate($date));
+    }
 }

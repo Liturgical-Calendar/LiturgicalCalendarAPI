@@ -52,6 +52,26 @@ final class MissalsHandlerTest extends AbstractHandlerTestCase
         self::assertArrayHasKey('missal_id', $body['litcal_missals'][0]);
     }
 
+    public function testEachRomanEditionGivesItsInForceDays(): void
+    {
+        $response = ( new MissalsHandler() )->handle($this->requestFor('GET', '/missals', ['Accept-Language' => 'en']));
+        self::assertSame(200, $response->getStatusCode());
+        $byId = [];
+        foreach ($this->decodeJsonBody($response)['litcal_missals'] as $missal) {
+            $byId[$missal['missal_id']] = $missal;
+        }
+
+        $latin2002 = $byId[RomanMissal::EDITIO_TYPICA_TERTIA_2002];
+        self::assertSame('2000-06-22', $latin2002['in_force_from']);
+        self::assertArrayNotHasKey('in_force_until', $latin2002);
+        self::assertSame(['since_year' => 2002], $latin2002['year_limits']);
+
+        $italy1983 = $byId[RomanMissal::ITALY_EDITION_1983];
+        self::assertSame('1983-11-27', $italy1983['in_force_from']);
+        self::assertSame('2000-06-22', $italy1983['in_force_until']);
+        self::assertSame(['since_year' => 1983, 'until_year' => 2002], $italy1983['year_limits']);
+    }
+
     public function testGetReturnsSingleMissalByPathId(): void
     {
         // First, discover a missal_id from the index.

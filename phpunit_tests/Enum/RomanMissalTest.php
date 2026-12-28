@@ -140,4 +140,59 @@ final class RomanMissalTest extends TestCase
         self::assertNotContains(RomanMissal::USA_EDITION_2011, $editioTypica);
         self::assertNotContains(RomanMissal::ITALY_EDITION_1983, $editioTypica);
     }
+
+    /**
+     * @return array<string,array{string,string}>
+     */
+    public static function inForceDays(): array
+    {
+        return [
+            'Latin 1970'    => [RomanMissal::EDITIO_TYPICA_1970, '1970-01-01'],
+            'Latin 2002'    => [RomanMissal::EDITIO_TYPICA_TERTIA_2002, '2000-06-22'],
+            'Latin 2008'    => [RomanMissal::EDITIO_TYPICA_TERTIA_EMENDATA_2008, '2008-11-01'],
+            'United States' => [RomanMissal::USA_EDITION_2011, '2011-11-27'],
+            'Italy 1983'    => [RomanMissal::ITALY_EDITION_1983, '1983-11-27'],
+            'Italy 2020'    => [RomanMissal::ITALY_EDITION_2020, '2021-04-04'],
+        ];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('inForceDays')]
+    public function testInUseFromGivesEachDecreeDay(string $missal, string $day): void
+    {
+        self::assertSame($day, RomanMissal::getInUseFrom($missal)->format('Y-m-d'));
+    }
+
+    public function testInUseFromFallsBackToJanuaryFirst(): void
+    {
+        self::assertSame('1979-01-01', RomanMissal::getInUseFrom(RomanMissal::NETHERLANDS_EDITION_1978)->format('Y-m-d'));
+    }
+
+    public function testInUseUntil(): void
+    {
+        self::assertSame('2000-06-22', RomanMissal::getInUseUntil(RomanMissal::ITALY_EDITION_1983)?->format('Y-m-d'));
+        self::assertNull(RomanMissal::getInUseUntil(RomanMissal::EDITIO_TYPICA_TERTIA_2002));
+    }
+
+    public function testIsInForceOnBoundaries(): void
+    {
+        $day = static fn (string $ymd): \DateTimeImmutable => new \DateTimeImmutable($ymd, new \DateTimeZone('UTC'));
+        self::assertFalse(RomanMissal::isInForceOn(RomanMissal::USA_EDITION_2011, $day('2011-11-26')));
+        self::assertTrue(RomanMissal::isInForceOn(RomanMissal::USA_EDITION_2011, $day('2011-11-27')));
+        self::assertTrue(RomanMissal::isInForceOn(RomanMissal::ITALY_EDITION_1983, $day('2000-06-21')));
+        self::assertFalse(RomanMissal::isInForceOn(RomanMissal::ITALY_EDITION_1983, $day('2000-06-22')));
+        self::assertFalse(RomanMissal::isInForceOn(RomanMissal::EDITIO_TYPICA_TERTIA_2002, $day('2000-06-21')));
+        self::assertTrue(RomanMissal::isInForceOn(RomanMissal::EDITIO_TYPICA_TERTIA_2002, $day('2000-06-22')));
+    }
+
+    public function testIsInForceDuringYear(): void
+    {
+        self::assertFalse(RomanMissal::isInForceDuringYear(RomanMissal::EDITIO_TYPICA_TERTIA_2002, 1999));
+        self::assertTrue(RomanMissal::isInForceDuringYear(RomanMissal::EDITIO_TYPICA_TERTIA_2002, 2000));
+        self::assertFalse(RomanMissal::isInForceDuringYear(RomanMissal::ITALY_EDITION_1983, 1982));
+        self::assertTrue(RomanMissal::isInForceDuringYear(RomanMissal::ITALY_EDITION_1983, 1983));
+        self::assertTrue(RomanMissal::isInForceDuringYear(RomanMissal::ITALY_EDITION_1983, 2000));
+        self::assertFalse(RomanMissal::isInForceDuringYear(RomanMissal::ITALY_EDITION_1983, 2001));
+        self::assertFalse(RomanMissal::isInForceDuringYear(RomanMissal::EDITIO_TYPICA_TERTIA_EMENDATA_2008, 2007));
+        self::assertTrue(RomanMissal::isInForceDuringYear(RomanMissal::EDITIO_TYPICA_TERTIA_EMENDATA_2008, 2008));
+    }
 }
