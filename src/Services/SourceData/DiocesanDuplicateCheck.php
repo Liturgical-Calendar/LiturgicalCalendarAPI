@@ -263,7 +263,6 @@ final class DiocesanDuplicateCheck
         $byDay = [];
         $seen  = [];
         foreach (self::GENERAL_MISSALS as $folder => $missal) {
-            $year = self::inForceYear($missal);
             foreach ($this->rows($this->read(strtr(JsonData::MISSAL_FILE->path(), ['{missal_folder}' => $folder]))) as [$event]) {
                 $key = self::str($event['event_key'] ?? null);
                 $day = self::monthDay($event);
@@ -271,14 +270,14 @@ final class DiocesanDuplicateCheck
                     continue;
                 }
                 $seen[$key]    = true;
-                $byDay[$day][] = ['key' => $key, 'source' => "General Roman Calendar ({$folder})", 'since' => $year, 'until' => null, 'name' => $this->generalName($key)];
+                $byDay[$day][] = ['key' => $key, 'source' => "General Roman Calendar ({$folder})", 'since' => self::inForceYear($missal, $day), 'until' => null, 'name' => $this->generalName($key)];
             }
         }
 
         $this->addDecrees($byDay);
 
         foreach (self::GENERAL_DATE_CHANGES as $key => [$newDay, $missal]) {
-            self::move($byDay, $key, $newDay, self::inForceYear($missal));
+            self::move($byDay, $key, $newDay, self::inForceYear($missal, $newDay));
         }
 
         return $byDay;
@@ -605,16 +604,21 @@ final class DiocesanDuplicateCheck
     }
 
     /**
-     * The last year, inclusive, of an exclusive `until_year`.
+     * The first year a celebration of an edition applies in: the year the edition is in force from, or the next one
+     * when the celebration's "month-day" falls before the in-force day in that year (#1325).
      */
-    /**
-     * The first year an edition is in force on some day of, as a year range starts.
-     */
-    private static function inForceYear(string $missal): int
+    private static function inForceYear(string $missal, string $monthDay): int
     {
-        return (int) RomanMissal::getInUseFrom($missal)->format('Y');
+        $from     = RomanMissal::getInUseFrom($missal);
+        $year     = (int) $from->format('Y');
+        [$m, $d]  = array_map('intval', explode('-', $monthDay));
+        $thatYear = new \DateTimeImmutable(sprintf('%04d-%02d-%02d', $year, $m, $d), new \DateTimeZone('UTC'));
+        return $thatYear < $from ? $year + 1 : $year;
     }
 
+    /**
+     * The last year, inclusive, of an exclusive `until_year`.
+     */
     private static function lastYear(mixed $untilYear): ?int
     {
         $until = self::year($untilYear);
