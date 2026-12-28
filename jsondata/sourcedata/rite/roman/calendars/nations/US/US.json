@@ -141,6 +141,6 @@
         "nation": "US",
         "locales": [ "en_US" ],
         "wider_regions": ["americas"],
-        "missals": [ "US_2011" ]
+        "missals": [ "US_1974", "US_1985", "US_2011" ]
     }
 }
