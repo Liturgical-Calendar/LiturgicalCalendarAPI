@@ -7,9 +7,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-28 02:29+0000\n"
-"PO-Revision-Date: 2026-12-26 17:41+0000\n"
+"PO-Revision-Date: 2026-12-28 06:05+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Polish <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/pl/>\n"
@@ -1307,12 +1307,15 @@ msgstr ""
 #.  5. Requested calendar year
 #.
 #: src/Handlers/CalendarHandler.php:4650
-#, php-format
+#, fuzzy, php-format
 msgid ""
 "The row that makes '%1$s' a patron of %2$s gives it the grade of %3$s, lower "
 "than its own grade of %4$s: a patronage does not lower a celebration, which "
 "keeps its grade in the year %5$d."
 msgstr ""
+"Wiersz, który sprawia, że '%1$s' jest patronem %2$s, nadaje mu rangę %3$s, "
+"niższą od jego własnej rangi %4$s: patronat nie obniża rangi obchodu, która "
+"pozostaje na poziomie w roku %5$d."
 
 #. translators:
 #.  1. Grade of the liturgical event
@@ -1810,9 +1813,8 @@ msgid ""
 "calendar of the %3$s since the year %4$d, but the celebration is superseded "
 "on its day in the year %5$d."
 msgstr ""
-"Stopień obchodu '%1$s' w kalendarzu narodowym '%3$s' został od roku %4$d "
-"zmieniony na '%2$s' (%5$s), ale nie można było zastosować tej zmiany w roku "
-"%6$d, ponieważ nie znaleziono obchodu."
+"Ranga obchodu '%1$s' została zmieniona na '%2$s' w kalendarzu %3$s od roku "
+"%4$d, ale obchód jest tego dnia w roku %5$d zastąpiony innym."
 
 #. translators:
 #.  1. Event key of the liturgical event
@@ -1846,8 +1848,8 @@ msgid ""
 "The grade of the %1$s '%2$s' has been changed to '%3$s' in the calendar of "
 "the %4$s since the year %5$d, applicable to the year %6$d."
 msgstr ""
-"Od roku %5$d nazwa obchodu '%2$s' (%1$s) w kalendarzu narodowym '%4$s' brzmi "
-"'%3$s'; dotyczy to roku %6$d."
+"Ranga %1$s '%2$s' została zmieniona na '%3$s' w kalendarzu %4$s od roku "
+"%5$d, obowiązującym w roku %6$d."
 
 #. translators:
 #.  1. Original liturgical grade
