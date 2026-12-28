@@ -86,6 +86,10 @@ final class DiocesanDuplicateCheckTest extends TestCase
             'TestCajetanThiene'      => [7, 8, 1970, null, 'Saint Cajetan of Thiene'],
             // St Jane Frances de Chantal, whom the engine moves from 12 December to 12 August from 2002
             'TestJaneFrancesMoved'   => [12, 8, 2010, null, 'Saint Jane Frances de Chantal, Religious'],
+            // In 2000 and 2001 only, after the 2002 edition is in force (22 June 2000, #1325): on her new day, and
+            // on the day of a celebration the edition added
+            'TestJaneFrances2000'    => [12, 8, 2000, 2002, 'Saint Jane Frances de Chantal, Religious'],
+            'TestAdalbert2000'       => [23, 4, 2000, 2002, 'Saint Adalbert, Bishop and Martyr'],
             // Only like her in English, the first locale, but named exactly as she is in French
             'TestJaneFrancesLocales' => [12, 8, 2010, null, ['en_CA' => 'Saint Jane Frances de Chantal and her companions', 'fr_CA' => 'Sainte Jeanne-Françoise de Chantal, religieuse']],
             // St Raymond of Penyafort, whom Canada moves from 7 to 8 January from 2011
@@ -213,6 +217,13 @@ final class DiocesanDuplicateCheckTest extends TestCase
         self::assertStringContainsString('`StRayPenyafort`', self::about(self::report()['failures'], 'TestRaymondMoved')[0]);
     }
 
+    public function testTheEditionsCountFromTheYearTheyAreInForce(): void
+    {
+        self::assertCount(1, self::about(self::report()['failures'], 'TestJaneFrances2000'));
+        self::assertCount(1, self::about(self::report()['failures'], 'TestAdalbert2000'));
+        self::assertStringContainsString('`StAdalbert`', self::about(self::report()['failures'], 'TestAdalbert2000')[0]);
+    }
+
     public function testAnExactNameInALaterLocaleFailsThoughAnEarlierOneOnlyResembles(): void
     {
         $failures = self::about(self::report()['failures'], 'TestJaneFrancesLocales');
@@ -258,7 +269,7 @@ final class DiocesanDuplicateCheckTest extends TestCase
     {
         $others = array_filter(
             self::report()['failures'],
-            static fn (string $message): bool => 0 === preg_match('/`(TestPopeJohnPaul|StCajetan_charlo|TestJaneFrances\w+|TestRaymondMoved|TestLabourDay\w*|TestCajetanFuture|TestAthanasius\w+|TestRenamedDiocesan)`/', $message)
+            static fn (string $message): bool => 0 === preg_match('/`(TestPopeJohnPaul|StCajetan_charlo|TestJaneFrances\w+|TestRaymondMoved|TestLabourDay\w*|TestCajetanFuture|TestAthanasius\w+|TestRenamedDiocesan|TestAdalbert2000)`/', $message)
         );
         self::assertSame([], array_values($others));
         self::assertGreaterThan(100, self::report()['checked']);

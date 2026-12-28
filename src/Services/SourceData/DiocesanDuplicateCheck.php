@@ -3,6 +3,7 @@
 namespace LiturgicalCalendar\Api\Services\SourceData;
 
 use LiturgicalCalendar\Api\Enum\JsonData;
+use LiturgicalCalendar\Api\Enum\RomanMissal;
 
 /**
  * Finds Roman rite diocesan rows that repeat, under a key of their own, a celebration that the General Roman Calendar,
@@ -29,13 +30,19 @@ use LiturgicalCalendar\Api\Enum\JsonData;
  */
 final class DiocesanDuplicateCheck
 {
-    private const GENERAL_MISSALS = ['propriumdesanctis_1970' => 1970, 'propriumdesanctis_2002' => 2002, 'propriumdesanctis_2008' => 2008];
+    /** The sanctorale folders of the General Roman Calendar, each with its edition: it counts from the year it is in force (#1325). */
+    private const GENERAL_MISSALS = [
+        'propriumdesanctis_1970' => RomanMissal::EDITIO_TYPICA_1970,
+        'propriumdesanctis_2002' => RomanMissal::EDITIO_TYPICA_TERTIA_2002,
+        'propriumdesanctis_2008' => RomanMissal::EDITIO_TYPICA_TERTIA_EMENDATA_2008
+    ];
 
     /**
      * The celebrations of the General Roman Calendar that the engine itself moves, not a source file: the new
-     * "month-day", from that year (CalendarHandler moves St Jane Frances de Chantal from 12 December to 12 August).
+     * "month-day", from the year the edition that moves it is in force (CalendarHandler moves St Jane Frances de Chantal
+     * from 12 December to 12 August with the 2002 edition, from 2000).
      */
-    private const GENERAL_DATE_CHANGES = ['StJaneFrancesDeChantal' => ['8-12', 2002]];
+    private const GENERAL_DATE_CHANGES = ['StJaneFrancesDeChantal' => ['8-12', RomanMissal::EDITIO_TYPICA_TERTIA_2002]];
 
     /** The years a mobile row is dated in, when its own years do not bound them. */
     private const FIRST_YEAR = 1970;
@@ -255,7 +262,8 @@ final class DiocesanDuplicateCheck
     {
         $byDay = [];
         $seen  = [];
-        foreach (self::GENERAL_MISSALS as $folder => $year) {
+        foreach (self::GENERAL_MISSALS as $folder => $missal) {
+            $year = self::inForceYear($missal);
             foreach ($this->rows($this->read(strtr(JsonData::MISSAL_FILE->path(), ['{missal_folder}' => $folder]))) as [$event]) {
                 $key = self::str($event['event_key'] ?? null);
                 $day = self::monthDay($event);
@@ -269,8 +277,8 @@ final class DiocesanDuplicateCheck
 
         $this->addDecrees($byDay);
 
-        foreach (self::GENERAL_DATE_CHANGES as $key => [$newDay, $fromYear]) {
-            self::move($byDay, $key, $newDay, $fromYear);
+        foreach (self::GENERAL_DATE_CHANGES as $key => [$newDay, $missal]) {
+            self::move($byDay, $key, $newDay, self::inForceYear($missal));
         }
 
         return $byDay;
@@ -599,6 +607,14 @@ final class DiocesanDuplicateCheck
     /**
      * The last year, inclusive, of an exclusive `until_year`.
      */
+    /**
+     * The first year an edition is in force on some day of, as a year range starts.
+     */
+    private static function inForceYear(string $missal): int
+    {
+        return (int) RomanMissal::getInUseFrom($missal)->format('Y');
+    }
+
     private static function lastYear(mixed $untilYear): ?int
     {
         $until = self::year($untilYear);
