@@ -29,11 +29,17 @@ use PHPUnit\Framework\Attributes\CoversClass;
  *   - on 2 August, St Eusebius raised, a new memorial on his day, then a row moving it to 3 August; on 13 July, St Henry
  *     raised, a new memorial on his day, then St Henry lowered back to an optional memorial; on 9 August, a new memorial,
  *     St Edith Stein raised, then the new memorial moved to 17 August;
+ *   - on 22 June, a mobile optional memorial (the fourth Tuesday of June) after two memorials raised; on 28 September,
+ *     an optional memorial with a conditional rule that does not apply, after two memorials raised; on 17 September, St
+ *     Robert Bellarmine and St Hildegard lowered again after the Americas raise them and create an optional memorial; on
+ *     9 June, St Ephrem raised, an optional memorial on his day, the same one on 10 June, two new memorials on 9 June,
+ *     then St Ephrem lowered; and a row moving St John Chrysostom to 13 September, his own day;
  * - Charlottetown gains:
  *   - on 16 November, grade rows raising St Margaret of Scotland and St Gertrude, then a new optional memorial; on 20
  *     October, St Hedwig raised, a new optional memorial, then St Margaret Mary Alacoque raised;
  *   - on 14 October, St Callistus raised, a new memorial on his day, then St Callistus lowered back; on 5 July, a new
- *     memorial, St Anthony Zaccaria raised, then lowered back.
+ *     memorial, St Anthony Zaccaria raised, then lowered back; on 16 June, two new memorials and a mobile optional
+ *     memorial (the third Wednesday of June).
  */
 #[CoversClass(CalendarHandler::class)]
 final class CalendarHandlerLayerCoincidenceTest extends AbstractHandlerTestCase
@@ -80,6 +86,10 @@ final class CalendarHandlerLayerCoincidenceTest extends AbstractHandlerTestCase
                 'decree'     => ['authority' => 'bishops_conference', 'protocol' => 'T-1304/70']
             ]
         ];
+        $mobile     = static fn (string $key, string $strtotime): array => [
+            'liturgical_event' => ['event_key' => $key, 'strtotime' => $strtotime, 'color' => ['white'], 'grade' => LitGrade::MEMORIAL_OPT->value, 'common' => ['Proper']],
+            'metadata'         => ['action' => 'createNew', 'since_year' => 1970]
+        ];
         $nationFile = strtr(JsonData::NATIONAL_CALENDAR_FILE->path(), ['{nation}' => 'CA']);
         self::addRows($nationFile, [
             $raise('StJeromeEmiliani'),
@@ -120,11 +130,48 @@ final class CalendarHandlerLayerCoincidenceTest extends AbstractHandlerTestCase
             $raise('DedicationStMaryMajor'),
             $raise('BlFredericJanssoone'),
             $create('StCamillusDeLellis', LitGrade::MEMORIAL_OPT, 5, 8),
+            // Second review of #1329
+            $raise('StPaulinusNola'),
+            $raise('StsJohnFisherThomasMore'),
+            $mobile('TestMobJun22', 'fourth tuesday of june'),
+            $raise('StWenceslaus'),
+            $raise('StsLawrenceRuiz'),
+            [...$create('TestRuleSep28', LitGrade::MEMORIAL_OPT, 28, 9), 'metadata' => ['action' => 'createNew', 'since_year' => 1970, 'rules' => [['condition' => ['if_weekday' => 'sunday'], 'then' => ['move' => '-P1D']]]]],
+            $lower('StRobertBellarmine'),
+            $lower('StHildegardBingen'),
+            $raise('StEphrem'),
+            $create('TestOptJun9', LitGrade::MEMORIAL_OPT, 9, 6),
+            $create('TestOptJun9', LitGrade::MEMORIAL_OPT, 10, 6),
+            $create('TestMemJun9a', LitGrade::MEMORIAL, 9, 6),
+            $create('TestMemJun9b', LitGrade::MEMORIAL, 9, 6),
+            $lower('StEphrem'),
+            $move('StJohnChrysostom', 13, 9),
         ]);
         self::addNames(
             strtr(JsonData::NATIONAL_CALENDAR_I18N_FILE->path(), ['{nation}' => 'CA', '{locale}' => '{locale}']),
-            ['TestOptFeb8', 'TestOptFeb3', 'TestMemAug2', 'TestMemJul13', 'TestMemAug9', 'TestMemMay21', 'TestOptNov23', 'StCamillusDeLellis']
+            [
+                'TestOptFeb8',
+                'TestOptFeb3',
+                'TestMemAug2',
+                'TestMemJul13',
+                'TestMemAug9',
+                'TestMemMay21',
+                'TestOptNov23',
+                'StCamillusDeLellis',
+                'TestMobJun22',
+                'TestRuleSep28',
+                'TestOptJun9',
+                'TestMemJun9a', 'TestMemJun9b'
+            ]
         );
+
+        // A wider region raises two memorials and creates an optional memorial on their day; the nation lowers them again
+        self::addRows(strtr(JsonData::WIDER_REGION_FILE->path(), ['{wider_region}' => 'americas']), [
+            $raise('StRobertBellarmine'),
+            $raise('StHildegardBingen'),
+            $create('TestOptSep17', LitGrade::MEMORIAL_OPT, 17, 9),
+        ]);
+        self::addNames(strtr(JsonData::WIDER_REGION_I18N_FILE->path(), ['{wider_region}' => 'americas', '{locale}' => '{locale}']), ['TestOptSep17']);
 
         $dioceseCreate = static fn (string $key, LitGrade $grade, int $day, int $month): array => [
             'liturgical_event' => ['event_key' => $key, 'day' => $day, 'month' => $month, 'color' => ['white'], 'grade' => $grade->value, 'common' => ['Proper']],
@@ -144,10 +191,16 @@ final class CalendarHandlerLayerCoincidenceTest extends AbstractHandlerTestCase
             $dioceseCreate('TestMemJul5', LitGrade::MEMORIAL, 5, 7),
             $raise('StAnthonyZaccaria'),
             $lower('StAnthonyZaccaria'),
+            $dioceseCreate('TestMemJun16a', LitGrade::MEMORIAL, 16, 6),
+            $dioceseCreate('TestMemJun16b', LitGrade::MEMORIAL, 16, 6),
+            [
+                'liturgical_event' => ['event_key' => 'TestMobJun16', 'strtotime' => 'third wednesday of june', 'color' => ['white'], 'grade' => LitGrade::MEMORIAL_OPT->value, 'common' => ['Proper']],
+                'metadata'         => ['since_year' => 1970]
+            ],
         ]);
         self::addNames(
             strtr(JsonData::DIOCESAN_CALENDAR_I18N_FILE->path(), ['{nation}' => 'CA', '{diocese}' => self::DIOCESE, '{locale}' => '{locale}']),
-            ['TestOptNov16', 'TestOptOct20', 'TestMemOct14', 'TestMemJul5']
+            ['TestOptNov16', 'TestOptOct20', 'TestMemOct14', 'TestMemJul5', 'TestMemJun16a', 'TestMemJun16b', 'TestMobJun16']
         );
     }
 
@@ -305,6 +358,9 @@ final class CalendarHandlerLayerCoincidenceTest extends AbstractHandlerTestCase
             'national, between the rows' => ['nation/CA', 'TestOptFeb3', '2027-02-03', ['StBlase', 'StAnsgar']],
             'diocesan, after both rows'  => ['diocese/' . self::DIOCESE, self::DIOCESE . '_TestOptNov16', '2027-11-16', ['StMargaretScotland', 'StGertrudeGreat']],
             'diocesan, between the rows' => ['diocese/' . self::DIOCESE, self::DIOCESE . '_TestOptOct20', '2027-10-20', ['StHedwig', 'StMargaretAlacoque']],
+            'national, mobile'           => ['nation/CA', 'TestMobJun22', '2027-06-22', ['StPaulinusNola', 'StsJohnFisherThomasMore']],
+            'national, with a rule'      => ['nation/CA', 'TestRuleSep28', '2027-09-28', ['StWenceslaus', 'StsLawrenceRuiz']],
+            'diocesan, mobile'           => ['diocese/' . self::DIOCESE, self::DIOCESE . '_TestMobJun16', '2027-06-16', [self::DIOCESE . '_TestMemJun16a', self::DIOCESE . '_TestMemJun16b']],
         ];
     }
 
@@ -453,5 +509,43 @@ final class CalendarHandlerLayerCoincidenceTest extends AbstractHandlerTestCase
         self::assertNotContains('StCamillusDeLellis', $calendar['suppressed']);
         self::assertNotContains('StCamillusDeLellis', $calendar['reinstated']);
         self::assertNoMessageWith($calendar, 'Test StCamillusDeLellis', 'not kept');
+    }
+
+    /**
+     * An optional memorial that a wider region refuses on a day whose memorials its grade rows made obligatory is added
+     * when the nation lowers them again, though no memorials of that day are then left to reduce.
+     */
+    public function testAnOptionalMemorialIsAddedWhenLaterRowsLowerTheMemorialsOfItsDay(): void
+    {
+        $calendar = $this->calendar('nation/CA');
+
+        self::assertOnDayWithGrade($calendar, 'TestOptSep17', '2027-09-17', LitGrade::MEMORIAL_OPT);
+        self::assertOnDayWithGrade($calendar, 'StRobertBellarmine', '2027-09-17', LitGrade::MEMORIAL_OPT);
+        self::assertOnDayWithGrade($calendar, 'StHildegardBingen', '2027-09-17', LitGrade::MEMORIAL_OPT);
+        self::assertNoMessageWith($calendar, 'Test TestOptSep17', 'not added');
+    }
+
+    /**
+     * A row refused while a later row of the layer acts on the same celebration is not postponed past that row: the
+     * optional memorial a later row creates on 10 June stays there, though the day first asked for, 9 June, is freed
+     * of St Ephrem afterwards and its new memorials are reduced.
+     */
+    public function testARefusedRowIsNotPostponedPastALaterRowOnTheSameCelebration(): void
+    {
+        $calendar = $this->calendar('nation/CA');
+
+        self::assertOnDayWithGrade($calendar, 'TestOptJun9', '2027-06-10', LitGrade::MEMORIAL_OPT);
+        self::assertNotContains('TestOptJun9', $calendar['days']['2027-06-09'] ?? []);
+    }
+
+    /**
+     * A row moving a memorial to the day it already has leaves it there: it does not count as its own obstacle.
+     */
+    public function testAMoveToTheDayACelebrationAlreadyHasLeavesItThere(): void
+    {
+        $calendar = $this->calendar('nation/CA');
+
+        self::assertOnDayWithGrade($calendar, 'StJohnChrysostom', '2027-09-13', LitGrade::MEMORIAL);
+        self::assertNoMessageWith($calendar, "'StJohnChrysostom'", 'could not take place');
     }
 }

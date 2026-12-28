@@ -259,13 +259,13 @@ final class CalendarHandler extends AbstractHandler
     private array $memorialCoincidenceKeys = [];
 
     /**
-     * The rows of the layers that obligatory memorials kept off a day: an optional memorial a row creates on a fixed day,
-     * or a celebration a row moves there. Once the memorials of the layers that coincide are reduced
-     * ({@see self::reduceCoincidingObligatoryMemorials()}), a row whose day was among them and now admits it is applied
-     * again in place of its refusal ({@see self::applyRowsTheReducedMemorialsAdmit()}). A later row on the same
-     * celebration takes its place ({@see self::dropMemorialRefusals()}).
+     * The rows of the layers that obligatory memorials kept off a day: an optional memorial a row creates, or a
+     * celebration a row moves there. Once the memorials of the layers that coincide are reduced
+     * ({@see self::reduceCoincidingObligatoryMemorials()}), a row whose day now admits it is applied again in place of its
+     * refusal ({@see self::applyRowsTheirDaysNowAdmit()}). A later row on the same celebration takes its place
+     * ({@see self::dropMemorialRefusals()}).
      *
-     * @var list<array{admits:\Closure():bool,apply:\Closure():void,key:string,date:string,messages:list<CalendarMessage>,restore:?LiturgicalEvent}>
+     * @var list<array{admits:\Closure():bool,apply:\Closure():void,key:string,date:string,byMemorials:bool,messages:list<CalendarMessage>,restore:?LiturgicalEvent}>
      */
     private array $memorialRefusals = [];
 
@@ -5114,10 +5114,12 @@ final class CalendarHandler extends AbstractHandler
      * Creates a new regional or national liturgical event and adds it to the calendar.
      *
      * @param LitCalItem $litEvent The row from the database containing the information about the liturgical event
+     * @param bool $dateIsSet Whether the row keeps the date it was given when it was refused: it is applied again on that
+     *                        day, without working it out again ({@see self::applyRowsTheirDaysNowAdmit()}).
      *
      * @return void
      */
-    private function createNewRegionalOrNationalLiturgicalEvent(LitCalItem $litEvent): void
+    private function createNewRegionalOrNationalLiturgicalEvent(LitCalItem $litEvent, bool $dateIsSet = false): void
     {
         /** @var LitCalItemCreateNewFixed|LitCalItemCreateNewMobile|LitCalItemMakePatron $liturgicalEvent */
         $liturgicalEvent = $litEvent->liturgical_event;
@@ -5129,10 +5131,12 @@ final class CalendarHandler extends AbstractHandler
         $this->properKeys[$liturgicalEvent->event_key] = true;
         $this->touchDayOf($liturgicalEvent->event_key);
 
-        if (false === $this->setDateOfNewCelebration($litEvent)) {
+        if (false === $dateIsSet && false === $this->setDateOfNewCelebration($litEvent)) {
             return;
         }
         /** @var LitCalItemCreateNewFixed|LitCalItemCreateNewMobile $liturgicalEvent */
+        // What working out the date said, such as a conditional move, is kept when the row is applied again on that date
+        $refusalMark = count($this->Messages);
 
         $this->touchDay($liturgicalEvent->date);
 
@@ -5143,7 +5147,7 @@ final class CalendarHandler extends AbstractHandler
             if (false === $doesNotCoincide && $liturgicalEvent->grade === LitGrade::SOLEMNITY) {
                 // A Solemnity that meets a Sunday or a Solemnity is either transferred to a free day, or not added
                 if (false === $this->transferProperSolemnityFromASunday($liturgicalEvent)) {
-                    $this->refuseNewCelebration($litEvent, $messageMark, $dateStr, true);
+                    $this->refuseNewCelebration($litEvent, $messageMark, $refusalMark, $dateStr, true);
                     return;
                 }
                 // The day it is transferred to is settled like any other day a row touches, and named in its messages
@@ -5207,7 +5211,7 @@ final class CalendarHandler extends AbstractHandler
             // Once the liturgical event has been created, a memorial that falls on a privileged weekday is reduced to a commemoration
             $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($liturgicalEvent->event_key);
         } else {
-            $this->refuseNewCelebration($litEvent, $messageMark, $dateStr);
+            $this->refuseNewCelebration($litEvent, $messageMark, $refusalMark, $dateStr);
         }
     }
 
@@ -5260,11 +5264,12 @@ final class CalendarHandler extends AbstractHandler
      *
      * @param LitCalItem $litEvent the row
      * @param int $messageMark the number of messages before the row was applied
+     * @param int $refusalMark the number of messages once the date of the row was worked out
      * @param string $dateStr the date, as it is shown in the messages about the celebration
      * @param bool $impededSolemnity whether the row is a Solemnity that cannot be transferred (GNLY n. 60)
      * @return void
      */
-    private function refuseNewCelebration(LitCalItem $litEvent, int $messageMark, string $dateStr, bool $impededSolemnity = false): void
+    private function refuseNewCelebration(LitCalItem $litEvent, int $messageMark, int $refusalMark, string $dateStr, bool $impededSolemnity = false): void
     {
         if ($this->postponeRefusedRow($litEvent, $messageMark)) {
             return;
@@ -5276,19 +5281,14 @@ final class CalendarHandler extends AbstractHandler
         }
         $earlier = $this->Cal->getLiturgicalEvent($liturgicalEvent->event_key);
         $this->reportNewCelebrationNotAdded($liturgicalEvent, $dateStr);
-        // Only a fixed day is the same day when the row is applied again: a conditional rule may give it another
-        if (
-            $liturgicalEvent->grade === LitGrade::MEMORIAL_OPT
-            && $liturgicalEvent instanceof LitCalItemCreateNewFixed
-            && $litEvent->metadata instanceof LitCalItemCreateNewMetadata
-            && $litEvent->metadata->rules === []
-        ) {
+        // Applied again on the day it was refused, which its admission is checked for: its date is not worked out again
+        if ($liturgicalEvent->grade === LitGrade::MEMORIAL_OPT) {
             $this->recordMemorialRefusal(
                 $liturgicalEvent->event_key,
                 $liturgicalEvent->date,
-                $messageMark,
+                $refusalMark,
                 fn (): bool => $this->liturgicalEventCanBeCreated($liturgicalEvent),
-                fn () => $this->createNewRegionalOrNationalLiturgicalEvent($litEvent),
+                fn () => $this->createNewRegionalOrNationalLiturgicalEvent($litEvent, true),
                 null === $this->Cal->getLiturgicalEvent($liturgicalEvent->event_key) ? $earlier : null
             );
         }
@@ -5443,6 +5443,10 @@ final class CalendarHandler extends AbstractHandler
         for ($index = $this->layerRowIndex + 1; $index < $rowCount && $blockingKeys !== []; $index++) {
             $laterRow = $this->layerRows[$index];
             $laterKey = $laterRow->liturgical_event->event_key;
+            // A later row on the same celebration decides about it: the row is not applied again after it
+            if ($laterKey === $liturgicalEvent->event_key) {
+                return false;
+            }
             if ($this->unblocksRefusedRow($laterRow, $blockingKeys, $liturgicalEvent)) {
                 $unblockingIndex = $index;
                 $blockingKeys    = array_values(array_diff($blockingKeys, [$laterKey]));
@@ -5835,7 +5839,9 @@ final class CalendarHandler extends AbstractHandler
         $messageMark      = count($this->Messages);
         $this->touchDayOf($liturgicalEvent->event_key);
         $this->touchDay($litEventNewDate);
-        if (self::dateIsNotSunday($litEventNewDate) && !$this->Cal->hasRankAtLeast($litEventNewDate, LitGrade::MEMORIAL)) {
+        if (null !== $existingLitEvent && $existingLitEvent->date == $litEventNewDate) {
+            // Already on that day: the celebration is not an obstacle to itself
+        } elseif (self::dateIsNotSunday($litEventNewDate) && !$this->Cal->hasRankAtLeast($litEventNewDate, LitGrade::MEMORIAL)) {
             if (null === $existingLitEvent) {
                 if ($this->Cal->isSuppressed($liturgicalEvent->event_key)) {
                     $existingLitEvent = $this->Cal->getSuppressedEventByKey($liturgicalEvent->event_key);
@@ -5919,7 +5925,7 @@ final class CalendarHandler extends AbstractHandler
     /**
      * Refuses a wider region or national `moveEvent` row whose new day is a Sunday or has a Memorial or higher: the
      * celebration is removed, with a message, and the row is recorded to be applied again if the obligatory memorials
-     * that keep the day are reduced ({@see self::applyRowsTheReducedMemorialsAdmit()}).
+     * that keep the day are reduced ({@see self::applyRowsTheirDaysNowAdmit()}).
      *
      * @param LitCalItem $litEventItem The row.
      * @param ?LiturgicalEvent $existingLitEvent The celebration, if it is in the calendar.
@@ -6007,7 +6013,7 @@ final class CalendarHandler extends AbstractHandler
 
         // Once every row is applied, each day they touched follows the Table of Liturgical Days (#1155, #1168, #1174), a
         // privileged weekday that a row gave back taking precedence over the memorials on it
-        $this->applyRowsTheReducedMemorialsAdmit($this->reduceCoincidingObligatoryMemorials());
+        $this->applyRowsTheirDaysNowAdmit($this->reduceCoincidingObligatoryMemorials());
         $this->restorePrivilegedWeekdays();
         $this->settleTouchedDays();
         $this->recalculateWeekdaysAfterSettling();
@@ -7022,7 +7028,7 @@ final class CalendarHandler extends AbstractHandler
 
         if ($mode === DiocesanLayerMode::SETTLED) {
             // Once every row is applied, each day they touched follows the Table of Liturgical Days, as for a nation
-            $this->applyRowsTheReducedMemorialsAdmit($this->reduceCoincidingObligatoryMemorials());
+            $this->applyRowsTheirDaysNowAdmit($this->reduceCoincidingObligatoryMemorials());
             $this->restorePrivilegedWeekdays();
             $this->settleTouchedDays();
             $this->recalculateWeekdaysAfterSettling();
@@ -7078,7 +7084,8 @@ final class CalendarHandler extends AbstractHandler
                 '<i>' . $coincidingEvent->event->name . '</i>',
                 $this->CalendarParams->Year
             ));
-            if ($liturgicalEvent->grade === LitGrade::MEMORIAL_OPT && $liturgicalEvent instanceof DiocesanLitCalItemCreateNewFixed) {
+            // Its date was worked out before, and the copy applied again keeps it
+            if ($liturgicalEvent->grade === LitGrade::MEMORIAL_OPT) {
                 $this->recordMemorialRefusal(
                     $key,
                     $liturgicalEvent->date,
@@ -7324,8 +7331,8 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
-     * Records a row that the obligatory memorials of a day kept off it, with the messages it added since it began to be
-     * applied, to be applied again once the memorials of the layers that coincide are reduced.
+     * Records a row that a day kept off it, with the messages it added since it began to be applied, to be applied again
+     * once the memorials of the layers that coincide are reduced, if its day admits it then.
      *
      * @param string $key The key of the celebration the row creates or moves.
      * @param DateTime $date The day the row asks for.
@@ -7337,12 +7344,14 @@ final class CalendarHandler extends AbstractHandler
     private function recordMemorialRefusal(string $key, DateTime $date, int $messageMark, \Closure $admits, \Closure $apply, ?LiturgicalEvent $restore = null): void
     {
         $this->memorialRefusals[] = [
-            'admits'   => $admits,
-            'apply'    => $apply,
-            'key'      => $key,
-            'date'     => $date->format('Y-m-d'),
-            'messages' => array_slice($this->Messages, $messageMark),
-            'restore'  => $restore
+            'admits'      => $admits,
+            'apply'       => $apply,
+            'key'         => $key,
+            'date'        => $date->format('Y-m-d'),
+            // Whether only obligatory memorials kept the day, whose grades a later row or layer may still lower
+            'byMemorials' => LitGrade::MEMORIAL === $this->Cal->highestRankOn($date),
+            'messages'    => array_slice($this->Messages, $messageMark),
+            'restore'     => $restore
         ];
     }
 
@@ -7364,20 +7373,21 @@ final class CalendarHandler extends AbstractHandler
     }
 
     /**
-     * Applies again each row that the obligatory memorials of a day kept off it, when that day is one whose memorials
-     * were reduced, and it now admits the row (#1304): what the refusal did is undone, its messages are withdrawn, and
-     * the row is applied as though it had not been refused. An obligatory memorial it brings to that day is reduced with
-     * the others, as it would have been had it come before them. A row the day still refuses stays refused.
+     * Applies again each row that a day kept off it, when that day now admits the row (#1304) and was kept from it by
+     * memorials that were then reduced, or by obligatory memorials only, which later rows or layers may have lowered:
+     * what the refusal did is undone, its messages are withdrawn, and the row is applied, on the day it asked for, as
+     * though it had not been refused. An obligatory memorial it brings to a day whose memorials were reduced is reduced
+     * with them, as it would have been had it come before them. A row the day still refuses stays refused.
      *
      * @param array<string,string> $reducedDays The days reduced, by `Y-m-d`, each with the key of the memorial the
      *                                          others were reduced with ({@see self::reduceCoincidingObligatoryMemorials()}).
      */
-    private function applyRowsTheReducedMemorialsAdmit(array $reducedDays): void
+    private function applyRowsTheirDaysNowAdmit(array $reducedDays): void
     {
         $refusals               = $this->memorialRefusals;
         $this->memorialRefusals = [];
         foreach ($refusals as $refusal) {
-            if (false === isset($reducedDays[$refusal['date']]) || false === $refusal['admits']()) {
+            if (( false === isset($reducedDays[$refusal['date']]) && false === $refusal['byMemorials'] ) || false === $refusal['admits']()) {
                 continue;
             }
             $this->withdrawMessages($refusal['messages']);
