@@ -121,6 +121,26 @@ class LocaleDateFormatter
     }
 
     /**
+     * Format a date with its year according to the current locale: Latin as "22 <month> 2000" (LatinUtils::LATIN_MONTHS),
+     * English as "June 22, 2000", and other locales with the locale's long date format.
+     *
+     * @param DateTime $date The date to format
+     * @return string The formatted date string
+     */
+    public function formatLocalizedFullDate(DateTime $date): string
+    {
+        if (str_starts_with($this->locale, LitLocale::LATIN_PRIMARY_LANGUAGE)) {
+            return $date->format('j') . ' ' . LatinUtils::LATIN_MONTHS[(int) $date->format('n')] . ' ' . $date->format('Y');
+        }
+        if (str_starts_with($this->locale, 'en')) {
+            return $date->format('F j, Y');
+        }
+        $formatter = \IntlDateFormatter::create($this->primaryLanguage, \IntlDateFormatter::LONG, \IntlDateFormatter::NONE, 'UTC', \IntlDateFormatter::GREGORIAN);
+        $formatted = $formatter?->format($date);
+        return is_string($formatted) ? $formatted : $date->format('j/n/Y');
+    }
+
+    /**
      * Get the day and month formatter.
      *
      * Useful for testing or when direct access to the formatter is needed.
