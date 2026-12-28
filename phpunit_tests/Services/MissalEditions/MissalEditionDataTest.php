@@ -39,8 +39,8 @@ final class MissalEditionDataTest extends TestCase
 
     public function testEditionOnTheSwitchDate(): void
     {
-        self::assertSame(RomanMissal::ITALY_EDITION_1983, self::italy()->editionOn(self::date('2020-11-28')));
-        self::assertSame(RomanMissal::ITALY_EDITION_2020, self::italy()->editionOn(self::date('2020-11-29')));
+        self::assertSame(RomanMissal::ITALY_EDITION_1983, self::italy()->editionOn(self::date('2021-04-03')));
+        self::assertSame(RomanMissal::ITALY_EDITION_2020, self::italy()->editionOn(self::date('2021-04-04')));
         // The first listed edition covers the years before it too: the 1973 first edition is not a source.
         self::assertSame(RomanMissal::ITALY_EDITION_1983, self::italy()->editionOn(self::date('1975-01-01')));
     }
@@ -48,7 +48,7 @@ final class MissalEditionDataTest extends TestCase
     public function testOverrideOnlyBeforeTheCurrentEdition(): void
     {
         self::assertSame('Nome 1983', self::italy()->overrideName('StA', self::date('2019-06-01')));
-        self::assertNull(self::italy()->overrideName('StA', self::date('2020-11-29')));
+        self::assertNull(self::italy()->overrideName('StA', self::date('2021-04-04')));
         self::assertNull(self::italy()->overrideName('StUnknown', self::date('2019-06-01')));
     }
 
@@ -61,24 +61,25 @@ final class MissalEditionDataTest extends TestCase
     public function testNoFileMeansNoData(): void
     {
         self::assertNull(self::italy('en_US')->overrideName('StA', self::date('2019-06-01')));
-        self::assertSame([], self::italy('en_US')->notes('StsPaulMiki', self::date('2021-02-06')));
+        self::assertSame([], self::italy('en_US')->notes('StsPaulMiki', self::date('2022-02-06')));
     }
 
     public function testNotesBelongToTheEditionInUse(): void
     {
-        $notes = self::italy()->notes('StsPaulMiki', self::date('2021-02-06'));
+        $notes = self::italy()->notes('StsPaulMiki', self::date('2022-02-06'));
         self::assertCount(1, $notes);
         self::assertSame('Nota di prova.', $notes[0]->text);
         self::assertSame(RomanMissal::ITALY_EDITION_2020, $notes[0]->missal);
         self::assertSame('N1969-047-p89-1', $notes[0]->sourceRegisterId);
         self::assertSame([], self::italy()->notes('StsPaulMiki', self::date('2019-02-06')));
-        self::assertSame([], self::italy()->notes('StA', self::date('2021-02-06')));
+        self::assertSame([], self::italy()->notes('StA', self::date('2022-02-06')));
     }
 
     public function testInUseFrom(): void
     {
-        self::assertSame('2020-11-29', RomanMissal::getInUseFrom(RomanMissal::ITALY_EDITION_2020)->format('Y-m-d'));
-        self::assertSame('2011-01-01', RomanMissal::getInUseFrom(RomanMissal::USA_EDITION_2011)->format('Y-m-d'));
+        self::assertSame('2021-04-04', RomanMissal::getInUseFrom(RomanMissal::ITALY_EDITION_2020)->format('Y-m-d'));
+        self::assertSame('2011-11-27', RomanMissal::getInUseFrom(RomanMissal::USA_EDITION_2011)->format('Y-m-d'));
+        self::assertSame('1979-01-01', RomanMissal::getInUseFrom(RomanMissal::NETHERLANDS_EDITION_1978)->format('Y-m-d'));
     }
 
     public function testAnEditionFolderLiesOutsideTheMissalsTree(): void

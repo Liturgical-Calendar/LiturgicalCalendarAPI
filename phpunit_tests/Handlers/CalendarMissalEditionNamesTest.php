@@ -48,25 +48,31 @@ final class CalendarMissalEditionNamesTest extends AbstractHandlerTestCase
         self::assertSame(self::MIKI_1983, $this->nameOf('/calendar/nation/IT/2019', ['nation', 'IT', '2019'], 'StsPaulMiki'));
     }
 
-    public function testItalyFromAdvent2020UsesTheCurrentName(): void
+    public function testItalyFromEaster2021UsesTheCurrentName(): void
     {
-        self::assertSame(self::MIKI_CURRENT, $this->nameOf('/calendar/nation/IT/2021', ['nation', 'IT', '2021'], 'StsPaulMiki'));
+        self::assertSame(self::MIKI_CURRENT, $this->nameOf('/calendar/nation/IT/2023', ['nation', 'IT', '2023'], 'StsPaulMiki'));
     }
 
-    public function testThe2020CivilYearSwitchesOnTheFirstSundayOfAdvent(): void
+    public function testItalyBeforeEaster2021KeepsThe1983Names(): void
     {
-        $events = $this->events('/calendar/nation/IT/2020?year_type=CIVIL', ['nation', 'IT', '2020']);
-        // 24 November 2020, before the switch
-        self::assertSame('Santi Andrea Dung-Lac, sacerdote, e compagni, martiri', self::nameIn($events, 'StAndrewDungLac', 2020));
-        // 3 December 2020, after it
-        self::assertSame('San Francesco Saverio, presbitero', self::nameIn($events, 'StFrancisXavier', 2020));
+        // 6 February 2021 is before 4 April 2021, the day the 2020 edition became obligatory (#1325)
+        self::assertSame(self::MIKI_1983, $this->nameOf('/calendar/nation/IT/2021', ['nation', 'IT', '2021'], 'StsPaulMiki'));
     }
 
-    public function testLiturgicalYear2021UsesTheCurrentNamesFromAdvent2020(): void
+    public function testThe2021CivilYearSwitchesAtEaster(): void
+    {
+        $events = $this->events('/calendar/nation/IT/2021?year_type=CIVIL', ['nation', 'IT', '2021']);
+        // 6 February 2021, before the switch
+        self::assertSame(self::MIKI_1983, self::nameIn($events, 'StsPaulMiki', 2021));
+        // 3 December 2021, after it
+        self::assertSame('San Francesco Saverio, presbitero', self::nameIn($events, 'StFrancisXavier', 2021));
+    }
+
+    public function testLiturgicalYear2021SwitchesAtEaster2021(): void
     {
         $events = $this->events('/calendar/nation/IT/2021?year_type=LITURGICAL', ['nation', 'IT', '2021']);
-        self::assertSame('San Francesco Saverio, presbitero', self::nameIn($events, 'StFrancisXavier', 2020));
-        self::assertSame(self::MIKI_CURRENT, self::nameIn($events, 'StsPaulMiki', 2021));
+        self::assertSame('San Francesco Saverio, sacerdote', self::nameIn($events, 'StFrancisXavier', 2020));
+        self::assertSame(self::MIKI_1983, self::nameIn($events, 'StsPaulMiki', 2021));
     }
 
     public function testLiturgicalYear2020UsesThe1983NamesBeforeAdvent2020(): void
@@ -79,6 +85,7 @@ final class CalendarMissalEditionNamesTest extends AbstractHandlerTestCase
     public function testDioceseOfItalyFollowsTheNation(): void
     {
         self::assertSame(self::MIKI_1983, $this->nameOf('/calendar/diocese/romamo_it/2019', ['diocese', 'romamo_it', '2019'], 'StsPaulMiki'));
+        self::assertSame(self::MIKI_1983, $this->nameOf('/calendar/diocese/romamo_it/2021', ['diocese', 'romamo_it', '2021'], 'StsPaulMiki'));
     }
 
     public function testGeneralCalendarInItalianIsUnchanged(): void

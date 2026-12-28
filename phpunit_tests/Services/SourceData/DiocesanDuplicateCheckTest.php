@@ -86,6 +86,11 @@ final class DiocesanDuplicateCheckTest extends TestCase
             'TestCajetanThiene'      => [7, 8, 1970, null, 'Saint Cajetan of Thiene'],
             // St Jane Frances de Chantal, whom the engine moves from 12 December to 12 August from 2002
             'TestJaneFrancesMoved'   => [12, 8, 2010, null, 'Saint Jane Frances de Chantal, Religious'],
+            // The 2002 edition is in force from 22 June 2000 (#1325): St Jane Frances is on 12 August from 2000, but
+            // St Adalbert (23 April) only from 2001
+            'TestJaneFrances2000'    => [12, 8, 2000, 2001, 'Saint Jane Frances de Chantal, Religious'],
+            'TestAdalbert2000'       => [23, 4, 2000, 2001, 'Saint Adalbert, Bishop and Martyr'],
+            'TestAdalbert2001'       => [23, 4, 2001, 2002, 'Saint Adalbert, Bishop and Martyr'],
             // Only like her in English, the first locale, but named exactly as she is in French
             'TestJaneFrancesLocales' => [12, 8, 2010, null, ['en_CA' => 'Saint Jane Frances de Chantal and her companions', 'fr_CA' => 'Sainte Jeanne-Françoise de Chantal, religieuse']],
             // St Raymond of Penyafort, whom Canada moves from 7 to 8 January from 2011
@@ -144,6 +149,64 @@ final class DiocesanDuplicateCheckTest extends TestCase
             $localeNames = array_map(static fn (string|array $name): string => is_array($name) ? $name[$locale] : $name, $names);
             file_put_contents($i18nFile, json_encode($i18n + $localeNames, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
         }
+
+        // A national Missal applies from the day it is in force (#1325): the US 2011 edition from 27 November 2011,
+        // so its St Elizabeth Ann Seton (4 January) only from 2012; the Italian 1983 edition until 22 June 2000, so its
+        // celebrations after 22 June for the last time in 1999. Every saint of its own after 22 June is also in a
+        // general edition or the national calendar, so the shadow copy gains one
+        $missalFile = strtr(JsonData::MISSAL_FILE->path(), ['{missal_folder}' => 'propriumdesanctis_IT_1983']);
+        $missal     = json_decode((string) file_get_contents($missalFile), true, 512, JSON_THROW_ON_ERROR);
+        if (!is_array($missal)) {
+            throw new \RuntimeException("No rows in {$missalFile}");
+        }
+        $missal[] = ['month' => 9, 'day' => 1, 'event_key' => 'TestItalianSaint', 'grade' => 2, 'grade_display' => null, 'common' => ['Proper'], 'calendar' => 'IT', 'color' => ['white']];
+        file_put_contents($missalFile, json_encode($missal, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
+        $missalI18nFile = dirname($missalFile) . '/i18n/it_IT.json';
+        $missalI18n     = json_decode((string) file_get_contents($missalI18nFile), true, 512, JSON_THROW_ON_ERROR);
+        if (!is_array($missalI18n)) {
+            throw new \RuntimeException("No translations in {$missalI18nFile}");
+        }
+        $missalI18n['TestItalianSaint'] = 'San Testio di Esempio, sacerdote';
+        file_put_contents($missalI18nFile, json_encode($missalI18n, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
+        self::addDiocesanRows('US', 'boston_us', 'Archdiocese of Boston (Massachusetts)', 'en_US', [
+            'TestSeton2011' => [4, 1, 2011, 2012, 'Saint Elizabeth Ann Seton, Religious'],
+            'TestSeton2012' => [4, 1, 2012, 2013, 'Saint Elizabeth Ann Seton, Religious'],
+        ]);
+        self::addDiocesanRows('IT', 'romamo_it', 'Diocesi di Roma', 'it_IT', [
+            'TestItalian1999' => [1, 9, 1999, 2000, 'San Testio di Esempio, sacerdote'],
+            'TestItalian2000' => [1, 9, 2000, 2001, 'San Testio di Esempio, sacerdote'],
+            // A row of the edition with a `since_year` of its own: St Andrew Dung-Lac from 1989
+            'TestDungLac1985' => [24, 11, 1985, 1986, 'Santi Andrea Dung-Lac, sacerdote, e compagni, martiri'],
+            'TestDungLac1990' => [24, 11, 1990, 1991, 'Santi Andrea Dung-Lac, sacerdote, e compagni, martiri'],
+        ]);
+    }
+
+    /**
+     * Adds fixed-date createNew rows, each named in the diocese's one locale, to a diocese of the shadow copy.
+     *
+     * @param array<string,array{0:int,1:int,2:int,3:int,4:string}> $rows Day, month, since_year, until_year, name.
+     */
+    private static function addDiocesanRows(string $nation, string $dioceseId, string $dioceseName, string $locale, array $rows): void
+    {
+        $file    = strtr(JsonData::DIOCESAN_CALENDAR_FILE->path(), ['{nation}' => $nation, '{diocese}' => $dioceseId, '{diocese_name}' => $dioceseName]);
+        $diocese = json_decode((string) file_get_contents($file), true, 512, JSON_THROW_ON_ERROR);
+        if (!is_array($diocese) || !is_array($diocese['litcal'] ?? null)) {
+            throw new \RuntimeException("No litcal in {$file}");
+        }
+        $i18nFile = strtr(JsonData::DIOCESAN_CALENDAR_I18N_FILE->path(), ['{nation}' => $nation, '{diocese}' => $dioceseId, '{locale}' => $locale]);
+        $i18n     = json_decode((string) file_get_contents($i18nFile), true, 512, JSON_THROW_ON_ERROR);
+        if (!is_array($i18n)) {
+            throw new \RuntimeException("No translations in {$i18nFile}");
+        }
+        foreach ($rows as $key => [$day, $month, $since, $until, $name]) {
+            $diocese['litcal'][] = [
+                'liturgical_event' => ['event_key' => $key, 'color' => ['white'], 'grade' => 2, 'common' => ['Proper'], 'day' => $day, 'month' => $month],
+                'metadata'         => ['since_year' => $since, 'until_year' => $until, 'form_rownum' => 99]
+            ];
+            $i18n[$key]          = $name;
+        }
+        file_put_contents($file, json_encode($diocese, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
+        file_put_contents($i18nFile, json_encode($i18n, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
     }
 
     /**
@@ -213,6 +276,27 @@ final class DiocesanDuplicateCheckTest extends TestCase
         self::assertStringContainsString('`StRayPenyafort`', self::about(self::report()['failures'], 'TestRaymondMoved')[0]);
     }
 
+    public function testTheEditionsCountFromTheYearTheyAreInForce(): void
+    {
+        self::assertCount(1, self::about(self::report()['failures'], 'TestJaneFrances2000'));
+        self::assertSame([], self::about(self::report()['failures'], 'TestAdalbert2000'), '23 April 2000 is before 22 June 2000');
+        self::assertCount(1, self::about(self::report()['failures'], 'TestAdalbert2001'));
+        self::assertStringContainsString('`StAdalbert`', self::about(self::report()['failures'], 'TestAdalbert2001')[0]);
+    }
+
+    public function testANationalMissalCountsFromAndUntilTheDaysItIsInForce(): void
+    {
+        self::assertSame([], self::about(self::report()['failures'], 'TestSeton2011'), '4 January 2011 is before 27 November 2011');
+        self::assertCount(1, self::about(self::report()['failures'], 'TestSeton2012'));
+        self::assertStringContainsString('`StElizabethSeton`', self::about(self::report()['failures'], 'TestSeton2012')[0]);
+        self::assertCount(1, self::about(self::report()['failures'], 'TestItalian1999'));
+        self::assertStringContainsString('`TestItalianSaint`', self::about(self::report()['failures'], 'TestItalian1999')[0]);
+        self::assertSame([], self::about(self::report()['failures'], 'TestItalian2000'), '1 September 2000 is after 22 June 2000');
+        self::assertSame([], self::about(self::report()['failures'], 'TestDungLac1985'), 'the row gives St Andrew Dung-Lac from 1989');
+        // In 1990 the decree gives him too, so the row meets both
+        self::assertStringContainsString('of the propriumdesanctis_IT_1983', implode("\n", self::about(self::report()['failures'], 'TestDungLac1990')));
+    }
+
     public function testAnExactNameInALaterLocaleFailsThoughAnEarlierOneOnlyResembles(): void
     {
         $failures = self::about(self::report()['failures'], 'TestJaneFrancesLocales');
@@ -258,7 +342,7 @@ final class DiocesanDuplicateCheckTest extends TestCase
     {
         $others = array_filter(
             self::report()['failures'],
-            static fn (string $message): bool => 0 === preg_match('/`(TestPopeJohnPaul|StCajetan_charlo|TestJaneFrances\w+|TestRaymondMoved|TestLabourDay\w*|TestCajetanFuture|TestAthanasius\w+|TestRenamedDiocesan)`/', $message)
+            static fn (string $message): bool => 0 === preg_match('/`(TestPopeJohnPaul|StCajetan_charlo|TestJaneFrances\w+|TestRaymondMoved|TestLabourDay\w*|TestCajetanFuture|TestAthanasius\w+|TestRenamedDiocesan|TestAdalbert\w+|TestSeton\w+|TestItalian\d+|TestDungLac\d+)`/', $message)
         );
         self::assertSame([], array_values($others));
         self::assertGreaterThan(100, self::report()['checked']);
