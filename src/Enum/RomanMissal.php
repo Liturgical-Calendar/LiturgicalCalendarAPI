@@ -409,6 +409,22 @@ class RomanMissal
             && ( $until === null || self::utcDay(sprintf('%04d-01-01', $year)) < $until );
     }
 
+    /**
+     * The in-force days of an edition as the `/missals` response gives them (#1325): `in_force_from`, and
+     * `in_force_until` once the edition has an end, each as Y-m-d.
+     *
+     * @return array{in_force_from:string,in_force_until?:string}
+     */
+    public static function inForceDays(string $missal_id): array
+    {
+        $days  = ['in_force_from' => self::getInUseFrom($missal_id)->format('Y-m-d')];
+        $until = self::getInUseUntil($missal_id);
+        if ($until !== null) {
+            $days['in_force_until'] = $until->format('Y-m-d');
+        }
+        return $days;
+    }
+
     private static function utcDay(string $ymd): \DateTimeImmutable
     {
         return new \DateTimeImmutable($ymd, new \DateTimeZone('UTC'));
@@ -489,7 +505,7 @@ class RomanMissal
                 'year_limits'    => self::$yearLimits[$missal_id],
                 'year_published' => self::$yearLimits[$missal_id]['since_year'],
                 'api_path'       => self::getSanctoraleFileName($missal_id) ? Router::$apiPath . "/missals/$missal_id" : null
-            ];
+            ] + self::inForceDays($missal_id);
 
             if ($obj) {
                 $metadata[$missal_id] = MissalMetadata::fromArray($metadata[$missal_id]);

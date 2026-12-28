@@ -61,6 +61,16 @@
                     },
                     "required": [ "since_year" ]
                 },
+                "in_force_from": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Roman editions only (#1325): the day the edition is in force from, the day its decree makes it binding or, where the decree only allows its use as soon as it is published, the First Sunday of Advent after its confirmation. An edition with no such day on record is in force from 1 January of its `since_year`. Each celebration of the edition applies when its own date is in force."
+                },
+                "in_force_until": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Roman editions only (#1325), and only for an edition no longer in force: the first day it is no longer in force (exclusive). An edition with no such day on record ends on 1 January of its `until_year`."
+                },
                 "locales": {
                     "type": "array",
                     "items": {

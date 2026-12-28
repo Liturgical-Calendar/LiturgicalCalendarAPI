@@ -7,6 +7,7 @@ use LiturgicalCalendar\Api\Enum\JsonData;
 use LiturgicalCalendar\Api\Enum\MissalCatalog;
 use LiturgicalCalendar\Api\Enum\MissalSource;
 use LiturgicalCalendar\Api\Enum\Rite;
+use LiturgicalCalendar\Api\Enum\RomanMissal;
 use LiturgicalCalendar\Api\Http\Exception\NotFoundException;
 use LiturgicalCalendar\Api\Http\Exception\ServiceUnavailableException;
 use LiturgicalCalendar\Api\Router;
@@ -344,6 +345,9 @@ final class MissalMetadataMap implements \IteratorAggregate, \JsonSerializable
             $missal['year_limits']    = $source->getYearLimits($missalId);
             $missal['year_published'] = $missal['year_limits']['since_year'];
             $missal['api_path']       = Router::$apiPath . '/missals/' . $this->rite->value . '/' . $missalId;
+            if ($this->rite === Rite::ROMAN) {
+                $missal += RomanMissal::inForceDays($missalId);
+            }
             $this->addMissal(MissalMetadata::fromArray($missal));
         }
 
