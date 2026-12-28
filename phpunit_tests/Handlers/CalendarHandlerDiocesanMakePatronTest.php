@@ -298,13 +298,14 @@ final class CalendarHandlerDiocesanMakePatronTest extends AbstractHandlerTestCas
      * beside it, prefixed and labelled, displacing nothing.
      */
     /**
-     * A diocesan row's `until_year` is exclusive, as in every layer: Rome's St Bridget row (`until_year` 1999) keeps her
-     * a memorial in 1998, and from 1999 the European feast of the co-patroness of Europe applies.
+     * A diocesan row's `until_year` is exclusive, as in every layer: Rome's St Bridget row (`until_year` 2000) keeps her
+     * a memorial in 1999, and from 2000 the European feast of the co-patroness of Europe applies (#1282). 23 July 2000
+     * was a Sunday, so the feast is seen in 2001.
      */
     public function testADiocesanUntilYearIsExclusive(): void
     {
-        self::assertSame(3, $this->calendar('romamo_it', 1998, 'it-IT')['events']['StBridget']['grade'] ?? null, 'the row applies in 1998');
-        self::assertSame(4, $this->calendar('romamo_it', 1999, 'it-IT')['events']['StBridget']['grade'] ?? null, 'the row no longer applies in 1999');
+        self::assertSame(3, $this->calendar('romamo_it', 1999, 'it-IT')['events']['StBridget']['grade'] ?? null, 'the row applies in 1999');
+        self::assertSame(4, $this->calendar('romamo_it', 2001, 'it-IT')['events']['StBridget']['grade'] ?? null, 'the row no longer applies in 2001');
     }
 
     public function testMakePatronInAGroupIsShownBesideLabelled(): void
