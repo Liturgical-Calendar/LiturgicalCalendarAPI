@@ -24,7 +24,7 @@
             },
             "metadata": {
                 "action": "makePatron",
-                "since_year": 1980,
+                "since_year": 1981,
                 "url": "https:\/\/www.vatican.va\/content\/john-paul-ii\/%s\/apost_letters\/1980\/documents\/hf_jp-ii_apl_31121980_egregiae-virtutis.html",
                 "url_lang_map": {
                     "es": "es",
@@ -48,7 +48,7 @@
             },
             "metadata": {
                 "action": "makePatron",
-                "since_year": 1999,
+                "since_year": 2000,
                 "url": "https:\/\/www.vatican.va\/content\/john-paul-ii\/%s\/motu_proprio\/documents\/hf_jp-ii_motu-proprio_01101999_co-patronesses-europe.html",
                 "url_lang_map": {
                     "de": "de",
@@ -75,7 +75,7 @@
             },
             "metadata": {
                 "action": "makePatron",
-                "since_year": 1999,
+                "since_year": 2000,
                 "url": "https:\/\/www.vatican.va\/content\/john-paul-ii\/%s\/motu_proprio\/documents\/hf_jp-ii_motu-proprio_01101999_co-patronesses-europe.html",
                 "url_lang_map": {
                     "de": "de",
@@ -106,7 +106,7 @@
             },
             "metadata": {
                 "action": "createNew",
-                "since_year": 1999,
+                "since_year": 2000,
                 "until_year": 2002,
                 "url": "https:\/\/www.vatican.va\/content\/john-paul-ii\/%s\/motu_proprio\/documents\/hf_jp-ii_motu-proprio_01101999_co-patronesses-europe.html",
                 "url_lang_map": {
@@ -117,6 +117,12 @@
                     "it": "it",
                     "la": "la",
                     "pt": "pt"
+                },
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "2350\/99\/L",
+                    "date": "1999-10-23",
+                    "register_id": "N1999-2350-99-L"
                 }
             }
         },
