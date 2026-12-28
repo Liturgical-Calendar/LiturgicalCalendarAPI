@@ -3299,23 +3299,23 @@ final class CalendarHandler extends AbstractHandler
      *
      * @param PropriumDeSanctisEvent $propriumDeSanctisEvent A JSON object representing data for the liturgical event in question
      */
-    private function addMissalMemorialMessage(PropriumDeSanctisEvent $propriumDeSanctisEvent): void
+    private function addMissalMemorialMessage(PropriumDeSanctisEvent $propriumDeSanctisEvent, string $missal): void
     {
         /**translators:
          * 1. Grade or rank of the liturgical event
          * 2. Name of the liturgical event
          * 3. Day of the liturgical event
-         * 4. Year from which the liturgical event has been added
+         * 4. Day from which the edition of the Roman Missal that added the liturgical event is in force
          * 5. Source of the information
          * 6. Requested calendar year
          */
-        $message = _('The %1$s \'%2$s\' has been added on %3$s since the year %4$d (%5$s), applicable to the year %6$d.');
+        $message = _('The %1$s \'%2$s\' has been added on %3$s since %4$s (%5$s), applicable to the year %6$d.');
         $this->message(MessageKind::ADDED, date: $propriumDeSanctisEvent->date, eventKeys: [$propriumDeSanctisEvent->event_key], text: sprintf(
             $message,
             $propriumDeSanctisEvent->grade->i18n($this->CalendarParams->Locale, false),
             $propriumDeSanctisEvent->name,
             $this->localeDateFormatter->formatLocalizedDate($propriumDeSanctisEvent->date),
-            $propriumDeSanctisEvent->since_year,
+            $this->localeDateFormatter->formatLocalizedFullDate(DateTime::fromFormat(RomanMissal::getInUseFrom($missal)->format('j-n-Y'))),
             $propriumDeSanctisEvent->decree,
             $this->CalendarParams->Year
         ));
@@ -3344,6 +3344,10 @@ final class CalendarHandler extends AbstractHandler
         foreach ($propriumDeSanctisEvents as $propriumDeSanctisEvent) {
             //If it doesn't occur on a Sunday or a Solemnity or a Feast of the Lord or a Feast, then go ahead and create the memorial
             $propriumDeSanctisEvent->setDate(DateTime::fromFormat($propriumDeSanctisEvent->day . '-' . $propriumDeSanctisEvent->month . '-' . $this->CalendarParams->Year));
+            // A celebration of a later edition applies only from the day the edition is in force (#1325)
+            if ($missal !== RomanMissal::EDITIO_TYPICA_1970 && false === RomanMissal::isInForceOn($missal, $propriumDeSanctisEvent->date)) {
+                continue;
+            }
             if (self::dateIsNotSunday($propriumDeSanctisEvent->date) && !$this->Cal->hasRankAtLeast($propriumDeSanctisEvent->date, LitGrade::MEMORIAL)) {
                 //$propriumDeSanctisEvent->type          = LitEventType::FIXED;
                 $newLiturgicalEvent = LiturgicalEvent::fromObject($propriumDeSanctisEvent);
@@ -3353,15 +3357,15 @@ final class CalendarHandler extends AbstractHandler
                 $this->reduceMemorialsInAdventLentToCommemoration($propriumDeSanctisEvent);
 
                 if ($missal === RomanMissal::EDITIO_TYPICA_TERTIA_2002) {
-                    $propriumDeSanctisEvent->setSinceYear(2002);
+                    $propriumDeSanctisEvent->setSinceYear((int) RomanMissal::getInUseFrom($missal)->format('Y'));
                     $propriumDeSanctisEvent->setDecree(
                         '<a href="https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2002/03/22/0150/00449.html" target="_blank">'
                         . _('Vatican Press conference: Presentation of the Editio Typica Tertia of the Roman Missal')
                         . '</a>'
                     );
-                    $this->addMissalMemorialMessage($propriumDeSanctisEvent);
+                    $this->addMissalMemorialMessage($propriumDeSanctisEvent, $missal);
                 } elseif ($missal === RomanMissal::EDITIO_TYPICA_TERTIA_EMENDATA_2008) {
-                    $propriumDeSanctisEvent->setSinceYear(2008);
+                    $propriumDeSanctisEvent->setSinceYear((int) RomanMissal::getInUseFrom($missal)->format('Y'));
                     switch ($propriumDeSanctisEvent->event_key) {
                         case 'StPioPietrelcina':
                             $propriumDeSanctisEvent->setDecree(RomanMissal::getName($missal));
@@ -3379,7 +3383,7 @@ final class CalendarHandler extends AbstractHandler
                             );
                             break;
                     }
-                    $this->addMissalMemorialMessage($propriumDeSanctisEvent);
+                    $this->addMissalMemorialMessage($propriumDeSanctisEvent, $missal);
                 }
                 $sanctoraleLiturgicalEvent = $this->Cal->getLiturgicalEvent($propriumDeSanctisEvent->event_key);
                 if (null === $sanctoraleLiturgicalEvent) {
@@ -3606,25 +3610,43 @@ final class CalendarHandler extends AbstractHandler
                 $decree = '';
         }
 
-        /**translators:
-         * 1. Grade or rank of the liturgical event that has been superseded
-         * 2. Name of the liturgical event that has been superseded
-         * 3. Edition of the Roman Missal
-         * 4. Year in which the Edition of the Roman Missal was published
-         * 5. Any possible decrees or sources about the edition of the Roman Missal
-         * 6. Date in which the superseded liturgical event is usually celebrated
-         * 7. Grade or rank of the liturgical event that is superseding
-         * 8. Name of the liturgical event that is superseding
-         * 9. Requested calendar year
-         */
-        $message   = _('The %1$s \'%2$s\', added in the %3$s of the Roman Missal since the year %4$d (%5$s) and usually celebrated on %6$s, is suppressed by the %7$s \'%8$s\' in the year %9$d.');
         $grade_str = $potentialEvent->grade->i18n($this->CalendarParams->Locale, false);
+        if ($missal === RomanMissal::EDITIO_TYPICA_1970) {
+            /**translators:
+             * 1. Grade or rank of the liturgical event that has been superseded
+             * 2. Name of the liturgical event that has been superseded
+             * 3. Edition of the Roman Missal
+             * 4. Year in which the Edition of the Roman Missal was published
+             * 5. Any possible decrees or sources about the edition of the Roman Missal
+             * 6. Date in which the superseded liturgical event is usually celebrated
+             * 7. Grade or rank of the liturgical event that is superseding
+             * 8. Name of the liturgical event that is superseding
+             * 9. Requested calendar year
+             */
+            $message = _('The %1$s \'%2$s\', added in the %3$s of the Roman Missal since the year %4$d (%5$s) and usually celebrated on %6$s, is suppressed by the %7$s \'%8$s\' in the year %9$d.');
+            $since   = $year;
+        } else {
+            /**translators:
+             * 1. Grade or rank of the liturgical event that has been superseded
+             * 2. Name of the liturgical event that has been superseded
+             * 3. Edition of the Roman Missal
+             * 4. Day from which the edition of the Roman Missal is in force
+             * 5. Any possible decrees or sources about the edition of the Roman Missal
+             * 6. Date in which the superseded liturgical event is usually celebrated
+             * 7. Grade or rank of the liturgical event that is superseding
+             * 8. Name of the liturgical event that is superseding
+             * 9. Requested calendar year
+             */
+            $message = _('The %1$s \'%2$s\', added in the %3$s of the Roman Missal since %4$s (%5$s) and usually celebrated on %6$s, is suppressed by the %7$s \'%8$s\' in the year %9$d.');
+            // The day the edition is in force, not its year (#1325)
+            $since = $this->localeDateFormatter->formatLocalizedFullDate(DateTime::fromFormat(RomanMissal::getInUseFrom($missal)->format('j-n-Y')));
+        }
         $this->message(MessageKind::SUPPRESSED, date: $potentialEvent->date, eventKeys: [$potentialEvent->event_key, $coincidingLiturgicalEvent->event->event_key], text: sprintf(
             $message,
             $grade_str,
             $potentialEvent->name,
             RomanMissal::getName($missal),
-            $year,
+            $since,
             $decree,
             $this->localeDateFormatter->formatLocalizedDate($potentialEvent->date),
             $coincidingLiturgicalEvent->grade_lcl,
@@ -4261,6 +4283,13 @@ final class CalendarHandler extends AbstractHandler
     private function handleSaintJaneFrancesDeChantal(): void
     {
         $StJaneFrancesNewDate = DateTime::fromFormat('12-8-' . $this->CalendarParams->Year);
+        // The transfer comes with the 2002 edition, and applies from the day it is in force (#1325)
+        if (false === RomanMissal::isInForceOn(RomanMissal::EDITIO_TYPICA_TERTIA_2002, $StJaneFrancesNewDate)) {
+            return;
+        }
+        $inForceFrom = $this->localeDateFormatter->formatLocalizedFullDate(
+            DateTime::fromFormat(RomanMissal::getInUseFrom(RomanMissal::EDITIO_TYPICA_TERTIA_2002)->format('j-n-Y'))
+        );
 
         $langs = ['la' => 'lt', 'es' => 'es'];
         $lang  = in_array(LitLocale::$PRIMARY_LANGUAGE, array_keys($langs)) ? $langs[LitLocale::$PRIMARY_LANGUAGE] : 'lt';
@@ -4270,13 +4299,14 @@ final class CalendarHandler extends AbstractHandler
             if ($litEvent !== null) {
                 $this->Cal->moveLiturgicalEventDate('StJaneFrancesDeChantal', $StJaneFrancesNewDate);
                 $this->message(MessageKind::MOVED, date: $StJaneFrancesNewDate, eventKeys: ['StJaneFrancesDeChantal'], text: sprintf(
-                    /**translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year  */
-                    _('The optional memorial \'%1$s\' has been transferred from Dec. 12 to Aug. 12 since the year 2002 (%2$s), applicable to the year %3$d.'),
+                    /**translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year, 4: Day from which the transfer applies  */
+                    _('The optional memorial \'%1$s\' has been transferred from Dec. 12 to Aug. 12 since %4$s (%2$s), applicable to the year %3$d.'),
                     $litEvent->name,
                     "<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_$lang.html\" target=\"_blank\">"
                         . _('Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments')
                         . '</a>',
-                    $this->CalendarParams->Year
+                    $this->CalendarParams->Year,
+                    $inForceFrom
                 ));
             } else {
                 //perhaps it wasn't created on December 12th because it was superseded by a Sunday, Solemnity or Feast
@@ -4286,33 +4316,37 @@ final class CalendarHandler extends AbstractHandler
                 $litEvent = LiturgicalEvent::fromObject($propriumDeSanctisEvent);
                 $this->Cal->addLiturgicalEvent('StJaneFrancesDeChantal', $litEvent);
                 $this->message(MessageKind::MOVED, date: $StJaneFrancesNewDate, eventKeys: ['StJaneFrancesDeChantal'], text: sprintf(
-                    /**translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year  */
-                    _('The optional memorial \'%1$s\', which would have been superseded this year by a Sunday or Solemnity were it on Dec. 12, has however been transferred to Aug. 12 since the year 2002 (%2$s), applicable to the year %3$d.'),
+                    /**translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year, 4: Day from which the transfer applies  */
+                    _('The optional memorial \'%1$s\', which would have been superseded this year by a Sunday or Solemnity were it on Dec. 12, has however been transferred to Aug. 12 since %4$s (%2$s), applicable to the year %3$d.'),
                     $litEvent->name,
                     "<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_$lang.html\" target=\"_blank\">"
                         . _('Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments')
                         . '</a>',
-                    $this->CalendarParams->Year
+                    $this->CalendarParams->Year,
+                    $inForceFrom
                 ));
             }
         } else {
             $coincidingLiturgicalEvent = $this->Cal->determineSundaySolemnityOrFeast($StJaneFrancesNewDate, 'StJaneFrancesDeChantal');
             $litEvent                  = $this->Cal->getLiturgicalEvent('StJaneFrancesDeChantal');
-            // we can't move it, but we still need to remove it from Dec 12th if it's there!!!
+            // we can't keep it, but we still need to remove it from Dec 12th if it's there!!! It is kept on record as
+            // suppressed on Aug 12th, its day from now on, so that a layer restoring it finds it there
             if ($litEvent !== null) {
+                $this->Cal->moveLiturgicalEventDate('StJaneFrancesDeChantal', $StJaneFrancesNewDate);
                 $this->Cal->removeLiturgicalEvent('StJaneFrancesDeChantal');
             }
             $row = $this->missalsMap[RomanMissal::EDITIO_TYPICA_1970]['StJaneFrancesDeChantal'];
             $this->message(MessageKind::SUPPRESSED, date: $StJaneFrancesNewDate, eventKeys: ['StJaneFrancesDeChantal', $coincidingLiturgicalEvent->event->event_key], text: sprintf(
-                /**translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year, 4: Coinciding LiturgicalEvent grade, 5: Coinciding LiturgicalEvent name */
-                _('The optional memorial \'%1$s\' has been transferred from Dec. 12 to Aug. 12 since the year 2002 (%2$s), applicable to the year %3$d. However, it is superseded by the %4$s \'%5$s\' in the year %3$d.'),
+                /**translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year, 4: Coinciding LiturgicalEvent grade, 5: Coinciding LiturgicalEvent name, 6: Day from which the transfer applies */
+                _('The optional memorial \'%1$s\' has been transferred from Dec. 12 to Aug. 12 since %6$s (%2$s), applicable to the year %3$d. However, it is superseded by the %4$s \'%5$s\' in the year %3$d.'),
                 $row->name,
                 "<a href=\"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20000628_guadalupe_$lang.html\" target=\"_blank\">"
                     . _('Decree of the Dicastery for Divine Worship and the Discipline of the Sacraments')
                     . '</a>',
                 $this->CalendarParams->Year,
                 $coincidingLiturgicalEvent->grade_lcl,
-                $coincidingLiturgicalEvent->event->name
+                $coincidingLiturgicalEvent->event->name,
+                $inForceFrom
             ));
         }
     }
@@ -5993,16 +6027,8 @@ final class CalendarHandler extends AbstractHandler
         // If the national calendar has any proper language edition Roman Missals,
         // we get the sanctorale data for those Missals (if defined)
         foreach ($NationalMetadata->missals as $missal) {
-            $yearLimits = RomanMissal::getYearLimits($missal);
-
-            // Skip missals that only apply to years after the current requested year
-            if ($this->CalendarParams->Year < $yearLimits['since_year']) {
-                continue;
-            }
-
-            // Skip language edition Roman Missals that no longer apply to the current requested year
-            // (until_year is exclusive, e.g. 'until 1983' means that if 1983 is requested, the Missal will no longer apply)
-            if (array_key_exists('until_year', $yearLimits) && $this->CalendarParams->Year >= $yearLimits['until_year']) {
+            // Skip editions not in force on any day of the requested year (#1325)
+            if (false === RomanMissal::isInForceDuringYear($missal, $this->CalendarParams->Year)) {
                 continue;
             }
 
@@ -6049,6 +6075,10 @@ final class CalendarHandler extends AbstractHandler
                 ));
             }
             $currentLitEventDate = DateTime::fromFormat($propriumDeSanctisEvent->day . '-' . $propriumDeSanctisEvent->month . '-' . $this->CalendarParams->Year);
+            // A celebration applies only on a day the edition is in force (#1325)
+            if (false === RomanMissal::isInForceOn($missal, $currentLitEventDate)) {
+                continue;
+            }
             if (false === $this->Cal->hasRankAtLeast($currentLitEventDate, LitGrade::FEAST)) {
                 $propriumDeSanctisEvent->setName("[ {$Nation} ] " . $propriumDeSanctisEvent->name);
                 $propriumDeSanctisEvent->setDate($currentLitEventDate);
@@ -6669,12 +6699,12 @@ final class CalendarHandler extends AbstractHandler
         //10. Obligatory memorials in the General Calendar
         $this->calculateMemorials(LitGrade::MEMORIAL, RomanMissal::EDITIO_TYPICA_1970);
 
-        if ($this->CalendarParams->Year >= 2002) {
+        if (RomanMissal::isInForceDuringYear(RomanMissal::EDITIO_TYPICA_TERTIA_2002, $this->CalendarParams->Year)) {
             $this->loadPropriumDeSanctisData(RomanMissal::EDITIO_TYPICA_TERTIA_2002);
             $this->calculateMemorials(LitGrade::MEMORIAL, RomanMissal::EDITIO_TYPICA_TERTIA_2002);
         }
 
-        if ($this->CalendarParams->Year >= 2008) {
+        if (RomanMissal::isInForceDuringYear(RomanMissal::EDITIO_TYPICA_TERTIA_EMENDATA_2008, $this->CalendarParams->Year)) {
             $this->loadPropriumDeSanctisData(RomanMissal::EDITIO_TYPICA_TERTIA_EMENDATA_2008);
             $this->calculateMemorials(LitGrade::MEMORIAL, RomanMissal::EDITIO_TYPICA_TERTIA_EMENDATA_2008);
         }
@@ -6696,11 +6726,11 @@ final class CalendarHandler extends AbstractHandler
 
         $this->calculateMemorials(LitGrade::MEMORIAL_OPT, RomanMissal::EDITIO_TYPICA_1970);
 
-        if ($this->CalendarParams->Year >= 2002) {
+        if (RomanMissal::isInForceDuringYear(RomanMissal::EDITIO_TYPICA_TERTIA_2002, $this->CalendarParams->Year)) {
             $this->calculateMemorials(LitGrade::MEMORIAL_OPT, RomanMissal::EDITIO_TYPICA_TERTIA_2002);
         }
 
-        if ($this->CalendarParams->Year >= 2008) {
+        if (RomanMissal::isInForceDuringYear(RomanMissal::EDITIO_TYPICA_TERTIA_EMENDATA_2008, $this->CalendarParams->Year)) {
             $this->calculateMemorials(LitGrade::MEMORIAL_OPT, RomanMissal::EDITIO_TYPICA_TERTIA_EMENDATA_2008);
         }
 

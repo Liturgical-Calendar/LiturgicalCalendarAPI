@@ -8,12 +8,20 @@
   it, and keep the Ascension on Thursday, as a holy day of obligation (SACBC Ordo 2026-2027, pp. 280-284). A locale glibc does not
   install, such as `en_SZ`, falls back to its language's likely region (`en_US`) for the system locale, and is still reported as asked.
   A wider region's rows may now also be `setProperty` grade and `moveEvent` rows, and its `createNew` and `makePatron` rows need no `url`
-* Italian national and diocesan calendars dated before the First Sunday of Advent 2020 give the saints the names of the
+* each Roman Missal edition applies from the day its decree puts it in force, not from 1 January of its year (#1325), and
+  each of its celebrations applies when its own date is in force: the Latin 2002 edition from 22 June 2000 (Corpus Christi),
+  the 2008 reprint from 1 November 2008, the US 2011 edition from 27 November 2011, the Italian 1983 edition from
+  27 November 1983 until 22 June 2000, and the Italian 2020 edition from 4 April 2021. Other editions still start on 1 January.
+  St Jane Frances de Chantal moves to 12 August from 2000, and in the United States St Elizabeth of Portugal moves to
+  5 July from 2012, the first year Independence Day is in force on 4 July. The messages about celebrations an edition
+  added or that are superseded give that day ("since June 22, 2000") instead of a year, and `/missals` gives `in_force_from` and, for an edition no longer in force,
+  `in_force_until` (`Y-m-d`) for the Roman editions
+* Italian national and diocesan calendars dated before Easter 2021 (4 April, when the 2020 Italian Missal became obligatory) give the saints the names of the
   1983 Italian Missal where they differ from today's wording (#1262), from `missal_editions/<EDITION>/name_overrides/` files kept outside Weblate.
   The names of the IT_1983 proper (1983-2001) are corrected to the Missal's wording. See `docs/missal-editions.md`
 * calendar events may carry curator `notes` (#1270): where the API departs from the national Missal edition in use, what
   it follows instead, in JSON, YAML, XML (`<Notes>`, in `LiturgicalCalendar.xsd`) and ICS. The first is on St Paul Miki in
-  Italy from Advent 2020
+  Italy from Easter 2021
 * **breaking (when switched on):** `REQUIRE_API_KEY` (default off) requires a key on data requests. A request without
   one, or with a key that is unknown, revoked or expired, or a client key sent from outside a web page, gets `401` as
   `application/problem+json`, readable from any page. Calendar subscriptions (ICS), `GET` and `HEAD` on `/schemas` without a key
@@ -40,8 +48,8 @@
 * the Korean, Philippine and Vietnamese martyrs are kept from the years of the decrees that inserted them into the General
   Roman Calendar (#1306): Sts Andrew Kim Taegon, Paul Chong Hasang and companions on 20 September from 1985 (Prot. N.
   570/85), Sts Lawrence Ruiz and companions on 28 September from 1988 (Prot. N. 1215/87), Sts Andrew Dung-Lac and
-  companions on 24 November from 1989 (Prot. N. CD 154/89). Until 2001 the decrees add them, from 2002 the Missal does as
-  before; Italy's 1983 Missal no longer adds them from 1983. A decree that creates a celebration may give an `until_year`
+  companions on 24 November from 1989 (Prot. N. CD 154/89). Until 1999 the decrees add them, from 2000 the Missal does, the
+  2002 edition being in force from 22 June 2000 (#1325); Italy's 1983 Missal no longer adds them from 1983. A decree that creates a celebration may give an `until_year`
   (which `/decrees` returns, and a write rejects with 400 unless it is later than `since_year`), a row of a national
   Missal a `since_year`, and a decree may now add an obligatory memorial on a fixed day
 * **breaking:** `/events/ambrosian/diocese/{diocese_id}` lists the diocese's own celebrations under their bare keys and with their printed

@@ -2,7 +2,8 @@
 
 A national calendar lists its Missal editions in `metadata.missals`, oldest first (Italy: `IT_1983`, `IT_2020`). Each
 edition is in use from `RomanMissal::getInUseFrom()` until the next one is: the day listed in `RomanMissal::$inUseFrom`
-(the Messale Romano 2020 from the First Sunday of Advent, 29 November 2020), or else 1 January of its `since_year`. The
+(the Messale Romano 2020 from 4 April 2021, Easter, the day CEI Prot. 551/19 made it obligatory), or else 1 January of its
+`since_year`. The
 first edition listed also covers the years before it.
 
 Weblate holds the current wording of every name. Two files, kept in the edition's folder

@@ -18396,12 +18396,6 @@
                 "timezone": "UTC"
             },
             {
-                "event_key": "StJaneFrancesDeChantal",
-                "date": "2018-12-12T00:00:00+00:00",
-                "timezone_type": 3,
-                "timezone": "UTC"
-            },
-            {
                 "event_key": "JuanDiego",
                 "date": "2018-12-09T00:00:00+00:00",
                 "timezone_type": 3,
@@ -18762,7 +18756,6 @@
             "AdventWeekday2Thursday",
             "AdventWeekday2Friday",
             "StJohnKanty",
-            "StJaneFrancesDeChantal",
             "JuanDiego",
             "AdventWeekday1Thursday",
             "AdventWeekday2Tuesday",
