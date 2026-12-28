@@ -13008,21 +13008,23 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
-            "event_key": "OrdWeekday24Thursday",
-            "name": "Feria V hebdomadæ vigesimæ quartæ per annum",
+            "event_key": "StAndrewKimTaegon",
+            "name": "Sanctorum Andreæ Kim Tae-gŏn, presbyteri, et Pauli Chŏng Ha-sang, et sociorum, martyrum",
             "color": [
-                "green"
+                "red"
             ],
             "color_lcl": [
-                "viridis"
+                "ruber"
             ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
+            "grade": 3,
+            "grade_lcl": "Memoria obligatoria",
+            "grade_abbr": "M",
             "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
+            "common": [
+                "Proper"
+            ],
+            "common_lcl": "Proprium",
+            "type": "fixed",
             "date": "2001-09-20T00:00:00+00:00",
             "year": 2001,
             "month": 9,
@@ -13032,8 +13034,7 @@
             "day_of_the_week_iso8601": 4,
             "day_of_the_week_short": "Fer. V",
             "day_of_the_week_long": "Feria V",
-            "liturgical_year": "ANNUM I",
-            "psalter_week": 4,
+            "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempus per annum"
         },
@@ -13393,6 +13394,37 @@
                 "Martyrs:For One Martyr"
             ],
             "common_lcl": "De Communi martyrum: pro uno martyre",
+            "type": "fixed",
+            "date": "2001-09-28T00:00:00+00:00",
+            "year": 2001,
+            "month": 9,
+            "month_short": "Sept.",
+            "month_long": "September",
+            "day": 28,
+            "day_of_the_week_iso8601": 5,
+            "day_of_the_week_short": "Fer. VI",
+            "day_of_the_week_long": "Feria VI",
+            "psalter_week": 1,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Tempus per annum"
+        },
+        {
+            "event_key": "StsLawrenceRuiz",
+            "name": "Sanctorum Laurentii Ruiz et sociorum, martyrum",
+            "color": [
+                "red"
+            ],
+            "color_lcl": [
+                "ruber"
+            ],
+            "grade": 2,
+            "grade_lcl": "memoria ad libitum",
+            "grade_abbr": "m",
+            "grade_display": null,
+            "common": [
+                "Martyrs:For Several Martyrs"
+            ],
+            "common_lcl": "De Communi martyrum: pro pluribus martyribus",
             "type": "fixed",
             "date": "2001-09-28T00:00:00+00:00",
             "year": 2001,
@@ -16061,53 +16093,23 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
-            "event_key": "OrdWeekday33Saturday",
-            "name": "Sabbato hebdomadæ trigesimæ tertiæ per annum",
+            "event_key": "StAndrewDungLac",
+            "name": "Sanctorum Andreæ Dũng-Lạc, presbyteri, et sociorum, martyrum",
             "color": [
-                "green"
+                "red"
             ],
             "color_lcl": [
-                "viridis"
+                "ruber"
             ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2001-11-24T00:00:00+00:00",
-            "year": 2001,
-            "month": 11,
-            "month_short": "Nov.",
-            "month_long": "November",
-            "day": 24,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "Sabb.",
-            "day_of_the_week_long": "Sabbato",
-            "liturgical_year": "ANNUM I",
-            "psalter_week": 1,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempus per annum"
-        },
-        {
-            "event_key": "SatMemBVM23",
-            "name": "Memoria sanctæ Mariæ in sabbato",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "albus"
-            ],
-            "grade": 2,
-            "grade_lcl": "memoria ad libitum",
-            "grade_abbr": "m",
+            "grade": 3,
+            "grade_lcl": "Memoria obligatoria",
+            "grade_abbr": "M",
             "grade_display": null,
             "common": [
-                "Blessed Virgin Mary"
+                "Proper"
             ],
-            "common_lcl": "De Communi beatæ Mariæ Virginis",
-            "type": "mobile",
+            "common_lcl": "Proprium",
+            "type": "fixed",
             "date": "2001-11-24T00:00:00+00:00",
             "year": 2001,
             "month": 11,
@@ -16117,7 +16119,7 @@
             "day_of_the_week_iso8601": 6,
             "day_of_the_week_short": "Sabb.",
             "day_of_the_week_long": "Sabbato",
-            "psalter_week": 1,
+            "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempus per annum"
         },
@@ -16368,7 +16370,7 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
-            "event_key": "SatMemBVM24",
+            "event_key": "SatMemBVM23",
             "name": "Memoria sanctæ Mariæ in sabbato",
             "color": [
                 "white"
@@ -17538,6 +17540,18 @@
                 "date": "2001-11-22T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "StAndrewKimTaegon",
+                "date": "2001-09-20T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StAndrewDungLac",
+                "date": "2001-11-24T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "memorials_keys": [
@@ -17589,7 +17603,9 @@
             "StJosaphat",
             "StElizabethHungary",
             "PresentationMary",
-            "StCecilia"
+            "StCecilia",
+            "StAndrewKimTaegon",
+            "StAndrewDungLac"
         ],
         "suppressed_events": [
             {

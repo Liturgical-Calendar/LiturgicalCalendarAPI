@@ -424,6 +424,9 @@
                 "since_year": {
                     "type": "integer"
                 },
+                "until_year": {
+                    "$ref": "./LitCalDecreesSource.json#/definitions/MetadataCreateNew/properties/until_year"
+                },
                 "url": {
                     "$ref": "./LitCalDecreesSource.json#/definitions/DecreeURL"
                 },
