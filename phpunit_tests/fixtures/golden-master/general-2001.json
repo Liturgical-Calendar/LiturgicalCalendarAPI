@@ -499,37 +499,6 @@
             "liturgical_season_lcl": "Tempus Adventus"
         },
         {
-            "event_key": "StJaneFrancesDeChantal",
-            "name": "Sanctæ Ioannæ Franciscæ de Chantal, religiosæ",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "albus"
-            ],
-            "grade": 2,
-            "grade_lcl": "memoria ad libitum",
-            "grade_abbr": "m",
-            "grade_display": null,
-            "common": [
-                "Holy Men and Women:For Religious"
-            ],
-            "common_lcl": "De Communi sanctorum: pro religiosis",
-            "type": "fixed",
-            "date": "2000-12-12T00:00:00+00:00",
-            "year": 2000,
-            "month": 12,
-            "month_short": "Dec.",
-            "month_long": "December",
-            "day": 12,
-            "day_of_the_week_iso8601": 2,
-            "day_of_the_week_short": "Fer. III",
-            "day_of_the_week_long": "Feria III",
-            "psalter_week": 2,
-            "liturgical_season": "ADVENT",
-            "liturgical_season_lcl": "Tempus Adventus"
-        },
-        {
             "event_key": "StLucySyracuse",
             "name": "Sanctæ Luciæ, virginis et martyris",
             "color": [
@@ -1451,6 +1420,37 @@
             "common": [],
             "common_lcl": "",
             "type": "mobile",
+            "date": "2001-01-03T00:00:00+00:00",
+            "year": 2001,
+            "month": 1,
+            "month_short": "Ian.",
+            "month_long": "Ianuarius",
+            "day": 3,
+            "day_of_the_week_iso8601": 3,
+            "day_of_the_week_short": "Fer. IV",
+            "day_of_the_week_long": "Feria IV",
+            "psalter_week": 0,
+            "liturgical_season": "CHRISTMAS",
+            "liturgical_season_lcl": "Tempus Nativitatis"
+        },
+        {
+            "event_key": "NameJesus",
+            "name": "Sanctissimi Nominis Iesu",
+            "color": [
+                "white"
+            ],
+            "color_lcl": [
+                "albus"
+            ],
+            "grade": 2,
+            "grade_lcl": "memoria ad libitum",
+            "grade_abbr": "m",
+            "grade_display": null,
+            "common": [
+                "Proper"
+            ],
+            "common_lcl": "Proprium",
+            "type": "fixed",
             "date": "2001-01-03T00:00:00+00:00",
             "year": 2001,
             "month": 1,
@@ -3132,6 +3132,37 @@
                 "Holy Men and Women:For Educators"
             ],
             "common_lcl": "De Communi sanctorum: pro educatoribus",
+            "type": "fixed",
+            "date": "2001-02-08T00:00:00+00:00",
+            "year": 2001,
+            "month": 2,
+            "month_short": "Feb.",
+            "month_long": "Februarius",
+            "day": 8,
+            "day_of_the_week_iso8601": 4,
+            "day_of_the_week_short": "Fer. V",
+            "day_of_the_week_long": "Feria V",
+            "psalter_week": 1,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Tempus per annum"
+        },
+        {
+            "event_key": "StJosephineBakhita",
+            "name": "Sanctæ Iosephinæ Bakhita, virginis",
+            "color": [
+                "white"
+            ],
+            "color_lcl": [
+                "albus"
+            ],
+            "grade": 2,
+            "grade_lcl": "memoria ad libitum",
+            "grade_abbr": "m",
+            "grade_display": null,
+            "common": [
+                "Virgins:For One Virgin"
+            ],
+            "common_lcl": "De Communi virginum: pro una virgine",
             "type": "fixed",
             "date": "2001-02-08T00:00:00+00:00",
             "year": 2001,
@@ -6170,6 +6201,40 @@
             "liturgical_season_lcl": "Tempus paschale"
         },
         {
+            "event_key": "StAdalbert",
+            "name": "Sancti Adalberti, episcopi et martyris",
+            "color": [
+                "white",
+                "red"
+            ],
+            "color_lcl": [
+                "albus",
+                "ruber"
+            ],
+            "grade": 2,
+            "grade_lcl": "memoria ad libitum",
+            "grade_abbr": "m",
+            "grade_display": null,
+            "common": [
+                "Martyrs:For One Martyr",
+                "Pastors:For a Bishop"
+            ],
+            "common_lcl": "De Communi martyrum: pro uno martyre, vel de Communi pastorum: pro episcopo",
+            "type": "fixed",
+            "date": "2001-04-23T00:00:00+00:00",
+            "year": 2001,
+            "month": 4,
+            "month_short": "Apr.",
+            "month_long": "Aprilis",
+            "day": 23,
+            "day_of_the_week_iso8601": 1,
+            "day_of_the_week_short": "Fer. II",
+            "day_of_the_week_long": "Feria II",
+            "psalter_week": 2,
+            "liturgical_season": "EASTER",
+            "liturgical_season_lcl": "Tempus paschale"
+        },
+        {
             "event_key": "EasterWeekday2Tuesday",
             "name": "Feria III hebdomadæ secundæ Paschæ",
             "color": [
@@ -6370,6 +6435,37 @@
                 "Pastors:For Missionaries"
             ],
             "common_lcl": "De Communi martyrum: pro uno martyre, vel de Communi pastorum: pro missionariis",
+            "type": "fixed",
+            "date": "2001-04-28T00:00:00+00:00",
+            "year": 2001,
+            "month": 4,
+            "month_short": "Apr.",
+            "month_long": "Aprilis",
+            "day": 28,
+            "day_of_the_week_iso8601": 6,
+            "day_of_the_week_short": "Sabb.",
+            "day_of_the_week_long": "Sabbato",
+            "psalter_week": 2,
+            "liturgical_season": "EASTER",
+            "liturgical_season_lcl": "Tempus paschale"
+        },
+        {
+            "event_key": "StLouisGrignionMontfort",
+            "name": "Sancti Ludovici Mariæ Grignion de Montfort, presbyteri",
+            "color": [
+                "white"
+            ],
+            "color_lcl": [
+                "albus"
+            ],
+            "grade": 2,
+            "grade_lcl": "memoria ad libitum",
+            "grade_abbr": "m",
+            "grade_display": null,
+            "common": [
+                "Pastors:For One Pastor"
+            ],
+            "common_lcl": "De Communi pastorum: pro uno pastore",
             "type": "fixed",
             "date": "2001-04-28T00:00:00+00:00",
             "year": 2001,
@@ -7360,6 +7456,37 @@
             "liturgical_season_lcl": "Tempus paschale"
         },
         {
+            "event_key": "StChristopherMagallanes",
+            "name": "Sanctorum Christophori Magallanes, presbyteri, et sociorum, martyrum",
+            "color": [
+                "red"
+            ],
+            "color_lcl": [
+                "ruber"
+            ],
+            "grade": 2,
+            "grade_lcl": "memoria ad libitum",
+            "grade_abbr": "m",
+            "grade_display": null,
+            "common": [
+                "Martyrs:For Several Martyrs"
+            ],
+            "common_lcl": "De Communi martyrum: pro pluribus martyribus",
+            "type": "fixed",
+            "date": "2001-05-21T00:00:00+00:00",
+            "year": 2001,
+            "month": 5,
+            "month_short": "Mai.",
+            "month_long": "Maius",
+            "day": 21,
+            "day_of_the_week_iso8601": 1,
+            "day_of_the_week_short": "Fer. II",
+            "day_of_the_week_long": "Feria II",
+            "psalter_week": 2,
+            "liturgical_season": "EASTER",
+            "liturgical_season_lcl": "Tempus paschale"
+        },
+        {
             "event_key": "EasterWeekday6Tuesday",
             "name": "Feria III hebdomadæ sextæ Paschæ",
             "color": [
@@ -7375,6 +7502,37 @@
             "common": [],
             "common_lcl": "",
             "type": "mobile",
+            "date": "2001-05-22T00:00:00+00:00",
+            "year": 2001,
+            "month": 5,
+            "month_short": "Mai.",
+            "month_long": "Maius",
+            "day": 22,
+            "day_of_the_week_iso8601": 2,
+            "day_of_the_week_short": "Fer. III",
+            "day_of_the_week_long": "Feria III",
+            "psalter_week": 2,
+            "liturgical_season": "EASTER",
+            "liturgical_season_lcl": "Tempus paschale"
+        },
+        {
+            "event_key": "StRitaCascia",
+            "name": "Sanctæ Ritæ de Cascia, religiosæ",
+            "color": [
+                "white"
+            ],
+            "color_lcl": [
+                "albus"
+            ],
+            "grade": 2,
+            "grade_lcl": "memoria ad libitum",
+            "grade_abbr": "m",
+            "grade_display": null,
+            "common": [
+                "Holy Men and Women:For Religious"
+            ],
+            "common_lcl": "De Communi sanctorum: pro religiosis",
+            "type": "fixed",
             "date": "2001-05-22T00:00:00+00:00",
             "year": 2001,
             "month": 5,
@@ -9738,6 +9896,37 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
+            "event_key": "StAugustineZhaoRong",
+            "name": "Sanctorum Augustini Zhao Rong, presbyteri, et sociorum, martyrum",
+            "color": [
+                "red"
+            ],
+            "color_lcl": [
+                "ruber"
+            ],
+            "grade": 2,
+            "grade_lcl": "memoria ad libitum",
+            "grade_abbr": "m",
+            "grade_display": null,
+            "common": [
+                "Martyrs:For Several Martyrs"
+            ],
+            "common_lcl": "De Communi martyrum: pro pluribus martyribus",
+            "type": "fixed",
+            "date": "2001-07-09T00:00:00+00:00",
+            "year": 2001,
+            "month": 7,
+            "month_short": "Iul.",
+            "month_long": "Iulius",
+            "day": 9,
+            "day_of_the_week_iso8601": 1,
+            "day_of_the_week_short": "Fer. II",
+            "day_of_the_week_long": "Feria II",
+            "psalter_week": 2,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Tempus per annum"
+        },
+        {
             "event_key": "OrdWeekday14Tuesday",
             "name": "Feria III hebdomadæ decimæ quartæ per annum",
             "color": [
@@ -10228,6 +10417,40 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
+            "event_key": "StApollinaris",
+            "name": "Sancti Apollinaris, episcopi et martyris",
+            "color": [
+                "white",
+                "red"
+            ],
+            "color_lcl": [
+                "albus",
+                "ruber"
+            ],
+            "grade": 2,
+            "grade_lcl": "memoria ad libitum",
+            "grade_abbr": "m",
+            "grade_display": null,
+            "common": [
+                "Martyrs:For One Martyr",
+                "Pastors:For a Bishop"
+            ],
+            "common_lcl": "De Communi martyrum: pro uno martyre, vel de Communi pastorum: pro episcopo",
+            "type": "fixed",
+            "date": "2001-07-20T00:00:00+00:00",
+            "year": 2001,
+            "month": 7,
+            "month_short": "Iul.",
+            "month_long": "Iulius",
+            "day": 20,
+            "day_of_the_week_iso8601": 5,
+            "day_of_the_week_short": "Fer. VI",
+            "day_of_the_week_long": "Feria VI",
+            "psalter_week": 3,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Tempus per annum"
+        },
+        {
             "event_key": "OrdWeekday15Saturday",
             "name": "Sabbato hebdomadæ decimæ quintæ per annum",
             "color": [
@@ -10474,6 +10697,38 @@
             "day_of_the_week_short": "Fer. III",
             "day_of_the_week_long": "Feria III",
             "liturgical_year": "ANNUM I",
+            "psalter_week": 4,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Tempus per annum"
+        },
+        {
+            "event_key": "StSharbelMakhluf",
+            "name": "Sancti Sarbelii Makhlūf, presbyteri",
+            "color": [
+                "white"
+            ],
+            "color_lcl": [
+                "albus"
+            ],
+            "grade": 2,
+            "grade_lcl": "memoria ad libitum",
+            "grade_abbr": "m",
+            "grade_display": null,
+            "common": [
+                "Pastors:For One Pastor",
+                "Holy Men and Women:For a Monk"
+            ],
+            "common_lcl": "De Communi pastorum: pro uno pastore, vel de Communi sanctorum: pro monacho",
+            "type": "fixed",
+            "date": "2001-07-24T00:00:00+00:00",
+            "year": 2001,
+            "month": 7,
+            "month_short": "Iul.",
+            "month_long": "Iulius",
+            "day": 24,
+            "day_of_the_week_iso8601": 2,
+            "day_of_the_week_short": "Fer. III",
+            "day_of_the_week_long": "Feria III",
             "psalter_week": 4,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempus per annum"
@@ -10883,6 +11138,38 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
+            "event_key": "StPeterJulianEymard",
+            "name": "Sancti Petri Iuliani Eymard, presbyteri",
+            "color": [
+                "white"
+            ],
+            "color_lcl": [
+                "albus"
+            ],
+            "grade": 2,
+            "grade_lcl": "memoria ad libitum",
+            "grade_abbr": "m",
+            "grade_display": null,
+            "common": [
+                "Pastors:For One Pastor",
+                "Holy Men and Women:For Religious"
+            ],
+            "common_lcl": "De Communi pastorum: pro uno pastore, vel de Communi sanctorum: pro religiosis",
+            "type": "fixed",
+            "date": "2001-08-02T00:00:00+00:00",
+            "year": 2001,
+            "month": 8,
+            "month_short": "Aug.",
+            "month_long": "Augustus",
+            "day": 2,
+            "day_of_the_week_iso8601": 4,
+            "day_of_the_week_short": "Fer. V",
+            "day_of_the_week_long": "Feria V",
+            "psalter_week": 1,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Tempus per annum"
+        },
+        {
             "event_key": "OrdWeekday17Friday",
             "name": "Feria VI hebdomadæ decimæ septimæ per annum",
             "color": [
@@ -11194,6 +11481,40 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
+            "event_key": "StEdithStein",
+            "name": "Sanctæ Teresiæ Benedictæ a Cruce, virginis et martyris",
+            "color": [
+                "white",
+                "red"
+            ],
+            "color_lcl": [
+                "albus",
+                "ruber"
+            ],
+            "grade": 2,
+            "grade_lcl": "memoria ad libitum",
+            "grade_abbr": "m",
+            "grade_display": null,
+            "common": [
+                "Martyrs:For a Virgin Martyr",
+                "Virgins:For One Virgin"
+            ],
+            "common_lcl": "De Communi martyrum: pro virgine martyre, vel de Communi virginum: pro una virgine",
+            "type": "fixed",
+            "date": "2001-08-09T00:00:00+00:00",
+            "year": 2001,
+            "month": 8,
+            "month_short": "Aug.",
+            "month_long": "Augustus",
+            "day": 9,
+            "day_of_the_week_iso8601": 4,
+            "day_of_the_week_short": "Fer. V",
+            "day_of_the_week_long": "Feria V",
+            "psalter_week": 2,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Tempus per annum"
+        },
+        {
             "event_key": "StLawrenceDeacon",
             "name": "Sancti Laurentii, diaconi et martyris",
             "color": [
@@ -11388,21 +11709,25 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
-            "event_key": "OrdWeekday19Tuesday",
-            "name": "Feria III hebdomadæ undevicesimæ per annum",
+            "event_key": "StMaximilianKolbe",
+            "name": "Sancti Maximiliani Mariæ Kolbe, presbyteri et martyris",
             "color": [
-                "green"
+                "white",
+                "red"
             ],
             "color_lcl": [
-                "viridis"
+                "albus",
+                "ruber"
             ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
+            "grade": 3,
+            "grade_lcl": "Memoria obligatoria",
+            "grade_abbr": "M",
             "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
+            "common": [
+                "Proper"
+            ],
+            "common_lcl": "Proprium",
+            "type": "fixed",
             "date": "2001-08-14T00:00:00+00:00",
             "year": 2001,
             "month": 8,
@@ -11412,8 +11737,7 @@
             "day_of_the_week_iso8601": 2,
             "day_of_the_week_short": "Fer. III",
             "day_of_the_week_long": "Feria III",
-            "liturgical_year": "ANNUM I",
-            "psalter_week": 3,
+            "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempus per annum"
         },
@@ -12694,6 +13018,37 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
+            "event_key": "HolyNameMary",
+            "name": "Sanctissimi Nominis Mariæ",
+            "color": [
+                "white"
+            ],
+            "color_lcl": [
+                "albus"
+            ],
+            "grade": 2,
+            "grade_lcl": "memoria ad libitum",
+            "grade_abbr": "m",
+            "grade_display": null,
+            "common": [
+                "Proper"
+            ],
+            "common_lcl": "Proprium",
+            "type": "fixed",
+            "date": "2001-09-12T00:00:00+00:00",
+            "year": 2001,
+            "month": 9,
+            "month_short": "Sept.",
+            "month_long": "September",
+            "day": 12,
+            "day_of_the_week_iso8601": 3,
+            "day_of_the_week_short": "Fer. IV",
+            "day_of_the_week_long": "Feria IV",
+            "psalter_week": 3,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Tempus per annum"
+        },
+        {
             "event_key": "StJohnChrysostom",
             "name": "Sancti Ioannis Chrysostomi, episcopi et Ecclesiæ doctoris",
             "color": [
@@ -13008,21 +13363,23 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
-            "event_key": "OrdWeekday24Thursday",
-            "name": "Feria V hebdomadæ vigesimæ quartæ per annum",
+            "event_key": "StAndrewKimTaegon",
+            "name": "Sanctorum Andreæ Kim Tae-gŏn, presbyteri, et Pauli Chŏng Ha-sang, et sociorum, martyrum",
             "color": [
-                "green"
+                "red"
             ],
             "color_lcl": [
-                "viridis"
+                "ruber"
             ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
+            "grade": 3,
+            "grade_lcl": "Memoria obligatoria",
+            "grade_abbr": "M",
             "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
+            "common": [
+                "Proper"
+            ],
+            "common_lcl": "Proprium",
+            "type": "fixed",
             "date": "2001-09-20T00:00:00+00:00",
             "year": 2001,
             "month": 9,
@@ -13032,8 +13389,7 @@
             "day_of_the_week_iso8601": 4,
             "day_of_the_week_short": "Fer. V",
             "day_of_the_week_long": "Feria V",
-            "liturgical_year": "ANNUM I",
-            "psalter_week": 4,
+            "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempus per annum"
         },
@@ -13393,6 +13749,37 @@
                 "Martyrs:For One Martyr"
             ],
             "common_lcl": "De Communi martyrum: pro uno martyre",
+            "type": "fixed",
+            "date": "2001-09-28T00:00:00+00:00",
+            "year": 2001,
+            "month": 9,
+            "month_short": "Sept.",
+            "month_long": "September",
+            "day": 28,
+            "day_of_the_week_iso8601": 5,
+            "day_of_the_week_short": "Fer. VI",
+            "day_of_the_week_long": "Feria VI",
+            "psalter_week": 1,
+            "liturgical_season": "ORDINARY_TIME",
+            "liturgical_season_lcl": "Tempus per annum"
+        },
+        {
+            "event_key": "StsLawrenceRuiz",
+            "name": "Sanctorum Laurentii Ruiz et sociorum, martyrum",
+            "color": [
+                "red"
+            ],
+            "color_lcl": [
+                "ruber"
+            ],
+            "grade": 2,
+            "grade_lcl": "memoria ad libitum",
+            "grade_abbr": "m",
+            "grade_display": null,
+            "common": [
+                "Martyrs:For Several Martyrs"
+            ],
+            "common_lcl": "De Communi martyrum: pro pluribus martyribus",
             "type": "fixed",
             "date": "2001-09-28T00:00:00+00:00",
             "year": 2001,
@@ -16061,53 +16448,23 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
-            "event_key": "OrdWeekday33Saturday",
-            "name": "Sabbato hebdomadæ trigesimæ tertiæ per annum",
+            "event_key": "StAndrewDungLac",
+            "name": "Sanctorum Andreæ Dũng-Lạc, presbyteri, et sociorum, martyrum",
             "color": [
-                "green"
+                "red"
             ],
             "color_lcl": [
-                "viridis"
+                "ruber"
             ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2001-11-24T00:00:00+00:00",
-            "year": 2001,
-            "month": 11,
-            "month_short": "Nov.",
-            "month_long": "November",
-            "day": 24,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "Sabb.",
-            "day_of_the_week_long": "Sabbato",
-            "liturgical_year": "ANNUM I",
-            "psalter_week": 1,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempus per annum"
-        },
-        {
-            "event_key": "SatMemBVM23",
-            "name": "Memoria sanctæ Mariæ in sabbato",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "albus"
-            ],
-            "grade": 2,
-            "grade_lcl": "memoria ad libitum",
-            "grade_abbr": "m",
+            "grade": 3,
+            "grade_lcl": "Memoria obligatoria",
+            "grade_abbr": "M",
             "grade_display": null,
             "common": [
-                "Blessed Virgin Mary"
+                "Proper"
             ],
-            "common_lcl": "De Communi beatæ Mariæ Virginis",
-            "type": "mobile",
+            "common_lcl": "Proprium",
+            "type": "fixed",
             "date": "2001-11-24T00:00:00+00:00",
             "year": 2001,
             "month": 11,
@@ -16117,7 +16474,7 @@
             "day_of_the_week_iso8601": 6,
             "day_of_the_week_short": "Sabb.",
             "day_of_the_week_long": "Sabbato",
-            "psalter_week": 1,
+            "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempus per annum"
         },
@@ -16368,7 +16725,7 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
-            "event_key": "SatMemBVM24",
+            "event_key": "SatMemBVM23",
             "name": "Memoria sanctæ Mariæ in sabbato",
             "color": [
                 "white"
@@ -17538,6 +17895,24 @@
                 "date": "2001-11-22T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "StMaximilianKolbe",
+                "date": "2001-08-14T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StAndrewKimTaegon",
+                "date": "2001-09-20T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StAndrewDungLac",
+                "date": "2001-11-24T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "memorials_keys": [
@@ -17589,7 +17964,10 @@
             "StJosaphat",
             "StElizabethHungary",
             "PresentationMary",
-            "StCecilia"
+            "StCecilia",
+            "StMaximilianKolbe",
+            "StAndrewKimTaegon",
+            "StAndrewDungLac"
         ],
         "suppressed_events": [
             {
@@ -17789,6 +18167,24 @@
                 "date": "2001-11-18T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "OurLadyOfFatima",
+                "date": "2001-05-13T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StPeterClaver",
+                "date": "2001-09-09T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StCatherineAlexandria",
+                "date": "2001-11-25T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "suppressed_events_keys": [
@@ -17824,7 +18220,10 @@
             "DedicationStMaryMajor",
             "StJohnEudes",
             "StCallistusIPope",
-            "DedicationStsPeterPaul"
+            "DedicationStsPeterPaul",
+            "OurLadyOfFatima",
+            "StPeterClaver",
+            "StCatherineAlexandria"
         ],
         "reinstated_events": [],
         "reinstated_events_keys": []
