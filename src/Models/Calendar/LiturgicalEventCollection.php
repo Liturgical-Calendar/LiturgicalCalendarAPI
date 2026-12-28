@@ -1686,7 +1686,9 @@ final class LiturgicalEventCollection
             return;
         }
 
-        if ($inEasterTriduumOrOctave) {
+        // The Chrism Mass moved to an earlier day of Holy Week (the `chrism_mass` setting) is still the Mass of
+        // Holy Thursday: the same readings in every cycle, so no cycle shown, and no Vigil Mass.
+        if ($inEasterTriduumOrOctave || 'HolyThursChrism' === $litEvent->event_key) {
             // Here we deal with anything that falls within the Easter Triduum, Easter Sunday, and Easter Octave:
             // no Vigil Mass is calculated for any of it
             $this->setEasterTriduumOrOctaveReadings($litEvent, $festiveCycle);

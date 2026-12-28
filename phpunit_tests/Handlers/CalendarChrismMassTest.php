@@ -66,6 +66,11 @@ final class CalendarChrismMassTest extends AbstractHandlerTestCase
             $calendar['settings_history'] = [['until_year' => 2026, 'chrism_mass' => 'HOLY_MONDAY']];
             return $calendar;
         });
+        // Sora keeps its own day (Holy Wednesday): here it follows the nation
+        self::editCalendar(self::dioceseFile('socaap_it', 'Diocesi di Sora - Cassino - Aquino - Pontecorvo'), static function (array $calendar): array {
+            unset($calendar['settings'], $calendar['settings_history']);
+            return $calendar;
+        });
         self::editCalendar(self::dioceseFile('agrige_it', 'Arcidiocesi di Agrigento'), static function (array $calendar): array {
             $calendar['settings']['chrism_mass'] = 'HOLY_THURSDAY';
             return $calendar;
@@ -181,6 +186,10 @@ final class CalendarChrismMassTest extends AbstractHandlerTestCase
         self::assertSame(LitSeason::LENT->value, $calendar['events']['HolyThursChrism']['liturgical_season'] ?? null);
         self::assertSame(LitSeason::LENT->value, $calendar['events'][$weekdayKey]['liturgical_season'] ?? null);
         self::assertSame('2026-04-02', substr((string) ( $calendar['events']['HolyThurs']['date'] ?? '' ), 0, 10), 'the Evening Mass stays on Holy Thursday');
+        // Moved, it is still the Mass of Holy Thursday: the same readings in every cycle, and no Vigil Mass.
+        foreach (['liturgical_year', 'has_vigil_mass', 'has_vesper_i'] as $property) {
+            self::assertArrayNotHasKey($property, $calendar['events']['HolyThursChrism'], "the moved Chrism Mass has no {$property}, as on Holy Thursday");
+        }
     }
 
     public function testByDefaultTheChrismMassIsOnHolyThursday(): void

@@ -335,8 +335,15 @@
     "settings": {
         "epiphany": "JAN6",
         "ascension": "SUNDAY",
-        "corpus_christi": "SUNDAY"
+        "corpus_christi": "SUNDAY",
+        "chrism_mass": "HOLY_WEDNESDAY"
     },
+    "settings_history": [
+        {
+            "until_year": 2022,
+            "chrism_mass": "HOLY_THURSDAY"
+        }
+    ],
     "metadata": {
         "nation": "IT",
         "diocese_id": "agrige_it",

@@ -155,6 +155,9 @@
             }
         }
     ],
+    "settings": {
+        "chrism_mass": "HOLY_WEDNESDAY"
+    },
     "metadata": {
         "diocese_id": "bredad_nl",
         "diocese_name": "Breda",

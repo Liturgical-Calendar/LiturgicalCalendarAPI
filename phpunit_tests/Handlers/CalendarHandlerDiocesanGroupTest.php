@@ -826,7 +826,8 @@ final class CalendarHandlerDiocesanGroupTest extends AbstractHandlerTestCase
             $data                = json_decode((string) file_get_contents($file), true, 512, JSON_THROW_ON_ERROR);
             self::assertIsArray($data);
             self::assertIsArray($data['metadata'] ?? null);
-            self::assertArrayNotHasKey('settings', $data, 'Charlottetown has no settings of its own');
+            // a member whose settings do not differ: Charlottetown's own Chrism Mass day would make it differ
+            unset($data['settings'], $data['settings_history']);
             $data['metadata']['locales'] = ['en_US', 'en_CA', 'fr_CA'];
             file_put_contents($file, json_encode($data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
             self::setMemberGroup('CA', 'charlo_ca', 'Charlottetown', 'us-ca-test');
