@@ -31,7 +31,7 @@
 * the co-patrons of Europe are feasts from the years the Congregation's circular letters give (#1282): Sts Cyril and
   Methodius from 1981, not 1980 (Prot. CD 199/81), and St Bridget and St Catherine of Siena from 2000, not 1999
   (Prot. N. 2350/99/L). St Teresa Benedicta of the Cross (Edith Stein) is added to the calendars of Europe from 2000 by
-  the same letter, no longer in 1999
+  the same letter, no longer in 1999. Italy keeps St Catherine, and Rome St Bridget, with its own grade until then
 * **breaking:** `/events/ambrosian/diocese/{diocese_id}` lists the diocese's own celebrations under their bare keys and with their printed
   names, as `/calendar/ambrosian/diocese/{diocese_id}` gives them (#1313): `SanDanieleComboni`, "S. Daniele Comboni, vescovo", no longer
   `milano_it_SanDanieleComboni`, "[ Arcidiocesi di Milano ] S. Daniele Comboni, vescovo". Roman dioceses are unchanged

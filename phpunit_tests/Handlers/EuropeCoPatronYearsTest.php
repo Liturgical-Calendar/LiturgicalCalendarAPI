@@ -55,11 +55,11 @@ final class EuropeCoPatronYearsTest extends AbstractHandlerTestCase
         ];
     }
 
-    private function gradeOf(string $key, int $year): ?int
+    private function gradeOf(string $key, int $year, string $nation = 'NL'): ?int
     {
-        $handler = new CalendarHandler(['nation', 'NL', (string) $year]);
+        $handler = new CalendarHandler(['nation', $nation, (string) $year]);
         $handler->setAllowedReturnTypes([ReturnTypeParam::JSON]);
-        $response = $handler->handle($this->requestFor('GET', "/calendar/nation/NL/$year", ['Accept' => 'application/json']));
+        $response = $handler->handle($this->requestFor('GET', "/calendar/nation/$nation/$year", ['Accept' => 'application/json']));
         self::assertSame(200, $response->getStatusCode());
         $body = $this->decodeJsonBody($response);
         self::assertIsArray($body['litcal']);
@@ -78,5 +78,16 @@ final class EuropeCoPatronYearsTest extends AbstractHandlerTestCase
     {
         self::assertSame($gradeBefore, $this->gradeOf($key, $before), "$key in $before");
         self::assertSame(self::FEAST, $this->gradeOf($key, $from), "$key in $from");
+    }
+
+    /**
+     * Italy keeps St Catherine of Siena, its patroness, a feast in every year: its own row hands over to the Europe layer
+     * when the European feast begins, in 2000.
+     */
+    public function testItalyKeepsItsPatronessAFeastUntilTheEuropeanFeastBegins(): void
+    {
+        foreach ([1998, 1999, 2002] as $year) {
+            self::assertSame(self::FEAST, $this->gradeOf('StCatherineSiena', $year, 'IT'), "StCatherineSiena in Italy in $year");
+        }
     }
 }
