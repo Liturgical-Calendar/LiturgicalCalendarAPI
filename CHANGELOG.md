@@ -3,6 +3,12 @@
 <!--
 ## [v6.0](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/releases/tag/v6.0) (unreleased)
 
+* the United States has two earlier editions (#1331): the 1974 _Sacramentary_ (`US_1974`), in force from 4 February
+  1974, and its 1985 revision (`US_1985`), from 1 March 1985 until the 2011 Missal on 27 November 2011. Their US proper
+  (Seton, Neumann, Isidore, Independence Day, Peter Claver, Cabrini and Our Lady of Guadalupe, and from 1985 Bessette,
+  Kateri Tekakwitha and Durocher) now appears in US calendars from 1974, where it was missing before 2011. A sanctorale
+  row may give an `until_year` (exclusive). The US moves of St Paul of the Cross to 20 October and of St Camillus to
+  18 July apply from 2012, not 1970: both Sacramentaries keep them on 19 October and 14 July.
 * each Roman Missal edition applies from the day its decree puts it in force, not from 1 January of its year (#1325), and
   each of its celebrations applies when its own date is in force: the Latin 2002 edition from 22 June 2000 (Corpus Christi),
   the 2008 reprint from 1 November 2008, the US 2011 edition from 27 November 2011, the Italian 1983 edition from

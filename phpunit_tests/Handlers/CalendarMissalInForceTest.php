@@ -95,18 +95,20 @@ final class CalendarMissalInForceTest extends AbstractHandlerTestCase
     public function testUs2011EntersUseOnTheFirstSundayOfAdvent2011(): void
     {
         $y2011 = $this->litcal('/calendar/nation/US/2011?year_type=CIVIL', ['nation', 'US', '2011']);
-        self::assertFalse(self::has($y2011, 'StElizabethSeton', 2011), 'St Elizabeth Ann Seton (4 January) is before 27 November 2011');
+        // St Damien de Veuster is in the 2011 edition only: the 1985 Sacramentary gives St Elizabeth Ann Seton in 2011 (#1331)
+        self::assertFalse(self::has($y2011, 'StDamienVeuster', 2011), 'St Damien de Veuster (10 May) is before 27 November 2011');
         self::assertFalse(self::has($y2011, 'MiguelPro', 2011), 'Bl. Miguel Pro (23 November) is before 27 November 2011');
 
         $y2012 = $this->litcal('/calendar/nation/US/2012?year_type=CIVIL', ['nation', 'US', '2012']);
-        self::assertTrue(self::has($y2012, 'StElizabethSeton', 2012));
+        self::assertTrue(self::has($y2012, 'StDamienVeuster', 2012));
         self::assertTrue(self::has($y2012, 'MiguelPro', 2012));
     }
 
-    public function testStElizabethOfPortugalMakesRoomOnlyOnceIndependenceDayIsInForce(): void
+    public function testStElizabethOfPortugalMakesRoomOnlyOnceThe2011EditionIsInForce(): void
     {
+        // In 2011 Independence Day is still the 1985 Sacramentary's, which leaves her on 4 July (#1331)
         $y2011 = $this->litcal('/calendar/nation/US/2011?year_type=CIVIL', ['nation', 'US', '2011']);
-        self::assertFalse(self::has($y2011, 'IndependenceDay', 2011));
+        self::assertSame('2011-07-04', substr(self::dateOf($y2011, 'IndependenceDay', 2011), 0, 10));
         self::assertSame('2011-07-04', substr(self::dateOf($y2011, 'StElizabethPortugal', 2011), 0, 10));
 
         $y2012 = $this->litcal('/calendar/nation/US/2012?year_type=CIVIL', ['nation', 'US', '2012']);
