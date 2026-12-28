@@ -545,7 +545,12 @@ final class DecreesHandler extends AbstractHandler
                 $litEvent->name = '__placeholder__';
             }
         }
-        DecreeItemCollection::fromObject([$forValidation]);
+        try {
+            DecreeItemCollection::fromObject([$forValidation]);
+        } catch (\ValueError $e) {
+            // A rule the schema cannot state, such as `until_year` later than `since_year`, is a client error
+            throw new ValidationException('Decree write payload is invalid: ' . $e->getMessage(), $e);
+        }
         return $payload;
     }
 

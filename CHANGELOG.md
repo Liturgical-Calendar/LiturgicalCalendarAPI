@@ -36,8 +36,9 @@
   Roman Calendar (#1306): Sts Andrew Kim Taegon, Paul Chong Hasang and companions on 20 September from 1985 (Prot. N.
   570/85), Sts Lawrence Ruiz and companions on 28 September from 1988 (Prot. N. 1215/87), Sts Andrew Dung-Lac and
   companions on 24 November from 1989 (Prot. N. CD 154/89). Until 2001 the decrees add them, from 2002 the Missal does as
-  before; Italy's 1983 Missal no longer adds them from 1983. A decree that creates a celebration may give an `until_year`,
-  a row of a national Missal a `since_year`, and a decree may now add an obligatory memorial on a fixed day
+  before; Italy's 1983 Missal no longer adds them from 1983. A decree that creates a celebration may give an `until_year`
+  (which `/decrees` returns, and a write rejects with 400 unless it is later than `since_year`), a row of a national
+  Missal a `since_year`, and a decree may now add an obligatory memorial on a fixed day
 * **breaking:** `/events/ambrosian/diocese/{diocese_id}` lists the diocese's own celebrations under their bare keys and with their printed
   names, as `/calendar/ambrosian/diocese/{diocese_id}` gives them (#1313): `SanDanieleComboni`, "S. Daniele Comboni, vescovo", no longer
   `milano_it_SanDanieleComboni`, "[ Arcidiocesi di Milano ] S. Daniele Comboni, vescovo". Roman dioceses are unchanged
