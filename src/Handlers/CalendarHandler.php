@@ -5839,9 +5839,16 @@ final class CalendarHandler extends AbstractHandler
         $messageMark      = count($this->Messages);
         $this->touchDayOf($liturgicalEvent->event_key);
         $this->touchDay($litEventNewDate);
+        // An obligatory memorial moved to a day of memorials is kept there, and reduced with them once the layer's rows
+        // are applied, as a memorial created there would be, whatever the order of the rows
+        $movedLitEvent  = $existingLitEvent ?? $this->Cal->getSuppressedEventByKey($liturgicalEvent->event_key);
+        $besideMemorial = null !== $movedLitEvent
+            && LitGrade::MEMORIAL === $movedLitEvent->grade
+            && false === $movedLitEvent->only_where_applicable
+            && LitGrade::MEMORIAL === $this->Cal->highestRankOn($litEventNewDate);
         if (null !== $existingLitEvent && $existingLitEvent->date == $litEventNewDate) {
             // Already on that day: the celebration is not an obstacle to itself
-        } elseif (self::dateIsNotSunday($litEventNewDate) && !$this->Cal->hasRankAtLeast($litEventNewDate, LitGrade::MEMORIAL)) {
+        } elseif (self::dateIsNotSunday($litEventNewDate) && ( $besideMemorial || !$this->Cal->hasRankAtLeast($litEventNewDate, LitGrade::MEMORIAL) )) {
             if (null === $existingLitEvent) {
                 if ($this->Cal->isSuppressed($liturgicalEvent->event_key)) {
                     $existingLitEvent = $this->Cal->getSuppressedEventByKey($liturgicalEvent->event_key);
@@ -5881,7 +5888,7 @@ final class CalendarHandler extends AbstractHandler
                         $this->CalendarParams->Year,
                         $decree?->citation() ?? ''
                     ));
-                    $this->moveLiturgicalEventDate($liturgicalEvent->event_key, $litEventNewDate, $litEventItemMetadata);
+                    $this->moveLiturgicalEventDate($liturgicalEvent->event_key, $litEventNewDate, $litEventItemMetadata, $besideMemorial);
                 } else {
                     $this->message(MessageKind::NOT_APPLIED, date: $litEventNewDate, eventKeys: $litEventItemMetadata->eventKeys($liturgicalEvent->event_key), text: sprintf(
                         /**translators:
@@ -5908,7 +5915,8 @@ final class CalendarHandler extends AbstractHandler
                 $this->moveLiturgicalEventDate(
                     $liturgicalEvent->event_key,
                     $litEventNewDate,
-                    $litEventItemMetadata
+                    $litEventItemMetadata,
+                    $besideMemorial
                 );
             }
         } else {
@@ -5918,6 +5926,9 @@ final class CalendarHandler extends AbstractHandler
         $movedLitEvent = $this->Cal->getLiturgicalEvent($liturgicalEvent->event_key);
         if (null !== $movedLitEvent && $movedLitEvent->date == $litEventNewDate) {
             $this->properKeys[$liturgicalEvent->event_key] = true;
+            if ($besideMemorial) {
+                $this->memorialCoincidenceKeys[$liturgicalEvent->event_key] = true;
+            }
             $this->reduceRegionalOrNationalMemorialInAdventLentToCommemoration($liturgicalEvent->event_key);
         }
     }
@@ -6499,14 +6510,15 @@ final class CalendarHandler extends AbstractHandler
      * @param DateTime $newDate The new date to move the liturgical event to
      * @param LitCalItemMoveEventMetadata $metadata The row's metadata: the reason (the liturgical event that is taking over the
      *                                              original date) and the authority, a Roman Missal edition or else a decree
+     * @param bool $besideMemorial Whether an obligatory memorial is moved to a day of memorials, and is kept there with them
      */
-    private function moveLiturgicalEventDate(string $event_key, DateTime $newDate, LitCalItemMoveEventMetadata $metadata): void
+    private function moveLiturgicalEventDate(string $event_key, DateTime $newDate, LitCalItemMoveEventMetadata $metadata, bool $besideMemorial = false): void
     {
         $inFavorOf  = $metadata->reason;
         $litEvent   = $this->Cal->getLiturgicalEvent($event_key);
         $newDateStr = $this->localeDateFormatter->formatLocalizedDate($newDate);
 
-        if (!$this->Cal->hasRankAtLeast($newDate, LitGrade::MEMORIAL)) {
+        if ($besideMemorial || !$this->Cal->hasRankAtLeast($newDate, LitGrade::MEMORIAL)) {
             $oldDateStr = '';
             // If the liturgical event exists, we can simply move it to the new date
             // If it does not exist, we should recreate it on the new date

@@ -33,7 +33,8 @@ use PHPUnit\Framework\Attributes\CoversClass;
  *     an optional memorial with a conditional rule that does not apply, after two memorials raised; on 17 September, St
  *     Robert Bellarmine and St Hildegard lowered again after the Americas raise them and create an optional memorial; on
  *     9 June, St Ephrem raised, an optional memorial on his day, the same one on 10 June, two new memorials on 9 June,
- *     then St Ephrem lowered; and a row moving St John Chrysostom to 13 September, his own day;
+ *     then St Ephrem lowered; a row moving St John Chrysostom to 13 September, his own day; St Justin, then St Charles
+ *     Lwanga, moved to 8 June, and St Irenaeus, then St Barnabas, moved to 14 June;
  * - Charlottetown gains:
  *   - on 16 November, grade rows raising St Margaret of Scotland and St Gertrude, then a new optional memorial; on 20
  *     October, St Hedwig raised, a new optional memorial, then St Margaret Mary Alacoque raised;
@@ -146,6 +147,11 @@ final class CalendarHandlerLayerCoincidenceTest extends AbstractHandlerTestCase
             $create('TestMemJun9b', LitGrade::MEMORIAL, 9, 6),
             $lower('StEphrem'),
             $move('StJohnChrysostom', 13, 9),
+            // Third review of #1329
+            $move('StJustinMartyr', 8, 6),
+            $move('StsCharlesLwanga', 8, 6),
+            $move('StIrenaeus', 14, 6),
+            $move('StBarnabasAp', 14, 6),
         ]);
         self::addNames(
             strtr(JsonData::NATIONAL_CALENDAR_I18N_FILE->path(), ['{nation}' => 'CA', '{locale}' => '{locale}']),
@@ -547,5 +553,33 @@ final class CalendarHandlerLayerCoincidenceTest extends AbstractHandlerTestCase
 
         self::assertOnDayWithGrade($calendar, 'StJohnChrysostom', '2027-09-13', LitGrade::MEMORIAL);
         self::assertNoMessageWith($calendar, "'StJohnChrysostom'", 'could not take place');
+    }
+
+    /**
+     * Two obligatory memorials moved to the same day are both kept there, and reduced to optional memorials, whichever
+     * row comes first.
+     *
+     * @return array<string,array{string,list<string>}>
+     */
+    public static function coincidingMoveCases(): array
+    {
+        return [
+            'St Justin first'   => ['2027-06-08', ['StJustinMartyr', 'StsCharlesLwanga']],
+            'St Irenaeus first' => ['2027-06-14', ['StIrenaeus', 'StBarnabasAp']],
+        ];
+    }
+
+    /**
+     * @param list<string> $moved
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('coincidingMoveCases')]
+    public function testObligatoryMemorialsMovedToTheSameDayAreBothReduced(string $date, array $moved): void
+    {
+        $calendar = $this->calendar('nation/CA');
+
+        foreach ($moved as $key) {
+            self::assertOnDayWithGrade($calendar, $key, $date, LitGrade::MEMORIAL_OPT);
+            self::assertNoMessageWith($calendar, "'{$key}'", 'could not take place');
+        }
     }
 }
