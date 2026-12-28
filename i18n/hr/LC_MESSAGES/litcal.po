@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 02:29+0000\n"
+"POT-Creation-Date: 2026-12-28 08:14+0000\n"
 "PO-Revision-Date: 2026-12-26 22:21+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Croatian <https://translate.johnromanodorazio.com/projects/"
@@ -882,7 +882,7 @@ msgstr "subotu prije Cvjetnice"
 #: src/Handlers/CalendarHandler.php:3376 src/Handlers/CalendarHandler.php:3725
 #: src/Handlers/CalendarHandler.php:4266 src/Handlers/CalendarHandler.php:4282
 #: src/Handlers/CalendarHandler.php:4300 src/Handlers/CalendarHandler.php:4339
-#: src/Models/Calendar/LiturgicalEventCollection.php:2291
+#: src/Models/Calendar/LiturgicalEventCollection.php:2293
 #: src/Models/Decrees/DecreeEventMetadata.php:72
 #: src/Models/RegionalData/LinksToSourceDocument.php:45
 msgid ""
@@ -1896,14 +1896,14 @@ msgstr "GODINA"
 msgid "Vigil Mass"
 msgstr "Misa bdijenja"
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2214
+#: src/Models/Calendar/LiturgicalEventCollection.php:2216
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
 "year %5$d."
 msgstr "Misa bdijenja za %1$s '%2$s' podudara se s %3$s '%4$s' u godini %5$d."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2224
+#: src/Models/Calendar/LiturgicalEventCollection.php:2226
 #, php-format
 msgid ""
 "The first has precedence: it will have Vespers I and a Vigil Mass, whereas "
@@ -1912,7 +1912,7 @@ msgstr ""
 "Prva ima prednost: imat će I. večernju i misu bdijenja, dok „%s” neće imati "
 "ni II. večernju ni večernju misu."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2229
+#: src/Models/Calendar/LiturgicalEventCollection.php:2231
 #, php-format
 msgid ""
 "The last has precedence: it will keep Vespers II and the evening Mass, "
@@ -1921,7 +1921,7 @@ msgstr ""
 "Posljednja ima prednost: zadržat će II. večernju i večernju misu, dok „%s” "
 "neće imati ni misu bdijenja ni I. večernju."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2234
+#: src/Models/Calendar/LiturgicalEventCollection.php:2236
 #, php-format
 msgid ""
 "The evening Mass is the Vigil Mass of '%1$s', the day of precept, whereas "
@@ -1930,7 +1930,7 @@ msgstr ""
 "Večernja misa je misa bdijenja za „%1$s”, zapovjedni blagdan, dok je "
 "večernja II. večernja za „%2$s”, koja je višeg ranga."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2240
+#: src/Models/Calendar/LiturgicalEventCollection.php:2242
 #, php-format
 msgid ""
 "Vespers are Vespers I of '%1$s', which ranks higher, whereas the evening "
@@ -1939,12 +1939,12 @@ msgstr ""
 "Večernja je I. večernja za „%1$s”, koja je višeg ranga, dok je večernja misa "
 "ona za „%2$s”, zapovjedni blagdan."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2256
+#: src/Models/Calendar/LiturgicalEventCollection.php:2258
 msgid "TO BE DECIDED BY THE ORDINARY"
 msgstr "ODLUČUJE ORDINARIJ"
 
 #. translators: 1: name of the celebration whose evening it is, 2: name of the celebration of the following day, 3: year
-#: src/Models/Calendar/LiturgicalEventCollection.php:2258
+#: src/Models/Calendar/LiturgicalEventCollection.php:2260
 #, php-format
 msgid ""
 "'%1$s' and '%2$s', the day after, are both of precept in the year %3$d. No "
@@ -1959,7 +1959,7 @@ msgstr ""
 "određuje praksu koju treba slijediti u biskupiji, te od tih uputa može "
 "odstupiti ako to traže pastoralni razlozi."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2285
+#: src/Models/Calendar/LiturgicalEventCollection.php:2287
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1969,7 +1969,7 @@ msgstr ""
 "Bdijenje mise za %1$s '%2$s' podudara se s %3$s '%4$s' u godini %5$d. Prema "
 "%6$s, prvo ima prednost, stoga su bdijenje mise i I. večernje potvrđeni."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2467
+#: src/Models/Calendar/LiturgicalEventCollection.php:2469
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "

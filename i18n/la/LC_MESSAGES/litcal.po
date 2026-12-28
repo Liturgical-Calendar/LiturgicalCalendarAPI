@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 02:29+0000\n"
+"POT-Creation-Date: 2026-12-28 08:14+0000\n"
 "PO-Revision-Date: 2026-12-26 17:40+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Latin <https://translate.johnromanodorazio.com/projects/"
@@ -883,7 +883,7 @@ msgstr "sabbatum ante Dominicam in Palmis"
 #: src/Handlers/CalendarHandler.php:3376 src/Handlers/CalendarHandler.php:3725
 #: src/Handlers/CalendarHandler.php:4266 src/Handlers/CalendarHandler.php:4282
 #: src/Handlers/CalendarHandler.php:4300 src/Handlers/CalendarHandler.php:4339
-#: src/Models/Calendar/LiturgicalEventCollection.php:2291
+#: src/Models/Calendar/LiturgicalEventCollection.php:2293
 #: src/Models/Decrees/DecreeEventMetadata.php:72
 #: src/Models/RegionalData/LinksToSourceDocument.php:45
 msgid ""
@@ -1891,14 +1891,14 @@ msgstr "ANNUM"
 msgid "Vigil Mass"
 msgstr "Missa in Vigilia"
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2214
+#: src/Models/Calendar/LiturgicalEventCollection.php:2216
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
 "year %5$d."
 msgstr "Missa in Vigilia pro %1$s '%2$s' occurrit cum %3$s '%4$s' anno %5$d."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2224
+#: src/Models/Calendar/LiturgicalEventCollection.php:2226
 #, php-format
 msgid ""
 "The first has precedence: it will have Vespers I and a Vigil Mass, whereas "
@@ -1907,7 +1907,7 @@ msgstr ""
 "Prima praevalet: Primas Vesperas et Missam in Vigilia habebit, dum '%s' nec "
 "Secundas Vesperas nec Missam vespertinam habebit."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2229
+#: src/Models/Calendar/LiturgicalEventCollection.php:2231
 #, php-format
 msgid ""
 "The last has precedence: it will keep Vespers II and the evening Mass, "
@@ -1916,7 +1916,7 @@ msgstr ""
 "Postrema praevalet: Secundas Vesperas et Missam vespertinam servabit, dum "
 "'%s' nec Missam in Vigilia nec Primas Vesperas habebit."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2234
+#: src/Models/Calendar/LiturgicalEventCollection.php:2236
 #, php-format
 msgid ""
 "The evening Mass is the Vigil Mass of '%1$s', the day of precept, whereas "
@@ -1925,7 +1925,7 @@ msgstr ""
 "Missa vespertina est Missa in Vigilia '%1$s', diei praecepti; Vesperae vero "
 "sunt Secundae Vesperae '%2$s', quae gradu praestat."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2240
+#: src/Models/Calendar/LiturgicalEventCollection.php:2242
 #, php-format
 msgid ""
 "Vespers are Vespers I of '%1$s', which ranks higher, whereas the evening "
@@ -1934,12 +1934,12 @@ msgstr ""
 "Vesperae sunt Primae Vesperae '%1$s', quae gradu praestat; Missa vespertina "
 "autem est Missa '%2$s', diei praecepti."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2256
+#: src/Models/Calendar/LiturgicalEventCollection.php:2258
 msgid "TO BE DECIDED BY THE ORDINARY"
 msgstr "AB ORDINARIO DECERNENDUM"
 
 #. translators: 1: name of the celebration whose evening it is, 2: name of the celebration of the following day, 3: year
-#: src/Models/Calendar/LiturgicalEventCollection.php:2258
+#: src/Models/Calendar/LiturgicalEventCollection.php:2260
 #, php-format
 msgid ""
 "'%1$s' and '%2$s', the day after, are both of precept in the year %3$d. No "
@@ -1954,7 +1954,7 @@ msgstr ""
 "ineunte anno praxim in dioecesi sequendam indicat, ab iis etiam derogans si "
 "rationes pastorales id postulent."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2285
+#: src/Models/Calendar/LiturgicalEventCollection.php:2287
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1965,7 +1965,7 @@ msgstr ""
 "%6$s, prima praecedentia habet, ergo Missa vesperum et Missa in Vigilia "
 "servabuntur."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2467
+#: src/Models/Calendar/LiturgicalEventCollection.php:2469
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "

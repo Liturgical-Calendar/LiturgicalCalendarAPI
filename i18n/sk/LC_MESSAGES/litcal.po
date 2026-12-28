@@ -7,8 +7,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
-"POT-Creation-Date: 2026-12-28 02:29+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-28 08:14+0000\n"
 "PO-Revision-Date: 2026-12-28 06:05+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Slovak <https://translate.johnromanodorazio.com/projects/"
@@ -879,7 +879,7 @@ msgstr "sobotu pred Kvetnou nedeľou"
 #: src/Handlers/CalendarHandler.php:3376 src/Handlers/CalendarHandler.php:3725
 #: src/Handlers/CalendarHandler.php:4266 src/Handlers/CalendarHandler.php:4282
 #: src/Handlers/CalendarHandler.php:4300 src/Handlers/CalendarHandler.php:4339
-#: src/Models/Calendar/LiturgicalEventCollection.php:2291
+#: src/Models/Calendar/LiturgicalEventCollection.php:2293
 #: src/Models/Decrees/DecreeEventMetadata.php:72
 #: src/Models/RegionalData/LinksToSourceDocument.php:45
 msgid ""
@@ -1889,7 +1889,7 @@ msgstr "ROK"
 msgid "Vigil Mass"
 msgstr "Omšová vigília"
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2214
+#: src/Models/Calendar/LiturgicalEventCollection.php:2216
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1898,7 +1898,7 @@ msgstr ""
 "Vigílna omša pre '%2$s' (%1$s) pripadá v roku %5$d na ten istý deň ako "
 "'%4$s' (%3$s)."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2224
+#: src/Models/Calendar/LiturgicalEventCollection.php:2226
 #, php-format
 msgid ""
 "The first has precedence: it will have Vespers I and a Vigil Mass, whereas "
@@ -1907,7 +1907,7 @@ msgstr ""
 "Prednosť má prvé slávenie: bude mať prvé vešpery a vigílnu omšu, kým '%s' "
 "nebude mať ani druhé vešpery, ani večernú omšu."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2229
+#: src/Models/Calendar/LiturgicalEventCollection.php:2231
 #, php-format
 msgid ""
 "The last has precedence: it will keep Vespers II and the evening Mass, "
@@ -1916,7 +1916,7 @@ msgstr ""
 "Prednosť má druhé slávenie: zachová si druhé vešpery a večernú omšu, kým "
 "'%s' nebude mať ani vigílnu omšu, ani prvé vešpery."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2234
+#: src/Models/Calendar/LiturgicalEventCollection.php:2236
 #, php-format
 msgid ""
 "The evening Mass is the Vigil Mass of '%1$s', the day of precept, whereas "
@@ -1925,7 +1925,7 @@ msgstr ""
 "Večerná omša je vigilná omša '%1$s', prikázaného sviatku, kým vešpery sú "
 "Vešpery II '%2$s', ktorý má vyšší stupeň."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2240
+#: src/Models/Calendar/LiturgicalEventCollection.php:2242
 #, php-format
 msgid ""
 "Vespers are Vespers I of '%1$s', which ranks higher, whereas the evening "
@@ -1934,12 +1934,12 @@ msgstr ""
 "Vešpery sú Vešpery I '%1$s', ktorý má vyšší stupeň, kým večerná omša je omša "
 "'%2$s', prikázaného sviatku."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2256
+#: src/Models/Calendar/LiturgicalEventCollection.php:2258
 msgid "TO BE DECIDED BY THE ORDINARY"
 msgstr "ROZHODNE ORDINÁR"
 
 #. translators: 1: name of the celebration whose evening it is, 2: name of the celebration of the following day, 3: year
-#: src/Models/Calendar/LiturgicalEventCollection.php:2258
+#: src/Models/Calendar/LiturgicalEventCollection.php:2260
 #, php-format
 msgid ""
 "'%1$s' and '%2$s', the day after, are both of precept in the year %3$d. No "
@@ -1954,7 +1954,7 @@ msgstr ""
 "začiatku roka určí prax, ktorú treba v diecéze dodržiavať, pričom sa od "
 "týchto pokynov môže odchýliť, ak si to vyžadujú pastoračné dôvody."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2285
+#: src/Models/Calendar/LiturgicalEventCollection.php:2287
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
@@ -1965,7 +1965,7 @@ msgstr ""
 "%6$s má prvá prednosť, preto je Vigília omša potvrdená rovnako ako I. "
 "vešpery."
 
-#: src/Models/Calendar/LiturgicalEventCollection.php:2467
+#: src/Models/Calendar/LiturgicalEventCollection.php:2469
 #, php-format
 msgid ""
 "The Vigil Mass for the %1$s '%2$s' coincides with the %3$s '%4$s' in the "
