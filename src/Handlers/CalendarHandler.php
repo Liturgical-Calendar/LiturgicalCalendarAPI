@@ -4329,8 +4329,10 @@ final class CalendarHandler extends AbstractHandler
         } else {
             $coincidingLiturgicalEvent = $this->Cal->determineSundaySolemnityOrFeast($StJaneFrancesNewDate, 'StJaneFrancesDeChantal');
             $litEvent                  = $this->Cal->getLiturgicalEvent('StJaneFrancesDeChantal');
-            // we can't move it, but we still need to remove it from Dec 12th if it's there!!!
+            // we can't keep it, but we still need to remove it from Dec 12th if it's there!!! It is kept on record as
+            // suppressed on Aug 12th, its day from now on, so that a layer restoring it finds it there
             if ($litEvent !== null) {
+                $this->Cal->moveLiturgicalEventDate('StJaneFrancesDeChantal', $StJaneFrancesNewDate);
                 $this->Cal->removeLiturgicalEvent('StJaneFrancesDeChantal');
             }
             $row = $this->missalsMap[RomanMissal::EDITIO_TYPICA_1970]['StJaneFrancesDeChantal'];

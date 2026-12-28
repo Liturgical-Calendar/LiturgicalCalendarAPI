@@ -123,6 +123,21 @@ final class CalendarMissalInForceTest extends AbstractHandlerTestCase
         self::assertStringStartsWith('[ IT ] ', self::nameOf($y1984, 'StPeterJulianEymard', 1984));
     }
 
+    public function testTheDecreedMartyrsComeFromTheMissalOnceItIsInForce(): void
+    {
+        // The decrees added them (1985, 1988, 1989); the 2002 edition carries them from 22 June 2000, and all three days
+        // fall after it, so from 2000 the edition alone reports them
+        $keys = ['StAndrewKimTaegon', 'StsLawrenceRuiz', 'StAndrewDungLac'];
+        foreach ([1999 => 'cultodivino.va', 2000 => 'press.vatican.va', 2001 => 'press.vatican.va'] as $year => $source) {
+            $messages = self::messages($this->body("/calendar/{$year}?year_type=CIVIL", [(string) $year]));
+            foreach ($keys as $eventKey) {
+                $about = array_values(array_filter($messages, static fn (array $m): bool => in_array($eventKey, $m['event_keys'], true)));
+                self::assertCount(1, $about, "one message for {$eventKey} in {$year}");
+                self::assertStringContainsString($source, $about[0]['text'], "{$eventKey} in {$year}");
+            }
+        }
+    }
+
     public function testItalyIn2000TakesEachCelebrationFromOneEdition(): void
     {
         $body  = $this->body('/calendar/nation/IT/2000?year_type=CIVIL', ['nation', 'IT', '2000']);

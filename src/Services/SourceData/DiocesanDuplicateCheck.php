@@ -502,8 +502,10 @@ final class DiocesanDuplicateCheck
         $since = self::year($meta['since_year'] ?? null);
         $until = self::lastYear($meta['until_year'] ?? null);
         if (null !== $missal) {
-            // A missal's row applies in the years its edition is in force on the row's day (#1325)
-            [$since, $last] = self::inForceYears($missal, self::monthDay($event));
+            // A missal's row applies in the years its edition is in force on the row's day (#1325), and from its own
+            // since_year where it has one (a celebration a decree added later, e.g. St Andrew Dung-Lac in IT_1983)
+            [$first, $last] = self::inForceYears($missal, self::monthDay($event));
+            $since          = max($first, self::year($event['since_year'] ?? null) ?? $first);
             $until          = null === $last ? $until : min($last, $until ?? $last);
         }
         return match (true) {

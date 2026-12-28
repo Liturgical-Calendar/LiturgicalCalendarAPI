@@ -175,6 +175,9 @@ final class DiocesanDuplicateCheckTest extends TestCase
         self::addDiocesanRows('IT', 'romamo_it', 'Diocesi di Roma', 'it_IT', [
             'TestItalian1999' => [1, 9, 1999, 2000, 'San Testio di Esempio, sacerdote'],
             'TestItalian2000' => [1, 9, 2000, 2001, 'San Testio di Esempio, sacerdote'],
+            // A row of the edition with a `since_year` of its own: St Andrew Dung-Lac from 1989
+            'TestDungLac1985' => [24, 11, 1985, 1986, 'Santi Andrea Dung-Lac, sacerdote, e compagni, martiri'],
+            'TestDungLac1990' => [24, 11, 1990, 1991, 'Santi Andrea Dung-Lac, sacerdote, e compagni, martiri'],
         ]);
     }
 
@@ -289,6 +292,9 @@ final class DiocesanDuplicateCheckTest extends TestCase
         self::assertCount(1, self::about(self::report()['failures'], 'TestItalian1999'));
         self::assertStringContainsString('`TestItalianSaint`', self::about(self::report()['failures'], 'TestItalian1999')[0]);
         self::assertSame([], self::about(self::report()['failures'], 'TestItalian2000'), '1 September 2000 is after 22 June 2000');
+        self::assertSame([], self::about(self::report()['failures'], 'TestDungLac1985'), 'the row gives St Andrew Dung-Lac from 1989');
+        // In 1990 the decree gives him too, so the row meets both
+        self::assertStringContainsString('of the propriumdesanctis_IT_1983', implode("\n", self::about(self::report()['failures'], 'TestDungLac1990')));
     }
 
     public function testAnExactNameInALaterLocaleFailsThoughAnEarlierOneOnlyResembles(): void
@@ -336,7 +342,7 @@ final class DiocesanDuplicateCheckTest extends TestCase
     {
         $others = array_filter(
             self::report()['failures'],
-            static fn (string $message): bool => 0 === preg_match('/`(TestPopeJohnPaul|StCajetan_charlo|TestJaneFrances\w+|TestRaymondMoved|TestLabourDay\w*|TestCajetanFuture|TestAthanasius\w+|TestRenamedDiocesan|TestAdalbert\w+|TestSeton\w+|TestItalian\d+)`/', $message)
+            static fn (string $message): bool => 0 === preg_match('/`(TestPopeJohnPaul|StCajetan_charlo|TestJaneFrances\w+|TestRaymondMoved|TestLabourDay\w*|TestCajetanFuture|TestAthanasius\w+|TestRenamedDiocesan|TestAdalbert\w+|TestSeton\w+|TestItalian\d+|TestDungLac\d+)`/', $message)
         );
         self::assertSame([], array_values($others));
         self::assertGreaterThan(100, self::report()['checked']);

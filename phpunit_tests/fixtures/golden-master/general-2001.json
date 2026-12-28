@@ -18185,6 +18185,12 @@
                 "date": "2001-11-25T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "StJaneFrancesDeChantal",
+                "date": "2001-08-12T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "suppressed_events_keys": [
@@ -18223,7 +18229,8 @@
             "DedicationStsPeterPaul",
             "OurLadyOfFatima",
             "StPeterClaver",
-            "StCatherineAlexandria"
+            "StCatherineAlexandria",
+            "StJaneFrancesDeChantal"
         ],
         "reinstated_events": [],
         "reinstated_events_keys": []
