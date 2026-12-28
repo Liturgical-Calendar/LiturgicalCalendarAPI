@@ -5996,16 +5996,8 @@ final class CalendarHandler extends AbstractHandler
         // If the national calendar has any proper language edition Roman Missals,
         // we get the sanctorale data for those Missals (if defined)
         foreach ($NationalMetadata->missals as $missal) {
-            $yearLimits = RomanMissal::getYearLimits($missal);
-
-            // Skip missals that only apply to years after the current requested year
-            if ($this->CalendarParams->Year < $yearLimits['since_year']) {
-                continue;
-            }
-
-            // Skip language edition Roman Missals that no longer apply to the current requested year
-            // (until_year is exclusive, e.g. 'until 1983' means that if 1983 is requested, the Missal will no longer apply)
-            if (array_key_exists('until_year', $yearLimits) && $this->CalendarParams->Year >= $yearLimits['until_year']) {
+            // Skip editions not in force on any day of the requested year (#1325)
+            if (false === RomanMissal::isInForceDuringYear($missal, $this->CalendarParams->Year)) {
                 continue;
             }
 
@@ -6048,6 +6040,10 @@ final class CalendarHandler extends AbstractHandler
                 ));
             }
             $currentLitEventDate = DateTime::fromFormat($propriumDeSanctisEvent->day . '-' . $propriumDeSanctisEvent->month . '-' . $this->CalendarParams->Year);
+            // A celebration applies only on a day the edition is in force (#1325)
+            if (false === RomanMissal::isInForceOn($missal, $currentLitEventDate)) {
+                continue;
+            }
             if (false === $this->Cal->hasRankAtLeast($currentLitEventDate, LitGrade::FEAST)) {
                 $propriumDeSanctisEvent->setName("[ {$Nation} ] " . $propriumDeSanctisEvent->name);
                 $propriumDeSanctisEvent->setDate($currentLitEventDate);

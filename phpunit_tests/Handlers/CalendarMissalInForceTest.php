@@ -80,6 +80,62 @@ final class CalendarMissalInForceTest extends AbstractHandlerTestCase
         self::assertStringNotContainsString('since the year 2002', $texts[0]);
     }
 
+    public function testUs2011EntersUseOnTheFirstSundayOfAdvent2011(): void
+    {
+        $y2011 = $this->litcal('/calendar/nation/US/2011?year_type=CIVIL', ['nation', 'US', '2011']);
+        self::assertFalse(self::has($y2011, 'StElizabethSeton', 2011), 'St Elizabeth Ann Seton (4 January) is before 27 November 2011');
+        self::assertFalse(self::has($y2011, 'MiguelPro', 2011), 'Bl. Miguel Pro (23 November) is before 27 November 2011');
+
+        $y2012 = $this->litcal('/calendar/nation/US/2012?year_type=CIVIL', ['nation', 'US', '2012']);
+        self::assertTrue(self::has($y2012, 'StElizabethSeton', 2012));
+        self::assertTrue(self::has($y2012, 'MiguelPro', 2012));
+    }
+
+    public function testItaly1983EntersUseOnTheFirstSundayOfAdvent1983(): void
+    {
+        self::assertFalse(self::has($this->litcal('/calendar/nation/IT/1983?year_type=CIVIL', ['nation', 'IT', '1983']), 'StAndrewDungLac', 1983));
+        $y1984 = $this->litcal('/calendar/nation/IT/1984?year_type=CIVIL', ['nation', 'IT', '1984']);
+        self::assertStringStartsWith('[ IT ] ', self::nameOf($y1984, 'StAndrewDungLac', 1984));
+    }
+
+    public function testItalyIn2000TakesEachCelebrationFromOneEdition(): void
+    {
+        $body  = $this->body('/calendar/nation/IT/2000?year_type=CIVIL', ['nation', 'IT', '2000']);
+        $y2000 = $body['litcal'];
+        self::assertIsArray($y2000);
+        /** @var list<array<string,mixed>> $y2000 */
+        // 23 April 2000 is Easter Sunday: before 22 June 2000 the Italian 1983 edition is the one that gives St Adalbert
+        $italianAdalbert = array_filter(self::messages($body), static fn (array $m): bool => in_array('StAdalbert', $m['event_keys'], true) && str_starts_with($m['text'], 'IT: '));
+        self::assertCount(1, $italianAdalbert, 'the Italian 1983 edition reports St Adalbert superseded');
+        foreach (['StAndrewDungLac', 'StPeterJulianEymard'] as $eventKey) {
+            self::assertStringStartsNotWith('[ IT ] ', self::nameOf($y2000, $eventKey, 2000), "from 22 June 2000 the Latin 2002 edition gives {$eventKey}");
+            self::assertCount(1, self::occurrences($y2000, $eventKey, 2000));
+        }
+    }
+
+    /**
+     * @param array<string,mixed> $body
+     * @return list<array{text:string,kind:string,event_keys:list<string>}>
+     */
+    private static function messages(array $body): array
+    {
+        self::assertIsArray($body['messages']);
+        /** @var list<array{text:string,kind:string,event_keys:list<string>}> $messages */
+        $messages = $body['messages'];
+        return $messages;
+    }
+
+    /**
+     * @param list<array<string,mixed>> $events
+     */
+    private static function nameOf(array $events, string $eventKey, int $year): string
+    {
+        $found = self::occurrences($events, $eventKey, $year);
+        self::assertNotSame([], $found, "No {$eventKey} in {$year}");
+        self::assertIsString($found[0]['name']);
+        return $found[0]['name'];
+    }
+
     /**
      * @param list<string> $pathParams
      * @param array<string,string> $headers
