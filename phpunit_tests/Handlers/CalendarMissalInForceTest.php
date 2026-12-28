@@ -116,9 +116,11 @@ final class CalendarMissalInForceTest extends AbstractHandlerTestCase
 
     public function testItaly1983EntersUseOnTheFirstSundayOfAdvent1983(): void
     {
-        self::assertFalse(self::has($this->litcal('/calendar/nation/IT/1983?year_type=CIVIL', ['nation', 'IT', '1983']), 'StAndrewDungLac', 1983));
+        // No celebration of the edition's own falls between 27 November and 31 December, so the day shows at the year
+        // boundary: St Peter Julian Eymard (2 August), absent from the Latin 1970 edition, is not yet there in 1983
+        self::assertFalse(self::has($this->litcal('/calendar/nation/IT/1983?year_type=CIVIL', ['nation', 'IT', '1983']), 'StPeterJulianEymard', 1983));
         $y1984 = $this->litcal('/calendar/nation/IT/1984?year_type=CIVIL', ['nation', 'IT', '1984']);
-        self::assertStringStartsWith('[ IT ] ', self::nameOf($y1984, 'StAndrewDungLac', 1984));
+        self::assertStringStartsWith('[ IT ] ', self::nameOf($y1984, 'StPeterJulianEymard', 1984));
     }
 
     public function testItalyIn2000TakesEachCelebrationFromOneEdition(): void

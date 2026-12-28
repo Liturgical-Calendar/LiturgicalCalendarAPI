@@ -11,6 +11,18 @@
         "gospel_acclamation": "Luke 1: 28",
         "gospel": "Luke 1: 26-38"
     },
+    "StAndrewDungLac": {
+        "first_reading": "Wisdom 3:1-9",
+        "responsorial_psalm": "Psalm 126:1-2ab, 2cd-3, 4-5, 6",
+        "gospel_acclamation": "1 Peter 4:14",
+        "gospel": "Matthew 10:17-22"
+    },
+    "StAndrewKimTaegon": {
+        "first_reading": "Wisdom 3:1-9",
+        "responsorial_psalm": "Psalm 126:1-2ab, 2cd-3, 4-5, 6",
+        "gospel_acclamation": "1 Peter 4:14",
+        "gospel": "Luke 9:23-26"
+    },
     "StFaustinaKowalska": {
         "first_reading": "Ephesians 3: 14-19",
         "responsorial_psalm": "Psalm 103:1bc-2, 3-4, 8-9, 13-14, 17-18a",
@@ -64,5 +76,11 @@
         "responsorial_psalm": "Psalm 96: 1-2a, 2b-3, 7-8a, 10",
         "gospel_acclamation": "Mark 1: 17",
         "gospel": "Matthew 16: 13-19"
+    },
+    "StsLawrenceRuiz": {
+        "first_reading": "2 Maccabees 7:1-2, 9-14",
+        "responsorial_psalm": "Psalm 34:2-3, 4-5, 6-7, 8-9",
+        "gospel_acclamation": "Matthew 5:10",
+        "gospel": "John 15:18-21"
     }
 }

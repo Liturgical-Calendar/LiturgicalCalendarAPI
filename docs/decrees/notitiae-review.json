@@ -264,6 +264,13 @@
     "status": "not_applicable",
     "note": "publishes a Mass text; the feast's grade comes from the letter of 18 January 1981 (Prot. CD 199/81)"
   },
+  "N1985-570-85": {
+    "act": "Instante quidem Episcoporum Coetu Coreano, litteris die 8 aprilis 1984 datis, ut",
+    "calendar": "general",
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json",
+    "note": "obligatory memorial on 20 September from 1985; the 2002 Missal carries it from 2002"
+  },
   "N1986-245-p58-1": {
     "act": "Secondo quanto stabilito nel Decreto della Congregazione per i Vescovi, i",
     "calendar": "national/IT",
@@ -290,6 +297,13 @@
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/CA/CA.json",
     "note": "memorial on 12 January; the data give it from 1983"
+  },
+  "N1988-1215-87": {
+    "act": "Summus Pontifex Ioannes Paulus II eandem celebrationem in Calendarium Romanum in",
+    "calendar": "general",
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json",
+    "note": "optional memorial on 28 September from 1988; the 2002 Missal carries it from 2002"
   },
   "N1988-1280-88": {
     "act": "Poloniae dioeceses, 28 decembris 1988 (Prot. 1280/88): conceditur ut in",
@@ -318,6 +332,13 @@
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "from 1989"
+  },
+  "N1989-CD-154-89": {
+    "act": "Instante quidem Episcoporum Coetu Vietnamensi, litteris die 12 aprilis 1989 dati",
+    "calendar": "general",
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json",
+    "note": "obligatory memorial on 24 November from 1989; the 2002 Missal carries it from 2002"
   },
   "N1990-CD-212-90": {
     "act": "Polonia: 25 novembris, Beatae Mariae a Domino Iesu Bono Pastore (Franciscae",

@@ -78,6 +78,7 @@
         "month": 9,
         "day": 20,
         "event_key": "StAndrewKimTaegon",
+        "since_year": 1985,
         "grade": 3,
         "grade_display": null,
         "common": [
@@ -92,6 +93,7 @@
         "month": 9,
         "day": 28,
         "event_key": "StsLawrenceRuiz",
+        "since_year": 1988,
         "grade": 2,
         "grade_display": null,
         "common": [
@@ -106,6 +108,7 @@
         "month": 11,
         "day": 24,
         "event_key": "StAndrewDungLac",
+        "since_year": 1989,
         "grade": 3,
         "grade_display": null,
         "common": [

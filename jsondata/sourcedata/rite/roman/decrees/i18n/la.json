@@ -1,6 +1,8 @@
 {
     "MaryMotherChurch": "Beatæ Mariæ Virginis, Ecclesiæ Matris",
     "OurLadyOfLoreto": "Beatæ Mariæ Virginis de Loreto",
+    "StAndrewDungLac": "Sanctorum Andreæ Dũng-Lạc, presbyteri, et sociorum, martyrum",
+    "StAndrewKimTaegon": "Sanctorum Andreæ Kim Tae-gŏn, presbyteri, et Pauli Chŏng Ha-sang, et sociorum, martyrum",
     "StCatherineSiena": "Sanctæ Catharinæ Senensis, virginis et Ecclesiæ doctoris",
     "StFaustinaKowalska": "Sanctæ Faustinæ Kowalska, virginis",
     "StGregoryNarek": "Sancti Gregorii Narecensis, abbatis et Ecclesiæ doctoris",
@@ -14,5 +16,6 @@
     "StMotherTeresa": "Sanctæ Teresiæ de Calcutta, virginis",
     "StPaulVI": "Sancti Pauli VI, papæ",
     "StTeresaJesus": "Sanctæ Teresiæ a Iesu, virginis et Ecclesiæ doctoris",
-    "StThereseChildJesus": "Sanctæ Teresiæ a Iesu Infante, virginis et Ecclesiæ doctoris"
+    "StThereseChildJesus": "Sanctæ Teresiæ a Iesu Infante, virginis et Ecclesiæ doctoris",
+    "StsLawrenceRuiz": "Sanctorum Laurentii Ruiz et sociorum, martyrum"
 }
