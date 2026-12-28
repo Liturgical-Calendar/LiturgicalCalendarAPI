@@ -9,9 +9,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-28 21:30+0000\n"
-"PO-Revision-Date: 2026-12-26 17:40+0000\n"
+"PO-Revision-Date: 2026-12-29 00:42+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: German <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/de/>\n"
@@ -996,8 +996,8 @@ msgid ""
 "The %1$s '%2$s' has been added on %3$s since %4$s (%5$s), applicable to the "
 "year %6$d."
 msgstr ""
-"'%2$s' (%1$s) ist seit dem Jahr %4$d am %3$s eingefügt (%5$s); dies gilt für "
-"das Jahr %6$d."
+"Der %1$s '%2$s' wurde seit dem %3$s hinzugefügt, und zwar seit dem %4$s "
+"(%5$s), gilt für das Jahr %6$d."
 
 #: src/Handlers/CalendarHandler.php:3363 src/Handlers/CalendarHandler.php:3601
 msgid ""
@@ -1083,9 +1083,9 @@ msgid ""
 "usually celebrated on %6$s, is suppressed by the %7$s '%8$s' in the year "
 "%9$d."
 msgstr ""
-"'%2$s' (%1$s), seit dem Jahr %4$d in das Römische Messbuch aufgenommen "
-"(%3$s; %5$s) und gewöhnlich am %6$s gefeiert, entfällt im Jahr %9$d "
-"zugunsten von '%8$s' (%7$s)."
+"Der %1$s '%2$s', der im %3$s des Römischen Messbuchs seit %4$s (%5$s) "
+"hinzugefügt wurde, und der üblicherweise am %6$s gefeiert wird, wird durch "
+"das %7$s '%8$s' im Jahr %9$d unterdrückt."
 
 #. translators:
 #.  1. Grade or rank of the liturgical event
@@ -1294,8 +1294,8 @@ msgid ""
 "The optional memorial '%1$s' has been transferred from Dec. 12 to Aug. 12 "
 "since %4$s (%2$s), applicable to the year %3$d."
 msgstr ""
-"Der nicht gebotene Gedenktag '%1$s' ist seit dem Jahr 2002 vom 12. Dezember "
-"auf den 12. August verlegt (%2$s); dies gilt für das Jahr %3$d."
+"Der optionale Gedenktag '%1$s' wurde seit dem %4$s (%2$s) vom 12. Dez. auf "
+"den 12. Aug. verlegt und gilt für das Jahr %3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year, 4: Day from which the transfer applies
 #: src/Handlers/CalendarHandler.php:4320
@@ -1305,9 +1305,10 @@ msgid ""
 "a Sunday or Solemnity were it on Dec. 12, has however been transferred to "
 "Aug. 12 since %4$s (%2$s), applicable to the year %3$d."
 msgstr ""
-"Der nicht gebotene Gedenktag '%1$s', der in diesem Jahr am 12. Dezember "
-"durch einen Sonntag oder ein Hochfest verdrängt worden wäre, ist jedoch seit "
-"dem Jahr 2002 auf den 12. August verlegt (%2$s); dies gilt für das Jahr %3$d."
+"Der optionale Gedenktag '%1$s', der in diesem Jahr, wenn er am 12. Dez. "
+"fiele, von einem Sonntag oder einem Hochfest verdrängt worden wäre, wurde "
+"jedoch seit dem %4$s (%2$s) auf den 12. Aug. verlegt und gilt für das Jahr "
+"%3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year, 4: Coinciding LiturgicalEvent grade, 5: Coinciding LiturgicalEvent name, 6: Day from which the transfer applies
 #: src/Handlers/CalendarHandler.php:4341
@@ -1317,9 +1318,9 @@ msgid ""
 "since %6$s (%2$s), applicable to the year %3$d. However, it is superseded by "
 "the %4$s '%5$s' in the year %3$d."
 msgstr ""
-"Das optionale Gedächtnis '%1$s' wurde seit dem Jahr 2002 (%2$s) vom 12. "
-"Dezember auf den 12. August verlegt, gilt jedoch für das Jahr %3$d. Es wird "
-"jedoch im Jahr %3$d durch den %4$s '%5$s' verdrängt."
+"Der optionale Gedenktag '%1$s' wurde seit dem %6$s (%2$s) vom 12. Dez. auf "
+"den 12. Aug. verlegt und gilt für das Jahr %3$d. Allerdings wird er im Jahr "
+"%3$d durch das %4$s '%5$s' verdrängt."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information
 #: src/Handlers/CalendarHandler.php:4381
