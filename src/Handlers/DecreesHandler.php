@@ -522,22 +522,8 @@ final class DecreesHandler extends AbstractHandler
         // from i18n; inject a synthetic placeholder so the structural validation can proceed.
         // FINDING 1: use a deep copy so the placeholder never leaks into the original payload
         //            (stripSidecars() is a shallow clone — liturgical_event is shared without deep copy).
-        $stripped    = $this->stripSidecars($payload);
-        $jsonEncoded = json_encode($stripped);
-        if ($jsonEncoded === false) {
-            throw new ValidationException('Could not serialize payload for validation');
-        }
-        $forValidation = json_decode($jsonEncoded);
-        if (!$forValidation instanceof \stdClass) {
-            throw new ValidationException('Could not deep-copy payload for validation');
-        }
-        $metadata     = property_exists($payload, 'metadata') && $payload->metadata instanceof \stdClass ? $payload->metadata : null;
-        $action       = $metadata !== null && property_exists($metadata, 'action') && is_string($metadata->action) ? $metadata->action : null;
-        $propertyProp = $metadata !== null && property_exists($metadata, 'property') && is_string($metadata->property) ? $metadata->property : null;
-        if (
-            in_array($action, ['createNew', 'makeDoctor'], true)
-            || ( $action === 'setProperty' && $propertyProp === 'name' )
-        ) {
+        $forValidation = $this->deepCopyForValidation($payload);
+        if (self::eventNameComesFromI18n($payload)) {
             $litEvent = property_exists($forValidation, 'liturgical_event') && $forValidation->liturgical_event instanceof \stdClass
                 ? $forValidation->liturgical_event
                 : null;
@@ -552,6 +538,50 @@ final class DecreesHandler extends AbstractHandler
             throw new ValidationException('Decree write payload is invalid: ' . $e->getMessage(), $e);
         }
         return $payload;
+    }
+
+    /**
+     * A deep copy of the payload without its sidecars, so a placeholder set for validation never leaks into the payload
+     * (stripSidecars() is a shallow clone: liturgical_event is shared).
+     */
+    private function deepCopyForValidation(\stdClass $payload): \stdClass
+    {
+        $jsonEncoded = json_encode($this->stripSidecars($payload));
+        if ($jsonEncoded === false) {
+            throw new ValidationException('Could not serialize payload for validation');
+        }
+        $forValidation = json_decode($jsonEncoded);
+        if (!$forValidation instanceof \stdClass) {
+            throw new ValidationException('Could not deep-copy payload for validation');
+        }
+        return $forValidation;
+    }
+
+    /**
+     * Whether the decree's event takes its name from the i18n sidecar (createNew, makeDoctor, or setProperty of the name).
+     */
+    private static function eventNameComesFromI18n(\stdClass $payload): bool
+    {
+        $metadata = property_exists($payload, 'metadata') && $payload->metadata instanceof \stdClass ? $payload->metadata : null;
+        if ($metadata === null) {
+            return false;
+        }
+        $action   = property_exists($metadata, 'action') && is_string($metadata->action) ? $metadata->action : null;
+        $property = property_exists($metadata, 'property') && is_string($metadata->property) ? $metadata->property : null;
+        return in_array($action, ['createNew', 'makeDoctor'], true) || ( $action === 'setProperty' && $property === 'name' );
+    }
+
+    /**
+     * The `liturgical_event.event_key` of a decree, or an empty string when it has none.
+     */
+    private static function eventKeyOf(\stdClass $decree): string
+    {
+        $litEvent = property_exists($decree, 'liturgical_event') && $decree->liturgical_event instanceof \stdClass
+            ? $decree->liturgical_event
+            : null;
+        return $litEvent !== null && property_exists($litEvent, 'event_key') && is_string($litEvent->event_key)
+            ? $litEvent->event_key
+            : '';
     }
 
     private function applySidecars(\stdClass $payload): void
@@ -767,30 +797,14 @@ final class DecreesHandler extends AbstractHandler
 
         return $this->withDecreesLock(function () use ($decreeId, $payload, $response): ResponseInterface {
             $prior = $this->loadDecreesDatabase();
-            $idx   = null;
-            foreach ($prior as $i => $decree) {
-                if ($decree->decree_id === $decreeId) {
-                    $idx = $i;
-                    break;
-                }
-            }
+            $idx   = array_find_key($prior, fn ($decree) => $decree->decree_id === $decreeId);
             if (null === $idx) {
                 throw new NotFoundException("No decree found with decree_id `{$decreeId}`; use PUT to create it.");
             }
 
             // FINDING 3: reject event_key changes — orphans i18n/lectionary entries permanently.
-            $storedLitEvent  = property_exists($prior[$idx], 'liturgical_event') && $prior[$idx]->liturgical_event instanceof \stdClass
-                ? $prior[$idx]->liturgical_event
-                : null;
-            $storedEventKey  = $storedLitEvent !== null && property_exists($storedLitEvent, 'event_key') && is_string($storedLitEvent->event_key)
-                ? $storedLitEvent->event_key
-                : '';
-            $payloadLitEvent = property_exists($payload, 'liturgical_event') && $payload->liturgical_event instanceof \stdClass
-                ? $payload->liturgical_event
-                : null;
-            $payloadEventKey = $payloadLitEvent !== null && property_exists($payloadLitEvent, 'event_key') && is_string($payloadLitEvent->event_key)
-                ? $payloadLitEvent->event_key
-                : '';
+            $storedEventKey  = self::eventKeyOf($prior[$idx]);
+            $payloadEventKey = self::eventKeyOf($payload);
             if ($storedEventKey !== '' && $payloadEventKey !== '' && $payloadEventKey !== $storedEventKey) {
                 throw new ValidationException(
                     "Changing `liturgical_event.event_key` via PATCH is not allowed (stored: `{$storedEventKey}`, payload: `{$payloadEventKey}`). "
