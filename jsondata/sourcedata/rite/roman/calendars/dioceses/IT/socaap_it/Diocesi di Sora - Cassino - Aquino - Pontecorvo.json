@@ -30,6 +30,9 @@
             }
         }
     ],
+    "settings": {
+        "chrism_mass": "HOLY_WEDNESDAY"
+    },
     "metadata": {
         "diocese_id": "socaap_it",
         "diocese_name": "Diocesi di Sora - Cassino - Aquino - Pontecorvo",

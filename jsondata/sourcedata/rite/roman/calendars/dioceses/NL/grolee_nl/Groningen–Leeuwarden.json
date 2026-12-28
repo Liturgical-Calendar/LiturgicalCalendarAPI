@@ -84,6 +84,9 @@
             }
         }
     ],
+    "settings": {
+        "chrism_mass": "HOLY_WEDNESDAY"
+    },
     "metadata": {
         "diocese_id": "grolee_nl",
         "diocese_name": "Groningen–Leeuwarden",

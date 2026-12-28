@@ -157,6 +157,9 @@
             }
         }
     ],
+    "settings": {
+        "chrism_mass": "HOLY_WEDNESDAY"
+    },
     "metadata": {
         "diocese_id": "haaams_nl",
         "diocese_name": "Haarlem–Amsterdam",

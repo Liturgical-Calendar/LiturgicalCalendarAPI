@@ -18,7 +18,8 @@
     "settings": {
         "epiphany": "JAN6",
         "ascension": "THURSDAY",
-        "corpus_christi": "THURSDAY"
+        "corpus_christi": "THURSDAY",
+        "chrism_mass": "HOLY_TUESDAY"
     },
     "metadata": {
         "diocese_id": "boston_us",

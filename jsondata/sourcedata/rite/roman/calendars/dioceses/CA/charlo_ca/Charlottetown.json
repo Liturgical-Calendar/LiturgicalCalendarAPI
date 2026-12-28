@@ -29,6 +29,9 @@
             }
         }
     ],
+    "settings": {
+        "chrism_mass": "HOLY_MONDAY"
+    },
     "metadata": {
         "nation": "CA",
         "diocese_id": "charlo_ca",
