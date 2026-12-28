@@ -1,0 +1,357 @@
+<?php
+
+declare(strict_types=1);
+
+namespace LiturgicalCalendar\Tests\Handlers;
+
+use LiturgicalCalendar\Api\Enum\JsonData;
+use LiturgicalCalendar\Api\Enum\LitGrade;
+use LiturgicalCalendar\Api\Handlers\CalendarHandler;
+use LiturgicalCalendar\Api\Http\Enum\ReturnTypeParam;
+use LiturgicalCalendar\Api\Http\Logs\LoggerFactory;
+use LiturgicalCalendar\Api\Router;
+use LiturgicalCalendar\Tests\Support\MessageTexts;
+use LiturgicalCalendar\Tests\Support\ShadowProjectRootTrait;
+use PHPUnit\Framework\Attributes\CoversClass;
+
+/**
+ * The obligatory memorials of a layer that coincide are reduced once, after all its rows, and a row is not refused, nor
+ * a memorial reduced, because of the grades the memorials have only until then (#1304).
+ *
+ * The calendars of 2027 are built from a shadow copy of the project root, whose data is the real data, except:
+ *
+ * - Canada gains:
+ *   - on 8 February, grade rows raising St Jerome Emiliani and St Josephine Bakhita to memorials, then a new optional
+ *     memorial; on 3 February, a grade row raising St Blase, the new optional memorial, then St Ansgar raised;
+ *   - on 28 April, grade rows raising St Peter Chanel and St Louis Grignion de Montfort, then a row moving St Martin I
+ *     there from 13 April; on 25 August, St Louis raised, St Rose of Lima moved there from 23 August, then St Joseph
+ *     Calasanz raised;
+ *   - on 2 August, St Eusebius raised, a new memorial on his day, then a row moving it to 3 August; on 13 July, St Henry
+ *     raised, a new memorial on his day, then St Henry lowered back to an optional memorial; on 9 August, a new memorial,
+ *     St Edith Stein raised, then the new memorial moved to 17 August;
+ * - Charlottetown gains:
+ *   - on 16 November, grade rows raising St Margaret of Scotland and St Gertrude, then a new optional memorial; on 20
+ *     October, St Hedwig raised, a new optional memorial, then St Margaret Mary Alacoque raised;
+ *   - on 14 October, St Callistus raised, a new memorial on his day, then St Callistus lowered back; on 5 July, a new
+ *     memorial, St Anthony Zaccaria raised, then lowered back.
+ */
+#[CoversClass(CalendarHandler::class)]
+final class CalendarHandlerLayerCoincidenceTest extends AbstractHandlerTestCase
+{
+    use ShadowProjectRootTrait;
+
+    private const string DIOCESE = 'charlo_ca';
+
+    private static string $root = '';
+
+    /** @var array<mixed> */
+    private static array $savedServer = [];
+
+    /** @var array<string,array{days:array<string,list<string>>,events:array<string,array<mixed>>,messages:list<string>}> */
+    private static array $calendars = [];
+
+    public static function setUpBeforeClass(): void
+    {
+        parent::setUpBeforeClass();
+
+        // Pin the 'calendar' logger to the real logs/ folder before repointing the root
+        // (see WiderRegionLayerOrderTest::setUpBeforeClass()).
+        $realLogs = Router::$apiFilePath . 'logs';
+        if (!is_dir($realLogs)) {
+            mkdir($realLogs, 0755, true);
+        }
+        LoggerFactory::create('calendar', $realLogs, 30, false, true, false);
+
+        self::$root          = self::createShadowProjectRoot(Router::$apiFilePath, 'litcal-layer-coincidence');
+        Router::$apiFilePath = self::$root . DIRECTORY_SEPARATOR;
+
+        $raise      = static fn (string $key): array => self::gradeRow($key, LitGrade::MEMORIAL);
+        $lower      = static fn (string $key): array => self::gradeRow($key, LitGrade::MEMORIAL_OPT);
+        $create     = static fn (string $key, LitGrade $grade, int $day, int $month): array => [
+            'liturgical_event' => ['event_key' => $key, 'day' => $day, 'month' => $month, 'color' => ['white'], 'grade' => $grade->value, 'common' => ['Proper']],
+            'metadata'         => ['action' => 'createNew', 'since_year' => 1970]
+        ];
+        $move       = static fn (string $key, int $day, int $month): array => [
+            'liturgical_event' => ['event_key' => $key, 'day' => $day, 'month' => $month],
+            'metadata'         => [
+                'action'     => 'moveEvent',
+                'since_year' => 1970,
+                'reason'     => 'Test',
+                'decree'     => ['authority' => 'bishops_conference', 'protocol' => 'T-1304/70']
+            ]
+        ];
+        $nationFile = strtr(JsonData::NATIONAL_CALENDAR_FILE->path(), ['{nation}' => 'CA']);
+        self::addRows($nationFile, [
+            $raise('StJeromeEmiliani'),
+            $raise('StJosephineBakhita'),
+            $create('TestOptFeb8', LitGrade::MEMORIAL_OPT, 8, 2),
+            $raise('StBlase'),
+            $create('TestOptFeb3', LitGrade::MEMORIAL_OPT, 3, 2),
+            $raise('StAnsgar'),
+            $raise('StPeterChanel'),
+            $raise('StLouisGrignionMontfort'),
+            $move('StMartinPope', 28, 4),
+            $raise('StLouis'),
+            $move('StRoseLima', 25, 8),
+            $raise('StJosephCalasanz'),
+            $raise('StEusebius'),
+            $create('TestMemAug2', LitGrade::MEMORIAL, 2, 8),
+            $move('TestMemAug2', 3, 8),
+            $raise('StHenry'),
+            $create('TestMemJul13', LitGrade::MEMORIAL, 13, 7),
+            $lower('StHenry'),
+            $create('TestMemAug9', LitGrade::MEMORIAL, 9, 8),
+            $raise('StEdithStein'),
+            $move('TestMemAug9', 17, 8),
+        ]);
+        self::addNames(
+            strtr(JsonData::NATIONAL_CALENDAR_I18N_FILE->path(), ['{nation}' => 'CA', '{locale}' => '{locale}']),
+            ['TestOptFeb8', 'TestOptFeb3', 'TestMemAug2', 'TestMemJul13', 'TestMemAug9']
+        );
+
+        $dioceseCreate = static fn (string $key, LitGrade $grade, int $day, int $month): array => [
+            'liturgical_event' => ['event_key' => $key, 'day' => $day, 'month' => $month, 'color' => ['white'], 'grade' => $grade->value, 'common' => ['Proper']],
+            'metadata'         => ['since_year' => 1970]
+        ];
+        $dioceseFile   = strtr(JsonData::DIOCESAN_CALENDAR_FILE->path(), ['{nation}' => 'CA', '{diocese}' => self::DIOCESE, '{diocese_name}' => 'Charlottetown']);
+        self::addRows($dioceseFile, [
+            $raise('StMargaretScotland'),
+            $raise('StGertrudeGreat'),
+            $dioceseCreate('TestOptNov16', LitGrade::MEMORIAL_OPT, 16, 11),
+            $raise('StHedwig'),
+            $dioceseCreate('TestOptOct20', LitGrade::MEMORIAL_OPT, 20, 10),
+            $raise('StMargaretAlacoque'),
+            $raise('StCallistusIPope'),
+            $dioceseCreate('TestMemOct14', LitGrade::MEMORIAL, 14, 10),
+            $lower('StCallistusIPope'),
+            $dioceseCreate('TestMemJul5', LitGrade::MEMORIAL, 5, 7),
+            $raise('StAnthonyZaccaria'),
+            $lower('StAnthonyZaccaria'),
+        ]);
+        self::addNames(
+            strtr(JsonData::DIOCESAN_CALENDAR_I18N_FILE->path(), ['{nation}' => 'CA', '{diocese}' => self::DIOCESE, '{locale}' => '{locale}']),
+            ['TestOptNov16', 'TestOptOct20', 'TestMemOct14', 'TestMemJul5']
+        );
+    }
+
+    /**
+     * @return array<string,mixed>
+     */
+    private static function gradeRow(string $key, LitGrade $grade): array
+    {
+        return [
+            'liturgical_event' => ['event_key' => $key, 'grade' => $grade->value],
+            'metadata'         => ['action' => 'setProperty', 'property' => 'grade', 'since_year' => 1970, 'reason' => 'Test row.']
+        ];
+    }
+
+    /**
+     * @param list<array<string,mixed>> $rows
+     */
+    private static function addRows(string $file, array $rows): void
+    {
+        $data = json_decode((string) file_get_contents($file), true, 512, JSON_THROW_ON_ERROR);
+        if (!is_array($data) || !is_array($data['litcal'] ?? null)) {
+            throw new \RuntimeException("No litcal in {$file}");
+        }
+        foreach ($rows as $row) {
+            $data['litcal'][] = $row;
+        }
+        file_put_contents($file, json_encode($data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
+    }
+
+    /**
+     * @param string $pattern The i18n file, with `{locale}` left in it.
+     * @param list<string> $keys
+     */
+    private static function addNames(string $pattern, array $keys): void
+    {
+        foreach (['en_CA', 'fr_CA'] as $locale) {
+            $i18nFile = strtr($pattern, ['{locale}' => $locale]);
+            $i18n     = json_decode((string) file_get_contents($i18nFile), true, 512, JSON_THROW_ON_ERROR);
+            if (!is_array($i18n)) {
+                throw new \RuntimeException("No translations in {$i18nFile}");
+            }
+            foreach ($keys as $key) {
+                $i18n[$key] = 'Test ' . $key;
+            }
+            file_put_contents($i18nFile, json_encode($i18n, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
+        }
+    }
+
+    public static function tearDownAfterClass(): void
+    {
+        if (self::$root !== '') {
+            self::removeTree(self::$root);
+            self::$root = '';
+        }
+        self::$calendars = [];
+        parent::tearDownAfterClass();
+    }
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        // Router::isLocalhost() bypasses the engine cache.
+        self::$savedServer      = $_SERVER;
+        $_SERVER['SERVER_NAME'] = 'localhost';
+    }
+
+    protected function tearDown(): void
+    {
+        $_SERVER = self::$savedServer;
+        parent::tearDown();
+    }
+
+    /**
+     * @param string $path `nation/CA` or `diocese/charlo_ca`
+     * @return array{days:array<string,list<string>>,events:array<string,array<mixed>>,messages:list<string>}
+     */
+    private function calendar(string $path): array
+    {
+        if (isset(self::$calendars[$path])) {
+            return self::$calendars[$path];
+        }
+        $handler = new CalendarHandler([...explode('/', $path), '2027']);
+        $handler->setAllowedReturnTypes([ReturnTypeParam::JSON]);
+        $response = $handler->handle(
+            $this->requestFor('GET', "/calendar/{$path}/2027", ['Accept' => 'application/json', 'Accept-Language' => 'en-CA'])
+        );
+        self::assertSame(200, $response->getStatusCode());
+        $body = $this->decodeJsonBody($response);
+        self::assertIsArray($body['litcal'] ?? null);
+        self::assertIsArray($body['messages'] ?? null);
+        $days = $events = [];
+        foreach ($body['litcal'] as $event) {
+            self::assertIsArray($event);
+            self::assertIsString($event['event_key']);
+            self::assertIsString($event['date']);
+            $events[$event['event_key']]           = $event;
+            $days[substr($event['date'], 0, 10)][] = $event['event_key'];
+        }
+        $messages = [];
+        foreach (MessageTexts::of($body['messages']) as $message) {
+            if (is_string($message)) {
+                $messages[] = strip_tags($message);
+            }
+        }
+        return self::$calendars[$path] = ['days' => $days, 'events' => $events, 'messages' => $messages];
+    }
+
+    /**
+     * @param array{days:array<string,list<string>>,events:array<string,array<mixed>>,messages:list<string>} $calendar
+     */
+    private static function assertOnDayWithGrade(array $calendar, string $key, string $date, LitGrade $grade): void
+    {
+        self::assertContains($key, $calendar['days'][$date] ?? [], "{$key} on {$date}: " . implode(', ', $calendar['days'][$date] ?? []));
+        self::assertSame($grade->value, $calendar['events'][$key]['grade'] ?? null, $key);
+    }
+
+    /**
+     * @param array{days:array<string,list<string>>,events:array<string,array<mixed>>,messages:list<string>} $calendar
+     */
+    private static function assertNoMessageWith(array $calendar, string ...$needles): void
+    {
+        $found = array_filter($calendar['messages'], static function (string $m) use ($needles): bool {
+            foreach ($needles as $needle) {
+                if (!str_contains($m, $needle)) {
+                    return false;
+                }
+            }
+            return true;
+        });
+        self::assertSame([], array_values($found));
+    }
+
+    /**
+     * Case 1: an optional memorial created on a day whose memorials the layer's grade rows make obligatory, and so
+     * reduce to optional, is added beside them, whether it comes after both rows or between them.
+     *
+     * @return array<string,array{string,string,string,list<string>}>
+     */
+    public static function optionalMemorialCases(): array
+    {
+        return [
+            'national, after both rows'  => ['nation/CA', 'TestOptFeb8', '2027-02-08', ['StJeromeEmiliani', 'StJosephineBakhita']],
+            'national, between the rows' => ['nation/CA', 'TestOptFeb3', '2027-02-03', ['StBlase', 'StAnsgar']],
+            'diocesan, after both rows'  => ['diocese/' . self::DIOCESE, self::DIOCESE . '_TestOptNov16', '2027-11-16', ['StMargaretScotland', 'StGertrudeGreat']],
+            'diocesan, between the rows' => ['diocese/' . self::DIOCESE, self::DIOCESE . '_TestOptOct20', '2027-10-20', ['StHedwig', 'StMargaretAlacoque']],
+        ];
+    }
+
+    /**
+     * @param list<string> $raised
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('optionalMemorialCases')]
+    public function testAnOptionalMemorialIsAddedBesideMemorialsTheLayerReduces(string $path, string $key, string $date, array $raised): void
+    {
+        $calendar = $this->calendar($path);
+
+        self::assertOnDayWithGrade($calendar, $key, $date, LitGrade::MEMORIAL_OPT);
+        foreach ($raised as $raisedKey) {
+            self::assertOnDayWithGrade($calendar, $raisedKey, $date, LitGrade::MEMORIAL_OPT);
+        }
+        $name = 'Test ' . ( str_starts_with($key, self::DIOCESE . '_') ? substr($key, strlen(self::DIOCESE) + 1) : $key );
+        self::assertNoMessageWith($calendar, $name, 'not added');
+        self::assertNoMessageWith($calendar, $name, 'suppressed');
+    }
+
+    /**
+     * Case 2: a celebration moved onto a day whose memorials the layer's grade rows make obligatory, and so reduce to
+     * optional, is moved there, not removed, whether the move comes after both rows or between them.
+     *
+     * @return array<string,array{string,string,list<string>}>
+     */
+    public static function moveCases(): array
+    {
+        return [
+            'after both rows'  => ['StMartinPope', '2027-04-28', ['StPeterChanel', 'StLouisGrignionMontfort']],
+            'between the rows' => ['StRoseLima', '2027-08-25', ['StLouis', 'StJosephCalasanz']],
+        ];
+    }
+
+    /**
+     * @param list<string> $raised
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('moveCases')]
+    public function testACelebrationIsMovedOntoMemorialsTheLayerReduces(string $key, string $date, array $raised): void
+    {
+        $calendar = $this->calendar('nation/CA');
+
+        self::assertOnDayWithGrade($calendar, $key, $date, LitGrade::MEMORIAL_OPT);
+        foreach ($raised as $raisedKey) {
+            self::assertOnDayWithGrade($calendar, $raisedKey, $date, LitGrade::MEMORIAL_OPT);
+        }
+        self::assertNoMessageWith($calendar, "'{$key}'", 'could not take place');
+    }
+
+    /**
+     * Case 3: a memorial created on the day of a memorial a grade row raised is not reduced with it when a later row
+     * separates them, by moving the new one away or lowering the raised one, nor when it comes before the grade row.
+     *
+     * @return array<string,array{string,string,string,?string}>
+     */
+    public static function separatedMemorialCases(): array
+    {
+        return [
+            'national, moved away'         => ['nation/CA', 'TestMemAug2', '2027-08-03', 'StEusebius'],
+            'national, raised one lowered' => ['nation/CA', 'TestMemJul13', '2027-07-13', null],
+            'national, created first'      => ['nation/CA', 'TestMemAug9', '2027-08-17', 'StEdithStein'],
+            'diocesan, raised one lowered' => ['diocese/' . self::DIOCESE, self::DIOCESE . '_TestMemOct14', '2027-10-14', null],
+            'diocesan, created first'      => ['diocese/' . self::DIOCESE, self::DIOCESE . '_TestMemJul5', '2027-07-05', null],
+        ];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('separatedMemorialCases')]
+    public function testAMemorialALaterRowSeparatesIsNotReduced(string $path, string $key, string $date, ?string $raised): void
+    {
+        $calendar = $this->calendar($path);
+
+        self::assertOnDayWithGrade($calendar, $key, $date, LitGrade::MEMORIAL);
+        if (null !== $raised) {
+            self::assertSame(LitGrade::MEMORIAL->value, $calendar['events'][$raised]['grade'] ?? null, $raised);
+        }
+        $name = (string) ( $calendar['events'][$key]['name'] ?? $key );
+        self::assertNoMessageWith($calendar, $name, 'optional memorials');
+    }
+}
