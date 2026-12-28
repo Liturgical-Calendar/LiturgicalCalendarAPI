@@ -69,6 +69,9 @@
             }
         }
     ],
+    "settings": {
+        "chrism_mass": "HOLY_WEDNESDAY"
+    },
     "metadata": {
         "diocese_id": "rotter_nl",
         "diocese_name": "Rotterdam",

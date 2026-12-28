@@ -6055,6 +6055,38 @@
             "liturgical_season_lcl": "Lent"
         },
         {
+            "event_key": "HolyThursChrism",
+            "name": "The Chrism Mass",
+            "color": [
+                "white"
+            ],
+            "color_lcl": [
+                "white"
+            ],
+            "grade": 7,
+            "grade_lcl": "celebration with precedence over solemnities",
+            "grade_abbr": "S✝",
+            "grade_display": "",
+            "common": [],
+            "common_lcl": "",
+            "type": "mobile",
+            "date": "2025-04-14T00:00:00+00:00",
+            "year": 2025,
+            "month": 4,
+            "month_short": "Apr",
+            "month_long": "April",
+            "day": 14,
+            "day_of_the_week_iso8601": 1,
+            "day_of_the_week_short": "Mon",
+            "day_of_the_week_long": "Monday",
+            "liturgical_year": "YEAR C",
+            "has_vigil_mass": false,
+            "has_vesper_i": false,
+            "psalter_week": 0,
+            "liturgical_season": "LENT",
+            "liturgical_season_lcl": "Lent"
+        },
+        {
             "event_key": "TueHolyWeek",
             "name": "Tuesday of Holy Week",
             "color": [
@@ -6114,35 +6146,6 @@
             "liturgical_year": "YEAR C",
             "has_vigil_mass": false,
             "has_vesper_i": false,
-            "psalter_week": 0,
-            "liturgical_season": "LENT",
-            "liturgical_season_lcl": "Lent"
-        },
-        {
-            "event_key": "HolyThursChrism",
-            "name": "The Chrism Mass",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "white"
-            ],
-            "grade": 7,
-            "grade_lcl": "celebration with precedence over solemnities",
-            "grade_abbr": "S✝",
-            "grade_display": "",
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "2025-04-17T00:00:00+00:00",
-            "year": 2025,
-            "month": 4,
-            "month_short": "Apr",
-            "month_long": "April",
-            "day": 17,
-            "day_of_the_week_iso8601": 4,
-            "day_of_the_week_short": "Thu",
-            "day_of_the_week_long": "Thursday",
             "psalter_week": 0,
             "liturgical_season": "LENT",
             "liturgical_season_lcl": "Lent"
@@ -17059,6 +17062,7 @@
         "epiphany": "SUNDAY_JAN2_JAN8",
         "ascension": "SUNDAY",
         "corpus_christi": "SUNDAY",
+        "chrism_mass": "HOLY_MONDAY",
         "locale": "en_CA",
         "return_type": "JSON",
         "year_type": "LITURGICAL",
@@ -17365,7 +17369,7 @@
             },
             {
                 "event_key": "HolyThursChrism",
-                "date": "2025-04-17T00:00:00+00:00",
+                "date": "2025-04-14T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
             },
@@ -18787,6 +18791,14 @@
             "event_keys": [
                 "ImmaculateConception",
                 "Advent2"
+            ]
+        },
+        {
+            "text": "'The Chrism Mass' is celebrated on Monday of Holy Week (April 14th) in the year 2025, instead of Holy Thursday, as set by the calendar.",
+            "kind": "settings",
+            "date": "2025-04-14T00:00:00+00:00",
+            "event_keys": [
+                "HolyThursChrism"
             ]
         },
         {
