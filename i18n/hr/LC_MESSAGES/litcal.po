@@ -8,9 +8,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-28 21:30+0000\n"
-"PO-Revision-Date: 2026-12-26 22:21+0000\n"
+"PO-Revision-Date: 2026-12-29 00:42+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Croatian <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/hr/>\n"
@@ -981,8 +981,7 @@ msgid ""
 "The %1$s '%2$s' has been added on %3$s since %4$s (%5$s), applicable to the "
 "year %6$d."
 msgstr ""
-"Slavlje '%2$s' (%1$s) od godine %4$d dodano je na dan %3$s (%5$s), što "
-"vrijedi i za godinu %6$d."
+"Dodano je u %1$s '%2$s' od %3$s , s %4$s (%5$s), primjenjivo za godinu %6$d."
 
 #: src/Handlers/CalendarHandler.php:3363 src/Handlers/CalendarHandler.php:3601
 msgid ""
@@ -1067,9 +1066,8 @@ msgid ""
 "usually celebrated on %6$s, is suppressed by the %7$s '%8$s' in the year "
 "%9$d."
 msgstr ""
-"Slavlje '%2$s' (%1$s), dodano u %3$s Rimskog misala od godine %4$d (%5$s), "
-"koje se obično slavi %6$s, u godini %9$d izostavlja se jer prednost ima "
-"'%8$s' (%7$s)."
+"%1$s '%2$s', uveden u %3$s Rimskog misala, od %4$s (%5$s) i obično se slavi "
+"%6$s, potiskuje se odredbom %7$s '%8$s' u godini %9$d."
 
 #. translators:
 #.  1. Grade or rank of the liturgical event
@@ -1278,8 +1276,8 @@ msgid ""
 "The optional memorial '%1$s' has been transferred from Dec. 12 to Aug. 12 "
 "since %4$s (%2$s), applicable to the year %3$d."
 msgstr ""
-"Neobvezatni spomendan '%1$s' od 2002. premješten je s 12. prosinca na 12. "
-"kolovoza (%2$s), što vrijedi i za godinu %3$d."
+"Izborna spomendan %1$s prebačen je s 12. prosinca na 12. kolovoza od %4$s "
+"(%2$s), primjenjuje se za godinu %3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year, 4: Day from which the transfer applies
 #: src/Handlers/CalendarHandler.php:4320
@@ -1289,9 +1287,9 @@ msgid ""
 "a Sunday or Solemnity were it on Dec. 12, has however been transferred to "
 "Aug. 12 since %4$s (%2$s), applicable to the year %3$d."
 msgstr ""
-"Neobvezatni spomendan '%1$s', kojemu bi ove godine prednost imala nedjelja "
-"ili svetkovina da pada 12. prosinca, od 2002. ipak je premješten na 12. "
-"kolovoza (%2$s), što vrijedi i za godinu %3$d."
+"Izborni spomendan %1$s, koji bi se ove godine ukinuo nedjeljom ili "
+"svetkovinom da je bio 12. prosinca, ipak je prebačen na 12. kolovoza od %4$s "
+"(%2$s), primjenjuje se za godinu %3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year, 4: Coinciding LiturgicalEvent grade, 5: Coinciding LiturgicalEvent name, 6: Day from which the transfer applies
 #: src/Handlers/CalendarHandler.php:4341
@@ -1301,9 +1299,9 @@ msgid ""
 "since %6$s (%2$s), applicable to the year %3$d. However, it is superseded by "
 "the %4$s '%5$s' in the year %3$d."
 msgstr ""
-"Neobvezatni spomendan '%1$s' od godine 2002. premješten je s 12. prosinca na "
-"12. kolovoza (%2$s), što vrijedi i za godinu %3$d. Međutim, u godini %3$d "
-"prednost ima '%5$s' (%4$s)."
+"Izborni spomendan %1$s prebačen je s 12. prosinca na 12. kolovoza od %6$s "
+"(%2$s), primjenjuje se za godinu %3$d. Međutim, potiskuje ga spomendan %4$s "
+"'%5$s' u godini %3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information
 #: src/Handlers/CalendarHandler.php:4381
