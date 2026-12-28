@@ -73,6 +73,28 @@ final class CalendarUsSacramentaryTest extends AbstractHandlerTestCase
         self::assertStringStartsWith('1990-07-04', self::dateOf($y1990, 'StElizabethPortugal', 1990));
     }
 
+    public function testStPaulOfTheCrossMovesToTwentiethOctoberFrom2012(): void
+    {
+        // Both Sacramentaries keep him on 19 October, where the US memorial of Sts Isaac Jogues and John de Brébeuf
+        // takes the day from the optional memorial: he is not moved to 20 October before 2012
+        $y2010 = $this->us(2010);
+        self::assertStringStartsWith('2010-10-19', self::dateOf($y2010, 'StsJeanBrebeuf', 2010));
+        self::assertFalse(self::has($y2010, 'StPaulCross', 2010));
+        self::assertStringStartsWith('2012-10-20', self::dateOf($this->us(2012), 'StPaulCross', 2012));
+    }
+
+    public function testStCamillusMovesToEighteenthJulyFrom2012(): void
+    {
+        self::assertStringStartsWith('1980-07-14', self::dateOf($this->us(1980), 'StCamillusDeLellis', 1980));
+        self::assertStringStartsWith('2012-07-18', self::dateOf($this->us(2012), 'StCamillusDeLellis', 2012));
+    }
+
+    public function testABostonCalendarOf1990HasTheUsProper(): void
+    {
+        $boston = $this->litcal('/calendar/diocese/boston_us/1990?year_type=CIVIL', ['diocese', 'boston_us', '1990'], ['Accept-Language' => 'en-US']);
+        self::assertStringStartsWith('1990-11-13', self::dateOf($boston, 'StFrancesXCabrini', 1990));
+    }
+
     /**
      * @return list<array<string,mixed>>
      */
