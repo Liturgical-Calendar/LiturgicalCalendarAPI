@@ -12876,53 +12876,23 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
-            "event_key": "OrdWeekday24Saturday",
-            "name": "Sabbato hebdomadæ vigesimæ quartæ per annum",
+            "event_key": "StAndrewKimTaegon",
+            "name": "Sanctorum Andreæ Kim Tae-gŏn, presbyteri, et Pauli Chŏng Ha-sang, et sociorum, martyrum",
             "color": [
-                "green"
+                "red"
             ],
             "color_lcl": [
-                "viridis"
+                "ruber"
             ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
-            "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
-            "date": "1997-09-20T00:00:00+00:00",
-            "year": 1997,
-            "month": 9,
-            "month_short": "Sept.",
-            "month_long": "September",
-            "day": 20,
-            "day_of_the_week_iso8601": 6,
-            "day_of_the_week_short": "Sabb.",
-            "day_of_the_week_long": "Sabbato",
-            "liturgical_year": "ANNUM I",
-            "psalter_week": 4,
-            "liturgical_season": "ORDINARY_TIME",
-            "liturgical_season_lcl": "Tempus per annum"
-        },
-        {
-            "event_key": "SatMemBVM15",
-            "name": "Memoria sanctæ Mariæ in sabbato",
-            "color": [
-                "white"
-            ],
-            "color_lcl": [
-                "albus"
-            ],
-            "grade": 2,
-            "grade_lcl": "memoria ad libitum",
-            "grade_abbr": "m",
+            "grade": 3,
+            "grade_lcl": "Memoria obligatoria",
+            "grade_abbr": "M",
             "grade_display": null,
             "common": [
-                "Blessed Virgin Mary"
+                "Proper"
             ],
-            "common_lcl": "De Communi beatæ Mariæ Virginis",
-            "type": "mobile",
+            "common_lcl": "Proprium",
+            "type": "fixed",
             "date": "1997-09-20T00:00:00+00:00",
             "year": 1997,
             "month": 9,
@@ -12932,7 +12902,7 @@
             "day_of_the_week_iso8601": 6,
             "day_of_the_week_short": "Sabb.",
             "day_of_the_week_long": "Sabbato",
-            "psalter_week": 4,
+            "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempus per annum"
         },
@@ -13805,7 +13775,7 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
-            "event_key": "SatMemBVM16",
+            "event_key": "SatMemBVM15",
             "name": "Memoria sanctæ Mariæ in sabbato",
             "color": [
                 "white"
@@ -14492,7 +14462,7 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
-            "event_key": "SatMemBVM17",
+            "event_key": "SatMemBVM16",
             "name": "Memoria sanctæ Mariæ in sabbato",
             "color": [
                 "white"
@@ -15053,7 +15023,7 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
-            "event_key": "SatMemBVM18",
+            "event_key": "SatMemBVM17",
             "name": "Memoria sanctæ Mariæ in sabbato",
             "color": [
                 "white"
@@ -15368,7 +15338,7 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
-            "event_key": "SatMemBVM19",
+            "event_key": "SatMemBVM18",
             "name": "Memoria sanctæ Mariæ in sabbato",
             "color": [
                 "white"
@@ -15746,21 +15716,23 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
-            "event_key": "OrdWeekday34Monday",
-            "name": "Feria II hebdomadæ trigesimæ quartæ per annum",
+            "event_key": "StAndrewDungLac",
+            "name": "Sanctorum Andreæ Dũng-Lạc, presbyteri, et sociorum, martyrum",
             "color": [
-                "green"
+                "red"
             ],
             "color_lcl": [
-                "viridis"
+                "ruber"
             ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
+            "grade": 3,
+            "grade_lcl": "Memoria obligatoria",
+            "grade_abbr": "M",
             "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
+            "common": [
+                "Proper"
+            ],
+            "common_lcl": "Proprium",
+            "type": "fixed",
             "date": "1997-11-24T00:00:00+00:00",
             "year": 1997,
             "month": 11,
@@ -15770,8 +15742,7 @@
             "day_of_the_week_iso8601": 1,
             "day_of_the_week_short": "Fer. II",
             "day_of_the_week_long": "Feria II",
-            "liturgical_year": "ANNUM I",
-            "psalter_week": 2,
+            "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempus per annum"
         },
@@ -15926,7 +15897,7 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
-            "event_key": "SatMemBVM20",
+            "event_key": "SatMemBVM19",
             "name": "Memoria sanctæ Mariæ in sabbato",
             "color": [
                 "white"
@@ -17107,6 +17078,18 @@
                 "date": "1997-11-22T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "StAndrewKimTaegon",
+                "date": "1997-09-20T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
+            },
+            {
+                "event_key": "StAndrewDungLac",
+                "date": "1997-11-24T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "memorials_keys": [
@@ -17168,7 +17151,9 @@
             "StJosaphat",
             "StElizabethHungary",
             "PresentationMary",
-            "StCecilia"
+            "StCecilia",
+            "StAndrewKimTaegon",
+            "StAndrewDungLac"
         ],
         "suppressed_events": [
             {

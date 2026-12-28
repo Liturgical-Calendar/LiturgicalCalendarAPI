@@ -11,6 +11,18 @@
         "gospel_acclamation": "",
         "gospel": ""
     },
+    "StAndrewDungLac": {
+        "first_reading": "Sapienza 3, 1-9",
+        "responsorial_psalm": "Salmo 125 (126)",
+        "gospel_acclamation": "1 Pietro 4, 14",
+        "gospel": "Matteo 10, 17-22"
+    },
+    "StAndrewKimTaegon": {
+        "first_reading": "Sapienza 3, 1-9",
+        "responsorial_psalm": "Salmo 125 (126)",
+        "gospel_acclamation": "1 Pietro 4, 14",
+        "gospel": "Luca 9, 23-26"
+    },
     "StFaustinaKowalska": {
         "first_reading": "",
         "responsorial_psalm": "",
@@ -64,5 +76,11 @@
         "responsorial_psalm": "",
         "gospel_acclamation": "",
         "gospel": ""
+    },
+    "StsLawrenceRuiz": {
+        "first_reading": "2 Maccabei 7, 1-2.9-14",
+        "responsorial_psalm": "Salmo 33 (34)",
+        "gospel_acclamation": "",
+        "gospel": "Giovanni 15, 18-21"
     }
 }

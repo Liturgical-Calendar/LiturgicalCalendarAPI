@@ -379,6 +379,10 @@
                 "since_year": {
                     "type": "integer"
                 },
+                "until_year": {
+                    "type": "integer",
+                    "description": "The first year the decree no longer adds the celebration (exclusive), because a later book carries it: the 2002 Missal for the memorials inserted in the 1980s."
+                },
                 "url": {
                     "$ref": "#/definitions/DecreeURL"
                 },
@@ -492,7 +496,7 @@
         },
         "DecreeURL": {
             "type": "string",
-            "pattern": "^https?:\\\/\\\/(www|press)\\.vatican\\.va\\\/((roman_curia\\\/congregations\\\/ccdds\\\/documents\\\/[-_%a-z0-9]+)|(content\\\/salastampa\\\/it\\\/bollettino\\\/pubblico\\\/[0-9\\\/]+)|(content\\\/[-_%\\\/a-z0-9]+))\\.(html|pdf)(#[%a-zD]+)?$",
+            "pattern": "^https?:\\\/\\\/(((www|press)\\.vatican\\.va\\\/((roman_curia\\\/congregations\\\/ccdds\\\/documents\\\/[-_%a-z0-9]+)|(content\\\/salastampa\\\/it\\\/bollettino\\\/pubblico\\\/[0-9\\\/]+)|(content\\\/[-_%\\\/a-z0-9]+))\\.(html|pdf)(#[%a-zD]+)?)|(www\\.cultodivino\\.va\\\/content\\\/dam\\\/cultodivino\\\/rivista-notitiae\\\/[-_%()\\\/A-Za-z0-9]+\\.pdf))$",
             "title": "DecreeURL"
         },
         "DecreeURLS": {
@@ -502,7 +506,7 @@
             "patternProperties": {
                 "^(de|en|es|fr|it|la|pl|pt)$": {
                     "type": "string",
-                    "pattern": "^https?:\\\/\\\/(www|press)\\.vatican\\.va\\\/((roman_curia\\\/congregations\\\/ccdds\\\/documents\\\/[-_%a-z0-9]+)|(content\\\/salastampa\\\/it\\\/bollettino\\\/pubblico\\\/[0-9\\\/]+)|(content\\\/[-_%\\\/a-z0-9]+))\\.(html|pdf)(#[%a-zD]+)?$"
+                    "pattern": "^https?:\\\/\\\/(((www|press)\\.vatican\\.va\\\/((roman_curia\\\/congregations\\\/ccdds\\\/documents\\\/[-_%a-z0-9]+)|(content\\\/salastampa\\\/it\\\/bollettino\\\/pubblico\\\/[0-9\\\/]+)|(content\\\/[-_%\\\/a-z0-9]+))\\.(html|pdf)(#[%a-zD]+)?)|(www\\.cultodivino\\.va\\\/content\\\/dam\\\/cultodivino\\\/rivista-notitiae\\\/[-_%()\\\/A-Za-z0-9]+\\.pdf))$"
                 }
             },
             "description": "explicit per-language decree URLs, overriding what url + url_lang_map would produce for the languages named here. Sparse: a language absent from this map still derives its URL from the url template. Required when a language's document does not fit the template at all \u2014 e.g. a Latin text published as an annex to the Italian page, differing in both path segment and filename.",

@@ -593,5 +593,71 @@
                 "la": "https://www.vatican.va/content/romancuria/it/dicasteri/dicastero-culto-divino-e-disciplina-sacramenti/documenti/20251109-decreto-iscrizione-newman-la.html"
             }
         }
+    },
+    {
+        "decree_id": "StAndrewKimTaegon_Create",
+        "decree_date": "1985-03-12",
+        "decree_protocol": "Prot. N. 570/85",
+        "description": "At the request of the Bishops' Conference of Korea, Pope John Paul II decreed that the celebration of Saints Andrew Kim Taegon, priest, Paul Chong Hasang and companions, martyrs, canonized on 6 May 1984, should be inserted into the General Roman Calendar on 20 September, to be observed every year with the rank of Obligatory Memorial.",
+        "liturgical_event": {
+            "event_key": "StAndrewKimTaegon",
+            "grade": 3,
+            "month": 9,
+            "day": 20,
+            "common": [ "Proper" ],
+            "calendar": "GENERAL ROMAN",
+            "color": [ "red" ],
+            "type": "fixed"
+        },
+        "metadata": {
+            "action": "createNew",
+            "since_year": 1985,
+            "until_year": 2002,
+            "url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-21-(1985)/Notitiae-225-1985.pdf"
+        }
+    },
+    {
+        "decree_id": "StsLawrenceRuiz_Create",
+        "decree_date": "1988-03-22",
+        "decree_protocol": "Prot. N. 1215/87",
+        "description": "At the request of the Bishops' Conference of the Philippines, Pope John Paul II decreed that the celebration of Saints Lawrence Ruiz and companions, martyrs, should be inserted into the General Roman Calendar on 28 September, to be observed every year with the rank of Optional Memorial.",
+        "liturgical_event": {
+            "event_key": "StsLawrenceRuiz",
+            "grade": 2,
+            "month": 9,
+            "day": 28,
+            "common": [ "Martyrs:For Several Martyrs" ],
+            "calendar": "GENERAL ROMAN",
+            "color": [ "red" ],
+            "type": "fixed"
+        },
+        "metadata": {
+            "action": "createNew",
+            "since_year": 1988,
+            "until_year": 2002,
+            "url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-24-(1988)/Notitiae-261-1988.pdf"
+        }
+    },
+    {
+        "decree_id": "StAndrewDungLac_Create",
+        "decree_date": "1989-06-01",
+        "decree_protocol": "Prot. N. CD 154/89",
+        "description": "At the request of the Bishops' Conference of Vietnam, Pope John Paul II decreed that the celebration of Saints Andrew Dung-Lac, priest, and companions, martyrs, canonized on 19 June 1988, should be inserted into the General Roman Calendar on 24 November, to be observed every year with the rank of Obligatory Memorial.",
+        "liturgical_event": {
+            "event_key": "StAndrewDungLac",
+            "grade": 3,
+            "month": 11,
+            "day": 24,
+            "common": [ "Proper" ],
+            "calendar": "GENERAL ROMAN",
+            "color": [ "red" ],
+            "type": "fixed"
+        },
+        "metadata": {
+            "action": "createNew",
+            "since_year": 1989,
+            "until_year": 2002,
+            "url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-25-(1989)/Notitiae-275-1989.pdf"
+        }
     }
 ]

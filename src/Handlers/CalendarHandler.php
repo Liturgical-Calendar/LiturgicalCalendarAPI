@@ -70,6 +70,7 @@ use LiturgicalCalendar\Api\Models\Calendar\Temporale\TemporaleContext;
 use LiturgicalCalendar\Api\Models\Decrees\DecreeItem;
 use LiturgicalCalendar\Api\Models\Decrees\DecreeItemCollection;
 use LiturgicalCalendar\Api\Models\Decrees\DecreeItemCreateNewFixed;
+use LiturgicalCalendar\Api\Models\Decrees\DecreeItemCreateNewMetadata;
 use LiturgicalCalendar\Api\Models\Decrees\DecreeItemCreateNewMobile;
 use LiturgicalCalendar\Api\Models\Decrees\DecreeItemMakeDoctor;
 use LiturgicalCalendar\Api\Models\Decrees\DecreeItemMakeDoctorMetadata;
@@ -3815,8 +3816,10 @@ final class CalendarHandler extends AbstractHandler
         $date            = DateTime::fromFormat("{$liturgicalEvent->day}-{$liturgicalEvent->month}-{$this->CalendarParams->Year}");
         $liturgicalEvent->setDate($date);
 
-        if ($liturgicalEvent->grade === LitGrade::MEMORIAL_OPT) {
-            if (!$this->Cal->hasRankAtLeast($date, LitGrade::MEMORIAL)) {
+        // An obligatory memorial as well as an optional one: the memorials inserted in the 1980s, before the 2002
+        // Missal printed them (#1306). Neither takes a day that has a Sunday or a Memorial or higher.
+        if ($liturgicalEvent->grade === LitGrade::MEMORIAL_OPT || $liturgicalEvent->grade === LitGrade::MEMORIAL) {
+            if (self::dateIsNotSunday($date) && !$this->Cal->hasRankAtLeast($date, LitGrade::MEMORIAL)) {
                 $litEvent = LiturgicalEvent::fromObject($liturgicalEvent);
                 $this->setDecreeReadings($liturgicalEvent->event_key, $litEvent);
                 $this->Cal->addLiturgicalEvent($liturgicalEvent->event_key, $litEvent);
@@ -3838,6 +3841,10 @@ final class CalendarHandler extends AbstractHandler
                     $this->CalendarParams->Year
                 ));
                 $this->reduceMemorialsInAdventLentToCommemoration($liturgicalEvent);
+                if ($liturgicalEvent->grade === LitGrade::MEMORIAL && $litEvent->grade === LitGrade::MEMORIAL) {
+                    $this->removeWeekdaysEpiphanyOverridenByMemorials($liturgicalEvent->event_key);
+                    $this->removeWeekdaysAdventOverridenByMemorials($liturgicalEvent->event_key);
+                }
             } else {
                 $this->handleCoincidenceDecree($decreeItem);
             }
@@ -4042,6 +4049,10 @@ final class CalendarHandler extends AbstractHandler
             throw new ServiceUnavailableException('We seem to be missing data for Decrees that handle liturgical events of grade ' . $grade->value);
         }
         foreach ($decreeItems as $decreeItem) {
+            // A decree that creates a celebration may stop adding it once a later book carries it (#1306)
+            if ($decreeItem->metadata instanceof DecreeItemCreateNewMetadata && false === $decreeItem->metadata->appliesTo($this->CalendarParams->Year)) {
+                continue;
+            }
             if ($this->CalendarParams->Year >= $decreeItem->metadata->since_year) {
                 switch ($decreeItem->metadata->action) {
                     case CalEventAction::CreateNew:
@@ -6023,6 +6034,10 @@ final class CalendarHandler extends AbstractHandler
         $this->loadPropriumDeSanctisData($missal);
 
         foreach ($this->missalsMap[$missal] as $propriumDeSanctisEvent) {
+            // A row a reprint of the Missal added, from the year its celebration was inserted (#1306)
+            if (false === $propriumDeSanctisEvent->appliesTo($this->CalendarParams->Year)) {
+                continue;
+            }
             $keys        = array_keys(get_object_vars($propriumDeSanctisEvent));
             $missingKeys = array_diff($requiredProps, $keys);
             if (count($missingKeys) > 0) {
