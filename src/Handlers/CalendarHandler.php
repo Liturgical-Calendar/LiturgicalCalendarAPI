@@ -2159,8 +2159,8 @@ final class CalendarHandler extends AbstractHandler
     /**
      * Chooses the edition's name again by the date each sanctorale celebration settled on (#1309): a celebration
      * transferred across an edition's switch or across a name's cut-off takes the name in force on its new date.
-     * A name a decree or a calendar layer has set since is left alone. Called before the vigils are made, since they
-     * take their celebration's name.
+     * A name a decree or a calendar layer has set since is left alone, even one that restores the text the edition gave.
+     * Called before the vigils are made, since they take their celebration's name.
      */
     private function settleMissalEditionNames(): void
     {
@@ -2171,7 +2171,9 @@ final class CalendarHandler extends AbstractHandler
         }
         foreach ($this->Cal->getLiturgicalEventsCollection() as $event) {
             $names = $given[$event->event_key] ?? null;
-            if ($names === null || $event->name !== $names['given']) {
+            // left alone: a name a decree or a layer has set, even back to the edition's earlier wording, and one
+            // written outside setProperty(), such as a diocese's prefix
+            if ($names === null || $this->Cal->nameWasSet($event->event_key) || $event->name !== $names['given']) {
                 continue;
             }
             $date = new \DateTimeImmutable($event->date->format('Y-m-d'), new \DateTimeZone('UTC'));
