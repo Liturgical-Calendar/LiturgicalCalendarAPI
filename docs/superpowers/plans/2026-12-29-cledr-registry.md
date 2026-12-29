@@ -193,12 +193,15 @@ A linter checks the registry against the rules of the spec; a report lists every
   beata beati beatae s b ss bb`, cut at the first comma, words joined by `-`); in `scripts/mint_sanctorale.py`,
   `match(key_info: dict, crmedr: Crmedr) -> Match` with `Match = namedtuple("Match", "tier eulogy_ids slug")`,
   `tier` one of `same-day`, `other-day`, `none`; and `add_sanctorale(registry, inventory, crmedr, cecdr) -> int`.
-- `data/sanctorale_curated.json` is `{key: {"id"?, "kind"?, "owner"?, "martyrology"?, "note"?}}` and always beats
+- `data/sanctorale_curated.json` is `{key: {"id"?, "kind"?, "owner"?, "martyrology"?, "status"?, "note"?}}` and always beats
   the matcher. Seed it with the generic celebrations (spec rule 6): the API's cathedral-dedication, own-church
   dedication and unknown-date dedication keys (find them by their `la` names, *Dedicatio ecclesiae cathedralis* etc.),
   `kind: generic`, IDs `dedicatio-ecclesiae-cathedralis`, `dedicatio-ecclesiae-propriae`,
   `dedicatio-ecclesiae-cuius-dies-ignoratur`; and the Baptist pair, `nativitas-ioannis-baptistae` and
-  `passio-ioannis-baptistae`, each with both eulogies `mr:0624-ioannes-baptista` and `mr:0829-ioannes-baptista`.
+  `passio-ioannis-baptistae`, each with both eulogies `mr:0624-ioannes-baptista` and `mr:0829-ioannes-baptista`; and the
+  saints of proper calendars beatified or canonized after 2004 with no eulogy (spec rule 7), each `kind: sanctorale`,
+  `owner: null`, `status: provisional`, starting with `BlStefanWyszynski` (Poland) and the others the spec names that the
+  inventory holds (Paul VI, Benedict Daswa, Miroslav Bulešić, Clara Fey); the report's provisional list shows them.
 
 - [ ] **Step 1: Write the failing tests:** `fold('Beatæ Mariæ')=='beatae mariae'`;
   `propose_slug('Sancti Stanislai, episcopi et martyris') == 'stanislai'` (a placeholder the review corrects; the test
@@ -208,7 +211,9 @@ A linter checks the registry against the rules of the spec; a report lists every
   (a `nation:PL` createNew with no eulogy → entry `kind: particular`, `owner: "pl"`, id `pl:<propose_slug>`,
   `match: minted`, `status: draft`); `test_no_match_in_diocese_uses_cecdr_owner` (fixture diocese `boston_us` whose
   CECDR entry is `circ:us-boston` → owner `us-boston`); `test_key_in_two_missals_makes_one_entry`;
-  `test_curated_beats_matcher`; `test_rerun_leaves_edited_entry_unchanged` (edit an added entry's `cathopedia`, rerun,
+  `test_curated_beats_matcher`; `test_curated_status_makes_wyszynski_provisional` (fixture `nation:PL` createNew
+  `BlStefanWyszynski`, no eulogy, curated `status: provisional` → `status: provisional`, `owner: null`, `kind:
+  sanctorale`, not `pl:`); `test_rerun_leaves_edited_entry_unchanged` (edit an added entry's `cathopedia`, rerun,
   entry identical); `test_report_lists_heuristic_and_ambiguous` (report contains every `other-day` and `minted` entry
   and every entry whose slug is in `data/crmedr_ambiguous_slugs.json`).
 - [ ] **Step 2: Run** `python3 -m unittest tests.test_slugs tests.test_mint_sanctorale -v`. Expected: FAIL.
@@ -239,19 +244,22 @@ A linter checks the registry against the rules of the spec; a report lists every
 
 - Consumes: Tasks 2 and 4.
 - Produces: `check(registry, fetch) -> list[Finding]` (QIDs that do not exist, redirect, or are not an instance of Q514) and
-  `suggest(registry, crmedr, fetch) -> dict` (for each entry without a QID, the celebration items among the results of
-  a search by its Italian LitCal name, else its crmedr Italian subject name, an item whose P59 is one of the entry's
+  `suggest(registry, inventory, crmedr, fetch) -> dict` (for each entry without a QID, the celebration items among the
+  results of a search by the inventory's `names["it"]` of the entry's first `litcal_keys` key that has one, else its
+  crmedr Italian subject name, an item whose P59 is one of the entry's
   `litcal_keys` first: `{id: [{"qid", "label", "description"}]}`). Entries with no candidate are where a celebration
   item is to be created. `fetch(params: dict)
   -> dict` is injected; the real one calls the API with the user agent and the cache of Global Constraints.
-- CLI: `python3 scripts/cathopedia.py check|suggest <crmedr_root>`; `suggest` writes `data/cathopedia_review.json` and
+- CLI: `python3 scripts/cathopedia.py check|suggest <crmedr_root>` (it reads `data/litcal_keys.json` for the inventory); `suggest` writes `data/cathopedia_review.json` and
   never the registry. The Task Force copies accepted QIDs into entries.
 
 - [ ] **Step 1: Write the failing tests** with a fake `fetch` over the fixtures: `test_celebration_qid_passes` (Q1007);
   `test_person_qid_is_an_error` (Q970, instance of Q32); `test_missing_qid_is_an_error`;
   `test_redirected_qid_is_reported_with_target`; `test_suggest_keeps_only_celebration_items` (entry `gregorius-magnus`
   → `Q1007`, not `Q970`); `test_suggest_puts_a_matching_litcal_key_first` (P59 `StGregoryGreat`);
-  `test_suggest_skips_entries_with_a_qid`.
+  `test_suggest_skips_entries_with_a_qid`; `test_suggest_uses_the_inventory_name_without_a_eulogy` (entry
+  `pl:maria-regina-poloniae`, no `martyrology`, inventory `it` name "Beata Vergine Maria Regina della Polonia" → the
+  search is made with that name).
 - [ ] **Step 2: Run** `python3 -m unittest tests.test_cathopedia -v`. Expected: FAIL.
 - [ ] **Step 3: Implement**, batching `wbgetentities` 50 ids per call.
 - [ ] **Step 4: Run** the tests. Expected: PASS. Run `suggest` against the live API once; record how many entries got
