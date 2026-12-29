@@ -180,7 +180,7 @@ Once the registry is reviewed:
   - Reads, open to every client: the `holydays_of_obligation` parameter of `/calendar` (its keys, `StJoseph` among
     them, are the engine's hard-coded `HolyDaysOfObligation` list), and `GET /lectionary/{rite}/{section}/{event_key}`
     (`/lectionary/roman/sanctorale/StJoseph`).
-  - The editor's writes, whose paths or payloads name keys: `PATCH /missals/{missal_id}/{event_key}`,
+  - The editor's writes, whose paths or payloads name keys: `PUT`, `PATCH` and `DELETE /missals/{missal_id}/{event_key}`,
     `DELETE /temporale/{event_key}` and the `/temporale` payloads, and the calendar data, decrees and tests sent to
     `/data`, `/decrees` and `/tests`.
 - Weblate: the i18n files are renamed in the same commit, so their translations carry over rather than being
