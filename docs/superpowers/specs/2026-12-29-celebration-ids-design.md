@@ -127,8 +127,16 @@ Measured on 29 December 2026, by a heuristic match (day and name) that the regis
 
 The same ID can appear twice in one response: in a liturgical year that holds the same celebration at its beginning
 and its end, and in a group of dioceses, where two members each keep their cathedral's dedication. The engine labels
-each occurrence from the calendar it belongs to. This replaces today's composite `{diocese_id}_{event_key}` keys in
-group responses: an event carries the bare ID and a field naming its diocese.
+each occurrence from the calendar it belongs to.
+
+Today a group response gives a member's celebration the composite key `{diocese_id}_{event_key}`. That key does two
+jobs: it keeps entries apart in `LiturgicalEventCollection`, which stores events by key alone, and it is the only
+structured way a client can tell which diocese keeps an event (`beside_group_member`, which keeps the celebration out of
+precedence, is not in the output). In v6 the two jobs separate:
+
+- The engine keeps a distinct key per diocese internally, so members keeping the same celebration do not overwrite
+  each other.
+- The output gives the bare ID, plus a field naming the diocese by its `diocese_id`.
 
 ## The CLEDR registry
 
@@ -162,7 +170,8 @@ Once the registry is reviewed:
 - One script, driven by the registry's `litcal_keys`, rewrites every key in the source data (missals, calendars,
   decrees, lectionaries, every i18n file, `name_key` references), the engine's hard-coded keys, the schemas (the
   `EventKey` pattern, `openapi.json`), the tests and the golden masters.
-- Group responses lose the composite `{diocese}_{key}` (see above). The `_vigil` suffix and the `_<n>` suffix for a
+- Group responses output the bare ID plus the member's `diocese_id`, and keep the per-diocese key internal (see
+  above). The `_vigil` suffix and the `_<n>` suffix for a
   second celebration of one kind get a form that fits the new syntax.
 - The API publishes the old→new mapping with the release, and the release notes point clients to it.
 - Weblate: the i18n files are renamed in the same commit, so their translations carry over rather than being
@@ -186,5 +195,5 @@ Once the registry is reviewed:
 
 - The registry file's name, layout and validation, and the tooling that checks a crmedr slug or a Cathopedia QID.
 - The suffixes for vigils and for a second celebration of one kind.
-- The name and place of the published mapping, and of the field that names a diocese in a group response.
+- The name and place of the published mapping, and the name of the field that gives a member's `diocese_id`.
 - The order of the API swap's commits.
