@@ -9,6 +9,11 @@
   Kateri Tekakwitha and Durocher) now appears in US calendars from 1974, where it was missing before 2011. A sanctorale
   row may give an `until_year` (exclusive). The US moves of St Paul of the Cross to 20 October and of St Camillus to
   18 July apply from 2012, not 1970: both Sacramentaries keep them on 19 October and 14 July.
+* add the national calendars of Botswana (`BW`, `en_BW`) and Eswatini (`SZ`, `en_SZ`) (#1271). They share the proper calendar of the
+  Southern African Catholic Bishops' Conference with South Africa (`ZA`) through a new wider region, `southern-africa`, which now holds
+  it, and keep the Ascension on Thursday, as a holy day of obligation (SACBC Ordo 2026-2027, pp. 280-284). A locale glibc does not
+  install, such as `en_SZ`, falls back to its language's likely region (`en_US`) for the system locale, and is still reported as asked.
+  A wider region's rows may now also be `setProperty` grade and `moveEvent` rows, and its `createNew` and `makePatron` rows need no `url`
 * each Roman Missal edition applies from the day its decree puts it in force, not from 1 January of its year (#1325), and
   each of its celebrations applies when its own date is in force: the Latin 2002 edition from 22 June 2000 (Corpus Christi),
   the 2008 reprint from 1 November 2008, the US 2011 edition from 27 November 2011, the Italian 1983 edition from
@@ -53,6 +58,15 @@
   2002 edition being in force from 22 June 2000 (#1325); Italy's 1983 Missal no longer adds them from 1983. A decree that creates a celebration may give an `until_year`
   (which `/decrees` returns, and a write rejects with 400 unless it is later than `since_year`), a row of a national
   Missal a `since_year`, and a decree may now add an obligatory memorial on a fixed day
+* the obligatory memorials of a wider region, a nation or a diocese that coincide are reduced to optional memorials once,
+  after all its rows, whatever their order (#1304). A memorial a row creates on the day of another is no longer reduced
+  at once, so a later row that moves it away or lowers the other leaves it obligatory; its message gives the grade of the
+  row ("Memorial"), and the message about the two reduced follows the layer's other messages, as in Croatia's calendar for
+  Bl. Aloysius Stepinac and Poland's for St Hedwig the Queen and St Florian. An optional memorial created on a day, or a
+  celebration moved to a day, whose memorials are reduced in this way, or lowered by a later row or layer, is added there
+  instead of refused, on the day it asked for, unless a later row acts on the same celebration; an obligatory memorial
+  moved there is reduced with them. A refused row is no longer applied again after a later row on the same celebration,
+  and a row moving a celebration to the day it already has leaves it there
 * **breaking:** `/events/ambrosian/diocese/{diocese_id}` lists the diocese's own celebrations under their bare keys and with their printed
   names, as `/calendar/ambrosian/diocese/{diocese_id}` gives them (#1313): `SanDanieleComboni`, "S. Daniele Comboni, vescovo", no longer
   `milano_it_SanDanieleComboni`, "[ Arcidiocesi di Milano ] S. Daniele Comboni, vescovo". Roman dioceses are unchanged

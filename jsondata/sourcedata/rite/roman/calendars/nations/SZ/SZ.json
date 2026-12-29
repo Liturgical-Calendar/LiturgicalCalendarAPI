@@ -1,0 +1,45 @@
+{
+    "litcal": [],
+    "settings": {
+        "epiphany": "SUNDAY_JAN2_JAN8",
+        "ascension": "THURSDAY",
+        "corpus_christi": "SUNDAY",
+        "assumption": "SUNDAY_AFTER",
+        "all_saints": "SUNDAY_AFTER",
+        "eternal_high_priest": false,
+        "holydays_of_obligation": {
+            "Christmas": true,
+            "Epiphany": false,
+            "Ascension": true,
+            "CorpusChristi": false,
+            "MaryMotherOfGod": false,
+            "ImmaculateConception": false,
+            "Assumption": false,
+            "StJoseph": false,
+            "StsPeterPaulAp": false,
+            "AllSaints": false
+        }
+    },
+    "settings_history": [
+        {
+            "until_year": 2016,
+            "assumption": "FIXED_DATE",
+            "holydays_of_obligation": {
+                "Assumption": true
+            }
+        },
+        {
+            "until_year": 2007,
+            "holydays_of_obligation": {
+                "MaryMotherOfGod": true,
+                "Assumption": false
+            }
+        }
+    ],
+    "metadata": {
+        "nation": "SZ",
+        "locales": [ "en_SZ" ],
+        "wider_regions": [ "southern-africa" ],
+        "missals": []
+    }
+}

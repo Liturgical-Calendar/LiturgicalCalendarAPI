@@ -345,8 +345,16 @@ class RowDecreeSchemaTest extends TestCase
         self::validate(LitSchema::NATIONAL, $event, $base, ['makes_room_for' => 'St. André Bessette']);
     }
 
-    public function testAWiderRegionRowStillNeedsItsUrl(): void
+    /** A wider region row needs no url (#1271), but a url_lang_map maps the languages of one. */
+    public function testAWiderRegionRowNeedsNoUrlButItsLanguageMapDoes(): void
     {
+        self::validate(
+            LitSchema::WIDERREGION,
+            ['event_key' => 'StJoseph', 'grade' => 6],
+            ['action' => 'makePatron', 'since_year' => 2000],
+            ['decree' => self::DECREE]
+        );
+
         $this->expectException(InvalidValue::class);
         self::validate(
             LitSchema::WIDERREGION,

@@ -408,7 +408,9 @@ text instead — which is how a stale `locales` declaration surfaces.
     `language_Script` (`en`, `zh_Hans`); the allowed keys are `en` plus the languages of the region's declared
     locales. `GET /calendars` resolves `label` from `Accept-Language` and also returns the deprecated `name` (equal
     to `id`). The legacy capitalised names (`Europe`, `Middle East`) are accepted on input only (paths, payloads) and
-    mapped to ids.
+    mapped to ids. A region may also hold the proper calendar of a bishops' conference that spans several nations
+    (`southern-africa`, for Botswana, Eswatini and South Africa, #1271): besides `createNew` and `makePatron`, its rows
+    may be `setProperty` grade and `moveEvent`, with a national row's requirements, and `url` is optional.
 - `lectionary/`: Lectionary readings by cycle (ten sections, each an i18n folder of per-locale files;
   further lectionary folders live under `decrees/`, each missal, and each nation, wider region and diocese)
 - `decrees/`: Dicastery decree metadata

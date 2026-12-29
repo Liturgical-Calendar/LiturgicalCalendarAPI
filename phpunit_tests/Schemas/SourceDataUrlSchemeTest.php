@@ -80,6 +80,7 @@ final class SourceDataUrlSchemeTest extends TestCase
             'NationalCalendar makePatron url'                 => [LitSchema::NATIONAL, '/definitions/LitCalMakePatron/properties/metadata/properties/url'],
             'WiderRegionCalendar createNew metadata url'      => [LitSchema::WIDERREGION, '/definitions/MetadataCreateNew/properties/url'],
             'WiderRegionCalendar makePatron metadata url'     => [LitSchema::WIDERREGION, '/definitions/MetadataMakePatron/properties/url'],
+            'WiderRegionCalendar setProperty/grade url'       => [LitSchema::WIDERREGION, '/definitions/LitCalSetPropertyGrade/properties/metadata/properties/url'],
         ];
     }
 

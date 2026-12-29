@@ -34,6 +34,12 @@
                 },
                 {
                     "$ref": "#/definitions/LitCalMakePatron"
+                },
+                {
+                    "$ref": "#/definitions/LitCalSetPropertyGrade"
+                },
+                {
+                    "$ref": "#/definitions/LitCalMoveLiturgicalEvent"
                 }
             ]
         },
@@ -70,6 +76,158 @@
                 "metadata"
             ],
             "title": "LitCalMakePatron"
+        },
+        "LitCalSetPropertyGrade": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "liturgical_event": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "event_key": {
+                            "$ref": "./CommonDef.json#/definitions/EventKey"
+                        },
+                        "grade": {
+                            "$ref": "./CommonDef.json#/definitions/LitGrade"
+                        },
+                        "name": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "event_key",
+                        "grade"
+                    ]
+                },
+                "metadata": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "since_year": {
+                            "type": "integer"
+                        },
+                        "until_year": {
+                            "type": "integer"
+                        },
+                        "action": {
+                            "type": "string",
+                            "const": "setProperty"
+                        },
+                        "property": {
+                            "type": "string",
+                            "const": "grade"
+                        },
+                        "url": {
+                            "type": "string",
+                            "format": "uri",
+                            "pattern": "^https://",
+                            "description": "Must be an absolute https:// URL. Other URI schemes (javascript:, data:, ...) are rejected, since this value is interpolated into an href attribute in the calendar messages output. A %s sprintf placeholder may appear later in the URL."
+                        },
+                        "decree": {
+                            "$ref": "./CommonDef.json#/definitions/RowDecree"
+                        },
+                        "reason": {
+                            "type": "string",
+                            "minLength": 1,
+                            "description": "A one-sentence statement, in English, of why the row exists, for example why a grade changes or why an event is patron."
+                        }
+                    },
+                    "required": [
+                        "action",
+                        "since_year",
+                        "property",
+                        "reason"
+                    ]
+                }
+            },
+            "required": [
+                "liturgical_event",
+                "metadata"
+            ],
+            "title": "LitCalSetPropertyGrade"
+        },
+        "LitCalMoveLiturgicalEvent": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "liturgical_event": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "event_key": {
+                            "$ref": "./CommonDef.json#/definitions/EventKey"
+                        },
+                        "month": {
+                            "$ref": "./CommonDef.json#/definitions/Month"
+                        },
+                        "day": {
+                            "$ref": "./CommonDef.json#/definitions/Day"
+                        },
+                        "name": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "event_key",
+                        "month",
+                        "day"
+                    ]
+                },
+                "metadata": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "since_year": {
+                            "type": "integer"
+                        },
+                        "until_year": {
+                            "type": "integer"
+                        },
+                        "action": {
+                            "type": "string",
+                            "const": "moveEvent"
+                        },
+                        "missal": {
+                            "$ref": "./CommonDef.json#/definitions/MissalID"
+                        },
+                        "reason": {
+                            "type": "string",
+                            "minLength": 1,
+                            "description": "The name of the celebration the move makes room for, as its source prints it: the transfer message quotes it (\"to make room for '…'\")."
+                        },
+                        "makes_room_for": {
+                            "$ref": "./CommonDef.json#/definitions/EventKey",
+                            "description": "The event key of the celebration the move makes room for, which the messages about the move name in their event_keys after the celebration moved. Left out when the move makes room for no single celebration."
+                        },
+                        "decree": {
+                            "$ref": "./CommonDef.json#/definitions/RowDecree"
+                        }
+                    },
+                    "required": [
+                        "action",
+                        "since_year",
+                        "reason"
+                    ],
+                    "anyOf": [
+                        {
+                            "required": [
+                                "missal"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "decree"
+                            ]
+                        }
+                    ]
+                }
+            },
+            "required": [
+                "liturgical_event",
+                "metadata"
+            ],
+            "title": "LitCalMoveLiturgicalEvent"
         },
         "LiturgicalEventCreateNew": {
             "type": "object",
@@ -202,10 +360,13 @@
             },
             "required": [
                 "action",
-                "since_year",
-                "url",
-                "url_lang_map"
+                "since_year"
             ],
+            "dependencies": {
+                "url_lang_map": [
+                    "url"
+                ]
+            },
             "title": "MetadataCreateNew"
         },
         "MetadataMakePatron": {
@@ -247,10 +408,13 @@
             "required": [
                 "action",
                 "since_year",
-                "url",
-                "url_lang_map",
                 "reason"
             ],
+            "dependencies": {
+                "url_lang_map": [
+                    "url"
+                ]
+            },
             "title": "MetadataMakePatron"
         },
         "UrlLangMap": {
