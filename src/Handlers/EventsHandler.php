@@ -721,20 +721,45 @@ final class EventsHandler extends AbstractHandler
             /** @var array<string,string> $NationalCalendarI18nData */
             $NationalCalendarI18nData = Utilities::jsonFileToArray($NationalCalendarI18nFile);
 
+            /** @var array<string,true> $fromThisCalendar Keys this calendar's own createNew rows put in the catalog */
+            $fromThisCalendar = [];
             foreach (self::$NationalData->litcal as $litCalItem) {
                 $key = $litCalItem->liturgical_event->event_key;
+                // A createNew or setProperty row that ends (a decree row before an edition prints the celebration, a
+                // name before a canonization) is history: it gives the catalog a celebration it lacks, and a later row
+                // of this calendar overrides an earlier one, but it does not overwrite what an edition or a region
+                // gives (#1331)
+                if (
+                    null !== $litCalItem->metadata->until_year
+                    && false === isset($fromThisCalendar[$key])
+                    && null !== self::catalogEvent($key)
+                    && (
+                        $litCalItem->liturgical_event instanceof LitCalItemCreateNewFixed
+                        || $litCalItem->liturgical_event instanceof LitCalItemCreateNewMobile
+                        || $litCalItem->liturgical_event instanceof LitCalItemSetPropertyName
+                        || $litCalItem->liturgical_event instanceof LitCalItemSetPropertyGrade
+                    )
+                ) {
+                    continue;
+                }
+                if (
+                    $litCalItem->liturgical_event instanceof LitCalItemCreateNewFixed
+                    || $litCalItem->liturgical_event instanceof LitCalItemCreateNewMobile
+                ) {
+                    $fromThisCalendar[$key] = true;
+                }
                 if ($litCalItem->liturgical_event instanceof LitCalItemCreateNewFixed) {
-                    $litCalItem->setName($NationalCalendarI18nData[$key]);
+                    $litCalItem->setName($NationalCalendarI18nData[$litCalItem->liturgical_event->nameKey()]);
                     self::$liturgicalEvents->addEvent(LiturgicalEventFixed::fromObject($litCalItem->liturgical_event));
                 } elseif ($litCalItem->liturgical_event instanceof LitCalItemCreateNewMobile) {
-                    $litCalItem->setName($NationalCalendarI18nData[$key]);
+                    $litCalItem->setName($NationalCalendarI18nData[$litCalItem->liturgical_event->nameKey()]);
                     self::$liturgicalEvents->addEvent(LiturgicalEventMobile::fromObject($litCalItem->liturgical_event));
                 } elseif ($litCalItem->liturgical_event instanceof LitCalItemSetPropertyName) {
                     $existingLiturgicalEvent = self::catalogEvent($key);
                     if (null === $existingLiturgicalEvent) {
                         throw new \RuntimeException("Unknown event key '{$key}' when setting name from National calendar");
                     }
-                    $existingLiturgicalEvent->applyName($NationalCalendarI18nData[$key]);
+                    $existingLiturgicalEvent->applyName($NationalCalendarI18nData[$litCalItem->liturgical_event->nameKey()]);
                 } elseif ($litCalItem->liturgical_event instanceof LitCalItemSetPropertyGrade) {
                     $existingLiturgicalEvent = self::catalogEvent($key);
                     if (null === $existingLiturgicalEvent) {
