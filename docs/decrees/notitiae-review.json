@@ -913,5 +913,61 @@
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "from 2022"
+  },
+  "N2002-887-02-L": {
+    "act": "Summus Pontifex IOANNES PAULUS II eandem celebrationem in Calendarium Romanum inseri decrevit",
+    "calendar": "general",
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json",
+    "note": "from 2002 until the 2008 edition"
+  },
+  "N1971-2153-71": {
+    "act": "Civitates Foederatae Americae Septentrionalis, 28 dec. 1971 (Prot. n. 2153/71): confirmatur Calendarium",
+    "calendar": "national/US",
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
+    "note": "from 1972"
+  },
+  "N1982-CD-1208-82": {
+    "act": "Civitatum Foederatarum Americae Septemtrionalis dioeceses, 29 decembris 1982 (Prot. CD 1208/82): conceduntur",
+    "calendar": "national/US",
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
+    "note": "from 1983"
+  },
+  "N1988-1341-87": {
+    "act": "Civitatum Foederatarum Americae Septemtrionalis dioeceses, 8 ianuarii 1988 (Prot. 1341/87): conceditur ut",
+    "calendar": "national/US",
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
+    "note": "from 1988 until the Americas feast of 1999"
+  },
+  "N1989-1607-88": {
+    "act": "Civitates Foederatae Americae Septemtrionalis, 20 ianuarii 1989 (Prot. 1607/88): conceditur ut in",
+    "calendar": "national/US",
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
+    "note": "from 1989"
+  },
+  "N1989-1609-88": {
+    "act": "Stati Uniti d'America: 1 iulii, B. Iuniperi Serra, presbyteri, memoria ad libitum",
+    "calendar": "national/US",
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
+    "note": "from 1990"
+  },
+  "N1990-CD-885-90": {
+    "act": "Stati Uniti d'America: 20 octobris, Sancti Pauli a Cruce, presbyteri; 23 novembris,",
+    "calendar": "national/US",
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
+    "note": "from 1991"
+  },
+  "N2001-2741-99-L": {
+    "act": "Stati Uniti d'America: Conceditur ut memoria ad libitum Beati Damiani Iosephi de",
+    "calendar": "national/US",
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
+    "note": "from 2001"
   }
 }

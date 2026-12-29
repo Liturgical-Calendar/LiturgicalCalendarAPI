@@ -82,6 +82,33 @@ final class EventsHandlerTest extends AbstractHandlerTestCase
         self::assertSame('IT', $body['settings']['national_calendar']);
     }
 
+    /**
+     * The US calendar's rows that end before today (decree rows, and names before a canonization) are history: they
+     * must not give the catalog's celebrations their old names, nor overwrite what an edition or a region already gives
+     * (#1331).
+     */
+    public function testTheUsCatalogKeepsTheCurrentNames(): void
+    {
+        $response = ( new EventsHandler(['nation', 'US']) )
+            ->handle($this->requestFor('GET', '/events/nation/US', ['Accept-Language' => 'en-US']));
+
+        self::assertSame(200, $response->getStatusCode());
+        $body = $this->decodeJsonBody($response);
+        self::assertIsArray($body['litcal_events'] ?? null);
+        $names = [];
+        foreach ($body['litcal_events'] as $event) {
+            self::assertIsArray($event);
+            self::assertIsString($event['event_key']);
+            $names[$event['event_key']] = $event['name'] ?? null;
+        }
+        self::assertSame('Saint Elizabeth Ann Seton, Religious', $names['StElizabethSeton'] ?? null);
+        self::assertSame('Saint Katharine Drexel, Virgin', $names['StKatharineDrexel'] ?? null);
+        self::assertSame('Saint Damien de Veuster, Priest', $names['StDamienVeuster'] ?? null);
+        self::assertSame('Saint Juan Diego Cuauhtlatoatzin', $names['JuanDiego'] ?? null);
+        self::assertSame('[ USA ] Our Lady of Guadalupe', $names['OurLadyOfGuadalupe'] ?? null);
+        self::assertSame('[ USA ] Day of Prayer for the Legal Protection of Unborn Children', $names['PrayerUnborn'] ?? null);
+    }
+
     public function testBadResourceTypeIsUnprocessable(): void
     {
         $this->expectException(UnprocessableContentException::class);

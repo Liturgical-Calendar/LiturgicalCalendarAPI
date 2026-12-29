@@ -19,7 +19,8 @@ use LiturgicalCalendar\Api\Models\LiturgicalEventData;
  *      grade:int,
  *      grade_display?:string|null,
  *      common:string[],
- *      only_where_applicable?:bool
+ *      only_where_applicable?:bool,
+ *      name_key?:string
  * }
  * @phpstan-type LitCalItemCreateNewFixedArray array{
  *      event_key:string,
@@ -29,7 +30,8 @@ use LiturgicalCalendar\Api\Models\LiturgicalEventData;
  *      grade:int,
  *      grade_display?:string|null,
  *      common:string[],
- *      only_where_applicable?:bool
+ *      only_where_applicable?:bool,
+ *      name_key?:string
  * }
  * N.B. `common` is a string array input, but will be converted to a LitCommons object or to an array of LitMassVariousNeeds enum cases upon deserialization;
  *      similarly `color` is a string array input, but will be converted to an array of LitColor enum cases upon deserialization.
@@ -58,6 +60,12 @@ final class LitCalItemCreateNewFixed extends LiturgicalEventData
     public readonly bool $only_where_applicable;
 
     /**
+     * The key, in the calendar's i18n files, of the name this row gives the event. Null means the event_key itself.
+     * A second key lets two rows for one event carry different names in different years (#1331).
+     */
+    public readonly ?string $name_key;
+
+    /**
      * Creates a new LitCalItemCreateNewFixed object.
      *
      * The provided arguments must be valid. The object will be created with the provided values.
@@ -70,10 +78,11 @@ final class LitCalItemCreateNewFixed extends LiturgicalEventData
      * @param string|null $grade_display The display string for the liturgical grade, if any.
      * @param LitCommons|LitMassVariousNeeds[] $common The liturgical common for the event.
      * @param bool $only_where_applicable Whether the celebration is kept only in the churches it concerns.
+     * @param string|null $name_key The i18n key of the event's name, if not the event_key.
      *
      * @throws \ValueError If the provided arguments are invalid.
      */
-    private function __construct(string $event_key, int $day, int $month, array $color, LitGrade $grade, ?string $grade_display, LitCommons|array $common, bool $only_where_applicable = false)
+    private function __construct(string $event_key, int $day, int $month, array $color, LitGrade $grade, ?string $grade_display, LitCommons|array $common, bool $only_where_applicable = false, ?string $name_key = null)
     {
         if (false === static::isValidMonthValue($month)) {
             throw new \ValueError('`$month` must be an integer between 1 and 12');
@@ -103,6 +112,15 @@ final class LitCalItemCreateNewFixed extends LiturgicalEventData
         $this->type          = LitEventType::FIXED;
 
         $this->only_where_applicable = $only_where_applicable;
+        $this->name_key              = $name_key;
+    }
+
+    /**
+     * The key under which this row's name is found in the calendar's i18n files.
+     */
+    public function nameKey(): string
+    {
+        return $this->name_key ?? $this->event_key;
     }
 
     /**
@@ -176,7 +194,8 @@ final class LitCalItemCreateNewFixed extends LiturgicalEventData
             LitGrade::from($data->grade),
             $grade_display,
             $commons,
-            static::onlyWhereApplicableFrom(property_exists($data, 'only_where_applicable'), $data->only_where_applicable ?? null)
+            static::onlyWhereApplicableFrom(property_exists($data, 'only_where_applicable'), $data->only_where_applicable ?? null),
+            static::nameKeyFrom($data->name_key ?? null)
         );
     }
 
@@ -225,7 +244,8 @@ final class LitCalItemCreateNewFixed extends LiturgicalEventData
             LitGrade::from($data['grade']),
             $grade_display,
             $commons,
-            static::onlyWhereApplicableFrom(array_key_exists('only_where_applicable', $data), $data['only_where_applicable'] ?? null)
+            static::onlyWhereApplicableFrom(array_key_exists('only_where_applicable', $data), $data['only_where_applicable'] ?? null),
+            static::nameKeyFrom($data['name_key'] ?? null)
         );
     }
 }

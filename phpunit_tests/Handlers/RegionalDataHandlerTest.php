@@ -223,6 +223,79 @@ final class RegionalDataHandlerTest extends AbstractHandlerTestCase
     }
 
     /**
+     * A national createNew row with a `name_key` is named from that key in a GET, and keeps the key in the body, so
+     * the editor shows each of two rows for one celebration its own name (#1331).
+     */
+    public function testGetNationalDataNamesACreateNewRowByItsNameKey(): void
+    {
+        $payload = self::hrWithANameKeyOnIvanMerz();
+        file_put_contents(
+            Router::$apiFilePath . strtr(JsonData::NATIONAL_CALENDAR_FILE->value, ['{nation}' => 'HR']),
+            json_encode(array_diff_key($payload, ['i18n' => true]), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)
+        );
+        self::assertIsArray($payload['i18n']);
+        file_put_contents(
+            Router::$apiFilePath . strtr(JsonData::NATIONAL_CALENDAR_I18N_FILE->value, ['{nation}' => 'HR', '{locale}' => 'hr_HR']),
+            json_encode($payload['i18n']['hr_HR'], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)
+        );
+
+        $response = ( new RegionalDataHandler(['nation', 'HR']) )
+            ->handle($this->requestFor('GET', '/data/nation/HR', ['Accept-Language' => 'hr-HR']));
+
+        self::assertSame(200, $response->getStatusCode());
+        $row = self::ivanMerzRow($this->decodeJsonBody($response));
+        self::assertSame('BlessedIvanMerz_2003', $row['name_key'] ?? null);
+        self::assertSame('sveti Ivan Merz (test)', $row['name'] ?? null);
+    }
+
+    /** A write of a national createNew row with a `name_key` stores the key (#1331). */
+    public function testPatchNationalCalendarStoresACreateNewRowsNameKey(): void
+    {
+        $response = ( new RegionalDataHandler(['nation', 'HR']) )
+            ->handle($this->requestFor('PATCH', '/data/nation/HR', ['Accept-Language' => 'hr-HR'], self::hrWithANameKeyOnIvanMerz()));
+        self::assertSame(200, $response->getStatusCode());
+
+        $stored = json_decode((string) file_get_contents(strtr(JsonData::NATIONAL_CALENDAR_FILE->path(), ['{nation}' => 'HR'])), true, 512, JSON_THROW_ON_ERROR);
+        self::assertIsArray($stored);
+        self::assertSame('BlessedIvanMerz_2003', self::ivanMerzRow($stored)['name_key'] ?? null);
+    }
+
+    /** @return array<string,mixed> The HR calendar, its Ivan Merz row named under `BlessedIvanMerz_2003`. */
+    private static function hrWithANameKeyOnIvanMerz(): array
+    {
+        $payload = self::shippedNationalCalendarPayload('HR');
+        self::assertIsArray($payload['litcal']);
+        foreach ($payload['litcal'] as $i => $row) {
+            self::assertIsArray($row);
+            self::assertIsArray($row['liturgical_event']);
+            if ('BlessedIvanMerz' === $row['liturgical_event']['event_key']) {
+                $payload['litcal'][$i]['liturgical_event']['name_key'] = 'BlessedIvanMerz_2003';
+            }
+        }
+        self::assertIsArray($payload['i18n']);
+        self::assertIsArray($payload['i18n']['hr_HR']);
+        $payload['i18n']['hr_HR']['BlessedIvanMerz_2003'] = 'sveti Ivan Merz (test)';
+        return $payload;
+    }
+
+    /**
+     * @param array<mixed> $calendar
+     * @return array<mixed>
+     */
+    private static function ivanMerzRow(array $calendar): array
+    {
+        self::assertIsArray($calendar['litcal'] ?? null);
+        foreach ($calendar['litcal'] as $row) {
+            self::assertIsArray($row);
+            self::assertIsArray($row['liturgical_event'] ?? null);
+            if ('BlessedIvanMerz' === ( $row['liturgical_event']['event_key'] ?? null )) {
+                return $row['liturgical_event'];
+            }
+        }
+        self::fail('HR has no BlessedIvanMerz row');
+    }
+
+    /**
      * Issue #786: /data reads the rite's own partition of the source tree. Before the
      * rite segment existed, the Ambrosian diocesan calendars were unreachable — the
      * handler could only resolve Roman-only JsonData constants, so this was a 404.
