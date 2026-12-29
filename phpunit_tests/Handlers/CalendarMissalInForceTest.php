@@ -52,7 +52,8 @@ final class CalendarMissalInForceTest extends AbstractHandlerTestCase
     public function testThe2008ReprintStartsOnTheFirstOfNovember2008(): void
     {
         $y2008 = $this->litcal('/calendar/2008?year_type=CIVIL', ['2008']);
-        self::assertFalse(self::has($y2008, 'StPioPietrelcina', 2008), 'St Pius of Pietrelcina (23 September) is before 1 November 2008');
+        // St Pius of Pietrelcina (23 September) is before 1 November 2008: the 2002 decree keeps him, once (#1331)
+        self::assertCount(1, self::occurrences($y2008, 'StPioPietrelcina', 2008));
         self::assertTrue(self::has($y2008, 'JuanDiego', 2008), 'St Juan Diego (9 December) is after 1 November 2008');
     }
 

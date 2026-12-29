@@ -95572,8 +95572,9 @@
     "excerpt": "Summus Pontifex IOANNES PAULUS II eandem celebrationem in Calendarium Romanum inseri decrevit, statuens ut in posterum memoria Sancti Pii de Pietrelcina, presbyteri, quotannis die 23 septembris peragatur, adhibitis textibus liturgicis huic Decreto adnexis.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json",
+      "note": "from 2002 until the 2008 edition"
     },
     "needs_review": false
   },

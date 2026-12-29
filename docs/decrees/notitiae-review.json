@@ -913,5 +913,12 @@
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/PL/PL.json",
     "note": "from 2022"
+  },
+  "N2002-887-02-L": {
+    "act": "Summus Pontifex IOANNES PAULUS II eandem celebrationem in Calendarium Romanum inseri decrevit",
+    "calendar": "general",
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json",
+    "note": "from 2002 until the 2008 edition"
   }
 }
