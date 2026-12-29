@@ -11,7 +11,8 @@ bare name is ambiguous (`StLouis` was taken for Aloysius Gonzaga while cross-che
 The goal is an identifier for each celebration that nothing in its history can break: not a canonization, a rename, a
 move to another day or a new Missal edition. It is minted once, by rules shared with the Martyrology registry
 (CatholicOS/crmedr), and held in a registry of its own, CLEDR (CatholicOS/cledr). The API's event keys become these IDs
-in v6, in one clean swap, as the API outputs keys rather than accepting them from clients.
+in v6, in one clean swap: the API mostly outputs keys, and the few requests that take one (see "The API swap") take
+the new IDs from v6 on, with no period in which old keys are also accepted.
 
 A second aim: a national or diocesan office writing its calendar data should find most of its proper celebrations
 already identified in the Martyrology catalogue, and refer to them by the same slug.
@@ -174,6 +175,11 @@ Once the registry is reviewed:
   above). The `_vigil` suffix and the `_<n>` suffix for a
   second celebration of one kind get a form that fits the new syntax.
 - The API publishes the old→new mapping with the release, and the release notes point clients to it.
+- Requests that carry keys take only the new IDs, and the release notes list them, with the mapping as the way to
+  migrate: the `holydays_of_obligation` parameter of `/calendar` (its keys, `StJoseph` among them, are the engine's
+  hard-coded `HolyDaysOfObligation` list); and the editor's writes, whose paths or payloads name keys:
+  `/missals/{missal_id}/{event_key}`, `/temporale/{event_key}`, the lectionary's `{section}/{event_key}`, and the
+  calendar data and decrees sent to `/data` and `/decrees`. An old key there is rejected as unknown.
 - Weblate: the i18n files are renamed in the same commit, so their translations carry over rather than being
   re-translated; the components are locked during the swap.
 - Stored data that names keys (change requests, outbox rows) is migrated, and the migration refuses to run while live

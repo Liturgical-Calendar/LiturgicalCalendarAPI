@@ -64,10 +64,11 @@ A linter checks the registry against the rules of the spec; a report lists every
 **Interfaces:**
 
 - Produces: `build_inventory(api_root: Path) -> dict` and the file `data/litcal_keys.json`:
-  `{"api_commit": str, "keys": {key: {"rite": "roman"|"ambrosian", "kind_hint": "temporale"|"sanctorale",
-  "layers": [{"layer": str, "action": str, "month": int|None, "day": int|None}], "names": {locale: str}}},
+  `{"api_commit": str, "keys": {key: {"rite": ["roman"|"ambrosian", …], "kind_hint": "temporale"|"sanctorale",
+  "layers": [{"layer": str, "rite": str, "action": str, "month": int|None, "day": int|None}], "names": {locale: str}}},
   "calendars": {calendar_id: {"type": "nation"|"wider_region"|"diocese", "parents": [calendar_id]}}}`.
-  `layer` is `missal:<folder>`, `nation:<ISO>`, `wider_region:<id>`, `diocese:<diocese_id>` or `temporale`.
+  `rite` lists every rite whose data declares the key (143 keys, `Advent1` among them, are in both), and each layer
+  carries its own `rite`, so a key shared by the two rites keeps both. `layer` is `missal:<folder>`, `nation:<ISO>`, `wider_region:<id>`, `diocese:<diocese_id>` or `temporale`.
   `names` holds each i18n file's name for the key (Latin first when present).
 - CLI: `python3 scripts/litcal_inventory.py <api_root>` writes `data/litcal_keys.json`, keys sorted.
 
@@ -79,8 +80,8 @@ A linter checks the registry against the rules of the spec; a report lists every
   `test_temporale_keys_have_kind_hint_temporale`; `test_ambrosian_key_has_rite_ambrosian`.
 - [ ] **Step 2: Run** `python3 -m unittest tests.test_litcal_inventory -v`. Expected: FAIL (module missing).
 - [ ] **Step 3: Implement** `build_inventory()`. Read `jsondata/sourcedata/rite/{roman,ambrosian}/missals/*/` (structure
-  file `{folder}/{folder}.json`, Roman temporale `rite/roman/missals/propriumdetempore.json`, Ambrosian
-  `rite/ambrosian/missals/propriumdetempore/`), `calendars/nations/{ISO}/{ISO}.json`,
+  file `{folder}/{folder}.json`, Roman temporale `rite/roman/missals/propriumdetempore/propriumdetempore.json`, Ambrosian
+  `rite/ambrosian/missals/propriumdetempore/`: every missal folder is read alike), `calendars/nations/{ISO}/{ISO}.json`,
   `calendars/wider_regions/{id}/{id}.json`, `calendars/dioceses/{ISO}/{diocese_id}/*.json` (the folder name is the
   `diocese_id`; the file name is the diocese's name), each with its `i18n/` folder. A row's key is
   `liturgical_event.event_key` (or `event_key`), its action `metadata.action` defaulting to `createNew`. A nation's
@@ -161,8 +162,9 @@ A linter checks the registry against the rules of the spec; a report lists every
   `weekday_id('LentWeekday1Monday') == 'feria-ii-hebdomadae-i-quadragesimae'`;
   `weekday_id('AdventWeekdayDec17') == 'dies-xvii-decembris'`; `weekday_id('Easter') is None`;
   `test_every_weekday_key_in_the_golden_masters_has_a_pattern` (scan the `event_key` of every
-  `phpunit_tests/fixtures/golden-master/*.json` in the API; each key that is in no inventory layer must match a
-  pattern); `test_curated_covers_every_temporale_key`; `test_rerun_adds_nothing` (second `add_temporale` returns 0 and
+  `phpunit_tests/fixtures/golden-master/*.json` in the API; each key that is in no inventory layer, and is not
+  derived from a base key (a `_vigil` suffix such as `Advent1_vigil`, or a group member's `{diocese}_{key}`), must match
+  a pattern); `test_curated_covers_every_temporale_key`; `test_rerun_adds_nothing` (second `add_temporale` returns 0 and
   the file is unchanged).
 - [ ] **Step 2: Run** `python3 -m unittest tests.test_mint_temporale -v`. Expected: FAIL.
 - [ ] **Step 3: Write** `data/temporale_curated.json` (one lemma per key, from the Missal's Latin title in the API's
@@ -214,7 +216,8 @@ A linter checks the registry against the rules of the spec; a report lists every
   needs every token of the eulogy's slug or a majority of the key's tokens. Same-day first; otherwise across all days,
   accepted only if exactly one slug matches. A key matched to several eulogies of one slug lists them all in
   `martyrology`. When no eulogy matches, the owner is the layer the key is created on (missal → universal: the key
-  becomes `kind: sanctorale` with no owner and `status: provisional`, spec rule 7; nation → its ISO in lowercase;
+  becomes `kind: sanctorale` with no owner and `status: provisional`, spec rule 7, which also covers a saint of a
+  proper calendar beatified or canonized after 2004: `data/sanctorale_curated.json` may set its `status`; nation → its ISO in lowercase;
   wider region → its id; diocese → its CECDR id via `cecdr.litcal_id`). `title_la` from the key's `la` name.
   `source`: the first layer's missal folder, or the decree `url` of the row. The report (`docs/mint-report.md`,
   regenerated on every run) has one table per tier, plus the ambiguous-slug list and the provisional list.
@@ -263,7 +266,8 @@ A linter checks the registry against the rules of the spec; a report lists every
 - [ ] **Step 1: Write** the README section and workflow; run `npx --yes markdownlint-cli README.md docs/*.md`.
   Expected: no errors.
 - [ ] **Step 2: Run** the whole suite and the linter. Expected: all tests pass; linter exit 0, or the only errors are
-  the merge collisions listed in the report (then make the workflow's lint step `continue-on-error` until the API fixes
-  land, and say so in the PR).
+  the merge collisions listed in the report. Then list those collisions, with the API issue that fixes them, in
+  `data/lint_allow.json`, which the linter reports as warnings; every other error still fails CI. Never make the lint
+  step `continue-on-error`, which would let any later error pass.
 - [ ] **Step 3: Commit** `docs: registry README and CI`, push the branch, open the PR against `main` with the entry
   counts by `kind`, `match` and `status`, the collision list, and a link to API#1300 and crmedr#324.
