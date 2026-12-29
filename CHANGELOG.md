@@ -3,6 +3,12 @@
 <!--
 ## [v6.0](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/releases/tag/v6.0) (unreleased)
 
+* the United States has two earlier editions (#1331): the 1974 _Sacramentary_ (`US_1974`), in force from 4 February
+  1974, and its 1985 revision (`US_1985`), from 1 March 1985 until the 2011 Missal on 27 November 2011. Their US proper
+  (Seton, Neumann, Isidore, Independence Day, Peter Claver, Cabrini and Our Lady of Guadalupe, and from 1985 Bessette,
+  Kateri Tekakwitha and Durocher) now appears in US calendars from 1974, where it was missing before 2011. A sanctorale
+  row may give an `until_year` (exclusive). The US moves of St Paul of the Cross to 20 October and of St Camillus to
+  18 July apply from 2012, not 1970: both Sacramentaries keep them on 19 October and 14 July.
 * add the national calendars of Botswana (`BW`, `en_BW`) and Eswatini (`SZ`, `en_SZ`) (#1271). They share the proper calendar of the
   Southern African Catholic Bishops' Conference with South Africa (`ZA`) through a new wider region, `southern-africa`, which now holds
   it, and keep the Ascension on Thursday, as a holy day of obligation (SACBC Ordo 2026-2027, pp. 280-284). A locale glibc does not
@@ -13,7 +19,7 @@
   the 2008 reprint from 1 November 2008, the US 2011 edition from 27 November 2011, the Italian 1983 edition from
   27 November 1983 until 22 June 2000, and the Italian 2020 edition from 4 April 2021. Other editions still start on 1 January.
   St Jane Frances de Chantal moves to 12 August from 2000, and in the United States St Elizabeth of Portugal moves to
-  5 July from 2012, the first year Independence Day is in force on 4 July. The messages about celebrations an edition
+  5 July from 2012, the first full year of the 2011 edition, which moves her. The messages about celebrations an edition
   added or that are superseded give that day ("since June 22, 2000") instead of a year, and `/missals` gives `in_force_from` and, for an edition no longer in force,
   `in_force_until` (`Y-m-d`) for the Roman editions
 * Italian national and diocesan calendars dated before Easter 2021 (4 April, when the 2020 Italian Missal became obligatory) give the saints the names of the

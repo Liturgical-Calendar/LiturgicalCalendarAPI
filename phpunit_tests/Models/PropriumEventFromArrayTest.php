@@ -134,4 +134,23 @@ final class PropriumEventFromArrayTest extends TestCase
 
         self::assertSame(LitEventType::MOBILE, $event->type);
     }
+
+    public function testASanctoraleRowEndsBeforeItsUntilYear(): void
+    {
+        $row = ['event_key' => 'SanctisUntilTestEvent', 'day' => 12, 'month' => 12, 'color' => ['white'], 'common' => [], 'grade' => LitGrade::MEMORIAL->value];
+
+        $ending = PropriumDeSanctisEvent::fromArray($row + ['until_year' => 1999]);
+        self::assertTrue($ending->appliesTo(1998));
+        self::assertFalse($ending->appliesTo(1999));
+
+        $between = PropriumDeSanctisEvent::fromArray($row + ['since_year' => 1985, 'until_year' => 1999]);
+        self::assertFalse($between->appliesTo(1984));
+        self::assertTrue($between->appliesTo(1985));
+        self::assertFalse($between->appliesTo(1999));
+
+        // Production reads the source data as objects
+        $object = PropriumDeSanctisEvent::fromObject((object) ( $row + ['grade_display' => null, 'type' => null, 'calendar' => 'US', 'until_year' => 1999] ));
+        self::assertTrue($object->appliesTo(1998));
+        self::assertFalse($object->appliesTo(1999));
+    }
 }

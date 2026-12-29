@@ -1,0 +1,100 @@
+[
+    {
+        "month": 1,
+        "day": 4,
+        "event_key": "StElizabethSeton",
+        "grade": 3,
+        "grade_display": null,
+        "common": [
+            "Holy Men and Women:For One Saint"
+        ],
+        "calendar": "US",
+        "color": [
+            "white"
+        ]
+    },
+    {
+        "month": 1,
+        "day": 5,
+        "event_key": "StJohnNeumann",
+        "grade": 3,
+        "grade_display": null,
+        "common": [
+            "Pastors:For a Bishop"
+        ],
+        "calendar": "US",
+        "color": [
+            "white"
+        ]
+    },
+    {
+        "month": 5,
+        "day": 15,
+        "event_key": "StIsidoreFarmer",
+        "grade": 2,
+        "grade_display": null,
+        "common": [
+            "Holy Men and Women:For One Saint"
+        ],
+        "calendar": "US",
+        "color": [
+            "white"
+        ]
+    },
+    {
+        "month": 7,
+        "day": 4,
+        "event_key": "IndependenceDay",
+        "grade": 2,
+        "grade_display": null,
+        "common": [
+            "Proper"
+        ],
+        "calendar": "US",
+        "color": [
+            "white"
+        ]
+    },
+    {
+        "month": 9,
+        "day": 9,
+        "event_key": "StPeterClaver",
+        "grade": 3,
+        "grade_display": null,
+        "common": [
+            "Pastors:For Missionaries"
+        ],
+        "calendar": "US",
+        "color": [
+            "white"
+        ]
+    },
+    {
+        "month": 11,
+        "day": 13,
+        "event_key": "StFrancesXCabrini",
+        "grade": 3,
+        "grade_display": null,
+        "common": [
+            "Virgins:For One Virgin"
+        ],
+        "calendar": "US",
+        "color": [
+            "white"
+        ]
+    },
+    {
+        "month": 12,
+        "day": 12,
+        "event_key": "OurLadyOfGuadalupe",
+        "grade": 3,
+        "grade_display": null,
+        "common": [
+            "Blessed Virgin Mary"
+        ],
+        "calendar": "US",
+        "color": [
+            "white"
+        ]
+    }
+]

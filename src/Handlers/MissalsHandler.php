@@ -880,9 +880,43 @@ final class MissalsHandler extends AbstractHandler
             ));
         }
 
-        // Canonical property order, matching every row already in the corpus.
+        // Only a national Missal's rows have years of their own: the General Roman Calendar and the
+        // Ambrosian calendar never read them, so a year there would be ignored in silence (#1331).
+        if (in_array($expectedCalendar, ['GENERAL ROMAN', 'AMBROSIAN'], true)) {
+            $years = array_values(array_filter(['since_year', 'until_year'], static fn (string $p): bool => property_exists($merged, $p)));
+            if ($years !== []) {
+                throw new ValidationException(sprintf(
+                    'Only the rows of a national Missal may give %s: the `%s` calendar never reads them, so the row would be kept in every year anyway.',
+                    implode(' or ', $years),
+                    $expectedCalendar
+                ));
+            }
+        }
+
+        // The schema admits 1999.0 as an integer: compare the year it means (#1331).
+        foreach (['since_year', 'until_year'] as $yearProperty) {
+            if (property_exists($merged, $yearProperty) && is_float($merged->{$yearProperty}) && floor($merged->{$yearProperty}) === $merged->{$yearProperty}) {
+                $merged->{$yearProperty} = (int) $merged->{$yearProperty};
+            }
+        }
+
+        // A row kept in no year would vanish from every calendar in silence. The merged row is weighed,
+        // so a PATCH of one bound is checked against the other one already stored (#1331).
+        if (
+            property_exists($merged, 'since_year') && property_exists($merged, 'until_year')
+            && is_int($merged->since_year) && is_int($merged->until_year)
+            && $merged->since_year >= $merged->until_year
+        ) {
+            throw new ValidationException(sprintf(
+                'A row\'s since_year (%d) must come before its until_year (%d), which is exclusive: otherwise the row is kept in no year.',
+                $merged->since_year,
+                $merged->until_year
+            ));
+        }
+
+        // Canonical property order, matching every row already in the corpus; a row's own years after its key (#1306, #1331).
         $row = new \stdClass();
-        foreach (['month', 'day', 'event_key', 'grade', 'grade_display', 'common', 'calendar', 'color', 'is_dominical', 'is_bvm', 'color_ad_libitum'] as $property) {
+        foreach (['month', 'day', 'event_key', 'since_year', 'until_year', 'grade', 'grade_display', 'common', 'calendar', 'color', 'is_dominical', 'is_bvm', 'color_ad_libitum'] as $property) {
             if (property_exists($merged, $property)) {
                 $row->{$property} = $merged->{$property};
             }

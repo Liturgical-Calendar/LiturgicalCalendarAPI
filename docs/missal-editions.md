@@ -6,6 +6,14 @@ edition is in use from `RomanMissal::getInUseFrom()` until the next one is: the 
 `since_year`. The
 first edition listed also covers the years before it.
 
+The United States lists `US_1974`, `US_1985` and `US_2011` (#1331). The two _Sacramentaries_ print no day they enter
+into use, so each is in force from its publication, dated by the latest day its copyright page prints: the 1974 edition
+from 4 February 1974 (the confirmation of the Congregation for Divine Worship, Prot. 1762/73), the 1985 revision from
+1 March 1985, each until the next edition starts. Each has its own sanctorale: the US proper of its printed calendar,
+named in the API's style with the status the edition prints ("Blessed Elizabeth Ann Seton" in 1974). Our Lady of
+Guadalupe, a US memorial in both, ends in the 1985 edition with an `until_year` of 1999, when the Americas region makes
+her a Feast.
+
 Weblate holds the current wording of every name. Two files, kept in the edition's folder
 (`jsondata/sourcedata/rite/roman/missal_editions/<EDITION>/`, outside the missals tree, whose folders each hold a
 sanctorale) and never sent to Weblate, record what an

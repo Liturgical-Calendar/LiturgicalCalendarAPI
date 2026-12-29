@@ -31,6 +31,8 @@ class RomanMissal
     public const EDITIO_TYPICA_TERTIA_2002          = 'EDITIO_TYPICA_2002';
     public const EDITIO_TYPICA_TERTIA_EMENDATA_2008 = 'EDITIO_TYPICA_2008';
 
+    public const USA_EDITION_1974         = 'US_1974';
+    public const USA_EDITION_1985         = 'US_1985';
     public const USA_EDITION_2011         = 'US_2011';
     public const ITALY_EDITION_1983       = 'IT_1983';
     public const ITALY_EDITION_2020       = 'IT_2020';
@@ -53,6 +55,8 @@ class RomanMissal
         'EDITIO_TYPICA_1975',
         'EDITIO_TYPICA_2002',
         'EDITIO_TYPICA_2008',
+        'US_1974',
+        'US_1985',
         'US_2011',
         'IT_1983',
         'IT_2020',
@@ -76,6 +80,8 @@ class RomanMissal
         self::EDITIO_TYPICA_SECUNDA_1975         => 'Editio Typica Secunda 1975',
         self::EDITIO_TYPICA_TERTIA_2002          => 'Editio Typica Tertia 2002',
         self::EDITIO_TYPICA_TERTIA_EMENDATA_2008 => 'Editio Typica Tertia Emendata 2008',
+        self::USA_EDITION_1974                   => '1974 Sacramentary issued by the NCCB',
+        self::USA_EDITION_1985                   => '1985 Sacramentary issued by the NCCB',
         self::USA_EDITION_2011                   => '2011 Roman Missal issued by the USCCB',
         self::ITALY_EDITION_1983                 => 'Messale Romano ed. 1983 pubblicata dalla CEI',
         self::ITALY_EDITION_2020                 => 'Messale Romano ed. 2020 pubblicata dalla CEI',
@@ -99,6 +105,8 @@ class RomanMissal
         self::EDITIO_TYPICA_SECUNDA_1975         => false,
         self::EDITIO_TYPICA_TERTIA_2002          => '/propriumdesanctis_2002/propriumdesanctis_2002.json',
         self::EDITIO_TYPICA_TERTIA_EMENDATA_2008 => '/propriumdesanctis_2008/propriumdesanctis_2008.json',
+        self::USA_EDITION_1974                   => '/propriumdesanctis_US_1974/propriumdesanctis_US_1974.json',
+        self::USA_EDITION_1985                   => '/propriumdesanctis_US_1985/propriumdesanctis_US_1985.json',
         self::USA_EDITION_2011                   => '/propriumdesanctis_US_2011/propriumdesanctis_US_2011.json',
         self::ITALY_EDITION_1983                 => '/propriumdesanctis_IT_1983/propriumdesanctis_IT_1983.json',
         self::ITALY_EDITION_2020                 => false,
@@ -122,6 +130,8 @@ class RomanMissal
         self::EDITIO_TYPICA_SECUNDA_1975         => false,
         self::EDITIO_TYPICA_TERTIA_2002          => '/propriumdesanctis_2002/i18n/',
         self::EDITIO_TYPICA_TERTIA_EMENDATA_2008 => '/propriumdesanctis_2008/i18n/',
+        self::USA_EDITION_1974                   => '/propriumdesanctis_US_1974/i18n/',
+        self::USA_EDITION_1985                   => '/propriumdesanctis_US_1985/i18n/',
         self::USA_EDITION_2011                   => '/propriumdesanctis_US_2011/i18n/',
         self::ITALY_EDITION_1983                 => '/propriumdesanctis_IT_1983/i18n/',
         self::ITALY_EDITION_2020                 => false,
@@ -145,6 +155,8 @@ class RomanMissal
         self::EDITIO_TYPICA_SECUNDA_1975         => false,
         self::EDITIO_TYPICA_TERTIA_2002          => false,
         self::EDITIO_TYPICA_TERTIA_EMENDATA_2008 => false,
+        self::USA_EDITION_1974                   => false,
+        self::USA_EDITION_1985                   => false,
         self::USA_EDITION_2011                   => '/propriumdesanctis_US_2011/lectionary/',
         self::ITALY_EDITION_1983                 => '/propriumdesanctis_IT_1983/lectionary/',
         self::ITALY_EDITION_2020                 => false,
@@ -169,6 +181,8 @@ class RomanMissal
         self::EDITIO_TYPICA_SECUNDA_1975         => [ 'since_year' => 1975 ],
         self::EDITIO_TYPICA_TERTIA_2002          => [ 'since_year' => 2002 ],
         self::EDITIO_TYPICA_TERTIA_EMENDATA_2008 => [ 'since_year' => 2008 ],
+        self::USA_EDITION_1974                   => [ 'since_year' => 1974, 'until_year' => 1986 ],
+        self::USA_EDITION_1985                   => [ 'since_year' => 1985, 'until_year' => 2012 ],
         self::USA_EDITION_2011                   => [ 'since_year' => 2011 ],
         //the liturgical events applied in the '83 edition were incorporated into the Latin 2002 edition,
         //therefore we no longer need to apply them after the year 2002 since the Latin edition takes precedence
@@ -194,6 +208,11 @@ class RomanMissal
      *   anno 2000" (Thursday 22 June 2000).
      * - EDITIO_TYPICA_TERTIA_EMENDATA_2008: Prot. N. 652/08/L of 8 June 2008 (Notitiae 44 [2008], pp. 175-176),
      *   "vigere autem incipiet a die 1 mensis novembris 2008".
+     * - USA_EDITION_1974: neither the decree nor the copyright page gives a day it enters into use, so it is in force from
+     *   its publication, dated by the latest day its copyright page prints: the confirmation of the Congregation for
+     *   Divine Worship of 4 February 1974 (Prot. 1762/73) (#1331).
+     * - USA_EDITION_1985: likewise, from the day of the revision to the Latin 1975 edition its copyright page prints,
+     *   1 March 1985 (#1331).
      * - USA_EDITION_2011: USCCB decree of publication of 15 August 2010, "enters into use [...] as of the First Sunday of
      *   Advent, November 27, 2011".
      * - ITALY_EDITION_1983: CEI Prot. 745/83, "si potrà adoperare appena pubblicato", confirmed by Prot. CD 1045/83 of
@@ -206,6 +225,8 @@ class RomanMissal
         self::EDITIO_TYPICA_1970                 => '1970-01-01',
         self::EDITIO_TYPICA_TERTIA_2002          => '2000-06-22',
         self::EDITIO_TYPICA_TERTIA_EMENDATA_2008 => '2008-11-01',
+        self::USA_EDITION_1974                   => '1974-02-04',
+        self::USA_EDITION_1985                   => '1985-03-01',
         self::USA_EDITION_2011                   => '2011-11-27',
         self::ITALY_EDITION_1983                 => '1983-11-27',
         self::ITALY_EDITION_2020                 => '2021-04-04'
@@ -217,10 +238,13 @@ class RomanMissal
      *
      * - ITALY_EDITION_1983: its sanctorale ends where the Latin 2002 edition starts, which took its celebrations into
      *   the General Roman Calendar.
+     * - USA_EDITION_1974, USA_EDITION_1985: each ends where the next US edition starts (#1331).
      *
      * @var array<string,string>
      */
     private static array $inUseUntil = [
+        self::USA_EDITION_1974   => '1985-03-01',
+        self::USA_EDITION_1985   => '2011-11-27',
         self::ITALY_EDITION_1983 => '2000-06-22'
     ];
 
