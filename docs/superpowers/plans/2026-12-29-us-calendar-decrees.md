@@ -353,7 +353,7 @@ rows as well as on `makePatron`. St Pio is one `createNew` item in `decrees.json
   - `testTheDayOfPenanceMovesFromASundayIn2006`: 22 January 2006 is a Sunday, so it is on 2006-01-23.
   - `testIn2011StVincentIsStillOn22January`: both are on 2011-01-22, and there is one PrayerUnborn.
   - `testFrom2012TheDayOfPrayerHasItsCurrentName`: 2012 PrayerUnborn
-    `KEEP Day of Prayer for the Legal Protection of Unborn Children`, and StVincentDeacon on 2012-01-23.
+    `[ USA ] Day of Prayer for the Legal Protection of Unborn Children`, and StVincentDeacon on 2012-01-23.
   - `testThanksgivingCitesItsDecree`: the 1970 calendar has ThanksgivingDay, and the row's `decree.date` is
     "1969-06-01". Read `US.json` directly for the second check.
 - [ ] **Step 2: Run the tests and watch them fail.** Expected: FAIL.
