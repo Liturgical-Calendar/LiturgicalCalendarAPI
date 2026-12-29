@@ -58,7 +58,7 @@ rows as well as on `makePatron`. St Pio is one `createNew` item in `decrees.json
    celebration. The celebration must appear once, with the right name. This is pinned in Task 7.
 4. **A decree celebration in Lent or on a Sunday:** Damien on 15 April 2000 falls on a Lenten Saturday, and Seton on 4
    January 1972 falls on a weekday of Christmas time. The engine's usual reduction applies and nothing crashes. This is
-   pinned in Task 5.
+   pinned in Tasks 3 and 5.
 5. **`GET /data/nation/US` and the write path:** a `name_key` on `createNew` and `setProperty` must come back on read,
    be named by its own key, and survive a write. This is pinned in Task 1.
 
