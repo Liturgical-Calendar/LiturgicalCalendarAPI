@@ -2,42 +2,36 @@
     "MonOctaveEaster": {
         "first_reading": "Dj 2,14.22-33",
         "responsorial_psalm": "Ps 16",
-        "second_reading": "",
         "gospel_acclamation": "Ps 118,24",
         "gospel": "Mt 28,8-15"
     },
     "TueOctaveEaster": {
         "first_reading": "Dj 2,36-41",
         "responsorial_psalm": "Ps 33",
-        "second_reading": "",
         "gospel_acclamation": "Ps 118,24",
         "gospel": "Iv 20,11-18"
     },
     "WedOctaveEaster": {
         "first_reading": "Dj 3,1-10",
         "responsorial_psalm": "Ps 105",
-        "second_reading": "",
         "gospel_acclamation": "Ps 118,24",
         "gospel": "Lk 24,13-35"
     },
     "ThuOctaveEaster": {
         "first_reading": "Dj 3,11-26",
         "responsorial_psalm": "Ps 8",
-        "second_reading": "",
         "gospel_acclamation": "Ps 118,24",
         "gospel": "Lk 24,35-48"
     },
     "FriOctaveEaster": {
         "first_reading": "Dj 4,1-12",
         "responsorial_psalm": "Ps 118",
-        "second_reading": "",
         "gospel_acclamation": "Ps 118,24",
         "gospel": "Iv 21,1-14"
     },
     "SatOctaveEaster": {
         "first_reading": "Dj 4,13-21",
         "responsorial_psalm": "Ps 118",
-        "second_reading": "",
         "gospel_acclamation": "Ps 118,24",
         "gospel": "Mk 16,9-15"
     },

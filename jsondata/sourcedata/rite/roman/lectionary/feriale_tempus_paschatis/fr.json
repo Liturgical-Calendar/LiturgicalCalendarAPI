@@ -2,42 +2,36 @@
     "MonOctaveEaster": {
         "first_reading": "Actes 2, 14.22-33",
         "responsorial_psalm": "Psaume 15 (16)",
-        "second_reading": "",
         "gospel_acclamation": "Psaume 117 (118), 24",
         "gospel": "Matthieu 28, 8-15"
     },
     "TueOctaveEaster": {
         "first_reading": "Actes 2, 36-41",
         "responsorial_psalm": "Psaume 32 (33)",
-        "second_reading": "",
         "gospel_acclamation": "Psaume 117 (118), 24",
         "gospel": "Jean 20, 11-18"
     },
     "WedOctaveEaster": {
         "first_reading": "Actes 3, 1-10",
         "responsorial_psalm": "Psaume 104 (105)",
-        "second_reading": "",
         "gospel_acclamation": "Psaume 117 (118), 24",
         "gospel": "Luc 24, 13-35"
     },
     "ThuOctaveEaster": {
         "first_reading": "Actes 3, 11-26",
         "responsorial_psalm": "Psaume 8",
-        "second_reading": "",
         "gospel_acclamation": "Psaume 117 (118), 24",
         "gospel": "Luc 24, 35-48"
     },
     "FriOctaveEaster": {
         "first_reading": "Actes 4, 1-12",
         "responsorial_psalm": "Psaume 117 (118)",
-        "second_reading": "",
         "gospel_acclamation": "Psaume 117 (118), 24",
         "gospel": "Jean 21, 1-14"
     },
     "SatOctaveEaster": {
         "first_reading": "Actes 4, 13-21",
         "responsorial_psalm": "Psaume 117 (118)",
-        "second_reading": "",
         "gospel_acclamation": "Psaume 117 (118), 24",
         "gospel": "Marc 16, 9-15"
     },

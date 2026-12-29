@@ -2,42 +2,36 @@
     "MonOctaveEaster": {
         "first_reading": "Atti 2, 14.22-33",
         "responsorial_psalm": "Salmo 15 (16)",
-        "second_reading": "",
         "gospel_acclamation": "Salmo 117 (118), 24",
         "gospel": "Matteo 28, 8-15"
     },
     "TueOctaveEaster": {
         "first_reading": "Atti 2, 36-41",
         "responsorial_psalm": "Salmo 32 (33)",
-        "second_reading": "",
         "gospel_acclamation": "Salmo 117 (118), 24",
         "gospel": "Giovanni 20, 11-18"
     },
     "WedOctaveEaster": {
         "first_reading": "Atti 3, 1-10",
         "responsorial_psalm": "Salmo 104 (105)",
-        "second_reading": "",
         "gospel_acclamation": "Salmo 117 (118), 24",
         "gospel": "Luca 24, 13-35"
     },
     "ThuOctaveEaster": {
         "first_reading": "Atti 3, 11-26",
         "responsorial_psalm": "Salmo 8",
-        "second_reading": "",
         "gospel_acclamation": "Salmo 117 (118), 24",
         "gospel": "Luca 24, 35-48"
     },
     "FriOctaveEaster": {
         "first_reading": "Atti 4, 1-12",
         "responsorial_psalm": "Salmo 117 (118)",
-        "second_reading": "",
         "gospel_acclamation": "Salmo 117 (118), 24",
         "gospel": "Giovanni 21, 1-14"
     },
     "SatOctaveEaster": {
         "first_reading": "Atti 4, 13-21",
         "responsorial_psalm": "Salmo 117 (118)",
-        "second_reading": "",
         "gospel_acclamation": "Salmo 117 (118), 24",
         "gospel": "Marco 16, 9-15"
     },
