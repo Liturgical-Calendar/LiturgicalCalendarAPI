@@ -22,7 +22,7 @@
                 "missal": "US_2011",
                 "reason": "National Day of Prayer for the Unborn",
                 "makes_room_for": "PrayerUnborn",
-                "since_year": 2011
+                "since_year": 2012
             }
         },
         {
@@ -589,7 +589,12 @@
             },
             "metadata": {
                 "action": "createNew",
-                "since_year": 1970
+                "since_year": 1970,
+                "reason": "Its trial Mass was confirmed by the Congregation for Divine Worship on 1 June 1969, as Canon Law Digest 7 reports; no online copy of the confirmation has been found.",
+                "decree": {
+                    "authority": "dicastery",
+                    "date": "1969-06-01"
+                }
             }
         },
         {
@@ -623,16 +628,25 @@
         {
             "liturgical_event": {
                 "event_key": "PrayerUnborn",
+                "name_key": "PrayerUnborn_2003",
                 "day": 22,
                 "month": 1,
-                "grade": 3,
-                "grade_display": "National Day of Prayer",
-                "common": [ "For Giving Thanks to God for the Gift of Human Life [USA]", "For the Preservation of Peace and Justice" ],
-                "color": [ "purple", "white" ]
+                "grade": 2,
+                "grade_display": "Day of Penance",
+                "common": [ "For the Preservation of Peace and Justice" ],
+                "color": [ "purple" ]
             },
             "metadata": {
                 "action": "createNew",
-                "since_year": 2011,
+                "since_year": 2003,
+                "until_year": 2012,
+                "reason": "Kept in the United States by the adaptation of GIRM no. 373 confirmed by the Congregation for Divine Worship on 17 April 2002 (Prot. 1381/01/L), with the Mass for the Preservation of Peace and Justice in violet.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "1381/01/L",
+                    "date": "2002-04-17",
+                    "url": "https://archive.ccwatershed.org/media/pdfs/12/03/06/10-13-20_0.pdf"
+                },
                 "rules": [
                     {
                         "condition": {
@@ -643,6 +657,38 @@
                         }
                     }
                 ]
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "PrayerUnborn",
+                "day": 22,
+                "month": 1,
+                "grade": 3,
+                "grade_display": "National Day of Prayer",
+                "common": [ "For Giving Thanks to God for the Gift of Human Life [USA]", "For the Preservation of Peace and Justice" ],
+                "color": [ "purple", "white" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2012,
+                "rules": [
+                    {
+                        "condition": {
+                            "if_weekday": "sunday"
+                        },
+                        "then": {
+                            "move": "P1D"
+                        }
+                    }
+                ],
+                "reason": "Named and raised by the calendar decree of the Congregation for Divine Worship of 24 July 2010 (Prot. 578/10/L), which took effect with the 2011 Roman Missal.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "578/10/L",
+                    "date": "2010-07-24",
+                    "url": "https://www.usccb.org/upload/divine-worship-newsletter-aug-sept-2010.pdf"
+                }
             }
         }
     ],

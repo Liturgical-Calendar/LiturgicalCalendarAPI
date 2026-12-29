@@ -226,6 +226,61 @@ final class CalendarUsDecreesTest extends AbstractHandlerTestCase
         self::assertStringStartsWith('2011-07-18', self::dateOf($this->us(2011), 'StCamillusDeLellis', 2011));
     }
 
+    public function testThereIsNoDayOfPenanceIn2002(): void
+    {
+        self::assertFalse(self::has($this->us(2002), 'PrayerUnborn', 2002));
+    }
+
+    public function testTheDayOfPenanceAndStVincentShare22JanuaryIn2003(): void
+    {
+        $y2003 = $this->us(2003);
+        self::assertSame(['2003-01-22', 2], self::dayAndGrade($y2003, 'PrayerUnborn', 2003));
+        self::assertSame(['2003-01-22', 2], self::dayAndGrade($y2003, 'StVincentDeacon', 2003));
+        $penance = self::occurrences($y2003, 'PrayerUnborn', 2003)[0];
+        self::assertSame('Day of penance for violations to the dignity of the human person committed through acts of abortion', $penance['name']);
+        self::assertSame(['purple'], $penance['color']);
+    }
+
+    public function testTheDayOfPenanceMovesFromASundayIn2006(): void
+    {
+        self::assertSame(['2006-01-23', 2], self::dayAndGrade($this->us(2006), 'PrayerUnborn', 2006));
+    }
+
+    public function testIn2011StVincentIsStillOn22January(): void
+    {
+        $y2011 = $this->us(2011);
+        self::assertSame(['2011-01-22', 2], self::dayAndGrade($y2011, 'PrayerUnborn', 2011));
+        self::assertStringStartsWith('2011-01-22', self::dateOf($y2011, 'StVincentDeacon', 2011));
+    }
+
+    public function testFrom2012TheDayOfPrayerHasItsCurrentName(): void
+    {
+        $y2012 = $this->us(2012);
+        self::assertSame('[ USA ] Day of Prayer for the Legal Protection of Unborn Children', self::nameOf($y2012, 'PrayerUnborn', 2012));
+        self::assertCount(1, self::occurrences($y2012, 'PrayerUnborn', 2012));
+        // 22 January 2012 is a Sunday, so St Vincent is checked in 2013
+        self::assertStringStartsWith('2013-01-23', self::dateOf($this->us(2013), 'StVincentDeacon', 2013));
+    }
+
+    public function testThanksgivingCitesItsDecree(): void
+    {
+        self::assertTrue(self::has($this->us(1970), 'ThanksgivingDay', 1970));
+        $us = json_decode((string) file_get_contents(dirname(__DIR__, 2) . '/jsondata/sourcedata/rite/roman/calendars/nations/US/US.json'), true, 512, JSON_THROW_ON_ERROR);
+        self::assertIsArray($us);
+        self::assertIsArray($us['litcal']);
+        $dates = [];
+        foreach ($us['litcal'] as $row) {
+            self::assertIsArray($row);
+            self::assertIsArray($row['liturgical_event']);
+            self::assertIsArray($row['metadata']);
+            if ('ThanksgivingDay' === $row['liturgical_event']['event_key']) {
+                self::assertIsArray($row['metadata']['decree'] ?? null);
+                $dates[] = $row['metadata']['decree']['date'] ?? null;
+            }
+        }
+        self::assertSame(['1969-06-01'], $dates);
+    }
+
     /**
      * @param list<array<string,mixed>> $events
      * @return array{0:string,1:mixed}
