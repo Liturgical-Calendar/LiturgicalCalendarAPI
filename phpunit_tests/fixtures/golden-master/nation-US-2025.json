@@ -19929,7 +19929,7 @@
             ]
         },
         {
-            "text": "The optional memorial 'Saint Paul of the Cross, Priest' has been moved from October 19th to October 20th since the year 2012 in the national calendar 'US', applicable to the year 2025.",
+            "text": "The optional memorial 'Saint Paul of the Cross, Priest' has been moved from October 19th to October 20th since the year 1991 in the national calendar 'US' as per a decree of the Apostolic See (Prot. N. CD 885/90), applicable to the year 2025.",
             "kind": "moved",
             "date": "2025-10-20T00:00:00+00:00",
             "event_keys": [
@@ -19938,14 +19938,14 @@
             ]
         },
         {
-            "text": "The grade of the celebration 'StsJeanBrebeuf' has been changed to 'Memorial' in the national calendar 'US' since the year 1970 (source unknown #handleNationalCalendarEvents), but could not be applied to the year 2025 because the celebration was not found.",
+            "text": "The grade of the celebration 'StsJeanBrebeuf' has been changed to 'Memorial' in the national calendar 'US' since the year 1972 (source unknown #handleNationalCalendarEvents), but could not be applied to the year 2025 because the celebration was not found.",
             "kind": "not_applied",
             "event_keys": [
                 "StsJeanBrebeuf"
             ]
         },
         {
-            "text": "The optional memorial '[ USA ] Thanksgiving' has been added on <i>fourth thursday of november</i> since the year 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
+            "text": "The optional memorial '[ USA ] Thanksgiving' has been added on <i>fourth thursday of november</i> since the year 1970 (a decree of the Apostolic See #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
             "kind": "added",
             "date": "2025-11-27T00:00:00+00:00",
             "event_keys": [
@@ -19971,7 +19971,7 @@
             ]
         },
         {
-            "text": "The Memorial '[ USA ] Day of Prayer for the Legal Protection of Unborn Children' has been added on January 22nd since the year 2011 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
+            "text": "The Memorial '[ USA ] Day of Prayer for the Legal Protection of Unborn Children' has been added on January 22nd since the year 2012 (a decree of the Apostolic See (Prot. N. 578/10/L) #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2025.",
             "kind": "added",
             "date": "2025-01-22T00:00:00+00:00",
             "event_keys": [

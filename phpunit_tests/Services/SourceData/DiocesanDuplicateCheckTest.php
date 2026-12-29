@@ -169,7 +169,8 @@ final class DiocesanDuplicateCheckTest extends TestCase
         $missalI18n['TestItalianSaint'] = 'San Testio di Esempio, sacerdote';
         file_put_contents($missalI18nFile, json_encode($missalI18n, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
         self::addDiocesanRows('US', 'boston_us', 'Archdiocese of Boston (Massachusetts)', 'en_US', [
-            // St Damien de Veuster is in the 2011 edition only (the 1985 Sacramentary gives St Elizabeth Ann Seton in 2011)
+            // St Damien de Veuster is in the 2011 edition only (the 1985 Sacramentary gives St Elizabeth Ann Seton in 2011);
+            // before 27 November 2011 the US calendar's own decree row gives him (#1331)
             'TestDamien2011'    => [10, 5, 2011, 2012, 'Saint Damien de Veuster, Priest'],
             'TestDamien2012'    => [10, 5, 2012, 2013, 'Saint Damien de Veuster, Priest'],
             // The 1985 Sacramentary's Our Lady of Guadalupe ends with its row's until_year, 1999
@@ -290,7 +291,10 @@ final class DiocesanDuplicateCheckTest extends TestCase
 
     public function testANationalMissalCountsFromAndUntilTheDaysItIsInForce(): void
     {
-        self::assertSame([], self::about(self::report()['failures'], 'TestDamien2011'), '10 May 2011 is before 27 November 2011');
+        // 10 May 2011 is before 27 November 2011: the row meets the national calendar's decree row, not the 2011 edition (#1331)
+        $damien2011 = implode("\n", self::about(self::report()['failures'], 'TestDamien2011'));
+        self::assertStringContainsString('of the national calendar US', $damien2011);
+        self::assertStringNotContainsString('propriumdesanctis_US_2011', $damien2011, '10 May 2011 is before 27 November 2011');
         self::assertCount(1, self::about(self::report()['failures'], 'TestDamien2012'));
         self::assertStringContainsString('`StDamienVeuster`', self::about(self::report()['failures'], 'TestDamien2012')[0]);
         self::assertStringContainsString('of the propriumdesanctis_US_1985', implode("\n", self::about(self::report()['failures'], 'TestGuadalupe1990')));

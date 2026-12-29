@@ -13927,21 +13927,24 @@
             "liturgical_season_lcl": "Tempus per annum"
         },
         {
-            "event_key": "OrdWeekday25Friday",
-            "name": "Feria VI hebdomadæ vigesimæ quintæ per annum",
+            "event_key": "StPioPietrelcina",
+            "name": "Sancti Pii de Pietrelcina, presbyteri",
             "color": [
-                "green"
+                "white"
             ],
             "color_lcl": [
-                "viridis"
+                "albus"
             ],
-            "grade": 0,
-            "grade_lcl": "feria",
-            "grade_abbr": "f",
+            "grade": 3,
+            "grade_lcl": "Memoria obligatoria",
+            "grade_abbr": "M",
             "grade_display": null,
-            "common": [],
-            "common_lcl": "",
-            "type": "mobile",
+            "common": [
+                "Pastors:For One Pastor",
+                "Holy Men and Women:For Religious"
+            ],
+            "common_lcl": "De Communi pastorum: pro uno pastore, vel de Communi sanctorum: pro religiosis",
+            "type": "fixed",
             "date": "2005-09-23T00:00:00+00:00",
             "year": 2005,
             "month": 9,
@@ -13951,8 +13954,7 @@
             "day_of_the_week_iso8601": 5,
             "day_of_the_week_short": "Fer. VI",
             "day_of_the_week_long": "Feria VI",
-            "liturgical_year": "ANNUM I",
-            "psalter_week": 1,
+            "psalter_week": 0,
             "liturgical_season": "ORDINARY_TIME",
             "liturgical_season_lcl": "Tempus per annum"
         },
@@ -18156,6 +18158,12 @@
                 "date": "2005-11-24T00:00:00+00:00",
                 "timezone_type": 3,
                 "timezone": "UTC"
+            },
+            {
+                "event_key": "StPioPietrelcina",
+                "date": "2005-09-23T00:00:00+00:00",
+                "timezone_type": 3,
+                "timezone": "UTC"
             }
         ],
         "memorials_keys": [
@@ -18212,7 +18220,8 @@
             "PresentationMary",
             "StCecilia",
             "StAndrewKimTaegon",
-            "StAndrewDungLac"
+            "StAndrewDungLac",
+            "StPioPietrelcina"
         ],
         "suppressed_events": [
             {

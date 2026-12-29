@@ -20083,7 +20083,7 @@
             ]
         },
         {
-            "text": "The optional memorial 'Saint Vincent, Deacon and Martyr' has been moved from January 22nd to January 23rd since the year 2011 in the national calendar 'US', applicable to the year 2023.",
+            "text": "The optional memorial 'Saint Vincent, Deacon and Martyr' has been moved from January 22nd to January 23rd since the year 2012 in the national calendar 'US', applicable to the year 2023.",
             "kind": "moved",
             "date": "2023-01-23T00:00:00+00:00",
             "event_keys": [
@@ -20092,7 +20092,7 @@
             ]
         },
         {
-            "text": "The optional memorial '<i>Saint Paul of the Cross, Priest</i>' is transferred from October 19th to October 20th as per the 2011 Roman Missal issued by the USCCB, to make room for '<i>Saint John Brebeuf (elevated to memorial)</i>': applicable to the year 2023.",
+            "text": "The optional memorial '<i>Saint Paul of the Cross, Priest</i>' is transferred from October 19th to October 20th as per a decree of the Apostolic See (Prot. N. CD 885/90), to make room for '<i>Saint John Brebeuf (elevated to memorial)</i>': applicable to the year 2023.",
             "kind": "moved",
             "date": "2023-10-20T00:00:00+00:00",
             "event_keys": [
@@ -20101,7 +20101,7 @@
             ]
         },
         {
-            "text": "The grade of the optional memorial 'Saints John de Brébeuf and Isaac Jogues, Priests, and Companions, Martyrs' has been changed to 'Memorial' in the national calendar 'US' since the year 1970 (source unknown #handleNationalCalendarEvents), applicable to the year 2023.",
+            "text": "The grade of the optional memorial 'Saints John de Brébeuf and Isaac Jogues, Priests, and Companions, Martyrs' has been changed to 'Memorial' in the national calendar 'US' since the year 1972 (source unknown #handleNationalCalendarEvents), applicable to the year 2023.",
             "kind": "grade_changed",
             "date": "2023-10-19T00:00:00+00:00",
             "event_keys": [
@@ -20109,7 +20109,7 @@
             ]
         },
         {
-            "text": "The optional memorial '[ USA ] Thanksgiving' has been added on <i>fourth thursday of november</i> since the year 1970 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2023.",
+            "text": "The optional memorial '[ USA ] Thanksgiving' has been added on <i>fourth thursday of november</i> since the year 1970 (a decree of the Apostolic See #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2023.",
             "kind": "added",
             "date": "2023-11-23T00:00:00+00:00",
             "event_keys": [
@@ -20143,7 +20143,7 @@
             ]
         },
         {
-            "text": "The Memorial '[ USA ] Day of Prayer for the Legal Protection of Unborn Children' has been added on January 23rd since the year 2011 (unknown #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2023.",
+            "text": "The Memorial '[ USA ] Day of Prayer for the Legal Protection of Unborn Children' has been added on January 23rd since the year 2012 (a decree of the Apostolic See (Prot. N. 578/10/L) #createNewRegionalOrNationalLiturgicalEvent), applicable to the year 2023.",
             "kind": "added",
             "date": "2023-01-23T00:00:00+00:00",
             "event_keys": [
@@ -20169,7 +20169,7 @@
             ]
         },
         {
-            "text": "In the year 2023, the optional memorial '<i>Saint Vincent, Deacon and Martyr</i>' has been suppressed by the Memorial '<i>[ USA ] Day of Prayer for the Legal Protection of Unborn Children</i>', added on January 23rd since the year 2011 (unknown #createNewRegionalOrNationalLiturgicalEvent).",
+            "text": "In the year 2023, the optional memorial '<i>Saint Vincent, Deacon and Martyr</i>' has been suppressed by the Memorial '<i>[ USA ] Day of Prayer for the Legal Protection of Unborn Children</i>', added on January 23rd since the year 2012 (a decree of the Apostolic See (Prot. N. 578/10/L) #createNewRegionalOrNationalLiturgicalEvent).",
             "kind": "suppressed",
             "date": "2023-01-23T00:00:00+00:00",
             "event_keys": [

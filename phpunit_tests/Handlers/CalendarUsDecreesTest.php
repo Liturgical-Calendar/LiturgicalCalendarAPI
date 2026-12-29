@@ -281,6 +281,31 @@ final class CalendarUsDecreesTest extends AbstractHandlerTestCase
         self::assertSame(['1969-06-01'], $dates);
     }
 
+    public function testNoCelebrationIsDoubledInTheYearsAnEditionTakesEffect(): void
+    {
+        $root = dirname(__DIR__, 2) . '/jsondata/sourcedata/rite/roman/';
+        $keys = [];
+        foreach (['calendars/nations/US/US.json', 'missals/propriumdesanctis_US_1974/propriumdesanctis_US_1974.json', 'missals/propriumdesanctis_US_1985/propriumdesanctis_US_1985.json', 'missals/propriumdesanctis_US_2011/propriumdesanctis_US_2011.json'] as $file) {
+            $data = json_decode((string) file_get_contents($root . $file), true, 512, JSON_THROW_ON_ERROR);
+            self::assertIsArray($data);
+            $rows = $data['litcal'] ?? $data;
+            self::assertIsArray($rows);
+            foreach ($rows as $row) {
+                self::assertIsArray($row);
+                $event = $row['liturgical_event'] ?? $row;
+                self::assertIsArray($event);
+                self::assertIsString($event['event_key']);
+                $keys[$event['event_key']] = true;
+            }
+        }
+        foreach ([1974, 1985, 2011] as $year) {
+            $events = $this->us($year);
+            foreach (array_keys($keys) as $eventKey) {
+                self::assertLessThanOrEqual(1, count(self::occurrences($events, $eventKey, $year)), "{$eventKey} in {$year}");
+            }
+        }
+    }
+
     /**
      * @param list<array<string,mixed>> $events
      * @return array{0:string,1:mixed}
