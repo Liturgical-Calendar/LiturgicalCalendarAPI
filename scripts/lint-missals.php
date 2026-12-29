@@ -109,12 +109,15 @@ $decodeJson = static function (string $path, array &$failures): mixed {
     }
 };
 
-/** A year given as an integer or a whole-valued float (1999.0), or null for anything else. */
+/**
+ * A year given as an integer or a whole-valued float (1999.0), or null for anything else. A float
+ * past the API's range (1970-9999) is not cast, since a huge one would become 0; the schema refuses it.
+ */
 $wholeYear = static function (mixed $value): ?int {
     if (is_int($value)) {
         return $value;
     }
-    return is_float($value) && floor($value) === $value ? (int) $value : null;
+    return is_float($value) && floor($value) === $value && $value >= 0 && $value <= 9999 ? (int) $value : null;
 };
 
 /** Render a path relative to the project root, so failure lines stay readable. */

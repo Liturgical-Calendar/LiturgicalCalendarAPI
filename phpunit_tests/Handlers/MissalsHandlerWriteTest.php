@@ -566,6 +566,21 @@ final class MissalsHandlerWriteTest extends AbstractHandlerTestCase
         self::assertSame($before, self::sourceTreeFingerprint(), 'A refused write must leave the tree untouched');
     }
 
+    /** A year past the API's range (1970-9999) is refused, not cast: 18446744073709551616.0 would become 0 (#1331). */
+    public function testAWriteRefusesAYearPastTheApisRange(): void
+    {
+        $before = self::sourceTreeFingerprint();
+
+        try {
+            $this->write('PATCH', RomanMissal::USA_EDITION_1985, 'MarieDurocher', '{"until_year": 18446744073709551616.0}');
+            self::fail('A year past 9999 must not be stored');
+        } catch (ValidationException $e) {
+            self::assertStringContainsString('until_year', $e->getMessage());
+        }
+
+        self::assertSame($before, self::sourceTreeFingerprint(), 'A refused write must leave the tree untouched');
+    }
+
     public function testAWriteAcceptsARangeOfYearsThatIsNotEmpty(): void
     {
         $this->write('PATCH', RomanMissal::USA_EDITION_1985, 'OurLadyOfGuadalupe', ['since_year' => 1985, 'until_year' => 1999]);

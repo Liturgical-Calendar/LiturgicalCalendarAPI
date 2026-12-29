@@ -44,11 +44,13 @@
         "since_year": {
             "type": "integer",
             "minimum": 1970,
+            "maximum": 9999,
             "description": "The first year the celebration is kept (see PropriumDeSanctis.json)."
         },
         "until_year": {
             "type": "integer",
             "minimum": 1971,
+            "maximum": 9999,
             "description": "The first year the celebration is no longer kept, exclusive (see PropriumDeSanctis.json)."
         },
         "i18n": {
