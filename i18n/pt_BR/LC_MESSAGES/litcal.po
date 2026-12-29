@@ -7,9 +7,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-29 00:45+0000\n"
-"PO-Revision-Date: 2026-12-26 17:41+0000\n"
+"PO-Revision-Date: 2026-12-29 01:37+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://translate.johnromanodorazio.com/"
 "projects/liturgical-calendar/liturgical-calendar-api/api-strings/pt_BR/>\n"
@@ -984,8 +984,8 @@ msgid ""
 "The %1$s '%2$s' has been added on %3$s since %4$s (%5$s), applicable to the "
 "year %6$d."
 msgstr ""
-"O %1$s '%2$s' foi adicionado em %3$s desde o ano %4$d (%5$s), aplicável ao "
-"ano %6$d."
+"A %1$s '%2$s' foi adicionada em %3$s desde %4$s (%5$s), aplicável ao ano "
+"%6$d."
 
 #: src/Handlers/CalendarHandler.php:3377 src/Handlers/CalendarHandler.php:3615
 msgid ""
@@ -1070,8 +1070,8 @@ msgid ""
 "usually celebrated on %6$s, is suppressed by the %7$s '%8$s' in the year "
 "%9$d."
 msgstr ""
-"O %1$s '%2$s', adicionado no %3$s do Missal Romano desde o ano %4$d (%5$s) e "
-"geralmente celebrado em %6$s, é suprimido pelo %7$s '%8$s' no ano %9$d."
+"A %1$s '%2$s', adicionada no %3$s do Missal Romano desde %4$s (%5$s) e "
+"normalmente celebrada em %6$s, é suprimida pela %7$s '%8$s' no ano %9$d."
 
 #. translators:
 #.  1. Grade or rank of the liturgical event
@@ -1279,8 +1279,8 @@ msgid ""
 "The optional memorial '%1$s' has been transferred from Dec. 12 to Aug. 12 "
 "since %4$s (%2$s), applicable to the year %3$d."
 msgstr ""
-"A memória facultativa '%1$s' foi transferida de 12 de dez. para 12 de ago. "
-"desde o ano 2002 (%2$s), aplicável ao ano %3$d."
+"A memória opcional '%1$s' foi transferida de 12 de dezembro para 12 de "
+"agosto desde %4$s (%2$s), aplicável ao ano %3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year, 4: Day from which the transfer applies
 #: src/Handlers/CalendarHandler.php:4334
@@ -1290,9 +1290,9 @@ msgid ""
 "a Sunday or Solemnity were it on Dec. 12, has however been transferred to "
 "Aug. 12 since %4$s (%2$s), applicable to the year %3$d."
 msgstr ""
-"A memória facultativa '%1$s', que teria sido suprimida este ano por um "
-"domingo ou solenidade se fosse em 12 de dez., foi transferida para 12 de "
-"ago. desde o ano 2002 (%2$s), aplicável ao ano %3$d."
+"A memória opcional '%1$s', que neste ano teria sido substituída por um "
+"domingo ou uma solenidade se estivesse em 12 de dezembro, no entanto foi "
+"transferida para 12 de agosto desde %4$s (%2$s), aplicável ao ano %3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year, 4: Coinciding LiturgicalEvent grade, 5: Coinciding LiturgicalEvent name, 6: Day from which the transfer applies
 #: src/Handlers/CalendarHandler.php:4355
@@ -1302,9 +1302,9 @@ msgid ""
 "since %6$s (%2$s), applicable to the year %3$d. However, it is superseded by "
 "the %4$s '%5$s' in the year %3$d."
 msgstr ""
-"A memória facultativa '%1$s' foi transferida de 12 de dezembro para 12 de "
-"agosto desde o ano de 2002 (%2$s), aplicável ao ano %3$d. No entanto, é "
-"substituída pelo %4$s '%5$s' no ano %3$d."
+"A memória opcional '%1$s' foi transferida de 12 de dezembro para 12 de "
+"agosto desde %6$s (%2$s), aplicável ao ano %3$d. No entanto, ela é "
+"substituída pela %4$s '%5$s' no ano %3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information
 #: src/Handlers/CalendarHandler.php:4395
