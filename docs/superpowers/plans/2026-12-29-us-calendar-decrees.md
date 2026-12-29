@@ -212,8 +212,7 @@ rows as well as on `makePatron`. St Pio is one `createNew` item in `decrees.json
     - 1982 has no KateriTekakwitha, MarieDurocher or StAndreBessette;
     - in 1983, KateriTekakwitha is on 07-14 with grade 3 and the name `[ USA ] Blessed Kateri Tekakwitha, Virgin`;
     - in 1983, MarieDurocher is on 10-06 with grade 2;
-    - in 1983, StAndreBessette is on 01-06 with grade 2. 6 January 1983 is a Thursday, so check against Epiphany, which
-      the US keeps on a Sunday.
+    - in 1983, StAndreBessette is on 01-06 with grade 2.
   - `testBessetteIsOn6January1985BeforeThe1985Edition`: once.
   - `testGuadalupeIsAFeastFrom1988`: 1987 grade 3, 1988 and 1998 grade 4.
   - `testBrebeufIsAUsMemorialFrom1972`: 1971 grade 2, 1972 grade 3.
