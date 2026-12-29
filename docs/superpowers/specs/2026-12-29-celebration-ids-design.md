@@ -91,8 +91,10 @@ Measured on 29 December 2026, by a heuristic match (day and name) that the regis
   B keeps a prefix change away from the API and its clients.
 - **Links to Cathopedia.** (A) the registry stores a QID per entry; (B) Cathopedia's items reference the CLEDR IDs and
   the registry stores no QID. **Chosen: B.** The slugs settle identity on their own (rule 3), and a registry has no
-  need to reference the ontology: the ontology references the registries. crmedr keeps Wikidata references only to
-  disambiguate the single persons a eulogy names, which is not a need of a catalogue of celebrations.
+  need to reference the ontology: the ontology references the registries and is constrained by them, as Wikidata can
+  reference Unicode's CLDR while CLDR has no need to reference Wikidata. crmedr refers to Wikidata or Cathopedia items
+  only to tell apart the same-named persons and places a eulogy names, where the text alone is ambiguous; a catalogue
+  of celebrations has no such need.
 - **Order of work.** (A) build and review the registry in CLEDR, then swap the API from it; (B) mint in the API, fill
   CLEDR afterwards. **Chosen: A.** CLEDR is the authority, and IDs minted before review could need a second rename.
 
@@ -173,8 +175,13 @@ each person a celebration names, and even then they would belong to those mentio
 
 ## Cathopedia, which refers to CLEDR
 
-The registry does not depend on Cathopedia; Cathopedia's celebration items reference CLEDR. These rules for its items
-were agreed with the Task Force:
+Authority runs one way. The Dicasteries of the Holy See, the Bishops' Conferences and the dioceses are the ecclesial
+authority; the texts they promulgate (the Martyrology, the Missal, the decrees) are the textual authority; the
+registries are derived from the texts, give each thing a unique ID, and constrain it to represent its source
+faithfully; an ontology expresses the relationships between persons, places and celebrations and resolves
+ambiguities, taking its values from the registries rather than dictating them. So CLEDR informs and constrains
+Cathopedia, whose celebration items reference CLEDR, and does not depend on it. These rules for its items were agreed
+with the Task Force:
 
 - **A celebration item does not depend on a calendar**, as a CLEDR ID does not. It states what is celebrated (P58), its
   eulogies (P71), its titles, and the celebration's ID (today the API's key, P59; from v6 the CLEDR ID).
