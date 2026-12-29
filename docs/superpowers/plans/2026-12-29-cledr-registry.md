@@ -201,8 +201,9 @@ A linter checks the registry against the rules of the spec; a report lists every
   `owner: null`, `status: provisional`, starting with `BlStefanWyszynski` (Poland) and the others the spec names that the
   inventory holds (Benedict Daswa, Miroslav Bulešić, Clara Fey); the report's provisional list shows them. A saint whose
   eulogy a decree issued is never provisional, even when crmedr has no entry for it yet: search `docs/decrees/` in the
-  API for *elogium* first, and seed each one found with `status: draft` and a `note` citing the decree, which overrides
-  the universal layer's default below. Paul VI is such a saint (`StPaulVI`, Prot. N. 29/19, a 29 May elogium): his
+  API for *elogium* first, and seed each one found with `kind: sanctorale`, `owner: null`, `status: draft` and a `note`
+  citing the decree, which override the defaults of the layer that creates the key (a national `createNew` would
+  otherwise make it `particular` with an owner). Paul VI is such a saint (`StPaulVI`, Prot. N. 29/19, a 29 May elogium): his
   entry waits for crmedr's ID, and the report lists it among the eulogies crmedr has yet to mint.
 
 - [ ] **Step 1: Write the failing tests:** `fold('Beatæ Mariæ')=='beatae mariae'`;
@@ -215,8 +216,9 @@ A linter checks the registry against the rules of the spec; a report lists every
   CECDR entry is `circ:us-boston` → owner `us-boston`); `test_key_in_two_missals_makes_one_entry`;
   `test_curated_beats_matcher`; `test_curated_status_makes_wyszynski_provisional` (fixture `nation:PL` createNew
   `BlStefanWyszynski`, no eulogy, curated `status: provisional` → `status: provisional`, `owner: null`, `kind:
-  sanctorale`, not `pl:`); `test_decree_eulogy_is_not_provisional` (fixture `StPaulVI`, no crmedr eulogy, curated
-  `status: draft` with its decree note → `status: draft`, listed in the report's eulogies to mint);
+  sanctorale`, not `pl:`); `test_decree_eulogy_is_not_provisional` (fixture `StPaulVI` created on `nation:PL`, no crmedr
+  eulogy, curated as above → `kind: sanctorale`, `owner: null`, id without `pl:`, `status: draft`, listed in the
+  report's eulogies to mint);
   `test_rerun_leaves_edited_entry_unchanged` (edit an added entry's `title_la`, rerun,
   entry identical); `test_report_lists_heuristic_and_ambiguous` (report contains every `other-day` and `minted` entry
   and every entry whose slug is in `data/crmedr_ambiguous_slugs.json`).
