@@ -109,6 +109,14 @@ $decodeJson = static function (string $path, array &$failures): mixed {
     }
 };
 
+/** A year given as an integer or a whole-valued float (1999.0), or null for anything else. */
+$wholeYear = static function (mixed $value): ?int {
+    if (is_int($value)) {
+        return $value;
+    }
+    return is_float($value) && floor($value) === $value ? (int) $value : null;
+};
+
 /** Render a path relative to the project root, so failure lines stay readable. */
 $relative = static function (string $path): string {
     return str_starts_with($path, Router::$apiFilePath)
@@ -189,8 +197,11 @@ foreach (Rite::cases() as $rite) {
             $declaredKeys[] = $row['event_key'];
 
             // A row kept in no year would vanish from every calendar in silence (#1331).
-            if (is_int($row['since_year'] ?? null) && is_int($row['until_year'] ?? null) && $row['since_year'] >= $row['until_year']) {
-                $failures[] = $relative($structureFile) . ": `{$row['event_key']}` gives since_year {$row['since_year']}, not before its until_year {$row['until_year']}, so it is kept in no year";
+            // A whole-valued float (1999.0) is that year to json_decode()'s reader as much as 1999 is.
+            $sinceYear = $wholeYear($row['since_year'] ?? null);
+            $untilYear = $wholeYear($row['until_year'] ?? null);
+            if (null !== $sinceYear && null !== $untilYear && $sinceYear >= $untilYear) {
+                $failures[] = $relative($structureFile) . ": `{$row['event_key']}` gives since_year {$sinceYear}, not before its until_year {$untilYear}, so it is kept in no year";
             }
 
             // Only a national Missal's rows have years of their own: the General Roman and Ambrosian

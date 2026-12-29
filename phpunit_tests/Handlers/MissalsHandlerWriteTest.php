@@ -530,13 +530,15 @@ final class MissalsHandlerWriteTest extends AbstractHandlerTestCase
         self::assertSame($before, self::sourceTreeFingerprint(), 'A refused write must leave the tree untouched');
     }
 
-    /** @return array<string, array{array<string, int>}> */
+    /** @return array<string, array{array<string, int|float>}> */
     public static function emptyYearRanges(): array
     {
         return [
             'equal bounds'                                   => [['since_year' => 1999, 'until_year' => 1999]],
             'reversed bounds'                                => [['since_year' => 2000, 'until_year' => 1999]],
             'a since_year at or after the stored until_year' => [['since_year' => 1999]],
+            'a whole-valued float since_year'                => [['since_year' => 1999.0, 'until_year' => 1999]],
+            'a whole-valued float until_year'                => [['since_year' => 1999, 'until_year' => 1999.0]],
         ];
     }
 
@@ -544,7 +546,7 @@ final class MissalsHandlerWriteTest extends AbstractHandlerTestCase
      * A row whose since_year is not before its until_year is kept in no year: refused, not stored (#1331).
      * The merged row is checked, so a PATCH of one bound is weighed against the other one stored.
      *
-     * @param array<string, int> $payload
+     * @param array<string, int|float> $payload
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('emptyYearRanges')]
     public function testAWriteRefusesAnEmptyRangeOfYears(array $payload): void
