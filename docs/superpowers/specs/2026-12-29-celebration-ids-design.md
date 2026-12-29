@@ -55,8 +55,9 @@ Measured on 29 December 2026, by a heuristic match (day and name) that the regis
 - **The day differs.** A proper calendar often keeps a saint on another day than the eulogy's: St Stanislaus Kostka
   (eulogy 15 August, Poland 18 September), St John Sarkander (17 March, Poland 30 May), St Gaspar del Bufalo
   (28 December, Rome 21 October).
-- **No eulogy, about 100.** About 15 beatified or canonized after 2004 (Paul VI, Wyszyński, Benedict Daswa, Bulešić,
-  Clara Fey); about 40 not about a person: Marian titles (Częstochowa, Queen of Poland, Salus Populi Romani), dedication
+- **No eulogy in the 2004 edition, about 100.** About 15 beatified or canonized after 2004 (Paul VI, Wyszyński,
+  Benedict Daswa, Bulešić, Clara Fey), some of whom have one from a later decree: Paul VI's, of 29 May, came with the
+  decree of 25 January 2019 (Prot. N. 29/19); about 40 not about a person: Marian titles (Częstochowa, Queen of Poland, Salus Populi Romani), dedication
   anniversaries, collective feasts (All Saints of Africa, of Sicily, of the Roman Church), a Eucharistic miracle, civil
   days (Canada Day, Thanksgiving); the rest are companions in a group eulogy (the Gorcum and Košice martyrs), whom only
   crmedr's person IDs name, or saints under another name.

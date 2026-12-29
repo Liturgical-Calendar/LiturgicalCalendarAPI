@@ -201,7 +201,11 @@ A linter checks the registry against the rules of the spec; a report lists every
   `passio-ioannis-baptistae`, each with both eulogies `mr:0624-ioannes-baptista` and `mr:0829-ioannes-baptista`; and the
   saints of proper calendars beatified or canonized after 2004 with no eulogy (spec rule 7), each `kind: sanctorale`,
   `owner: null`, `status: provisional`, starting with `BlStefanWyszynski` (Poland) and the others the spec names that the
-  inventory holds (Paul VI, Benedict Daswa, Miroslav Bulešić, Clara Fey); the report's provisional list shows them.
+  inventory holds (Benedict Daswa, Miroslav Bulešić, Clara Fey); the report's provisional list shows them. A saint whose
+  eulogy a decree issued is never provisional, even when crmedr has no entry for it yet: search `docs/decrees/` in the
+  API for *elogium* first, and seed each one found with `status: draft` and a `note` citing the decree, which overrides
+  the universal layer's default below. Paul VI is such a saint (`StPaulVI`, Prot. N. 29/19, a 29 May elogium): his
+  entry waits for crmedr's ID, and the report lists it among the eulogies crmedr has yet to mint.
 
 - [ ] **Step 1: Write the failing tests:** `fold('Beatæ Mariæ')=='beatae mariae'`;
   `propose_slug('Sancti Stanislai, episcopi et martyris') == 'stanislai'` (a placeholder the review corrects; the test
@@ -213,7 +217,9 @@ A linter checks the registry against the rules of the spec; a report lists every
   CECDR entry is `circ:us-boston` → owner `us-boston`); `test_key_in_two_missals_makes_one_entry`;
   `test_curated_beats_matcher`; `test_curated_status_makes_wyszynski_provisional` (fixture `nation:PL` createNew
   `BlStefanWyszynski`, no eulogy, curated `status: provisional` → `status: provisional`, `owner: null`, `kind:
-  sanctorale`, not `pl:`); `test_rerun_leaves_edited_entry_unchanged` (edit an added entry's `cathopedia`, rerun,
+  sanctorale`, not `pl:`); `test_decree_eulogy_is_not_provisional` (fixture `StPaulVI`, no crmedr eulogy, curated
+  `status: draft` with its decree note → `status: draft`, listed in the report's eulogies to mint);
+  `test_rerun_leaves_edited_entry_unchanged` (edit an added entry's `cathopedia`, rerun,
   entry identical); `test_report_lists_heuristic_and_ambiguous` (report contains every `other-day` and `minted` entry
   and every entry whose slug is in `data/crmedr_ambiguous_slugs.json`).
 - [ ] **Step 2: Run** `python3 -m unittest tests.test_slugs tests.test_mint_sanctorale -v`. Expected: FAIL.
@@ -223,7 +229,8 @@ A linter checks the registry against the rules of the spec; a report lists every
   accepted only if exactly one slug matches. A key matched to several eulogies of one slug lists them all in
   `martyrology`. When no eulogy matches, the owner is the layer the key is created on (missal → universal: the key
   becomes `kind: sanctorale` with no owner and `status: provisional`, spec rule 7, which also covers a saint of a
-  proper calendar beatified or canonized after 2004: `data/sanctorale_curated.json` may set its `status`; nation → its ISO in lowercase;
+  proper calendar beatified or canonized after 2004: `data/sanctorale_curated.json` may set its `status`; nation → its
+  ISO in lowercase;
   wider region → its id; diocese → its CECDR id via `cecdr.litcal_id`). `title_la` from the key's `la` name.
   `source`: the first layer's missal folder, or the decree `url` of the row. The report (`docs/mint-report.md`,
   regenerated on every run) has one table per tier, plus the ambiguous-slug list and the provisional list.
