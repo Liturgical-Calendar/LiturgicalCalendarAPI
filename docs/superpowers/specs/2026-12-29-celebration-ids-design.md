@@ -176,10 +176,13 @@ Once the registry is reviewed:
   second celebration of one kind get a form that fits the new syntax.
 - The API publishes the old→new mapping with the release, and the release notes point clients to it.
 - Requests that carry keys take only the new IDs, and the release notes list them, with the mapping as the way to
-  migrate: the `holydays_of_obligation` parameter of `/calendar` (its keys, `StJoseph` among them, are the engine's
-  hard-coded `HolyDaysOfObligation` list); and the editor's writes, whose paths or payloads name keys:
-  `/missals/{missal_id}/{event_key}`, `/temporale/{event_key}`, the lectionary's `{section}/{event_key}`, and the
-  calendar data and decrees sent to `/data` and `/decrees`. An old key there is rejected as unknown.
+  migrate. An old key there is rejected as unknown, or not found.
+  - Reads, open to every client: the `holydays_of_obligation` parameter of `/calendar` (its keys, `StJoseph` among
+    them, are the engine's hard-coded `HolyDaysOfObligation` list), and `GET /lectionary/{rite}/{section}/{event_key}`
+    (`/lectionary/roman/sanctorale/StJoseph`).
+  - The editor's writes, whose paths or payloads name keys: `PATCH /missals/{missal_id}/{event_key}`,
+    `DELETE /temporale/{event_key}` and the `/temporale` payloads, and the calendar data, decrees and tests sent to
+    `/data`, `/decrees` and `/tests`.
 - Weblate: the i18n files are renamed in the same commit, so their translations carry over rather than being
   re-translated; the components are locked during the swap.
 - Stored data that names keys (change requests, outbox rows) is migrated, and the migration refuses to run while live
