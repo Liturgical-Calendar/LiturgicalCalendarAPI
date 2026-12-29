@@ -22,8 +22,9 @@ rows as well as on `makePatron`. St Pio is one `createNew` item in `decrees.json
 - The `composer test:quick` baseline is 143 failures, all in `Tests\Routes\*`, which need a server on port 8001. Any
   failure outside that set is new.
 - `since_year` is inclusive and `until_year` exclusive: "1989–2011" means `since_year` 1989, `until_year` 2012.
-- New US names go in `jsondata/sourcedata/rite/roman/calendars/nations/US/i18n/en_US.json` with the prefix `[ USA ]` and
-  a space, like the file's existing names. This file is edited in the repo; never edit `.po` or `.mo` files.
+- New US names go in `jsondata/sourcedata/rite/roman/calendars/nations/US/i18n/en_US.json` without any prefix: no
+  `[ USA ]` or `[ US ]` (owner's decision; the nation belongs in data, not in a name read aloud). The file's existing
+  names keep theirs here; removing those is a follow-up. This file is edited in the repo; never edit `.po` or `.mo` files.
 - A `name_key` matches the `EventKey` pattern,
   `^([a-z]+_[a-z]+_)?[A-Z][a-zA-Z0-9]+(?:[A-Z][a-zA-Z0-9]+)*(?:_\d+)?(?:_vigil)?$`. Use `<event_key>_<first year>`, as
   in `StCatherineSiena_1970` in `IT.json`.
@@ -202,15 +203,15 @@ rows as well as on `makePatron`. St Pio is one `createNew` item in `decrees.json
     - StPeterClaver on 1972-09-09, grade 3;
     - StFrancesXCabrini on 1972-11-13, grade 3;
     - OurLadyOfGuadalupe on 1972-12-12;
-    - StElizabethSeton named `[ USA ] Blessed Elizabeth Ann Seton`;
+    - StElizabethSeton named `Blessed Elizabeth Ann Seton`;
     - no IndependenceDay.
   - `testSetonIsOn4January1974BeforeThe1974Edition`: present on 1974-01-04, once.
   - `testSetonIsSaintFrom1976`: 1975 `[ US ] Blessed Elizabeth Ann Seton`, 1976
-    `[ USA ] Saint Elizabeth Ann Seton, Religious`, 1986 `[ US ] Saint Elizabeth Ann Seton, Religious`.
-  - `testNeumannIsSaintFrom1978`: 1977 `[ US ] Blessed John Neumann, Bishop`, 1978 `[ USA ] Saint John Neumann, Bishop`.
+    `Saint Elizabeth Ann Seton, Religious`, 1986 `[ US ] Saint Elizabeth Ann Seton, Religious`.
+  - `testNeumannIsSaintFrom1978`: 1977 `[ US ] Blessed John Neumann, Bishop`, 1978 `Saint John Neumann, Bishop`.
   - `testThe1982DecreeIsInForceFrom1983`:
     - 1982 has no KateriTekakwitha, MarieDurocher or StAndreBessette;
-    - in 1983, KateriTekakwitha is on 07-14 with grade 3 and the name `[ USA ] Blessed Kateri Tekakwitha, Virgin`;
+    - in 1983, KateriTekakwitha is on 07-14 with grade 3 and the name `Blessed Kateri Tekakwitha, Virgin`;
     - in 1983, MarieDurocher is on 10-06 with grade 2;
     - in 1983, StAndreBessette is on 01-06 with grade 2.
   - `testBessetteIsOn6January1985BeforeThe1985Edition`: once.
@@ -218,7 +219,7 @@ rows as well as on `makePatron`. St Pio is one `createNew` item in `decrees.json
   - `testBrebeufIsAUsMemorialFrom1972`: 1971 grade 2, 1972 grade 3.
 
   In `CalendarUsSacramentaryTest`, `testThe1985EditionTakesOverOnFirstMarch1985` now expects 1985 Seton to be
-  `[ USA ] Saint Elizabeth Ann Seton, Religious`. `testOurLadyOfGuadalupeIsAUsMemorialUntilTheAmericasFeast` expects
+  `Saint Elizabeth Ann Seton, Religious`. `testOurLadyOfGuadalupeIsAUsMemorialUntilTheAmericasFeast` expects
   grade 4 in 1998; rename it `testOurLadyOfGuadalupeIsAUsFeastFrom1988`.
 
 - [ ] **Step 2: Run the tests and watch them fail**
@@ -239,7 +240,7 @@ rows as well as on `makePatron`. St Pio is one `createNew` item in `decrees.json
     `name_key` `StJohnNeumann_1978` for 1978–1985. Each reason gives the canonization date.
 
   Copy each row's `common` and `color` from the edition that later prints it (`propriumdesanctis_US_1974`, then
-  `US_1985`). Add the names to `en_US.json`: the editions' English names with the `[ USA ]` prefix, plus
+  `US_1985`). Add the names to `en_US.json`: the editions' English names, without a prefix, plus
   `StElizabethSeton_1976` and `StJohnNeumann_1978`. Add review decisions for the three register ids.
 
 - [ ] **Step 4: Run the tests and watch them pass**
@@ -261,13 +262,13 @@ rows as well as on `makePatron`. St Pio is one `createNew` item in `decrees.json
 
 - [ ] **Step 1: Write the failing tests**:
   - `testThe1989DecreeIsInForceFrom1989`:
-    - StKatharineDrexel on 1989-03-03, grade 2, `[ USA ] Blessed Katharine Drexel, Virgin`;
+    - StKatharineDrexel on 1989-03-03, grade 2, `Blessed Katharine Drexel, Virgin`;
     - StRoseDuchesne on 1989-11-18;
     - StJaneFrancesDeChantal on 1989-08-18.
   - `testSerraOn28August1989GivesWayToStAugustine`: no JuniperoSerra on 1989-08-28, and StAugustineHippo is there.
   - `testSerraIsOn1JulyFrom1990`: 1990-07-01 if that day is not a Sunday. Otherwise use 1991-07-01, and assert one
     occurrence.
-  - `testDrexelIsSaintFrom2001`: 2000 Blessed, 2001 `[ USA ] Saint Katharine Drexel, Virgin`.
+  - `testDrexelIsSaintFrom2001`: 2000 Blessed, 2001 `Saint Katharine Drexel, Virgin`.
   - `testChantalStaysOn18AugustIn2004`: on 2004-08-18 and not on 2004-08-12.
   - `testChantalIsOn12AugustIn2011`: on 2011-08-12.
 - [ ] **Step 2: Run the tests and watch them fail.** Expected: FAIL.
@@ -296,16 +297,16 @@ rows as well as on `makePatron`. St Pio is one `createNew` item in `decrees.json
 
 - [ ] **Step 1: Write the failing tests**:
   - `testThe1990DecreeIsInForceFrom1991`:
-    - MiguelPro on 1991-11-23, `[ USA ] Blessed Miguel Agustín Pro, Priest and Martyr`;
-    - JuanDiego on 1991-12-09, `[ USA ] Blessed Juan Diego`;
+    - MiguelPro on 1991-11-23, `Blessed Miguel Agustín Pro, Priest and Martyr`;
+    - JuanDiego on 1991-12-09, `Blessed Juan Diego`;
     - StPaulCross on 1991-10-20;
     - 1990 has none of the three, and StPaulCross is not on 1990-10-20.
-  - `testJuanDiegoIsSaintFrom2002`: 2002 `[ USA ] Saint Juan Diego Cuauhtlatoatzin`.
+  - `testJuanDiegoIsSaintFrom2002`: 2002 `Saint Juan Diego Cuauhtlatoatzin`.
   - `testJuanDiegoComesFromTheGeneralCalendarIn2008`: one occurrence, named `Saint Juan Diego Cuauhtlatoatzin`.
   - `testDamienIsOn15AprilIn2000`: present on 2000-04-15. It's a Lenten Saturday, so assert the date only.
-  - `testDamienIsOn10MayFrom2001`: 2001-05-10, Blessed. 2010 `[ USA ] Saint Damien de Veuster, Priest`.
+  - `testDamienIsOn10MayFrom2001`: 2001-05-10, Blessed. 2010 `Saint Damien de Veuster, Priest`.
   - `testBessetteIsSaintIn2011`: 2010 `[ US ] Blessed André Bessette, Religious`, 2011
-    `[ USA ] Saint André Bessette, Religious`.
+    `Saint André Bessette, Religious`.
   - `testCamillusMovesTo18JulyIn2011`: 2010 has no StCamillusDeLellis on 07-18, and KateriTekakwitha is on 2010-07-14.
     2011 has StCamillusDeLellis on 2011-07-18.
 
@@ -347,12 +348,12 @@ rows as well as on `makePatron`. St Pio is one `createNew` item in `decrees.json
   - `testThereIsNoDayOfPenanceIn2002`: no PrayerUnborn in 2002.
   - `testTheDayOfPenanceAndStVincentShare22JanuaryIn2003`: in 2003 (22 January is a Wednesday), both PrayerUnborn and
     StVincentDeacon are on 2003-01-22, each grade 2. PrayerUnborn is named
-    `[ USA ] Day of penance for violations to the dignity of the human person committed through acts of abortion`, with
+    `Day of penance for violations to the dignity of the human person committed through acts of abortion`, with
     color violet (`purple` in the data).
   - `testTheDayOfPenanceMovesFromASundayIn2006`: 22 January 2006 is a Sunday, so it is on 2006-01-23.
   - `testIn2011StVincentIsStillOn22January`: both are on 2011-01-22, and there is one PrayerUnborn.
   - `testFrom2012TheDayOfPrayerHasItsCurrentName`: 2012 PrayerUnborn
-    `[ USA ] Day of Prayer for the Legal Protection of Unborn Children`, and StVincentDeacon on 2012-01-23.
+    `KEEP Day of Prayer for the Legal Protection of Unborn Children`, and StVincentDeacon on 2012-01-23.
   - `testThanksgivingCitesItsDecree`: the 1970 calendar has ThanksgivingDay, and the row's `decree.date` is
     "1969-06-01". Read `US.json` directly for the second check.
 - [ ] **Step 2: Run the tests and watch them fail.** Expected: FAIL.

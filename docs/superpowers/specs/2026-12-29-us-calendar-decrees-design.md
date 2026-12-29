@@ -58,7 +58,8 @@ replaces it, without a duplicate. National rows honour `since_year` (inclusive) 
 Names of `US.json` rows come from `calendars/nations/US/i18n/en_US.json` (the US calendar's only locale), applied by
 `NationalData::setNames()` through `nameKeyOf()`: by `event_key`, except for `makePatron`, whose optional `name_key`
 (`LitCalItemMakePatron::nameKey()`) lets the row have a name of its own. Existing names there carry the prefix "`[ USA ]`" and a space;
-keep it for the new ones.
+the new ones carry no prefix (owner's decision: an application such as a voice assistant reads the name aloud, and the
+nation should come from data when the Proper is printed). Removing the existing prefixes is a follow-up.
 
 ## The engine change: `name_key`
 
@@ -183,7 +184,7 @@ penance in brackets, its sign for optional memorials, with a violet Mass. So the
 2010 calendar decree (Prot. 578/10/L, 2010-07-24), which took effect with the 2011 Missal; the 2011 ordo still has
 the penance text on 22 January, so the existing row starts in 2012. Its `decree` object cites 578/10/L with the
 USCCB newsletter URL (<https://www.usccb.org/upload/divine-worship-newsletter-aug-sept-2010.pdf>). The exact title of
-the 2003 row is the builder's to settle from the GIRM text, in the `[ USA ]` style.
+the 2003 row is the builder's to settle from the GIRM text, without a prefix.
 
 ### St Vincent (existing row)
 
