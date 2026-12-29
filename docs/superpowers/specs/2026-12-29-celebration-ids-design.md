@@ -66,9 +66,14 @@ Measured on 29 December 2026, by a heuristic match (day and name) that the regis
   `maria-a-iesu`, `petrus-de-alcantara`, `felix-nolae`, `beatrix-estensis`) and different groups under one slug
   (`claudius-et-socii`, `faustus-et-socii`); 5 more need confirming (`martyres-alexandriae`, among others). crmedr's day
   keeps them apart; without the day they need a disambiguator, which crmedr#324 asks crmedr to give them.
-- **Cathopedia.** The Wikibase at data.cathopedia.org has items for saints, some citing the Martyrology
-  (Q970 Gregorio Magno; Q4958 Stanislao Kostka, "Martirologio Romano, 15 agosto"); it has none yet for Queen of Poland.
-  Its API is reachable from a script.
+- **Cathopedia.** The Wikibase at data.cathopedia.org has two kinds of item. A person (instance of Q32, human person)
+  carries the eulogy IDs (P71) and the person IDs (P76): Q970 Gregorio Magno, Q4958 Stanislao Kostka. A celebration
+  (instance of Q514, liturgical day) celebrates (P58) a person or a mystery and carries the API's key (P59): Q1007 Saint
+  Gregory the Great, which celebrates Q970; Q560 Transfiguration of the Lord, which celebrates Q453, the Transfiguration
+  of Jesus. Only the celebration states the link; the person has none back. Most saints have a person item and no
+  celebration item yet, and there is none of either kind for Queen of Poland. Q1007 also carries the General Roman
+  Calendar's rank, precedence and season, which belong to that calendar, not to the celebration. Its API is reachable
+  from a script.
 - **CECDR** (CatholicOS/cecdr) has an ID for every diocese the API knows (`circ:us-boston`), cross-referenced by the
   API's `diocese_id`.
 
@@ -149,7 +154,9 @@ A machine-readable file in CLEDR (its name and layout are the builder's), one en
 
 - `id`, `rite` (one or both), `owner` (null, or the nation, region or circumscription), `kind` (temporale, sanctorale,
   generic, particular);
-- `cathopedia`: the subject's QID, for persons and for any celebration Cathopedia has an item for;
+- `cathopedia`: the QID of the celebration's own item (instance of Q514, liturgical day), never a person's. The entry
+  names no person QID: the persons are reached through the celebration's P58 and through the eulogy IDs in
+  `martyrology`, so the registry does not repeat a fact Cathopedia already states;
 - `martyrology`: the crmedr eulogy IDs, or the person IDs for a companion inside a group eulogy;
 - `title_la`, and `source`: the Missal edition (its CLBDR key) or the decree;
 - `litcal_keys`: every current LitCal key that becomes this ID (several keys can merge into one: the same saint under
@@ -160,7 +167,22 @@ The IDs themselves are to be CC0; the CDCF holds the rights to CLEDR and crmedr.
 
 The Catholic Engineering Task Force reviews the registry. The review confirms or corrects each heuristic match, sets the
 Cathopedia QIDs, and mints the IDs with no eulogy. Completing the QIDs before v6 is the aim, not a gate: where
-data.cathopedia.org has no item, one is created. Entries may ship as drafts or provisional IDs.
+data.cathopedia.org has no celebration item, one is created. Entries may ship as drafts or provisional IDs.
+
+## The model in Cathopedia
+
+The registry's QIDs rest on these rules for Cathopedia's items, agreed with the Task Force:
+
+- **A celebration item does not depend on a calendar**, as a CLEDR ID does not. It states what is celebrated (P58), its
+  eulogies (P71), its titles, and the API's key (P59, which mirrors the CLEDR ID from v6).
+- **Each fact is stated once.** "Celebrates" is stated on the celebration only; a person's celebrations are found by
+  querying the inverse, so the two sides cannot drift. No property names a calendar (no "celebrated in the General
+  Roman Calendar").
+- **What a calendar does with a celebration is a qualified statement on the celebration:** an "observed in" statement
+  whose value is the calendar's item, with the rank, the day and the years in force as qualifiers, and the decree's item
+  as its reference. Q1007's rank, precedence and season move into its General Roman Calendar statement; Poland's
+  solemnity of St Adalbert is a second statement on the same celebration, referenced by Poland's decree. The API's
+  source data stays the authority for every calendar's rows; Cathopedia states them with their sources.
 
 The registry covers the API's celebrations (about 880 keys), not every crmedr slug; the crmedr-wide collisions are
 settled once, in crmedr (crmedr#324), so that an office can later claim any bare slug safely.
@@ -197,7 +219,8 @@ Once the registry is reviewed:
   segment (`pl:…`) is not a usable element name.
 - ICS: each event's UID is built from its key, so a subscription to the v6 endpoint (or to `api/dev`, once the swap
   merges into development) sees every event replaced once. Each version is its own deployment (`api/v4`, `api/v5`,
-  `api/dev`), so a subscription to `api/v5` keeps the old keys and UIDs. The release notes say so.
+  `api/dev`), so a subscription to `api/v5` keeps the old keys and UIDs. `api/v5` stays available for six months after
+  v6 is released, so clients can adopt v6 in their own time; the release notes say so.
 - The Frontend and the component libraries move to the new keys in the same release.
 
 ## Deferred
