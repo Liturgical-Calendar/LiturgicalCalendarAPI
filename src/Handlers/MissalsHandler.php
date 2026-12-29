@@ -893,6 +893,13 @@ final class MissalsHandler extends AbstractHandler
             }
         }
 
+        // The schema admits 1999.0 as an integer: compare the year it means (#1331).
+        foreach (['since_year', 'until_year'] as $yearProperty) {
+            if (property_exists($merged, $yearProperty) && is_float($merged->{$yearProperty}) && floor($merged->{$yearProperty}) === $merged->{$yearProperty}) {
+                $merged->{$yearProperty} = (int) $merged->{$yearProperty};
+            }
+        }
+
         // A row kept in no year would vanish from every calendar in silence. The merged row is weighed,
         // so a PATCH of one bound is checked against the other one already stored (#1331).
         if (

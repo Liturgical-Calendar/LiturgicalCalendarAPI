@@ -98,10 +98,10 @@ final class MissalsHandlerWriteTest extends AbstractHandlerTestCase
     // ---------------------------------------------------------------------------------------
 
     /**
-     * @param array<string, mixed> $payload
+     * @param array<string, mixed>|string|null $payload a raw JSON string is sent as written (e.g. to keep `1999.0`)
      * @return array<string, mixed> the decoded response body
      */
-    private function write(string $method, string $missalId, string $eventKey, ?array $payload = null, Rite $rite = Rite::ROMAN): array
+    private function write(string $method, string $missalId, string $eventKey, array|string|null $payload = null, Rite $rite = Rite::ROMAN): array
     {
         MissalsHandler::$missalsIndex   = null;
         MissalsHandler::$missalsIndexes = [];
@@ -112,7 +112,8 @@ final class MissalsHandlerWriteTest extends AbstractHandlerTestCase
             \LiturgicalCalendar\Api\Http\Enum\RequestMethod::DELETE,
         ]);
         $prefix  = $rite === Rite::AMBROSIAN ? '/missals/ambrosian' : '/missals';
-        $request = $this->requestFor($method, "{$prefix}/{$missalId}/{$eventKey}", [], $payload);
+        $headers = is_string($payload) ? ['Content-Type' => 'application/json'] : [];
+        $request = $this->requestFor($method, "{$prefix}/{$missalId}/{$eventKey}", $headers, $payload);
 
         $this->lastResponse = $handler->handle($this->withOidcUser($request, 'editor-1'));
 
@@ -530,15 +531,16 @@ final class MissalsHandlerWriteTest extends AbstractHandlerTestCase
         self::assertSame($before, self::sourceTreeFingerprint(), 'A refused write must leave the tree untouched');
     }
 
-    /** @return array<string, array{array<string, int|float>}> */
+    /** @return array<string, array{array<string, int>|string}> */
     public static function emptyYearRanges(): array
     {
         return [
             'equal bounds'                                   => [['since_year' => 1999, 'until_year' => 1999]],
             'reversed bounds'                                => [['since_year' => 2000, 'until_year' => 1999]],
             'a since_year at or after the stored until_year' => [['since_year' => 1999]],
-            'a whole-valued float since_year'                => [['since_year' => 1999.0, 'until_year' => 1999]],
-            'a whole-valued float until_year'                => [['since_year' => 1999, 'until_year' => 1999.0]],
+            // raw JSON, since json_encode() would write 1999.0 as 1999
+            'a whole-valued float since_year'                => ['{"since_year": 1999.0, "until_year": 1999}'],
+            'a whole-valued float until_year'                => ['{"since_year": 1999, "until_year": 1999.0}'],
         ];
     }
 
@@ -546,10 +548,10 @@ final class MissalsHandlerWriteTest extends AbstractHandlerTestCase
      * A row whose since_year is not before its until_year is kept in no year: refused, not stored (#1331).
      * The merged row is checked, so a PATCH of one bound is weighed against the other one stored.
      *
-     * @param array<string, int|float> $payload
+     * @param array<string, int>|string $payload
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('emptyYearRanges')]
-    public function testAWriteRefusesAnEmptyRangeOfYears(array $payload): void
+    public function testAWriteRefusesAnEmptyRangeOfYears(array|string $payload): void
     {
         $before = self::sourceTreeFingerprint();
 
