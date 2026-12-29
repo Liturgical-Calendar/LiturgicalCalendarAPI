@@ -116,6 +116,52 @@ final class CalendarUsDecreesTest extends AbstractHandlerTestCase
         self::assertSame(3, self::dayAndGrade($this->us(1972), 'StsJeanBrebeuf', 1972)[1]);
     }
 
+    public function testThe1989DecreeIsInForceFrom1989(): void
+    {
+        $y1989 = $this->us(1989);
+        // 3 March 1989 is in Lent, where an optional memorial is kept only as a commemoration
+        self::assertSame(['1989-03-03', 1], self::dayAndGrade($y1989, 'StKatharineDrexel', 1989));
+        self::assertSame(['2000-03-03', 2], self::dayAndGrade($this->us(2000), 'StKatharineDrexel', 2000));
+        self::assertSame('Blessed Katharine Drexel, Virgin', self::nameOf($y1989, 'StKatharineDrexel', 1989));
+        self::assertSame(['1989-11-18', 2], self::dayAndGrade($y1989, 'StRoseDuchesne', 1989));
+        self::assertStringStartsWith('1989-08-18', self::dateOf($y1989, 'StJaneFrancesDeChantal', 1989));
+        self::assertCount(1, self::occurrences($y1989, 'StJaneFrancesDeChantal', 1989));
+    }
+
+    public function testSerraOn28August1989GivesWayToStAugustine(): void
+    {
+        $y1989 = $this->us(1989);
+        self::assertFalse(self::has($y1989, 'JuniperoSerra', 1989));
+        self::assertStringStartsWith('1989-08-28', self::dateOf($y1989, 'StAugustineHippo', 1989));
+    }
+
+    public function testSerraIsOn1JulyFrom1990(): void
+    {
+        // 1 July 1990 is a Sunday
+        self::assertFalse(self::has($this->us(1990), 'JuniperoSerra', 1990));
+        self::assertSame(['1991-07-01', 2], self::dayAndGrade($this->us(1991), 'JuniperoSerra', 1991));
+    }
+
+    public function testDrexelIsSaintFrom2001(): void
+    {
+        self::assertSame('Blessed Katharine Drexel, Virgin', self::nameOf($this->us(2000), 'StKatharineDrexel', 2000));
+        self::assertSame('Saint Katharine Drexel, Virgin', self::nameOf($this->us(2001), 'StKatharineDrexel', 2001));
+    }
+
+    public function testChantalStaysOn18AugustIn2004(): void
+    {
+        $found = self::occurrences($this->us(2004), 'StJaneFrancesDeChantal', 2004);
+        self::assertCount(1, $found);
+        self::assertStringStartsWith('2004-08-18', (string) $found[0]['date']);
+    }
+
+    public function testChantalIsOn12AugustIn2011(): void
+    {
+        $found = self::occurrences($this->us(2011), 'StJaneFrancesDeChantal', 2011);
+        self::assertCount(1, $found);
+        self::assertStringStartsWith('2011-08-12', (string) $found[0]['date']);
+    }
+
     /**
      * @param list<array<string,mixed>> $events
      * @return array{0:string,1:mixed}

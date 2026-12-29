@@ -941,5 +941,19 @@
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
     "note": "from 1988 until the Americas feast of 1999"
+  },
+  "N1989-1607-88": {
+    "act": "Civitates Foederatae Americae Septemtrionalis, 20 ianuarii 1989 (Prot. 1607/88): conceditur ut in",
+    "calendar": "national/US",
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
+    "note": "from 1989"
+  },
+  "N1989-1609-88": {
+    "act": "Stati Uniti d'America: 1 iulii, B. Iuniperi Serra, presbyteri, memoria ad libitum",
+    "calendar": "national/US",
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
+    "note": "from 1990"
   }
 }

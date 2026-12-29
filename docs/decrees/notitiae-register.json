@@ -50476,8 +50476,9 @@
     "excerpt": "Civitates Foederatae Americae Septemtrionalis, 20 ianuarii 1989 (Prot. 1607/88): conceditur ut in Calendarium proprium dioecesium inseri valeat celebratio:\n— Beatae Catharinae Drexel, virginis, die 3 martii;\n— Sanctae Ioannae Franciscae de Chantal, virginis, die 18 augusti;\n— Beati Iuniperi Serra, presbyteri, die 28 augusti;\n— Sanctae Rosae Philippinae Duchesne, virginis, die 18 novembris\nquotannis gradu memoriae ad libitum peragenda.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
+      "note": "from 1989"
     },
     "needs_review": false
   },
@@ -53262,8 +53263,9 @@
     "excerpt": "Stati Uniti d'America: 1 iulii, B. Iuniperi Serra, presbyteri, memoria ad libitum (9 dec. 1989, Prot. 1609/88).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
+      "note": "from 1990"
     },
     "needs_review": false
   },

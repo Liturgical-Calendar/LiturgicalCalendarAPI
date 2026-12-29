@@ -315,6 +315,133 @@
         },
         {
             "liturgical_event": {
+                "event_key": "StKatharineDrexel",
+                "color": [ "white" ],
+                "grade": 2,
+                "day": 3,
+                "month": 3,
+                "common": [ "Virgins:For One Virgin" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1989,
+                "until_year": 2012,
+                "reason": "Added to the calendar of the United States by the Congregation for Divine Worship on 20 January 1989 (Prot. 1607/88), until the 2011 Roman Missal prints it.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "1607/88",
+                    "date": "1989-01-20",
+                    "url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-25-(1989)/Notitiae-272-1989.pdf",
+                    "register_id": "N1989-1607-88"
+                }
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StKatharineDrexel",
+                "name_key": "StKatharineDrexel_2001",
+                "name": "Saint Katharine Drexel, Virgin"
+            },
+            "metadata": {
+                "action": "setProperty",
+                "property": "name",
+                "since_year": 2001,
+                "until_year": 2012,
+                "reason": "Canonized on 1 October 2000, she is named a saint until the 2011 Roman Missal prints her name so."
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StRoseDuchesne",
+                "color": [ "white" ],
+                "grade": 2,
+                "day": 18,
+                "month": 11,
+                "common": [ "Virgins:For One Virgin" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1989,
+                "until_year": 2012,
+                "reason": "Added to the calendar of the United States by the Congregation for Divine Worship on 20 January 1989 (Prot. 1607/88), until the 2011 Roman Missal prints it.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "1607/88",
+                    "date": "1989-01-20",
+                    "url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-25-(1989)/Notitiae-272-1989.pdf",
+                    "register_id": "N1989-1607-88"
+                }
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "JuniperoSerra",
+                "color": [ "white" ],
+                "grade": 2,
+                "day": 28,
+                "month": 8,
+                "common": [ "Pastors:For One Pastor", "Pastors:For Missionaries" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1989,
+                "until_year": 1990,
+                "reason": "Added to the calendar of the United States on 28 August by the Congregation for Divine Worship on 20 January 1989 (Prot. 1607/88), until its decree of 9 December 1989 moved it to 1 July.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "1607/88",
+                    "date": "1989-01-20",
+                    "url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-25-(1989)/Notitiae-272-1989.pdf",
+                    "register_id": "N1989-1607-88"
+                }
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StJaneFrancesDeChantal",
+                "day": 18,
+                "month": 8
+            },
+            "metadata": {
+                "action": "moveEvent",
+                "since_year": 1989,
+                "until_year": 2011,
+                "reason": "Our Lady of Guadalupe",
+                "makes_room_for": "OurLadyOfGuadalupe",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "1607/88",
+                    "date": "1989-01-20",
+                    "url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-25-(1989)/Notitiae-272-1989.pdf",
+                    "register_id": "N1989-1607-88"
+                }
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "JuniperoSerra",
+                "color": [ "white" ],
+                "grade": 2,
+                "day": 1,
+                "month": 7,
+                "common": [ "Pastors:For One Pastor", "Pastors:For Missionaries" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1990,
+                "until_year": 2012,
+                "reason": "Moved in the United States to 1 July by the Congregation for Divine Worship on 9 December 1989 (Prot. 1609/88), until the 2011 Roman Missal prints it.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "1609/88",
+                    "date": "1989-12-09",
+                    "url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1990/notitiae-26-(1990)/Notitiae-282-1990.pdf",
+                    "register_id": "N1989-1609-88"
+                }
+            }
+        },
+        {
+            "liturgical_event": {
                 "event_key": "ThanksgivingDay",
                 "color": [ "white" ],
                 "grade": 2,
