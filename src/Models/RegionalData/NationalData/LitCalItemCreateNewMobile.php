@@ -12,8 +12,8 @@ use LiturgicalCalendar\Api\Models\RelativeLiturgicalDate;
 
 /**
  * @phpstan-import-type StrToTime from \LiturgicalCalendar\Api\Models\RelativeLiturgicalDate
- * @phpstan-type LitCalItemCreateNewMobileObject \stdClass&object{event_key:string,strtotime:string|StrToTime,color:string[],grade:int,common:string[],only_where_applicable?:bool}
- * @phpstan-type LitCalItemCreateNewMobileArray array{event_key:string,strtotime:string|array{day_of_the_week:string,relative_time:string,event_key:string},color:string[],grade:int,common:string[],only_where_applicable?:bool}
+ * @phpstan-type LitCalItemCreateNewMobileObject \stdClass&object{event_key:string,strtotime:string|StrToTime,color:string[],grade:int,common:string[],only_where_applicable?:bool,name_key?:string}
+ * @phpstan-type LitCalItemCreateNewMobileArray array{event_key:string,strtotime:string|array{day_of_the_week:string,relative_time:string,event_key:string},color:string[],grade:int,common:string[],only_where_applicable?:bool,name_key?:string}
  */
 final class LitCalItemCreateNewMobile extends LiturgicalEventData
 {
@@ -34,16 +34,23 @@ final class LitCalItemCreateNewMobile extends LiturgicalEventData
     public readonly bool $only_where_applicable;
 
     /**
+     * The key, in the calendar's i18n files, of the name this row gives the event. Null means the event_key itself.
+     * A second key lets two rows for one event carry different names in different years (#1331).
+     */
+    public readonly ?string $name_key;
+
+    /**
      * @param string $event_key The key of the liturgical event.
      * @param string|RelativeLiturgicalDate $strtotime A strtotime string or an object representing a RelativeLiturgicalDate.
      * @param LitColor[] $color An array of LitColor enum cases.
      * @param LitGrade $grade The liturgical grade of the event.
      * @param LitCommons $common The liturgical commons of the event.
      * @param bool $only_where_applicable Whether the celebration is kept only in the churches it concerns.
+     * @param string|null $name_key The i18n key of the event's name, if not the event_key.
      *
      * @throws \ValueError if the required properties are not present in the stdClass object or if the properties have invalid types.
      */
-    private function __construct(string $event_key, string|RelativeLiturgicalDate $strtotime, array $color, LitGrade $grade, LitCommons $common, bool $only_where_applicable = false)
+    private function __construct(string $event_key, string|RelativeLiturgicalDate $strtotime, array $color, LitGrade $grade, LitCommons $common, bool $only_where_applicable = false, ?string $name_key = null)
     {
 
         if (0 === count($color)) {
@@ -64,6 +71,15 @@ final class LitCalItemCreateNewMobile extends LiturgicalEventData
         $this->type      = LitEventType::MOBILE;
 
         $this->only_where_applicable = $only_where_applicable;
+        $this->name_key              = $name_key;
+    }
+
+    /**
+     * The key under which this row's name is found in the calendar's i18n files.
+     */
+    public function nameKey(): string
+    {
+        return $this->name_key ?? $this->event_key;
     }
 
     /**
@@ -136,7 +152,8 @@ final class LitCalItemCreateNewMobile extends LiturgicalEventData
             ),
             LitGrade::from($data->grade),
             $commons,
-            static::onlyWhereApplicableFrom(property_exists($data, 'only_where_applicable'), $data->only_where_applicable ?? null)
+            static::onlyWhereApplicableFrom(property_exists($data, 'only_where_applicable'), $data->only_where_applicable ?? null),
+            static::nameKeyFrom($data->name_key ?? null)
         );
     }
 
@@ -184,7 +201,8 @@ final class LitCalItemCreateNewMobile extends LiturgicalEventData
             ),
             LitGrade::from($data['grade']),
             $commons,
-            static::onlyWhereApplicableFrom(array_key_exists('only_where_applicable', $data), $data['only_where_applicable'] ?? null)
+            static::onlyWhereApplicableFrom(array_key_exists('only_where_applicable', $data), $data['only_where_applicable'] ?? null),
+            static::nameKeyFrom($data['name_key'] ?? null)
         );
     }
 }

@@ -150,21 +150,19 @@ final class NationalData extends AbstractJsonSrcData
     /**
      * The key under which a row's name is found in the i18n files, or null for a row that takes no name from them.
      *
-     * A makePatron row may name its event under a key of its own (`name_key`); other name-bearing rows use the
-     * event_key.
+     * A makePatron, createNew or setProperty name row may name its event under a key of its own (`name_key`);
+     * otherwise it uses the event_key.
      */
     private static function nameKeyOf(LitCalItem $litcalItem): ?string
     {
         $event = $litcalItem->liturgical_event;
-        if ($event instanceof LitCalItemMakePatron) {
-            return $event->nameKey();
-        }
         if (
-            $event instanceof LitCalItemCreateNewFixed
+            $event instanceof LitCalItemMakePatron
+            || $event instanceof LitCalItemCreateNewFixed
             || $event instanceof LitCalItemCreateNewMobile
             || $event instanceof LitCalItemSetPropertyName
         ) {
-            return $litcalItem->getEventKey();
+            return $event->nameKey();
         }
         return null;
     }

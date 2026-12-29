@@ -659,5 +659,27 @@
             "until_year": 2000,
             "url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-25-(1989)/Notitiae-275-1989.pdf"
         }
+    },
+    {
+        "decree_id": "StPioPietrelcina_Create",
+        "decree_date": "2002-06-26",
+        "decree_protocol": "Prot. N. 887/02/L",
+        "description": "Pope John Paul II decreed that Saint Pius of Pietrelcina, priest, should be inscribed in the General Roman Calendar on 23 September, to be observed every year with the rank of Obligatory Memorial, with the liturgical texts annexed to the decree.",
+        "liturgical_event": {
+            "event_key": "StPioPietrelcina",
+            "grade": 3,
+            "month": 9,
+            "day": 23,
+            "common": [ "Pastors:For One Pastor", "Holy Men and Women:For Religious" ],
+            "calendar": "GENERAL ROMAN",
+            "color": [ "white" ],
+            "type": "fixed"
+        },
+        "metadata": {
+            "action": "createNew",
+            "since_year": 2002,
+            "until_year": 2009,
+            "url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/2000/notitiae-38-(2002)/Notitiae-435-2002.pdf"
+        }
     }
 ]

@@ -4462,8 +4462,9 @@
     "excerpt": "Civitates Foederatae Americae Septentrionalis, 28 dec. 1971 (Prot. n. 2153/71): confirmatur Calendarium proprium.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
+      "note": "from 1972"
     },
     "needs_review": false
   },
@@ -32752,8 +32753,9 @@
     "excerpt": "Civitatum Foederatarum Americae Septemtrionalis dioeceses, 29 decembris 1982 (Prot. CD 1208/82): conceduntur celebrationes quae sequuntur:\n— celebratio Beatae Catharinae Tekakwitha, virginis, die 14 iulii, gradu memoriae obligatoriae;\n— celebratio Beatae Mariae Rosae Durocher, virginis, die 6 octobris, gradu memoriae ad libitum;\n— celebratio Beati Andreae Bessette, religiosi, die 6 ianuarii, gradu memoriae ad libitum.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
+      "note": "from 1983"
     },
     "needs_review": false
   },
@@ -46751,8 +46753,9 @@
     "excerpt": "Civitatum Foederatarum Americae Septemtrionalis dioeceses, 8 ianuarii 1988 (Prot. 1341/87): conceditur ut celebratio beatae Mariae Virginis sub titulo “of Guadalupe” in Calendarium proprium inseri valeat, quotannis die 12 decembris gradu festi peragenda.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
+      "note": "from 1988 until the Americas feast of 1999"
     },
     "needs_review": false
   },
@@ -50473,8 +50476,9 @@
     "excerpt": "Civitates Foederatae Americae Septemtrionalis, 20 ianuarii 1989 (Prot. 1607/88): conceditur ut in Calendarium proprium dioecesium inseri valeat celebratio:\n— Beatae Catharinae Drexel, virginis, die 3 martii;\n— Sanctae Ioannae Franciscae de Chantal, virginis, die 18 augusti;\n— Beati Iuniperi Serra, presbyteri, die 28 augusti;\n— Sanctae Rosae Philippinae Duchesne, virginis, die 18 novembris\nquotannis gradu memoriae ad libitum peragenda.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
+      "note": "from 1989"
     },
     "needs_review": false
   },
@@ -53259,8 +53263,9 @@
     "excerpt": "Stati Uniti d'America: 1 iulii, B. Iuniperi Serra, presbyteri, memoria ad libitum (9 dec. 1989, Prot. 1609/88).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
+      "note": "from 1990"
     },
     "needs_review": false
   },
@@ -56022,8 +56027,9 @@
     "excerpt": "Stati Uniti d'America: 20 octobris, Sancti Pauli a Cruce, presbyteri; 23 novembris, Beati Michaëlis Augustini Pro, presbyteri et martyris; 9 decembris, Beati Ioannis Didaci: memoriae ad libitum (20 dec. 1990, Prot. CD 885/90).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
+      "note": "from 1991"
     },
     "needs_review": false
   },
@@ -89700,8 +89706,9 @@
     "excerpt": "Stati Uniti d'America: Conceditur ut memoria ad libitum Beati Damiani Iosephi de Veuster, presbyteri, a die 15 mensis aprilis ad diem 10 mensis maii trasferri valeat (24 apr. 2001, Prot. 2741/99/L).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
+      "note": "from 2001"
     },
     "needs_review": false
   },
@@ -95572,8 +95579,9 @@
     "excerpt": "Summus Pontifex IOANNES PAULUS II eandem celebrationem in Calendarium Romanum inseri decrevit, statuens ut in posterum memoria Sancti Pii de Pietrelcina, presbyteri, quotannis die 23 septembris peragatur, adhibitis textibus liturgicis huic Decreto adnexis.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json",
+      "note": "from 2002 until the 2008 edition"
     },
     "needs_review": false
   },

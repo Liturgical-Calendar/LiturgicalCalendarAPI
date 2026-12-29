@@ -89,6 +89,22 @@ abstract class LiturgicalEventData extends AbstractJsonSrcData
     }
 
     /**
+     * Reads the optional `name_key` property of a row: the key, in the calendar's i18n files, of the name the row
+     * gives its event, when it is not the event_key (#1331).
+     *
+     * @param mixed $value The value of the property, or null when the row does not have it.
+     * @return string|null The key, or null when the row has none.
+     * @throws \ValueError If the property is present and is not a string.
+     */
+    protected static function nameKeyFrom(mixed $value): ?string
+    {
+        if (null !== $value && false === is_string($value)) {
+            throw new \ValueError('`name_key` must be a string');
+        }
+        return $value;
+    }
+
+    /**
      * @param \stdClass $data
      * @return static
      */
