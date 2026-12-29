@@ -33,10 +33,16 @@
             },
             "metadata": {
                 "action": "moveEvent",
-                "missal": "US_2011",
                 "reason": "Saint John Brebeuf (elevated to memorial)",
                 "makes_room_for": "StsJeanBrebeuf",
-                "since_year": 2012
+                "since_year": 1991,
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "CD 885/90",
+                    "date": "1990-12-20",
+                    "url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1990/notitiae-26-(1990)/Notitiae-293-1990.pdf",
+                    "register_id": "N1990-CD-885-90"
+                }
             }
         },
         {
@@ -442,6 +448,138 @@
         },
         {
             "liturgical_event": {
+                "event_key": "MiguelPro",
+                "color": [ "white", "red" ],
+                "grade": 2,
+                "day": 23,
+                "month": 11,
+                "common": [ "Martyrs:For One Martyr", "Pastors:For One Pastor" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1991,
+                "until_year": 2012,
+                "reason": "Added to the calendar of the United States by the Congregation for Divine Worship on 20 December 1990 (Prot. CD 885/90), until the 2011 Roman Missal prints it.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "CD 885/90",
+                    "date": "1990-12-20",
+                    "url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1990/notitiae-26-(1990)/Notitiae-293-1990.pdf",
+                    "register_id": "N1990-CD-885-90"
+                }
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "JuanDiego",
+                "color": [ "white" ],
+                "grade": 2,
+                "day": 9,
+                "month": 12,
+                "common": [ "Holy Men and Women:For One Saint" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1991,
+                "until_year": 2008,
+                "reason": "Added to the calendar of the United States by the Congregation for Divine Worship on 20 December 1990 (Prot. CD 885/90), until the 2008 edition of the Roman Missal puts him in the General Roman Calendar.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "CD 885/90",
+                    "date": "1990-12-20",
+                    "url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1990/notitiae-26-(1990)/Notitiae-293-1990.pdf",
+                    "register_id": "N1990-CD-885-90"
+                }
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "JuanDiego",
+                "name_key": "JuanDiego_2002",
+                "name": "Saint Juan Diego Cuauhtlatoatzin"
+            },
+            "metadata": {
+                "action": "setProperty",
+                "property": "name",
+                "since_year": 2002,
+                "until_year": 2008,
+                "reason": "Canonized on 31 July 2002, he is named a saint until the 2008 edition of the Roman Missal names him so."
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StDamienVeuster",
+                "color": [ "white" ],
+                "grade": 2,
+                "day": 15,
+                "month": 4,
+                "common": [ "Pastors:For Missionaries" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2000,
+                "until_year": 2001,
+                "reason": "Granted to the United States on 20 December 1999 on 15 April, by a decree whose protocol number is not known, until its transfer to 10 May in 2001.",
+                "decree": {
+                    "authority": "dicastery",
+                    "date": "1999-12-20",
+                    "url": "https://hawaiicatholicherald.com/2013/04/26/st-damiens-feast-day-not-the-customary-date-of-death/"
+                }
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StDamienVeuster",
+                "color": [ "white" ],
+                "grade": 2,
+                "day": 10,
+                "month": 5,
+                "common": [ "Pastors:For Missionaries" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 2001,
+                "until_year": 2012,
+                "reason": "Moved in the United States to 10 May by the Congregation for Divine Worship on 24 April 2001 (Prot. 2741/99/L), until the 2011 Roman Missal prints it.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "2741/99/L",
+                    "date": "2001-04-24",
+                    "url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/2000/notitiae-37-(2001)/Notitiae-419-420-2001.pdf",
+                    "register_id": "N2001-2741-99-L"
+                }
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StDamienVeuster",
+                "name_key": "StDamienVeuster_2010",
+                "name": "Saint Damien de Veuster, Priest"
+            },
+            "metadata": {
+                "action": "setProperty",
+                "property": "name",
+                "since_year": 2010,
+                "until_year": 2012,
+                "reason": "Canonized on 11 October 2009, he is named a saint until the 2011 Roman Missal names him so."
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StAndreBessette",
+                "name_key": "StAndreBessette_2011",
+                "name": "Saint André Bessette, Religious"
+            },
+            "metadata": {
+                "action": "setProperty",
+                "property": "name",
+                "since_year": 2011,
+                "until_year": 2012,
+                "reason": "Canonized on 17 October 2010, he is named a saint until the 2011 Roman Missal names him so."
+            }
+        },
+        {
+            "liturgical_event": {
                 "event_key": "ThanksgivingDay",
                 "color": [ "white" ],
                 "grade": 2,
@@ -465,7 +603,7 @@
                 "missal": "US_2011",
                 "reason": "Blessed Kateri Tekakwitha",
                 "makes_room_for": "KateriTekakwitha",
-                "since_year": 2012
+                "since_year": 2011
             }
         },
         {

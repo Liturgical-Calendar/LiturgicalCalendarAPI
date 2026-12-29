@@ -96,13 +96,14 @@ final class CalendarMissalInForceTest extends AbstractHandlerTestCase
     public function testUs2011EntersUseOnTheFirstSundayOfAdvent2011(): void
     {
         $y2011 = $this->litcal('/calendar/nation/US/2011?year_type=CIVIL', ['nation', 'US', '2011']);
-        // St Damien de Veuster is in the 2011 edition only: the 1985 Sacramentary gives St Elizabeth Ann Seton in 2011 (#1331)
-        self::assertFalse(self::has($y2011, 'StDamienVeuster', 2011), 'St Damien de Veuster (10 May) is before 27 November 2011');
-        self::assertFalse(self::has($y2011, 'MiguelPro', 2011), 'Bl. Miguel Pro (23 November) is before 27 November 2011');
+        // Before 27 November 2011 St Damien de Veuster (10 May) and Bl. Miguel Pro (23 November) come from the US decree
+        // rows, whose names carry no "[ US ]"; from 2012 the 2011 edition gives them (#1331)
+        self::assertSame('Saint Damien de Veuster, Priest', self::nameOf($y2011, 'StDamienVeuster', 2011));
+        self::assertSame('Blessed Miguel Agustín Pro, Priest and Martyr', self::nameOf($y2011, 'MiguelPro', 2011));
 
         $y2012 = $this->litcal('/calendar/nation/US/2012?year_type=CIVIL', ['nation', 'US', '2012']);
-        self::assertTrue(self::has($y2012, 'StDamienVeuster', 2012));
-        self::assertTrue(self::has($y2012, 'MiguelPro', 2012));
+        self::assertSame('[ US ] Saint Damien de Veuster, Priest', self::nameOf($y2012, 'StDamienVeuster', 2012));
+        self::assertSame('[ US ] Blessed Miguel Agustín Pro, Priest and Martyr', self::nameOf($y2012, 'MiguelPro', 2012));
     }
 
     public function testStElizabethOfPortugalMakesRoomOnlyOnceThe2011EditionIsInForce(): void

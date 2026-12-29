@@ -56027,8 +56027,9 @@
     "excerpt": "Stati Uniti d'America: 20 octobris, Sancti Pauli a Cruce, presbyteri; 23 novembris, Beati Michaëlis Augustini Pro, presbyteri et martyris; 9 decembris, Beati Ioannis Didaci: memoriae ad libitum (20 dec. 1990, Prot. CD 885/90).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
+      "note": "from 1991"
     },
     "needs_review": false
   },
@@ -89705,8 +89706,9 @@
     "excerpt": "Stati Uniti d'America: Conceditur ut memoria ad libitum Beati Damiani Iosephi de Veuster, presbyteri, a die 15 mensis aprilis ad diem 10 mensis maii trasferri valeat (24 apr. 2001, Prot. 2741/99/L).",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
+      "note": "from 2001"
     },
     "needs_review": false
   },

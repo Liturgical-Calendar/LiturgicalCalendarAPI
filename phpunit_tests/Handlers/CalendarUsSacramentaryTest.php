@@ -79,20 +79,21 @@ final class CalendarUsSacramentaryTest extends AbstractHandlerTestCase
         self::assertStringStartsWith('1990-07-04', self::dateOf($y1990, 'StElizabethPortugal', 1990));
     }
 
-    public function testStPaulOfTheCrossMovesToTwentiethOctoberFrom2012(): void
+    public function testStPaulOfTheCrossMovesToTwentiethOctoberFrom1991(): void
     {
-        // Both Sacramentaries keep him on 19 October, where the US memorial of Sts Isaac Jogues and John de Brébeuf
-        // takes the day from the optional memorial: he is not moved to 20 October before 2012
-        $y2010 = $this->us(2010);
-        self::assertStringStartsWith('2010-10-19', self::dateOf($y2010, 'StsJeanBrebeuf', 2010));
-        self::assertFalse(self::has($y2010, 'StPaulCross', 2010));
-        self::assertStringStartsWith('2012-10-20', self::dateOf($this->us(2012), 'StPaulCross', 2012));
+        // Before the decree of 20 December 1990 (Prot. CD 885/90) he stays on 19 October, where the US memorial of
+        // Sts Isaac Jogues and John de Brébeuf takes the day from the optional memorial (#1331)
+        $y1990 = $this->us(1990);
+        self::assertStringStartsWith('1990-10-19', self::dateOf($y1990, 'StsJeanBrebeuf', 1990));
+        self::assertFalse(self::has($y1990, 'StPaulCross', 1990));
+        // 20 October 1991 is a Sunday
+        self::assertStringStartsWith('1992-10-20', self::dateOf($this->us(1992), 'StPaulCross', 1992));
     }
 
-    public function testStCamillusMovesToEighteenthJulyFrom2012(): void
+    public function testStCamillusMovesToEighteenthJulyFrom2011(): void
     {
         self::assertStringStartsWith('1980-07-14', self::dateOf($this->us(1980), 'StCamillusDeLellis', 1980));
-        self::assertStringStartsWith('2012-07-18', self::dateOf($this->us(2012), 'StCamillusDeLellis', 2012));
+        self::assertStringStartsWith('2011-07-18', self::dateOf($this->us(2011), 'StCamillusDeLellis', 2011));
     }
 
     public function testABostonCalendarOf1990HasTheUsProper(): void

@@ -162,6 +162,70 @@ final class CalendarUsDecreesTest extends AbstractHandlerTestCase
         self::assertStringStartsWith('2011-08-12', (string) $found[0]['date']);
     }
 
+    public function testThe1990DecreeIsInForceFrom1991(): void
+    {
+        $y1990 = $this->us(1990);
+        foreach (['MiguelPro', 'JuanDiego'] as $eventKey) {
+            self::assertFalse(self::has($y1990, $eventKey, 1990), $eventKey);
+        }
+        foreach (self::occurrences($y1990, 'StPaulCross', 1990) as $paul) {
+            self::assertStringStartsNotWith('1990-10-20', (string) $paul['date']);
+        }
+        $y1991 = $this->us(1991);
+        self::assertSame(['1991-11-23', 2], self::dayAndGrade($y1991, 'MiguelPro', 1991));
+        self::assertSame('Blessed Miguel Agustín Pro, Priest and Martyr', self::nameOf($y1991, 'MiguelPro', 1991));
+        // 8 December 1991 is a Sunday, so the Immaculate Conception takes 9 December; and 20 October 1991 is a Sunday
+        self::assertFalse(self::has($y1991, 'JuanDiego', 1991));
+        $y1992 = $this->us(1992);
+        self::assertSame(['1992-12-09', 2], self::dayAndGrade($y1992, 'JuanDiego', 1992));
+        self::assertSame('Blessed Juan Diego', self::nameOf($y1992, 'JuanDiego', 1992));
+        self::assertStringStartsWith('1992-10-20', self::dateOf($y1992, 'StPaulCross', 1992));
+    }
+
+    public function testJuanDiegoIsSaintFrom2002(): void
+    {
+        // 8 December 2002 is a Sunday, so the Immaculate Conception takes 9 December
+        self::assertFalse(self::has($this->us(2002), 'JuanDiego', 2002));
+        self::assertSame('Saint Juan Diego Cuauhtlatoatzin', self::nameOf($this->us(2003), 'JuanDiego', 2003));
+    }
+
+    public function testJuanDiegoComesFromTheGeneralCalendarIn2008(): void
+    {
+        $found = self::occurrences($this->us(2008), 'JuanDiego', 2008);
+        self::assertCount(1, $found);
+        self::assertSame('Saint Juan Diego Cuauhtlatoatzin', $found[0]['name']);
+    }
+
+    public function testDamienIsOn15AprilIn2000(): void
+    {
+        // A Lenten Saturday: only the date is checked
+        self::assertStringStartsWith('2000-04-15', self::dateOf($this->us(2000), 'StDamienVeuster', 2000));
+    }
+
+    public function testDamienIsOn10MayFrom2001(): void
+    {
+        $y2001 = $this->us(2001);
+        self::assertSame(['2001-05-10', 2], self::dayAndGrade($y2001, 'StDamienVeuster', 2001));
+        self::assertSame('Blessed Damien de Veuster, Priest', self::nameOf($y2001, 'StDamienVeuster', 2001));
+        self::assertSame('Saint Damien de Veuster, Priest', self::nameOf($this->us(2010), 'StDamienVeuster', 2010));
+    }
+
+    public function testBessetteIsSaintIn2011(): void
+    {
+        self::assertSame('[ US ] Blessed André Bessette, Religious', self::nameOf($this->us(2010), 'StAndreBessette', 2010));
+        self::assertSame('Saint André Bessette, Religious', self::nameOf($this->us(2011), 'StAndreBessette', 2011));
+    }
+
+    public function testCamillusMovesTo18JulyIn2011(): void
+    {
+        $y2010 = $this->us(2010);
+        foreach (self::occurrences($y2010, 'StCamillusDeLellis', 2010) as $camillus) {
+            self::assertStringStartsNotWith('2010-07-18', (string) $camillus['date']);
+        }
+        self::assertStringStartsWith('2010-07-14', self::dateOf($y2010, 'KateriTekakwitha', 2010));
+        self::assertStringStartsWith('2011-07-18', self::dateOf($this->us(2011), 'StCamillusDeLellis', 2011));
+    }
+
     /**
      * @param list<array<string,mixed>> $events
      * @return array{0:string,1:mixed}

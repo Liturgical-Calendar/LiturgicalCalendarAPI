@@ -955,5 +955,19 @@
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
     "note": "from 1990"
+  },
+  "N1990-CD-885-90": {
+    "act": "Stati Uniti d'America: 20 octobris, Sancti Pauli a Cruce, presbyteri; 23 novembris,",
+    "calendar": "national/US",
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
+    "note": "from 1991"
+  },
+  "N2001-2741-99-L": {
+    "act": "Stati Uniti d'America: Conceditur ut memoria ad libitum Beati Damiani Iosephi de",
+    "calendar": "national/US",
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
+    "note": "from 2001"
   }
 }
