@@ -702,6 +702,8 @@ final class EventsHandler extends AbstractHandler
                         if (property_exists($litCalItem->liturgical_event, 'grade')) {
                             $existingLiturgicalEvent->applyPatronGrade($litCalItem->liturgical_event->grade);
                         }
+                    } elseif ($litCalItem->liturgical_event instanceof LitCalItemMoveEvent) {
+                        // The catalog gives no date for the year: a move changes nothing in it, as in a national calendar
                     } else {
                         throw new \ValueError('Unknown LitCalItem->liturgical_event type: ' . get_class($litCalItem->liturgical_event));
                     }

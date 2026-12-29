@@ -83,6 +83,20 @@ final class LocaleConfiguratorTest extends TestCase
     }
 
     /**
+     * glibc has no locale for English in Eswatini: the language's likely region (en_US) is set instead, while the locale
+     * reported, which ICU knows, stays the one asked for (#1271).
+     */
+    public function testARegionWithoutASystemLocaleFallsBackToTheLanguagesLikelyRegion(): void
+    {
+        $result = LocaleConfigurator::configure('en_SZ');
+        self::assertSame('en', $result->primaryLanguage);
+        self::assertSame('en_SZ', $result->runtimeLocale);
+        self::assertStringStartsWith('en_', (string) setlocale(LC_MESSAGES, '0'));
+        // The catalogues of the locale asked for and of its language come before the stand-in's
+        self::assertStringStartsWith('en_SZ:en:', (string) getenv('LANGUAGE'));
+    }
+
+    /**
      * Latin has no system locale, and glibc ignores every gettext catalogue while LC_MESSAGES is C (C.UTF-8
      * too). configure() keeps every other category at C and switches only LC_MESSAGES to an installed locale,
      * so that LANGUAGE=la selects the Latin catalogue.
