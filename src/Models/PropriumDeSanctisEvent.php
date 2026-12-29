@@ -44,6 +44,8 @@ final class PropriumDeSanctisEvent extends AbstractJsonSrcData
     public private(set) string $name;
     public private(set) string $decree;
     public private(set) int $since_year;
+    /** The first year the celebration is no longer kept (exclusive), for a row a later layer replaces (#1331). */
+    public private(set) int $until_year;
     /**
      * Whether the event is "of the Lord" (dominical), if applicable to the source data.
      * Absent/null for source data that does not classify dominical events (e.g. the Roman proprium).
@@ -185,12 +187,25 @@ final class PropriumDeSanctisEvent extends AbstractJsonSrcData
     }
 
     /**
+     * Sets the first year the PropriumDeSanctisEvent is no longer kept (exclusive).
+     *
+     * @param int $until_year The year from which the row no longer applies.
+     * @return void
+     */
+    public function setUntilYear(int $until_year): void
+    {
+        $this->until_year = $until_year;
+    }
+
+    /**
      * Whether the celebration is kept in the given year: always, unless its row gives a `since_year`, as a row a
-     * reprint of a national Missal added does, from the year the celebration was inserted (#1306).
+     * reprint of a national Missal added does, from the year the celebration was inserted (#1306), or an `until_year`
+     * (exclusive), as a row a later layer replaces does (#1331).
      */
     public function appliesTo(int $year): bool
     {
-        return false === isset($this->since_year) || $year >= $this->since_year;
+        return ( false === isset($this->since_year) || $year >= $this->since_year )
+            && ( false === isset($this->until_year) || $year < $this->until_year );
     }
 
     /**
@@ -204,7 +219,7 @@ final class PropriumDeSanctisEvent extends AbstractJsonSrcData
      * - common (string[]): The liturgical common of the event, as an array of strings
      * - grade (int): The liturgical grade of the event
      *
-     * @param array{event_key:string,day:int,month:int,color:string[],common:string[],grade:int,grade_display?:string|null,type?:string|null,calendar?:string|null,is_dominical?:bool|null,is_bvm?:bool|null,since_year?:int} $data
+     * @param array{event_key:string,day:int,month:int,color:string[],common:string[],grade:int,grade_display?:string|null,type?:string|null,calendar?:string|null,is_dominical?:bool|null,is_bvm?:bool|null,since_year?:int,until_year?:int} $data
      * @return static
      */
     protected static function fromArrayInternal(array $data): static
@@ -263,6 +278,9 @@ final class PropriumDeSanctisEvent extends AbstractJsonSrcData
         if (isset($data['since_year'])) {
             $event->setSinceYear($data['since_year']);
         }
+        if (isset($data['until_year'])) {
+            $event->setUntilYear($data['until_year']);
+        }
         return $event;
     }
 
@@ -282,7 +300,7 @@ final class PropriumDeSanctisEvent extends AbstractJsonSrcData
      * they are spelled required-nullable here rather than optional: PHPStan widens an optional
      * property of an object shape to `mixed`, which would cost the value types at every use.
      *
-     * @param \stdClass&object{event_key:string,day:int,month:int,color:string[],common:string[],grade:int,grade_display:?string,type:?string,calendar:?string,is_dominical?:bool|null,is_bvm?:bool|null,since_year?:int} $data The stdClass object or array containing event data.
+     * @param \stdClass&object{event_key:string,day:int,month:int,color:string[],common:string[],grade:int,grade_display:?string,type:?string,calendar:?string,is_dominical?:bool|null,is_bvm?:bool|null,since_year?:int,until_year?:int} $data The stdClass object or array containing event data.
      * @return static The newly created instance(s).
      */
     protected static function fromObjectInternal(\stdClass $data): static
@@ -340,6 +358,9 @@ final class PropriumDeSanctisEvent extends AbstractJsonSrcData
         );
         if (isset($data->since_year)) {
             $event->setSinceYear($data->since_year);
+        }
+        if (isset($data->until_year)) {
+            $event->setUntilYear($data->until_year);
         }
         return $event;
     }

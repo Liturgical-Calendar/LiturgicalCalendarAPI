@@ -98,10 +98,10 @@ final class MissalsHandlerWriteTest extends AbstractHandlerTestCase
     // ---------------------------------------------------------------------------------------
 
     /**
-     * @param array<string, mixed> $payload
+     * @param array<string, mixed>|string|null $payload a raw JSON string is sent as written (e.g. to keep `1999.0`)
      * @return array<string, mixed> the decoded response body
      */
-    private function write(string $method, string $missalId, string $eventKey, ?array $payload = null, Rite $rite = Rite::ROMAN): array
+    private function write(string $method, string $missalId, string $eventKey, array|string|null $payload = null, Rite $rite = Rite::ROMAN): array
     {
         MissalsHandler::$missalsIndex   = null;
         MissalsHandler::$missalsIndexes = [];
@@ -112,7 +112,8 @@ final class MissalsHandlerWriteTest extends AbstractHandlerTestCase
             \LiturgicalCalendar\Api\Http\Enum\RequestMethod::DELETE,
         ]);
         $prefix  = $rite === Rite::AMBROSIAN ? '/missals/ambrosian' : '/missals';
-        $request = $this->requestFor($method, "{$prefix}/{$missalId}/{$eventKey}", [], $payload);
+        $headers = is_string($payload) ? ['Content-Type' => 'application/json'] : [];
+        $request = $this->requestFor($method, "{$prefix}/{$missalId}/{$eventKey}", $headers, $payload);
 
         $this->lastResponse = $handler->handle($this->withOidcUser($request, 'editor-1'));
 
@@ -486,6 +487,107 @@ final class MissalsHandlerWriteTest extends AbstractHandlerTestCase
         self::assertSame(4, $rows[$existing]['grade']);
     }
 
+    /** A row's own years are part of the row: a PATCH of another property keeps them (#1331). */
+    public function testPatchKeepsTheRowsOwnSinceAndUntilYears(): void
+    {
+        $this->write('PATCH', RomanMissal::USA_EDITION_1985, 'OurLadyOfGuadalupe', ['color' => ['white']]);
+        $rows = array_column($this->structureRows(RomanMissal::USA_EDITION_1985), null, 'event_key');
+        self::assertSame(1999, $rows['OurLadyOfGuadalupe']['until_year'] ?? null);
+
+        $this->write('PATCH', RomanMissal::ITALY_EDITION_1983, 'StAndrewDungLac', ['color' => ['red']]);
+        $rows = array_column($this->structureRows(RomanMissal::ITALY_EDITION_1983), null, 'event_key');
+        self::assertSame(1989, $rows['StAndrewDungLac']['since_year'] ?? null);
+        // in the corpus's order, right after the key
+        self::assertSame(['month', 'day', 'event_key', 'since_year', 'grade'], array_slice(array_keys($rows['StAndrewDungLac']), 0, 5));
+    }
+
+    /** A write may set a row's own years, which the payload schema admits (#1331). */
+    public function testAWriteMaySetTheRowsOwnYears(): void
+    {
+        $this->write('PATCH', RomanMissal::USA_EDITION_1985, 'OurLadyOfGuadalupe', ['until_year' => 2000]);
+        self::assertSame(200, $this->lastResponse?->getStatusCode());
+        $rows = array_column($this->structureRows(RomanMissal::USA_EDITION_1985), null, 'event_key');
+        self::assertSame(2000, $rows['OurLadyOfGuadalupe']['until_year'] ?? null);
+
+        $this->write('PATCH', RomanMissal::USA_EDITION_1985, 'MarieDurocher', ['since_year' => 1986]);
+        self::assertSame(200, $this->lastResponse?->getStatusCode());
+        $rows = array_column($this->structureRows(RomanMissal::USA_EDITION_1985), null, 'event_key');
+        self::assertSame(1986, $rows['MarieDurocher']['since_year'] ?? null);
+    }
+
+    /** Only a national Missal's rows have years of their own: the general calendar never reads them. */
+    public function testAGeneralRomanRowRefusesYearsOfItsOwn(): void
+    {
+        $before = self::sourceTreeFingerprint();
+        $key    = (string) $this->structureRows(RomanMissal::EDITIO_TYPICA_1970)[0]['event_key'];
+
+        try {
+            $this->write('PATCH', RomanMissal::EDITIO_TYPICA_1970, $key, ['until_year' => 2001]);
+            self::fail('A General Roman row must not take an until_year the calendar would ignore');
+        } catch (ValidationException $e) {
+            self::assertStringContainsString('until_year', $e->getMessage());
+        }
+
+        self::assertSame($before, self::sourceTreeFingerprint(), 'A refused write must leave the tree untouched');
+    }
+
+    /** @return array<string, array{array<string, int>|string}> */
+    public static function emptyYearRanges(): array
+    {
+        return [
+            'equal bounds'                                   => [['since_year' => 1999, 'until_year' => 1999]],
+            'reversed bounds'                                => [['since_year' => 2000, 'until_year' => 1999]],
+            'a since_year at or after the stored until_year' => [['since_year' => 1999]],
+            // raw JSON, since json_encode() would write 1999.0 as 1999
+            'a whole-valued float since_year'                => ['{"since_year": 1999.0, "until_year": 1999}'],
+            'a whole-valued float until_year'                => ['{"since_year": 1999, "until_year": 1999.0}'],
+        ];
+    }
+
+    /**
+     * A row whose since_year is not before its until_year is kept in no year: refused, not stored (#1331).
+     * The merged row is checked, so a PATCH of one bound is weighed against the other one stored.
+     *
+     * @param array<string, int>|string $payload
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('emptyYearRanges')]
+    public function testAWriteRefusesAnEmptyRangeOfYears(array|string $payload): void
+    {
+        $before = self::sourceTreeFingerprint();
+
+        try {
+            $this->write('PATCH', RomanMissal::USA_EDITION_1985, 'OurLadyOfGuadalupe', $payload);
+            self::fail('A row kept in no year must not be stored');
+        } catch (ValidationException $e) {
+            self::assertStringContainsString('since_year', $e->getMessage());
+            self::assertStringContainsString('until_year', $e->getMessage());
+        }
+
+        self::assertSame($before, self::sourceTreeFingerprint(), 'A refused write must leave the tree untouched');
+    }
+
+    /** A year past the API's range (1970-9999) is refused, not cast: 18446744073709551616.0 would become 0 (#1331). */
+    public function testAWriteRefusesAYearPastTheApisRange(): void
+    {
+        $before = self::sourceTreeFingerprint();
+
+        try {
+            $this->write('PATCH', RomanMissal::USA_EDITION_1985, 'MarieDurocher', '{"until_year": 18446744073709551616.0}');
+            self::fail('A year past 9999 must not be stored');
+        } catch (ValidationException $e) {
+            self::assertStringContainsString('until_year', $e->getMessage());
+        }
+
+        self::assertSame($before, self::sourceTreeFingerprint(), 'A refused write must leave the tree untouched');
+    }
+
+    public function testAWriteAcceptsARangeOfYearsThatIsNotEmpty(): void
+    {
+        $this->write('PATCH', RomanMissal::USA_EDITION_1985, 'OurLadyOfGuadalupe', ['since_year' => 1985, 'until_year' => 1999]);
+        $rows = array_column($this->structureRows(RomanMissal::USA_EDITION_1985), null, 'event_key');
+        self::assertSame([1985, 1999], [$rows['OurLadyOfGuadalupe']['since_year'] ?? null, $rows['OurLadyOfGuadalupe']['until_year'] ?? null]);
+    }
+
     /** A PATCH that cannot find its target must not become a create under a nearly-right key. */
     public function testPatchOfAnUnknownKeyIsNotFoundRatherThanACreate(): void
     {
@@ -765,7 +867,7 @@ final class MissalsHandlerWriteTest extends AbstractHandlerTestCase
             );
             ++$checked;
         }
-        self::assertSame(5, $checked);
+        self::assertSame(7, $checked);
 
         foreach (glob(JsonData::LECTIONARY_SAINTS_FOLDER->path() . '/*.json') ?: [] as $file) {
             $raw = (string) file_get_contents($file);

@@ -151,7 +151,7 @@ final class DiocesanDuplicateCheckTest extends TestCase
         }
 
         // A national Missal applies from the day it is in force (#1325): the US 2011 edition from 27 November 2011,
-        // so its St Elizabeth Ann Seton (4 January) only from 2012; the Italian 1983 edition until 22 June 2000, so its
+        // so its St Damien de Veuster (10 May) only from 2012; the Italian 1983 edition until 22 June 2000, so its
         // celebrations after 22 June for the last time in 1999. Every saint of its own after 22 June is also in a
         // general edition or the national calendar, so the shadow copy gains one
         $missalFile = strtr(JsonData::MISSAL_FILE->path(), ['{missal_folder}' => 'propriumdesanctis_IT_1983']);
@@ -169,8 +169,12 @@ final class DiocesanDuplicateCheckTest extends TestCase
         $missalI18n['TestItalianSaint'] = 'San Testio di Esempio, sacerdote';
         file_put_contents($missalI18nFile, json_encode($missalI18n, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
         self::addDiocesanRows('US', 'boston_us', 'Archdiocese of Boston (Massachusetts)', 'en_US', [
-            'TestSeton2011' => [4, 1, 2011, 2012, 'Saint Elizabeth Ann Seton, Religious'],
-            'TestSeton2012' => [4, 1, 2012, 2013, 'Saint Elizabeth Ann Seton, Religious'],
+            // St Damien de Veuster is in the 2011 edition only (the 1985 Sacramentary gives St Elizabeth Ann Seton in 2011)
+            'TestDamien2011'    => [10, 5, 2011, 2012, 'Saint Damien de Veuster, Priest'],
+            'TestDamien2012'    => [10, 5, 2012, 2013, 'Saint Damien de Veuster, Priest'],
+            // The 1985 Sacramentary's Our Lady of Guadalupe ends with its row's until_year, 1999
+            'TestGuadalupe1990' => [12, 12, 1990, 1991, 'Our Lady of Guadalupe'],
+            'TestGuadalupe2005' => [12, 12, 2005, 2006, 'Our Lady of Guadalupe'],
         ]);
         self::addDiocesanRows('IT', 'romamo_it', 'Diocesi di Roma', 'it_IT', [
             'TestItalian1999' => [1, 9, 1999, 2000, 'San Testio di Esempio, sacerdote'],
@@ -286,9 +290,11 @@ final class DiocesanDuplicateCheckTest extends TestCase
 
     public function testANationalMissalCountsFromAndUntilTheDaysItIsInForce(): void
     {
-        self::assertSame([], self::about(self::report()['failures'], 'TestSeton2011'), '4 January 2011 is before 27 November 2011');
-        self::assertCount(1, self::about(self::report()['failures'], 'TestSeton2012'));
-        self::assertStringContainsString('`StElizabethSeton`', self::about(self::report()['failures'], 'TestSeton2012')[0]);
+        self::assertSame([], self::about(self::report()['failures'], 'TestDamien2011'), '10 May 2011 is before 27 November 2011');
+        self::assertCount(1, self::about(self::report()['failures'], 'TestDamien2012'));
+        self::assertStringContainsString('`StDamienVeuster`', self::about(self::report()['failures'], 'TestDamien2012')[0]);
+        self::assertStringContainsString('of the propriumdesanctis_US_1985', implode("\n", self::about(self::report()['failures'], 'TestGuadalupe1990')));
+        self::assertStringNotContainsString('propriumdesanctis_US_1985', implode("\n", self::about(self::report()['failures'], 'TestGuadalupe2005')), 'the row ends in 1999');
         self::assertCount(1, self::about(self::report()['failures'], 'TestItalian1999'));
         self::assertStringContainsString('`TestItalianSaint`', self::about(self::report()['failures'], 'TestItalian1999')[0]);
         self::assertSame([], self::about(self::report()['failures'], 'TestItalian2000'), '1 September 2000 is after 22 June 2000');
@@ -342,7 +348,7 @@ final class DiocesanDuplicateCheckTest extends TestCase
     {
         $others = array_filter(
             self::report()['failures'],
-            static fn (string $message): bool => 0 === preg_match('/`(TestPopeJohnPaul|StCajetan_charlo|TestJaneFrances\w+|TestRaymondMoved|TestLabourDay\w*|TestCajetanFuture|TestAthanasius\w+|TestRenamedDiocesan|TestAdalbert\w+|TestSeton\w+|TestItalian\d+|TestDungLac\d+)`/', $message)
+            static fn (string $message): bool => 0 === preg_match('/`(TestPopeJohnPaul|StCajetan_charlo|TestJaneFrances\w+|TestRaymondMoved|TestLabourDay\w*|TestCajetanFuture|TestAthanasius\w+|TestRenamedDiocesan|TestAdalbert\w+|TestDamien\w+|TestGuadalupe\d+|TestItalian\d+|TestDungLac\d+)`/', $message)
         );
         self::assertSame([], array_values($others));
         self::assertGreaterThan(100, self::report()['checked']);
