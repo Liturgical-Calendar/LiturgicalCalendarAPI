@@ -1186,6 +1186,17 @@ final class LiturgicalEventCollection
     }
 
     /**
+     * Forgets that an event was suppressed, without recording it as reinstated: for a suppression that is undone, as
+     * though it had not happened.
+     *
+     * @param string $key The key of the suppressed event.
+     */
+    public function forgetSuppressedEvent(string $key): void
+    {
+        $this->suppressedEvents->removeEvent($key);
+    }
+
+    /**
      * Checks if a given key is associated with a suppressed event.
      *
      * @param string $key The key to check.
