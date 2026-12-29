@@ -83,7 +83,8 @@ Measured on 29 December 2026, by a heuristic match (day and name) that the regis
 - **The string the API outputs.** (A) the full CLEDR ID with its namespace (`cledr:gregorius-magnus`); (B) the ID
   without it. **Chosen: B.** The namespaces of crmedr, CECDR and CLEDR are placeholders pending a committee decision;
   B keeps a prefix change away from the API and its clients.
-- **Identity of two subjects.** Wikidata or Cathopedia. **Chosen: the data.cathopedia.org QID.**
+- **An external anchor.** Wikidata or Cathopedia. **Chosen: the data.cathopedia.org QID.** The slugs are unique
+  enough to settle identity on their own (rule 3); the QID is an outside anchor that confirms or mirrors them.
 - **Order of work.** (A) build and review the registry in CLEDR, then swap the API from it; (B) mint in the API, fill
   CLEDR afterwards. **Chosen: A.** CLEDR is the authority, and IDs minted before review could need a second rename.
 
@@ -92,14 +93,17 @@ Measured on 29 December 2026, by a heuristic match (day and name) that the regis
 1. **Form.** `slug`, or `owner:slug` for a particular celebration with no eulogy (rule 5). Lowercase ASCII, words
    joined by `-`. No namespace prefix in the API: the namespace lives in the registry.
 2. **The ID names the celebration, not its subject.** A celebration whose subject has a eulogy takes the eulogy's
-   crmedr slug, the `MMDD-` part dropped. A saint with several eulogies keeps one slug. Where one subject has more than
+   crmedr slug, the `MMDD-` part dropped. The ID has no date anchor, unlike the crmedr ID: in the Martyrology a
+   eulogy's day is fixed, while in the liturgy a celebration can be moved from one day to another. A saint with several
+   eulogies keeps one slug. Where one subject has more than
    one celebration in a calendar, each takes an event lemma, as crmedr already does for `ioseph-opifex` and
    `cathedra-petri-apostoli`: `nativitas-ioannis-baptistae` and `passio-ioannis-baptistae`, both still linked to the
    Baptist's eulogies. A celebration of several saints takes the slug of the eulogy that names them
    together (`basilius-magnus-et-gregorius-nazianzenus`); where none does, the slug is minted by crmedr's rule for pairs
    (`-et-<second>`) and groups (`-et-socii`). The ID does not depend on the calendar that keeps it: Poland's St
    Adalbert and the universal one are one ID.
-3. **Identity.** Two subjects are the same when they have the same data.cathopedia.org QID. A crmedr slug that names
+3. **Identity.** The slug settles identity: two celebrations with one slug are one celebration, and two celebrations
+   are never given one slug. A data.cathopedia.org QID confirms or mirrors that identity from outside. A crmedr slug that names
    two subjects without its day is disambiguated in crmedr itself (crmedr#324), and CLEDR aligns with the revised slug.
    When a slug CLEDR mints would name two subjects, the one minted later adds crmedr's place genitive or its
    distinguishing name element, as crmedr does within a day (`remigius-remorum`, `remigius-rothomagi`). An ID once
