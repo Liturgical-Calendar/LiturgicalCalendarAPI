@@ -47,8 +47,270 @@
             "metadata": {
                 "action": "setProperty",
                 "property": "grade",
-                "since_year": 1970,
-                "reason": "Raised in the United States from an optional memorial of the General Roman Calendar to an obligatory memorial (source not yet traced)."
+                "since_year": 1972,
+                "reason": "Raised in the United States from an optional memorial of the General Roman Calendar to an obligatory memorial by the proper calendar confirmed on 28 December 1971 (Prot. 2153/71).",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "2153/71",
+                    "date": "1971-12-28",
+                    "url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-08-(1972)/Notitiae-072-1972.pdf",
+                    "register_id": "N1971-2153-71"
+                }
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StElizabethSeton",
+                "color": [ "white" ],
+                "grade": 3,
+                "day": 4,
+                "month": 1,
+                "common": [ "Holy Men and Women:For One Saint" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1972,
+                "until_year": 1975,
+                "reason": "In the proper calendar for the United States confirmed by the Congregation for Divine Worship on 28 December 1971 (Prot. 2153/71), until the 1974 Sacramentary, in force from 4 February 1974, prints it.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "2153/71",
+                    "date": "1971-12-28",
+                    "url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-08-(1972)/Notitiae-072-1972.pdf",
+                    "register_id": "N1971-2153-71"
+                }
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StJohnNeumann",
+                "color": [ "white" ],
+                "grade": 3,
+                "day": 5,
+                "month": 1,
+                "common": [ "Pastors:For a Bishop" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1972,
+                "until_year": 1975,
+                "reason": "In the proper calendar for the United States confirmed by the Congregation for Divine Worship on 28 December 1971 (Prot. 2153/71), until the 1974 Sacramentary, in force from 4 February 1974, prints it.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "2153/71",
+                    "date": "1971-12-28",
+                    "url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-08-(1972)/Notitiae-072-1972.pdf",
+                    "register_id": "N1971-2153-71"
+                }
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StIsidoreFarmer",
+                "color": [ "white" ],
+                "grade": 2,
+                "day": 15,
+                "month": 5,
+                "common": [ "Holy Men and Women:For One Saint" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1972,
+                "until_year": 1974,
+                "reason": "In the proper calendar for the United States confirmed by the Congregation for Divine Worship on 28 December 1971 (Prot. 2153/71), until the 1974 Sacramentary, in force on this day from 1974, prints it.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "2153/71",
+                    "date": "1971-12-28",
+                    "url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-08-(1972)/Notitiae-072-1972.pdf",
+                    "register_id": "N1971-2153-71"
+                }
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StPeterClaver",
+                "color": [ "white" ],
+                "grade": 3,
+                "day": 9,
+                "month": 9,
+                "common": [ "Pastors:For Missionaries" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1972,
+                "until_year": 1974,
+                "reason": "In the proper calendar for the United States confirmed by the Congregation for Divine Worship on 28 December 1971 (Prot. 2153/71), until the 1974 Sacramentary, in force on this day from 1974, prints it.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "2153/71",
+                    "date": "1971-12-28",
+                    "url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-08-(1972)/Notitiae-072-1972.pdf",
+                    "register_id": "N1971-2153-71"
+                }
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StFrancesXCabrini",
+                "color": [ "white" ],
+                "grade": 3,
+                "day": 13,
+                "month": 11,
+                "common": [ "Virgins:For One Virgin" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1972,
+                "until_year": 1974,
+                "reason": "In the proper calendar for the United States confirmed by the Congregation for Divine Worship on 28 December 1971 (Prot. 2153/71), until the 1974 Sacramentary, in force on this day from 1974, prints it.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "2153/71",
+                    "date": "1971-12-28",
+                    "url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-08-(1972)/Notitiae-072-1972.pdf",
+                    "register_id": "N1971-2153-71"
+                }
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "OurLadyOfGuadalupe",
+                "color": [ "white" ],
+                "grade": 3,
+                "day": 12,
+                "month": 12,
+                "common": [ "Blessed Virgin Mary" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1972,
+                "until_year": 1974,
+                "reason": "In the proper calendar for the United States confirmed by the Congregation for Divine Worship on 28 December 1971 (Prot. 2153/71), until the 1974 Sacramentary, in force on this day from 1974, prints it.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "2153/71",
+                    "date": "1971-12-28",
+                    "url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1970/notitiae-08-(1972)/Notitiae-072-1972.pdf",
+                    "register_id": "N1971-2153-71"
+                }
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StElizabethSeton",
+                "name_key": "StElizabethSeton_1976",
+                "name": "Saint Elizabeth Ann Seton, Religious"
+            },
+            "metadata": {
+                "action": "setProperty",
+                "property": "name",
+                "since_year": 1976,
+                "until_year": 1986,
+                "reason": "Canonized on 14 September 1975, she is named a saint until the 1985 Sacramentary prints her name so."
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StJohnNeumann",
+                "name_key": "StJohnNeumann_1978",
+                "name": "Saint John Neumann, Bishop"
+            },
+            "metadata": {
+                "action": "setProperty",
+                "property": "name",
+                "since_year": 1978,
+                "until_year": 1986,
+                "reason": "Canonized on 19 June 1977, he is named a saint until the 1985 Sacramentary prints his name so."
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "StAndreBessette",
+                "color": [ "white" ],
+                "grade": 2,
+                "day": 6,
+                "month": 1,
+                "common": [ "Holy Men and Women:For One Saint" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1983,
+                "until_year": 1986,
+                "reason": "Added to the calendar of the United States by the Congregation for Divine Worship on 29 December 1982 (Prot. CD 1208/82), until the 1985 Sacramentary, in force from 1 March 1985, prints it.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "CD 1208/82",
+                    "date": "1982-12-29",
+                    "url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-19-(1983)/Notitiae-198-1983.pdf",
+                    "register_id": "N1982-CD-1208-82"
+                }
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "KateriTekakwitha",
+                "color": [ "white" ],
+                "grade": 3,
+                "day": 14,
+                "month": 7,
+                "common": [ "Virgins:For One Virgin" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1983,
+                "until_year": 1985,
+                "reason": "Added to the calendar of the United States by the Congregation for Divine Worship on 29 December 1982 (Prot. CD 1208/82), until the 1985 Sacramentary, in force on this day from 1985, prints it.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "CD 1208/82",
+                    "date": "1982-12-29",
+                    "url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-19-(1983)/Notitiae-198-1983.pdf",
+                    "register_id": "N1982-CD-1208-82"
+                }
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "MarieDurocher",
+                "color": [ "white" ],
+                "grade": 2,
+                "day": 6,
+                "month": 10,
+                "common": [ "Virgins:For One Virgin" ]
+            },
+            "metadata": {
+                "action": "createNew",
+                "since_year": 1983,
+                "until_year": 1985,
+                "reason": "Added to the calendar of the United States by the Congregation for Divine Worship on 29 December 1982 (Prot. CD 1208/82), until the 1985 Sacramentary, in force on this day from 1985, prints it.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "CD 1208/82",
+                    "date": "1982-12-29",
+                    "url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-19-(1983)/Notitiae-198-1983.pdf",
+                    "register_id": "N1982-CD-1208-82"
+                }
+            }
+        },
+        {
+            "liturgical_event": {
+                "event_key": "OurLadyOfGuadalupe",
+                "grade": 4
+            },
+            "metadata": {
+                "action": "setProperty",
+                "property": "grade",
+                "since_year": 1988,
+                "until_year": 1999,
+                "reason": "Raised to a feast in the United States by the Congregation for Divine Worship on 8 January 1988 (Prot. 1341/87), until the calendar of the Americas makes it a feast from 1999.",
+                "decree": {
+                    "authority": "dicastery",
+                    "protocol": "1341/87",
+                    "date": "1988-01-08",
+                    "url": "https://www.cultodivino.va/content/dam/cultodivino/rivista-notitiae/1980/notitiae-24-(1988)/Notitiae-259-1988.pdf",
+                    "register_id": "N1988-1341-87"
+                }
             }
         },
         {

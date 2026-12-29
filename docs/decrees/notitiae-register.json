@@ -4462,8 +4462,9 @@
     "excerpt": "Civitates Foederatae Americae Septentrionalis, 28 dec. 1971 (Prot. n. 2153/71): confirmatur Calendarium proprium.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
+      "note": "from 1972"
     },
     "needs_review": false
   },
@@ -32752,8 +32753,9 @@
     "excerpt": "Civitatum Foederatarum Americae Septemtrionalis dioeceses, 29 decembris 1982 (Prot. CD 1208/82): conceduntur celebrationes quae sequuntur:\n— celebratio Beatae Catharinae Tekakwitha, virginis, die 14 iulii, gradu memoriae obligatoriae;\n— celebratio Beatae Mariae Rosae Durocher, virginis, die 6 octobris, gradu memoriae ad libitum;\n— celebratio Beati Andreae Bessette, religiosi, die 6 ianuarii, gradu memoriae ad libitum.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
+      "note": "from 1983"
     },
     "needs_review": false
   },
@@ -46751,8 +46753,9 @@
     "excerpt": "Civitatum Foederatarum Americae Septemtrionalis dioeceses, 8 ianuarii 1988 (Prot. 1341/87): conceditur ut celebratio beatae Mariae Virginis sub titulo “of Guadalupe” in Calendarium proprium inseri valeat, quotannis die 12 decembris gradu festi peragenda.",
     "api": {
       "calendar_implemented": true,
-      "status": "recorded",
-      "applied_in": null
+      "status": "applied",
+      "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
+      "note": "from 1988 until the Americas feast of 1999"
     },
     "needs_review": false
   },

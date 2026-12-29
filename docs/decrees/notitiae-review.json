@@ -920,5 +920,26 @@
     "status": "applied",
     "applied_in": "jsondata/sourcedata/rite/roman/decrees/decrees.json",
     "note": "from 2002 until the 2008 edition"
+  },
+  "N1971-2153-71": {
+    "act": "Civitates Foederatae Americae Septentrionalis, 28 dec. 1971 (Prot. n. 2153/71): confirmatur Calendarium",
+    "calendar": "national/US",
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
+    "note": "from 1972"
+  },
+  "N1982-CD-1208-82": {
+    "act": "Civitatum Foederatarum Americae Septemtrionalis dioeceses, 29 decembris 1982 (Prot. CD 1208/82): conceduntur",
+    "calendar": "national/US",
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
+    "note": "from 1983"
+  },
+  "N1988-1341-87": {
+    "act": "Civitatum Foederatarum Americae Septemtrionalis dioeceses, 8 ianuarii 1988 (Prot. 1341/87): conceditur ut",
+    "calendar": "national/US",
+    "status": "applied",
+    "applied_in": "jsondata/sourcedata/rite/roman/calendars/nations/US/US.json",
+    "note": "from 1988 until the Americas feast of 1999"
   }
 }
