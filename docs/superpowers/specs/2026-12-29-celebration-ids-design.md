@@ -89,8 +89,10 @@ Measured on 29 December 2026, by a heuristic match (day and name) that the regis
 - **The string the API outputs.** (A) the full CLEDR ID with its namespace (`cledr:gregorius-magnus`); (B) the ID
   without it. **Chosen: B.** The namespaces of crmedr, CECDR and CLEDR are placeholders pending a committee decision;
   B keeps a prefix change away from the API and its clients.
-- **An external anchor.** Wikidata or Cathopedia. **Chosen: the data.cathopedia.org QID.** The slugs are unique
-  enough to settle identity on their own (rule 3); the QID is an outside anchor that confirms or mirrors them.
+- **Links to Cathopedia.** (A) the registry stores a QID per entry; (B) Cathopedia's items reference the CLEDR IDs and
+  the registry stores no QID. **Chosen: B.** The slugs settle identity on their own (rule 3), and a registry has no
+  need to reference the ontology: the ontology references the registries. crmedr keeps Wikidata references only to
+  disambiguate the single persons a eulogy names, which is not a need of a catalogue of celebrations.
 - **Order of work.** (A) build and review the registry in CLEDR, then swap the API from it; (B) mint in the API, fill
   CLEDR afterwards. **Chosen: A.** CLEDR is the authority, and IDs minted before review could need a second rename.
 
@@ -109,7 +111,7 @@ Measured on 29 December 2026, by a heuristic match (day and name) that the regis
    (`-et-<second>`) and groups (`-et-socii`). The ID does not depend on the calendar that keeps it: Poland's St
    Adalbert and the universal one are one ID.
 3. **Identity.** The slug settles identity: two celebrations with one slug are one celebration, and two celebrations
-   are never given one slug. A data.cathopedia.org QID confirms or mirrors that identity from outside. A crmedr slug that names
+   are never given one slug. A crmedr slug that names
    two subjects without its day is disambiguated in crmedr itself (crmedr#324), and CLEDR aligns with the revised slug.
    When a slug CLEDR mints would name two subjects, the one minted later adds crmedr's place genitive or its
    distinguishing name element, as crmedr does within a day (`remigius-remorum`, `remigius-rothomagi`). An ID once
@@ -155,9 +157,6 @@ A machine-readable file in CLEDR (its name and layout are the builder's), one en
 
 - `id`, `rite` (one or both), `owner` (null, or the nation, region or circumscription), `kind` (temporale, sanctorale,
   generic, particular);
-- `cathopedia`: the QID of the celebration's own item (instance of Q514, liturgical day), never a person's. The entry
-  names no person QID: the persons are reached through the celebration's P58 and through the eulogy IDs in
-  `martyrology`, so the registry does not repeat a fact Cathopedia already states;
 - `martyrology`: the crmedr eulogy IDs, or the person IDs for a companion inside a group eulogy;
 - `title_la`, and `source`: the Missal edition (its CLBDR key) or the decree;
 - `litcal_keys`: every current LitCal key that becomes this ID (several keys can merge into one: the same saint under
@@ -166,16 +165,19 @@ A machine-readable file in CLEDR (its name and layout are the builder's), one en
 
 The IDs themselves are to be CC0; the CDCF holds the rights to CLEDR and crmedr.
 
-The Catholic Engineering Task Force reviews the registry. The review confirms or corrects each heuristic match, sets the
-Cathopedia QIDs, and mints the IDs with no eulogy. Completing the QIDs before v6 is the aim, not a gate: where
-data.cathopedia.org has no celebration item, one is created. Entries may ship as drafts or provisional IDs.
+The Catholic Engineering Task Force reviews the registry. The review confirms or corrects each heuristic match and
+mints the IDs with no eulogy. Entries may ship as drafts or provisional IDs.
 
-## The model in Cathopedia
+No entry holds a Wikidata or Cathopedia QID. Person QIDs would have a use only if a reader one day showed a card for
+each person a celebration names, and even then they would belong to those mentions, not to the catalogue.
 
-The registry's QIDs rest on these rules for Cathopedia's items, agreed with the Task Force:
+## Cathopedia, which refers to CLEDR
+
+The registry does not depend on Cathopedia; Cathopedia's celebration items reference CLEDR. These rules for its items
+were agreed with the Task Force:
 
 - **A celebration item does not depend on a calendar**, as a CLEDR ID does not. It states what is celebrated (P58), its
-  eulogies (P71), its titles, and the API's key (P59, which mirrors the CLEDR ID from v6).
+  eulogies (P71), its titles, and the celebration's ID (today the API's key, P59; from v6 the CLEDR ID).
 - **Each fact is stated once.** "Celebrates" is stated on the celebration only; a person's celebrations are found by
   querying the inverse, so the two sides cannot drift. No property names a calendar (no "celebrated in the General
   Roman Calendar").
@@ -230,7 +232,7 @@ Once the registry is reviewed:
 
 ## Left to the builder
 
-- The registry file's name, layout and validation, and the tooling that checks a crmedr slug or a Cathopedia QID.
+- The registry file's name, layout and validation, and the tooling that checks a crmedr slug.
 - The suffixes for vigils and for a second celebration of one kind.
 - The name and place of the published mapping, and the name of the field that gives a member's `diocese_id`.
 - The order of the API swap's commits.

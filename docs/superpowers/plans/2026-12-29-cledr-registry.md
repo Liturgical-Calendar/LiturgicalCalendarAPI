@@ -32,10 +32,8 @@ A linter checks the registry against the rules of the spec; a report lists every
   `ascensio-domini`, `pentecostes`); generated weekdays follow one pattern (`feria-iv-hebdomadae-ii-per-annum`).
 - `status` is one of `draft`, `reviewed`, `provisional`. Nothing this plan writes is `reviewed`: review is the Task
   Force's.
-- An entry's `cathopedia` = the QID (`^Q[0-9]+$`, never a page URL) of a `data.cathopedia.org` celebration item: an
-  instance (P1) of Q514, liturgical day. A person's QID (instance of Q32) is an error, and entries name no person. API:
-  `https://data.cathopedia.org/w/api.php` (`wbgetentities`, `wbsearchentities`). User agent
-  `cledr-registry/0.1`; cache answers in `.cache/cathopedia/` (git-ignored).
+- An entry holds no Wikidata or Cathopedia QID: Cathopedia's items reference CLEDR, not the reverse (spec, "Links to
+  Cathopedia").
 - Do not change `LICENSE`: the CC0 switch for the IDs is the CDCF's, in preparation. The registry header states
   `"license_intent": "CC0-1.0 (IDs), pending"`.
 - Store no eulogy text from crmedr's private sources; crmedr's public `i18n/{la,it,en}.json` subject names may be read.
@@ -106,7 +104,7 @@ A linter checks the registry against the rules of the spec; a report lists every
 
 - Consumes: `data/litcal_keys.json` (Task 1).
 - Produces: entry shape `{"id", "rite": ["roman"]|["ambrosian"]|["roman","ambrosian"], "owner": str|None,
-  "kind": "temporale"|"sanctorale"|"generic"|"particular", "cathopedia": str|None, "martyrology": [str],
+  "kind": "temporale"|"sanctorale"|"generic"|"particular", "martyrology": [str],
   "title_la": str|None, "source": str|None, "litcal_keys": [str], "status", "match": str, "note": str|None}`.
   `match` records how the draft was made: `curated`, `same-day`, `other-day`, `minted`, `pattern`.
   `lint(registry: dict, inventory: dict, crmedr_root: Path, cecdr_root: Path) -> list[Finding]`, with
@@ -121,7 +119,7 @@ A linter checks the registry against the rules of the spec; a report lists every
   error); `owner-kind` (owner on a non-particular entry, or a particular entry without one, is an error);
   `owner-known` (`xx` not a nation of the inventory, `nowhere` not a region, `zz-unknown` not a CECDR id: errors);
   `martyrology-known` (an `mr:` id absent from crmedr's current or deprecated entries is an error);
-  `qid-form` (`"https://…"` is an error); `provisional-has-no-eulogy` (status `provisional` with a non-empty
+  `provisional-has-no-eulogy` (status `provisional` with a non-empty
   `martyrology` is an error); `merge-collision` (an entry whose two keys are both `createNew` on layers of one
   calendar's chain, e.g. `missal:propriumdesanctis_1970` and `nation:PL`, is an error; on `nation:PL` and `nation:IT`
   it is not); `day-collision-slug` (an entry adopting a slug listed in `data/crmedr_ambiguous_slugs.json` is a warning
@@ -219,7 +217,7 @@ A linter checks the registry against the rules of the spec; a report lists every
   `BlStefanWyszynski`, no eulogy, curated `status: provisional` → `status: provisional`, `owner: null`, `kind:
   sanctorale`, not `pl:`); `test_decree_eulogy_is_not_provisional` (fixture `StPaulVI`, no crmedr eulogy, curated
   `status: draft` with its decree note → `status: draft`, listed in the report's eulogies to mint);
-  `test_rerun_leaves_edited_entry_unchanged` (edit an added entry's `cathopedia`, rerun,
+  `test_rerun_leaves_edited_entry_unchanged` (edit an added entry's `title_la`, rerun,
   entry identical); `test_report_lists_heuristic_and_ambiguous` (report contains every `other-day` and `minted` entry
   and every entry whose slug is in `data/crmedr_ambiguous_slugs.json`).
 - [ ] **Step 2: Run** `python3 -m unittest tests.test_slugs tests.test_mint_sanctorale -v`. Expected: FAIL.
@@ -240,40 +238,7 @@ A linter checks the registry against the rules of the spec; a report lists every
   swap": list them in the report under "Collisions to fix in the API", not by changing entries).
 - [ ] **Step 5: Commit** `feat: sanctorale drafts matched to crmedr eulogies`.
 
-### Task 5: Cathopedia QIDs
-
-**Files:**
-
-- Create: `scripts/cathopedia.py`, `data/cathopedia_review.json` (generated), `tests/test_cathopedia.py`,
-  `tests/fixtures/cathopedia/` (recorded `wbgetentities` and `wbsearchentities` answers).
-
-**Interfaces:**
-
-- Consumes: Tasks 2 and 4.
-- Produces: `check(registry, fetch) -> list[Finding]` (QIDs that do not exist, redirect, or are not an instance of Q514) and
-  `suggest(registry, inventory, crmedr, fetch) -> dict` (for each entry without a QID, the celebration items among the
-  results of a search by the inventory's `names["it"]` of the entry's first `litcal_keys` key that has one, else its
-  crmedr Italian subject name, an item whose P59 is one of the entry's
-  `litcal_keys` first: `{id: [{"qid", "label", "description"}]}`). Entries with no candidate are where a celebration
-  item is to be created. `fetch(params: dict)
-  -> dict` is injected; the real one calls the API with the user agent and the cache of Global Constraints.
-- CLI: `python3 scripts/cathopedia.py check|suggest <crmedr_root>` (it reads `data/litcal_keys.json` for the inventory); `suggest` writes `data/cathopedia_review.json` and
-  never the registry. The Task Force copies accepted QIDs into entries.
-
-- [ ] **Step 1: Write the failing tests** with a fake `fetch` over the fixtures: `test_celebration_qid_passes` (Q1007);
-  `test_person_qid_is_an_error` (Q970, instance of Q32); `test_missing_qid_is_an_error`;
-  `test_redirected_qid_is_reported_with_target`; `test_suggest_keeps_only_celebration_items` (entry `gregorius-magnus`
-  → `Q1007`, not `Q970`); `test_suggest_puts_a_matching_litcal_key_first` (P59 `StGregoryGreat`);
-  `test_suggest_skips_entries_with_a_qid`; `test_suggest_uses_the_inventory_name_without_a_eulogy` (entry
-  `pl:maria-regina-poloniae`, no `martyrology`, inventory `it` name "Beata Vergine Maria Regina della Polonia" → the
-  search is made with that name).
-- [ ] **Step 2: Run** `python3 -m unittest tests.test_cathopedia -v`. Expected: FAIL.
-- [ ] **Step 3: Implement**, batching `wbgetentities` 50 ids per call.
-- [ ] **Step 4: Run** the tests. Expected: PASS. Run `suggest` against the live API once; record how many entries got
-  at least one candidate.
-- [ ] **Step 5: Commit** `feat: Cathopedia QID check and suggestions`.
-
-### Task 6: Documentation, CI and the pull request
+### Task 5: Documentation, CI and the pull request
 
 **Files:**
 
