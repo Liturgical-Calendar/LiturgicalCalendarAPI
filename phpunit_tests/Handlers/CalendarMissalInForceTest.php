@@ -109,10 +109,13 @@ final class CalendarMissalInForceTest extends AbstractHandlerTestCase
         // In 2011 Independence Day is still the 1985 Sacramentary's, which leaves her on 4 July (#1331)
         $y2011 = $this->litcal('/calendar/nation/US/2011?year_type=CIVIL', ['nation', 'US', '2011']);
         self::assertSame('2011-07-04', substr(self::dateOf($y2011, 'IndependenceDay', 2011), 0, 10));
+        // the 1985 row has no grade_display; the 2011 row's is 'National Holiday'
+        self::assertNull(self::occurrences($y2011, 'IndependenceDay', 2011)[0]['grade_display'] ?? null);
         self::assertSame('2011-07-04', substr(self::dateOf($y2011, 'StElizabethPortugal', 2011), 0, 10));
 
         $y2012 = $this->litcal('/calendar/nation/US/2012?year_type=CIVIL', ['nation', 'US', '2012']);
         self::assertSame('2012-07-04', substr(self::dateOf($y2012, 'IndependenceDay', 2012), 0, 10));
+        self::assertSame('National Holiday', self::occurrences($y2012, 'IndependenceDay', 2012)[0]['grade_display'] ?? null);
         self::assertSame('2012-07-05', substr(self::dateOf($y2012, 'StElizabethPortugal', 2012), 0, 10));
     }
 

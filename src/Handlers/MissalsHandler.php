@@ -893,6 +893,20 @@ final class MissalsHandler extends AbstractHandler
             }
         }
 
+        // A row kept in no year would vanish from every calendar in silence. The merged row is weighed,
+        // so a PATCH of one bound is checked against the other one already stored (#1331).
+        if (
+            property_exists($merged, 'since_year') && property_exists($merged, 'until_year')
+            && is_int($merged->since_year) && is_int($merged->until_year)
+            && $merged->since_year >= $merged->until_year
+        ) {
+            throw new ValidationException(sprintf(
+                'A row\'s since_year (%d) must come before its until_year (%d), which is exclusive: otherwise the row is kept in no year.',
+                $merged->since_year,
+                $merged->until_year
+            ));
+        }
+
         // Canonical property order, matching every row already in the corpus; a row's own years after its key (#1306, #1331).
         $row = new \stdClass();
         foreach (['month', 'day', 'event_key', 'since_year', 'until_year', 'grade', 'grade_display', 'common', 'calendar', 'color', 'is_dominical', 'is_bvm', 'color_ad_libitum'] as $property) {

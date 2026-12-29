@@ -530,6 +530,45 @@ final class MissalsHandlerWriteTest extends AbstractHandlerTestCase
         self::assertSame($before, self::sourceTreeFingerprint(), 'A refused write must leave the tree untouched');
     }
 
+    /** @return array<string, array{array<string, int>}> */
+    public static function emptyYearRanges(): array
+    {
+        return [
+            'equal bounds'                                   => [['since_year' => 1999, 'until_year' => 1999]],
+            'reversed bounds'                                => [['since_year' => 2000, 'until_year' => 1999]],
+            'a since_year at or after the stored until_year' => [['since_year' => 1999]],
+        ];
+    }
+
+    /**
+     * A row whose since_year is not before its until_year is kept in no year: refused, not stored (#1331).
+     * The merged row is checked, so a PATCH of one bound is weighed against the other one stored.
+     *
+     * @param array<string, int> $payload
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('emptyYearRanges')]
+    public function testAWriteRefusesAnEmptyRangeOfYears(array $payload): void
+    {
+        $before = self::sourceTreeFingerprint();
+
+        try {
+            $this->write('PATCH', RomanMissal::USA_EDITION_1985, 'OurLadyOfGuadalupe', $payload);
+            self::fail('A row kept in no year must not be stored');
+        } catch (ValidationException $e) {
+            self::assertStringContainsString('since_year', $e->getMessage());
+            self::assertStringContainsString('until_year', $e->getMessage());
+        }
+
+        self::assertSame($before, self::sourceTreeFingerprint(), 'A refused write must leave the tree untouched');
+    }
+
+    public function testAWriteAcceptsARangeOfYearsThatIsNotEmpty(): void
+    {
+        $this->write('PATCH', RomanMissal::USA_EDITION_1985, 'OurLadyOfGuadalupe', ['since_year' => 1985, 'until_year' => 1999]);
+        $rows = array_column($this->structureRows(RomanMissal::USA_EDITION_1985), null, 'event_key');
+        self::assertSame([1985, 1999], [$rows['OurLadyOfGuadalupe']['since_year'] ?? null, $rows['OurLadyOfGuadalupe']['until_year'] ?? null]);
+    }
+
     /** A PATCH that cannot find its target must not become a create under a nearly-right key. */
     public function testPatchOfAnUnknownKeyIsNotFoundRatherThanACreate(): void
     {
