@@ -39,6 +39,7 @@ use LiturgicalCalendar\Api\Models\RegionalData\DiocesanData\DiocesanLitCalItemMa
 use LiturgicalCalendar\Api\Models\RegionalData\DiocesanData\DiocesanLitCalItemSetPropertyCommon;
 use LiturgicalCalendar\Api\Models\RegionalData\DiocesanData\DiocesanLitCalItemSetPropertyGrade;
 use LiturgicalCalendar\Api\Models\RegionalData\DiocesanData\DiocesanLitCalItemSetPropertyName;
+use LiturgicalCalendar\Api\Models\LitCalItem;
 use LiturgicalCalendar\Api\Models\RegionalData\NationalData\LitCalItemMakePatron;
 use LiturgicalCalendar\Api\Models\RegionalData\NationalData\LitCalItemMoveEvent;
 use LiturgicalCalendar\Api\Models\RegionalData\NationalData\NationalData;
@@ -626,6 +627,33 @@ final class EventsHandler extends AbstractHandler
 
 
     /**
+     * Whether a national row is history the events catalog skips (#1331): a createNew or setProperty row that has
+     * ended by the catalog's year (`until_year` is exclusive) yields to a celebration the catalog already has from an
+     * edition or a region. It does not yield when an earlier row of the same calendar gave the celebration, so that a
+     * later row of a calendar overrides an earlier one, nor when the catalog lacks the celebration.
+     *
+     * @param LitCalItem $litCalItem The national row.
+     * @param int $year The catalog's year.
+     * @param bool $catalogHasIt Whether the catalog already has the row's celebration.
+     * @param bool $thisCalendarGaveIt Whether an earlier row of the same calendar set the celebration in the catalog.
+     */
+    public static function rowYieldsToTheCatalog(LitCalItem $litCalItem, int $year, bool $catalogHasIt, bool $thisCalendarGaveIt): bool
+    {
+        $event     = $litCalItem->liturgical_event;
+        $untilYear = $litCalItem->metadata->until_year;
+        return null !== $untilYear
+            && $untilYear <= $year
+            && $catalogHasIt
+            && false === $thisCalendarGaveIt
+            && (
+                $event instanceof LitCalItemCreateNewFixed
+                || $event instanceof LitCalItemCreateNewMobile
+                || $event instanceof LitCalItemSetPropertyName
+                || $event instanceof LitCalItemSetPropertyGrade
+            );
+    }
+
+    /**
      * Processes the National Calendar data and populates the LiturgicalEventCollection.
      *
      * This function checks if the NationalCalendar parameter and NationalData are set.
@@ -721,30 +749,18 @@ final class EventsHandler extends AbstractHandler
             /** @var array<string,string> $NationalCalendarI18nData */
             $NationalCalendarI18nData = Utilities::jsonFileToArray($NationalCalendarI18nFile);
 
-            /** @var array<string,true> $fromThisCalendar Keys this calendar's own createNew rows put in the catalog */
+            /** @var array<string,true> $fromThisCalendar Keys this calendar's own createNew and setProperty rows set in the catalog */
             $fromThisCalendar = [];
             foreach (self::$NationalData->litcal as $litCalItem) {
                 $key = $litCalItem->liturgical_event->event_key;
-                // A createNew or setProperty row that ends (a decree row before an edition prints the celebration, a
-                // name before a canonization) is history: it gives the catalog a celebration it lacks, and a later row
-                // of this calendar overrides an earlier one, but it does not overwrite what an edition or a region
-                // gives (#1331)
-                if (
-                    null !== $litCalItem->metadata->until_year
-                    && false === isset($fromThisCalendar[$key])
-                    && null !== self::catalogEvent($key)
-                    && (
-                        $litCalItem->liturgical_event instanceof LitCalItemCreateNewFixed
-                        || $litCalItem->liturgical_event instanceof LitCalItemCreateNewMobile
-                        || $litCalItem->liturgical_event instanceof LitCalItemSetPropertyName
-                        || $litCalItem->liturgical_event instanceof LitCalItemSetPropertyGrade
-                    )
-                ) {
+                if (self::rowYieldsToTheCatalog($litCalItem, $this->EventsParams->Year, null !== self::catalogEvent($key), isset($fromThisCalendar[$key]))) {
                     continue;
                 }
                 if (
                     $litCalItem->liturgical_event instanceof LitCalItemCreateNewFixed
                     || $litCalItem->liturgical_event instanceof LitCalItemCreateNewMobile
+                    || $litCalItem->liturgical_event instanceof LitCalItemSetPropertyName
+                    || $litCalItem->liturgical_event instanceof LitCalItemSetPropertyGrade
                 ) {
                     $fromThisCalendar[$key] = true;
                 }
