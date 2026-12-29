@@ -92,7 +92,8 @@ final class LocaleConfiguratorTest extends TestCase
         self::assertSame('en', $result->primaryLanguage);
         self::assertSame('en_SZ', $result->runtimeLocale);
         self::assertStringStartsWith('en_', (string) setlocale(LC_MESSAGES, '0'));
-        self::assertStringContainsString('en_SZ', (string) getenv('LANGUAGE'));
+        // The catalogues of the locale asked for and of its language come before the stand-in's
+        self::assertStringStartsWith('en_SZ:en:', (string) getenv('LANGUAGE'));
     }
 
     /**

@@ -72,23 +72,8 @@ final class LocaleConfigurator
             $region = LikelySubtags::regionFor($primaryLanguage);
         }
 
-        $candidates = [];
-        $langRegion = '';
-        if ($region !== '') {
-            $langRegion = $primaryLanguage . '_' . $region;
-            $candidates = [$langRegion . '.utf8', $langRegion . '.UTF-8', $langRegion];
-        }
-        // glibc has no locale for some regions of a language, such as English in Eswatini: its likely region stands in
-        $likelyRegion = LikelySubtags::regionFor($primaryLanguage);
-        if ($likelyRegion !== '' && $likelyRegion !== $region) {
-            $likely     = $primaryLanguage . '_' . $likelyRegion;
-            $candidates = array_merge($candidates, [$likely . '.utf8', $likely . '.UTF-8', $likely]);
-        }
-        $candidates = array_merge($candidates, [
-            $primaryLanguage . '.utf8',
-            $primaryLanguage . '.UTF-8',
-            $primaryLanguage,
-        ]);
+        $langRegion = $region !== '' ? $primaryLanguage . '_' . $region : '';
+        $candidates = self::systemLocaleCandidates($primaryLanguage, $region);
 
         $runtimeLocale = setlocale(LC_ALL, $candidates);
         if ($runtimeLocale === false) {
@@ -96,26 +81,46 @@ final class LocaleConfigurator
         }
 
         // Example: "it_IT.UTF-8" → "it_IT"
-        $normalizedLocale = strtok($runtimeLocale, '.') ?: $runtimeLocale;
-        if ($normalizedLocale === 'C' || $normalizedLocale === 'POSIX') {
-            $normalizedLocale = $region !== '' ? $primaryLanguage . '_' . $region : $primaryLanguage;
-        } elseif ($langRegion !== '' && $normalizedLocale !== $langRegion) {
+        $setLocale        = strtok($runtimeLocale, '.') ?: $runtimeLocale;
+        $standIn          = $langRegion !== '' && $setLocale !== $langRegion && $setLocale !== 'C' && $setLocale !== 'POSIX';
+        $normalizedLocale = ( $setLocale === 'C' || $setLocale === 'POSIX' || $standIn )
             // A stand-in for the region asked for: ICU knows the region, and formats for it
-            $normalizedLocale = $langRegion;
-        }
+            ? ( $langRegion !== '' ? $langRegion : $primaryLanguage )
+            : $setLocale;
 
         // Pin gettext's catalog for THIS request, overriding any LANGUAGE a prior
         // request in this persistent worker left behind (glibc reads it above LC_MESSAGES).
-        $languageEnv = implode(':', array_unique([
-            $runtimeLocale,
-            $normalizedLocale,
-            $primaryLanguage,
-            'en',
-        ]));
+        // A stand-in comes after the locale asked for and its language: its catalogue is another country's
+        $languageEnv = implode(':', array_unique($standIn
+            ? [$normalizedLocale, $primaryLanguage, $runtimeLocale, 'en']
+            : [$runtimeLocale, $normalizedLocale, $primaryLanguage, 'en']));
         putenv("LANGUAGE={$languageEnv}");
         \Locale::setDefault($normalizedLocale);
 
         return self::publish(new ConfiguredLocale($primaryLanguage, $normalizedLocale, false));
+    }
+
+    /**
+     * The system locales to try for a language and region, most specific first. glibc has no locale for some regions of
+     * a language, such as English in Eswatini: the language's likely region stands in, then the bare language.
+     *
+     * @param string $primaryLanguage The language, e.g. 'en'.
+     * @param string $region The region, e.g. 'SZ', or '' when there is none.
+     * @return list<string>
+     */
+    private static function systemLocaleCandidates(string $primaryLanguage, string $region): array
+    {
+        $candidates = [];
+        if ($region !== '') {
+            $langRegion = $primaryLanguage . '_' . $region;
+            $candidates = [$langRegion . '.utf8', $langRegion . '.UTF-8', $langRegion];
+        }
+        $likelyRegion = LikelySubtags::regionFor($primaryLanguage);
+        if ($likelyRegion !== '' && $likelyRegion !== $region) {
+            $likely     = $primaryLanguage . '_' . $likelyRegion;
+            $candidates = array_merge($candidates, [$likely . '.utf8', $likely . '.UTF-8', $likely]);
+        }
+        return array_merge($candidates, [$primaryLanguage . '.utf8', $primaryLanguage . '.UTF-8', $primaryLanguage]);
     }
 
     /**
