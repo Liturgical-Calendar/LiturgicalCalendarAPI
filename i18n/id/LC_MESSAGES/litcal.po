@@ -8,9 +8,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
+"Report-Msgid-Bugs-To: priest@johnromanodorazio.com\n"
 "POT-Creation-Date: 2026-12-29 00:45+0000\n"
-"PO-Revision-Date: 2026-12-26 17:40+0000\n"
+"PO-Revision-Date: 2026-12-29 01:37+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Indonesian <https://translate.johnromanodorazio.com/projects/"
 "liturgical-calendar/liturgical-calendar-api/api-strings/id/>\n"
@@ -987,8 +987,8 @@ msgid ""
 "The %1$s '%2$s' has been added on %3$s since %4$s (%5$s), applicable to the "
 "year %6$d."
 msgstr ""
-"%1$s '%2$s' telah ditambahkan pada %3$s sejak tahun %4$d (%5$s), berlaku "
-"untuk tahun %6$d."
+"Ibadat yang opsional untuk %1$s '%2$s' telah ditambahkan pada %3$s sejak "
+"%4$s (%5$s), berlaku untuk tahun %6$d."
 
 #: src/Handlers/CalendarHandler.php:3377 src/Handlers/CalendarHandler.php:3615
 msgid ""
@@ -1073,9 +1073,9 @@ msgid ""
 "usually celebrated on %6$s, is suppressed by the %7$s '%8$s' in the year "
 "%9$d."
 msgstr ""
-"%1$s '%2$s', yang ditambahkan dalam %3$s Misale Romawi sejak tahun %4$d "
-"(%5$s) dan biasanya dirayakan pada %6$s, digeser oleh %7$s '%8$s' pada tahun "
-"%9$d."
+"Ibadat yang opsional untuk %1$s '%2$s', yang ditambahkan dalam %3$s Misa "
+"Romawi sejak %4$s (%5$s) dan biasanya dirayakan pada %6$s, ditiadakan oleh "
+"%7$s '%8$s' pada tahun %9$d."
 
 #. translators:
 #.  1. Grade or rank of the liturgical event
@@ -1283,8 +1283,8 @@ msgid ""
 "The optional memorial '%1$s' has been transferred from Dec. 12 to Aug. 12 "
 "since %4$s (%2$s), applicable to the year %3$d."
 msgstr ""
-"Peringatan fakultatif '%1$s' telah dipindahkan dari 12 Desember ke 12 "
-"Agustus sejak tahun 2002 (%2$s), berlaku untuk tahun %3$d."
+"Ibadat peringatan yang opsional untuk '%1$s' telah dipindahkan dari 12 "
+"Desember ke 12 Agustus sejak %4$s (%2$s), berlaku untuk tahun %3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year, 4: Day from which the transfer applies
 #: src/Handlers/CalendarHandler.php:4334
@@ -1294,9 +1294,10 @@ msgid ""
 "a Sunday or Solemnity were it on Dec. 12, has however been transferred to "
 "Aug. 12 since %4$s (%2$s), applicable to the year %3$d."
 msgstr ""
-"Peringatan fakultatif '%1$s', yang tahun ini akan digeser oleh hari Minggu "
-"atau Hari Raya seandainya tetap pada 12 Desember, sejak tahun 2002 telah "
-"dipindahkan ke 12 Agustus (%2$s), berlaku untuk tahun %3$d."
+"Ibadat peringatan yang opsional untuk '%1$s', yang tahun ini seharusnya "
+"digantikan oleh hari Minggu atau Hari Raya seandainya jatuh pada 12 "
+"Desember, namun telah dipindahkan ke 12 Agustus sejak %4$s (%2$s), berlaku "
+"untuk tahun %3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information, 3: Requested calendar year, 4: Coinciding LiturgicalEvent grade, 5: Coinciding LiturgicalEvent name, 6: Day from which the transfer applies
 #: src/Handlers/CalendarHandler.php:4355
@@ -1306,9 +1307,9 @@ msgid ""
 "since %6$s (%2$s), applicable to the year %3$d. However, it is superseded by "
 "the %4$s '%5$s' in the year %3$d."
 msgstr ""
-"Memorial opsional '%1$s' telah dipindahkan dari 12 Des. ke 12 Agt. sejak "
-"tahun 2002 (%2$s), berlaku untuk tahun %3$d. Namun, peringatan ini "
-"digantikan oleh %4$s '%5$s' pada tahun %3$d."
+"Ibadat peringatan yang opsional untuk '%1$s' telah dipindahkan dari 12 "
+"Desember ke 12 Agustus sejak %6$s (%2$s), berlaku untuk tahun %3$d. Namun, "
+"ibadat itu digantikan oleh %4$s '%5$s' pada tahun %3$d."
 
 #. translators: 1: LiturgicalEvent name, 2: Source of the information
 #: src/Handlers/CalendarHandler.php:4395
