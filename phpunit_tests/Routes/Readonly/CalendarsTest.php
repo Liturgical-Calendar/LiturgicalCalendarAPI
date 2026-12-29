@@ -380,7 +380,7 @@ final class CalendarsTest extends ApiTestCase
             self::$dioceseIDs = $dioceseIDArray;
 
             self::$WIDER_REGION_API_PATH_PATTERN = sprintf(
-                '/^%s:\/\/%s:%d\/data\/widerregion\/(europe|africa|asia|oceania|americas)\?locale=\{locale\}$/',
+                '/^%s:\/\/%s:%d\/data\/widerregion\/(europe|africa|asia|oceania|americas|southern-africa)\?locale=\{locale\}$/',
                 preg_quote($_ENV['API_PROTOCOL'], '/'),
                 self::hostRegex(),
                 $_ENV['API_PORT']
