@@ -35,8 +35,9 @@ use PHPUnit\Framework\Attributes\CoversClass;
  *     9 June, St Ephrem raised, an optional memorial on his day, the same one on 10 June, two new memorials on 9 June,
  *     then St Ephrem lowered; a row moving St John Chrysostom to 13 September, his own day; St Justin, then St Charles
  *     Lwanga, moved to 8 June, and St Irenaeus, then St Barnabas, moved to 14 June; on 20 January, St Fabian and St
- *     Sebastian raised, a new optional memorial, then a grade row on it; on 23 April, a grade row on a new optional
- *     memorial, St George and St Adalbert raised, then the new optional memorial;
+ *     Sebastian raised, a new optional memorial, then a grade row raising it to a Feast; on 23 April, a grade row on a
+ *     new optional memorial, St George and St Adalbert raised, the new optional memorial, then a row raising it to a
+ *     memorial;
  * - Charlottetown gains:
  *   - on 16 November, grade rows raising St Margaret of Scotland and St Gertrude, then a new optional memorial; on 20
  *     October, St Hedwig raised, a new optional memorial, then St Margaret Mary Alacoque raised;
@@ -160,11 +161,12 @@ final class CalendarHandlerLayerCoincidenceTest extends AbstractHandlerTestCase
             $raise('StFabianPope'),
             $raise('StSebastian'),
             $create('TestOptJan20', LitGrade::MEMORIAL_OPT, 20, 1),
-            $lower('TestOptJan20'),
+            self::gradeRow('TestOptJan20', LitGrade::FEAST),
             $lower('TestOptApr23'),
             $raise('StGeorge'),
             $raise('StAdalbert'),
             $create('TestOptApr23', LitGrade::MEMORIAL_OPT, 23, 4),
+            $raise('TestOptApr23'),
         ]);
         self::addNames(
             strtr(JsonData::NATIONAL_CALENDAR_I18N_FILE->path(), ['{nation}' => 'CA', '{locale}' => '{locale}']),
@@ -608,30 +610,36 @@ final class CalendarHandlerLayerCoincidenceTest extends AbstractHandlerTestCase
 
     /**
      * A grade row on an optional memorial refused for memorials the layer then reduces does not drop the refusal: the
-     * memorial is added, whether the row comes after the row that creates it or before, and a row after it is applied
-     * once it is added, saying nothing about a celebration not found.
+     * memorial is added, whether the row comes after the row that creates it or before. A row after it is applied once
+     * it is added, before the memorials of its day are reduced, and says nothing about a celebration not found: raised
+     * to a Feast it stays one, raised to a memorial it is reduced with the others.
      *
-     * @return array<string,array{string,string,string,bool}>
+     * @return array<string,array{string,string,string,LitGrade,list<string>,bool}>
      */
     public static function propertyRowCases(): array
     {
         return [
-            'national, grade row after'  => ['nation/CA', 'TestOptJan20', '2027-01-20', true],
-            'national, grade row before' => ['nation/CA', 'TestOptApr23', '2027-04-23', false],
+            'national, raised to a Feast after' => ['nation/CA', 'TestOptJan20', '2027-01-20', LitGrade::FEAST, [], true],
+            'national, before and raised after' => ['nation/CA', 'TestOptApr23', '2027-04-23', LitGrade::MEMORIAL_OPT, ['StGeorge', 'StAdalbert'], false],
             // A diocesan grade row names the bare key, never the diocese's own: the refusal is kept, and the row still finds nothing
-            'diocesan, grade row after'  => ['diocese/' . self::DIOCESE, self::DIOCESE . '_TestOptMay25', '2027-05-25', false],
+            'diocesan, grade row after'         => ['diocese/' . self::DIOCESE, self::DIOCESE . '_TestOptMay25', '2027-05-25', LitGrade::MEMORIAL_OPT, [], false],
         ];
     }
 
+    /**
+     * @param list<string> $reducedBeside The memorials of the day, reduced beside it.
+     */
     #[\PHPUnit\Framework\Attributes\DataProvider('propertyRowCases')]
-    public function testAGradeRowOnARefusedOptionalMemorialIsAppliedOnceItIsAdded(string $path, string $key, string $date, bool $rowAfter): void
+    public function testAGradeRowOnARefusedOptionalMemorialIsAppliedOnceItIsAdded(string $path, string $key, string $date, LitGrade $grade, array $reducedBeside, bool $rowAfterOnly): void
     {
         $calendar = $this->calendar($path);
 
-        self::assertOnDayWithGrade($calendar, $key, $date, LitGrade::MEMORIAL_OPT);
-        if ($rowAfter) {
-            $bareKey = str_starts_with($key, self::DIOCESE . '_') ? substr($key, strlen(self::DIOCESE) + 1) : $key;
-            self::assertNoMessageWith($calendar, $bareKey, 'the celebration was not found');
+        self::assertOnDayWithGrade($calendar, $key, $date, $grade);
+        foreach ($reducedBeside as $memorial) {
+            self::assertOnDayWithGrade($calendar, $memorial, $date, LitGrade::MEMORIAL_OPT);
+        }
+        if ($rowAfterOnly) {
+            self::assertNoMessageWith($calendar, $key, 'the celebration was not found');
         }
     }
 

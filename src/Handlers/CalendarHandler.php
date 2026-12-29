@@ -7055,13 +7055,14 @@ final class CalendarHandler extends AbstractHandler
             ) {
                 continue;
             }
-            if ($mode === DiocesanLayerMode::SETTLED) {
-                $keys  = [$litCalItem->liturgical_event->event_key, $dioceseId . '_' . $litCalItem->liturgical_event->event_key];
-                $apply = $this->settledDiocesanPropertyRow($litCalItem, $dioceseName);
-                if (null !== $apply && $this->holdRowForRefusal($keys, $apply)) {
-                    continue;
-                }
-                $this->dropMemorialRefusals(...$keys);
+            // A row creating or moving a celebration again takes the place of its refusal. A row making it patron or
+            // changing its grade names the bare key, and a refusal of the diocese is always of its own key: it is kept
+            if (
+                $mode === DiocesanLayerMode::SETTLED
+                && false === $litCalItem->liturgical_event instanceof DiocesanLitCalItemMakePatron
+                && false === $litCalItem->liturgical_event instanceof DiocesanLitCalItemSetPropertyGrade
+            ) {
+                $this->dropMemorialRefusals($litCalItem->liturgical_event->event_key, $dioceseId . '_' . $litCalItem->liturgical_event->event_key);
             }
 
             if ($litCalItem->liturgical_event instanceof DiocesanLitCalItemMakePatron) {
@@ -7121,28 +7122,6 @@ final class CalendarHandler extends AbstractHandler
             // calculated before this layer, while the day still had its memorial
             $this->calculateSaturdayMemorialBVM(onlyMissing: true);
         }
-    }
-
-    /**
-     * The row of a settled diocesan layer that only makes a celebration patron or changes its grade, as a closure that
-     * applies it, so that it may wait with the refusal of the celebration ({@see self::holdRowForRefusal()}).
-     *
-     * @param DiocesanLitCalItem $litCalItem The row.
-     * @param string $dioceseName The name of the diocese.
-     * @return ?\Closure():void The closure, or null for a row of another kind.
-     */
-    private function settledDiocesanPropertyRow(DiocesanLitCalItem $litCalItem, string $dioceseName): ?\Closure
-    {
-        $liturgicalEvent = $litCalItem->liturgical_event;
-        if ($liturgicalEvent instanceof DiocesanLitCalItemMakePatron) {
-            return fn () => $this->makeSettledDiocesanPatron($liturgicalEvent, $dioceseName);
-        }
-        if ($liturgicalEvent instanceof DiocesanLitCalItemSetPropertyGrade) {
-            /** @var DiocesanLitCalItemSetPropertyGradeMetadata $gradeMetadata */
-            $gradeMetadata = $litCalItem->metadata;
-            return fn () => $this->setSettledDiocesanGrade($liturgicalEvent, $gradeMetadata, $dioceseName);
-        }
-        return null;
     }
 
     /**
@@ -7544,8 +7523,9 @@ final class CalendarHandler extends AbstractHandler
                 $this->Cal->addLiturgicalEvent($refusal['key'], $refusal['restore']);
             }
             $refusal['apply']();
-            $this->reduceWithTheReducedMemorials($refusal['key'], $reducedDays);
+            // The rows that waited with it are applied first: a grade they give is the one reduced with the day's memorials
             self::applyFollowers($refusal['followers']);
+            $this->reduceWithTheReducedMemorials($refusal['key'], $reducedDays);
         }
         $this->memorialRefusals = [];
     }
