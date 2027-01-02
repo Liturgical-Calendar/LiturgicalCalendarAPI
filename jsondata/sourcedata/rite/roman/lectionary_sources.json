@@ -602,7 +602,7 @@
         "day_page": "https://bible.usccb.org/bible/readings/{MM}{DD}{YY}.cfm",
         "linked_page": "https://bible.usccb.org/bible/readings/{page}",
         "first_date": "2013-01-01",
-        "last_date": "2027-12-01",
+        "last_date": "2028-05-16",
         "calendars": [ "US" ],
         "pages": {
             "Assumption_vigil": "{day}.cfm",
